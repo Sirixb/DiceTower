@@ -1,17 +1,24 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class DiceRoomController : MonoBehaviour
+public abstract class DiceRoomController : MonoBehaviour
 {
-    // Start is called before the first frame update
-    void Start()
+    public event Action OnVictory;
+    public event Action OnDefeated;
+    
+    
+    protected virtual void SetRoom()
     {
         
     }
-
-    // Update is called once per frame
-    void Update()
+    
+    protected virtual void Victory()
+    {
+        
+    }
+    protected virtual void Defeated()
     {
         
     }
