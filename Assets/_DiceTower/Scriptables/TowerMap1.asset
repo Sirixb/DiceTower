@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06b0a12f05895a6499ee4eff3e596769, type: 3}
+  m_Name: TowerMap1
+  m_EditorClassIdentifier: 
+  rooms:
+  - RoomType: 0
+    Enemies:
+    - enemyID: Goblin
+      diceResult: 3
+    - enemyID: Goblin
+      diceResult: 3
+    BetEnemies:
+    - enemyID: Goblin
+      diceResult: 3
+    - enemyID: Goblin
+      diceResult: 3
+    - enemyID: Goblin
+      diceResult: 3
+  - RoomType: 0
+    Enemies:
+    - enemyID: Goblin
+      diceResult: 3
+    - enemyID: Goblin
+      diceResult: 3
+    BetEnemies:
+    - enemyID: Goblin
+      diceResult: 3
+    - enemyID: Goblin
+      diceResult: 3
+    - enemyID: Goblin
+      diceResult: 3
+  - RoomType: 0
+    Enemies:
+    - enemyID: Generic
+      diceResult: 4
+    - enemyID: Orc
+      diceResult: 5
+    BetEnemies:
+    - enemyID: Goblin
+      diceResult: 3
+    - enemyID: Goblin
+      diceResult: 3
+  - RoomType: 0
+    Enemies:
+    - enemyID: Goblin
+      diceResult: 3
+    - enemyID: Goblin
+      diceResult: 3
+    BetEnemies:
+    - enemyID: Generic
+      diceResult: 4
+    - enemyID: Orc
+      diceResult: 5
+  - RoomType: 0
+    Enemies:
+    - enemyID: Boss
+      diceResult: 6
+    BetEnemies:
+    - enemyID: Boss
+      diceResult: 6

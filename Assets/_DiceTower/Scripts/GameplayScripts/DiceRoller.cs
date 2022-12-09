@@ -2,12 +2,29 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Security.Cryptography.X509Certificates;
+using Timba.Patterns;
+using Unity.VisualScripting;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
 public class DiceRoller : MonoBehaviour
 {
     [SerializeField] private List<int> receivedValues;
+    private PoolManager _poolManager;
+
+    void Start()
+    {
+        _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
+    }
+
+    private void InitializeDices()
+    {
+        //Store all dice positions
+        foreach (DeterministicDiceTimba dice in dicesList)
+        {
+            StorePosition(dice.gameObject);
+        }
+    }
 
     public void Update()
     {
@@ -19,24 +36,41 @@ public class DiceRoller : MonoBehaviour
         RollUpdate();
     }
 
-    public void Roll()
+    public void SetDices(List<int> values)
     {
-        OnDiceValueReceived(new List<int>() { Random.Range(1, 7) }); //TODO ask to server
-    }
-
-    private void OnDiceValueReceived(List<int> values)
-    {
-        rollDice = true;
-        for (int i = 0; i < dicesList.Count; i++)
+        ReleaseDices();
+        dicesList = new List<DeterministicDiceTimba>();
+        for (int i = 0; i < values.Count; i++)
         {
+            DeterministicDiceTimba deterministicDice = _poolManager
+                .Spawn("D6", new Vector3(i, 10, 0), dicesGameObject.transform).GetComponent<DeterministicDiceTimba>();
+            dicesList.Add(deterministicDice);
             dicesList[i].deterministicRoll = true;
-            dicesList[i].diceRollDeterministic = receivedValues[i];
+            dicesList[i].diceRollDeterministic = values[i];
 
             if (dicesList[i] != null)
             {
                 dicesSidesList.Add((int)dicesList[i].diceType);
             }
         }
+
+        InitializeDices();
+    }
+
+    private void ReleaseDices()
+    {
+        if (dicesList != null)
+        {
+            for (int i = 0; i < dicesList.Count; i++)
+            {
+                dicesList[i].Release();
+            }
+        }
+    }
+
+    public void Roll()
+    {
+        rollDice = true;
     }
 
 
@@ -46,7 +80,7 @@ public class DiceRoller : MonoBehaviour
     public bool mode2D = false;
     public List<int> simulatedDiceRoll;
     public GameObject dicesGameObject;
-    public List<DeterministicDice> dicesList;
+    public List<DeterministicDiceTimba> dicesList;
     public List<int> dicesSidesList;
     public bool returnToOrigin;
     public List<Vector3> originalPosition;
@@ -194,7 +228,7 @@ public class DiceRoller : MonoBehaviour
     {
         //Debug.Log("SetDicesKinematic()");
 
-        foreach (DeterministicDice dice in dicesList)
+        foreach (DeterministicDiceTimba dice in dicesList)
         {
             dice.GetComponent<Rigidbody>().isKinematic = true;
         }
@@ -205,7 +239,7 @@ public class DiceRoller : MonoBehaviour
     {
         //Debug.Log("UnsetDicesKinematic()");
 
-        foreach (DeterministicDice dice in dicesList)
+        foreach (DeterministicDiceTimba dice in dicesList)
         {
             dice.GetComponent<Rigidbody>().isKinematic = false;
         }
@@ -224,11 +258,6 @@ public class DiceRoller : MonoBehaviour
 
             unsetList.Clear();
         }
-    }
-
-    //Function for storing all dices in a list.
-    public void StoreDicesInList()
-    {
     }
 
 
@@ -283,17 +312,7 @@ public class DiceRoller : MonoBehaviour
     }
 
     // Start is called before the first frame update
-    void Start()
-    {
-        //Store all dices in a list
-        StoreDicesInList();
 
-        //Store all dice positions
-        foreach (DeterministicDice dice in dicesList)
-        {
-            StorePosition(dice.gameObject);
-        }
-    }
 
     private void RollUpdate()
     {
@@ -336,7 +355,7 @@ public class DiceRoller : MonoBehaviour
 
             //Restore positions and add force and torque(if the settings = true)
             int diceCount = 0;
-            foreach (DeterministicDice dice in dicesList)
+            foreach (DeterministicDiceTimba dice in dicesList)
             {
                 //Restore Position of dices.
                 RestorePosition(dice.gameObject, diceCount);
@@ -364,7 +383,7 @@ public class DiceRoller : MonoBehaviour
 
                 //Record the information of each dice into an Array with the custom Type RecordedInformation(Defined at the top).
                 int diceCountSimulated = 0;
-                foreach (DeterministicDice dice in dicesList)
+                foreach (DeterministicDiceTimba dice in dicesList)
                 {
                     switch (diceCountSimulated)
                     {
@@ -405,7 +424,7 @@ public class DiceRoller : MonoBehaviour
 
                 int diceCountResting = 0;
                 bool dicesSleeping = true;
-                foreach (DeterministicDice dice in dicesList)
+                foreach (DeterministicDiceTimba dice in dicesList)
                 {
                     if (!dice.GetComponent<Rigidbody>().IsSleeping())
                     {
@@ -426,7 +445,7 @@ public class DiceRoller : MonoBehaviour
                         //Apply downforce to all dices that are resting
                         if (!applydownforce)
                         {
-                            foreach (DeterministicDice dice in dicesList)
+                            foreach (DeterministicDiceTimba dice in dicesList)
                             {
                                 dice.GetComponent<Rigidbody>().AddForce(Vector3.down * 10 * edgelandingforce);
                             }
@@ -476,7 +495,7 @@ public class DiceRoller : MonoBehaviour
 
                 int dicetopcheckcount = 0;
                 //For each dice, loop through the sides and find which one has the highest Y position.
-                foreach (DeterministicDice dice in dicesList)
+                foreach (DeterministicDiceTimba dice in dicesList)
                 {
                     int finalDiceRoll = 0;
 
@@ -564,7 +583,7 @@ public class DiceRoller : MonoBehaviour
             {
                 int dicePositionCount = 0;
 
-                foreach (DeterministicDice dice in dicesList)
+                foreach (DeterministicDiceTimba dice in dicesList)
                 {
                     switch (dicePositionCount)
                     {
@@ -615,7 +634,7 @@ public class DiceRoller : MonoBehaviour
                     int dicelistcount = 0;
                     Vector3 wantedRollDirection;
                     Vector3 simulatedRollDirection;
-                    foreach (DeterministicDice dice in dicesList)
+                    foreach (DeterministicDiceTimba dice in dicesList)
                     {
                         if (simulatedDiceRoll[dicelistcount] != 0)
                         {
