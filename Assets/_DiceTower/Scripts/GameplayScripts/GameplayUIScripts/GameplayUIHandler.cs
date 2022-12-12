@@ -1,21 +1,21 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using Doozy;
 using Doozy.Runtime.Nody;
-using UnityEngine.Serialization;
+using UnityEngine;
 
-public class GameplayUIHandler : MonoBehaviour, IService
+namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
 {
-    [SerializeField] private FlowController flowController;
-
-    public void ShowView(string node)
+    public class GameplayUIHandler : MonoBehaviour, IService
     {
-        flowController.SetActiveNodeByName(node);
-    }
+        [SerializeField] private FlowController flowController;
 
-    public bool IsReady()
-    {
-        return true;
+        public void ShowView(string node)
+        {
+            Debug.Log($"Show {node}");
+            flowController.SetActiveNodeByName(node);
+        }
+
+        public bool IsReady()
+        {
+            return true;
+        }
     }
 }

@@ -1,14 +1,24 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
+using Doozy.Runtime.UIManager.Components;
 using UnityEngine;
 
-public class CombatUI : MonoBehaviour
+namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
 {
-    public event Action OnRollDiceButton;
-
-    public void RollDices()
+    public class CombatUI : MonoBehaviour
     {
-        OnRollDiceButton?.Invoke();
+        public event Action OnRollDiceButton;
+
+        private EnemyCard[] _enemyCards;
+        [SerializeField] private UIButton uiButton;
+
+        public void RollDices()
+        {
+            OnRollDiceButton?.Invoke();
+        }
+
+        public void ActiveRollDices(bool b)
+        {
+            uiButton.interactable = b;
+        }
     }
 }

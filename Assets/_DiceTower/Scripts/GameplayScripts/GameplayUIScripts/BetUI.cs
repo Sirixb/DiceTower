@@ -1,20 +1,20 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 
-public class BetUI : MonoBehaviour
+namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
 {
-    public event Action<bool> OnAcceptButtonPressed;
-
-    public void Accept()
+    public class BetUI : MonoBehaviour
     {
-        OnAcceptButtonPressed?.Invoke(true);
-    }
+        public event Action<bool> OnAcceptButtonPressed;
 
-    public void Reject()
-    {
-        OnAcceptButtonPressed?.Invoke(false);
+        public void Accept()
+        {
+            OnAcceptButtonPressed?.Invoke(true);
+        }
+
+        public void Reject()
+        {
+            OnAcceptButtonPressed?.Invoke(false);
+        }
     }
 }

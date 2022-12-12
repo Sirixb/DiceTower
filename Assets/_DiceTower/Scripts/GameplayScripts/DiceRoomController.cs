@@ -1,37 +1,39 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class DiceRoomController : MonoBehaviour
+namespace _DiceTower.Scripts.GameplayScripts
 {
-    protected RoomData _roomData;
-    protected CharacterData _characterData;
-    public event Action OnShowBet;
-    public event Action OnVictory;
-    public event Action OnDefeated;
-
-
-    public abstract void SetRoom(RoomData roomData, CharacterData characterData);
-
-    public abstract void AcceptBet(bool isAccepted);
-
-    protected virtual void SetBet()
+    public abstract class DiceRoomController : MonoBehaviour
     {
-        OnShowBet?.Invoke();
-    }
+        protected RoomData _roomData;
+        protected CharacterData _characterData;
+        public event Action OnShowBet;
+        public event Action OnVictory;
+        public event Action OnDefeated;
 
-    protected virtual void Victory()
-    {
-        OnVictory?.Invoke();
-    }
 
-    protected virtual void Defeated()
-    {
-        OnDefeated?.Invoke();
-    }
+        public abstract void SetRoom(RoomData roomData, CharacterData characterData);
 
-    //THIS IS MADE BY SERVER
-    public abstract void Calculate(List<int> ints);
-    public abstract int GetEnemiesAmount();
+        public abstract void AcceptBet(bool isAccepted);
+
+        protected virtual void SetBet()
+        {
+            OnShowBet?.Invoke();
+        }
+
+        protected virtual void Victory()
+        {
+            OnVictory?.Invoke();
+        }
+
+        protected virtual void Defeated()
+        {
+            OnDefeated?.Invoke();
+        }
+
+        //THIS IS MADE BY SERVER
+        public abstract void Calculate(List<int> ints);
+        public abstract int GetEnemiesAmount();
+    }
 }

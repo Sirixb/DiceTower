@@ -1,105 +1,130 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using Timba.Patterns;
 using UnityEngine;
 
-public class CombatRoom : DiceRoomController
+namespace _DiceTower.Scripts.GameplayScripts
 {
-    [SerializeField] private Transform[] positions;
-    private List<EnemyController> _enemies;
-    private PoolManager _poolManager;
-
-    private void Awake()
+    public class CombatRoom : DiceRoomController
     {
-        _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
-        _enemies = new List<EnemyController>();
-    }
+        [SerializeField] private Transform[] positions;
+        private List<EnemyController> _enemies;
+        private PoolManager _poolManager;
 
-    public override void SetRoom(RoomData roomData, CharacterData characterData)
-    {
-        _roomData = roomData;
-        _characterData = characterData;
-        SpawnEnemies();
+        [SerializeField] private ParticleSystem particleSystem;
+        private WaitForSeconds _waitForSeconds = new WaitForSeconds(1);
 
-        // Some time to see the combar room
-        Invoke(nameof(SetBet), 2);
-        //SetBet();
-    }
-
-    public override void AcceptBet(bool isAccepted)
-    {
-        if (isAccepted)
+        private void Awake()
         {
-            SpawnBetEnemies();
+            _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
+            _enemies = new List<EnemyController>();
         }
-    }
 
-    public override void Calculate(List<int> ints)
-    {
-        int health = _characterData.health;
-        int gold = 0;
-        for (int i = 0; i < _roomData.Enemies.Length; i++)
+        public override void SetRoom(RoomData roomData, CharacterData characterData)
         {
-            int difference = ints[i] - _enemies[i].GetEnemyData().diceResult;
-            if (difference > 0)
+            _roomData = roomData;
+            _characterData = characterData;
+            SpawnEnemies();
+
+            // Some time to see the combar room
+            Invoke(nameof(SetBet), 2);
+            //SetBet();
+        }
+
+        public override void AcceptBet(bool isAccepted)
+        {
+            if (isAccepted)
             {
-                gold += difference;
+                SpawnBetEnemies();
+            }
+        }
+
+        public override void Calculate(List<int> ints)
+        {
+            StartCoroutine(CalculateAndKillEnemies(ints));
+        }
+
+        private IEnumerator CalculateAndKillEnemies(List<int> ints)
+        {
+            int health = _characterData.health;
+            int gold = 0;
+            Debug.Log($"Values Length {ints.Count}");
+            Debug.Log($"Dices Length {ints.Count}");
+            for (int i = 0; i < ints.Count; i++)
+            {
+                int difference = ints[i] - _enemies[i].GetEnemyData().diceResult;
+                if (difference >= 0)
+                {
+                    KillEnemy(_enemies[i]);
+                    yield return _waitForSeconds;
+                    gold += difference;
+                }
+                else
+                {
+                    health += difference;
+                }
+            }
+
+
+            if (health <= 0)
+            {
+                Defeated();
             }
             else
             {
-                health += difference;
+                Victory();
+                ReleaseAllEnemies();
             }
         }
 
-        if (health <= 0)
+        private void KillEnemy(EnemyController enemyController)
         {
-            Defeated();
+            particleSystem.transform.position = enemyController.transform.position;
+            particleSystem.Emit(1000);
+            enemyController.gameObject.SetActive(false);
         }
-        else
-        {
-            Victory();
-        }
-    }
 
-    public void SpawnEnemies()
-    {
-        for (int i = 0; i < _roomData.Enemies.Length; i++)
+        public void SpawnEnemies()
         {
-            if (i < positions.Length)
+            for (int i = 0; i < _roomData.Enemies.Length; i++)
             {
-                _enemies.Add(_poolManager.Spawn(_roomData.Enemies[i].enemyID, positions[i].position, null)
-                    .GetComponent<EnemyController>());
-                _enemies[_enemies.Count - 1].SetEnemy(_roomData.Enemies[i]);
-            }
-        }
-    }
-
-    public void SpawnBetEnemies()
-    {
-        if (_enemies.Count < _roomData.Enemies.Length + _roomData.BetEnemies.Length)
-            for (int i = 0; i < _roomData.BetEnemies.Length; i++)
-            {
-                if (_roomData.Enemies.Length + i < positions.Length)
+                if (i < positions.Length)
                 {
-                    _enemies.Add(_poolManager.Spawn(_roomData.BetEnemies[i].enemyID,
-                        positions[_roomData.Enemies.Length + i].position,
-                        null).GetComponent<EnemyController>());
-                    _enemies[_enemies.Count - 1].SetEnemy(_roomData.BetEnemies[i]);
+                    _enemies.Add(_poolManager.Spawn(_roomData.Enemies[i].enemyID, positions[i].position, null)
+                        .GetComponent<EnemyController>());
+                    _enemies[_enemies.Count - 1].SetEnemy(_roomData.Enemies[i]);
                 }
             }
-    }
+        }
 
-    public override int GetEnemiesAmount()
-    {
-        return _enemies.Count;
-    }
-
-    private void ReleaseAllEnemies()
-    {
-        for (int i = 0; i < _enemies.Count; i++)
+        public void SpawnBetEnemies()
         {
-            _enemies[i].Release();
+            if (_enemies.Count < _roomData.Enemies.Length + _roomData.BetEnemies.Length)
+                for (int i = 0; i < _roomData.BetEnemies.Length; i++)
+                {
+                    if (_roomData.Enemies.Length + i < positions.Length)
+                    {
+                        _enemies.Add(_poolManager.Spawn(_roomData.BetEnemies[i].enemyID,
+                            positions[_roomData.Enemies.Length + i].position,
+                            null).GetComponent<EnemyController>());
+                        _enemies[_enemies.Count - 1].SetEnemy(_roomData.BetEnemies[i]);
+                    }
+                }
+        }
+
+        public override int GetEnemiesAmount()
+        {
+            return _enemies.Count;
+        }
+
+        private void ReleaseAllEnemies()
+        {
+            for (int i = 0; i < _enemies.Count; i++)
+            {
+                _enemies[i].Release();
+            }
+
+            _enemies = new List<EnemyController>();
         }
     }
 }

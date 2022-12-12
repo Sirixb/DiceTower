@@ -1,0 +1,27 @@
+using System.Collections.Generic;
+
+namespace _DiceTower.Scripts.GameplayScripts
+{
+    public class NPCRoom : DiceRoomController
+    {
+        public override void SetRoom(RoomData roomData, CharacterData characterData)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public override void AcceptBet(bool isAccepted)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public override void Calculate(List<int> ints)
+        {
+            throw new System.NotImplementedException();
+        }
+
+        public override int GetEnemiesAmount()
+        {
+            throw new System.NotImplementedException();
+        }
+    }
+}
