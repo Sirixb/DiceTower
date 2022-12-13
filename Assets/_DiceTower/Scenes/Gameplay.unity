@@ -1654,6 +1654,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 387578516}
+  - component: {fileID: 387578517}
   m_Layer: 0
   m_Name: TrapRoop
   m_TagString: Untagged
@@ -1676,6 +1677,18 @@ Transform:
   m_Father: {fileID: 1804503476}
   m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &387578517
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387578515}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 57367ab0810a32e49882f31fbc165e2d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &485035178
 GameObject:
   m_ObjectHideFlags: 0
@@ -11288,6 +11301,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 936789485}
+  - component: {fileID: 936789486}
   m_Layer: 0
   m_Name: PvPRoom
   m_TagString: Untagged
@@ -11310,6 +11324,18 @@ Transform:
   m_Father: {fileID: 1804503476}
   m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &936789486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 936789484}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 324cd1c28bc472248a375cd08a13ce72, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &966431279
 GameObject:
   m_ObjectHideFlags: 0
@@ -13602,9 +13628,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rooms:
   - {fileID: 1353319758}
-  - {fileID: 1353319758}
-  - {fileID: 1353319758}
-  - {fileID: 1353319758}
+  - {fileID: 2043054307}
+  - {fileID: 387578517}
+  - {fileID: 936789486}
   mapManager: {fileID: 649569851}
   uiHandler: {fileID: 1917213570}
   betController: {fileID: 1051825239}
@@ -15791,6 +15817,7 @@ MonoBehaviour:
   - {fileID: 759886030}
   - {fileID: 1640244528}
   - {fileID: 922362634}
+  particleSystem: {fileID: 1904416276}
 --- !u!1 &1401613509
 GameObject:
   m_ObjectHideFlags: 0
@@ -21518,7 +21545,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!199 &1904416275
 ParticleSystemRenderer:
   serializedVersion: 6
@@ -22535,7 +22562,7 @@ ParticleSystem:
       countCurve:
         serializedVersion: 2
         minMaxState: 0
-        scalar: 500
+        scalar: 0
         minScalar: 30
         maxCurve:
           serializedVersion: 2
@@ -27511,6 +27538,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2043054306}
+  - component: {fileID: 2043054307}
   m_Layer: 0
   m_Name: NPCRoom
   m_TagString: Untagged
@@ -27533,6 +27561,18 @@ Transform:
   m_Father: {fileID: 1804503476}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2043054307
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2043054305}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8417cdeac0552094f9395a5bd57b8417, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2118270878
 GameObject:
   m_ObjectHideFlags: 0
