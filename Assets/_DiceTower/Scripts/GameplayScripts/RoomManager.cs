@@ -1,4 +1,6 @@
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses;
+using _DiceTower.Scripts.GameplayScripts.Dices;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using Timba.Patterns;
 using UnityEngine;
@@ -15,6 +17,8 @@ namespace _DiceTower.Scripts.GameplayScripts
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
         [SerializeField] private CharacterData characterData;
+
+        private List<int> _currentDiceValues;
 
         void Start()
         {
@@ -109,21 +113,32 @@ namespace _DiceTower.Scripts.GameplayScripts
         private void RollDices()
         {
             //TODO REMOVE THIS, THIS IS JUST FOR LOCAL TESTING PURPOSES
-            List<int> dicesValues = new List<int>();
+            _currentDiceValues = new List<int>();
             for (int i = 0; i < _currentRoom.GetEnemiesAmount(); i++)
             {
                 int value = 1;
                 value = UnityEngine.Random.Range(1, 7);
-                dicesValues.Add(value);
+                _currentDiceValues.Add(value);
             }
 
-            diceRoller.SetDices(dicesValues);
+            diceRoller.SetDices(_currentDiceValues);
             diceRoller.Roll();
-            //TODO CHECK IF WE HAVE TO ROLL INDIVIDUAL OR ALL DICES AND THIS IS SERVER SIDE
-            Invoke(nameof(Calculate), 3);
+            Invoke(nameof(ShowDiceValue), 2);
+            //Invoke(nameof(Calculate), 4);
         }
 
-        private void Calculate()
+        private void ShowDiceValue()
+        {
+            _currentRoom.ShowDiceValues(_currentDiceValues.ToArray());
+        }
+
+        private void OnDiceOrderChanged(List<int> newOrder)
+        {
+            _currentDiceValues = newOrder;
+        }
+
+        //TODO CHECK IF WE HAVE TO ROLL INDIVIDUAL OR ALL DICES AND THIS IS SERVER SIDE
+        public void Battle()
         {
             _currentRoom.Calculate(diceRoller.GetDicesValues());
         }

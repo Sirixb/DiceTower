@@ -1,5 +1,8 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses;
+using _DiceTower.Scripts.Utilities;
 using Timba.Patterns;
 using UnityEngine;
 
@@ -13,6 +16,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         [SerializeField] private ParticleSystem particleSystem;
         private WaitForSeconds _waitForSeconds = new WaitForSeconds(1);
+        [SerializeField] private DiceEnemySelectionUI diceEnemySelectionUI;
 
         private void Awake()
         {
@@ -24,6 +28,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             _roomData = roomData;
             _characterData = characterData;
+            diceEnemySelectionUI.Set(_roomData.Enemies, Array.Empty<int>());
             SpawnEnemies();
 
             // Some time to see the combar room
@@ -35,7 +40,13 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             if (isAccepted)
             {
+                List<EnemyData> enemyDatas = new List<EnemyData>();
+                enemyDatas.AddRange(_roomData.Enemies);
+                enemyDatas.AddRange(_roomData.BetEnemies);
+
                 SpawnBetEnemies();
+                diceEnemySelectionUI.Set(enemyDatas.ToArray(), Array.Empty<int>());
+                diceEnemySelectionUI.Set(enemyDatas.ToArray(), Array.Empty<int>());
             }
         }
 
@@ -77,6 +88,12 @@ namespace _DiceTower.Scripts.GameplayScripts
             }
         }
 
+        public override void ShowDiceValues(int[] diceResults)
+        {
+            base.ShowDiceValues(diceResults);
+            diceEnemySelectionUI.ShowDices(diceResults);
+        }
+
         private void KillEnemy(EnemyController enemyController)
         {
             particleSystem.transform.position = enemyController.transform.position;
@@ -92,7 +109,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                 {
                     _enemies.Add(_poolManager.Spawn(_roomData.Enemies[i].enemyID, positions[i].position, null)
                         .GetComponent<EnemyController>());
-                    _enemies[_enemies.Count - 1].SetEnemy(_roomData.Enemies[i]);
+                    _enemies[^1].SetEnemy(_roomData.Enemies[i]);
                 }
             }
         }
@@ -107,7 +124,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                         _enemies.Add(_poolManager.Spawn(_roomData.BetEnemies[i].enemyID,
                             positions[_roomData.Enemies.Length + i].position,
                             null).GetComponent<EnemyController>());
-                        _enemies[_enemies.Count - 1].SetEnemy(_roomData.BetEnemies[i]);
+                        _enemies[^1].SetEnemy(_roomData.BetEnemies[i]);
                     }
                 }
         }

@@ -1,8 +1,9 @@
 using System.Collections.Generic;
+using _DiceTower.Scripts.Utilities;
 using Timba.Patterns;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts
+namespace _DiceTower.Scripts.GameplayScripts.Dices
 {
     public class DiceRoller : MonoBehaviour
     {
@@ -35,7 +36,8 @@ namespace _DiceTower.Scripts.GameplayScripts
             for (int i = 0; i < values.Count; i++)
             {
                 DeterministicDiceTimba deterministicDice = _poolManager
-                    .Spawn("D6", new Vector3(i, 10, 0), dicesGameObject.transform).GetComponent<DeterministicDiceTimba>();
+                    .Spawn("D6", new Vector3(0, 5 + i * 2, 0), dicesGameObject.transform)
+                    .GetComponent<DeterministicDiceTimba>();
                 dicesList.Add(deterministicDice);
                 dicesList[i].deterministicRoll = true;
                 dicesList[i].diceRollDeterministic = values[i];
@@ -650,7 +652,8 @@ namespace _DiceTower.Scripts.GameplayScripts
 
                                 //Get the directions for the roll we want.
                                 wantedRollDirection =
-                                    dice.transform.GetChild(dice.diceRollDeterministic - 1).localPosition - defaultVector;
+                                    dice.transform.GetChild(dice.diceRollDeterministic - 1).localPosition -
+                                    defaultVector;
                                 //Debug.DrawLine(dice.transform.GetChild((wantedRoll[dicelistcount]) - 1).localPosition, defaultVector, Color.green, 200);
 
                                 //Get the directions for the roll we simulated.

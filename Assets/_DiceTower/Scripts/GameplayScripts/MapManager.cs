@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses;
+using _DiceTower.Scripts.DataClasses.DataScriptables;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using UnityEngine;
 

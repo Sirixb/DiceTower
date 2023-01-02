@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses;
 using UnityEngine;
 
 namespace _DiceTower.Scripts.GameplayScripts
@@ -35,5 +36,9 @@ namespace _DiceTower.Scripts.GameplayScripts
         //THIS IS MADE BY SERVER
         public abstract void Calculate(List<int> ints);
         public abstract int GetEnemiesAmount();
+
+        public virtual void ShowDiceValues(int[] toArray)
+        {
+        }
     }
 }

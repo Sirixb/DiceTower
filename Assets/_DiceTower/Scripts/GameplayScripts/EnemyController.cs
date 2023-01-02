@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses;
+using _DiceTower.Scripts.Utilities;
 using UnityEngine;
 using UnityEngine.Pool;
 

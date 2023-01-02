@@ -1,27 +1,27 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
-using Timba.Patterns;
 using UnityEngine;
 
-public class BetController : MonoBehaviour, IService
+namespace _DiceTower.Scripts.GameplayScripts
 {
-    [SerializeField] private BetUI betUI;
-
-
-    public void BindOnAcceptAction(Action<bool> OnBetAccepted)
+    public class BetController : MonoBehaviour, IService
     {
-        betUI.OnAcceptButtonPressed += OnBetAccepted;
-    }
+        [SerializeField] private BetUI betUI;
 
-    public void UnBindOnAcceptAction(Action<bool> OnBetAccepted)
-    {
-        betUI.OnAcceptButtonPressed -= OnBetAccepted;
-    }
+
+        public void BindOnAcceptAction(Action<bool> OnBetAccepted)
+        {
+            betUI.OnAcceptButtonPressed += OnBetAccepted;
+        }
+
+        public void UnBindOnAcceptAction(Action<bool> OnBetAccepted)
+        {
+            betUI.OnAcceptButtonPressed -= OnBetAccepted;
+        }
     
-    public bool IsReady()
-    {
-        return true;
+        public bool IsReady()
+        {
+            return true;
+        }
     }
 }

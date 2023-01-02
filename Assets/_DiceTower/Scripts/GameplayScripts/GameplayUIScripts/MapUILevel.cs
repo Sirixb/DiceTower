@@ -1,4 +1,5 @@
 using System;
+using _DiceTower.Scripts.DataClasses;
 using Doozy.Runtime.UIManager.Components;
 using TMPro;
 using UnityEngine;
@@ -14,12 +15,12 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         [SerializeField] private TMP_Text roomName;
         [SerializeField] private UIButton roomButton;
 
-        public void SetLevel(int index, RoomData roomData, int currentRoom)
+        public void SetLevel( int layerIndex, int index, RoomData roomData, int currentLayer)
         {
             this.index = index;
-            roomName.text = $"{roomData.RoomType} {index + 1}";
-            roomButton.interactable = index == currentRoom;
-            if (index<currentRoom)
+            roomName.text = $"{roomData.RoomType} {layerIndex + 1}";
+            roomButton.interactable = layerIndex==currentLayer;
+            if (layerIndex<currentLayer)
             {
                 roomName.text = $"completed";
             }

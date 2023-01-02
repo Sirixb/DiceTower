@@ -1,8 +1,9 @@
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses;
 
 namespace _DiceTower.Scripts.GameplayScripts
 {
-    public class TrapRoom : DiceRoomController
+    public class PvPRoom : DiceRoomController
     {
         public override void SetRoom(RoomData roomData, CharacterData characterData)
         {
