@@ -16,6 +16,9 @@ public class DiceEnemySelectionUI : MonoBehaviour
     [SerializeField] private GameObject enemiesContainer;
     [SerializeField] private GameObject dicesResultContainer;
 
+    private int selectedCard = -1;
+    public event Action<int, int> OnCardOderChanged;
+
     public void Start()
     {
         _diceCards = new List<DiceCard>();
@@ -40,7 +43,9 @@ public class DiceEnemySelectionUI : MonoBehaviour
             if (i < enemyData.Length)
             {
                 _enemyCards[i].gameObject.SetActive(true);
-                _enemyCards[i].SetEnemyCard(enemyData[i]);
+                _enemyCards[i].SetEnemyCard(i, enemyData[i]);
+                _enemyCards[i].OnEnemyCardSelected -= SelectCard;
+                _enemyCards[i].OnEnemyCardSelected += SelectCard;
             }
             else
             {
@@ -49,6 +54,29 @@ public class DiceEnemySelectionUI : MonoBehaviour
         }
     }
 
+    public void ShowEnemyValues(bool isShowing)
+    {
+        for (int i = 0; i < _enemyCards.Count; i++)
+        {
+            _enemyCards[i].ShowEnemyValue(isShowing);
+        }
+    }
+
+    private void SelectCard(int index)
+    {
+        if (index >= _diceCards.Count) return;
+        if (selectedCard < 0) //Check if there is no card selected
+        {
+            selectedCard = index;
+            _diceCards[selectedCard].ShowSelected(true);
+        }
+        else
+        {
+            OnCardOderChanged?.Invoke(selectedCard, index);
+            _diceCards[selectedCard].ShowSelected(false);
+            selectedCard = -1;
+        }
+    }
 
     public void ShowDices(int[] diceResults)
     {
@@ -63,6 +91,8 @@ public class DiceEnemySelectionUI : MonoBehaviour
             {
                 _diceCards[i].gameObject.SetActive(true);
                 _diceCards[i].Set(i, diceResults[i]);
+                _diceCards[i].OnDiceSelected -= SelectCard;
+                _diceCards[i].OnDiceSelected += SelectCard;
             }
             else
             {

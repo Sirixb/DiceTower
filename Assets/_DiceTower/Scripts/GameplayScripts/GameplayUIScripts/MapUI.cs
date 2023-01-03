@@ -91,7 +91,10 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
                         lines[^1].transform.SetAsFirstSibling();
                         lines[^1].Points = new Vector2[]
                         {
-                            _levels[i][j].transform.position + offset, _levels[i + 1][k].transform.position + offset
+                            new Vector3(_levels[i][j].GetComponent<RectTransform>().anchoredPosition.x,
+                                _levels[i][j].transform.position.y, 0) + offset,
+                            new Vector3(_levels[i + 1][k].GetComponent<RectTransform>().anchoredPosition.x,
+                                _levels[i + 1][k].transform.position.y, 0) + offset
                         };
                     }
                 }

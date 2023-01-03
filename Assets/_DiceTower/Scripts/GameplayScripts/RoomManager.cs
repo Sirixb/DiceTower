@@ -18,8 +18,6 @@ namespace _DiceTower.Scripts.GameplayScripts
         [SerializeField] private DiceRoller diceRoller;
         [SerializeField] private CharacterData characterData;
 
-        private List<int> _currentDiceValues;
-
         void Start()
         {
             //Invoke(nameof(InitializeRoom), 1);
@@ -55,7 +53,6 @@ namespace _DiceTower.Scripts.GameplayScripts
         private void SetBindings()
         {
             betController.BindOnAcceptAction(OnBetAccepted);
-            combatUI.OnRollDiceButton += RollDices;
         }
 
         private void OnDestroy()
@@ -110,32 +107,10 @@ namespace _DiceTower.Scripts.GameplayScripts
             return true;
         }
 
-        private void RollDices()
-        {
-            //TODO REMOVE THIS, THIS IS JUST FOR LOCAL TESTING PURPOSES
-            _currentDiceValues = new List<int>();
-            for (int i = 0; i < _currentRoom.GetEnemiesAmount(); i++)
-            {
-                int value = 1;
-                value = UnityEngine.Random.Range(1, 7);
-                _currentDiceValues.Add(value);
-            }
+       
 
-            diceRoller.SetDices(_currentDiceValues);
-            diceRoller.Roll();
-            Invoke(nameof(ShowDiceValue), 2);
-            //Invoke(nameof(Calculate), 4);
-        }
-
-        private void ShowDiceValue()
-        {
-            _currentRoom.ShowDiceValues(_currentDiceValues.ToArray());
-        }
-
-        private void OnDiceOrderChanged(List<int> newOrder)
-        {
-            _currentDiceValues = newOrder;
-        }
+       
+        
 
         //TODO CHECK IF WE HAVE TO ROLL INDIVIDUAL OR ALL DICES AND THIS IS SERVER SIDE
         public void Battle()

@@ -2,6 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses;
+using _DiceTower.Scripts.GameplayScripts.Dices;
+using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using _DiceTower.Scripts.Utilities;
 using Timba.Patterns;
 using UnityEngine;
@@ -17,6 +19,10 @@ namespace _DiceTower.Scripts.GameplayScripts
         [SerializeField] private ParticleSystem particleSystem;
         private WaitForSeconds _waitForSeconds = new WaitForSeconds(1);
         [SerializeField] private DiceEnemySelectionUI diceEnemySelectionUI;
+        private List<int> _currentDiceValues;
+
+        [SerializeField] private CombatUI combatUI;
+        [SerializeField] private DiceRoller diceRoller;
 
         private void Awake()
         {
@@ -28,9 +34,12 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             _roomData = roomData;
             _characterData = characterData;
+            _currentDiceValues = new List<int>();
             diceEnemySelectionUI.Set(_roomData.Enemies, Array.Empty<int>());
+            diceEnemySelectionUI.OnCardOderChanged -= ChangeDiceOrder;
+            diceEnemySelectionUI.OnCardOderChanged += ChangeDiceOrder;
             SpawnEnemies();
-
+            combatUI.OnRollDiceButton += RollDices;
             // Some time to see the combar room
             Invoke(nameof(SetBet), 2);
             //SetBet();
@@ -52,6 +61,8 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         public override void Calculate(List<int> ints)
         {
+            if (ints.Count <= 0) return;
+            diceEnemySelectionUI.ShowEnemyValues(true);
             StartCoroutine(CalculateAndKillEnemies(ints));
         }
 
@@ -142,6 +153,39 @@ namespace _DiceTower.Scripts.GameplayScripts
             }
 
             _enemies = new List<EnemyController>();
+        }
+
+        private void RollDices()
+        {
+            //TODO REMOVE THIS, THIS IS JUST FOR LOCAL TESTING PURPOSES
+            if (_currentDiceValues.Count > 0) return;
+
+            for (int i = 0; i < GetEnemiesAmount(); i++)
+            {
+                int value = 1;
+                value = UnityEngine.Random.Range(1, 7);
+                _currentDiceValues.Add(value);
+            }
+
+            diceRoller.SetDices(_currentDiceValues);
+            diceRoller.Roll();
+            Invoke(nameof(ShowDiceValue), 2);
+            //Invoke(nameof(Calculate), 4);
+        }
+
+        private void ShowDiceValue()
+        {
+            ShowDiceValues(_currentDiceValues.ToArray());
+        }
+
+        public void ChangeDiceOrder(int Dice1Index, int Dice2Index)
+        {
+            if (Dice1Index != Dice2Index)
+            {
+                (_currentDiceValues[Dice1Index], _currentDiceValues[Dice2Index]) = (_currentDiceValues[Dice2Index],
+                    _currentDiceValues[Dice1Index]);
+                ShowDiceValues(_currentDiceValues.ToArray());
+            }
         }
     }
 }
