@@ -9,12 +9,13 @@ namespace _DiceTower.Scripts.GameplayScripts
     {
         protected RoomData _roomData;
         protected CharacterData _characterData;
+        protected int _roomIndex;
         public event Action OnShowBet;
-        public event Action OnVictory;
+        public event Action<int> OnVictory;
         public event Action OnDefeated;
 
 
-        public abstract void SetRoom(RoomData roomData, CharacterData characterData);
+        public abstract void SetRoom(RoomData roomData, CharacterData characterData, int roomIndex);
 
         public abstract void AcceptBet(bool isAccepted);
 
@@ -25,7 +26,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         protected virtual void Victory()
         {
-            OnVictory?.Invoke();
+            OnVictory?.Invoke(_roomIndex);
         }
 
         protected virtual void Defeated()

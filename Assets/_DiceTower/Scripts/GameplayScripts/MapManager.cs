@@ -15,30 +15,33 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         //TODO 
         [SerializeField] private List<TowerMap> towerMaps;
-        public event Action<RoomData> OnLevelSelected;
+        public event Action<RoomData, int, int> OnLevelSelected;
 
         private int _currentTower;
-        private int _currentRoom;
+        private int _currentFloor;
+        private int _previousRoom;
 
         public void InitializeMap()
         {
-            mapUI.CreateMap(towerMaps[0], _currentRoom);
+            mapUI.CreateMap(towerMaps[0], _currentFloor, _previousRoom);
             mapUI.OnLevelSelected += SelectLevel;
         }
 
-        public RoomData GetRoomData(int towerIndex, int roomIndex)
+        public RoomData GetRoomData(int towerIndex, int layerIndex, int roomIndex)
         {
-            return towerMaps[towerIndex].rooms[roomIndex];
+            return towerMaps[towerIndex].layers[layerIndex].RoomData[roomIndex];
         }
 
-        public void NextLevel()
+        public void NextLevel(int previousRoom)
         {
-            _currentRoom++;
-            mapUI.CreateMap(towerMaps[0], _currentRoom);
+            _currentFloor++;
+            _previousRoom = previousRoom;
+            mapUI.CreateMap(towerMaps[0], _currentFloor, _previousRoom);
         }
-        private void SelectLevel(int level)
+
+        private void SelectLevel(int layer, int level)
         {
-            OnLevelSelected?.Invoke(towerMaps[0].rooms[level]);
+            OnLevelSelected?.Invoke(towerMaps[0].layers[layer].RoomData[level], layer, level);
         }
     }
 }

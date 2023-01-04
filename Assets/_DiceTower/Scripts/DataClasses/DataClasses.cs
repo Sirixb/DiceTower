@@ -11,16 +11,19 @@ namespace _DiceTower.Scripts.DataClasses
         public EnemyData[] Enemies;
         public EnemyData[] BetEnemies;
         public string NPC;
+        public List<int> connections;
     }
+
     [Serializable]
     public class TowerLayer
     {
         public List<RoomData> RoomData;
     }
+
     [Serializable]
     public class CharacterData
     {
-        public int health;
+        public Stats stats;
     }
 
     [Serializable]
@@ -28,5 +31,17 @@ namespace _DiceTower.Scripts.DataClasses
     {
         public string enemyID;
         public int diceResult;
+        public Stats stats;
+    }
+    
+    [Serializable]
+    public class Stats
+    {
+        public int health;
+        public int armor;
+        public int speed;
+        public int luck;
+        public int damage;
+        public int intuition;
     }
 }

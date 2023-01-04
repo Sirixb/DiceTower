@@ -12,83 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06b0a12f05895a6499ee4eff3e596769, type: 3}
   m_Name: TowerMap1
   m_EditorClassIdentifier: 
-  rooms:
-  - RoomType: 0
-    Enemies:
-    - enemyID: Goblin
-      diceResult: 3
-    - enemyID: Goblin
-      diceResult: 3
-    BetEnemies:
-    - enemyID: Goblin
-      diceResult: 3
-    - enemyID: Goblin
-      diceResult: 3
-    - enemyID: Goblin
-      diceResult: 3
-    NPC: 
-  - RoomType: 0
-    Enemies:
-    - enemyID: Goblin
-      diceResult: 3
-    - enemyID: Goblin
-      diceResult: 3
-    BetEnemies:
-    - enemyID: Goblin
-      diceResult: 3
-    - enemyID: Goblin
-      diceResult: 3
-    - enemyID: Goblin
-      diceResult: 3
-    NPC: 
-  - RoomType: 0
-    Enemies:
-    - enemyID: Generic
-      diceResult: 4
-    - enemyID: Orc
-      diceResult: 5
-    BetEnemies:
-    - enemyID: Goblin
-      diceResult: 3
-    - enemyID: Goblin
-      diceResult: 3
-    NPC: 
-  - RoomType: 0
-    Enemies:
-    - enemyID: Goblin
-      diceResult: 3
-    - enemyID: Goblin
-      diceResult: 3
-    BetEnemies:
-    - enemyID: Generic
-      diceResult: 4
-    - enemyID: Orc
-      diceResult: 5
-    NPC: 
-  - RoomType: 0
-    Enemies:
-    - enemyID: Boss
-      diceResult: 6
-    BetEnemies:
-    - enemyID: Boss
-      diceResult: 6
-    NPC: 
-  - RoomType: 1
-    Enemies: []
-    BetEnemies: []
-    NPC: 
-  - RoomType: 2
-    Enemies: []
-    BetEnemies: []
-    NPC: 
-  - RoomType: 3
-    Enemies: []
-    BetEnemies: []
-    NPC: 
-  - RoomType: 0
-    Enemies: []
-    BetEnemies: []
-    NPC: 
   layers:
   - RoomData:
     - RoomType: 0
@@ -105,6 +28,7 @@ MonoBehaviour:
       - enemyID: Goblin
         diceResult: 3
       NPC: 
+      connections: 0000000001000000
   - RoomData:
     - RoomType: 0
       Enemies:
@@ -120,6 +44,7 @@ MonoBehaviour:
       - enemyID: Goblin
         diceResult: 3
       NPC: 
+      connections: 00000000
     - RoomType: 0
       Enemies:
       - enemyID: Goblin
@@ -134,11 +59,38 @@ MonoBehaviour:
       - enemyID: Goblin
         diceResult: 3
       NPC: 
+      connections: 01000000
   - RoomData:
     - RoomType: 0
-      Enemies: []
-      BetEnemies: []
+      Enemies:
+      - enemyID: Goblin
+        diceResult: 3
+      - enemyID: Goblin
+        diceResult: 3
+      BetEnemies:
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
       NPC: 
+      connections: 0000000001000000
+    - RoomType: 0
+      Enemies:
+      - enemyID: Goblin
+        diceResult: 3
+      - enemyID: Goblin
+        diceResult: 3
+      BetEnemies:
+      - enemyID: Goblin
+        diceResult: 3
+      - enemyID: Goblin
+        diceResult: 3
+      - enemyID: Goblin
+        diceResult: 3
+      NPC: 
+      connections: 02000000
   - RoomData:
     - RoomType: 0
       Enemies:
@@ -152,6 +104,7 @@ MonoBehaviour:
       - enemyID: Orc
         diceResult: 5
       NPC: 
+      connections: 00000000
     - RoomType: 0
       Enemies:
       - enemyID: Goblin
@@ -164,6 +117,7 @@ MonoBehaviour:
       - enemyID: Orc
         diceResult: 5
       NPC: 
+      connections: 00000000
     - RoomType: 0
       Enemies:
       - enemyID: Goblin
@@ -176,42 +130,95 @@ MonoBehaviour:
       - enemyID: Orc
         diceResult: 5
       NPC: 
+      connections: 00000000
+  - RoomData:
+    - RoomType: 0
+      Enemies:
+      - enemyID: Generic
+        diceResult: 5
+      BetEnemies:
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      NPC: 
+      connections: 000000000100000002000000
+  - RoomData:
+    - RoomType: 0
+      Enemies:
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      BetEnemies:
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      NPC: 
+      connections: 00000000
+    - RoomType: 0
+      Enemies:
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      BetEnemies:
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      NPC: 
+      connections: 0000000001000000
+    - RoomType: 0
+      Enemies:
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      BetEnemies:
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      - enemyID: Orc
+        diceResult: 4
+      NPC: 
+      connections: 01000000
   - RoomData:
     - RoomType: 0
       Enemies: []
       BetEnemies: []
       NPC: 
-  - RoomData:
+      connections: 0000000001000000
     - RoomType: 0
       Enemies: []
       BetEnemies: []
       NPC: 
-    - RoomType: 0
-      Enemies: []
-      BetEnemies: []
-      NPC: 
-    - RoomType: 0
-      Enemies: []
-      BetEnemies: []
-      NPC: 
-  - RoomData:
-    - RoomType: 0
-      Enemies: []
-      BetEnemies: []
-      NPC: 
-    - RoomType: 0
-      Enemies: []
-      BetEnemies: []
-      NPC: 
+      connections: 0000000001000000
   - RoomData:
     - RoomType: 2
       Enemies: []
       BetEnemies: []
       NPC: 
+      connections: 00000000
     - RoomType: 2
       Enemies: []
       BetEnemies: []
       NPC: 
+      connections: 01000000
   - RoomData:
     - RoomType: 0
       Enemies:
@@ -221,6 +228,7 @@ MonoBehaviour:
       - enemyID: Boss
         diceResult: 6
       NPC: 
+      connections: 00000000
     - RoomType: 0
       Enemies:
       - enemyID: Boss
@@ -229,8 +237,10 @@ MonoBehaviour:
       - enemyID: Boss
         diceResult: 6
       NPC: 
+      connections: 00000000
   - RoomData:
     - RoomType: 5
       Enemies: []
       BetEnemies: []
       NPC: 
+      connections: 

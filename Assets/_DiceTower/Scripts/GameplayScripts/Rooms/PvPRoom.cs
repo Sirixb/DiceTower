@@ -5,9 +5,9 @@ namespace _DiceTower.Scripts.GameplayScripts
 {
     public class PvPRoom : DiceRoomController
     {
-        public override void SetRoom(RoomData roomData, CharacterData characterData)
+        public override void SetRoom(RoomData roomData, CharacterData characterData, int roomIndex)
         {
-            throw new System.NotImplementedException();
+            Victory();
         }
 
         public override void AcceptBet(bool isAccepted)

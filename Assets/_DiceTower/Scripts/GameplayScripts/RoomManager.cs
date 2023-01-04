@@ -60,7 +60,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             betController.UnBindOnAcceptAction(OnBetAccepted);
         }
 
-        public void InitializeRoom(RoomData roomData)
+        public void InitializeRoom(RoomData roomData, int floor, int roomIndex)
         {
             if (_currentRoom != null)
             {
@@ -71,7 +71,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             _currentRoom = rooms[(int)roomData.RoomType];
             SetRoomBindings();
             uiHandler.ShowView("Combat");
-            _currentRoom.SetRoom(roomData, characterData);
+            _currentRoom.SetRoom(roomData, characterData, roomIndex);
             diceRoller.ReleaseDices();
             combatUI.ActiveRollDices(false);
         }
@@ -107,10 +107,6 @@ namespace _DiceTower.Scripts.GameplayScripts
             return true;
         }
 
-       
-
-       
-        
 
         //TODO CHECK IF WE HAVE TO ROLL INDIVIDUAL OR ALL DICES AND THIS IS SERVER SIDE
         public void Battle()
@@ -118,15 +114,15 @@ namespace _DiceTower.Scripts.GameplayScripts
             _currentRoom.Calculate(diceRoller.GetDicesValues());
         }
 
-        private void NextLevel()
+        private void NextLevel(int roomBeated)
         {
-            mapManager.NextLevel();
+            mapManager.NextLevel(roomBeated);
         }
 
-        private void OnRoomBeated()
+        private void OnRoomBeated(int roomBeated)
         {
             uiHandler.ShowView("Rewards");
-            mapManager.NextLevel();
+            mapManager.NextLevel(roomBeated);
         }
 
         private void OnDefeated()

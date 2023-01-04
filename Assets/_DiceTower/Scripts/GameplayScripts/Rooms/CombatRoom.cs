@@ -30,10 +30,11 @@ namespace _DiceTower.Scripts.GameplayScripts
             _enemies = new List<EnemyController>();
         }
 
-        public override void SetRoom(RoomData roomData, CharacterData characterData)
+        public override void SetRoom(RoomData roomData, CharacterData characterData, int roomIndex)
         {
             _roomData = roomData;
             _characterData = characterData;
+            _roomIndex = roomIndex;
             _currentDiceValues = new List<int>();
             diceEnemySelectionUI.Set(_roomData.Enemies, Array.Empty<int>());
             diceEnemySelectionUI.OnCardOderChanged -= ChangeDiceOrder;
@@ -68,11 +69,12 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         private IEnumerator CalculateAndKillEnemies(List<int> ints)
         {
-            int health = _characterData.health;
+            //TODO THIS IS SERVER SIDE
+            int health = _characterData.stats.health;
             int gold = 0;
             Debug.Log($"Values Length {ints.Count}");
             Debug.Log($"Dices Length {ints.Count}");
-            for (int i = 0; i < ints.Count; i++)
+            for (int i = 0; i < _enemies.Count; i++)
             {
                 int difference = ints[i] - _enemies[i].GetEnemyData().diceResult;
                 if (difference >= 0)
@@ -159,8 +161,8 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             //TODO REMOVE THIS, THIS IS JUST FOR LOCAL TESTING PURPOSES
             if (_currentDiceValues.Count > 0) return;
-
-            for (int i = 0; i < GetEnemiesAmount(); i++)
+            int extraDices = _characterData.stats.speed / 10;
+            for (int i = 0; i < GetEnemiesAmount() + extraDices; i++)
             {
                 int value = 1;
                 value = UnityEngine.Random.Range(1, 7);
