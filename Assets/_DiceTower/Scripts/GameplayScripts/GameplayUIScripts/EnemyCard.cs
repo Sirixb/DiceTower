@@ -15,12 +15,12 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         private int cardIndex;
         public event Action<int> OnEnemyCardSelected;
 
-        public void SetEnemyCard(int index, EnemyData enemyData)
+        public void SetEnemyCard(int index, EnemyData enemyData,bool isShowingValue)
         {
             cardIndex = index;
             this._enemyData = enemyData;
             enemyName.text = enemyData.enemyID;
-            ShowEnemyValue(false);
+            ShowEnemyValue(isShowingValue);
 
             //enemyImage = AssetsManager.Instance.LoadSprite(enemyData.enemyID,"EnemySprites");
         }

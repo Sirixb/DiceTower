@@ -6730,7 +6730,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1105560589}
-  m_RootOrder: 0
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &669653586
 GameObject:
@@ -13764,8 +13764,8 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 649569853}
   - {fileID: 1804503476}
+  - {fileID: 649569853}
   - {fileID: 1051825238}
   m_Father: {fileID: 0}
   m_RootOrder: 3
@@ -13782,25 +13782,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1df00ce44ff195545802950257a4059a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  rooms:
-  - {fileID: 1353319758}
-  - {fileID: 2043054307}
-  - {fileID: 387578517}
-  - {fileID: 1642473544}
-  - {fileID: 936789486}
   mapManager: {fileID: 649569851}
   uiHandler: {fileID: 1917213570}
   betController: {fileID: 1051825239}
   combatUI: {fileID: 190609129}
   diceRoller: {fileID: 563235218}
-  characterData:
-    stats:
-      health: 4
-      armor: 10
-      speed: 10
-      luck: 10
-      damage: 10
-      intuition: 10
+  playerData:
+    characterData:
+      stats:
+        health: 4
+        armor: 1
+        speed: 10
+        luck: 10
+        damage: 1
+        intuition: 50
+    equippedDices:
+    - Classic
+    - Safe
+    - Safe2
+    - BigRisk
+    equipments: []
 --- !u!1 &1116074460
 GameObject:
   m_ObjectHideFlags: 0
@@ -15799,12 +15800,12 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 0
-  m_Spacing: 0
-  m_ChildForceExpandWidth: 1
+  m_Spacing: 20
+  m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 1
-  m_ChildControlWidth: 1
+  m_ChildControlWidth: 0
   m_ChildControlHeight: 1
-  m_ChildScaleWidth: 0
+  m_ChildScaleWidth: 1
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
 --- !u!1 &1241680547
@@ -18210,6 +18211,76 @@ MonoBehaviour:
   diceEnemySelectionUI: {fileID: 190609130}
   combatUI: {fileID: 190609129}
   diceRoller: {fileID: 563235218}
+--- !u!1 &1383292442
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1383292444}
+  - component: {fileID: 1383292443}
+  m_Layer: 0
+  m_Name: DataBaseManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1383292443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383292442}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0261dc61941753b469cedb009d5863df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  diceDB:
+    dices:
+    - id: Classic
+      values: 010000000200000003000000040000000500000006000000
+      specialEffect: []
+    - id: Odd
+      values: 010000000100000003000000030000000500000005000000
+      specialEffect: []
+    - id: Safe
+      values: 020000000200000002000000040000000400000004000000
+      specialEffect: []
+    - id: Safe2
+      values: 010000000300000003000000030000000500000006000000
+      specialEffect: []
+    - id: Safe3
+      values: 000000000000000003000000030000000600000007000000
+      specialEffect: []
+    - id: Odd2
+      values: ffffffff0300000003000000050000000500000007000000
+      specialEffect: []
+    - id: BigRisk
+      values: 00000000000000000100000001000000010000000f000000
+      specialEffect: []
+    - id: BigRisk2
+      values: fefffffffeffffff06000000060000000600000006000000
+      specialEffect: []
+--- !u!4 &1383292444
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1383292442}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 257.51254, y: 1838.4972, z: -3.8196454}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 14
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1401613509
 GameObject:
   m_ObjectHideFlags: 0
@@ -20915,12 +20986,12 @@ MonoBehaviour:
     m_Top: 0
     m_Bottom: 0
   m_ChildAlignment: 0
-  m_Spacing: 0
-  m_ChildForceExpandWidth: 1
+  m_Spacing: 20
+  m_ChildForceExpandWidth: 0
   m_ChildForceExpandHeight: 1
-  m_ChildControlWidth: 1
+  m_ChildControlWidth: 0
   m_ChildControlHeight: 1
-  m_ChildScaleWidth: 0
+  m_ChildScaleWidth: 1
   m_ChildScaleHeight: 0
   m_ReverseArrangement: 0
 --- !u!1 &1804503474
@@ -20957,7 +21028,7 @@ Transform:
   - {fileID: 936789485}
   - {fileID: 1642473543}
   m_Father: {fileID: 1105560589}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1837410056
 GameObject:

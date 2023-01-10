@@ -1,28 +1,30 @@
+using System;
 using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.GameplayScripts.Dices;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
+using _DiceTower.Scripts.GameplayScripts.Rooms;
 using Timba.Patterns;
 using UnityEngine;
 
 namespace _DiceTower.Scripts.GameplayScripts
 {
-    public class RoomManager : MonoBehaviour, IService
+    public class GameplayManager : MonoBehaviour, IService
     {
-        [SerializeField] private List<DiceRoomController> rooms;
+        private Dictionary<RoomType, DiceRoomController> rooms;
         private DiceRoomController _currentRoom;
         [SerializeField] private MapManager mapManager;
         [SerializeField] private GameplayUIHandler uiHandler;
         [SerializeField] private BetController betController;
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
-        [SerializeField] private CharacterData characterData;
+        [SerializeField] private PlayerData playerData;
 
         void Start()
         {
             //Invoke(nameof(InitializeRoom), 1);
             betController = ServiceLocator.Instance.GetService<BetController>();
-            mapManager.InitializeMap();
+            mapManager.InitializeMap(UserManager.Instance.GetSelectedTower());
             mapManager.OnLevelSelected += InitializeRoom;
             SetBindings();
         }
@@ -68,12 +70,61 @@ namespace _DiceTower.Scripts.GameplayScripts
             }
 
             if (roomData == null) return;
-            _currentRoom = rooms[(int)roomData.RoomType];
+            _currentRoom = GetRoom(roomData.RoomType);
             SetRoomBindings();
             uiHandler.ShowView("Combat");
-            _currentRoom.SetRoom(roomData, characterData, roomIndex);
+            _currentRoom.SetRoom(roomData, playerData, roomIndex);
             diceRoller.ReleaseDices();
             combatUI.ActiveRollDices(false);
+        }
+
+        private DiceRoomController GetRoom(RoomType roomType)
+        {
+            if (rooms == null)
+            {
+                rooms = new Dictionary<RoomType, DiceRoomController>();
+            }
+
+            if (rooms.ContainsKey(roomType))
+            {
+                return rooms[roomType];
+            }
+            else
+            {
+                DiceRoomController room = null;
+                switch (roomType)
+                {
+                    case RoomType.Combat:
+                        room = GetComponentInChildren<CombatRoom>();
+                        break;
+                    case RoomType.NPC:
+                        room = GetComponentInChildren<NPCRoom>();
+                        break;
+                    case RoomType.Trap:
+                        room = GetComponentInChildren<TrapRoom>();
+                        break;
+                    case RoomType.Treasure:
+                        room = GetComponentInChildren<TreasureRoom>();
+                        break;
+                    case RoomType.Pvp:
+                        room = GetComponentInChildren<PvPRoom>();
+                        break;
+                    case RoomType.Boss:
+                        room = GetComponentInChildren<CombatRoom>();
+                        break;
+                }
+
+                if (room != null)
+                {
+                    rooms.Add(roomType, room);
+                }
+                else
+                {
+                    Debug.LogError("ROOM TYPE NOT FOUND IN ROOMS");
+                }
+
+                return room;
+            }
         }
 
         private void SetRoomBindings()

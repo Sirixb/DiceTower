@@ -8,7 +8,7 @@ public enum RoomType
     NPC,
     Trap,
     Treasure,
-    Pvp, 
+    Pvp,
     Boss
 }
 
@@ -19,4 +19,10 @@ public enum NPC
     Beggar,
     Assassin,
     Nerd
+}
+
+public enum EnemyType
+{
+    Normal,
+    Special
 }

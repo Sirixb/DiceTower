@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Sirenix.OdinInspector;
 using UnityEngine.Serialization;
 
 namespace _DiceTower.Scripts.DataClasses
@@ -21,7 +22,21 @@ namespace _DiceTower.Scripts.DataClasses
     }
 
     [Serializable]
+    public class PlayerData
+    {
+        public CharacterData characterData;
+        public List<string> equippedDices;
+        public List<Equipment> equipments;
+    }
+
+    [Serializable]
     public class CharacterData
+    {
+        public Stats stats;
+    }
+
+    [Serializable]
+    public class Equipment
     {
         public Stats stats;
     }
@@ -29,11 +44,12 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public class EnemyData
     {
+        public EnemyType enemyType;
         public string enemyID;
         public int diceResult;
         public Stats stats;
     }
-    
+
     [Serializable]
     public class Stats
     {
@@ -43,5 +59,19 @@ namespace _DiceTower.Scripts.DataClasses
         public int luck;
         public int damage;
         public int intuition;
+    }
+
+    [Serializable]
+    public class DiceDB
+    {
+        public Dice[] dices;
+    }
+
+    [Serializable]
+    public struct Dice
+    {
+        public string id;
+        public int[] values;
+        public string[] specialEffect;
     }
 }

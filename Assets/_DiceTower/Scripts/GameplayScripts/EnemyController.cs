@@ -8,7 +8,6 @@ using UnityEngine.Pool;
 public class EnemyController : MonoBehaviour, IPoolObject
 {
     private EnemyData _enemyData;
-
     private IObjectPool<GameObject> _myPool;
     IObjectPool<GameObject> IPoolObject.MyPool => _myPool;
 

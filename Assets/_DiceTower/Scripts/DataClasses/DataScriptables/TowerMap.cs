@@ -7,6 +7,7 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
     [CreateAssetMenu(fileName = "TowerMap", menuName = "DiceTowerScriptables/TowerMap", order = 1)]
     public class TowerMap : ScriptableObject
     {
+        public string id;
         public List<TowerLayer> layers;
 
 #if UNITY_EDITOR

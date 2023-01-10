@@ -25,13 +25,13 @@ public class DiceEnemySelectionUI : MonoBehaviour
         _enemyCards = new List<EnemyCard>();
     }
 
-    public void Set(EnemyData[] enemyData, int[] diceResults)
+    public void Set(EnemyData[] enemyData, int[] diceResults, int intuition)
     {
-        ShowEnemies(enemyData);
+        ShowEnemies(enemyData, intuition);
         ShowDices(diceResults);
     }
 
-    public void ShowEnemies(EnemyData[] enemyData)
+    public void ShowEnemies(EnemyData[] enemyData, int intuition)
     {
         for (int i = 0; i < enemyData.Length || i < _enemyCards.Count; i++)
         {
@@ -43,7 +43,8 @@ public class DiceEnemySelectionUI : MonoBehaviour
             if (i < enemyData.Length)
             {
                 _enemyCards[i].gameObject.SetActive(true);
-                _enemyCards[i].SetEnemyCard(i, enemyData[i]);
+                bool isShowingValue = ((float)intuition / 100) > ((float)i / enemyData.Length);
+                _enemyCards[i].SetEnemyCard(i, enemyData[i], isShowingValue);
                 _enemyCards[i].OnEnemyCardSelected -= SelectCard;
                 _enemyCards[i].OnEnemyCardSelected += SelectCard;
             }
@@ -90,7 +91,7 @@ public class DiceEnemySelectionUI : MonoBehaviour
             if (i < diceResults.Length)
             {
                 _diceCards[i].gameObject.SetActive(true);
-                _diceCards[i].Set(i, diceResults[i]);
+                _diceCards[i].Set(i, diceResults[i], Color.blue);
                 _diceCards[i].OnDiceSelected -= SelectCard;
                 _diceCards[i].OnDiceSelected += SelectCard;
             }
@@ -99,5 +100,15 @@ public class DiceEnemySelectionUI : MonoBehaviour
                 _diceCards[i].gameObject.SetActive(false);
             }
         }
+    }
+
+    public void AnimateDiceCard(int diceIndex, int result, bool isCritic)
+    {
+        if (isCritic)
+        {
+            _diceCards[diceIndex].Set(diceIndex, result, Color.red);
+        }
+
+        StartCoroutine(_diceCards[diceIndex].ShowAnimation());
     }
 }

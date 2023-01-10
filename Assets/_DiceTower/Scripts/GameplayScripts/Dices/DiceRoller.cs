@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.Utilities;
 using Timba.Patterns;
 using UnityEngine;
@@ -28,7 +29,10 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         {
             RollUpdate();
         }
-
+        public void SetDiceFaces(List<Dice> diceList)
+        {
+            
+        }
         public void SetDices(List<int> values)
         {
             ReleaseDices();
@@ -40,7 +44,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
                     .GetComponent<DeterministicDiceTimba>();
                 dicesList.Add(deterministicDice);
                 dicesList[i].deterministicRoll = true;
-                dicesList[i].diceRollDeterministic = values[i];
+                dicesList[i].diceRollDeterministic = values[i]+1;
 
                 if (dicesList[i] != null)
                 {
@@ -700,5 +704,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         }
 
         #endregion
+
+        
     }
 }

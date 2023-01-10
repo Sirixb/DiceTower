@@ -8,14 +8,14 @@ namespace _DiceTower.Scripts.GameplayScripts
     public abstract class DiceRoomController : MonoBehaviour
     {
         protected RoomData _roomData;
-        protected CharacterData _characterData;
+        protected PlayerData _playerData;
         protected int _roomIndex;
         public event Action OnShowBet;
         public event Action<int> OnVictory;
         public event Action OnDefeated;
 
 
-        public abstract void SetRoom(RoomData roomData, CharacterData characterData, int roomIndex);
+        public abstract void SetRoom(RoomData roomData, PlayerData playerData, int roomIndex);
 
         public abstract void AcceptBet(bool isAccepted);
 

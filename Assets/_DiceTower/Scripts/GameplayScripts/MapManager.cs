@@ -21,9 +21,9 @@ namespace _DiceTower.Scripts.GameplayScripts
         private int _currentFloor;
         private int _previousRoom;
 
-        public void InitializeMap()
+        public void InitializeMap(int selectedTower)
         {
-            mapUI.CreateMap(towerMaps[0], _currentFloor, _previousRoom);
+            mapUI.CreateMap(towerMaps[selectedTower], _currentFloor, _previousRoom);
             mapUI.OnLevelSelected += SelectLevel;
         }
 

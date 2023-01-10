@@ -5,7 +5,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 {
     public class TrapRoom : DiceRoomController
     {
-        public override void SetRoom(RoomData roomData, CharacterData characterData, int roomIndex)
+        public override void SetRoom(RoomData roomData, PlayerData playerData, int roomIndex)
         {
             Victory();
         }

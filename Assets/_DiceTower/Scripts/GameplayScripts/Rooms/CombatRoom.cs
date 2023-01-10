@@ -7,6 +7,7 @@ using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using _DiceTower.Scripts.Utilities;
 using Timba.Patterns;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace _DiceTower.Scripts.GameplayScripts
 {
@@ -15,28 +16,29 @@ namespace _DiceTower.Scripts.GameplayScripts
         [SerializeField] private Transform[] positions;
         private List<EnemyController> _enemies;
         private PoolManager _poolManager;
+        private DataBaseManager _dataBase;
 
         [SerializeField] private ParticleSystem particleSystem;
-        private WaitForSeconds _waitForSeconds = new WaitForSeconds(1);
+        private readonly WaitForSeconds _waitForSeconds = new WaitForSeconds(1);
         [SerializeField] private DiceEnemySelectionUI diceEnemySelectionUI;
         private List<int> _currentDiceValues;
-
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
 
         private void Awake()
         {
             _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
+            _dataBase = ServiceLocator.Instance.GetService<DataBaseManager>();
             _enemies = new List<EnemyController>();
         }
 
-        public override void SetRoom(RoomData roomData, CharacterData characterData, int roomIndex)
+        public override void SetRoom(RoomData roomData, PlayerData playerData, int roomIndex)
         {
             _roomData = roomData;
-            _characterData = characterData;
+            _playerData = playerData;
             _roomIndex = roomIndex;
             _currentDiceValues = new List<int>();
-            diceEnemySelectionUI.Set(_roomData.Enemies, Array.Empty<int>());
+            diceEnemySelectionUI.Set(_roomData.Enemies, Array.Empty<int>(), _playerData.characterData.stats.intuition);
             diceEnemySelectionUI.OnCardOderChanged -= ChangeDiceOrder;
             diceEnemySelectionUI.OnCardOderChanged += ChangeDiceOrder;
             SpawnEnemies();
@@ -55,8 +57,8 @@ namespace _DiceTower.Scripts.GameplayScripts
                 enemyDatas.AddRange(_roomData.BetEnemies);
 
                 SpawnBetEnemies();
-                diceEnemySelectionUI.Set(enemyDatas.ToArray(), Array.Empty<int>());
-                diceEnemySelectionUI.Set(enemyDatas.ToArray(), Array.Empty<int>());
+                diceEnemySelectionUI.Set(enemyDatas.ToArray(), Array.Empty<int>(),
+                    _playerData.characterData.stats.intuition);
             }
         }
 
@@ -64,31 +66,58 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             if (ints.Count <= 0) return;
             diceEnemySelectionUI.ShowEnemyValues(true);
-            StartCoroutine(CalculateAndKillEnemies(ints));
+            StartCoroutine(CalculateAndKillEnemies(_currentDiceValues));
         }
 
-        private IEnumerator CalculateAndKillEnemies(List<int> ints)
+        private IEnumerator CalculateAndKillEnemies(List<int> diceValues)
         {
             //TODO THIS IS SERVER SIDE
-            int health = _characterData.stats.health;
+            int health = _playerData.characterData.stats.health;
             int gold = 0;
-            Debug.Log($"Values Length {ints.Count}");
-            Debug.Log($"Dices Length {ints.Count}");
+            Debug.Log($"Values Length {diceValues.Count}");
+            Debug.Log($"Dices Length {diceValues.Count}");
             for (int i = 0; i < _enemies.Count; i++)
             {
-                int difference = ints[i] - _enemies[i].GetEnemyData().diceResult;
+                //CRITICS SERVER SIDE
+                if (_playerData.characterData.stats.luck > Random.Range(0, 100))
+                {
+                    diceValues[i] *= 2;
+                    diceEnemySelectionUI.AnimateDiceCard(i, diceValues[i], true);
+                }
+                else
+                {
+                    diceEnemySelectionUI.AnimateDiceCard(i, diceValues[i], false);
+                }
+
+                int difference = diceValues[i] - _enemies[i].GetEnemyData().diceResult;
                 if (difference >= 0)
                 {
-                    KillEnemy(_enemies[i]);
+                    if (_enemies[i].GetEnemyData().enemyType == EnemyType.Special)
+                    {
+                        _enemies[i].GetEnemyData().stats.health -= difference;
+                        if (_enemies[i].GetEnemyData().stats.health <= 0)
+                        {
+                            KillEnemy(_enemies[i]);
+                        }
+                    }
+                    else
+                    {
+                        KillEnemy(_enemies[i]);
+                    }
+
+
                     yield return _waitForSeconds;
                     gold += difference;
                 }
                 else
                 {
-                    health += difference;
+                    difference += _playerData.characterData.stats.armor;
+                    if (difference < 0)
+                    {
+                        health += difference;
+                    }
                 }
             }
-
 
             if (health <= 0)
             {
@@ -161,16 +190,38 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             //TODO REMOVE THIS, THIS IS JUST FOR LOCAL TESTING PURPOSES
             if (_currentDiceValues.Count > 0) return;
-            int extraDices = _characterData.stats.speed / 10;
+            int extraDices = _playerData.characterData.stats.speed / 10;
+            List<int> currentDiceFaces = new List<int>();
             for (int i = 0; i < GetEnemiesAmount() + extraDices; i++)
             {
-                int value = 1;
-                value = UnityEngine.Random.Range(1, 7);
-                _currentDiceValues.Add(value);
+                int faceIndex = UnityEngine.Random.Range(0, 6);
+                currentDiceFaces.Add(faceIndex);
+
+
+                //This code gets the specific dice values of the different type of dices
+                Dice dice;
+                if (i < _playerData.equippedDices.Count)
+                {
+                    dice = _dataBase.GetDice(_playerData.equippedDices[i]);
+                }
+                else
+                {
+                    dice = _dataBase.GetDice("Classic");
+                }
+
+                _currentDiceValues.Add(dice.values[faceIndex]);
             }
 
-            diceRoller.SetDices(_currentDiceValues);
+            //diceRoller.SetDiceFaces(_playerData.equippedDices);
+            diceRoller.SetDices(currentDiceFaces);
             diceRoller.Roll();
+
+
+            for (int i = 0; i < _currentDiceValues.Count; i++)
+            {
+                _currentDiceValues[i] += _playerData.characterData.stats.damage;
+            }
+
             Invoke(nameof(ShowDiceValue), 2);
             //Invoke(nameof(Calculate), 4);
         }
