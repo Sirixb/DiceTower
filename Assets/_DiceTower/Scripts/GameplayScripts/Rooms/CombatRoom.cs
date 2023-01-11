@@ -37,6 +37,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             _roomData = roomData;
             _playerData = playerData;
             _roomIndex = roomIndex;
+            combatUI.SetCharacterHealth(_playerData.characterData.stats.health, _playerData.characterData.stats.health);
             _currentDiceValues = new List<int>();
             diceEnemySelectionUI.Set(_roomData.Enemies, Array.Empty<int>(), _playerData.characterData.stats.intuition);
             diceEnemySelectionUI.OnCardOderChanged -= ChangeDiceOrder;
@@ -90,6 +91,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                 }
 
                 int difference = diceValues[i] - _enemies[i].GetEnemyData().diceResult;
+                yield return _waitForSeconds;
                 if (difference >= 0)
                 {
                     if (_enemies[i].GetEnemyData().enemyType == EnemyType.Special)
@@ -104,9 +106,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                     {
                         KillEnemy(_enemies[i]);
                     }
-
-
-                    yield return _waitForSeconds;
+                    
                     gold += difference;
                 }
                 else
@@ -115,6 +115,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                     if (difference < 0)
                     {
                         health += difference;
+                        combatUI.SetCharacterHealth(health, _playerData.characterData.stats.health);
                     }
                 }
             }
