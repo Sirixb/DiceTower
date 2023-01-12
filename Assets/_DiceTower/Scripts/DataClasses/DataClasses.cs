@@ -6,13 +6,17 @@ using UnityEngine.Serialization;
 namespace _DiceTower.Scripts.DataClasses
 {
     [Serializable]
-    public class RoomData
+    public class RoomData : ICloneable
     {
         public RoomType RoomType;
         public EnemyData[] Enemies;
         public EnemyData[] BetEnemies;
         public string NPC;
         public List<int> connections;
+        public object Clone()
+        {
+            return (RoomData)MemberwiseClone();
+        }
     }
 
     [Serializable]
@@ -46,6 +50,7 @@ namespace _DiceTower.Scripts.DataClasses
     {
         public EnemyType enemyType;
         public string enemyID;
+        public int diceAmount;
         public int diceResult;
         public Stats stats;
     }

@@ -7,20 +7,16 @@ using UnityEngine.Pool;
 
 public class EnemyController : MonoBehaviour, IPoolObject
 {
-    private EnemyData _enemyData;
+    public EnemyData EnemyData { get; private set; }
     private IObjectPool<GameObject> _myPool;
     IObjectPool<GameObject> IPoolObject.MyPool => _myPool;
 
     // Start is called before the first frame update
     public void SetEnemy(EnemyData enemyData)
     {
-        _enemyData = enemyData;
+        EnemyData = enemyData;
     }
 
-    public EnemyData GetEnemyData()
-    {
-        return _enemyData;
-    }
 
     public void SetPool(IObjectPool<GameObject> pool)
     {

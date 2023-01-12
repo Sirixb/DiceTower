@@ -41,7 +41,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         private void SelectLevel(int layer, int level)
         {
-            OnLevelSelected?.Invoke(towerMaps[0].layers[layer].RoomData[level], layer, level);
+            OnLevelSelected?.Invoke((RoomData)towerMaps[0].layers[layer].RoomData[level].Clone(), layer, level);
         }
     }
 }

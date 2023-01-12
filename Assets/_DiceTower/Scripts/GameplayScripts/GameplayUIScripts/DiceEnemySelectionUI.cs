@@ -104,6 +104,7 @@ public class DiceEnemySelectionUI : MonoBehaviour
 
     public void AnimateDiceCard(int diceIndex, int result, bool isCritic)
     {
+        if (diceIndex >= _diceCards.Count) return;
         if (isCritic)
         {
             _diceCards[diceIndex].Set(diceIndex, result, Color.red);
