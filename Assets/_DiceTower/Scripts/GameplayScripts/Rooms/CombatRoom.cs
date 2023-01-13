@@ -67,105 +67,14 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             if (ints.Count <= 0) return;
             diceEnemySelectionUI.ShowEnemyValues(true);
-            if (_roomData.RoomType == RoomType.Boss)
-            {
-                StartCoroutine(CalculateAndKillBossEnemies(_currentDiceValues));
-            }
-            else
-            {
-                StartCoroutine(CalculateAndKillBossEnemies(_currentDiceValues));
-                //StartCoroutine(CalculateAndKillEnemies(_currentDiceValues));
-            }
+
+            StartCoroutine(CalculateAndKillEnemies(_currentDiceValues));
         }
 
-//THIS SHOULD BE SERVER SIDE HERE WE ONLY SHOW THE RESULTS
-        private IEnumerator CalculateAndKillEnemies(List<int> diceValues)
-        {
-            //TODO THIS IS SERVER SIDE
-            int health = _playerData.characterData.stats.health;
-            int gold = 0;
-            Debug.Log($"Values Length {diceValues.Count}");
-            Debug.Log($"Dices Length {diceValues.Count}");
-            int j = 0;
-            for (int i = 0; i < _enemies.Count; i++)
-            {
-                //CRITICS SERVER SIDE
-                if (_playerData.characterData.stats.luck > Random.Range(0, 100))
-                {
-                    diceValues[j] *= 2;
-                    diceEnemySelectionUI.AnimateDiceCard(j, diceValues[j], true);
-                }
-                else
-                {
-                    diceEnemySelectionUI.AnimateDiceCard(j, diceValues[j], false);
-                }
 
-                int difference = diceValues[j] - _enemies[i].EnemyData.diceResult;
-
-                if (difference >= 0)
-                {
-                    if (_enemies[i].EnemyData.enemyType == EnemyType.Special)
-                    {
-                        _enemies[i].EnemyData.stats.health -= difference;
-                        if (_enemies[i].EnemyData.stats.health <= 0)
-                        {
-                            KillEnemy(_enemies[i]);
-                            i--;
-                        }
-                    }
-                    else
-                    {
-                        KillEnemy(_enemies[i]);
-                        i--;
-                    }
-
-                    gold += difference;
-                }
-                else
-                {
-                    difference += _playerData.characterData.stats.armor;
-                    if (difference < 0)
-                    {
-                        health += difference;
-                        combatUI.SetCharacterHealth(health, _playerData.characterData.stats.health);
-                    }
-                }
-
-                j++;
-                yield return _waitForSeconds;
-            }
-
-            if (health <= 0)
-            {
-                Defeated();
-            }
-            else
-            {
-                if (_enemies.Count > 0)
-                {
-                    diceRoller.ReleaseDices();
-                    _currentDiceValues = new List<int>();
-                    diceEnemySelectionUI.ShowDices(_currentDiceValues.ToArray());
-                    List<EnemyData> enemyData = new List<EnemyData>();
-                    for (int i = 0; i < _enemies.Count; i++)
-                    {
-                        enemyData.Add(_enemies[i].EnemyData);
-                    }
-
-                    diceEnemySelectionUI.ShowEnemies(enemyData.ToArray(), _playerData.characterData.stats.intuition);
-                    combatUI.ActiveRollDices(true);
-                }
-                else
-                {
-                    Victory();
-                    //ReleaseAllEnemies();
-                }
-            }
-        }
-        
         //THIS SHOULD BE SERVER SIDE HERE WE ONLY SHOW THE RESULTS
 
-        private IEnumerator CalculateAndKillBossEnemies(List<int> diceValues)
+        private IEnumerator CalculateAndKillEnemies(List<int> diceValues)
         {
             //TODO THIS IS SERVER SIDE
             int health = _playerData.characterData.stats.health;
@@ -199,7 +108,8 @@ namespace _DiceTower.Scripts.GameplayScripts
                     if (difference >= 0)
                     {
                         gold += difference;
-                        _enemies[i].EnemyData.stats.health -= difference;
+                        _enemies[i].EnemyData.stats.health -= 1 + difference;
+                        diceEnemySelectionUI.UpdateEnemyCard(i, _enemies[i].EnemyData);
                         if (_enemies[i].EnemyData.stats.health <= 0)
                         {
                             KillEnemy(_enemies[i]);
@@ -258,7 +168,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                 enemyData.Add(_enemies[i].EnemyData);
             }
 
-            diceEnemySelectionUI.ShowEnemies(enemyData.ToArray(), _playerData.characterData.stats.intuition);
+            diceEnemySelectionUI.ShowEnemies(enemyData, _playerData.characterData.stats.intuition);
             combatUI.ActiveRollDices(true);
         }
 

@@ -29,7 +29,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         public RoomData GetRoomData(int towerIndex, int layerIndex, int roomIndex)
         {
-            return towerMaps[towerIndex].layers[layerIndex].RoomData[roomIndex];
+            return (RoomData)towerMaps[towerIndex].layers[layerIndex].RoomData[roomIndex].Clone();
         }
 
         public void NextLevel(int previousRoom)
