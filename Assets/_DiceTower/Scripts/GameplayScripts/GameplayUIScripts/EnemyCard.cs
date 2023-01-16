@@ -53,7 +53,23 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
 
         public void ShowEnemyValue(bool isShowing)
         {
-            diceValue.text = isShowing ? _enemyData.diceResult.ToString() : "?";
+            if (isShowing)
+            {
+                string result = "";
+                for (int i = 0; i < _enemyData.dices.Count - 1; i++)
+                {
+                    result += $"{_enemyData.diceResults[i]} ";
+                }
+
+                result += _enemyData.diceResults[^1];
+
+
+                diceValue.text = result;
+            }
+            else
+            {
+                diceValue.text = "?";
+            }
         }
 
         public void SelectCard()

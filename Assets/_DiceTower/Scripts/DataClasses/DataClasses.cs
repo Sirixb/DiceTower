@@ -13,6 +13,7 @@ namespace _DiceTower.Scripts.DataClasses
         public EnemyData[] BetEnemies;
         public string NPC;
         public List<int> connections;
+
         public object Clone()
         {
             return (RoomData)MemberwiseClone();
@@ -50,8 +51,8 @@ namespace _DiceTower.Scripts.DataClasses
     {
         public EnemyType enemyType;
         public string enemyID;
-        public int diceAmount;
-        public int diceResult;
+        public List<DiceEnum> dices;
+        public List<int> diceResults;
         public Stats stats;
     }
 

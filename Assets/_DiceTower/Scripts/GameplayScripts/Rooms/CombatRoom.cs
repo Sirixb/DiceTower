@@ -37,6 +37,10 @@ namespace _DiceTower.Scripts.GameplayScripts
             _roomData = roomData;
             _playerData = playerData;
             _roomIndex = roomIndex;
+            //THIS SHOULD BE SERVER SIDE
+            ThrowEnemyDices(roomData.Enemies);
+            ThrowEnemyDices(roomData.BetEnemies);
+
             combatUI.SetCharacterHealth(_playerData.characterData.stats.health, _playerData.characterData.stats.health);
             _currentDiceValues = new List<int>();
             diceEnemySelectionUI.Set(_roomData.Enemies, Array.Empty<int>(), _playerData.characterData.stats.intuition);
@@ -84,7 +88,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             int j = 0;
             for (int i = 0; i < _enemies.Count; i++)
             {
-                int diceAmount = _enemies[i].EnemyData.diceAmount;
+                int diceAmount = _enemies[i].EnemyData.dices.Count;
                 if (diceAmount <= 0)
                 {
                     diceAmount = 1;
@@ -103,7 +107,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                         diceEnemySelectionUI.AnimateDiceCard(j, diceValues[j], false);
                     }
 
-                    int difference = diceValues[j] - _enemies[i].EnemyData.diceResult;
+                    int difference = diceValues[j] - _enemies[i].EnemyData.diceResults[k];
 
                     if (difference >= 0)
                     {
@@ -122,6 +126,11 @@ namespace _DiceTower.Scripts.GameplayScripts
                     else
                     {
                         difference += _playerData.characterData.stats.armor;
+                        if (difference >= 0) //it verifies that we don't heal the player with the armor
+                        {
+                            difference = 0;
+                        }
+
                         if (difference < 0)
                         {
                             health += difference;
@@ -200,6 +209,24 @@ namespace _DiceTower.Scripts.GameplayScripts
             }
         }
 
+        private void ThrowEnemyDices(EnemyData[] enemyData)
+        {
+            for (int i = 0; i < enemyData.Length; i++)
+            {
+                if (enemyData[i].dices == null || enemyData[i].dices.Count == 0)
+                {
+                    enemyData[i].dices = new List<DiceEnum>() { DiceEnum.EnemyBasic };
+                }
+
+                enemyData[i].diceResults = new List<int>();
+                for (int j = 0; j < enemyData[i].dices.Count; j++)
+                {
+                    Dice dice = _dataBase.GetDice(enemyData[i].dices[j].ToString());
+                    enemyData[i].diceResults.Add(dice.values[Random.Range(0, dice.values.Length)]);
+                }
+            }
+        }
+
         public void SpawnBetEnemies()
         {
             if (_enemies.Count < _roomData.Enemies.Length + _roomData.BetEnemies.Length)
@@ -241,7 +268,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             {
                 for (int j = 0;
                      i < _enemies.Count &&
-                     j < _enemies[i].EnemyData.diceAmount || j < 1;
+                     j < _enemies[i].EnemyData.dices.Count || j < 1;
                      j++) //Make sure that there is at least 1 dice per enemy
                 {
                     int faceIndex = UnityEngine.Random.Range(0, 6);

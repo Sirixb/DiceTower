@@ -62,7 +62,7 @@ public class DiceEnemySelectionUI : MonoBehaviour
         if (intuition >= 2)
         {
             EnemyData minEnemy = FindMinEnemy(newEnemyDataList);
-            newEnemyDataList.Remove(minEnemy);
+
             int minEnemyIndex = enemyData.IndexOf(minEnemy);
             if (minEnemyIndex >= 0)
             {
@@ -72,25 +72,28 @@ public class DiceEnemySelectionUI : MonoBehaviour
 
         if (intuition >= 4)
         {
-            EnemyData maxEnemy = FindMaxEnemy(newEnemyDataList);
-            int maxEnemyIndex = enemyData.IndexOf(maxEnemy);
-            if (maxEnemyIndex >= 0)
+            if (newEnemyDataList.Count >= 1)
             {
-                _enemyCards[maxEnemyIndex].SetDangerColor(Color.red);
+                EnemyData maxEnemy = FindMaxEnemy(newEnemyDataList);
+                int maxEnemyIndex = enemyData.IndexOf(maxEnemy);
+                if (maxEnemyIndex >= 0)
+                {
+                    _enemyCards[maxEnemyIndex].SetDangerColor(Color.red);
+                }
             }
         }
     }
 
     private EnemyData FindMaxEnemy(List<EnemyData> enemyData)
     {
-        var max = enemyData.Max((x) => x.diceResult);
-        return enemyData.LastOrDefault(x => x.diceResult == max);
+        var max = enemyData.Max((x) => x.diceResults.Max());
+        return enemyData.LastOrDefault(x => x.diceResults.Max() == max);
     }
 
     private EnemyData FindMinEnemy(List<EnemyData> enemyData)
     {
-        var min = enemyData.Min((x) => x.diceResult);
-        return enemyData.FirstOrDefault(x => x.diceResult == min);
+        var min = enemyData.Min((x) => x.diceResults.Min());
+        return enemyData.FirstOrDefault(x => x.diceResults.Min() == min);
     }
 
     public void ShowEnemyValues(bool isShowing)
