@@ -8,6 +8,7 @@ public class UserManager : SingletonMonoBehaviour<UserManager>
 {
     private int _selectedTower;
 
+
     private void Awake()
     {
         DontDestroyOnLoad(this.gameObject);

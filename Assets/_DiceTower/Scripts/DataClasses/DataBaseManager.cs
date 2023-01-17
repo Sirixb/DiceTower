@@ -11,6 +11,11 @@ namespace _DiceTower.Scripts.DataClasses
     {
         [SerializeField] private DiceDB diceDB;
 
+        public Dice[] GetAllDices()
+        {
+            return diceDB.dices;
+        }
+
         public Dice GetDice(string id)
         {
             return diceDB.dices.FirstOrDefault((x) => x.id == id);

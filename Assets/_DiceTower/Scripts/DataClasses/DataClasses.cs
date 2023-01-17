@@ -47,17 +47,21 @@ namespace _DiceTower.Scripts.DataClasses
     }
 
     [Serializable]
-    public class EnemyData
+    public class EnemyData: ICloneable
     {
         public EnemyType enemyType;
         public string enemyID;
         public List<DiceEnum> dices;
         public List<int> diceResults;
         public Stats stats;
+        public object Clone()
+        {
+            return MemberwiseClone();
+        }
     }
 
     [Serializable]
-    public class Stats
+    public class Stats: ICloneable
     {
         public int health;
         public int armor;
@@ -65,6 +69,10 @@ namespace _DiceTower.Scripts.DataClasses
         public int luck;
         public int damage;
         public int intuition;
+        public object Clone()
+        {
+            return MemberwiseClone();
+        }
     }
 
     [Serializable]
@@ -80,4 +88,5 @@ namespace _DiceTower.Scripts.DataClasses
         public int[] values;
         public string[] specialEffect;
     }
+    
 }

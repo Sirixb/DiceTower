@@ -71,7 +71,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             if (ints.Count <= 0) return;
             diceEnemySelectionUI.ShowEnemyValues(true);
-
+//TODO CALCULATE MUST BE RAN BY SERVER
             StartCoroutine(CalculateAndKillEnemies(_currentDiceValues));
         }
 
@@ -88,7 +88,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             int j = 0;
             for (int i = 0; i < _enemies.Count; i++)
             {
-                int diceAmount = _enemies[i].EnemyData.dices.Count;
+                int diceAmount = _enemies[i].CurrentEnemyData.dices.Count;
                 if (diceAmount <= 0)
                 {
                     diceAmount = 1;
@@ -107,14 +107,14 @@ namespace _DiceTower.Scripts.GameplayScripts
                         diceEnemySelectionUI.AnimateDiceCard(j, diceValues[j], false);
                     }
 
-                    int difference = diceValues[j] - _enemies[i].EnemyData.diceResults[k];
+                    int difference = diceValues[j] - _enemies[i].CurrentEnemyData.diceResults[k];
 
                     if (difference >= 0)
                     {
                         gold += difference;
-                        _enemies[i].EnemyData.stats.health -= 1 + difference;
-                        diceEnemySelectionUI.UpdateEnemyCard(i, _enemies[i].EnemyData);
-                        if (_enemies[i].EnemyData.stats.health <= 0)
+                        _enemies[i].CurrentEnemyData.stats.health -= 1 + difference;
+                        diceEnemySelectionUI.UpdateEnemyCard(i, _enemies[i].CurrentEnemyData);
+                        if (_enemies[i].CurrentEnemyData.stats.health <= 0)
                         {
                             KillEnemy(_enemies[i]);
                             i--;
@@ -174,7 +174,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             List<EnemyData> enemyData = new List<EnemyData>();
             for (int i = 0; i < _enemies.Count; i++)
             {
-                enemyData.Add(_enemies[i].EnemyData);
+                enemyData.Add(_enemies[i].CurrentEnemyData);
             }
 
             diceEnemySelectionUI.ShowEnemies(enemyData, _playerData.characterData.stats.intuition);
@@ -268,7 +268,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             {
                 for (int j = 0;
                      i < _enemies.Count &&
-                     j < _enemies[i].EnemyData.dices.Count || j < 1;
+                     j < _enemies[i].CurrentEnemyData.dices.Count || j < 1;
                      j++) //Make sure that there is at least 1 dice per enemy
                 {
                     int faceIndex = UnityEngine.Random.Range(0, 6);

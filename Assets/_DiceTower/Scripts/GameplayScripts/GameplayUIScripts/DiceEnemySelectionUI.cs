@@ -34,6 +34,13 @@ public class DiceEnemySelectionUI : MonoBehaviour
 
     public void ShowEnemies(List<EnemyData> enemyData, int intuition)
     {
+        if (enemyData.Count == 0)
+        {
+            Debug.LogError("No Enemies");
+            return;
+        }
+
+
         for (int i = 0; i < enemyData.Count || i < _enemyCards.Count; i++)
         {
             if (i >= _enemyCards.Count)

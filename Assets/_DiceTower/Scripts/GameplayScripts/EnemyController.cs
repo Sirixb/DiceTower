@@ -7,14 +7,16 @@ namespace _DiceTower.Scripts.GameplayScripts
 {
     public class EnemyController : MonoBehaviour, IPoolObject
     {
-        public EnemyData EnemyData { get; private set; }
+        public EnemyData CurrentEnemyData { get; private set; }
         private IObjectPool<GameObject> _myPool;
         IObjectPool<GameObject> IPoolObject.MyPool => _myPool;
 
         // Start is called before the first frame update
         public void SetEnemy(EnemyData enemyData)
         {
-            EnemyData = enemyData;
+            CurrentEnemyData = new EnemyData();
+            CurrentEnemyData = (EnemyData)enemyData.Clone();
+            CurrentEnemyData.stats = (Stats)enemyData.stats.Clone();
         }
 
 
