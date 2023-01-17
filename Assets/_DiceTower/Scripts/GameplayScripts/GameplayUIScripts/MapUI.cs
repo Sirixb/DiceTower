@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.DataScriptables;
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,7 +36,8 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
                     _levels[^1].Add(Instantiate(levelPrefab, _layers[^1].transform));
 
                     bool hasConnection = IsThisRoomActive(map, currentLayer, previewsRoom, i, j);
-                    _levels[^1][^1].SetLevel(i, j, map.layers[i].RoomData[j], currentLayer, hasConnection);
+                    _levels[^1][^1].SetLevel(i, j, (RoomData)map.layers[i].RoomData[j].Clone(), currentLayer,
+                        hasConnection);
                     _levels[^1][^1].OnLevelSelected += SelectLevel;
                 }
             }

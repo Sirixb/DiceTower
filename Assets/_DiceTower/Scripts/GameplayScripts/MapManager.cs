@@ -29,7 +29,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         public RoomData GetRoomData(int towerIndex, int layerIndex, int roomIndex)
         {
-            return towerMaps[towerIndex].layers[layerIndex].RoomData[roomIndex];
+            return (RoomData)towerMaps[towerIndex].layers[layerIndex].RoomData[roomIndex].Clone();
         }
 
         public void NextLevel(int previousRoom)
@@ -41,7 +41,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         private void SelectLevel(int layer, int level)
         {
-            OnLevelSelected?.Invoke(towerMaps[0].layers[layer].RoomData[level], layer, level);
+            OnLevelSelected?.Invoke((RoomData)towerMaps[0].layers[layer].RoomData[level].Clone(), layer, level);
         }
     }
 }

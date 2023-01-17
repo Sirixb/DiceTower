@@ -6,6 +6,7 @@ using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using _DiceTower.Scripts.GameplayScripts.Rooms;
 using Timba.Patterns;
 using UnityEngine;
+using Random = System.Random;
 
 namespace _DiceTower.Scripts.GameplayScripts
 {
@@ -13,6 +14,7 @@ namespace _DiceTower.Scripts.GameplayScripts
     {
         private Dictionary<RoomType, DiceRoomController> rooms;
         private DiceRoomController _currentRoom;
+        private DataBaseManager _dataBaseManager;
         [SerializeField] private MapManager mapManager;
         [SerializeField] private GameplayUIHandler uiHandler;
         [SerializeField] private BetController betController;
@@ -24,33 +26,50 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             //Invoke(nameof(InitializeRoom), 1);
             betController = ServiceLocator.Instance.GetService<BetController>();
+            _dataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
             mapManager.InitializeMap(UserManager.Instance.GetSelectedTower());
             mapManager.OnLevelSelected += InitializeRoom;
             SetBindings();
         }
 
+#if UNITY_EDITOR
+        [SerializeField] private WeaponSelectionUI weaponSelectionUI;
+
         public void Update()
         {
             if (Input.GetKeyDown(KeyCode.Q))
             {
-                uiHandler.ShowView("Combat");
+                uiHandler.ShowView("WeaponSelection");
+                Dice[] diceArray = GetRandomWeapons(3);
+                weaponSelectionUI.OnWeaponSelected -= AddWeaponToPlayer;
+                weaponSelectionUI.OnWeaponSelected += AddWeaponToPlayer;
+                weaponSelectionUI.ShowWeaponCards(diceArray);
             }
 
             if (Input.GetKeyDown(KeyCode.W))
             {
-                uiHandler.ShowView("Bet");
-            }
-
-            if (Input.GetKeyDown(KeyCode.E))
-            {
-                uiHandler.ShowView("Map");
-            }
-
-            if (Input.GetKeyDown(KeyCode.R))
-            {
-                uiHandler.ShowView("Rewards");
+                uiHandler.ShowView("Combat");
             }
         }
+
+        private void AddWeaponToPlayer(Dice dice)
+        {
+            uiHandler.ShowView("Combat");
+            playerData.equippedDices.Add(dice.id);
+        }
+
+        private Dice[] GetRandomWeapons(int amount)
+        {
+            Dice[] diceArray = new Dice[amount];
+            Dice[] allDices = _dataBaseManager.GetAllDices();
+            for (int i = 0; i < amount; i++)
+            {
+                diceArray[i] = allDices[UnityEngine.Random.Range(0, allDices.Length)];
+            }
+
+            return diceArray;
+        }
+#endif
 
         private void SetBindings()
         {
