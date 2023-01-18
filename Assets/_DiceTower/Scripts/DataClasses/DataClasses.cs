@@ -64,11 +64,11 @@ namespace _DiceTower.Scripts.DataClasses
     public class Stats: ICloneable
     {
         public int health;
-        public int armor;
         public int speed;
         public int luck;
-        public int damage;
-        public int intuition;
+        // public int damage;
+        // public int intuition;
+        // public int armor;
         public object Clone()
         {
             return MemberwiseClone();

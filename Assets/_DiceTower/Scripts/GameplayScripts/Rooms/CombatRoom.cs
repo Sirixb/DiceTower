@@ -43,7 +43,8 @@ namespace _DiceTower.Scripts.GameplayScripts
 
             combatUI.SetCharacterHealth(_playerData.characterData.stats.health, _playerData.characterData.stats.health);
             _currentDiceValues = new List<int>();
-            diceEnemySelectionUI.Set(_roomData.Enemies, Array.Empty<int>(), _playerData.characterData.stats.intuition);
+            diceEnemySelectionUI.Set(_roomData.Enemies,
+                Array.Empty<int>()); //, _playerData.characterData.stats.intuition);
             diceEnemySelectionUI.OnCardOderChanged -= ChangeDiceOrder;
             diceEnemySelectionUI.OnCardOderChanged += ChangeDiceOrder;
             SpawnEnemies();
@@ -62,8 +63,8 @@ namespace _DiceTower.Scripts.GameplayScripts
                 enemyDatas.AddRange(_roomData.BetEnemies);
 
                 SpawnBetEnemies();
-                diceEnemySelectionUI.Set(enemyDatas.ToArray(), Array.Empty<int>(),
-                    _playerData.characterData.stats.intuition);
+                diceEnemySelectionUI.Set(enemyDatas.ToArray(),
+                    Array.Empty<int>()); //,_playerData.characterData.stats.intuition);
             }
         }
 
@@ -125,11 +126,11 @@ namespace _DiceTower.Scripts.GameplayScripts
                     }
                     else
                     {
-                        difference += _playerData.characterData.stats.armor;
-                        if (difference >= 0) //it verifies that we don't heal the player with the armor
-                        {
-                            difference = 0;
-                        }
+                        // difference += _playerData.characterData.stats.armor;
+                        // if (difference >= 0) //it verifies that we don't heal the player with the armor
+                        // {
+                        //     difference = 0;
+                        // }
 
                         if (difference < 0)
                         {
@@ -154,15 +155,14 @@ namespace _DiceTower.Scripts.GameplayScripts
 
             if (health > 0)
             {
-                if (_enemies.Count > 0)
-                {
-                    SetToReroll();
-                }
-                else
-                {
-                    Victory();
-                    //ReleaseAllEnemies();
-                }
+                // if (_enemies.Count > 0)
+                // {
+                //     SetToReroll();
+                // }
+                // else
+                // {
+                Victory();
+                //}
             }
         }
 
@@ -177,7 +177,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                 enemyData.Add(_enemies[i].CurrentEnemyData);
             }
 
-            diceEnemySelectionUI.ShowEnemies(enemyData, _playerData.characterData.stats.intuition);
+            diceEnemySelectionUI.ShowEnemies(enemyData); //, _playerData.characterData.stats.intuition);
             combatUI.ActiveRollDices(true);
         }
 
@@ -295,10 +295,10 @@ namespace _DiceTower.Scripts.GameplayScripts
             diceRoller.Roll();
 
 
-            for (int i = 0; i < _currentDiceValues.Count; i++)
-            {
-                _currentDiceValues[i] += _playerData.characterData.stats.damage;
-            }
+            // for (int i = 0; i < _currentDiceValues.Count; i++)
+            // {
+            //     _currentDiceValues[i] += _playerData.characterData.stats.damage;
+            // }
 
             Invoke(nameof(ShowDiceValue), 2);
             //Invoke(nameof(Calculate), 4);
