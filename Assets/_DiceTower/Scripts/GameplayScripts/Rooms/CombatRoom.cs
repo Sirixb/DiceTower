@@ -37,11 +37,12 @@ namespace _DiceTower.Scripts.GameplayScripts
             _roomData = roomData;
             _playerData = playerData;
             _roomIndex = roomIndex;
+            ReleaseAllEnemies();
             //THIS SHOULD BE SERVER SIDE
             ThrowEnemyDices(roomData.Enemies);
             ThrowEnemyDices(roomData.BetEnemies);
 
-            combatUI.SetCharacterHealth(_playerData.characterData.stats.health, _playerData.characterData.stats.health);
+            combatUI.SetCharacterHealth(_playerData.gold, _playerData.gold);
             _currentDiceValues = new List<int>();
             diceEnemySelectionUI.Set(_roomData.Enemies,
                 Array.Empty<int>()); //, _playerData.characterData.stats.intuition);
@@ -82,8 +83,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         private IEnumerator CalculateAndKillEnemies(List<int> diceValues)
         {
             //TODO THIS IS SERVER SIDE
-            int health = _playerData.characterData.stats.health;
-            int gold = 0;
+            //int gold = _playerData.gold;
             Debug.Log($"Values Length {diceValues.Count}");
             Debug.Log($"Dices Length {diceValues.Count}");
             int j = 0;
@@ -110,9 +110,15 @@ namespace _DiceTower.Scripts.GameplayScripts
 
                     int difference = diceValues[j] - _enemies[i].CurrentEnemyData.diceResults[k];
 
+                    _playerData.gold += difference;
+                    if (_playerData.gold < 0)
+                    {
+                        _playerData.gold = 0;
+                    }
+
+                    combatUI.SetCharacterHealth(_playerData.gold, _playerData.gold);
                     if (difference >= 0)
                     {
-                        gold += difference;
                         _enemies[i].CurrentEnemyData.stats.health -= 1 + difference;
                         diceEnemySelectionUI.UpdateEnemyCard(i, _enemies[i].CurrentEnemyData);
                         if (_enemies[i].CurrentEnemyData.stats.health <= 0)
@@ -124,36 +130,21 @@ namespace _DiceTower.Scripts.GameplayScripts
                             break;
                         }
                     }
-                    else
-                    {
-                        // difference += _playerData.characterData.stats.armor;
-                        // if (difference >= 0) //it verifies that we don't heal the player with the armor
-                        // {
-                        //     difference = 0;
-                        // }
-
-                        if (difference < 0)
-                        {
-                            health += difference;
-                            combatUI.SetCharacterHealth(health, _playerData.characterData.stats.health);
-                        }
-                    }
 
                     j++;
                     yield return _waitForSeconds;
-                    if (health <= 0)
+                    if (_playerData.gold <= 0)
                     {
                         Defeated();
                         //SET TO REROLL SHOULD BE CALL AFTER THE PLAYER PURCHASE A REROLL
-                        health = _playerData.characterData.stats.health;
-                        combatUI.SetCharacterHealth(health, _playerData.characterData.stats.health);
+                        combatUI.SetCharacterHealth(_playerData.gold, _playerData.gold);
                         SetToReroll();
                         break;
                     }
                 }
             }
 
-            if (health > 0)
+            if (_playerData.gold > 0)
             {
                 // if (_enemies.Count > 0)
                 // {

@@ -24105,11 +24105,12 @@ MonoBehaviour:
   combatUI: {fileID: 190609129}
   diceRoller: {fileID: 563235218}
   playerData:
+    gold: 4
     characterData:
       stats:
         health: 4
-        speed: 10
-        luck: 10
+        speed: 0
+        luck: 1
     equippedDices: []
     equipments: []
   weaponSelectionUI: {fileID: 182632339}
@@ -29010,7 +29011,10 @@ MonoBehaviour:
       values: 010000000100000001000000030000000300000003000000
       specialEffect: []
     - id: EnemyBasic
-      values: 010000000100000001000000030000000300000003000000
+      values: 030000000300000003000000030000000300000003000000
+      specialEffect: []
+    - id: OrcDice
+      values: 040000000400000004000000040000000400000004000000
       specialEffect: []
     - id: Boss1
       values: 050000000500000005000000060000000600000006000000
