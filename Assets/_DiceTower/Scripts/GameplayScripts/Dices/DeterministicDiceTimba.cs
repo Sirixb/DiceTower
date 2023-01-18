@@ -38,6 +38,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         void Start()
         {
             //Here you can add Torque and Force do a dice manually if you would like.
+            Given();
         }
 
         // Update is called once per frame
