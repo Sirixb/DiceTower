@@ -14,9 +14,7 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         [SerializeField] private Image enemyImage;
         [SerializeField] private Image dangerColor;
 
-        [SerializeField] private TMP_Text armor;
         [SerializeField] private TMP_Text speed;
-        [SerializeField] private TMP_Text intuition;
         [SerializeField] private TMP_Text health;
         [SerializeField] private Image healthBar;
         private int cardIndex;
@@ -35,9 +33,7 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         public void UpdateStats(EnemyData enemyData)
         {
             _enemyData = enemyData;
-            armor.text = enemyData.stats.armor.ToString();
             speed.text = enemyData.stats.speed.ToString();
-            intuition.text = enemyData.stats.intuition.ToString();
 
             if (enemyData.stats.health != 0)
             {
