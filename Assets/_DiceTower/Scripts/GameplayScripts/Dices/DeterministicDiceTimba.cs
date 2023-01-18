@@ -22,7 +22,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         private IObjectPool<GameObject> _myPool;
         IObjectPool<GameObject> IPoolObject.MyPool => _myPool;
         public TMP_Text[] tex;
-        public string[] Num;
+        
     
         public enum diceTypeList
         {
@@ -38,7 +38,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         void Start()
         {
             //Here you can add Torque and Force do a dice manually if you would like.
-            NumberOfDiceFaces();
+           
         }
 
         // Update is called once per frame
@@ -151,13 +151,18 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
             }
         }
 
-        public void NumberOfDiceFaces()
+        public void NumberOfDiceFaces(int[] Num)
         {
+            if (Num.Length!=tex.Length)
+            {
+                Debug.Log("error");
+                return;
+            }
             for (int i = 0; i < Num.Length ; i++)
             {
                 if (tex[i] != null)
                 {
-                    tex[i].text = Num[i];
+                    tex[i].text = Num[i].ToString();
                 }
             }
         }
