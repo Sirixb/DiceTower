@@ -3,6 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Pool;
 
+
 namespace _DiceTower.Scripts.GameplayScripts.Dices
 {
     public class DeterministicDiceTimba : MonoBehaviour, IPoolObject
@@ -20,6 +21,8 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         public bool edgelandinginverter = false;
         private IObjectPool<GameObject> _myPool;
         IObjectPool<GameObject> IPoolObject.MyPool => _myPool;
+        public TMP_Text[] tex;
+        public string[] Num;
     
         public enum diceTypeList
         {
@@ -144,6 +147,17 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
             {
                 Debug.LogError($"This object {name} is not pooled");
                 Destroy(this.gameObject);
+            }
+        }
+
+        public void Given()
+        {
+            for (int i = 0; i < Num.Length ; i++)
+            {
+                if (tex[i] != null)
+                {
+                    tex[i].text = Num[i];
+                }
             }
         }
     }
