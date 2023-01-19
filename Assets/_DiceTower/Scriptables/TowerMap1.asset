@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06b0a12f05895a6499ee4eff3e596769, type: 3}
   m_Name: TowerMap1
   m_EditorClassIdentifier: 
-  id: 
+  id: TowerMap1
   layers:
   - RoomData:
     - RoomType: 0
@@ -22,58 +22,42 @@ MonoBehaviour:
         dices: 08000000
         diceResults: 01000000
         stats:
-          health: -52
-          armor: 0
-          speed: 0
-          luck: 0
-          damage: 0
-          intuition: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 01000000
-        stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      BetEnemies:
       - enemyType: 0
         enemyID: Goblin
         dices: 08000000
         diceResults: 03000000
         stats:
-          health: -22
-          armor: 0
+          health: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
+      BetEnemies:
+      - enemyType: 0
+        enemyID: Goblin
+        dices: 08000000
+        diceResults: 01000000
+        stats:
+          health: -22
+          speed: 0
+          luck: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 08000000
         diceResults: 03000000
         stats:
           health: -27
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 08000000
         diceResults: 01000000
         stats:
           health: -23
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
       connections: 0000000001000000
   - RoomData:
     - RoomType: 0
@@ -84,22 +68,16 @@ MonoBehaviour:
         diceResults: 01000000
         stats:
           health: -8
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 08000000
         diceResults: 03000000
         stats:
           health: -12
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Goblin
@@ -107,34 +85,24 @@ MonoBehaviour:
         diceResults: 01000000
         stats:
           health: -19
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 08000000
         diceResults: 01000000
         stats:
           health: -26
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 08000000
         diceResults: 01000000
         stats:
           health: -12
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
       connections: 00000000
     - RoomType: 0
       Enemies:
@@ -144,22 +112,16 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Goblin
@@ -167,34 +129,24 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
       connections: 01000000
   - RoomData:
     - RoomType: 0
@@ -205,22 +157,16 @@ MonoBehaviour:
         diceResults: 03000000
         stats:
           health: -5
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 08000000
         diceResults: 03000000
         stats:
           health: -5
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Orc
@@ -228,34 +174,24 @@ MonoBehaviour:
         diceResults: 03000000
         stats:
           health: -7
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 08000000
         diceResults: 03000000
         stats:
           health: -4
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 08000000
         diceResults: 03000000
         stats:
           health: -8
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
       connections: 0000000001000000
     - RoomType: 0
       Enemies:
@@ -265,22 +201,16 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Goblin
@@ -288,35 +218,25 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
-      connections: 02000000
+      connections: 0100000002000000
   - RoomData:
     - RoomType: 0
       Enemies:
@@ -326,22 +246,16 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Generic
@@ -349,23 +263,16 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
       connections: 00000000
     - RoomType: 0
       Enemies:
@@ -375,22 +282,16 @@ MonoBehaviour:
         diceResults: 01000000
         stats:
           health: -8
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 08000000
         diceResults: 01000000
         stats:
           health: -1
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Generic
@@ -398,23 +299,16 @@ MonoBehaviour:
         diceResults: 01000000
         stats:
           health: -3
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 08000000
         diceResults: 03000000
         stats:
           health: -3
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
       connections: 00000000
     - RoomType: 0
       Enemies:
@@ -424,22 +318,16 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Goblin
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Generic
@@ -447,23 +335,16 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
       connections: 00000000
   - RoomData:
     - RoomType: 1
@@ -474,11 +355,8 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Orc
@@ -486,34 +364,24 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
       connections: 000000000100000002000000
   - RoomData:
     - RoomType: 2
@@ -524,33 +392,24 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Orc
@@ -558,34 +417,24 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
       connections: 00000000
     - RoomType: 3
       Enemies:
@@ -595,33 +444,24 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Orc
@@ -629,35 +469,25 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
-      connections: 0000000001000000
+      connections: 00000000
     - RoomType: 4
       Enemies:
       - enemyType: 0
@@ -666,33 +496,24 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Orc
@@ -700,56 +521,42 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       - enemyType: 0
         enemyID: Orc
         dices: 
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
       connections: 01000000
   - RoomData:
     - RoomType: 0
       Enemies: []
       BetEnemies: []
-      NPC: 
-      connections: 0000000001000000
+      connections: 00000000
     - RoomType: 0
       Enemies: []
       BetEnemies: []
-      NPC: 
-      connections: 0000000001000000
+      connections: 01000000
   - RoomData:
     - RoomType: 2
       Enemies: []
       BetEnemies: []
-      NPC: 
       connections: 00000000
     - RoomType: 2
       Enemies: []
       BetEnemies: []
-      NPC: 
       connections: 01000000
   - RoomData:
     - RoomType: 0
@@ -760,11 +567,8 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Boss
@@ -772,12 +576,8 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
       connections: 00000000
     - RoomType: 0
       Enemies:
@@ -787,11 +587,8 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies:
       - enemyType: 0
         enemyID: Boss
@@ -799,12 +596,8 @@ MonoBehaviour:
         diceResults: 
         stats:
           health: 0
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
-      NPC: 
       connections: 00000000
   - RoomData:
     - RoomType: 5
@@ -815,11 +608,7 @@ MonoBehaviour:
         diceResults: 060000000500000005000000
         stats:
           health: 10
-          armor: 0
           speed: 0
           luck: 0
-          damage: 0
-          intuition: 0
       BetEnemies: []
-      NPC: 
       connections: 00000000

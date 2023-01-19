@@ -11,7 +11,9 @@ namespace _DiceTower.Scripts.DataClasses
         public RoomType RoomType;
         public EnemyData[] Enemies;
         public EnemyData[] BetEnemies;
-        public string NPC;
+        public NpcData NpcData;
+        public TrapData TrapData;
+        public TreasureData Treasure;
         public List<int> connections;
 
         public object Clone()
@@ -19,6 +21,7 @@ namespace _DiceTower.Scripts.DataClasses
             return (RoomData)MemberwiseClone();
         }
     }
+
 
     [Serializable]
     public class TowerLayer
@@ -29,6 +32,7 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public class PlayerData
     {
+        public int gold;
         public CharacterData characterData;
         public List<string> equippedDices;
         public List<Equipment> equipments;
@@ -47,13 +51,14 @@ namespace _DiceTower.Scripts.DataClasses
     }
 
     [Serializable]
-    public class EnemyData: ICloneable
+    public class EnemyData : ICloneable
     {
         public EnemyType enemyType;
         public string enemyID;
         public List<DiceEnum> dices;
         public List<int> diceResults;
         public Stats stats;
+
         public object Clone()
         {
             return MemberwiseClone();
@@ -61,14 +66,45 @@ namespace _DiceTower.Scripts.DataClasses
     }
 
     [Serializable]
-    public class Stats: ICloneable
+    public class TreasureData : ICloneable
+    {
+        public object Clone()
+        {
+            return MemberwiseClone();
+        }
+    }
+
+    [Serializable]
+    public class TrapData : ICloneable
+    {
+        public object Clone()
+        {
+            return MemberwiseClone();
+        }
+    }
+
+    [Serializable]
+    public class NpcData : ICloneable
+    {
+        private string id;
+
+        public object Clone()
+        {
+            return MemberwiseClone();
+        }
+    }
+
+    [Serializable]
+    public class Stats : ICloneable
     {
         public int health;
-        public int armor;
         public int speed;
+
         public int luck;
-        public int damage;
-        public int intuition;
+
+        // public int damage;
+        // public int intuition;
+        // public int armor;
         public object Clone()
         {
             return MemberwiseClone();
@@ -88,5 +124,4 @@ namespace _DiceTower.Scripts.DataClasses
         public int[] values;
         public string[] specialEffect;
     }
-    
 }

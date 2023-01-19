@@ -26,13 +26,13 @@ public class DiceEnemySelectionUI : MonoBehaviour
         _enemyCards = new List<EnemyCard>();
     }
 
-    public void Set(EnemyData[] enemyData, int[] diceResults, int intuition)
+    public void Set(EnemyData[] enemyData, int[] diceResults) //, int intuition)
     {
-        ShowEnemies(enemyData.ToList(), intuition);
+        ShowEnemies(enemyData.ToList()); //, intuition);
         ShowDices(diceResults);
     }
 
-    public void ShowEnemies(List<EnemyData> enemyData, int intuition)
+    public void ShowEnemies(List<EnemyData> enemyData) //, int intuition)
     {
         if (enemyData.Count == 0)
         {
@@ -51,8 +51,8 @@ public class DiceEnemySelectionUI : MonoBehaviour
             if (i < enemyData.Count)
             {
                 _enemyCards[i].gameObject.SetActive(true);
-                bool isShowingValue = ((intuition - 6)) >= i * 2;
-                _enemyCards[i].SetEnemyCard(i, enemyData[i], isShowingValue);
+                //bool isShowingValue = ((intuition - 6)) >= i * 2;
+                _enemyCards[i].SetEnemyCard(i, enemyData[i], true);
                 _enemyCards[i].OnEnemyCardSelected -= SelectCard;
                 _enemyCards[i].OnEnemyCardSelected += SelectCard;
                 _enemyCards[i].SetDangerColor(Color.white);
@@ -63,32 +63,32 @@ public class DiceEnemySelectionUI : MonoBehaviour
             }
         }
 
-        //TODO THIS IS FOR INTUITION, MAYBE IT'S BETTER TO CHANGE THIS LOGIC IN OTHER SCRIPT
-        List<EnemyData> newEnemyDataList = new List<EnemyData>();
-        newEnemyDataList.AddRange(enemyData);
-        if (intuition >= 2)
-        {
-            EnemyData minEnemy = FindMinEnemy(newEnemyDataList);
-
-            int minEnemyIndex = enemyData.IndexOf(minEnemy);
-            if (minEnemyIndex >= 0)
-            {
-                _enemyCards[minEnemyIndex].SetDangerColor(Color.green);
-            }
-        }
-
-        if (intuition >= 4)
-        {
-            if (newEnemyDataList.Count >= 1)
-            {
-                EnemyData maxEnemy = FindMaxEnemy(newEnemyDataList);
-                int maxEnemyIndex = enemyData.IndexOf(maxEnemy);
-                if (maxEnemyIndex >= 0)
-                {
-                    _enemyCards[maxEnemyIndex].SetDangerColor(Color.red);
-                }
-            }
-        }
+        // //TODO THIS IS FOR INTUITION, MAYBE IT'S BETTER TO CHANGE THIS LOGIC IN OTHER SCRIPT
+        // List<EnemyData> newEnemyDataList = new List<EnemyData>();
+        // newEnemyDataList.AddRange(enemyData);
+        // if (intuition >= 2)
+        // {
+        //     EnemyData minEnemy = FindMinEnemy(newEnemyDataList);
+        //
+        //     int minEnemyIndex = enemyData.IndexOf(minEnemy);
+        //     if (minEnemyIndex >= 0)
+        //     {
+        //         _enemyCards[minEnemyIndex].SetDangerColor(Color.green);
+        //     }
+        // }
+        //
+        // if (intuition >= 4)
+        // {
+        //     if (newEnemyDataList.Count >= 1)
+        //     {
+        //         EnemyData maxEnemy = FindMaxEnemy(newEnemyDataList);
+        //         int maxEnemyIndex = enemyData.IndexOf(maxEnemy);
+        //         if (maxEnemyIndex >= 0)
+        //         {
+        //             _enemyCards[maxEnemyIndex].SetDangerColor(Color.red);
+        //         }
+        //     }
+        // }
     }
 
     private EnemyData FindMaxEnemy(List<EnemyData> enemyData)

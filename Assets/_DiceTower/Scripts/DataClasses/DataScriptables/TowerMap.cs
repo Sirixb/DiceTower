@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.IO;
 using UnityEditor;
 using UnityEngine;
 
@@ -18,18 +19,45 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
             {
                 for (int j = 0; j < layers[i].RoomData.Count; j++)
                 {
-                    int connectionAmount = 1 + (layers[i].RoomData.Count / layers[i + 1].RoomData.Count);
+                    float multiplier = (float)layers[i + 1].RoomData.Count / layers[i].RoomData.Count;
+                    int connectionAmount = Mathf.CeilToInt(multiplier);
                     layers[i].RoomData[j].connections = new List<int>();
-                    //THIS CREATE ALL CONNECTIONS
-                    for (int k = 0; k < layers[i + 1].RoomData.Count; k++)
+                    //THIS CREATE ONLY SOME CONNECTIONS THAT NOT CROSS EACH OTHER
+                    for (int k = 0; k < connectionAmount; k++)
                     {
-                        layers[i].RoomData[j].connections.Add(k);
+                        layers[i].RoomData[j].connections.Add(Mathf.FloorToInt(multiplier * j) + k);
                     }
+
+                    // //THIS CREATE ALL CONNECTIONS
+                    // for (int k = 0; k < layers[i + 1].RoomData.Count; k++)
+                    // {
+                    //     layers[i].RoomData[j].connections.Add(k);
+                    // }
                 }
             }
 
             EditorUtility.SetDirty(this);
             AssetDatabase.SaveAssets();
+        }
+
+
+        [Sirenix.OdinInspector.Button]
+        public void GenerateJson()
+        {
+            id = name;
+            string json = JsonUtility.ToJson(this);
+
+
+            string path = $"{Application.dataPath}/_DiceTower/Jsons/{name}.txt";
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+            }
+
+            File.WriteAllText(path, json);
+            EditorUtility.SetDirty(this);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
         }
 #endif
     }
