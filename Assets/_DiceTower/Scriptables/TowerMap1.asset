@@ -16,599 +16,616 @@ MonoBehaviour:
   layers:
   - RoomData:
     - RoomType: 0
-      Enemies:
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 01000000
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 03000000
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 01000000
-        stats:
-          health: -22
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 03000000
-        stats:
-          health: -27
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 01000000
-        stats:
-          health: -23
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 01000000
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 03000000
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 01000000
+          stats:
+            health: -22
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 03000000
+          stats:
+            health: -27
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 01000000
+          stats:
+            health: -23
+            speed: 0
+            luck: 0
+      connections: 00000000
+  - RoomData:
+    - RoomType: 3
+      CombatData:
+        Enemies: []
+        BetEnemies: []
       connections: 0000000001000000
   - RoomData:
     - RoomType: 0
-      Enemies:
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 01000000
-        stats:
-          health: -8
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 03000000
-        stats:
-          health: -12
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 01000000
-        stats:
-          health: -19
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 01000000
-        stats:
-          health: -26
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 01000000
-        stats:
-          health: -12
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 01000000
+          stats:
+            health: -8
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 03000000
+          stats:
+            health: -12
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 01000000
+          stats:
+            health: -19
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 01000000
+          stats:
+            health: -26
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 01000000
+          stats:
+            health: -12
+            speed: 0
+            luck: 0
       connections: 00000000
     - RoomType: 0
-      Enemies:
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
       connections: 01000000
   - RoomData:
     - RoomType: 0
-      Enemies:
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 03000000
-        stats:
-          health: -5
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 03000000
-        stats:
-          health: -5
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Orc
-        dices: 08000000
-        diceResults: 03000000
-        stats:
-          health: -7
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 08000000
-        diceResults: 03000000
-        stats:
-          health: -4
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 08000000
-        diceResults: 03000000
-        stats:
-          health: -8
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 03000000
+          stats:
+            health: -5
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 03000000
+          stats:
+            health: -5
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Orc
+          dices: 08000000
+          diceResults: 03000000
+          stats:
+            health: -7
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 08000000
+          diceResults: 03000000
+          stats:
+            health: -4
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 08000000
+          diceResults: 03000000
+          stats:
+            health: -8
+            speed: 0
+            luck: 0
       connections: 0000000001000000
     - RoomType: 0
-      Enemies:
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
       connections: 0100000002000000
   - RoomData:
     - RoomType: 0
-      Enemies:
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Generic
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Generic
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
       connections: 00000000
     - RoomType: 0
-      Enemies:
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 01000000
-        stats:
-          health: -8
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 08000000
-        diceResults: 01000000
-        stats:
-          health: -1
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Generic
-        dices: 08000000
-        diceResults: 01000000
-        stats:
-          health: -3
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 08000000
-        diceResults: 03000000
-        stats:
-          health: -3
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 01000000
+          stats:
+            health: -8
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 08000000
+          diceResults: 01000000
+          stats:
+            health: -1
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Generic
+          dices: 08000000
+          diceResults: 01000000
+          stats:
+            health: -3
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 08000000
+          diceResults: 03000000
+          stats:
+            health: -3
+            speed: 0
+            luck: 0
       connections: 00000000
     - RoomType: 0
-      Enemies:
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Goblin
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Generic
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Goblin
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Generic
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
       connections: 00000000
   - RoomData:
     - RoomType: 1
-      Enemies:
-      - enemyType: 0
-        enemyID: Generic
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Generic
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
       connections: 000000000100000002000000
   - RoomData:
     - RoomType: 2
-      Enemies:
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
       connections: 00000000
     - RoomType: 3
-      Enemies:
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
       connections: 00000000
     - RoomType: 4
-      Enemies:
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      - enemyType: 0
-        enemyID: Orc
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        - enemyType: 0
+          enemyID: Orc
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
       connections: 01000000
   - RoomData:
     - RoomType: 0
-      Enemies: []
-      BetEnemies: []
+      CombatData:
+        Enemies: []
+        BetEnemies: []
       connections: 00000000
     - RoomType: 0
-      Enemies: []
-      BetEnemies: []
+      CombatData:
+        Enemies: []
+        BetEnemies: []
       connections: 01000000
   - RoomData:
     - RoomType: 2
-      Enemies: []
-      BetEnemies: []
+      CombatData:
+        Enemies: []
+        BetEnemies: []
       connections: 00000000
     - RoomType: 2
-      Enemies: []
-      BetEnemies: []
+      CombatData:
+        Enemies: []
+        BetEnemies: []
       connections: 01000000
   - RoomData:
     - RoomType: 0
-      Enemies:
-      - enemyType: 0
-        enemyID: Boss
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Boss
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Boss
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Boss
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
       connections: 00000000
     - RoomType: 0
-      Enemies:
-      - enemyType: 0
-        enemyID: Boss
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
-      BetEnemies:
-      - enemyType: 0
-        enemyID: Boss
-        dices: 
-        diceResults: 
-        stats:
-          health: 0
-          speed: 0
-          luck: 0
+      CombatData:
+        Enemies:
+        - enemyType: 0
+          enemyID: Boss
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
+        BetEnemies:
+        - enemyType: 0
+          enemyID: Boss
+          dices: 
+          diceResults: 
+          stats:
+            health: 0
+            speed: 0
+            luck: 0
       connections: 00000000
   - RoomData:
     - RoomType: 5
-      Enemies:
-      - enemyType: 1
-        enemyID: Boss
-        dices: 090000000900000009000000
-        diceResults: 060000000500000005000000
-        stats:
-          health: 10
-          speed: 0
-          luck: 0
-      BetEnemies: []
+      CombatData:
+        Enemies: []
+        BetEnemies: []
       connections: 00000000

@@ -9,8 +9,7 @@ namespace _DiceTower.Scripts.DataClasses
     public class RoomData : ICloneable
     {
         public RoomType RoomType;
-        public EnemyData[] Enemies;
-        public EnemyData[] BetEnemies;
+        public CombatData CombatData;
         public NpcData NpcData;
         public TrapData TrapData;
         public TreasureData Treasure;
@@ -87,6 +86,18 @@ namespace _DiceTower.Scripts.DataClasses
     public class NpcData : ICloneable
     {
         private string id;
+
+        public object Clone()
+        {
+            return MemberwiseClone();
+        }
+    }
+
+    [Serializable]
+    public class CombatData : ICloneable
+    {
+        public EnemyData[] Enemies;
+        public EnemyData[] BetEnemies;
 
         public object Clone()
         {

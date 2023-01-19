@@ -36,7 +36,7 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
 
         private void GoToGameplay()
         {
-            SceneManager.LoadScene(1);
+            SceneManager.LoadScene(2);
         }
     }
 }
