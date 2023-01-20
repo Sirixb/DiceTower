@@ -12,7 +12,8 @@ namespace _DiceTower.Scripts.LoginScripts
         private AuthPrefabs AuthUIData { get; set; }
 
         [SerializeField] private LoginUI LoginForm;
-
+        
+        
         //[SerializeField] private LoginForm LoginForm;
         private AuthData AuthData { get; set; }
         private IAuth Auth { get; set; }

@@ -18,7 +18,9 @@ public class LoginUI : MonoBehaviour
 
     private IAuth Auth { get; set; }
     private AuthPrefabs AuthUIData { get; set; }
- 
+
+    private string _mail;
+    private string _password;
 
     private void OnDisable()
     {
@@ -30,9 +32,11 @@ public class LoginUI : MonoBehaviour
         Auth = CBSModule.Get<CBSAuth>();
         AuthUIData = CBSScriptable.Get<AuthPrefabs>();
     }
+
     public void Login(string mail, string password)
     {
-       
+        this._mail = mail;
+        this._password = password;
         var loginRequest = new CBSMailLoginRequest
         {
             Mail = mail,
@@ -48,13 +52,13 @@ public class LoginUI : MonoBehaviour
         if (InputValid())
         {
             // get credentials
-            string mail = MailInput.text;
-            string password = PasswordInput.text;
+            _mail = MailInput.text;
+            _password = PasswordInput.text;
             // start login
             var loginRequest = new CBSMailLoginRequest
             {
-                Mail = mail,
-                Password = password
+                Mail = _mail,
+                Password = _password
             };
             // login request
             new PopupViewer().ShowLoadingPopup();
@@ -93,7 +97,7 @@ public class LoginUI : MonoBehaviour
         if (result.IsSuccess)
         {
             // goto main screen
-            OnLogined?.Invoke(result, MailInput.text, PasswordInput.text);
+            OnLogined?.Invoke(result, _mail, _password);
             gameObject.SetActive(false);
         }
         else
@@ -135,6 +139,8 @@ public class LoginUI : MonoBehaviour
     {
         MailInput.text = string.Empty;
         PasswordInput.text = string.Empty;
+        _mail = string.Empty;
+        _password = string.Empty;
     }
 
     private void HideWindow()
