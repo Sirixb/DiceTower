@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
 {
-    public class GameplayUIHandler : MonoBehaviour, IService
+    public class UIHandler : MonoBehaviour, IService
     {
         [SerializeField] private FlowController flowController;
 

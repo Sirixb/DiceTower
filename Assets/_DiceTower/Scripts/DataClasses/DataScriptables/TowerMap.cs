@@ -39,6 +39,7 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
             EditorUtility.SetDirty(this);
             AssetDatabase.SaveAssets();
         }
+        
 
 
         [Sirenix.OdinInspector.Button]

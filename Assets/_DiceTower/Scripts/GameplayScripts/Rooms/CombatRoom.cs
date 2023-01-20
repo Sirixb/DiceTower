@@ -37,14 +37,15 @@ namespace _DiceTower.Scripts.GameplayScripts
             _roomData = roomData;
             _playerData = playerData;
             _roomIndex = roomIndex;
+            _uiHandler.ShowView("Combat");
             ReleaseAllEnemies();
             //THIS SHOULD BE SERVER SIDE
-            ThrowEnemyDices(roomData.Enemies);
-            ThrowEnemyDices(roomData.BetEnemies);
+            ThrowEnemyDices(roomData.CombatData.Enemies);
+            ThrowEnemyDices(roomData.CombatData.BetEnemies);
 
             combatUI.SetCharacterHealth(_playerData.gold, _playerData.gold);
             _currentDiceValues = new List<int>();
-            diceEnemySelectionUI.Set(_roomData.Enemies,
+            diceEnemySelectionUI.Set(_roomData.CombatData.Enemies,
                 Array.Empty<int>()); //, _playerData.characterData.stats.intuition);
             diceEnemySelectionUI.OnCardOderChanged -= ChangeDiceOrder;
             diceEnemySelectionUI.OnCardOderChanged += ChangeDiceOrder;
@@ -60,8 +61,8 @@ namespace _DiceTower.Scripts.GameplayScripts
             if (isAccepted)
             {
                 List<EnemyData> enemyDatas = new List<EnemyData>();
-                enemyDatas.AddRange(_roomData.Enemies);
-                enemyDatas.AddRange(_roomData.BetEnemies);
+                enemyDatas.AddRange(_roomData.CombatData.Enemies);
+                enemyDatas.AddRange(_roomData.CombatData.BetEnemies);
 
                 SpawnBetEnemies();
                 diceEnemySelectionUI.Set(enemyDatas.ToArray(),
@@ -182,20 +183,21 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             particleSystem.transform.position = enemyController.transform.position;
             particleSystem.Emit(1000);
-            enemyController.Release();
+            //enemyController.Release();
             _enemies.Remove(enemyController);
-            // enemyController.gameObject.SetActive(false);
+            enemyController.gameObject.SetActive(false);
         }
 
         public void SpawnEnemies()
         {
-            for (int i = 0; i < _roomData.Enemies.Length; i++)
+            for (int i = 0; i < _roomData.CombatData.Enemies.Length; i++)
             {
                 if (i < positions.Length)
                 {
-                    _enemies.Add(_poolManager.Spawn(_roomData.Enemies[i].enemyID, positions[i].position, null)
+                    _enemies.Add(_poolManager
+                        .Spawn(_roomData.CombatData.Enemies[i].enemyID, positions[i].position, null)
                         .GetComponent<EnemyController>());
-                    _enemies[^1].SetEnemy(_roomData.Enemies[i]);
+                    _enemies[^1].SetEnemy(_roomData.CombatData.Enemies[i]);
                 }
             }
         }
@@ -220,15 +222,15 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         public void SpawnBetEnemies()
         {
-            if (_enemies.Count < _roomData.Enemies.Length + _roomData.BetEnemies.Length)
-                for (int i = 0; i < _roomData.BetEnemies.Length; i++)
+            if (_enemies.Count < _roomData.CombatData.Enemies.Length + _roomData.CombatData.BetEnemies.Length)
+                for (int i = 0; i < _roomData.CombatData.BetEnemies.Length; i++)
                 {
-                    if (_roomData.Enemies.Length + i < positions.Length)
+                    if (_roomData.CombatData.Enemies.Length + i < positions.Length)
                     {
-                        _enemies.Add(_poolManager.Spawn(_roomData.BetEnemies[i].enemyID,
-                            positions[_roomData.Enemies.Length + i].position,
+                        _enemies.Add(_poolManager.Spawn(_roomData.CombatData.BetEnemies[i].enemyID,
+                            positions[_roomData.CombatData.Enemies.Length + i].position,
                             null).GetComponent<EnemyController>());
-                        _enemies[^1].SetEnemy(_roomData.BetEnemies[i]);
+                        _enemies[^1].SetEnemy(_roomData.CombatData.BetEnemies[i]);
                     }
                 }
         }

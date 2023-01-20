@@ -16,7 +16,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         private DiceRoomController _currentRoom;
         private DataBaseManager _dataBaseManager;
         [SerializeField] private MapManager mapManager;
-        [SerializeField] private GameplayUIHandler uiHandler;
+        [SerializeField] private UIHandler uiHandler;
         [SerializeField] private BetController betController;
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
@@ -91,7 +91,6 @@ namespace _DiceTower.Scripts.GameplayScripts
             if (roomData == null) return;
             _currentRoom = GetRoom(roomData.RoomType);
             SetRoomBindings();
-            uiHandler.ShowView("Combat");
             _currentRoom.SetRoom(roomData, playerData, roomIndex);
             diceRoller.ReleaseDices();
             combatUI.ActiveRollDices(false);
