@@ -18,19 +18,21 @@ public class LoginUI : MonoBehaviour
 
     private IAuth Auth { get; set; }
     private AuthPrefabs AuthUIData { get; set; }
-    private void Start()
-    {
-        Auth = CBSModule.Get<CBSAuth>();
-        AuthUIData = CBSScriptable.Get<AuthPrefabs>();
-    }
+ 
 
     private void OnDisable()
     {
         Clear();
     }
 
+    public void Initialize()
+    {
+        Auth = CBSModule.Get<CBSAuth>();
+        AuthUIData = CBSScriptable.Get<AuthPrefabs>();
+    }
     public void Login(string mail, string password)
     {
+       
         var loginRequest = new CBSMailLoginRequest
         {
             Mail = mail,

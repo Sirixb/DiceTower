@@ -27,6 +27,7 @@ namespace _DiceTower.Scripts.LoginScripts
         private void ShowLoginScreen()
         {
             // subscribe to success login
+            LoginForm.Initialize();
             LoginForm.OnLogined += OnLoginComplete;
         }
 
