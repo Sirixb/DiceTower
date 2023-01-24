@@ -8,7 +8,7 @@ namespace _DiceTower.Scripts.Networking
 {
     public class RequestHandler : MonoBehaviour, IService
     {
-        public void CallFunction(string functionName, Dictionary<string, object> functionParameter)
+        public void MakeRequest(string functionName, Dictionary<string, object> functionParameter, Action<ExecuteFunctionResult> callback)
         {
             PlayFabCloudScriptAPI.ExecuteFunction(new ExecuteFunctionRequest()
             {
@@ -24,6 +24,7 @@ namespace _DiceTower.Scripts.Networking
             {
                 if (result.FunctionResultTooLarge ?? false)
                 {
+                    callback?.Invoke(result);
                     Debug.Log("This can happen if you exceed the limit that can be returned from an Azure Function, See PlayFab Limits Page for details.");
                     return;
                 }
@@ -39,10 +40,6 @@ namespace _DiceTower.Scripts.Networking
         {
             throw new System.NotImplementedException();
         }
-
-        public void MakeRequest(Action startBattleCallback)
-        {
-            startBattleCallback?.Invoke();
-        }
+        
     }
 }
