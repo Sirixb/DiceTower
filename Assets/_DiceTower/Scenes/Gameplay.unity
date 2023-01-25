@@ -1026,6 +1026,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 96659722}
   m_CullTransparentMesh: 0
+--- !u!114 &101381964 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5604858597451128828, guid: 74b88ad7764fa334988952c3d2d7c244,
+    type: 3}
+  m_PrefabInstance: {fileID: 1758523501}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b03c1b3e25f816428bec07cfae5e736, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &102150294
 GameObject:
   m_ObjectHideFlags: 0
@@ -9599,7 +9611,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: efaddcfe962d67747b6fe99343eecf69, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  angularSpeed: 0
 --- !u!1 &519693720
 GameObject:
   m_ObjectHideFlags: 0
@@ -17791,6 +17802,18 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 823000422}
   m_CullTransparentMesh: 1
+--- !u!114 &838712340 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5604858596810030754, guid: 74b88ad7764fa334988952c3d2d7c244,
+    type: 3}
+  m_PrefabInstance: {fileID: 1758523501}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee2c78d2f89e621469b6bdcd91c95c16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &839753134
 GameObject:
   m_ObjectHideFlags: 0
@@ -34921,6 +34944,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   treasureUI: {fileID: 514476149}
+  rouletteController: {fileID: 838712340}
+  tempSprite: {fileID: 21300000, guid: 2bf897e22d5afb74a9f78545034b9aa8, type: 3}
 --- !u!1 &1644353566
 GameObject:
   m_ObjectHideFlags: 0
@@ -35608,6 +35633,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5604858596810030754, guid: 74b88ad7764fa334988952c3d2d7c244,
         type: 3}
+      propertyPath: rouletteDivisionPrefab
+      value: 
+      objectReference: {fileID: 101381964}
+    - target: {fileID: 5604858596810030754, guid: 74b88ad7764fa334988952c3d2d7c244,
+        type: 3}
       propertyPath: prizeList.Array.data[0].icon
       value: 
       objectReference: {fileID: 21300000, guid: 8b44c1c64aeb7184cae04c8850adea85,
@@ -35638,6 +35668,21 @@ PrefabInstance:
         type: 3}
       propertyPath: prizeList.Array.data[2].title
       value: Holi3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5604858596810030754, guid: 74b88ad7764fa334988952c3d2d7c244,
+        type: 3}
+      propertyPath: prizeList.Array.data[0].amount
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5604858596810030754, guid: 74b88ad7764fa334988952c3d2d7c244,
+        type: 3}
+      propertyPath: prizeList.Array.data[1].amount
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5604858596810030754, guid: 74b88ad7764fa334988952c3d2d7c244,
+        type: 3}
+      propertyPath: prizeList.Array.data[2].amount
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5604858596810030755, guid: 74b88ad7764fa334988952c3d2d7c244,
         type: 3}

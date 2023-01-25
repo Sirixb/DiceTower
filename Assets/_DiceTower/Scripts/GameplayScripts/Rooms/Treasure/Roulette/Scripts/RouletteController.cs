@@ -1,9 +1,12 @@
 ﻿using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using Timba.Patterns;
 using UnityEngine;
+using UnityEngine.Networking;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class RouletteController : MonoBehaviour
@@ -11,32 +14,39 @@ public class RouletteController : MonoBehaviour
     public float speed = 5;
     private float acceleration = 70f;
     public int numberOfDivisions;
-    public int angleDivision;
-    public bool isRotationByfriction;
+    private int angleDivision;
+    private bool isRotationByfriction;
     [SerializeField] private RouletteElement prefab;
     public PrizeData[] prizeList;
-    public GameObject carruselCircle;
-    public CarruselDivision[] carruselDivisionList = new CarruselDivision[0];
+
+    [FormerlySerializedAs("carruselCircle")]
+    public GameObject rouletteCircle;
+
+    [FormerlySerializedAs("carruselDivisionList")]
+    public RouletteDivision[] rouletteDivisionList = new RouletteDivision[0];
 
     public int speedMax = 300;
     public int speedMin = 50;
 
-    public CarruselDivision carruselDivisionPrefab;
+    public RouletteDivision rouletteDivisionPrefab;
     public Animator littleThingAnimator;
 
     public float currentAngle;
     public float targetAngle;
 
-    public CarruselDivision actualDivision;
+    [FormerlySerializedAs("actualDivision")]
+    public RouletteDivision currentDivision;
+
+    private int result = 1;
     private bool isInitialized = false;
 
-    public void SetPrizes(PrizeData[] prizes)
-    {
-        prizeList = prizes;
-    }
+    private List<float> determinedAngles;
 
-    private void Initialize()
+    public void Initialize(PrizeData[] prizes, int result = -1)
     {
+        this.result = result;
+        prizeList = prizes;
+        if (prizeList.Length == 0) return;
         CreatePositions();
         CreateObjects();
         isInitialized = true;
@@ -47,10 +57,24 @@ public class RouletteController : MonoBehaviour
         if (Input.GetKeyDown(KeyCode.T))
         {
             ServiceLocator.Instance.GetService<UIHandler>().ShowView("Treasure");
-            Initialize();
+            Initialize(prizeList, result);
         }
 
         if (!isInitialized) return;
+
+        if (result != -1)
+        {
+            DeterministicResultUpdate();
+        }
+        else
+        {
+            NormalUpdate();
+        }
+    }
+
+
+    private void NormalUpdate()
+    {
         currentAngle = NormalizeAngle(currentAngle);
         targetAngle = NormalizeAngle(targetAngle);
         if (Mathf.Abs(speed) >= speedMin / 3)
@@ -69,32 +93,69 @@ public class RouletteController : MonoBehaviour
             }
 
             currentAngle += step;
-            carruselCircle.transform.rotation = Quaternion.Euler(carruselCircle.transform.eulerAngles.x,
-                carruselCircle.transform.eulerAngles.y, currentAngle);
+            rouletteCircle.transform.rotation = Quaternion.Euler(rouletteCircle.transform.eulerAngles.x,
+                rouletteCircle.transform.eulerAngles.y, currentAngle);
         }
         else
         {
             if (GetAngleDistance(targetAngle) > 0.5f)
             {
                 currentAngle += Mathf.Abs(step) * GetLeftOrRigth(currentAngle, targetAngle);
-                carruselCircle.transform.rotation = Quaternion.Euler(carruselCircle.transform.eulerAngles.x,
-                    carruselCircle.transform.eulerAngles.y, currentAngle);
+                rouletteCircle.transform.rotation = Quaternion.Euler(rouletteCircle.transform.eulerAngles.x,
+                    rouletteCircle.transform.eulerAngles.y, currentAngle);
             }
         }
 
-        CheckForChangeActualDivision();
+        CheckForChangeCurrentDivision();
     }
 
-    private void CheckForChangeActualDivision()
+    private void DeterministicResultUpdate()
     {
-        if (actualDivision != GetCloserDivisionToAngle(currentAngle))
+        currentAngle = NormalizeAngle(currentAngle);
+        targetAngle = NormalizeAngle(targetAngle);
+        if (Mathf.Abs(speed) >= speedMin / 2)
         {
-            actualDivision = GetCloserDivisionToAngle(currentAngle);
-            actualDivision.gameObject.transform.SetAsLastSibling();
+            speed -= acceleration * Time.deltaTime * (speed / Mathf.Abs(speed));
+        }
+
+        float step = speed * Time.deltaTime;
+
+        if (isRotationByfriction)
+        {
+            if (Mathf.Abs(speed) <= speedMin / 2)
+            {
+                isRotationByfriction = false;
+                targetAngle = GetCloserDivisionToAngle(currentAngle).angle;
+            }
+
+            currentAngle += step;
+            rouletteCircle.transform.rotation = Quaternion.Euler(rouletteCircle.transform.eulerAngles.x,
+                rouletteCircle.transform.eulerAngles.y, currentAngle);
+        }
+        else
+        {
+            if (GetAngleDistance(targetAngle) > 0.5f)
+            {
+                currentAngle += Mathf.Abs(step) * GetLeftOrRigth(currentAngle, targetAngle);
+                rouletteCircle.transform.rotation = Quaternion.Euler(rouletteCircle.transform.eulerAngles.x,
+                    rouletteCircle.transform.eulerAngles.y, currentAngle);
+            }
+        }
+
+        CheckForChangeCurrentDivision();
+    }
+
+    private void CheckForChangeCurrentDivision()
+    {
+        if (currentDivision != GetCloserDivisionToAngle(currentAngle))
+        {
+            currentDivision = GetCloserDivisionToAngle(currentAngle);
+            currentDivision.gameObject.transform.SetAsLastSibling();
             AnimateLittleThing(speed >= 0);
         }
     }
 
+//1 right -1 left
     public int GetLeftOrRigth(float angle1Input, float angle2Input)
     {
         if (GetAngleDistance(angle1Input, angle2Input + 1) < GetAngleDistance(angle1Input, angle2Input))
@@ -105,6 +166,11 @@ public class RouletteController : MonoBehaviour
         {
             return 1;
         }
+    }
+
+    private int GetCurrentDirection()
+    {
+        return (int)(Mathf.Abs(speed) / speed);
     }
 
     public float NormalizeAngle(float angleInput)
@@ -126,20 +192,20 @@ public class RouletteController : MonoBehaviour
 
     public void CreatePositions()
     {
-        carruselDivisionList = new CarruselDivision[numberOfDivisions];
+        rouletteDivisionList = new RouletteDivision[numberOfDivisions];
         int angle = 0;
         angleDivision = 360 / numberOfDivisions;
         for (int i = 0; i < numberOfDivisions; i++)
         {
-            carruselDivisionList[i] = Instantiate(carruselDivisionPrefab.gameObject, carruselCircle.transform)
-                .GetComponent<CarruselDivision>();
-            carruselDivisionList[i].SetAngles(360 - angle);
-            carruselDivisionList[i].transform.eulerAngles = new Vector3(0, 0, angle);
+            rouletteDivisionList[i] = Instantiate(rouletteDivisionPrefab, rouletteCircle.transform);
+            bool isPrize = (i % prizeList.Length) == result;
+            rouletteDivisionList[i].SetAngles(360 - angle, isPrize);
+            rouletteDivisionList[i].transform.eulerAngles = new Vector3(0, 0, angle);
             angle += angleDivision;
         }
     }
 
-    public int GetNumberOfDivitions()
+    public int GetNumberOfDivisions()
     {
         int divisions;
         if (prizeList.Length > 24 / 2)
@@ -182,7 +248,7 @@ public class RouletteController : MonoBehaviour
         int objectCounter = 0;
         for (int i = 0; i < numberOfDivisions; i++)
         {
-            RouletteElement rouletteElement = Instantiate(prefab, carruselDivisionList[i].transform);
+            RouletteElement rouletteElement = Instantiate(prefab, rouletteDivisionList[i].transform);
             rouletteElement.Set(prizeList[objectCounter]);
             objectCounter++;
             if (objectCounter >= prizeList.Length)
@@ -190,28 +256,67 @@ public class RouletteController : MonoBehaviour
                 objectCounter = 0;
             }
         }
+
+        DragAreaRoulette[] dragAreaRoulette = GetComponentsInChildren<DragAreaRoulette>();
+        for (int i = 0; i < dragAreaRoulette.Length; i++)
+        {
+            dragAreaRoulette[i].OnEndDragAction -= OnEnDrag;
+            dragAreaRoulette[i].OnEndDragAction += OnEnDrag;
+        }
     }
 
-    public CarruselDivision GetCloserDivisionToAngle(float angle)
+    public RouletteDivision GetCloserDivisionToAngle(float angle)
     {
-        CarruselDivision tempDivision = carruselDivisionList[0];
+        RouletteDivision tempDivision = rouletteDivisionList[0];
 
         float closerDistance;
         closerDistance = GetAngleDistance(tempDivision.angle, angle);
 
-
-        for (int i = 1; i < carruselDivisionList.Length; i++)
+        if (result == -1)
         {
-            if (GetAngleDistance(carruselDivisionList[i].angle, angle) < closerDistance)
+            for (int i = 1; i < rouletteDivisionList.Length; i++)
             {
-                tempDivision = carruselDivisionList[i];
-                closerDistance = GetAngleDistance(carruselDivisionList[i].angle, angle);
+                if (GetAngleDistance(rouletteDivisionList[i].angle, angle) < closerDistance)
+                {
+                    tempDivision = rouletteDivisionList[i];
+                    closerDistance = GetAngleDistance(rouletteDivisionList[i].angle, angle);
+                }
             }
-        }
 
-        return tempDivision;
+            return tempDivision;
+        }
+        else //DETERMINISTIC RESULT
+        {
+            RouletteDivision[] rouletteDivisions = GetDeterminedDivision();
+            if (rouletteDivisions.Length <= 0)
+            {
+                Debug.Log("NO prizes in this roulette");
+                result = -1;
+                return tempDivision;
+            }
+
+            tempDivision = null;
+            closerDistance = 1000; //GetAngleDistance(tempDivision.angle, angle);
+            for (int i = 0; i < rouletteDivisions.Length; i++)
+            {
+                if (GetLeftOrRigth(currentAngle, rouletteDivisions[i].angle) == GetCurrentDirection() &&
+                    GetAngleDistance(rouletteDivisions[i].angle, angle) < closerDistance)
+                {
+                    tempDivision = rouletteDivisions[i];
+                    closerDistance = GetAngleDistance(rouletteDivisions[i].angle, angle);
+                }
+            }
+
+            return tempDivision;
+        }
     }
 
+    private RouletteDivision[] GetDeterminedDivision()
+    {
+        RouletteDivision[] divisions;
+        divisions = rouletteDivisionList.Where((x) => x.isPrize).ToArray();
+        return divisions;
+    }
 
     public float GetAngleDistance(float angleInput)
     {
@@ -263,6 +368,10 @@ public class RouletteController : MonoBehaviour
         targetAngle -= angleDivision;
     }
 
+    public void Spin()
+    {
+        OnEnDrag(10);
+    }
 
     public void OnEnDrag(float speedInput)
     {
@@ -321,5 +430,6 @@ public class RouletteController : MonoBehaviour
 public class PrizeData
 {
     public string title;
+    public string amount;
     public Sprite icon;
 }

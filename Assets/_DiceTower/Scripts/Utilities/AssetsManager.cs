@@ -47,43 +47,22 @@ public class AssetsManager : MonoBehaviour, IService
         return null;
     }
 
-    // public T LoadPrefab<T>(string objectID) where T : MonoBehaviour
-    // {
-    //     if (!_addressableDictionary.ContainsKey(objectID))
-    //     {
-    //         _addressableDictionary.Add(objectID, Addressables.LoadAssetAsync<MonoBehaviour>(objectID));
-    //     }
-    //
-    //     _addressableDictionary[objectID].WaitForCompletion();
-    //     if (_addressableDictionary[objectID].Status == AsyncOperationStatus.Succeeded)
-    //     {
-    //         return (T)_addressableDictionary[objectID].Result;
-    //     }
-    //
-    //     return null;
-    // }
+    public Sprite LoadSprite(string container, string objectID)
+    {
+        if (!_addressableDictionary.ContainsKey(objectID))
+        {
+            _addressableDictionary.Add(objectID, Addressables.LoadAssetAsync<GameObject>(objectID));
+        }
 
-    // public void LoadPrefabAddresableAsync<T>(string objectID, Action<T> callback) where T : MonoBehaviour
-    // {
-    //     StartCoroutine(LoadPrefabAddresableAsyncC(objectID, callback));
-    // }
-    //
-    // private IEnumerator LoadPrefabAddresableAsyncC<T>(string objectID, Action<T> callback) where T : MonoBehaviour
-    // {
-    //     if (!_addressableDictionary.ContainsKey(objectID))
-    //     {
-    //         _addressableDictionary.Add(objectID, Addressables.LoadAssetAsync<MonoBehaviour>(objectID));
-    //     }
-    //
-    //     yield return _addressableDictionary[objectID];
-    //
-    //     if (_addressableDictionary[objectID].Status == AsyncOperationStatus.Succeeded)
-    //     {
-    //         callback.Invoke((T)_addressableDictionary[objectID].Result);
-    //     }
-    //
-    //     callback(null);
-    // }
+        _addressableDictionary[objectID].WaitForCompletion();
+        if (_addressableDictionary[objectID].Status == AsyncOperationStatus.Succeeded)
+        {
+            //return _addressableDictionary[objectID].Result;
+            return null;
+        }
+
+        return null;
+    }
 
     public void Release(string objectID)
     {
