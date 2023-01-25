@@ -10,7 +10,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
     {
         [SerializeField] private List<int> receivedValues;
         private PoolManager _poolManager;
-
+        public int[] num;
         void Start()
         {
             _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
@@ -29,25 +29,30 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         {
             RollUpdate();
         }
-
-        public void SetDices(List<Dice> diceDataList, List<int> diceResult)
+       /* public void SetDiceFaces(List<Dice> diceList)
+        {
+            
+        }*/
+        public void SetDices(List<Dice> diceList,List<int> values)
         {
             ReleaseDices();
-            if (diceResult.Count != diceDataList.Count)
+            
+            if(values.Count!=diceList.Count) 
             {
-                Debug.LogError("Dice Amount and Dice Data does not match");
+                Debug.LogError("Dice Amount and Dice Data not match");
                 return;
             }
 
-            for (int i = 0; i < diceResult.Count; i++)
+            for (int i = 0; i < values.Count; i++)
             {
                 DeterministicDiceTimba deterministicDice = _poolManager
                     .Spawn("D6", new Vector3(0, 5 + i * 2, 0), dicesGameObject.transform)
                     .GetComponent<DeterministicDiceTimba>();
                 dicesList.Add(deterministicDice);
                 dicesList[i].deterministicRoll = true;
-                dicesList[i].diceRollDeterministic = diceResult[i] + 1;
-                dicesList[i].SetDiceFaces(diceDataList[i]);
+                dicesList[i].diceRollDeterministic = values[i]+1;
+                dicesList[i].SetNumberOfDiceFaces(diceList[i]);
+
                 if (dicesList[i] != null)
                 {
                     dicesSidesList.Add((int)dicesList[i].diceType);
@@ -706,5 +711,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         }
 
         #endregion
+
+        
     }
 }

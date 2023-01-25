@@ -144,8 +144,6 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
             }
         }
 
-   
-
         public void SetPool(IObjectPool<GameObject> pool)
         {
             _myPool = pool;
@@ -164,18 +162,18 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
             }
         }
 
-        public void NumberOfDiceFaces(int[] Num)
+        public void SetNumberOfDiceFaces(Dice diceD)
         {
-            if (Num.Length!=tex.Length)
+            if (diceD.Num.Length!=tex.Length)
             {
                 Debug.Log("error");
                 return;
             }
-            for (int i = 0; i < Num.Length ; i++)
+            for (int i = 0; i <diceD.Num.Length ; i++)
             {
                 if (tex[i] != null)
                 {
-                    tex[i].text = Num[i].ToString();
+                    tex[i].text = diceD.Num[i].ToString();
                 }
             }
         }
