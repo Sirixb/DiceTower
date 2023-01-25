@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
+using PlayFab.CloudScriptModels;
 using Timba.Patterns;
 using UnityEngine;
 
@@ -14,7 +15,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
         [SerializeField] private RouletteController rouletteController;
         [SerializeField] private Sprite tempSprite;
 
-        public override void SetRoom(RoomData roomData, PlayerData playerData, int roomIndex)
+        public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
         {
             _uiHandler.ShowView("Treasure");
 
@@ -28,8 +29,21 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
                 //prizeData[i].icon = AssetsManager.Instance.LoadSprite("RouletteSprites",roomData.Treasure.prizes[i].id);
                 prizeData[i].icon = tempSprite;
             }
+        }
 
-            rouletteController.Initialize(prizeData, 2);
+        private void AskRouletteToServer()
+        {
+            Dictionary<string, object> parameters = new Dictionary<string, object>();
+
+            parameters.Add("towerName", "TowerMap1");
+            parameters.Add("layerIndex", _roomData);
+            parameters.Add("roomIndex", _roomData);
+            _requestHandler.SendRequest("Roulette", parameters, InitializeRoulette);
+        }
+
+        private void InitializeRoulette(ExecuteFunctionResult result)
+        {
+            //rouletteController.Initialize(prizeData, 2);
         }
 
         public void Spin()

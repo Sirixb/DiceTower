@@ -40,7 +40,7 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
         {
             Dictionary<string, object> data = new Dictionary<string, object>();
             data.Add("selectedTower", UserManager.Instance.GetSelectedTower());
-            _requestHandler.MakeRequest("EnterTower", data, StartBattleCallback);
+            _requestHandler.SendRequest("EnterTower", data, StartBattleCallback);
         }
 
         private void StartBattleCallback(ExecuteFunctionResult result)

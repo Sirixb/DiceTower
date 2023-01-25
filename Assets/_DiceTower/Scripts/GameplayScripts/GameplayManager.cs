@@ -91,7 +91,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             if (roomData == null) return;
             _currentRoom = GetRoom(roomData.RoomType);
             SetRoomBindings();
-            _currentRoom.SetRoom(roomData, playerData, roomIndex);
+            _currentRoom.SetRoom(roomData, playerData, roomIndex, floor);
             diceRoller.ReleaseDices();
             combatUI.ActiveRollDices(false);
         }

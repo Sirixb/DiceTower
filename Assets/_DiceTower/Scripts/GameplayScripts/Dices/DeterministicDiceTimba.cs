@@ -1,3 +1,4 @@
+using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.Utilities;
 using TMPro;
 using UnityEngine;
@@ -37,6 +38,18 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
             //Here you can add Torque and Force do a dice manually if you would like.
         }
 
+        public void SetDiceFaces(Dice diceData)
+        {
+            // if (listTMP.Count != diceData.values)
+            // {
+            //     Debug.LogError($"Dice Values {diceData.values} and Dice Faces {listTMP.Count}does not match");
+            //     return;
+            // }
+            // for (int i = 0; i < diceData.values.Length; i++)
+            // {
+            //     listTMP[i].text = diceData.values[i].ToString();
+            // }
+        }
         // Update is called once per frame
         void Update()
         {
