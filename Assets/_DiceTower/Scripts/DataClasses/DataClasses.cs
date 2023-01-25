@@ -67,10 +67,19 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public class TreasureData : ICloneable
     {
+        public List<Prize> prizes;
+
         public object Clone()
         {
             return MemberwiseClone();
         }
+    }
+
+    [Serializable]
+    public class Prize
+    {
+        public string id;
+        public int amount;
     }
 
     [Serializable]

@@ -1,5 +1,9 @@
+using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses.DataScriptables;
 using _DiceTower.Scripts.HomeScripts.HomeUI;
+using _DiceTower.Scripts.Networking;
+using PlayFab.CloudScriptModels;
+using Timba.Patterns;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -10,8 +14,11 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
         [SerializeField] private TowerContainer mainRoadTowers;
         [SerializeField] private MainUI mainUI;
 
+        private RequestHandler _requestHandler;
+
         private void Start()
         {
+            _requestHandler = ServiceLocator.Instance.GetService<RequestHandler>();
             Initialize();
         }
 
@@ -31,7 +38,19 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
         //MAYBE HERE WE HAVE TO SEND THE SERVER THE SELECTED LEVEL AND WAIT FOR RESPONSE 
         public void Battle()
         {
-            GoToGameplay();
+            Dictionary<string, object> data = new Dictionary<string, object>();
+            data.Add("selectedTower", UserManager.Instance.GetSelectedTower());
+            _requestHandler.MakeRequest("EnterTower", data, StartBattleCallback);
+        }
+
+        private void StartBattleCallback(ExecuteFunctionResult result)
+        {
+            EnterBattleResponse enterBattleResponse =
+                JsonUtility.FromJson<EnterBattleResponse>(result.FunctionResult.ToString());
+            if (enterBattleResponse.isEntered)
+            {
+                GoToGameplay();
+            }
         }
 
         private void GoToGameplay()
