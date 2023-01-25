@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Pool;
 
+
 namespace _DiceTower.Scripts.GameplayScripts.Dices
 {
     public class DeterministicDiceTimba : MonoBehaviour, IPoolObject
@@ -21,6 +22,8 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         public bool edgelandinginverter = false;
         private IObjectPool<GameObject> _myPool;
         IObjectPool<GameObject> IPoolObject.MyPool => _myPool;
+        public TMP_Text[] tex;
+        
     
         public enum diceTypeList
         {
@@ -36,6 +39,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         void Start()
         {
             //Here you can add Torque and Force do a dice manually if you would like.
+           
         }
 
         public void SetDiceFaces(Dice diceData)
@@ -140,8 +144,6 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
             }
         }
 
-   
-
         public void SetPool(IObjectPool<GameObject> pool)
         {
             _myPool = pool;
@@ -157,6 +159,23 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
             {
                 Debug.LogError($"This object {name} is not pooled");
                 Destroy(this.gameObject);
+            }
+        }
+
+        public void SetNumberOfDiceFaces(Dice diceD)
+        {
+            if (diceD.values.Length!=tex.Length)
+            {
+                Debug.Log("error");
+                return;
+            }
+
+            for (int i = 0; i <diceD.values.Length ; i++)
+            {
+                if (tex[i] != null)
+                {
+                    tex[i].text = diceD.values[i].ToString();
+                }
             }
         }
     }

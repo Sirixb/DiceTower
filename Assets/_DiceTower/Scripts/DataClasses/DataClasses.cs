@@ -145,6 +145,7 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public struct Dice
     {
+        
         public string id;
         public int[] values;
         public string[] specialEffect;
