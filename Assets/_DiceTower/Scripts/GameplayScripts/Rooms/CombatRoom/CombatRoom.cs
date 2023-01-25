@@ -32,7 +32,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             _enemies = new List<EnemyController>();
         }
 
-        public override void SetRoom(RoomData roomData, PlayerData playerData, int roomIndex)
+        public override void SetRoom(RoomData roomData, PlayerData playerData,int floor, int roomIndex)
         {
             _roomData = roomData;
             _playerData = playerData;
@@ -256,7 +256,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             if (_currentDiceValues.Count > 0) return;
             int extraDices = _playerData.characterData.stats.speed / 10;
             List<int> currentDiceFaces = new List<int>();
-
+            List<Dice> dices = new List<Dice>();
             for (int i = 0; i < GetEnemiesAmount() + extraDices; i++)
             {
                 for (int j = 0;
@@ -279,12 +279,12 @@ namespace _DiceTower.Scripts.GameplayScripts
                         dice = _dataBase.GetDice("Classic");
                     }
 
+                    dices.Add(dice);
                     _currentDiceValues.Add(dice.values[faceIndex]);
                 }
             }
 
-            //diceRoller.SetDiceFaces(_playerData.equippedDices);
-            diceRoller.SetDices(currentDiceFaces);
+            diceRoller.SetDices(dices, currentDiceFaces);
             diceRoller.Roll();
 
 

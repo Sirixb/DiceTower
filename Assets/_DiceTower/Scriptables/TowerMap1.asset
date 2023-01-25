@@ -15,22 +15,6 @@ MonoBehaviour:
   id: TowerMap1
   layers:
   - RoomData:
-    - RoomType: 3
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes:
-        - id: Gold 1
-          amount: 1
-        - id: Gold 2
-          amount: 2
-        - id: Gold 3
-          amount: 5
-        - id: Gold 4
-          amount: 20
-      connections: 00000000
-  - RoomData:
     - RoomType: 0
       CombatData:
         Enemies:
@@ -77,6 +61,22 @@ MonoBehaviour:
             luck: 0
       Treasure:
         prizes: []
+      connections: 00000000
+  - RoomData:
+    - RoomType: 3
+      CombatData:
+        Enemies: []
+        BetEnemies: []
+      Treasure:
+        prizes:
+        - id: Gold 1
+          amount: 1
+        - id: Gold 2
+          amount: 2
+        - id: Gold 3
+          amount: 5
+        - id: Gold 4
+          amount: 20
       connections: 0000000001000000
   - RoomData:
     - RoomType: 0

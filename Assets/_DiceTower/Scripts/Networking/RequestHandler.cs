@@ -8,7 +8,7 @@ namespace _DiceTower.Scripts.Networking
 {
     public class RequestHandler : MonoBehaviour, IService
     {
-        public void MakeRequest(string functionName, Dictionary<string, object> functionParameter, Action<ExecuteFunctionResult> callback)
+        public void SendRequest(string functionName, Dictionary<string, object> functionParameter, Action<ExecuteFunctionResult> callback)
         {
             PlayFabCloudScriptAPI.ExecuteFunction(new ExecuteFunctionRequest()
             {
