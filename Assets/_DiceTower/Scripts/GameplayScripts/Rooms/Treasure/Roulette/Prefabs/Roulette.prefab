@@ -62,21 +62,25 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ee2c78d2f89e621469b6bdcd91c95c16, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 5
-  numberOfDivisions: 24
-  angleDivision: 0
-  isRotationByfriction: 0
-  prefab: {fileID: 5374596923208186483, guid: 942208b001bc992408c6774c5bab9173, type: 3}
-  prizeList: []
-  carruselCircle: {fileID: 5604858597360696777}
-  carruselDivisionList: []
+  numberOfDivisions: 12
   speedMax: 300
   speedMin: 50
-  carruselDivisionPrefab: {fileID: 5604858597451128828}
+  prefab: {fileID: 5374596923208186483, guid: 942208b001bc992408c6774c5bab9173, type: 3}
+  rouletteDivisionPrefab: {fileID: 5604858597451128828}
+  prizeList:
+  - title: Holi
+    amount: 10
+    icon: {fileID: 21300000, guid: 8b44c1c64aeb7184cae04c8850adea85, type: 3}
+  - title: Holi2
+    amount: 10
+    icon: {fileID: 21300000, guid: 40f2d97515d2434418f9dcdd11d438a2, type: 3}
+  - title: Holi3
+    amount: 5
+    icon: {fileID: 21300000, guid: 4ad16adfdf2d1a441879a598de742eb6, type: 3}
+  rouletteCircle: {fileID: 5604858597360696777}
+  rouletteDivisionList: []
   littleThingAnimator: {fileID: 5604858597536283110}
-  currentAngle: 0
-  targetAngle: 0
-  actualDivision: {fileID: 0}
+  currentDivision: {fileID: 0}
 --- !u!1 &5604858596886713392
 GameObject:
   m_ObjectHideFlags: 0
@@ -256,7 +260,7 @@ GameObject:
   - component: {fileID: 5604858597360696774}
   - component: {fileID: 5604858597360696775}
   m_Layer: 5
-  m_Name: CarruselCircle
+  m_Name: RouletteCircle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -412,6 +416,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   angle: 0
+  isPrize: 0
 --- !u!114 &1458808623
 MonoBehaviour:
   m_ObjectHideFlags: 0

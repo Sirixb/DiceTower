@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using PlayFab.CloudScriptModels;
@@ -18,32 +19,42 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
         public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
         {
             _uiHandler.ShowView("Treasure");
+            _roomData = roomData;
 
 
-            PrizeData[] prizeData = new PrizeData[roomData.Treasure.prizes.Count];
-            for (int i = 0; i < roomData.Treasure.prizes.Count; i++)
-            {
-                prizeData[i] = new PrizeData();
-                prizeData[i].title = roomData.Treasure.prizes[i].id;
-                prizeData[i].amount = roomData.Treasure.prizes[i].amount.ToString();
-                //prizeData[i].icon = AssetsManager.Instance.LoadSprite("RouletteSprites",roomData.Treasure.prizes[i].id);
-                prizeData[i].icon = tempSprite;
-            }
+            AskRouletteToServer(floor, roomIndex);
         }
 
-        private void AskRouletteToServer()
+        private void AskRouletteToServer(int floor, int roomIndex)
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
 
-            parameters.Add("towerName", "TowerMap1");
-            parameters.Add("layerIndex", _roomData);
-            parameters.Add("roomIndex", _roomData);
+            parameters.Add("towerName", "TowerMap2");
+            parameters.Add("layerIndex", floor);
+            parameters.Add("roomIndex", roomIndex);
             _requestHandler.SendRequest("Roulette", parameters, InitializeRoulette);
         }
 
         private void InitializeRoulette(ExecuteFunctionResult result)
         {
-            //rouletteController.Initialize(prizeData, 2);
+            RouletteResponse rouletteResponse =
+                JsonUtility.FromJson<RouletteResponse>(result.FunctionResult.ToString());
+
+
+            List<PrizeData> prizeData = new List<PrizeData>();
+            for (int i = 0; i < _roomData.Treasure.prizes.Count; i++)
+            {
+                prizeData.Add(new PrizeData());
+                prizeData[i].title = _roomData.Treasure.prizes[i].id;
+                prizeData[i].amount = _roomData.Treasure.prizes[i].amount.ToString();
+                //prizeData[i].icon = AssetsManager.Instance.LoadSprite("RouletteSprites",roomData.Treasure.prizes[i].id);
+                prizeData[i].icon = tempSprite;
+            }
+
+            PrizeData chosenPrize = prizeData.Find((x => x.title == rouletteResponse.chosen.id));
+            int index = prizeData.IndexOf(chosenPrize);
+            //prizeData.Select(x => x.title == rouletteResponse.chosen.id));
+            rouletteController.Initialize(prizeData, index);
         }
 
         public void Spin()

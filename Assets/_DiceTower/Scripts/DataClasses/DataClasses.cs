@@ -74,7 +74,12 @@ namespace _DiceTower.Scripts.DataClasses
             return MemberwiseClone();
         }
     }
-
+    [Serializable]
+    public class RouletteResponse
+    {
+        public TreasureData rouletteData;
+        public Prize chosen;
+    }
     [Serializable]
     public class Prize
     {
