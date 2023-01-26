@@ -10,7 +10,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
     {
         [SerializeField] private List<int> receivedValues;
         private PoolManager _poolManager;
-        public int[] num;
+       
         void Start()
         {
             _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
