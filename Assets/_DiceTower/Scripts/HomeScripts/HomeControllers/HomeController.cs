@@ -39,8 +39,9 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
         public void Battle()
         {
             Dictionary<string, object> data = new Dictionary<string, object>();
-            data.Add("selectedTower", UserManager.Instance.GetSelectedTower());
-            _requestHandler.SendRequest("EnterTower", data, StartBattleCallback);
+            int index = UserManager.Instance.GetSelectedTower();
+            data.Add("towerName", mainRoadTowers.towers[index].name);
+            _requestHandler.SendRequest("SelectTower", data, StartBattleCallback);
         }
 
         private void StartBattleCallback(ExecuteFunctionResult result)
