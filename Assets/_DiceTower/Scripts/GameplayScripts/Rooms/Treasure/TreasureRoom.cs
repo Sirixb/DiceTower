@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using _DiceTower.Scripts.DataClasses;
@@ -28,8 +29,6 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
         private void AskRouletteToServer(int floor, int roomIndex)
         {
             Dictionary<string, object> parameters = new Dictionary<string, object>();
-
-            parameters.Add("towerName", "TowerMap2");
             parameters.Add("layerIndex", floor);
             parameters.Add("roomIndex", roomIndex);
             _requestHandler.SendRequest("Roulette", parameters, InitializeRoulette);
@@ -54,7 +53,19 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
             PrizeData chosenPrize = prizeData.Find((x => x.title == rouletteResponse.chosen.id));
             int index = prizeData.IndexOf(chosenPrize);
             //prizeData.Select(x => x.title == rouletteResponse.chosen.id));
+            rouletteController.OnEndSpin += EndSpin;
             rouletteController.Initialize(prizeData, index);
+        }
+
+        private void EndSpin()
+        {
+            StartCoroutine(EndSpinDelayed());
+        }
+
+        private IEnumerator EndSpinDelayed()
+        {
+            yield return new WaitForSeconds(1);
+            Victory();
         }
 
         public void Spin()

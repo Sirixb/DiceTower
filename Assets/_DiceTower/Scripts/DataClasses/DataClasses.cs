@@ -21,6 +21,30 @@ namespace _DiceTower.Scripts.DataClasses
         }
     }
 
+    [Serializable]
+    public class TowersData
+    {
+        public List<TowerData> MainRoadTowers;
+        public List<TowerData> EventTowers;
+
+        public TowersData()
+        {
+            MainRoadTowers = new List<TowerData>();
+            EventTowers = new List<TowerData>();
+        }
+    }
+
+    [Serializable]
+    public class TowerData
+    {
+        public string id;
+
+        public TowerData(string id)
+        {
+            this.id = id;
+        }
+        //public int cost;
+    }
 
     [Serializable]
     public class TowerLayer
@@ -74,12 +98,14 @@ namespace _DiceTower.Scripts.DataClasses
             return MemberwiseClone();
         }
     }
+
     [Serializable]
     public class RouletteResponse
     {
         public TreasureData rouletteData;
         public Prize chosen;
     }
+
     [Serializable]
     public class Prize
     {
@@ -145,7 +171,6 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public struct Dice
     {
-        
         public string id;
         public int[] values;
         public string[] specialEffect;

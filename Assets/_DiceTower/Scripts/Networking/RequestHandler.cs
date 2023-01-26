@@ -2,7 +2,9 @@ using System.Collections.Generic;
 using System;
 using UnityEngine;
 using PlayFab;
+using PlayFab.ClientModels;
 using PlayFab.CloudScriptModels;
+using PlayFabError = PlayFab.PlayFabError;
 
 namespace _DiceTower.Scripts.Networking
 {
@@ -17,7 +19,6 @@ namespace _DiceTower.Scripts.Networking
                 FunctionParameter = new
                 {
                     Keys = functionParameter
-               
                 },
                 //This is the data that you would want to pass into your function. -> new Dictionary<string, object>() { { "id", "Tower1" } }
                 //GeneratePlayStreamEvent = false //Set this to true if you would like this call to show up in PlayStream
@@ -34,6 +35,13 @@ namespace _DiceTower.Scripts.Networking
                 Debug.Log($"The {result.FunctionName} function took {result.ExecutionTimeMilliseconds} to complete");
                 Debug.Log($"Result: {result.FunctionResult}");
             }, (PlayFabError error) => { Debug.Log($"Opps Something went wrong: {error.GenerateErrorReport()}"); });
+        }
+
+        public void GetTitleData(List<string> keys, Action<GetTitleDataResult> onTitleReceived)
+        {
+            GetTitleDataRequest getTitleDataRequest = new GetTitleDataRequest() { Keys = keys };
+            PlayFabClientAPI.GetTitleData(getTitleDataRequest, (result) => { onTitleReceived?.Invoke(result); },
+                (PlayFabError error) => { Debug.Log($"Opps Something went wrong: {error.GenerateErrorReport()}"); });
         }
 
         public bool IsReady()

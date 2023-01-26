@@ -1,15 +1,51 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using _DiceTower.Scripts.DataClasses.DataScriptables;
+using _DiceTower.Scripts.Networking;
+using Microsoft.IdentityModel.Clients.ActiveDirectory;
+using PlayFab;
+using PlayFab.ClientModels;
+using Timba.Patterns;
 using UnityEditor;
 using UnityEngine;
 
 namespace _DiceTower.Scripts.DataClasses
 {
-    public class DataBaseManager : MonoBehaviour, IService
+    public class DataBaseManager : SingletonMonoBehaviour<DataBaseManager>, IService
     {
         [SerializeField] private DiceDB diceDB;
+        [SerializeField] private TowersData towers;
+        private bool _isDataLoaded = false;
+        private RequestHandler _requestHandler;
+
+        private void Start()
+        {
+            _requestHandler = ServiceLocator.Instance.GetService<RequestHandler>();
+            StartCoroutine(LoadDB());
+        }
+
+        private IEnumerator LoadDB()
+        {
+            yield return new WaitUntil(() => PlayFabSettings.staticPlayer.IsClientLoggedIn());
+            _requestHandler.GetTitleData(new List<string>()
+            {
+                "TowersData"
+            }, OnTowersDataLoaded);
+        }
+
+        private void OnTowersDataLoaded(GetTitleDataResult getTitleDataResult)
+        {
+            towers = JsonUtility.FromJson<TowersData>(getTitleDataResult.Data["TowersData"]);
+            _isDataLoaded = true;
+        }
+
+        public TowersData GetTowersData()
+        {
+            return towers;
+        }
 
         public Dice[] GetAllDices()
         {
@@ -72,7 +108,7 @@ namespace _DiceTower.Scripts.DataClasses
 #endif
         public bool IsReady()
         {
-            return true;
+            return _isDataLoaded;
         }
     }
 }

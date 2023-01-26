@@ -1,0 +1,84 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &2739173051107738553
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 3959452245986593386}
+  - component: {fileID: 5648308952974955823}
+  m_Layer: 0
+  m_Name: DataBaseManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &3959452245986593386
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2739173051107738553}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 257.51254, y: 1838.4972, z: -3.8196454}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5648308952974955823
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2739173051107738553}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0261dc61941753b469cedb009d5863df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  diceDB:
+    dices:
+    - id: Classic
+      values: 010000000200000003000000040000000500000006000000
+      specialEffect: []
+    - id: Odd
+      values: 010000000100000003000000030000000500000005000000
+      specialEffect: []
+    - id: Safe
+      values: 020000000200000002000000040000000400000004000000
+      specialEffect: []
+    - id: Safe2
+      values: 010000000300000003000000030000000500000006000000
+      specialEffect: []
+    - id: Safe3
+      values: 000000000000000003000000030000000600000007000000
+      specialEffect: []
+    - id: Odd2
+      values: ffffffff0300000003000000050000000500000007000000
+      specialEffect: []
+    - id: BigRisk
+      values: 00000000000000000100000001000000010000000f000000
+      specialEffect: []
+    - id: BigRisk2
+      values: 010000000100000001000000030000000300000003000000
+      specialEffect: []
+    - id: EnemyBasic
+      values: 030000000300000003000000030000000300000003000000
+      specialEffect: []
+    - id: OrcDice
+      values: 040000000400000004000000040000000400000004000000
+      specialEffect: []
+    - id: Boss1
+      values: 050000000500000005000000060000000600000006000000
+      specialEffect: []
+  towers:
+    MainRoadTowers: []
+    EventTowers: []

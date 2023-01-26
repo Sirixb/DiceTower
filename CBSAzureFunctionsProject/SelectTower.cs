@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
+using CBS_Azure_Functions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -16,15 +17,6 @@ namespace Timba.Function
 {
     public static class SelectTower
     {
-        private static PlayFabApiSettings FabSettingAPI = new PlayFabApiSettings
-        {
-            TitleId =
-                "BB218",
-            DeveloperSecretKey =
-                "Z9PWPCIOWD7X4A6IXABIAH1YBF64O6ZES5C9XNP63N87UGJTIK"
-        };
-
-
         [FunctionName("SelectTower")]
         public static async Task<IActionResult> Run(
             [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
@@ -45,7 +37,7 @@ namespace Timba.Function
             string towerName = data.FunctionArgument.Keys["towerName"];
 
 
-            var serverApi = new PlayFabServerInstanceAPI(FabSettingAPI);
+            var serverApi = new PlayFabServerInstanceAPI(PlayfabMethods.FabSettingAPI);
 
             //Create request
             var request = new GetTitleDataRequest
@@ -53,7 +45,7 @@ namespace Timba.Function
                 Keys = new List<string>() { towerName }
             };
             //Send request
-            var getTitleData = await serverApi.GetTitleDataAsync(request);
+            var getTitleData = await serverApi.GetTitleInternalDataAsync(request);
             //Get result data
             var resultData = getTitleData.Result.Data;
             string responseMessage;
@@ -69,15 +61,17 @@ namespace Timba.Function
                     CurrentTowerData currentTowerData = new CurrentTowerData();
                     currentTowerData.CurrentFloor = 0;
                     currentTowerData.CurrencyAmount = 10;
-                    currentTowerData.TowerId = TowerData.Id;
-                    currentTowerData.TowerProgress = new TowerProgress[TowerData.layers.Count];
-                    for (int i = 0; i < TowerData.layers.Count; i++)
+                    currentTowerData.TowerId = TowerData.id;
+                    currentTowerData.TowerProgress = new TowerProgress[TowerData.floors.Count];
+                    for (int i = 0; i < TowerData.floors.Count; i++)
                     {
                         currentTowerData.TowerProgress[i] = new TowerProgress();
                     }
 
 //it Creates player data
-                    UpdateUserDataResult dataResult = await SavePlayerData(playfabID,"CurrentTowerData",currentTowerData);
+                    UpdateUserDataResult dataResult =
+                        await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.CurrentPlayerTower,
+                            currentTowerData);
 
 
                     return new OkObjectResult(responseMessage);
@@ -87,26 +81,6 @@ namespace Timba.Function
             responseMessage = "Something Wrong";
 
             return new OkObjectResult(responseMessage);
-        }
-
-
-        private static async Task<UpdateUserDataResult> SavePlayerData<T>(string profileID, string playerDataKey,
-            T dailyObject)
-        {
-            var serverApi = new PlayFabServerInstanceAPI(FabSettingAPI);
-            var indexRawData = JsonConvert.SerializeObject(dailyObject);
-
-            var playerData = new Dictionary<string, string>();
-            playerData[playerDataKey] = indexRawData;
-
-            var updateDataRequest = new UpdateUserInternalDataRequest
-            {
-                PlayFabId = profileID,
-                Data = playerData
-            };
-
-            var result = await serverApi.UpdateUserInternalDataAsync(updateDataRequest);
-            return result.Result;
         }
     }
 

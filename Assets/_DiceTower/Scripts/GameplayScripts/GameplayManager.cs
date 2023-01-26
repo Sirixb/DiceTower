@@ -27,7 +27,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             //Invoke(nameof(InitializeRoom), 1);
             betController = ServiceLocator.Instance.GetService<BetController>();
             _dataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
-            mapManager.InitializeMap(UserManager.Instance.GetSelectedTower());
+            mapManager.InitializeMap(TowerPersistentData.GetTowerMap());
             mapManager.OnLevelSelected += InitializeRoom;
             SetBindings();
         }

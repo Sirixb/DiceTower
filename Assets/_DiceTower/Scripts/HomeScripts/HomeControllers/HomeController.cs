@@ -1,7 +1,10 @@
+using System.Collections;
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.DataScriptables;
 using _DiceTower.Scripts.HomeScripts.HomeUI;
 using _DiceTower.Scripts.Networking;
+using PlayFab;
 using PlayFab.CloudScriptModels;
 using Timba.Patterns;
 using UnityEngine;
@@ -11,20 +14,28 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
 {
     public class HomeController : MonoBehaviour
     {
-        [SerializeField] private TowerContainer mainRoadTowers;
         [SerializeField] private MainUI mainUI;
 
         private RequestHandler _requestHandler;
+        private DataBaseManager _dataBase;
 
         private void Start()
         {
             _requestHandler = ServiceLocator.Instance.GetService<RequestHandler>();
+            _dataBase = ServiceLocator.Instance.GetService<DataBaseManager>();
             Initialize();
         }
 
         private void Initialize()
         {
-            mainUI.SetLevels(mainRoadTowers, 0);
+            StartCoroutine(InitializeAsync());
+        }
+
+        private IEnumerator InitializeAsync()
+        {
+            yield return new WaitUntil(() => PlayFabSettings.staticPlayer.IsClientLoggedIn());
+            yield return new WaitUntil(() => _dataBase.IsReady());
+            mainUI.SetLevels(_dataBase.GetTowersData(), 0);
             mainUI.SelectTower -= SelectTower;
             mainUI.SelectTower += SelectTower;
         }
@@ -40,18 +51,15 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
         {
             Dictionary<string, object> data = new Dictionary<string, object>();
             int index = UserManager.Instance.GetSelectedTower();
-            data.Add("towerName", mainRoadTowers.towers[index].name);
+            data.Add("towerName", _dataBase.GetTowersData().MainRoadTowers[index].id);
             _requestHandler.SendRequest("SelectTower", data, StartBattleCallback);
         }
 
         private void StartBattleCallback(ExecuteFunctionResult result)
         {
-            EnterBattleResponse enterBattleResponse =
-                JsonUtility.FromJson<EnterBattleResponse>(result.FunctionResult.ToString());
-            if (enterBattleResponse.isEntered)
-            {
-                GoToGameplay();
-            }
+            var tower = Newtonsoft.Json.JsonConvert.DeserializeObject<TowerMap>(result.FunctionResult.ToString());
+            TowerPersistentData.SetTowerMap(tower);
+            GoToGameplay();
         }
 
         private void GoToGameplay()
