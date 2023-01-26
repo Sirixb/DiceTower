@@ -17,7 +17,6 @@ public class LoginUI : MonoBehaviour
     public event Action<CBSLoginResult, string, string> OnLogined;
 
     private IAuth Auth { get; set; }
-    private AuthPrefabs AuthUIData { get; set; }
 
     private string _mail;
     private string _password;
@@ -30,7 +29,6 @@ public class LoginUI : MonoBehaviour
     public void Initialize()
     {
         Auth = CBSModule.Get<CBSAuth>();
-        AuthUIData = CBSScriptable.Get<AuthPrefabs>();
     }
 
     public void Login(string mail, string password)
@@ -111,21 +109,7 @@ public class LoginUI : MonoBehaviour
     {
         return OnLogined.GetInvocationList().Length != 0;
     }
-
-    public void OnRegistration()
-    {
-        var registrationPrefab = AuthUIData.RegisterForm;
-        UIView.ShowWindow(registrationPrefab);
-        HideWindow();
-    }
-
-    public void OnFogotPassword()
-    {
-        var recoveryPrefab = AuthUIData.RecoveryForm;
-        UIView.ShowWindow(recoveryPrefab);
-        HideWindow();
-    }
-
+    
     // check if inputs is not null
     private bool InputValid()
     {

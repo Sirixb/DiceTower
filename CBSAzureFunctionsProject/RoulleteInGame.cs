@@ -64,7 +64,7 @@ namespace Timba.Function
                     TreasureData treasure = TowerData.layers[layerIndex].RoomData[roomIndex].Treasure.ToObject<TreasureData>();
                     Random r = new Random();
                     int random = r.Next(0, treasure.prizes.Count);
-                    RouletteResponseDTO rouletteResponse = new RouletteResponseDTO{rouletteData = treasure,choosed = treasure.prizes[random]};
+                    RouletteResponseDTO rouletteResponse = new RouletteResponseDTO{rouletteData = treasure,chosen = treasure.prizes[random]};
                     
 
                     var currecyRequest = new AddUserVirtualCurrencyRequest{
@@ -107,6 +107,6 @@ namespace Timba.Function
     public class RouletteResponseDTO
     {
         public TreasureData rouletteData;
-        public Prize choosed;
+        public Prize chosen;
     }
 }
