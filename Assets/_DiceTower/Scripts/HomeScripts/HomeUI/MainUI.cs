@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.DataScriptables;
 using UnityEngine;
 using UnityEngine.UI.Extensions;
@@ -21,9 +22,9 @@ namespace _DiceTower.Scripts.HomeScripts.HomeUI
         {
         }
 
-        public void SetLevels(TowerContainer mainRoadTowers, int index)
+        public void SetLevels(TowersData towerData, int index)
         {
-            for (int j = 0; j < mainRoadTowers.towers.Count || j < _towerHomeUI.Count; j++)
+            for (int j = 0; j < towerData.MainRoadTowers.Count || j < _towerHomeUI.Count; j++)
             {
                 if (j <= _towerHomeUI.Count)
                 {
@@ -31,7 +32,7 @@ namespace _DiceTower.Scripts.HomeScripts.HomeUI
                     _towerHomeUI[j].gameObject.SetActive(true);
                 }
 
-                if (j >= mainRoadTowers.towers.Count)
+                if (j >= towerData.MainRoadTowers.Count)
                 {
                     _towerHomeUI[j].gameObject.SetActive(false);
                 }

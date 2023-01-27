@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 namespace _DiceTower.Scripts.DataClasses.DataScriptables
 {
@@ -9,23 +10,23 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
     public class TowerMap : ScriptableObject
     {
         public string id;
-        public List<TowerLayer> layers;
+        [FormerlySerializedAs("layers")] public List<TowerLayer> floors;
 
 #if UNITY_EDITOR
         [Sirenix.OdinInspector.Button]
         public void CreateConnections()
         {
-            for (int i = 0; i < layers.Count - 1; i++)
+            for (int i = 0; i < floors.Count - 1; i++)
             {
-                for (int j = 0; j < layers[i].RoomData.Count; j++)
+                for (int j = 0; j < floors[i].RoomData.Count; j++)
                 {
-                    float multiplier = (float)layers[i + 1].RoomData.Count / layers[i].RoomData.Count;
+                    float multiplier = (float)floors[i + 1].RoomData.Count / floors[i].RoomData.Count;
                     int connectionAmount = Mathf.CeilToInt(multiplier);
-                    layers[i].RoomData[j].connections = new List<int>();
+                    floors[i].RoomData[j].connections = new List<int>();
                     //THIS CREATE ONLY SOME CONNECTIONS THAT NOT CROSS EACH OTHER
                     for (int k = 0; k < connectionAmount; k++)
                     {
-                        layers[i].RoomData[j].connections.Add(Mathf.FloorToInt(multiplier * j) + k);
+                        floors[i].RoomData[j].connections.Add(Mathf.FloorToInt(multiplier * j) + k);
                     }
 
                     // //THIS CREATE ALL CONNECTIONS

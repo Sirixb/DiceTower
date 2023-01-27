@@ -26,17 +26,17 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         public void CreateMap(TowerMap map, int currentLayer, int previewsRoom)
         {
             DestroyRooms();
-            for (int i = 0; i < map.layers.Count; i++)
+            for (int i = 0; i < map.floors.Count; i++)
             {
                 _layers.Add(Instantiate(levelLayer, roomsContainer.transform));
                 _layers[^1].transform.SetAsFirstSibling();
                 _levels.Add(new List<MapUILevel>());
-                for (int j = 0; j < map.layers[i].RoomData.Count; j++)
+                for (int j = 0; j < map.floors[i].RoomData.Count; j++)
                 {
                     _levels[^1].Add(Instantiate(levelPrefab, _layers[^1].transform));
 
                     bool hasConnection = IsThisRoomActive(map, currentLayer, previewsRoom, i, j);
-                    _levels[^1][^1].SetLevel(i, j, (RoomData)map.layers[i].RoomData[j].Clone(), currentLayer,
+                    _levels[^1][^1].SetLevel(i, j, (RoomData)map.floors[i].RoomData[j].Clone(), currentLayer,
                         hasConnection);
                     _levels[^1][^1].OnLevelSelected += SelectLevel;
                 }
@@ -57,7 +57,7 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
 
             if (currentLayer > 0)
             {
-                return map.layers[currentLayer - 1].RoomData[previewsRoom]
+                return map.floors[currentLayer - 1].RoomData[previewsRoom]
                     .connections.Contains(roomIndex);
             }
             else
@@ -72,7 +72,7 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
             {
                 DestroyLines();
                 yield return new WaitForSeconds(1f);
-                SetScrollLevel(((float)currentLayer / map.layers.Count));
+                SetScrollLevel(((float)currentLayer / map.floors.Count));
                 yield return new WaitForSeconds(1f);
                 CreateLines(map, currentLayer);
                 _isLinesCreated = true;

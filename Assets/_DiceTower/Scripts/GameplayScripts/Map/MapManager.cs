@@ -13,35 +13,35 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         [SerializeField] private MapUI mapUI;
 
-        //TODO 
-        [SerializeField] private List<TowerMap> towerMaps;
+        private TowerMap _towerMap;
         public event Action<RoomData, int, int> OnLevelSelected;
 
         private int _currentTower;
         private int _currentFloor;
         private int _previousRoom;
 
-        public void InitializeMap(int selectedTower)
+        public void InitializeMap(TowerMap towerMap)
         {
-            mapUI.CreateMap(towerMaps[selectedTower], _currentFloor, _previousRoom);
+            _towerMap = towerMap;
+            mapUI.CreateMap(_towerMap, _currentFloor, _previousRoom);
             mapUI.OnLevelSelected += SelectLevel;
         }
 
-        public RoomData GetRoomData(int towerIndex, int layerIndex, int roomIndex)
+        public RoomData GetRoomData(int layerIndex, int roomIndex)
         {
-            return (RoomData)towerMaps[towerIndex].layers[layerIndex].RoomData[roomIndex].Clone();
+            return (RoomData)_towerMap.floors[layerIndex].RoomData[roomIndex].Clone();
         }
 
         public void NextLevel(int previousRoom)
         {
             _currentFloor++;
             _previousRoom = previousRoom;
-            mapUI.CreateMap(towerMaps[0], _currentFloor, _previousRoom);
+            mapUI.CreateMap(_towerMap, _currentFloor, _previousRoom);
         }
 
         private void SelectLevel(int layer, int level)
         {
-            OnLevelSelected?.Invoke((RoomData)towerMaps[0].layers[layer].RoomData[level].Clone(), layer, level);
+            OnLevelSelected?.Invoke((RoomData)_towerMap.floors[layer].RoomData[level].Clone(), layer, level);
         }
     }
 }

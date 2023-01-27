@@ -33,6 +33,8 @@ public class RouletteController : MonoBehaviour
     private int result = 1;
     private List<float> determinedAngles;
     private bool isInitialized = false;
+    private bool isRotating = false;
+    public Action OnEndSpin;
 
     public void Initialize(List<PrizeData> prizes, int result = -1)
     {
@@ -111,6 +113,11 @@ public class RouletteController : MonoBehaviour
         CheckForChangeCurrentDivision();
     }
 
+    private void EndSpin()
+    {
+        OnEndSpin.Invoke();
+    }
+
     private void DeterministicResultUpdate()
     {
         currentAngle = NormalizeAngle(currentAngle);
@@ -141,6 +148,15 @@ public class RouletteController : MonoBehaviour
                 currentAngle += Mathf.Abs(step) * GetLeftOrRigth(currentAngle, targetAngle);
                 rouletteCircle.transform.rotation = Quaternion.Euler(rouletteCircle.transform.eulerAngles.x,
                     rouletteCircle.transform.eulerAngles.y, currentAngle);
+            }
+            else
+            {
+                if (isRotating)
+                {
+                    EndSpin();
+                    isInitialized = false;
+                    isRotating = false;
+                }
             }
         }
 
@@ -403,6 +419,8 @@ public class RouletteController : MonoBehaviour
                 ReduceAngle();
             }
         }
+
+        isRotating = true;
     }
 
 
