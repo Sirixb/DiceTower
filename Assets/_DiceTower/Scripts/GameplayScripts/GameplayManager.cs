@@ -91,7 +91,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             if (roomData == null) return;
             _currentRoom = GetRoom(roomData.RoomType);
             SetRoomBindings();
-            _currentRoom.SetRoom(roomData, playerData, roomIndex, floor);
+            _currentRoom.SetRoom(roomData, playerData, floor, roomIndex);
             diceRoller.ReleaseDices();
             combatUI.ActiveRollDices(false);
         }
@@ -181,11 +181,6 @@ namespace _DiceTower.Scripts.GameplayScripts
         public void Battle()
         {
             _currentRoom.Calculate(diceRoller.GetDicesValues());
-        }
-
-        private void NextLevel(int roomBeated)
-        {
-            mapManager.NextLevel(roomBeated);
         }
 
         private void OnRoomBeated(int roomBeated)

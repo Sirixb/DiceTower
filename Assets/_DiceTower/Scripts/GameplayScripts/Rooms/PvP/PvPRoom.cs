@@ -7,6 +7,7 @@ namespace _DiceTower.Scripts.GameplayScripts
     {
         public override void SetRoom(RoomData roomData, PlayerData playerData, int floor,int roomIndex)
         {
+            base.SetRoom(roomData, playerData, floor, roomIndex);
             Victory();
         }
 

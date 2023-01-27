@@ -19,10 +19,8 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
 
         public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
         {
+            base.SetRoom(roomData, playerData, floor, roomIndex);
             _uiHandler.ShowView("Treasure");
-            _roomData = roomData;
-
-
             AskRouletteToServer(floor, roomIndex);
         }
 

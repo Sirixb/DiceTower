@@ -32,8 +32,10 @@ namespace _DiceTower.Scripts.GameplayScripts
             _enemies = new List<EnemyController>();
         }
 
-        public override void SetRoom(RoomData roomData, PlayerData playerData,int floor, int roomIndex)
+
+        public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
         {
+            base.SetRoom(roomData, playerData, floor, roomIndex);
             _roomData = roomData;
             _playerData = playerData;
             _roomIndex = roomIndex;
@@ -147,14 +149,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
             if (_playerData.gold > 0)
             {
-                // if (_enemies.Count > 0)
-                // {
-                //     SetToReroll();
-                // }
-                // else
-                // {
                 Victory();
-                //}
             }
         }
 

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using _DiceTower.Scripts.Networking;
+using PlayFab.CloudScriptModels;
 using Timba.Patterns;
 using UnityEngine;
 
@@ -13,6 +14,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         protected RoomData _roomData;
         protected PlayerData _playerData;
         protected int _roomIndex;
+        protected int _floorIndex;
         protected UIHandler _uiHandler;
         protected RequestHandler _requestHandler;
         public event Action OnShowBet;
@@ -25,7 +27,12 @@ namespace _DiceTower.Scripts.GameplayScripts
             _requestHandler = ServiceLocator.Instance.GetService<RequestHandler>();
         }
 
-        public abstract void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex);
+        public virtual void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
+        {
+            _roomIndex = roomIndex;
+            _floorIndex = floor;
+            _roomData = roomData;
+        }
 
         public abstract void AcceptBet(bool isAccepted);
 
@@ -36,8 +43,23 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         protected virtual void Victory()
         {
+            SendRoomCompleted();
+            //OnVictory?.Invoke(_roomIndex);
+        }
+
+//THIS IS TEMPORAL THE COMPLETED ROOM SHOULD BE CALL SERVER SIDE AND REMOVED FORM PLAYFAB
+        private void SendRoomCompleted()
+        {
+            Dictionary<string, object> dictionary = new Dictionary<string, object>();
+            dictionary.Add("floor", _floorIndex);
+            _requestHandler.SendRequest("CompleteRoom", dictionary, RoomCompleted);
+        }
+
+        private void RoomCompleted(ExecuteFunctionResult obj)
+        {
             OnVictory?.Invoke(_roomIndex);
         }
+
 
         protected virtual void Defeated()
         {

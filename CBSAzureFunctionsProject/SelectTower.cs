@@ -84,27 +84,5 @@ namespace Timba.Function
         }
     }
 
-    public class CurrentTowerData
-    {
-        public int CurrentFloor;
-        public int CurrencyAmount;
-        public string TowerId;
-        public TowerProgress[] TowerProgress;
-    }
-
-    public class TowerProgress
-    {
-        public int SelectedRoom;
-        public bool IsCompleted;
-
-        public TowerProgress()
-        {
-            SelectedRoom = -1;
-            IsCompleted = false;
-        }
-    }
-
-    public class ResponseTower
-    {
-    }
+  
 }

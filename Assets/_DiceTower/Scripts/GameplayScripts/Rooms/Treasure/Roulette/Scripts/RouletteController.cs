@@ -134,7 +134,14 @@ public class RouletteController : MonoBehaviour
             if (Mathf.Abs(speed) <= speedMin / 2)
             {
                 _isRotationByfriction = false;
-                targetAngle = GetCloserDivisionToAngle(currentAngle).angle;
+                if (result == -1)
+                {
+                    targetAngle = GetCloserDivisionToAngle(currentAngle).angle;
+                }
+                else
+                {
+                    targetAngle = GetCloserDivisionToAngleResult(currentAngle).angle;
+                }
             }
 
             currentAngle += step;
@@ -290,43 +297,43 @@ public class RouletteController : MonoBehaviour
         float closerDistance;
         closerDistance = GetAngleDistance(tempDivision.angle, angle);
 
-        if (result == -1)
-        {
-            for (int i = 1; i < rouletteDivisionList.Length; i++)
-            {
-                if (GetAngleDistance(rouletteDivisionList[i].angle, angle) < closerDistance)
-                {
-                    tempDivision = rouletteDivisionList[i];
-                    closerDistance = GetAngleDistance(rouletteDivisionList[i].angle, angle);
-                }
-            }
 
+        for (int i = 1; i < rouletteDivisionList.Length; i++)
+        {
+            if (GetAngleDistance(rouletteDivisionList[i].angle, angle) < closerDistance)
+            {
+                tempDivision = rouletteDivisionList[i];
+                closerDistance = GetAngleDistance(rouletteDivisionList[i].angle, angle);
+            }
+        }
+
+        return tempDivision;
+    }
+
+    private RouletteDivision GetCloserDivisionToAngleResult(float angle)
+    {
+        RouletteDivision tempDivision = null;
+        RouletteDivision[] rouletteDivisions = GetDeterminedDivision();
+        if (rouletteDivisions.Length <= 0)
+        {
+            Debug.Log("NO prizes in this roulette");
+            result = -1;
             return tempDivision;
         }
-        else //DETERMINISTIC RESULT
+
+        tempDivision = null;
+        float closerDistance = 1000; //GetAngleDistance(tempDivision.angle, angle);
+        for (int i = 0; i < rouletteDivisions.Length; i++)
         {
-            RouletteDivision[] rouletteDivisions = GetDeterminedDivision();
-            if (rouletteDivisions.Length <= 0)
+            if (GetLeftOrRigth(currentAngle, rouletteDivisions[i].angle) == GetCurrentDirection() &&
+                GetAngleDistance(rouletteDivisions[i].angle, angle) < closerDistance)
             {
-                Debug.Log("NO prizes in this roulette");
-                result = -1;
-                return tempDivision;
+                tempDivision = rouletteDivisions[i];
+                closerDistance = GetAngleDistance(rouletteDivisions[i].angle, angle);
             }
-
-            tempDivision = null;
-            closerDistance = 1000; //GetAngleDistance(tempDivision.angle, angle);
-            for (int i = 0; i < rouletteDivisions.Length; i++)
-            {
-                if (GetLeftOrRigth(currentAngle, rouletteDivisions[i].angle) == GetCurrentDirection() &&
-                    GetAngleDistance(rouletteDivisions[i].angle, angle) < closerDistance)
-                {
-                    tempDivision = rouletteDivisions[i];
-                    closerDistance = GetAngleDistance(rouletteDivisions[i].angle, angle);
-                }
-            }
-
-            return tempDivision;
         }
+
+        return tempDivision;
     }
 
     private RouletteDivision[] GetDeterminedDivision()
