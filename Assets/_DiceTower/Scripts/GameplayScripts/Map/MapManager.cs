@@ -3,6 +3,10 @@ using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.DataScriptables;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
+using _DiceTower.Scripts.Networking;
+using Newtonsoft.Json;
+using PlayFab.CloudScriptModels;
+using Timba.Patterns;
 using UnityEngine;
 
 namespace _DiceTower.Scripts.GameplayScripts
@@ -19,6 +23,13 @@ namespace _DiceTower.Scripts.GameplayScripts
         private int _currentTower;
         private int _currentFloor;
         private int _previousRoom;
+
+        private RequestHandler _requestHandler;
+
+        private void Start()
+        {
+            _requestHandler = ServiceLocator.Instance.GetService<RequestHandler>();
+        }
 
         public void InitializeMap(TowerMap towerMap)
         {
@@ -41,7 +52,27 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         private void SelectLevel(int layer, int level)
         {
-            OnLevelSelected?.Invoke((RoomData)_towerMap.floors[layer].RoomData[level].Clone(), layer, level);
+            EnterLevel(layer, level);
+            //OnLevelSelected?.Invoke((RoomData)_towerMap.floors[layer].RoomData[level].Clone(), layer, level);
+        }
+
+        private void EnterLevel(int layer, int level)
+        {
+            Dictionary<string, object> dictionary = new Dictionary<string, object>();
+            dictionary.Add("roomIndex", level);
+            _requestHandler.SendRequest("EnterRoom", dictionary, OnEnterLevelResponse);
+        }
+
+        private void OnEnterLevelResponse(ExecuteFunctionResult result)
+        {
+            EnterRoomResponse response =
+                JsonConvert.DeserializeObject<EnterRoomResponse>(result.FunctionResult.ToString());
+
+            if (response != null)
+            {
+                OnLevelSelected?.Invoke((RoomData)_towerMap.floors[response.floor].RoomData[response.roomIndex].Clone(),
+                    response.floor, response.roomIndex);
+            }
         }
     }
 }
