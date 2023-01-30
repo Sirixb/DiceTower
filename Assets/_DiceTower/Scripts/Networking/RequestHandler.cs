@@ -1,5 +1,7 @@
 using System.Collections.Generic;
 using System;
+using _DiceTower.Scripts.Testing;
+using Codice.CM.Common;
 using UnityEngine;
 using PlayFab;
 using PlayFab.ClientModels;
@@ -13,6 +15,12 @@ namespace _DiceTower.Scripts.Networking
         public void SendRequest(string functionName, Dictionary<string, object> functionParameter,
             Action<ExecuteFunctionResult> callback)
         {
+            if (TestingDiceTower.Instance.isServerLess)
+            {
+                Debug.LogError("Is trying to use the server");
+                return;
+            }
+            
             PlayFabCloudScriptAPI.ExecuteFunction(new ExecuteFunctionRequest()
             {
                 FunctionName = functionName, //This should be the name of your Azure Function that you created.
@@ -39,6 +47,11 @@ namespace _DiceTower.Scripts.Networking
 
         public void GetTitleData(List<string> keys, Action<GetTitleDataResult> onTitleReceived)
         {
+            if (TestingDiceTower.Instance.isServerLess)
+            {
+                Debug.LogError("Is trying to use the server");
+                return;
+            }
             GetTitleDataRequest getTitleDataRequest = new GetTitleDataRequest() { Keys = keys };
             PlayFabClientAPI.GetTitleData(getTitleDataRequest, (result) => { onTitleReceived?.Invoke(result); },
                 (PlayFabError error) => { Debug.Log($"Opps Something went wrong: {error.GenerateErrorReport()}"); });

@@ -5,6 +5,7 @@ using System.IO;
 using System.Linq;
 using _DiceTower.Scripts.DataClasses.DataScriptables;
 using _DiceTower.Scripts.Networking;
+using _DiceTower.Scripts.Testing;
 using Microsoft.IdentityModel.Clients.ActiveDirectory;
 using PlayFab;
 using PlayFab.ClientModels;
@@ -20,6 +21,9 @@ namespace _DiceTower.Scripts.DataClasses
         [SerializeField] private TowersData towers;
         private bool _isDataLoaded = false;
         private RequestHandler _requestHandler;
+        
+        //THIS IS ONLY FOR TESTING BUT IT SHOULD BE REMOVED, OR MAKE IT UNITY EDITOR ONLY, THIS DATA SHOULDN'T BE INSIDE THE GAME
+        [SerializeField] private TowerContainer towerContainer;
 
         private void Start()
         {
@@ -30,6 +34,13 @@ namespace _DiceTower.Scripts.DataClasses
         private IEnumerator LoadDB()
         {
             yield return new WaitUntil(() => PlayFabSettings.staticPlayer.IsClientLoggedIn());
+
+            if (TestingDiceTower.Instance.isServerLess)
+            {
+                _isDataLoaded = true;
+                yield break;
+            }
+
             _requestHandler.GetTitleData(new List<string>()
             {
                 "TowersData"
@@ -40,6 +51,11 @@ namespace _DiceTower.Scripts.DataClasses
         {
             towers = JsonUtility.FromJson<TowersData>(getTitleDataResult.Data["TowersData"]);
             _isDataLoaded = true;
+        }
+
+        public TowerMap GetMainRoadTower(string id)
+        {
+            return towerContainer.mainRoadTowers.First(x => x.id == id);
         }
 
         public TowersData GetTowersData()

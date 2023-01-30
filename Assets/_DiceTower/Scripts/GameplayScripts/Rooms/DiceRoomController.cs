@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using _DiceTower.Scripts.Networking;
+using _DiceTower.Scripts.Testing;
 using PlayFab.CloudScriptModels;
 using Timba.Patterns;
 using UnityEngine;
@@ -43,8 +44,13 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         protected virtual void Victory()
         {
+            if (TestingDiceTower.Instance.isServerLess)
+            {
+                OnVictory?.Invoke(_roomIndex);
+                return;
+            }
+
             SendRoomCompleted();
-            //OnVictory?.Invoke(_roomIndex);
         }
 
 //THIS IS TEMPORAL THE COMPLETED ROOM SHOULD BE CALL SERVER SIDE AND REMOVED FORM PLAYFAB
