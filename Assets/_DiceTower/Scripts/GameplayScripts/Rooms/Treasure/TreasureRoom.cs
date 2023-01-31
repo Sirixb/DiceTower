@@ -4,9 +4,11 @@ using System.Collections.Generic;
 using System.Linq;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
+using _DiceTower.Scripts.Testing;
 using PlayFab.CloudScriptModels;
 using Timba.Patterns;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace _DiceTower.Scripts.GameplayScripts.Rooms
 {
@@ -26,6 +28,14 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
 
         private void AskRouletteToServer(int floor, int roomIndex)
         {
+            if (TestingDiceTower.Instance.isServerLess)
+            {
+                int index = Random.Range(0, _roomData.Treasure.prizes.Count);
+                
+                InitializeRoulette(_roomData.Treasure.prizes[index].id);
+                return;
+            }
+
             Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("layerIndex", floor);
             parameters.Add("roomIndex", roomIndex);
@@ -36,9 +46,15 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
         {
             RouletteResponse rouletteResponse =
                 JsonUtility.FromJson<RouletteResponse>(result.FunctionResult.ToString());
+            
+            
+            InitializeRoulette(rouletteResponse.chosen.id);
+        }
 
-
+        private void InitializeRoulette(string chosenResult)
+        {
             List<PrizeData> prizeData = new List<PrizeData>();
+
             for (int i = 0; i < _roomData.Treasure.prizes.Count; i++)
             {
                 prizeData.Add(new PrizeData());
@@ -48,7 +64,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
                 prizeData[i].icon = tempSprite;
             }
 
-            PrizeData chosenPrize = prizeData.Find((x => x.title == rouletteResponse.chosen.id));
+            PrizeData chosenPrize = prizeData.Find((x => x.title == chosenResult));
             int index = prizeData.IndexOf(chosenPrize);
             //prizeData.Select(x => x.title == rouletteResponse.chosen.id));
             rouletteController.OnEndSpin += EndSpin;

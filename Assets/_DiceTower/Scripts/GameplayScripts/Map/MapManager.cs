@@ -4,6 +4,7 @@ using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.DataScriptables;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using _DiceTower.Scripts.Networking;
+using _DiceTower.Scripts.Testing;
 using Newtonsoft.Json;
 using PlayFab.CloudScriptModels;
 using Timba.Patterns;
@@ -50,16 +51,23 @@ namespace _DiceTower.Scripts.GameplayScripts
             mapUI.CreateMap(_towerMap, _currentFloor, _previousRoom);
         }
 
-        private void SelectLevel(int layer, int level)
+        private void SelectLevel(int floor, int roomIndex)
         {
-            EnterLevel(layer, level);
+            EnterLevel(floor, roomIndex);
             //OnLevelSelected?.Invoke((RoomData)_towerMap.floors[layer].RoomData[level].Clone(), layer, level);
         }
 
-        private void EnterLevel(int layer, int level)
+        private void EnterLevel(int floor, int roomIndex)
         {
+            if (TestingDiceTower.Instance.isServerLess)
+            {
+                OnLevelSelected?.Invoke((RoomData)_towerMap.floors[floor].RoomData[roomIndex].Clone(),
+                    floor, roomIndex);
+                return;
+            }
+
             Dictionary<string, object> dictionary = new Dictionary<string, object>();
-            dictionary.Add("roomIndex", level);
+            dictionary.Add("roomIndex", roomIndex);
             _requestHandler.SendRequest("EnterRoom", dictionary, OnEnterLevelResponse);
         }
 

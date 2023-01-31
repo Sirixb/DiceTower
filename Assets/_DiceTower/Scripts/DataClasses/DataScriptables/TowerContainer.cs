@@ -11,7 +11,7 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
     [CreateAssetMenu(fileName = "TowerContainer", menuName = "DiceTowerScriptables/TowerContainer", order = 1)]
     public class TowerContainer : ScriptableObject
     {
-        [FormerlySerializedAs("towers")] public List<TowerMap> mainRoadTowers;
+        public List<TowerMap> mainRoadTowers;
         public List<TowerMap> eventTowers;
 
 #if UNITY_EDITOR
@@ -27,6 +27,7 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
                     towersData.MainRoadTowers.Add(new TowerData(mainRoadTowers[i].id));
                 }
             }
+
             for (int i = 0; i < eventTowers.Count; i++)
             {
                 if (!string.IsNullOrEmpty(eventTowers[i].id))

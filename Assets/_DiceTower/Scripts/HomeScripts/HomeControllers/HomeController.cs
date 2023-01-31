@@ -4,6 +4,7 @@ using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.DataScriptables;
 using _DiceTower.Scripts.HomeScripts.HomeUI;
 using _DiceTower.Scripts.Networking;
+using _DiceTower.Scripts.Testing;
 using PlayFab;
 using PlayFab.CloudScriptModels;
 using Timba.Patterns;
@@ -52,6 +53,14 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
             Dictionary<string, object> data = new Dictionary<string, object>();
             int index = UserManager.Instance.GetSelectedTower();
             data.Add("towerName", _dataBase.GetTowersData().MainRoadTowers[index].id);
+            
+            if (TestingDiceTower.Instance.isServerLess)
+            {
+                TowerPersistentData.SetTowerMap(_dataBase.GetMainRoadTower(_dataBase.GetTowersData().MainRoadTowers[index].id));
+                GoToGameplay();
+                return;
+            }
+            
             _requestHandler.SendRequest("SelectTower", data, StartBattleCallback);
         }
 
