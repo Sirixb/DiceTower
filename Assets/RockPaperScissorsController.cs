@@ -16,19 +16,23 @@ public class RockPaperScissorsController : MonoBehaviour
             player = 0;
             NPC();
             playerResult = RockPaperScissors.rock;
+            CalculteMatchResult();
         }
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
             player = 1;
             NPC();
             playerResult = RockPaperScissors.paper;
+            CalculteMatchResult();
         }
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
             player = 2;
             NPC();
             playerResult = RockPaperScissors.scissors;
+            CalculteMatchResult();
         }
+        
     }
 
     //public int Rock;
@@ -36,7 +40,7 @@ public class RockPaperScissorsController : MonoBehaviour
     //public int Scrissors;
     public int npc;
     public int player;
-    
+    public int v, d, e;
     public RockPaperScissors npcResult;
     public RockPaperScissors playerResult;
     /*public void SetRock()
@@ -92,24 +96,39 @@ public class RockPaperScissorsController : MonoBehaviour
     public void CalculteMatchResult()
     {
 
-        if (npc == player)
+        /*if (npc == player)
         {
+            e += 1;
             Debug.Log("tie");
         }
         if (AddYSubstract(npc, -1) < player)
         {
+            v += 1;
             Debug.Log("victory");
         }
         if (AddYSubstract(npc, 1) > player)
         {
+            d += 1;
+            Debug.Log("Defeated");
+        }*/
+       
+        if(0 == 2 || 1 == 0 || 2 == 1)
+        {
+            Debug.Log("victory");
+        }
+        else if (0 == 1 || 1 == 2 || 2 == 0)
+        {
             Debug.Log("Defeated");
         }
-
+        else if (0 == 0 || 1 == 1 || 2 == 2)
+        {
+            Debug.Log("tie");
+        }
 
     }
-    public void AddYSubstract(int value, int addition)
+   
+    public int AddYSubstract(int value, int addition)
     {
-
         value = value + addition;
         if (value > 2)
         {
@@ -119,6 +138,7 @@ public class RockPaperScissorsController : MonoBehaviour
         {
             value = 2;
         }
+        return value;
     }
     public void SetPlayer(int result)
     {
