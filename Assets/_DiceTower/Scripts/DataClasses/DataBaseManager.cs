@@ -21,7 +21,7 @@ namespace _DiceTower.Scripts.DataClasses
         [SerializeField] private TowersData towers;
         private bool _isDataLoaded = false;
         private RequestHandler _requestHandler;
-        
+
         //THIS IS ONLY FOR TESTING BUT IT SHOULD BE REMOVED, OR MAKE IT UNITY EDITOR ONLY, THIS DATA SHOULDN'T BE INSIDE THE GAME
         [SerializeField] private TowerContainer towerContainer;
 
@@ -55,7 +55,8 @@ namespace _DiceTower.Scripts.DataClasses
 
         public TowerMap GetMainRoadTower(string id)
         {
-            return towerContainer.mainRoadTowers.First(x => x.id == id);
+            TowerMapScriptable towerMapScriptable = towerContainer.mainRoadTowers.First(x => x.towerMap.id == id);
+            return towerMapScriptable == null ? null : towerMapScriptable.towerMap;
         }
 
         public TowersData GetTowersData()
@@ -101,17 +102,18 @@ namespace _DiceTower.Scripts.DataClasses
         public void CreateDiceEnum()
         {
             string diceEnumName = "DiceEnum";
-            var path = $"{Application.dataPath}/_DiceTower/Scripts/DataClasses/{diceEnumName}.cs";
+            var path = $"{Application.dataPath}/_DiceTower/Scripts/DataClasses/SharedModels/{diceEnumName}.cs";
 
-            string enumStr = "public enum " + $"{diceEnumName}" + "\n" +
-                             "{\n";
+            string enumStr = "namespace _DiceTower.Scripts.DataClasses.SharedModels \n" + "{";
+            enumStr += "public enum " + $"{diceEnumName}" + "\n" +
+                       "{\n";
             for (int i = 0; i < diceDB.dices.Length; i++)
             {
                 enumStr += $"{diceDB.dices[i].id},\n";
             }
 
             enumStr += "}\n";
-
+            enumStr += "}";
 
             if (File.Exists(path))
             {

@@ -1,6 +1,9 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
+using _DiceTower.Scripts.DataClasses;
+using _DiceTower.Scripts.DataClasses.SharedModels;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.WebJobs;
 using Microsoft.Azure.WebJobs.Extensions.Http;
@@ -43,7 +46,16 @@ public static class EnterRoom
         var updatedData =
             await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.CurrentPlayerTower, playerTower);
 
+
+        var roomDataStr =
+            await PlayfabMethods.GetInternalTitleData(new List<string>() { playerTower.TowerId });
+        TowerMap map =
+            JsonConvert.DeserializeObject<TowerMap>(roomDataStr[playerTower.TowerId]);
+        RoomData roomData = map.floors[playerTower.CurrentFloor]
+            .RoomData[playerTower.TowerProgress[playerTower.CurrentFloor].SelectedRoom];
+
         EnterRoomResponse response = new EnterRoomResponse();
+        response.roomData = roomData;
         response.floor = playerTower.CurrentFloor;
         response.roomIndex = roomIndex;
 

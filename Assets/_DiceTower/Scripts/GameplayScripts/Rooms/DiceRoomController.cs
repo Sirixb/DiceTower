@@ -52,7 +52,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
             SendRoomCompleted();
         }
-
+        
 //THIS IS TEMPORAL THE COMPLETED ROOM SHOULD BE CALL SERVER SIDE AND REMOVED FORM PLAYFAB
         private void SendRoomCompleted()
         {

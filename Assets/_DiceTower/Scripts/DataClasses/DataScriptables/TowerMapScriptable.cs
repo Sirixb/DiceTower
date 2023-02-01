@@ -7,26 +7,25 @@ using UnityEngine.Serialization;
 namespace _DiceTower.Scripts.DataClasses.DataScriptables
 {
     [CreateAssetMenu(fileName = "TowerMap", menuName = "DiceTowerScriptables/TowerMap", order = 1)]
-    public class TowerMap : ScriptableObject
+    public class TowerMapScriptable : ScriptableObject
     {
-        public string id;
-        [FormerlySerializedAs("layers")] public List<TowerLayer> floors;
+        public TowerMap towerMap;
 
 #if UNITY_EDITOR
         [Sirenix.OdinInspector.Button]
         public void CreateConnections()
         {
-            for (int i = 0; i < floors.Count - 1; i++)
+            for (int i = 0; i < towerMap.floors.Count - 1; i++)
             {
-                for (int j = 0; j < floors[i].RoomData.Count; j++)
+                for (int j = 0; j < towerMap.floors[i].RoomData.Count; j++)
                 {
-                    float multiplier = (float)floors[i + 1].RoomData.Count / floors[i].RoomData.Count;
+                    float multiplier = (float)towerMap.floors[i + 1].RoomData.Count / towerMap.floors[i].RoomData.Count;
                     int connectionAmount = Mathf.CeilToInt(multiplier);
-                    floors[i].RoomData[j].connections = new List<int>();
+                    towerMap.floors[i].RoomData[j].connections = new List<int>();
                     //THIS CREATE ONLY SOME CONNECTIONS THAT NOT CROSS EACH OTHER
                     for (int k = 0; k < connectionAmount; k++)
                     {
-                        floors[i].RoomData[j].connections.Add(Mathf.FloorToInt(multiplier * j) + k);
+                        towerMap.floors[i].RoomData[j].connections.Add(Mathf.FloorToInt(multiplier * j) + k);
                     }
 
                     // //THIS CREATE ALL CONNECTIONS
@@ -40,14 +39,13 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
             EditorUtility.SetDirty(this);
             AssetDatabase.SaveAssets();
         }
-        
 
 
         [Sirenix.OdinInspector.Button]
         public void GenerateJson()
         {
-            id = name;
-            string json = JsonUtility.ToJson(this);
+            towerMap.id = name;
+            string json = JsonUtility.ToJson(towerMap);
 
 
             string path = $"{Application.dataPath}/_DiceTower/Jsons/{name}.txt";
@@ -61,6 +59,7 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
             AssetDatabase.SaveAssets();
             AssetDatabase.Refresh();
         }
+        
 #endif
     }
 }

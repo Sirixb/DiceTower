@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses;
+using _DiceTower.Scripts.DataClasses.SharedModels;
 using _DiceTower.Scripts.GameplayScripts.Dices;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using _DiceTower.Scripts.GameplayScripts.Rooms;

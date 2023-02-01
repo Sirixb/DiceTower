@@ -2,6 +2,8 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Threading.Tasks;
+using _DiceTower.Scripts.DataClasses;
+using _DiceTower.Scripts.DataClasses.SharedModels;
 using CBS_Azure_Functions;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Azure.WebJobs;

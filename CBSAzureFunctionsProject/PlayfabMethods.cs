@@ -77,4 +77,19 @@ public static class PlayfabMethods
         var result = await serverApi.GetUserInternalDataAsync(updateDataRequest);
         return result.Result;
     }
+    
+    public static async Task<Dictionary<string,string>> GetInternalTitleData(List<string> keys)
+    {
+        var serverApi = new PlayFabServerInstanceAPI(FabSettingAPI);
+
+        //Create request
+        var request = new GetTitleDataRequest
+        {
+            Keys = keys //new List<string>() { towerName }
+        };
+        //Send request
+        var getTitleData = await serverApi.GetTitleInternalDataAsync(request);
+      
+        return getTitleData.Result.Data;
+    }
 }
