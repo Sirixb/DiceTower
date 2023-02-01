@@ -1,4 +1,6 @@
+using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class RockPaperScissorsController : MonoBehaviour
 {
@@ -13,21 +15,21 @@ public class RockPaperScissorsController : MonoBehaviour
     {
         if (Input.GetKeyDown(KeyCode.Alpha1))
         {
-            player = 0;
+            playerRPSCounter = 0;
             NPC();
             playerResult = RockPaperScissors.rock;
             CalculteMatchResult();
         }
         if (Input.GetKeyDown(KeyCode.Alpha2))
         {
-            player = 1;
+            playerRPSCounter = 1;
             NPC();
             playerResult = RockPaperScissors.paper;
             CalculteMatchResult();
         }
         if (Input.GetKeyDown(KeyCode.Alpha3))
         {
-            player = 2;
+            playerRPSCounter = 2;
             NPC();
             playerResult = RockPaperScissors.scissors;
             CalculteMatchResult();
@@ -38,95 +40,40 @@ public class RockPaperScissorsController : MonoBehaviour
     //public int Rock;
     //public int Paper;
     //public int Scrissors;
-    public int npc;
-    public int player;
-    public int v, d, e;
+    public int npcRPSCounter;
+    public int playerRPSCounter;
+    public int victoryCounter, DefeatedCounter, tieCounter;
+    public Sprite[] RPS;
+    public Image image;
     public RockPaperScissors npcResult;
     public RockPaperScissors playerResult;
-    /*public void SetRock()
-    {
-        NPC();
-        if (3 > npc)
-        {
-            Debug.Log("victory");
-        }
-        else if (3 < npc)
-        {
-            Debug.Log("game over");
-        }
-        else if ((int) RockPaperScissors.rock  == npc)
-        {
-            Debug.Log("empate");
-        }
-    }*/
-    /* public void SetPaper()
-     {
-         NPC();
-         if ((int)RockPaperScissors.paper > npc)
-         {
-             Debug.Log("victory");
-
-         }
-         else if ((int)RockPaperScissors.paper < npc)
-         {
-             Debug.Log("game over");
-         }
-         else if ((int)RockPaperScissors.paper == npc)
-         {
-             Debug.Log("empate");
-         }
-     }*/
-    /* public void SetScrissors()
-     {
-         NPC();
-         if ((int)RockPaperScissors.scissors > npc)
-         {
-             Debug.Log("victory");
-
-         }
-         else if ((int)RockPaperScissors.scissors < npc)
-         {
-             Debug.Log("game over");
-         }
-         else if ((int)RockPaperScissors.scissors == npc)
-         {
-             Debug.Log("empate");
-         }
-     }*/
+ 
     public void CalculteMatchResult()
     {
 
-        /*if (npc == player)
+        if (npcRPSCounter == playerRPSCounter)
         {
-            e += 1;
+            tieCounter += 1;
             Debug.Log("tie");
         }
-        if (AddYSubstract(npc, -1) < player)
+        else if (AddYSubstract(npcRPSCounter, 1) == playerRPSCounter)
         {
-            v += 1;
+         
+            victoryCounter += 1;
             Debug.Log("victory");
+
         }
-        if (AddYSubstract(npc, 1) > player)
+        else if (AddYSubstract(npcRPSCounter, -1) == playerRPSCounter)
         {
-            d += 1;
+           
+            DefeatedCounter += 1;
             Debug.Log("Defeated");
-        }*/
-       
-        if(0 == 2 || 1 == 0 || 2 == 1)
-        {
-            Debug.Log("victory");
-        }
-        else if (0 == 1 || 1 == 2 || 2 == 0)
-        {
-            Debug.Log("Defeated");
-        }
-        else if (0 == 0 || 1 == 1 || 2 == 2)
-        {
-            Debug.Log("tie");
         }
 
+      
+
     }
-   
+
     public int AddYSubstract(int value, int addition)
     {
         value = value + addition;
@@ -140,17 +87,57 @@ public class RockPaperScissorsController : MonoBehaviour
         }
         return value;
     }
+
     public void SetPlayer(int result)
     {
-        player = result;
+        playerRPSCounter = result;
         playerResult = (RockPaperScissors)result;
+        StartCoroutine(Contar());
+        NPC();
+        CalculteMatchResult();
     }
     public void NPC()
     {
-        npc = Random.Range(0, 2);
-        npcResult = (RockPaperScissors)npc;
+        npcRPSCounter = Random.Range(0, 3);
+        image.sprite = RPS[npcRPSCounter];  
+        npcResult = (RockPaperScissors)npcRPSCounter;
+        
     }
 
+    IEnumerator Contar()
+    {
+        image.sprite = RPS[3];
+        yield return new WaitForSeconds(0.5f);
+
+        image.sprite = RPS[0];
+        yield return new WaitForSeconds(0.5f);
+
+        image.sprite = RPS[1];
+        yield return new WaitForSeconds(0.5f);
+
+        image.sprite = RPS[2];
+        yield return new WaitForSeconds(0.5f);
+
+        image.sprite = RPS[0];
+        yield return new WaitForSeconds(0.5f);
+
+        image.sprite = RPS[1];
+        yield return new WaitForSeconds(0.5f);
+
+        image.sprite = RPS[2];
+        yield return new WaitForSeconds(0.5f);
+
+        image.sprite = RPS[0];
+        yield return new WaitForSeconds(0.5f);
+
+        image.sprite = RPS[1];
+        yield return new WaitForSeconds(0.5f);
+
+        image.sprite = RPS[2];
+        yield return new WaitForSeconds(0.5f);
+
+        image.sprite = RPS[npcRPSCounter];
+    }
 
 }
 
