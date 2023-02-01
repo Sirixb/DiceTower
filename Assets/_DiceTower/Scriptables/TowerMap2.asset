@@ -12,154 +12,155 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 06b0a12f05895a6499ee4eff3e596769, type: 3}
   m_Name: TowerMap2
   m_EditorClassIdentifier: 
-  id: TowerMap2
-  floors:
-  - RoomData:
-    - RoomType: 3
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes:
-        - id: Gold1
-          amount: 1
-        - id: Gold2
-          amount: 2
-        - id: Gold3
-          amount: 3
-      connections: 0000000001000000
-  - RoomData:
-    - RoomType: 0
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 00000000
-    - RoomType: 0
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 01000000
-  - RoomData:
-    - RoomType: 0
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 0000000001000000
-    - RoomType: 0
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 0100000002000000
-  - RoomData:
-    - RoomType: 0
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 00000000
-    - RoomType: 0
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 00000000
-    - RoomType: 0
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 00000000
-  - RoomData:
-    - RoomType: 1
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 000000000100000002000000
-  - RoomData:
-    - RoomType: 2
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 00000000
-    - RoomType: 3
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 00000000
-    - RoomType: 4
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 01000000
-  - RoomData:
-    - RoomType: 0
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 00000000
-    - RoomType: 0
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 01000000
-  - RoomData:
-    - RoomType: 2
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 00000000
-    - RoomType: 2
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 01000000
-  - RoomData:
-    - RoomType: 0
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 00000000
-    - RoomType: 0
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 00000000
-  - RoomData:
-    - RoomType: 5
-      CombatData:
-        Enemies: []
-        BetEnemies: []
-      Treasure:
-        prizes: []
-      connections: 
+  towerMap:
+    id: TowerMap2
+    floors:
+    - RoomData:
+      - RoomType: 3
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes:
+          - id: Gold1
+            amount: 1
+          - id: Gold2
+            amount: 2
+          - id: Gold3
+            amount: 3
+        connections: 0000000001000000
+    - RoomData:
+      - RoomType: 0
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 00000000
+      - RoomType: 0
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 01000000
+    - RoomData:
+      - RoomType: 0
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 0000000001000000
+      - RoomType: 0
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 0100000002000000
+    - RoomData:
+      - RoomType: 0
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 00000000
+      - RoomType: 0
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 00000000
+      - RoomType: 0
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 00000000
+    - RoomData:
+      - RoomType: 1
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 000000000100000002000000
+    - RoomData:
+      - RoomType: 2
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 00000000
+      - RoomType: 3
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 00000000
+      - RoomType: 4
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 01000000
+    - RoomData:
+      - RoomType: 0
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 00000000
+      - RoomType: 0
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 01000000
+    - RoomData:
+      - RoomType: 2
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 00000000
+      - RoomType: 2
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 01000000
+    - RoomData:
+      - RoomType: 0
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 00000000
+      - RoomType: 0
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 00000000
+    - RoomData:
+      - RoomType: 5
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        Treasure:
+          prizes: []
+        connections: 

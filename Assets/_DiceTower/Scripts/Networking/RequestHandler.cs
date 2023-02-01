@@ -42,7 +42,11 @@ namespace _DiceTower.Scripts.Networking
                 callback?.Invoke(result);
                 Debug.Log($"The {result.FunctionName} function took {result.ExecutionTimeMilliseconds} to complete");
                 Debug.Log($"Result: {result.FunctionResult}");
-            }, (PlayFabError error) => { Debug.Log($"Opps Something went wrong: {error.GenerateErrorReport()}"); });
+            }, (PlayFabError error) =>
+            {
+                Debug.Log($"FunctionName:{functionName}");
+                Debug.Log($"Opps Something went wrong: {error.GenerateErrorReport()}");
+            });
         }
 
         public void GetTitleData(List<string> keys, Action<GetTitleDataResult> onTitleReceived)

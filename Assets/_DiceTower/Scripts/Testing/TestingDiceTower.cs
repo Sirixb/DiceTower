@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace _DiceTower.Scripts.Testing
@@ -20,7 +21,16 @@ namespace _DiceTower.Scripts.Testing
 
             DontDestroyOnLoad(this.gameObject);
         }
-        
+
+        private void Start()
+        {
+            if (isServerLess)
+            {
+            Debug.Log("THIS IS IN SERVERLESS TESTING MODE");
+            }
+                
+        }
+
         public bool isServerLess;
     }
 }

@@ -32,9 +32,9 @@ namespace _DiceTower.Scripts.GameplayScripts
             _requestHandler = ServiceLocator.Instance.GetService<RequestHandler>();
         }
 
-        public void InitializeMap(TowerMap towerMap)
+        public void InitializeMap(TowerMap towerMapScriptable)
         {
-            _towerMap = towerMap;
+            _towerMap = towerMapScriptable;
             mapUI.CreateMap(_towerMap, _currentFloor, _previousRoom);
             mapUI.OnLevelSelected += SelectLevel;
         }

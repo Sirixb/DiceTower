@@ -10,6 +10,7 @@ using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.ServerModels;
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses;
 using CBS_Azure_Functions;
 using CBS.Functions;
 using PlayFab.Samples;
@@ -50,32 +51,24 @@ namespace Timba.Function
                 await PlayfabMethods.GetPlayerData<GetUserDataResult>(playfabID, PlayfabMethods.CurrentPlayerTower);
             dynamic playerTower =
                 JsonConvert.DeserializeObject(dataResult.Data[PlayfabMethods.CurrentPlayerTower].Value);
-            string towerName = playerTower.TowerId;
+            string towerId = playerTower.TowerId;
 
             //Get an instance of playfab server API
             var serverApi = new PlayFabServerInstanceAPI(FabSettingAPI);
 
-            //Create request
-            var request = new GetTitleDataRequest
-            {
-                Keys = new List<string>() { towerName }
-            };
-            //Send request
-            var getTitleData = await serverApi.GetTitleInternalDataAsync(request);
-            //Get result data
-            var resultData = getTitleData.Result.Data;
+            var resultData =
+                await PlayfabMethods.GetInternalTitleData(new List<string>() { towerId });
             string responseMessage;
             //Check if data exist
-            if (resultData.ContainsKey(towerName))
+            if (resultData.ContainsKey(towerId))
             {
-                if (!string.IsNullOrEmpty(resultData[towerName]))
+                if (!string.IsNullOrEmpty(resultData[towerId]))
                 {
-                    dynamic TowerData = JsonConvert.DeserializeObject(resultData[towerName]);
-                    TreasureData treasure = TowerData.floors[layerIndex].RoomData[roomIndex].Treasure
-                        .ToObject<TreasureData>();
+                    TowerMap TowerData = JsonConvert.DeserializeObject<TowerMap>(resultData[towerId]);
+                    TreasureData treasure = TowerData.floors[layerIndex].RoomData[roomIndex].Treasure;
                     Random r = new Random();
                     int random = r.Next(0, treasure.prizes.Count);
-                    RouletteResponseDTO rouletteResponse = new RouletteResponseDTO
+                    RouletteResponse rouletteResponse = new RouletteResponse
                         { rouletteData = treasure, chosen = treasure.prizes[random] };
 
 
@@ -99,28 +92,12 @@ namespace Timba.Function
                 return new OkObjectResult(responseMessage);
             }
 
-            responseMessage = string.IsNullOrEmpty(towerName)
+            responseMessage = string.IsNullOrEmpty(towerId)
                 ? "This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response."
-                : $"Hello, {towerName}. This HTTP triggered function executed successfully.";
+                : $"Hello, {towerId}. This HTTP triggered function executed successfully.";
 
             return new OkObjectResult(responseMessage);
         }
     }
 
-    public class TreasureData
-    {
-        public List<Prize> prizes;
-    }
-
-    public class Prize
-    {
-        public string id;
-        public int amount;
-    }
-
-    public class RouletteResponseDTO
-    {
-        public TreasureData rouletteData;
-        public Prize chosen;
-    }
 }

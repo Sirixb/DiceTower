@@ -1,10 +1,34 @@
 using System;
 using System.Collections.Generic;
-using Sirenix.OdinInspector;
-using UnityEngine.Serialization;
+using _DiceTower.Scripts.DataClasses.SharedModels;
 
 namespace _DiceTower.Scripts.DataClasses
 {
+    [Serializable]
+    public class TowerMap
+    {
+        public string id;
+        public List<TowerFloor> floors;
+    }
+    [Serializable]
+    public class CurrentTowerData
+    {
+        public int CurrentFloor;
+        public int CurrencyAmount;
+        public string TowerId;
+        public TowerProgress[] TowerProgress;
+    }
+    [Serializable]
+    public class TowerProgress
+    {
+        public int SelectedRoom;
+        public bool IsCompleted;
+        public TowerProgress()
+        {
+            SelectedRoom = -1;
+            IsCompleted = false;
+        }
+    }
     [Serializable]
     public class RoomData : ICloneable
     {
@@ -47,7 +71,7 @@ namespace _DiceTower.Scripts.DataClasses
     }
 
     [Serializable]
-    public class TowerLayer
+    public class TowerFloor
     {
         public List<RoomData> RoomData;
     }
@@ -97,13 +121,6 @@ namespace _DiceTower.Scripts.DataClasses
         {
             return MemberwiseClone();
         }
-    }
-
-    [Serializable]
-    public class RouletteResponse
-    {
-        public TreasureData rouletteData;
-        public Prize chosen;
     }
 
     [Serializable]
