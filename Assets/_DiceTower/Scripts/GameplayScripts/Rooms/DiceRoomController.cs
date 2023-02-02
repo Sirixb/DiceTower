@@ -17,7 +17,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         protected int _roomIndex;
         protected int _floorIndex;
         protected UIHandler _uiHandler;
-        protected RequestHandler _requestHandler;
+        protected IRequestHandler _requestHandler;
         public event Action OnShowBet;
         public event Action<int> OnVictory;
         public event Action OnDefeated;
@@ -25,7 +25,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         protected virtual void Start()
         {
             _uiHandler = ServiceLocator.Instance.GetService<UIHandler>();
-            _requestHandler = ServiceLocator.Instance.GetService<RequestHandler>();
+            _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
         }
 
         public virtual void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
@@ -44,24 +44,18 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         protected virtual void Victory()
         {
-            if (TestingDiceTower.Instance.isServerLess)
-            {
-                OnVictory?.Invoke(_roomIndex);
-                return;
-            }
-
             SendRoomCompleted();
         }
-        
+
 //THIS IS TEMPORAL THE COMPLETED ROOM SHOULD BE CALL SERVER SIDE AND REMOVED FORM PLAYFAB
         private void SendRoomCompleted()
         {
             Dictionary<string, object> dictionary = new Dictionary<string, object>();
             dictionary.Add("floor", _floorIndex);
-            _requestHandler.SendRequest("CompleteRoom", dictionary, RoomCompleted);
+            _requestHandler.SendRequest<RoomData>("CompleteRoom", dictionary, RoomCompleted);
         }
 
-        private void RoomCompleted(ExecuteFunctionResult obj)
+        private void RoomCompleted(RoomData roomData)
         {
             OnVictory?.Invoke(_roomIndex);
         }

@@ -4,8 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using _DiceTower.Scripts.DataClasses.DataScriptables;
-using _DiceTower.Scripts.Networking;
-using _DiceTower.Scripts.Testing;
 using Microsoft.IdentityModel.Clients.ActiveDirectory;
 using PlayFab;
 using PlayFab.ClientModels;
@@ -20,36 +18,14 @@ namespace _DiceTower.Scripts.DataClasses
         [SerializeField] private DiceDB diceDB;
         [SerializeField] private TowersData towers;
         private bool _isDataLoaded = false;
-        private RequestHandler _requestHandler;
 
         //THIS IS ONLY FOR TESTING BUT IT SHOULD BE REMOVED, OR MAKE IT UNITY EDITOR ONLY, THIS DATA SHOULDN'T BE INSIDE THE GAME
         [SerializeField] private TowerContainer towerContainer;
 
-        private void Start()
+
+        public void OnTowersDataLoaded(Dictionary<string, string> result)
         {
-            _requestHandler = ServiceLocator.Instance.GetService<RequestHandler>();
-            StartCoroutine(LoadDB());
-        }
-
-        private IEnumerator LoadDB()
-        {
-            yield return new WaitUntil(() => PlayFabSettings.staticPlayer.IsClientLoggedIn());
-
-            if (TestingDiceTower.Instance.isServerLess)
-            {
-                _isDataLoaded = true;
-                yield break;
-            }
-
-            _requestHandler.GetTitleData(new List<string>()
-            {
-                "TowersData"
-            }, OnTowersDataLoaded);
-        }
-
-        private void OnTowersDataLoaded(GetTitleDataResult getTitleDataResult)
-        {
-            towers = JsonUtility.FromJson<TowersData>(getTitleDataResult.Data["TowersData"]);
+            towers = JsonUtility.FromJson<TowersData>(result["TowersData"]);
             _isDataLoaded = true;
         }
 

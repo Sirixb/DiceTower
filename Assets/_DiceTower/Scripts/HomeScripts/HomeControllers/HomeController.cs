@@ -17,28 +17,36 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
     {
         [SerializeField] private MainUI mainUI;
 
-        private RequestHandler _requestHandler;
+        private IRequestHandler _requestHandler;
         private DataBaseManager _dataBase;
 
         private void Start()
         {
-            _requestHandler = ServiceLocator.Instance.GetService<RequestHandler>();
+            _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
             _dataBase = ServiceLocator.Instance.GetService<DataBaseManager>();
-            Initialize();
-        }
-
-        private void Initialize()
-        {
+            
             StartCoroutine(InitializeAsync());
         }
+
+
 
         private IEnumerator InitializeAsync()
         {
             yield return new WaitUntil(() => PlayFabSettings.staticPlayer.IsClientLoggedIn());
+            InitializeDB();
+            
             yield return new WaitUntil(() => _dataBase.IsReady());
             mainUI.SetLevels(_dataBase.GetTowersData(), 0);
             mainUI.SelectTower -= SelectTower;
             mainUI.SelectTower += SelectTower;
+        }
+
+        private void InitializeDB()
+        {
+            _requestHandler.GetTitleData(new List<string>()
+            {
+                "TowersData"
+            }, _dataBase.OnTowersDataLoaded);
         }
 
         private void SelectTower(int towerSelected)
@@ -53,21 +61,13 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
             Dictionary<string, object> data = new Dictionary<string, object>();
             int index = UserManager.Instance.GetSelectedTower();
             data.Add("towerName", _dataBase.GetTowersData().MainRoadTowers[index].id);
-            
-            if (TestingDiceTower.Instance.isServerLess)
-            {
-                TowerPersistentData.SetTowerMap(_dataBase.GetMainRoadTower(_dataBase.GetTowersData().MainRoadTowers[index].id));
-                GoToGameplay();
-                return;
-            }
-            
-            _requestHandler.SendRequest("SelectTower", data, StartBattleCallback);
+
+            _requestHandler.SendRequest<TowerMap>("SelectTower", data, StartBattleCallback);
         }
 
-        private void StartBattleCallback(ExecuteFunctionResult result)
+        private void StartBattleCallback(TowerMap result)
         {
-            var tower = Newtonsoft.Json.JsonConvert.DeserializeObject<TowerMap>(result.FunctionResult.ToString());
-            TowerPersistentData.SetTowerMap(tower);
+            TowerPersistentData.SetTowerMap(result);
             GoToGameplay();
         }
 

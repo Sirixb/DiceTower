@@ -28,27 +28,15 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
 
         private void AskRouletteToServer(int floor, int roomIndex)
         {
-            if (TestingDiceTower.Instance.isServerLess)
-            {
-                int index = Random.Range(0, _roomData.Treasure.prizes.Count);
-                
-                InitializeRoulette(_roomData.Treasure.prizes[index].id);
-                return;
-            }
-
-            Dictionary<string, object> parameters = new Dictionary<string, object>();
+           Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("layerIndex", floor);
             parameters.Add("roomIndex", roomIndex);
-            _requestHandler.SendRequest("Roulette", parameters, InitializeRoulette);
+            _requestHandler.SendRequest<RouletteResponse>("Roulette", parameters, InitializeRoulette);
         }
 
-        private void InitializeRoulette(ExecuteFunctionResult result)
+        private void InitializeRoulette(RouletteResponse result)
         {
-            RouletteResponse rouletteResponse =
-                JsonUtility.FromJson<RouletteResponse>(result.FunctionResult.ToString());
-            
-            
-            InitializeRoulette(rouletteResponse.chosen.id);
+            InitializeRoulette(result.chosen.id);
         }
 
         private void InitializeRoulette(string chosenResult)
