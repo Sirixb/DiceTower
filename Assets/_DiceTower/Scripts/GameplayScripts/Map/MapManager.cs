@@ -25,11 +25,11 @@ namespace _DiceTower.Scripts.GameplayScripts
         private int _currentFloor;
         private int _previousRoom;
 
-        private RequestHandler _requestHandler;
+        private IRequestHandler _requestHandler;
 
         private void Start()
         {
-            _requestHandler = ServiceLocator.Instance.GetService<RequestHandler>();
+            _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
         }
 
         public void InitializeMap(TowerMap towerMapScriptable)
@@ -59,27 +59,19 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         private void EnterLevel(int floor, int roomIndex)
         {
-            if (TestingDiceTower.Instance.isServerLess)
-            {
-                OnLevelSelected?.Invoke((RoomData)_towerMap.floors[floor].RoomData[roomIndex].Clone(),
-                    floor, roomIndex);
-                return;
-            }
-
             Dictionary<string, object> dictionary = new Dictionary<string, object>();
             dictionary.Add("roomIndex", roomIndex);
-            _requestHandler.SendRequest("EnterRoom", dictionary, OnEnterLevelResponse);
+            _requestHandler.SendRequest<EnterRoomResponse>("EnterRoom", dictionary, OnEnterLevelResponse);
+            
+            
         }
 
-        private void OnEnterLevelResponse(ExecuteFunctionResult result)
+        private void OnEnterLevelResponse(EnterRoomResponse result)
         {
-            EnterRoomResponse response =
-                JsonConvert.DeserializeObject<EnterRoomResponse>(result.FunctionResult.ToString());
-
-            if (response != null)
+            if (result != null)
             {
-                OnLevelSelected?.Invoke((RoomData)_towerMap.floors[response.floor].RoomData[response.roomIndex].Clone(),
-                    response.floor, response.roomIndex);
+                OnLevelSelected?.Invoke(result.roomData,
+                    result.floor, result.roomIndex);
             }
         }
     }
