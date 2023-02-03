@@ -11,10 +11,17 @@ namespace _DiceTower.Scripts.DataClasses
     }
 
     [Serializable]
+    public class CompletedRoomResponse
+    {
+        //public RoomData roomData;
+        public int roomIndex;
+        public int newFloor;
+    }
+
+    [Serializable]
     public class RouletteResponse
     {
         public TreasureData rouletteData;
         public Prize chosen;
     }
-    
 }

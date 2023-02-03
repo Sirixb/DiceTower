@@ -98,8 +98,9 @@ public static class EnterRoom
         var updatedData =
             await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.CurrentPlayerTower, playerTower);
 
-
-        string responseStr = "Success";
+        CompletedRoomResponse completedRoomResponse = new CompletedRoomResponse();
+        completedRoomResponse.newFloor = playerTower.CurrentFloor;
+        string responseStr = JsonConvert.SerializeObject(completedRoomResponse);
         return responseStr != null
             ? (ActionResult)new OkObjectResult(responseStr)
             : new BadRequestObjectResult("Something wrong");

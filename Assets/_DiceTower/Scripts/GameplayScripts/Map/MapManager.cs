@@ -21,8 +21,8 @@ namespace _DiceTower.Scripts.GameplayScripts
         private TowerMap _towerMap;
         public event Action<RoomData, int, int> OnLevelSelected;
 
-        private int _currentTower;
-        private int _currentFloor;
+        // private int _currentTower;
+        // private int _currentFloor;
         private int _previousRoom;
 
         private IRequestHandler _requestHandler;
@@ -35,7 +35,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         public void InitializeMap(TowerMap towerMapScriptable)
         {
             _towerMap = towerMapScriptable;
-            mapUI.CreateMap(_towerMap, _currentFloor, _previousRoom);
+            mapUI.CreateMap(_towerMap, 0, _previousRoom);
             mapUI.OnLevelSelected += SelectLevel;
         }
 
@@ -44,11 +44,11 @@ namespace _DiceTower.Scripts.GameplayScripts
             return (RoomData)_towerMap.floors[layerIndex].RoomData[roomIndex].Clone();
         }
 
-        public void NextLevel(int previousRoom)
+        public void NextLevel(int previousRoom, int currentFloor)
         {
-            _currentFloor++;
+      
             _previousRoom = previousRoom;
-            mapUI.CreateMap(_towerMap, _currentFloor, _previousRoom);
+            mapUI.CreateMap(_towerMap, currentFloor, _previousRoom);
         }
 
         private void SelectLevel(int floor, int roomIndex)
