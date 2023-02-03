@@ -10,7 +10,7 @@ public class AssetsManager : MonoBehaviour, IService
 {
     public static AssetsManager Instance = null;
 
-    private Dictionary<string, AsyncOperationHandle<MonoBehaviour>> _addressableDictionary;
+    private Dictionary<string, AsyncOperationHandle<GameObject>> _addressableDictionary;
     private Dictionary<string, AsyncOperationHandle<ScriptableObject>> _addressableContainerDictionary;
     private void Awake()
     {
@@ -27,7 +27,8 @@ public class AssetsManager : MonoBehaviour, IService
         DontDestroyOnLoad(gameObject);
 
 
-        _addressableDictionary = new Dictionary<string, AsyncOperationHandle<MonoBehaviour>>();
+        //_addressableDictionary = new Dictionary<string, AsyncOperationHandle<MonoBehaviour>>();
+       _addressableDictionary = new Dictionary<string, AsyncOperationHandle<GameObject>>();
     }
 
 
@@ -35,13 +36,13 @@ public class AssetsManager : MonoBehaviour, IService
     {
         if (!_addressableDictionary.ContainsKey(objectID))
         {
-            _addressableDictionary.Add(objectID, Addressables.LoadAssetAsync<MonoBehaviour>(objectID));
+            _addressableDictionary.Add(objectID, Addressables.LoadAssetAsync<GameObject>(objectID));
         }
 
         _addressableDictionary[objectID].WaitForCompletion();
         if (_addressableDictionary[objectID].Status == AsyncOperationStatus.Succeeded)
         {
-            return (T)_addressableDictionary[objectID].Result;
+            return _addressableDictionary[objectID].Result.GetComponent<T>();
         }
 
         return null;
