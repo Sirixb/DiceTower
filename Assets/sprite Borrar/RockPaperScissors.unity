@@ -206,7 +206,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 964815980}
+      - m_Target: {fileID: 636617449}
         m_TargetAssemblyTypeName: RockPaperScissorsController, Assembly-CSharp
         m_MethodName: SetPlayer
         m_Mode: 3
@@ -339,7 +339,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 964815980}
+      - m_Target: {fileID: 636617449}
         m_TargetAssemblyTypeName: RockPaperScissorsController, Assembly-CSharp
         m_MethodName: SetPlayer
         m_Mode: 3
@@ -484,6 +484,7 @@ GameObject:
   - component: {fileID: 636617446}
   - component: {fileID: 636617448}
   - component: {fileID: 636617447}
+  - component: {fileID: 636617449}
   m_Layer: 5
   m_Name: RockPaperScissors
   m_TagString: Untagged
@@ -553,6 +554,31 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 636617445}
   m_CullTransparentMesh: 1
+--- !u!114 &636617449
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 636617445}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2b79017b4ec493d4aaf9cca3c8af7a7e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  npcRPSCounter: 0
+  playerRPSCounter: 0
+  victoryCounter: 0
+  DefeatedCounter: 0
+  tieCounter: 0
+  RPS:
+  - {fileID: 1329919136, guid: 3242e9b51cc45b14796d55ee777b8c02, type: 3}
+  - {fileID: -2075045112, guid: 3242e9b51cc45b14796d55ee777b8c02, type: 3}
+  - {fileID: -1571999973, guid: 3242e9b51cc45b14796d55ee777b8c02, type: 3}
+  - {fileID: 7482667652216324306, guid: 4461979a698fe234b85afdbb8bc25d89, type: 3}
+  image: {fileID: 723806730}
+  npcResult: 0
+  playerResult: 0
 --- !u!1 &709901115
 GameObject:
   m_ObjectHideFlags: 0
@@ -807,7 +833,7 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 964815980}
+      - m_Target: {fileID: 636617449}
         m_TargetAssemblyTypeName: RockPaperScissorsController, Assembly-CSharp
         m_MethodName: SetPlayer
         m_Mode: 3
@@ -857,63 +883,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 755913071}
   m_CullTransparentMesh: 1
---- !u!1 &964815979
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 964815981}
-  - component: {fileID: 964815980}
-  m_Layer: 0
-  m_Name: GameObject
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &964815980
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 964815979}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2b79017b4ec493d4aaf9cca3c8af7a7e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  npcRPSCounter: 0
-  playerRPSCounter: 0
-  victoryCounter: 0
-  DefeatedCounter: 0
-  tieCounter: 0
-  RPS:
-  - {fileID: 1329919136, guid: 3242e9b51cc45b14796d55ee777b8c02, type: 3}
-  - {fileID: -2075045112, guid: 3242e9b51cc45b14796d55ee777b8c02, type: 3}
-  - {fileID: -1571999973, guid: 3242e9b51cc45b14796d55ee777b8c02, type: 3}
-  - {fileID: 7482667652216324306, guid: 4461979a698fe234b85afdbb8bc25d89, type: 3}
-  image: {fileID: 723806730}
-  npcResult: 0
-  playerResult: 0
---- !u!4 &964815981
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 964815979}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1634.4167, y: 927.3168, z: -26.509033}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_RootOrder: 4
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1052585612
 GameObject:
   m_ObjectHideFlags: 0
