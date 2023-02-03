@@ -37,9 +37,8 @@ public class RockPaperScissorsController : MonoBehaviour
         
     }
 
-    //public int Rock;
-    //public int Paper;
-    //public int Scrissors;
+  
+    public float duration;
     public int npcRPSCounter;
     public int playerRPSCounter;
     public int victoryCounter, DefeatedCounter, tieCounter;
@@ -87,12 +86,11 @@ public class RockPaperScissorsController : MonoBehaviour
         }
         return value;
     }
-
     public void SetPlayer(int result)
     {
         playerRPSCounter = result;
         playerResult = (RockPaperScissors)result;
-        StartCoroutine(Contar());
+        StartCoroutine(Contar(duration));
         NPC();
         CalculteMatchResult();
     }
@@ -104,37 +102,21 @@ public class RockPaperScissorsController : MonoBehaviour
         
     }
 
-    IEnumerator Contar()
+    IEnumerator Contar(float seconds)
     {
-        image.sprite = RPS[3];
-        yield return new WaitForSeconds(0.5f);
-
-        image.sprite = RPS[0];
-        yield return new WaitForSeconds(0.5f);
-
-        image.sprite = RPS[1];
-        yield return new WaitForSeconds(0.5f);
-
-        image.sprite = RPS[2];
-        yield return new WaitForSeconds(0.5f);
-
-        image.sprite = RPS[0];
-        yield return new WaitForSeconds(0.5f);
-
-        image.sprite = RPS[1];
-        yield return new WaitForSeconds(0.5f);
-
-        image.sprite = RPS[2];
-        yield return new WaitForSeconds(0.5f);
-
-        image.sprite = RPS[0];
-        yield return new WaitForSeconds(0.5f);
-
-        image.sprite = RPS[1];
-        yield return new WaitForSeconds(0.5f);
-
-        image.sprite = RPS[2];
-        yield return new WaitForSeconds(0.5f);
+        float speed=0.1f;
+        int Imageconter=0;
+        while (seconds > 0)
+        {
+            seconds -= speed;
+            Imageconter++;
+            if (Imageconter>=RPS.Length)
+            {
+                Imageconter = 0;
+            }
+            image.sprite = RPS[Imageconter];
+            yield return new WaitForSeconds(speed);
+        }
 
         image.sprite = RPS[npcRPSCounter];
     }
