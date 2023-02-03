@@ -16,7 +16,6 @@ namespace _DiceTower.Scripts.GameplayScripts
     {
         [SerializeField] private Transform[] positions;
         private List<EnemyController> _enemies;
-        private PoolManager _poolManager;
         private DataBaseManager _dataBase;
 
         [SerializeField] private ParticleSystem particleSystem;
@@ -26,9 +25,9 @@ namespace _DiceTower.Scripts.GameplayScripts
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
 
-        private void Awake()
+        protected override void Awake()
         {
-            _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
+            base.Awake();
             _dataBase = ServiceLocator.Instance.GetService<DataBaseManager>();
             _enemies = new List<EnemyController>();
         }
@@ -37,9 +36,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
         {
             base.SetRoom(roomData, playerData, floor, roomIndex);
-            _roomData = roomData;
-            _playerData = playerData;
-            _roomIndex = roomIndex;
+            
             _uiHandler.ShowView("Combat");
             ReleaseAllEnemies();
             //THIS SHOULD BE SERVER SIDE
