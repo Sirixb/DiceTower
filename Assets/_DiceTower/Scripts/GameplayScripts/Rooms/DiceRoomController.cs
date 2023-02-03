@@ -19,7 +19,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         protected UIHandler _uiHandler;
         protected IRequestHandler _requestHandler;
         public event Action OnShowBet;
-        public event Action<int> OnVictory;
+        public event Action<int, int> OnVictory;
         public event Action OnDefeated;
 
         protected virtual void Start()
@@ -52,12 +52,12 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             Dictionary<string, object> dictionary = new Dictionary<string, object>();
             dictionary.Add("floor", _floorIndex);
-            _requestHandler.SendRequest<RoomData>("CompleteRoom", dictionary, RoomCompleted);
+            _requestHandler.SendRequest<CompletedRoomResponse>("CompleteRoom", dictionary, RoomCompleted);
         }
 
-        private void RoomCompleted(RoomData roomData)
+        private void RoomCompleted(CompletedRoomResponse response)
         {
-            OnVictory?.Invoke(_roomIndex);
+            OnVictory?.Invoke(_roomIndex, response.newFloor);
         }
 
 

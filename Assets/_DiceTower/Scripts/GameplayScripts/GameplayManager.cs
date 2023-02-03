@@ -184,10 +184,10 @@ namespace _DiceTower.Scripts.GameplayScripts
             _currentRoom.Calculate(diceRoller.GetDicesValues());
         }
 
-        private void OnRoomBeated(int roomBeated)
+        private void OnRoomBeated(int roomBeated , int currentFloor)
         {
             uiHandler.ShowView("Rewards");
-            mapManager.NextLevel(roomBeated);
+            mapManager.NextLevel(roomBeated,currentFloor);
         }
 
         private void OnDefeated()
