@@ -191,8 +191,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                 if (i < positions.Length)
                 {
                     _enemies.Add(_poolManager
-                        .Spawn(_roomData.CombatData.Enemies[i].enemyID, positions[i].position, null)
-                        .GetComponent<EnemyController>());
+                        .Spawn<EnemyController>(_roomData.CombatData.Enemies[i].enemyID, positions[i].position, null));
                     _enemies[^1].SetEnemy(_roomData.CombatData.Enemies[i]);
                 }
             }
@@ -223,7 +222,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                 {
                     if (_roomData.CombatData.Enemies.Length + i < positions.Length)
                     {
-                        _enemies.Add(_poolManager.Spawn(_roomData.CombatData.BetEnemies[i].enemyID,
+                        _enemies.Add(_poolManager.Spawn<EnemyController>(_roomData.CombatData.BetEnemies[i].enemyID,
                             positions[_roomData.CombatData.Enemies.Length + i].position,
                             null).GetComponent<EnemyController>());
                         _enemies[^1].SetEnemy(_roomData.CombatData.BetEnemies[i]);
