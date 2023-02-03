@@ -6,13 +6,14 @@ using UnityEngine.Pool;
 
 namespace _DiceTower.Scripts.GameplayScripts {
     public class NPCController : MonoBehaviour, IPoolObject {
-        IObjectPool<GameObject> IPoolObject.MyPool => throw new System.NotImplementedException();
+        IObjectPool<MonoBehaviour> IPoolObject.MyPool => throw new System.NotImplementedException();
 
-        public void Release() {
+        public void SetPool(IObjectPool<MonoBehaviour> pool)
+        {
             throw new System.NotImplementedException();
         }
 
-        public void SetPool(IObjectPool<GameObject> pool) {
+        public void Release() {
             throw new System.NotImplementedException();
         }
     }
