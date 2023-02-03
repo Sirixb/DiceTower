@@ -10,13 +10,20 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
         Boss
     }
 
-    public enum NPC
+    public enum NPCType
     {
         Princess,
         GodOfChance,
         Beggar,
         Assassin,
         Nerd
+    }
+
+    public enum NPCDecision { 
+        Leave = 0,
+        HelpNPC = 1,
+        HurtNPC = 2,
+        ChallengeNPC = 3
     }
 
     public enum EnemyType

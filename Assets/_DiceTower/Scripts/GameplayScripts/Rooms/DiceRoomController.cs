@@ -4,6 +4,7 @@ using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using _DiceTower.Scripts.Networking;
 using _DiceTower.Scripts.Testing;
+using _DiceTower.Scripts.Utilities;
 using PlayFab.CloudScriptModels;
 using Timba.Patterns;
 using UnityEngine;
@@ -16,14 +17,16 @@ namespace _DiceTower.Scripts.GameplayScripts
         protected PlayerData _playerData;
         protected int _roomIndex;
         protected int _floorIndex;
+        protected PoolManager _poolManager;
         protected UIHandler _uiHandler;
         protected IRequestHandler _requestHandler;
         public event Action OnShowBet;
         public event Action<int, int> OnVictory;
         public event Action OnDefeated;
 
-        protected virtual void Start()
+        protected virtual void Awake()
         {
+            _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
             _uiHandler = ServiceLocator.Instance.GetService<UIHandler>();
             _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
         }

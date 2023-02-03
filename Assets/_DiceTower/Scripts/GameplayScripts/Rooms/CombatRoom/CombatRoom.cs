@@ -16,7 +16,6 @@ namespace _DiceTower.Scripts.GameplayScripts
     {
         [SerializeField] private Transform[] positions;
         private List<EnemyController> _enemies;
-        private PoolManager _poolManager;
         private DataBaseManager _dataBase;
 
         [SerializeField] private ParticleSystem particleSystem;
@@ -26,9 +25,9 @@ namespace _DiceTower.Scripts.GameplayScripts
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
 
-        private void Awake()
+        protected override void Awake()
         {
-            _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
+            base.Awake();
             _dataBase = ServiceLocator.Instance.GetService<DataBaseManager>();
             _enemies = new List<EnemyController>();
         }
@@ -37,9 +36,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
         {
             base.SetRoom(roomData, playerData, floor, roomIndex);
-            _roomData = roomData;
-            _playerData = playerData;
-            _roomIndex = roomIndex;
+            
             _uiHandler.ShowView("Combat");
             ReleaseAllEnemies();
             //THIS SHOULD BE SERVER SIDE
@@ -191,8 +188,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                 if (i < positions.Length)
                 {
                     _enemies.Add(_poolManager
-                        .Spawn(_roomData.CombatData.Enemies[i].enemyID, positions[i].position, null)
-                        .GetComponent<EnemyController>());
+                        .Spawn<EnemyController>(_roomData.CombatData.Enemies[i].enemyID, positions[i].position, null));
                     _enemies[^1].SetEnemy(_roomData.CombatData.Enemies[i]);
                 }
             }
@@ -223,7 +219,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                 {
                     if (_roomData.CombatData.Enemies.Length + i < positions.Length)
                     {
-                        _enemies.Add(_poolManager.Spawn(_roomData.CombatData.BetEnemies[i].enemyID,
+                        _enemies.Add(_poolManager.Spawn<EnemyController>(_roomData.CombatData.BetEnemies[i].enemyID,
                             positions[_roomData.CombatData.Enemies.Length + i].position,
                             null).GetComponent<EnemyController>());
                         _enemies[^1].SetEnemy(_roomData.CombatData.BetEnemies[i]);

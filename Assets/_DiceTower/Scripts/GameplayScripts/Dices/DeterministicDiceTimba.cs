@@ -20,8 +20,8 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         private float topSide;
         [Range(0, 10000)] public float edgelandingforce = 1000f;
         public bool edgelandinginverter = false;
-        private IObjectPool<GameObject> _myPool;
-        IObjectPool<GameObject> IPoolObject.MyPool => _myPool;
+        private IObjectPool<MonoBehaviour> _myPool;
+        IObjectPool<MonoBehaviour> IPoolObject.MyPool => _myPool;
         public TMP_Text[] tex;
         
     
@@ -144,7 +144,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
             }
         }
 
-        public void SetPool(IObjectPool<GameObject> pool)
+        public void SetPool(IObjectPool<MonoBehaviour> pool)
         {
             _myPool = pool;
         }
@@ -153,7 +153,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         {
             if (_myPool != null)
             {
-                _myPool.Release(this.gameObject);
+                _myPool.Release(this);
             }
             else
             {

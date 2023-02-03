@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses.SharedModels;
+using UnityEngine;
 
 namespace _DiceTower.Scripts.DataClasses
 {
@@ -34,7 +35,7 @@ namespace _DiceTower.Scripts.DataClasses
     {
         public RoomType RoomType;
         public CombatData CombatData;
-        public NpcData NpcData;
+        public NPCData NpcData;
         public TrapData TrapData;
         public TreasureData Treasure;
         public List<int> connections;
@@ -140,14 +141,13 @@ namespace _DiceTower.Scripts.DataClasses
     }
 
     [Serializable]
-    public class NpcData : ICloneable
-    {
-        private string id;
+    public class NPCData : ICloneable {
+        [field: SerializeField] public string ID { get; private set; }
+        [field: SerializeField] public string DisplayName { get; private set; }
+        [field: SerializeField] public string SpriteID { get; private set; }
+        // TODO: Add some dialogue database
 
-        public object Clone()
-        {
-            return MemberwiseClone();
-        }
+        public object Clone() => MemberwiseClone();
     }
 
     [Serializable]
@@ -192,4 +192,6 @@ namespace _DiceTower.Scripts.DataClasses
         public int[] values;
         public string[] specialEffect;
     }
+
+    
 }
