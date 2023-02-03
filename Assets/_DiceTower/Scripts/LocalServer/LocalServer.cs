@@ -11,7 +11,7 @@ namespace _DiceTower.Scripts.LocalServer
 {
     public class LocalServer : MonoBehaviour
     {
-        private CurrentTowerData _currentTowerData;
+        private CurrentTowerData _playerTower;
         private DataBaseManager _dataBaseManager;
 
         public void Awake()
@@ -25,12 +25,12 @@ namespace _DiceTower.Scripts.LocalServer
         {
             string towerName = (string)functionParameter["towerName"];
             TowerMap towerMap = _dataBaseManager.GetMainRoadTower(towerName);
-            _currentTowerData = new CurrentTowerData();
-            _currentTowerData.TowerId = towerMap.id;
-            _currentTowerData.TowerProgress = new TowerProgress[towerMap.floors.Count];
-            for (int i = 0; i < _currentTowerData.TowerProgress.Length; i++)
+            _playerTower = new CurrentTowerData();
+            _playerTower.TowerId = towerMap.id;
+            _playerTower.TowerProgress = new TowerProgress[towerMap.floors.Count];
+            for (int i = 0; i < _playerTower.TowerProgress.Length; i++)
             {
-                _currentTowerData.TowerProgress[i] = new TowerProgress();
+                _playerTower.TowerProgress[i] = new TowerProgress();
             }
 
             return (T)(object)towerMap;
@@ -40,16 +40,27 @@ namespace _DiceTower.Scripts.LocalServer
         {
             int roomIndex = (int)functionParameter["roomIndex"];
             int layerIndex = (int)functionParameter["layerIndex"];
-            RouletteResponse response = new RouletteResponse();
 
-            // int index = Random.Range(0, _roomData.Treasure.prizes.Count);
-            return (T)(object)response;
+            TreasureData treasure = _dataBaseManager.GetMainRoadTower(_playerTower.TowerId).floors[layerIndex]
+                .RoomData[roomIndex].Treasure;
+            int random = UnityEngine.Random.Range(0, treasure.prizes.Count);
+            RouletteResponse rouletteResponse = new RouletteResponse
+                { rouletteData = treasure, chosen = treasure.prizes[random] };
+            return (T)(object)rouletteResponse;
         }
 
         public T EnterRoom<T>(Dictionary<string, object> functionParameter)
         {
             int roomIndex = (int)functionParameter["roomIndex"];
+
+            _playerTower.TowerProgress[_playerTower.CurrentFloor].SelectedRoom = roomIndex;
+
+
             EnterRoomResponse response = new EnterRoomResponse();
+            response.roomData = _dataBaseManager.GetMainRoadTower(_playerTower.TowerId)
+                .floors[_playerTower.CurrentFloor].RoomData[roomIndex];
+            response.floor = _playerTower.CurrentFloor;
+            response.roomIndex = roomIndex;
             return (T)(object)response;
         }
 
@@ -57,8 +68,22 @@ namespace _DiceTower.Scripts.LocalServer
         {
             int floor = (int)functionParameter["floor"];
 
-            EnterRoomResponse response = new EnterRoomResponse();
-            return (T)(object)response;
+            if (_playerTower.CurrentFloor != floor)
+            {
+                return (T)(object)"This floor is already completed";
+            }
+
+            //RoomData completedRoom = _dataBaseManager.GetMainRoadTower(_playerTower.TowerId)
+            //    .floors[_playerTower.CurrentFloor]
+            //    .RoomData[_playerTower.TowerProgress[_playerTower.CurrentFloor].SelectedRoom];
+            //_playerTower.TowerProgress[_playerTower.CurrentFloor].IsCompleted = true;
+            //_playerTower.CurrentFloor++;
+
+            CompletedRoomResponse completedRoomResponse = new CompletedRoomResponse();
+            completedRoomResponse.newFloor = _playerTower.CurrentFloor;
+            //completedRoomResponse.roomData = completedRoom;
+            
+            return (T)(object)completedRoomResponse;
         }
 
         #endregion
