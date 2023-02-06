@@ -34,7 +34,7 @@ public static class PlayfabMethods
     //     
     // }
     
-    public const string CurrentPlayerTower = "CurrentTowerData";
+    public const string PlayerTowerProgress = "PlayerTowerProgress";
     public const string TowersData = "TowersData";
     
     public static PlayFabApiSettings FabSettingAPI = new PlayFabApiSettings

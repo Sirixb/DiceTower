@@ -56,23 +56,24 @@ namespace Timba.Function
             {
                 if (!string.IsNullOrEmpty(resultData[towerName]))
                 {
-                    dynamic TowerData = JsonConvert.DeserializeObject(resultData[towerName]);
-                    responseMessage = JsonConvert.SerializeObject(TowerData);
-
+                    TowerMap towerMap = JsonConvert.DeserializeObject<TowerMap>(resultData[towerName]);
+                    responseMessage = JsonConvert.SerializeObject(towerMap);
+                    ServerUtilities.CreateTowerMap(towerMap);
 //TODO VALIDATE IF THE PLAYER CAN ENTER THIS TOWER
-                    CurrentTowerData currentTowerData = new CurrentTowerData();
+                    PlayerTowerProgress currentTowerData = new PlayerTowerProgress();
                     currentTowerData.CurrentFloor = 0;
                     currentTowerData.CurrencyAmount = 10;
-                    currentTowerData.TowerId = TowerData.id;
-                    currentTowerData.TowerProgress = new TowerProgress[TowerData.floors.Count];
-                    for (int i = 0; i < TowerData.floors.Count; i++)
+                    currentTowerData.TowerId = towerMap.id;
+                    currentTowerData.TowerProgress = new TowerProgress[towerMap.floors.Count];
+                    currentTowerData.TowerMap = towerMap;
+                    for (int i = 0; i < towerMap.floors.Count; i++)
                     {
                         currentTowerData.TowerProgress[i] = new TowerProgress();
                     }
 
 //it Creates player data
                     UpdateUserDataResult dataResult =
-                        await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.CurrentPlayerTower,
+                        await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.PlayerTowerProgress,
                             currentTowerData);
 
 
@@ -85,6 +86,4 @@ namespace Timba.Function
             return new OkObjectResult(responseMessage);
         }
     }
-
-  
 }
