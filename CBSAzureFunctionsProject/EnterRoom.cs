@@ -37,21 +37,23 @@ public static class EnterRoom
         int roomIndex = data.FunctionArgument.Keys["roomIndex"];
 
         var dataResult =
-            await PlayfabMethods.GetPlayerData<GetUserDataResult>(playfabID, PlayfabMethods.CurrentPlayerTower);
-        CurrentTowerData playerTower =
-            JsonConvert.DeserializeObject<CurrentTowerData>(dataResult.Data[PlayfabMethods.CurrentPlayerTower].Value);
+            await PlayfabMethods.GetPlayerData<GetUserDataResult>(playfabID, PlayfabMethods.PlayerTowerProgress);
+        PlayerTowerProgress playerTower =
+            JsonConvert.DeserializeObject<PlayerTowerProgress>(
+                dataResult.Data[PlayfabMethods.PlayerTowerProgress].Value);
 
         playerTower.TowerProgress[playerTower.CurrentFloor].SelectedRoom = roomIndex;
 //TODO VALIDATE THAT THE TOWER HAS THAT AMOUNT OF ROOMS
         var updatedData =
-            await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.CurrentPlayerTower, playerTower);
+            await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.PlayerTowerProgress, playerTower);
 
 
-        var roomDataStr =
-            await PlayfabMethods.GetInternalTitleData(new List<string>() { playerTower.TowerId });
-        TowerMap map =
-            JsonConvert.DeserializeObject<TowerMap>(roomDataStr[playerTower.TowerId]);
-        RoomData roomData = map.floors[playerTower.CurrentFloor]
+        // var roomDataStr =
+        //     await PlayfabMethods.GetInternalTitleData(new List<string>() { playerTower.TowerId });
+        // TowerMap map =
+        //     JsonConvert.DeserializeObject<TowerMap>(roomDataStr[playerTower.TowerId]);
+
+        RoomData roomData = playerTower.TowerMap.floors[playerTower.CurrentFloor]
             .RoomData[playerTower.TowerProgress[playerTower.CurrentFloor].SelectedRoom];
 
         EnterRoomResponse response = new EnterRoomResponse();
@@ -84,9 +86,10 @@ public static class EnterRoom
         int floor = data.FunctionArgument.Keys["floor"];
 
         var dataResult =
-            await PlayfabMethods.GetPlayerData<GetUserDataResult>(playfabID, PlayfabMethods.CurrentPlayerTower);
-        CurrentTowerData playerTower =
-            JsonConvert.DeserializeObject<CurrentTowerData>(dataResult.Data[PlayfabMethods.CurrentPlayerTower].Value);
+            await PlayfabMethods.GetPlayerData<GetUserDataResult>(playfabID, PlayfabMethods.PlayerTowerProgress);
+        PlayerTowerProgress playerTower =
+            JsonConvert.DeserializeObject<PlayerTowerProgress>(
+                dataResult.Data[PlayfabMethods.PlayerTowerProgress].Value);
         if (playerTower.CurrentFloor != floor)
         {
             return new BadRequestObjectResult("This is not the current floor");
@@ -96,7 +99,7 @@ public static class EnterRoom
         playerTower.CurrentFloor++;
 
         var updatedData =
-            await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.CurrentPlayerTower, playerTower);
+            await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.PlayerTowerProgress, playerTower);
 
         CompletedRoomResponse completedRoomResponse = new CompletedRoomResponse();
         completedRoomResponse.newFloor = playerTower.CurrentFloor;

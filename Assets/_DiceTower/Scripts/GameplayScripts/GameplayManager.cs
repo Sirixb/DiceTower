@@ -148,6 +148,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         private void SetRoomBindings()
         {
+            RemoveRoomBindings();
             _currentRoom.OnShowBet += ShowBet;
             _currentRoom.OnVictory += OnRoomBeated;
             _currentRoom.OnDefeated += OnDefeated;
@@ -184,10 +185,10 @@ namespace _DiceTower.Scripts.GameplayScripts
             _currentRoom.Calculate(diceRoller.GetDicesValues());
         }
 
-        private void OnRoomBeated(int roomBeated , int nextFloor)
+        private void OnRoomBeated(int roomBeated, int nextFloor)
         {
             uiHandler.ShowView("Rewards");
-            mapManager.NextLevel(roomBeated,nextFloor);
+            mapManager.NextLevel(roomBeated, nextFloor);
         }
 
         private void OnDefeated()

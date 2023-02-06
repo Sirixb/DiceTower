@@ -5,44 +5,58 @@ using _DiceTower.Scripts.Utilities;
 using Timba.Patterns;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts {
+namespace _DiceTower.Scripts.GameplayScripts
+{
     /// <summary>
     /// Room that contains an NPC character, which presents you with various dialogues that will affect your progress in one way or another
     /// </summary>
-    public class NPCRoom : DiceRoomController {
+    public class NPCRoom : DiceRoomController
+    {
         [SerializeField] private Transform npcParent;
         [SerializeField] private NPCUI npcUI;
 
         private NPCController m_npcInstance;
 
-
-        public override void SetRoom(RoomData roomData, PlayerData playerData,int floor, int roomIndex) {
+        public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
+        {
             base.SetRoom(roomData, playerData, floor, roomIndex);
-            _uiHandler.ShowView("RockPaperScissors");
 
-            m_npcInstance = _poolManager.Spawn<NPCController>(roomData.NpcData.ID, npcParent.position, npcParent);
+//            m_npcInstance = _poolManager.Spawn<NPCController>(roomData.NpcData.ID, npcParent.position, npcParent);
 
-
+            Victory();
         }
 
-        void OnTakeDecision(NPCDecision _npcDecision) {
-            switch (_npcDecision) {
-                case NPCDecision.Leave: LeaveRoom(); break;
-                case NPCDecision.HelpNPC: HelpNPC(); break;
-                case NPCDecision.HurtNPC: HurtNPC();  break;
-                case NPCDecision.ChallengeNPC: ChallengeNPC(); break;
+        void OnTakeDecision(NPCDecision _npcDecision)
+        {
+            switch (_npcDecision)
+            {
+                case NPCDecision.Leave:
+                    LeaveRoom();
+                    break;
+                case NPCDecision.HelpNPC:
+                    HelpNPC();
+                    break;
+                case NPCDecision.HurtNPC:
+                    HurtNPC();
+                    break;
+                case NPCDecision.ChallengeNPC:
+                    ChallengeNPC();
+                    break;
             }
 
             void LeaveRoom() => Victory();
 
-            void HelpNPC() { 
+            void HelpNPC()
+            {
             }
 
-            void HurtNPC() { 
+            void HurtNPC()
+            {
             }
 
             // TODO: set npc stats like an enemy if the route chosen was hurt him
-            void ChallengeNPC() { 
+            void ChallengeNPC()
+            {
             }
         }
 

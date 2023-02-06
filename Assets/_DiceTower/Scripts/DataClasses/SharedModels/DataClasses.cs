@@ -1,35 +1,50 @@
 using System;
 using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses.SharedModels;
-using UnityEngine;
 
 namespace _DiceTower.Scripts.DataClasses
 {
     [Serializable]
-    public class TowerMap
+    public class TowerMap : ICloneable
     {
         public string id;
         public List<TowerFloor> floors;
+
+        public TowerMap(string id)
+        {
+            this.id = id;
+            this.floors = new List<TowerFloor>();
+        }
+
+        public object Clone()
+        {
+            return (TowerMap)MemberwiseClone();
+        }
     }
+
     [Serializable]
-    public class CurrentTowerData
+    public class PlayerTowerProgress
     {
         public int CurrentFloor;
         public int CurrencyAmount;
         public string TowerId;
         public TowerProgress[] TowerProgress;
+        public TowerMap TowerMap;
     }
+
     [Serializable]
     public class TowerProgress
     {
         public int SelectedRoom;
         public bool IsCompleted;
+
         public TowerProgress()
         {
             SelectedRoom = -1;
             IsCompleted = false;
         }
     }
+
     [Serializable]
     public class RoomData : ICloneable
     {
@@ -74,7 +89,14 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public class TowerFloor
     {
+        public int amount;
         public List<RoomData> RoomData;
+
+
+        public TowerFloor()
+        {
+            RoomData = new List<RoomData>();
+        }
     }
 
     [Serializable]
@@ -141,10 +163,12 @@ namespace _DiceTower.Scripts.DataClasses
     }
 
     [Serializable]
-    public class NPCData : ICloneable {
-        [field: SerializeField] public string ID { get; private set; }
-        [field: SerializeField] public string DisplayName { get; private set; }
-        [field: SerializeField] public string SpriteID { get; private set; }
+    public class NPCData : ICloneable
+    {
+        public string ID { get; private set; }
+        public string DisplayName { get; private set; }
+
+        public string SpriteID { get; private set; }
         // TODO: Add some dialogue database
 
         public object Clone() => MemberwiseClone();
@@ -192,6 +216,4 @@ namespace _DiceTower.Scripts.DataClasses
         public int[] values;
         public string[] specialEffect;
     }
-
-    
 }
