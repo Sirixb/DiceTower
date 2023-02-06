@@ -57,16 +57,16 @@ namespace Timba.Function
                 if (!string.IsNullOrEmpty(resultData[towerName]))
                 {
                     TowerMap towerMap = JsonConvert.DeserializeObject<TowerMap>(resultData[towerName]);
-                    responseMessage = JsonConvert.SerializeObject(towerMap);
-                    ServerUtilities.CreateTowerMap(towerMap);
+                    TowerMap playerTowerMap=ServerUtilities.CreateTower(towerMap);
+                    responseMessage = JsonConvert.SerializeObject(playerTowerMap);
 //TODO VALIDATE IF THE PLAYER CAN ENTER THIS TOWER
                     PlayerTowerProgress currentTowerData = new PlayerTowerProgress();
                     currentTowerData.CurrentFloor = 0;
                     currentTowerData.CurrencyAmount = 10;
                     currentTowerData.TowerId = towerMap.id;
                     currentTowerData.TowerProgress = new TowerProgress[towerMap.floors.Count];
-                    currentTowerData.TowerMap = towerMap;
-                    for (int i = 0; i < towerMap.floors.Count; i++)
+                    currentTowerData.TowerMap = playerTowerMap;
+                    for (int i = 0; i < playerTowerMap.floors.Count; i++)
                     {
                         currentTowerData.TowerProgress[i] = new TowerProgress();
                     }

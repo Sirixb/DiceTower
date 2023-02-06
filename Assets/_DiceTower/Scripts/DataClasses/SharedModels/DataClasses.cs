@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses.SharedModels;
-using UnityEngine;
 
 namespace _DiceTower.Scripts.DataClasses
 {
@@ -166,10 +165,10 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public class NPCData : ICloneable
     {
-        [field: SerializeField] public string ID { get; private set; }
-        [field: SerializeField] public string DisplayName { get; private set; }
+        public string ID { get; private set; }
+        public string DisplayName { get; private set; }
 
-        [field: SerializeField] public string SpriteID { get; private set; }
+        public string SpriteID { get; private set; }
         // TODO: Add some dialogue database
 
         public object Clone() => MemberwiseClone();
