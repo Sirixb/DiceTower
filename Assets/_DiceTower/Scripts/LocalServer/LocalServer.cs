@@ -68,21 +68,23 @@ namespace _DiceTower.Scripts.LocalServer
         {
             int floor = (int)functionParameter["floor"];
 
+            CompletedRoomResponse completedRoomResponse = new CompletedRoomResponse();
             if (_playerTower.CurrentFloor != floor)
             {
-                return (T)(object)"This floor is already completed";
+                completedRoomResponse.newFloor = _playerTower.CurrentFloor;
+                return (T)(object)completedRoomResponse;
             }
 
             //RoomData completedRoom = _dataBaseManager.GetMainRoadTower(_playerTower.TowerId)
             //    .floors[_playerTower.CurrentFloor]
             //    .RoomData[_playerTower.TowerProgress[_playerTower.CurrentFloor].SelectedRoom];
-            //_playerTower.TowerProgress[_playerTower.CurrentFloor].IsCompleted = true;
-            //_playerTower.CurrentFloor++;
 
-            CompletedRoomResponse completedRoomResponse = new CompletedRoomResponse();
+            _playerTower.TowerProgress[_playerTower.CurrentFloor].IsCompleted = true;
+            _playerTower.CurrentFloor++;
+
             completedRoomResponse.newFloor = _playerTower.CurrentFloor;
             //completedRoomResponse.roomData = completedRoom;
-            
+
             return (T)(object)completedRoomResponse;
         }
 
