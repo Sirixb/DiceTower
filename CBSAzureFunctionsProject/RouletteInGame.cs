@@ -48,56 +48,39 @@ namespace Timba.Function
             int roomIndex = data.FunctionArgument.Keys["roomIndex"];
 
             var dataResult =
-                await PlayfabMethods.GetPlayerData<GetUserDataResult>(playfabID, PlayfabMethods.CurrentPlayerTower);
-            dynamic playerTower =
-                JsonConvert.DeserializeObject(dataResult.Data[PlayfabMethods.CurrentPlayerTower].Value);
+                await PlayfabMethods.GetPlayerData<GetUserDataResult>(playfabID, PlayfabMethods.PlayerTowerProgress);
+            PlayerTowerProgress playerTower =
+                JsonConvert.DeserializeObject<PlayerTowerProgress>(dataResult.Data[PlayfabMethods.PlayerTowerProgress]
+                    .Value);
             string towerId = playerTower.TowerId;
 
             //Get an instance of playfab server API
             var serverApi = new PlayFabServerInstanceAPI(FabSettingAPI);
 
-            var resultData =
-                await PlayfabMethods.GetInternalTitleData(new List<string>() { towerId });
+            // var resultData =
+            //     await PlayfabMethods.GetInternalTitleData(new List<string>() { towerId });
             string responseMessage;
-            //Check if data exist
-            if (resultData.ContainsKey(towerId))
-            {
-                if (!string.IsNullOrEmpty(resultData[towerId]))
-                {
-                    TowerMap TowerData = JsonConvert.DeserializeObject<TowerMap>(resultData[towerId]);
-                    TreasureData treasure = TowerData.floors[layerIndex].RoomData[roomIndex].Treasure;
-                    Random r = new Random();
-                    int random = r.Next(0, treasure.prizes.Count);
-                    RouletteResponse rouletteResponse = new RouletteResponse
-                        { rouletteData = treasure, chosen = treasure.prizes[random] };
 
+            TreasureData treasure = playerTower.TowerMap.floors[layerIndex].RoomData[roomIndex].Treasure;
+            Random r = new Random();
+            int random = r.Next(0, treasure.prizes.Count);
+            RouletteResponse rouletteResponse = new RouletteResponse
+                { rouletteData = treasure, chosen = treasure.prizes[random] };
 
-                    var currecyRequest = new AddUserVirtualCurrencyRequest
-                    {
-                        PlayFabId = playfabID,
-                        Amount = treasure.prizes[random].amount,
-                        VirtualCurrency = "SO"
-                    };
-
-                    await serverApi.AddUserVirtualCurrencyAsync(currecyRequest);
-
-                    responseMessage = JsonConvert.SerializeObject(rouletteResponse);
-                    return new OkObjectResult(responseMessage);
-                }
-            }
-            //If not return error message
-            else
-            {
-                responseMessage = "The indicated tower doesn't exist";
-                return new OkObjectResult(responseMessage);
-            }
-
-            responseMessage = string.IsNullOrEmpty(towerId)
-                ? "This HTTP triggered function executed successfully. Pass a name in the query string or in the request body for a personalized response."
-                : $"Hello, {towerId}. This HTTP triggered function executed successfully.";
-
+            //
+            // var currecyRequest = new AddUserVirtualCurrencyRequest
+            // {
+            //     PlayFabId = playfabID,
+            //     Amount = treasure.prizes[random].amount,
+            //     VirtualCurrency = "SO"
+            // };
+            //
+            // await serverApi.AddUserVirtualCurrencyAsync(currecyRequest);
+            playerTower.CurrencyAmount += treasure.prizes[random].amount;
+            UpdateUserDataResult result = await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.PlayerTowerProgress, playerTower);
+            
+            responseMessage = JsonConvert.SerializeObject(rouletteResponse);
             return new OkObjectResult(responseMessage);
         }
     }
-
 }

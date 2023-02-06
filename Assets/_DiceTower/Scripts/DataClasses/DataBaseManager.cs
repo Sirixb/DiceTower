@@ -32,7 +32,7 @@ namespace _DiceTower.Scripts.DataClasses
         public TowerMap GetMainRoadTower(string id)
         {
             TowerMapScriptable towerMapScriptable = towerContainer.mainRoadTowers.First(x => x.towerMap.id == id);
-            return towerMapScriptable == null ? null : towerMapScriptable.towerMap;
+            return towerMapScriptable == null ? null : (TowerMap)towerMapScriptable.towerMap.Clone();
         }
 
         public TowersData GetTowersData()

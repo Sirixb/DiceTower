@@ -28,7 +28,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
 
         private void AskRouletteToServer(int floor, int roomIndex)
         {
-           Dictionary<string, object> parameters = new Dictionary<string, object>();
+            Dictionary<string, object> parameters = new Dictionary<string, object>();
             parameters.Add("layerIndex", floor);
             parameters.Add("roomIndex", roomIndex);
             _requestHandler.SendRequest<RouletteResponse>("Roulette", parameters, InitializeRoulette);
@@ -55,6 +55,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
             PrizeData chosenPrize = prizeData.Find((x => x.title == chosenResult));
             int index = prizeData.IndexOf(chosenPrize);
             //prizeData.Select(x => x.title == rouletteResponse.chosen.id));
+            rouletteController.OnEndSpin -= EndSpin;
             rouletteController.OnEndSpin += EndSpin;
             rouletteController.Initialize(prizeData, index);
         }

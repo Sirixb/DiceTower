@@ -41,6 +41,7 @@ public class RouletteController : MonoBehaviour
         this.result = result;
         prizeList = prizes;
         if (prizeList.Count == 0) return;
+        CleanAll();
         CreatePositions();
         CreateObjects();
         isInitialized = true;
@@ -400,13 +401,23 @@ public class RouletteController : MonoBehaviour
 
     public void OnEnDrag(float speedInput)
     {
-        if (Mathf.Abs(speedInput) <= speedMax)
+        if (speedInput == 0)
         {
-            speed = speedInput;
+            Debug.LogError("Speed can't be 0");
+            return;
         }
-        else
+
+        int direction = (int)(speedInput / Mathf.Abs(speedInput));
+        speed = speedInput;
+        
+        if (Mathf.Abs(speedInput) < speedMin)
         {
-            speed = speedMax * speedInput / Mathf.Abs(speedInput);
+            speed = speedMin * UnityEngine.Random.Range(1.8f, 2.2f) * direction;
+        }
+
+        if (Mathf.Abs(speed) >= speedMax)
+        {
+            speed = speedMax * UnityEngine.Random.Range(1.1f, 1.2f) * direction;
         }
 
         if (Mathf.Abs(speed) >= speedMin)
@@ -430,6 +441,14 @@ public class RouletteController : MonoBehaviour
         isRotating = true;
     }
 
+    private void CleanAll()
+    {
+        if (rouletteDivisionList == null) return;
+        for (int i = 0; i < rouletteDivisionList.Length; i++)
+        {
+            Destroy(rouletteDivisionList[i].gameObject);
+        }
+    }
 
     public void AnimateLittleThing(bool isRight)
     {

@@ -36,6 +36,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             _roomIndex = roomIndex;
             _floorIndex = floor;
             _roomData = roomData;
+            _playerData = playerData;
         }
 
         public abstract void AcceptBet(bool isAccepted);

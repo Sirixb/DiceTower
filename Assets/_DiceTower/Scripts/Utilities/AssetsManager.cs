@@ -11,7 +11,7 @@ public class AssetsManager : MonoBehaviour, IService
     public static AssetsManager Instance = null;
 
     private Dictionary<string, AsyncOperationHandle<GameObject>> _addressableDictionary;
-
+    private Dictionary<string, AsyncOperationHandle<ScriptableObject>> _addressableContainerDictionary;
     private void Awake()
     {
         if (Instance == null)
@@ -27,11 +27,12 @@ public class AssetsManager : MonoBehaviour, IService
         DontDestroyOnLoad(gameObject);
 
 
-        _addressableDictionary = new Dictionary<string, AsyncOperationHandle<GameObject>>();
+        //_addressableDictionary = new Dictionary<string, AsyncOperationHandle<MonoBehaviour>>();
+       _addressableDictionary = new Dictionary<string, AsyncOperationHandle<GameObject>>();
     }
 
 
-    public GameObject LoadPrefab(string objectID)
+    public T LoadPrefab<T>(string objectID) where T : MonoBehaviour
     {
         if (!_addressableDictionary.ContainsKey(objectID))
         {
@@ -41,7 +42,7 @@ public class AssetsManager : MonoBehaviour, IService
         _addressableDictionary[objectID].WaitForCompletion();
         if (_addressableDictionary[objectID].Status == AsyncOperationStatus.Succeeded)
         {
-            return _addressableDictionary[objectID].Result;
+            return _addressableDictionary[objectID].Result.GetComponent<T>();
         }
 
         return null;
@@ -49,13 +50,13 @@ public class AssetsManager : MonoBehaviour, IService
 
     public Sprite LoadSprite(string container, string objectID)
     {
-        if (!_addressableDictionary.ContainsKey(objectID))
+        if (!_addressableContainerDictionary.ContainsKey(objectID))
         {
-            _addressableDictionary.Add(objectID, Addressables.LoadAssetAsync<GameObject>(objectID));
+            _addressableContainerDictionary.Add(objectID, Addressables.LoadAssetAsync<ScriptableObject>(objectID));
         }
 
-        _addressableDictionary[objectID].WaitForCompletion();
-        if (_addressableDictionary[objectID].Status == AsyncOperationStatus.Succeeded)
+        _addressableContainerDictionary[objectID].WaitForCompletion();
+        if (_addressableContainerDictionary[objectID].Status == AsyncOperationStatus.Succeeded)
         {
             //return _addressableDictionary[objectID].Result;
             return null;

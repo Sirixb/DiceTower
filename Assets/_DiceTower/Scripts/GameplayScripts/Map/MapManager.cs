@@ -14,8 +14,6 @@ namespace _DiceTower.Scripts.GameplayScripts
 {
     public class MapManager : MonoBehaviour
     {
-        [SerializeField] private MapCreator _mapCreator;
-
         [SerializeField] private MapUI mapUI;
 
         private TowerMap _towerMap;

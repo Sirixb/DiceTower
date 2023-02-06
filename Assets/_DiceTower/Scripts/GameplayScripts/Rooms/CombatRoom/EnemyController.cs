@@ -8,8 +8,8 @@ namespace _DiceTower.Scripts.GameplayScripts
     public class EnemyController : MonoBehaviour, IPoolObject
     {
         public EnemyData CurrentEnemyData { get; private set; }
-        private IObjectPool<GameObject> _myPool;
-        IObjectPool<GameObject> IPoolObject.MyPool => _myPool;
+        private IObjectPool<MonoBehaviour> _myPool;
+        IObjectPool<MonoBehaviour> IPoolObject.MyPool => _myPool;
 
         // Start is called before the first frame update
         public void SetEnemy(EnemyData enemyData)
@@ -20,7 +20,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         }
 
 
-        public void SetPool(IObjectPool<GameObject> pool)
+        public void SetPool(IObjectPool<MonoBehaviour> pool)
         {
             _myPool = pool;
         }
@@ -29,7 +29,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             if (_myPool != null)
             {
-                _myPool.Release(this.gameObject);
+                _myPool.Release(this);
             }
             else
             {
