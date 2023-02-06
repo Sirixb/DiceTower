@@ -15,13 +15,14 @@ namespace _DiceTower.Scripts.GameplayScripts {
 
         private NPCController m_npcInstance;
 
+
         public override void SetRoom(RoomData roomData, PlayerData playerData,int floor, int roomIndex) {
             base.SetRoom(roomData, playerData, floor, roomIndex);
+            _uiHandler.ShowView("RockPaperScissors");
 
             m_npcInstance = _poolManager.Spawn<NPCController>(roomData.NpcData.ID, npcParent.position, npcParent);
 
 
-            
         }
 
         void OnTakeDecision(NPCDecision _npcDecision) {
