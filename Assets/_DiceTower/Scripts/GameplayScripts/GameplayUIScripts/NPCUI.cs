@@ -1,17 +1,17 @@
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
+using Doozy;
 
 namespace _DiceTower.Scripts.GameplayScripts { 
     public class NPCUI : MonoBehaviour {
-        // Start is called before the first frame update
-        void Start() {
+        public TMP_Text dialogueTitle;
 
-        }
+        public void ShowDialogueTitle(string _title) {
+            dialogueTitle.text = _title;
 
-        // Update is called once per frame
-        void Update() {
-
+            // TODO: make fade effect to the title
         }
     }
 }

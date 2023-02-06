@@ -1,13 +1,15 @@
-using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.Utilities;
-using Timba.Patterns;
+using PixelCrushers.DialogueSystem;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace _DiceTower.Scripts.GameplayScripts {
     /// <summary>
-    /// Room that contains an NPC character, which presents you with various dialogues that will affect your progress in one way or another
+    /// Room that contains an NPC character, which presents you with various dialogues 
+    /// that will affect your progress in one way or another
     /// </summary>
     public class NPCRoom : DiceRoomController {
         [SerializeField] private Transform npcParent;
@@ -15,33 +17,68 @@ namespace _DiceTower.Scripts.GameplayScripts {
 
         private NPCController m_npcInstance;
 
-        public override void SetRoom(RoomData roomData, PlayerData playerData,int floor, int roomIndex) {
-            base.SetRoom(roomData, playerData, floor, roomIndex);
+        protected override void Awake() {
+            base.Awake();
 
-            m_npcInstance = _poolManager.Spawn(roomData.NpcData.ID, npcParent.position, npcParent)?.GetComponent<NPCController>();
-
-
-            
+            // Register the function to be used by the Conversation like a event (referenced into a asset not gameObject)
+            Lua.RegisterFunction(
+                nameof(OnTakeDecision), 
+                this, 
+                SymbolExtensions.GetMethodInfo(() => OnTakeDecision(0)));
         }
 
-        void OnTakeDecision(NPCDecision _npcDecision) {
-            switch (_npcDecision) {
-                case NPCDecision.Leave: LeaveRoom(); break;
-                case NPCDecision.HelpNPC: HelpNPC(); break;
-                case NPCDecision.HurtNPC: HurtNPC();  break;
-                case NPCDecision.ChallengeNPC: ChallengeNPC(); break;
+        public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex) {
+            base.SetRoom(roomData, playerData, floor, roomIndex);
+            _uiHandler.ShowView("NPC");
+
+            if (m_npcInstance != null) m_npcInstance.Release();
+            m_npcInstance = _poolManager.Spawn(roomData.NpcData.npcID, npcParent.position, npcParent)?.GetComponent<NPCController>();
+
+            var conversationTitle = roomData.NpcData.GetRandomConversationTitle();
+            npcUI.ShowDialogueTitle(conversationTitle);
+
+            // Start the conversation when the data is received
+            DialogueManager.StartConversation(conversationTitle);
+        }
+
+        /// <summary>
+        /// DON'T MODIFY THE NAME [OnTakeDecision]; this will used by a one CustomLuaFunctionInfo to link the function name
+        /// Make an action according the decision taked
+        /// </summary>
+        /// <param name="_npcDecisionValue"> This is Single value represents some NPCDecision </param>
+        public void OnTakeDecision(double _npcDecisionValue) {
+            var decisions = (NPCDecision[])Enum.GetValues(typeof(NPCDecision));
+            var npcDecision = decisions.FirstOrDefault(x => (int)x == _npcDecisionValue);
+
+            if (npcDecision != default)
+                switch (npcDecision) {
+                    case NPCDecision.Leave: LeaveRoom(); break;
+                    case NPCDecision.HelpNPC: HelpNPC(); break;
+                    case NPCDecision.HurtNPC: HurtNPC(); break;
+                    case NPCDecision.ChallengeNPC: ChallengeNPC(); break;
+                } 
+            else Debug.LogWarning($"<color=red>Couldn't get the {nameof(NPCDecision)} enum of value {_npcDecisionValue}");
+
+            void LeaveRoom() {
+                Debug.Log("Leave");
+                Victory();
             }
 
-            void LeaveRoom() => Victory();
-
-            void HelpNPC() { 
+            // TODO: Call azure function 
+            void HelpNPC() {
+                Debug.Log("Help");
+                Victory();
             }
 
-            void HurtNPC() { 
+            void HurtNPC() {
+                Debug.Log("Hurt");
+                Victory();
             }
 
             // TODO: set npc stats like an enemy if the route chosen was hurt him
-            void ChallengeNPC() { 
+            void ChallengeNPC() {
+                Debug.Log("Challenge");
+                Victory();
             }
         }
 

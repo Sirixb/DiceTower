@@ -1,7 +1,9 @@
 using System;
 using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses.SharedModels;
+using PixelCrushers.DialogueSystem;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 namespace _DiceTower.Scripts.DataClasses
 {
@@ -142,12 +144,35 @@ namespace _DiceTower.Scripts.DataClasses
 
     [Serializable]
     public class NPCData : ICloneable {
-        [field: SerializeField] public string ID { get; private set; }
-        [field: SerializeField] public string DisplayName { get; private set; }
-        [field: SerializeField] public string SpriteID { get; private set; }
-        // TODO: Add some dialogue database
+        /// <summary> The same as an addressable reference ID </summary>
+        public string npcID;
+        public string displayName;
 
+        /// <summary> The title of the conversation. Tihs is used like an id to search in DialogueDatabase </summary>
+        public ConversationModel[] conversationsModels;
+        // TODO: Add some dialogue database
         public object Clone() => MemberwiseClone();
+
+        public string GetRandomConversationTitle() => (string)conversationsModels?.GetValue(Random.Range(0, conversationsModels.Length));
+
+        /// <summary>  Contains the necessaries conversation variables in each dialogue route </summary>
+        [Serializable] public class ConversationModel {
+            public string title;
+            public RangeInt hurtPlayerCoinReward;
+            public HelpRewardModel[] helpRewardModel; 
+
+            /// <summary> Get one of the possibilities reward before to help the NPC </summary>
+            [Serializable] public class HelpRewardModel {
+                [Header("Possibility 1: Get Coins")]
+                public int coinsToGet = 2;
+
+                [Header("Possibility 2: Get Item(s)")]
+                public string itemID;
+                public int itemQuantity;
+
+                // TODO: 
+            }
+        }
     }
 
     [Serializable]
