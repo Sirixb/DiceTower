@@ -54,7 +54,8 @@ namespace _DiceTower.Scripts.DataClasses
         public TrapData TrapData;
         public TreasureData Treasure;
         public List<int> connections;
-
+        public int cost;
+        
         public object Clone()
         {
             return (RoomData)MemberwiseClone();

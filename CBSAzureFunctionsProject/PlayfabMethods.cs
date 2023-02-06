@@ -33,10 +33,10 @@ public static class PlayfabMethods
     //         : new BadRequestObjectResult("Please pass a name on the query string or in the request body");
     //     
     // }
-    
+
     public const string PlayerTowerProgress = "PlayerTowerProgress";
     public const string TowersData = "TowersData";
-    
+
     public static PlayFabApiSettings FabSettingAPI = new PlayFabApiSettings
     {
         TitleId =
@@ -44,6 +44,21 @@ public static class PlayfabMethods
         DeveloperSecretKey =
             "Z9PWPCIOWD7X4A6IXABIAH1YBF64O6ZES5C9XNP63N87UGJTIK"
     };
+
+    public static async Task<PlayFabResult<ModifyUserVirtualCurrencyResult>> AddVirtualCurrency(string playfabID, int amount)
+    {
+        var serverApi = new PlayFabServerInstanceAPI(FabSettingAPI);
+        var currecyRequest = new AddUserVirtualCurrencyRequest
+        {
+            PlayFabId = playfabID,
+            Amount = amount, //treasure.prizes[random].amount,
+            VirtualCurrency = "SO"
+        };
+
+        var result = await serverApi.AddUserVirtualCurrencyAsync(currecyRequest);
+        return result;
+    }
+
     public static async Task<UpdateUserDataResult> SavePlayerData<T>(string profileID, string playerDataKey,
         T dailyObject)
     {
@@ -77,8 +92,8 @@ public static class PlayfabMethods
         var result = await serverApi.GetUserInternalDataAsync(updateDataRequest);
         return result.Result;
     }
-    
-    public static async Task<Dictionary<string,string>> GetInternalTitleData(List<string> keys)
+
+    public static async Task<Dictionary<string, string>> GetInternalTitleData(List<string> keys)
     {
         var serverApi = new PlayFabServerInstanceAPI(FabSettingAPI);
 
@@ -89,7 +104,7 @@ public static class PlayfabMethods
         };
         //Send request
         var getTitleData = await serverApi.GetTitleInternalDataAsync(request);
-      
+
         return getTitleData.Result.Data;
     }
 }

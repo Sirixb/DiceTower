@@ -67,16 +67,18 @@ namespace Timba.Function
             RouletteResponse rouletteResponse = new RouletteResponse
                 { rouletteData = treasure, chosen = treasure.prizes[random] };
 
-
-            var currecyRequest = new AddUserVirtualCurrencyRequest
-            {
-                PlayFabId = playfabID,
-                Amount = treasure.prizes[random].amount,
-                VirtualCurrency = "SO"
-            };
-
-            await serverApi.AddUserVirtualCurrencyAsync(currecyRequest);
-
+            //
+            // var currecyRequest = new AddUserVirtualCurrencyRequest
+            // {
+            //     PlayFabId = playfabID,
+            //     Amount = treasure.prizes[random].amount,
+            //     VirtualCurrency = "SO"
+            // };
+            //
+            // await serverApi.AddUserVirtualCurrencyAsync(currecyRequest);
+            playerTower.CurrencyAmount += treasure.prizes[random].amount;
+            UpdateUserDataResult result = await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.PlayerTowerProgress, playerTower);
+            
             responseMessage = JsonConvert.SerializeObject(rouletteResponse);
             return new OkObjectResult(responseMessage);
         }

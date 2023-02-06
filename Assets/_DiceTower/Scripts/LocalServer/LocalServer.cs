@@ -42,6 +42,7 @@ namespace _DiceTower.Scripts.LocalServer
             return (T)(object)_playerTowerProgress.TowerMap;
         }
 
+       
 
         public T Roulette<T>(Dictionary<string, object> functionParameter)
         {
@@ -55,6 +56,7 @@ namespace _DiceTower.Scripts.LocalServer
             int random = UnityEngine.Random.Range(0, treasure.prizes.Count);
             RouletteResponse rouletteResponse = new RouletteResponse
                 { rouletteData = treasure, chosen = treasure.prizes[random] };
+            _playerTowerProgress.CurrencyAmount += treasure.prizes[random].amount;
             return (T)(object)rouletteResponse;
         }
 
