@@ -62,10 +62,10 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
             int index = UserManager.Instance.GetSelectedTower();
             data.Add("towerName", _dataBase.GetTowersData().MainRoadTowers[index].id);
 
-            _requestHandler.SendRequest<TowerMap>("SelectTower", data, StartBattleCallback);
+            _requestHandler.SendRequest<PlayerTowerProgress>("SelectTower", data, StartBattleCallback);
         }
 
-        private void StartBattleCallback(TowerMap result)
+        private void StartBattleCallback(PlayerTowerProgress result)
         {
             TowerPersistentData.SetTowerMap(result);
             GoToGameplay();

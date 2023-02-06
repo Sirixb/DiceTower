@@ -30,6 +30,9 @@ namespace _DiceTower.Scripts.Networking
                 case "Roulette":
                     callback.Invoke(_localServer.Roulette<T>(functionParameter));
                     break;
+                case "Combat":
+                    callback.Invoke(_localServer.Combat<T>(functionParameter));
+                    break;
                 case "EnterRoom":
                     callback.Invoke(_localServer.EnterRoom<T>(functionParameter));
                     break;

@@ -4,16 +4,21 @@ namespace _DiceTower.Scripts.DataClasses
 {
     public static class TowerPersistentData
     {
-        private static TowerMap _currentTowerMap;
+        private static PlayerTowerProgress _towerProgressData;
 
-        public static void SetTowerMap(TowerMap currentTowerMap)
+        public static void SetTowerMap(PlayerTowerProgress currentTowerMap)
         {
-            _currentTowerMap = currentTowerMap;
+            _towerProgressData = currentTowerMap;
         }
 
         public static TowerMap GetTowerMap()
         {
-            return _currentTowerMap;
+            return _towerProgressData.TowerMap;
+        }
+
+        public static PlayerData GetPlayerData()
+        {
+            return _towerProgressData.PlayerData;
         }
     }
 }

@@ -26,10 +26,10 @@ namespace _DiceTower.Scripts.DataClasses
     public class PlayerTowerProgress
     {
         public int CurrentFloor;
-        public int CurrencyAmount;
         public string TowerId;
         public TowerProgress[] TowerProgress;
         public TowerMap TowerMap;
+        public PlayerData PlayerData;
     }
 
     [Serializable]
@@ -55,7 +55,7 @@ namespace _DiceTower.Scripts.DataClasses
         public TreasureData Treasure;
         public List<int> connections;
         public int cost;
-        
+
         public object Clone()
         {
             return (RoomData)MemberwiseClone();
@@ -107,6 +107,13 @@ namespace _DiceTower.Scripts.DataClasses
         public CharacterData characterData;
         public List<string> equippedDices;
         public List<Equipment> equipments;
+
+        public PlayerData() //(CharacterData characterData)
+        {
+            //this.characterData = characterData;
+            this.equippedDices = new List<string>();
+            //this.equipments = equipments;
+        }
     }
 
     [Serializable]
@@ -185,6 +192,14 @@ namespace _DiceTower.Scripts.DataClasses
         {
             return MemberwiseClone();
         }
+    }
+
+    [Serializable]
+    public class CombatResponse
+    {
+        public int[] diceResults;
+        public int[] faceResults;
+        public bool isVictory;
     }
 
     [Serializable]

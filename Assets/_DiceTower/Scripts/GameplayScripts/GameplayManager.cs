@@ -29,6 +29,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             betController = ServiceLocator.Instance.GetService<BetController>();
             _dataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
             mapManager.InitializeMap(TowerPersistentData.GetTowerMap());
+            playerData = TowerPersistentData.GetPlayerData();
             mapManager.OnLevelSelected += InitializeRoom;
             SetBindings();
         }
@@ -56,7 +57,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         private void AddWeaponToPlayer(Dice dice)
         {
             uiHandler.ShowView("Combat");
-            playerData.equippedDices.Add(dice.id);
+            //playerData.equippedDices.Add(dice.id);
         }
 
         private Dice[] GetRandomWeapons(int amount)

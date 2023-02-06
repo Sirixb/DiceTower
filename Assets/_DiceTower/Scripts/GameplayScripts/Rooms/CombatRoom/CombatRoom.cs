@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
 using _DiceTower.Scripts.GameplayScripts.Dices;
@@ -22,8 +23,10 @@ namespace _DiceTower.Scripts.GameplayScripts
         private readonly WaitForSeconds _waitForSeconds = new WaitForSeconds(1);
         [SerializeField] private DiceEnemySelectionUI diceEnemySelectionUI;
         private List<int> _currentDiceValues;
+        private bool _isVictory = false;
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
+        private bool _isBetAccepted;
 
         protected override void Awake()
         {
@@ -36,7 +39,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
         {
             base.SetRoom(roomData, playerData, floor, roomIndex);
-            
+
             _uiHandler.ShowView("Combat");
             ReleaseAllEnemies();
             //THIS SHOULD BE SERVER SIDE
@@ -50,7 +53,8 @@ namespace _DiceTower.Scripts.GameplayScripts
             diceEnemySelectionUI.OnCardOderChanged -= ChangeDiceOrder;
             diceEnemySelectionUI.OnCardOderChanged += ChangeDiceOrder;
             SpawnEnemies();
-            combatUI.OnRollDiceButton += RollDices;
+            combatUI.OnRollDiceButton -= AskServerDices;
+            combatUI.OnRollDiceButton += AskServerDices;
             // Some time to see the combar room
             Invoke(nameof(SetBet), 2);
             //SetBet();
@@ -58,6 +62,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         public override void AcceptBet(bool isAccepted)
         {
+            _isBetAccepted = isAccepted;
             if (isAccepted)
             {
                 List<EnemyData> enemyDatas = new List<EnemyData>();
@@ -85,8 +90,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             //TODO THIS IS SERVER SIDE
             //int gold = _playerData.gold;
-            Debug.Log($"Values Length {diceValues.Count}");
-            Debug.Log($"Dices Length {diceValues.Count}");
+
             int j = 0;
             for (int i = 0; i < _enemies.Count; i++)
             {
@@ -99,7 +103,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                 for (int k = 0; k < diceAmount; k++)
                 {
                     //CRITICS SERVER SIDE
-                    if (_playerData.characterData.stats.luck > Random.Range(0, 100))
+                    if (false) //(_playerData.characterData.stats.luck > Random.Range(0, 100))
                     {
                         diceValues[j] *= 2;
                         diceEnemySelectionUI.AnimateDiceCard(j, diceValues[j], true);
@@ -134,20 +138,19 @@ namespace _DiceTower.Scripts.GameplayScripts
 
                     j++;
                     yield return _waitForSeconds;
-                    if (_playerData.gold <= 0)
-                    {
-                        Defeated();
-                        //SET TO REROLL SHOULD BE CALL AFTER THE PLAYER PURCHASE A REROLL
-                        combatUI.SetCharacterHealth(_playerData.gold, _playerData.gold);
-                        SetToReroll();
-                        break;
-                    }
                 }
             }
 
-            if (_playerData.gold > 0)
+            if (_isVictory)
             {
                 Victory();
+            }
+            else
+            {
+                Defeated();
+                //SET TO REROLL SHOULD BE CALL AFTER THE PLAYER PURCHASE A REROLL
+                combatUI.SetCharacterHealth(_playerData.gold, _playerData.gold);
+                SetToReroll();
             }
         }
 
@@ -242,48 +245,42 @@ namespace _DiceTower.Scripts.GameplayScripts
             _enemies = new List<EnemyController>();
         }
 
-        private void RollDices()
+        public void AskServerDices()
         {
-            //TODO REMOVE THIS, THIS IS JUST FOR LOCAL TESTING PURPOSES
-            if (_currentDiceValues.Count > 0) return;
-            int extraDices = _playerData.characterData.stats.speed / 10;
-            List<int> currentDiceFaces = new List<int>();
+            Dictionary<string, object> dictionary = new Dictionary<string, object>();
+            dictionary.Add("isBet", _isBetAccepted);
+            _requestHandler.SendRequest<CombatResponse>("Combat", dictionary, OnDiceReceived);
+        }
+
+        private void OnDiceReceived(CombatResponse response)
+        {
+            _isVictory = response.isVictory;
+            RollDices(response.diceResults.ToList(), response.faceResults.ToList());
+        }
+
+        private void RollDices(List<int> diceResult, List<int> currentDiceFaces)
+        {
+            _currentDiceValues = diceResult;
+            //THIS FOR IS JUST FOR VISUAL
             List<Dice> dices = new List<Dice>();
-            for (int i = 0; i < GetEnemiesAmount() + extraDices; i++)
+            for (int i = 0; i < currentDiceFaces.Count; i++)
             {
-                for (int j = 0;
-                     i < _enemies.Count &&
-                     j < _enemies[i].CurrentEnemyData.dices.Count || j < 1;
-                     j++) //Make sure that there is at least 1 dice per enemy
+                Dice dice = new Dice();
+                if (i < _playerData.equippedDices.Count)
                 {
-                    int faceIndex = UnityEngine.Random.Range(0, 6);
-                    currentDiceFaces.Add(faceIndex);
-
-
-                    //This code gets the specific dice values of the different type of dices
-                    Dice dice;
-                    if (_currentDiceValues.Count < _playerData.equippedDices.Count)
-                    {
-                        dice = _dataBase.GetDice(_playerData.equippedDices[i]);
-                    }
-                    else
-                    {
-                        dice = _dataBase.GetDice("Classic");
-                    }
-
-                    dices.Add(dice);
-                    _currentDiceValues.Add(dice.values[faceIndex]);
+                    dice = _dataBase.GetDice(_playerData.equippedDices[i]);
                 }
+                else
+                {
+                    dice = _dataBase.GetDice("Classic");
+                }
+
+                dices.Add(dice);
             }
 
             diceRoller.SetDices(dices, currentDiceFaces);
             diceRoller.Roll();
 
-
-            // for (int i = 0; i < _currentDiceValues.Count; i++)
-            // {
-            //     _currentDiceValues[i] += _playerData.characterData.stats.damage;
-            // }
 
             Invoke(nameof(ShowDiceValue), 2);
             //Invoke(nameof(Calculate), 4);

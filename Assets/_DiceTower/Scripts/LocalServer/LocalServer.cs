@@ -1,9 +1,11 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using _DiceTower.Scripts;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
+using Sirenix.Utilities;
 using Timba.Patterns;
 // using _DiceTower.Scripts.DataClasses;
 using Unity.Plastic.Newtonsoft.Json;
@@ -30,19 +32,19 @@ namespace _DiceTower.Scripts.LocalServer
             string towerName = (string)functionParameter["towerName"];
             TowerMap towerMap = _dataBaseManager.GetMainRoadTower(towerName);
             _playerTowerProgress = new PlayerTowerProgress();
-            _playerTowerProgress.CurrencyAmount = 10;
             _playerTowerProgress.TowerId = towerMap.id;
             _playerTowerProgress.TowerProgress = new TowerProgress[towerMap.floors.Count];
             _playerTowerProgress.TowerMap = ServerUtilities.CreateTower(towerMap);
+            _playerTowerProgress.PlayerData = new PlayerData();
+            _playerTowerProgress.PlayerData.gold = 10;
             for (int i = 0; i < _playerTowerProgress.TowerProgress.Length; i++)
             {
                 _playerTowerProgress.TowerProgress[i] = new TowerProgress();
             }
 
-            return (T)(object)_playerTowerProgress.TowerMap;
+            return (T)(object)_playerTowerProgress;
         }
 
-       
 
         public T Roulette<T>(Dictionary<string, object> functionParameter)
         {
@@ -56,7 +58,7 @@ namespace _DiceTower.Scripts.LocalServer
             int random = UnityEngine.Random.Range(0, treasure.prizes.Count);
             RouletteResponse rouletteResponse = new RouletteResponse
                 { rouletteData = treasure, chosen = treasure.prizes[random] };
-            _playerTowerProgress.CurrencyAmount += treasure.prizes[random].amount;
+            _playerTowerProgress.PlayerData.gold += treasure.prizes[random].amount;
             return (T)(object)rouletteResponse;
         }
 
@@ -116,6 +118,108 @@ namespace _DiceTower.Scripts.LocalServer
         public bool IsReady()
         {
             return true;
+        }
+
+        public T Combat<T>(Dictionary<string, object> functionParameter)
+        {
+            bool isBet = (bool)functionParameter["isBet"];
+            CombatResponse combatResponse = new CombatResponse();
+
+            int extraDices = 0;
+            //int extraDices = _playerData.characterData.stats.speed / 10;
+            List<int> currentDiceFaces = new List<int>();
+            List<int> result = new List<int>();
+
+            int roomIndex = _playerTowerProgress.TowerProgress[_playerTowerProgress.CurrentFloor].SelectedRoom;
+            List<EnemyData> enemies = _playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor]
+                .RoomData[roomIndex].CombatData.Enemies.ToList();
+            if (isBet)
+            {
+                enemies.AddRange(_playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor]
+                    .RoomData[roomIndex].CombatData.BetEnemies);
+            }
+
+            for (int i = 0; i < enemies.Count + extraDices; i++)
+            {
+                for (int j = 0;
+                     i < enemies.Count &&
+                     j < enemies[i].dices.Count || j < 1;
+                     j++) //Make sure that there is at least 1 dice per enemy
+                {
+                    Random r = new Random();
+                    int faceIndex = r.Next(0, 6);
+                    currentDiceFaces.Add(faceIndex);
+
+
+                    //This code gets the specific dice values of the different type of dices
+                    Dice dice;
+                    if (currentDiceFaces.Count < _playerTowerProgress.PlayerData.equippedDices.Count)
+                    {
+                        dice = _dataBaseManager.GetDice(_playerTowerProgress.PlayerData.equippedDices[i]);
+                    }
+                    else
+                    {
+                        dice = _dataBaseManager.GetDice("Classic");
+                    }
+
+                    result.Add(dice.values[faceIndex]);
+                }
+            }
+
+            combatResponse.diceResults = result.ToArray();
+            combatResponse.faceResults = currentDiceFaces.ToArray();
+
+
+            int m = 0;
+            for (int i = 0; i < enemies.Count; i++)
+            {
+                int diceAmount = enemies[i].dices.Count;
+                if (diceAmount <= 0)
+                {
+                    diceAmount = 1;
+                }
+
+                for (int k = 0; k < diceAmount; k++)
+                {
+                    // //CRITICS SERVER SIDE
+                    // if (_playerData.characterData.stats.luck > Random.Range(0, 100))
+                    // {
+                    //     diceValues[m] *= 2;
+                    //     diceEnemySelectionUI.AnimateDiceCard(m, diceValues[m], true);
+                    // }
+                    // else
+                    // {
+                    //     diceEnemySelectionUI.AnimateDiceCard(m, diceValues[m], false);
+                    // }
+
+                    int difference = result[m] - enemies[i].diceResults[k];
+
+                    _playerTowerProgress.PlayerData.gold += difference;
+                    if (_playerTowerProgress.PlayerData.gold < 0)
+                    {
+                        _playerTowerProgress.PlayerData.gold = 0;
+                    }
+
+                    if (difference >= 0)
+                    {
+                        enemies[i].stats.health -= 1 + difference;
+                    }
+
+                    m++;
+                    if (_playerTowerProgress.PlayerData.gold <= 0)
+                    {
+                        combatResponse.isVictory = false;
+                        break;
+                    }
+                }
+            }
+
+            if (_playerTowerProgress.PlayerData.gold > 0)
+            {
+                combatResponse.isVictory = true;
+            }
+
+            return (T)(object)combatResponse;
         }
     }
 }
