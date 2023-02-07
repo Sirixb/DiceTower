@@ -38,18 +38,8 @@ namespace Timba.Function
 
             string towerName = data.FunctionArgument.Keys["towerName"];
 
-
-            var serverApi = new PlayFabServerInstanceAPI(PlayfabMethods.FabSettingAPI);
-
-            //Create request
-            var request = new GetTitleDataRequest
-            {
-                Keys = new List<string>() { towerName }
-            };
             //Send request
-            var getTitleData = await serverApi.GetTitleInternalDataAsync(request);
-            //Get result data
-            var resultData = getTitleData.Result.Data;
+            var resultData = await PlayfabMethods.GetInternalTitleData(new List<string>() { towerName });
             string responseMessage;
             //Check if data exist
             if (resultData.ContainsKey(towerName))
@@ -57,19 +47,8 @@ namespace Timba.Function
                 if (!string.IsNullOrEmpty(resultData[towerName]))
                 {
                     TowerMap towerMap = JsonConvert.DeserializeObject<TowerMap>(resultData[towerName]);
-                    TowerMap playerTowerMap=ServerUtilities.CreateTower(towerMap);
-                    responseMessage = JsonConvert.SerializeObject(playerTowerMap);
 //TODO VALIDATE IF THE PLAYER CAN ENTER THIS TOWER
-                    PlayerTowerProgress currentTowerData = new PlayerTowerProgress();
-                    currentTowerData.CurrentFloor = 0;
-                    currentTowerData.PlayerData.gold = 10;
-                    currentTowerData.TowerId = towerMap.id;
-                    currentTowerData.TowerProgress = new TowerProgress[towerMap.floors.Count];
-                    currentTowerData.TowerMap = playerTowerMap;
-                    for (int i = 0; i < playerTowerMap.floors.Count; i++)
-                    {
-                        currentTowerData.TowerProgress[i] = new TowerProgress();
-                    }
+                    PlayerTowerProgress currentTowerData = ServerUtilities.CreatePlayerProgress(towerMap);
 
 //it Creates player data
                     UpdateUserDataResult dataResult =
@@ -77,6 +56,7 @@ namespace Timba.Function
                             currentTowerData);
 
 
+                    responseMessage = JsonConvert.SerializeObject(currentTowerData);
                     return new OkObjectResult(responseMessage);
                 }
             }

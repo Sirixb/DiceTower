@@ -23,9 +23,10 @@ namespace _DiceTower.Scripts.DataClasses
         [SerializeField] private TowerContainer towerContainer;
 
 
-        public void OnTowersDataLoaded(Dictionary<string, string> result)
+        public void OnDataLoaded(Dictionary<string, string> result)
         {
             towers = JsonUtility.FromJson<TowersData>(result["TowersData"]);
+            diceDB = JsonUtility.FromJson<DiceDB>(result["DiceDB"]);
             _isDataLoaded = true;
         }
 
@@ -40,9 +41,9 @@ namespace _DiceTower.Scripts.DataClasses
             return towers;
         }
 
-        public Dice[] GetAllDices()
+        public DiceDB GetAllDices()
         {
-            return diceDB.dices;
+            return diceDB;
         }
 
         public Dice GetDice(string id)

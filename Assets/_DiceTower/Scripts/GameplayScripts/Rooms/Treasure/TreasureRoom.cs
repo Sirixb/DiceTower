@@ -17,7 +17,6 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
         private TreasureData _treasureData;
         [SerializeField] private TreasureUI treasureUI;
         [SerializeField] private RouletteController rouletteController;
-        [SerializeField] private Sprite tempSprite;
 
         public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
         {
@@ -48,8 +47,8 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
                 prizeData.Add(new PrizeData());
                 prizeData[i].title = _roomData.Treasure.prizes[i].id;
                 prizeData[i].amount = _roomData.Treasure.prizes[i].amount.ToString();
-                //prizeData[i].icon = AssetsManager.Instance.LoadSprite("RouletteSprites",roomData.Treasure.prizes[i].id);
-                prizeData[i].icon = tempSprite;
+                prizeData[i].icon =
+                    AssetsManager.Instance.LoadSprite("RouletteSprites", _roomData.Treasure.prizes[i].id);
             }
 
             PrizeData chosenPrize = prizeData.Find((x => x.title == chosenResult));

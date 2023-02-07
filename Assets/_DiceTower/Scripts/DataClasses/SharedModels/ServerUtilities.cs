@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace _DiceTower.Scripts.DataClasses.SharedModels
 {
@@ -112,6 +113,118 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             }
 
             return (playerTowerProgress, npcResponse);
+        }
+
+        public static (CombatResponse, PlayerTowerProgress) Combat(PlayerTowerProgress playerTowerProgress, bool isBet,
+            DiceDB dicesDB)
+        {
+            CombatResponse combatResponse = new CombatResponse();
+
+            int extraDices = 0;
+            //int extraDices = _playerData.characterData.stats.speed / 10;
+            List<int> currentDiceFaces = new List<int>();
+            List<int> result = new List<int>();
+
+            int roomIndex = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].SelectedRoom;
+            List<EnemyData> enemies = playerTowerProgress.TowerMap.floors[playerTowerProgress.CurrentFloor]
+                .RoomData[roomIndex].CombatData.Enemies.ToList();
+            if (isBet)
+            {
+                enemies.AddRange(playerTowerProgress.TowerMap.floors[playerTowerProgress.CurrentFloor]
+                    .RoomData[roomIndex].CombatData.BetEnemies);
+            }
+
+            for (int i = 0; i < enemies.Count + extraDices; i++)
+            {
+                for (int j = 0;
+                     i < enemies.Count &&
+                     j < enemies[i].dices.Count || j < 1;
+                     j++) //Make sure that there is at least 1 dice per enemy
+                {
+                    System.Random r = new System.Random();
+                    int faceIndex = r.Next(0, 6);
+                    currentDiceFaces.Add(faceIndex);
+
+
+                    //This code gets the specific dice values of the different type of dices
+                    Dice dice = currentDiceFaces.Count < playerTowerProgress.PlayerData.equippedDices.Count
+                        ? dicesDB.dices.First(x => x.id == playerTowerProgress.PlayerData.equippedDices[i])
+                        : dicesDB.dices.First(x => x.id == "Classic");
+
+                    result.Add(dice.values[faceIndex]);
+                }
+            }
+
+            combatResponse.diceResults = result.ToArray();
+            combatResponse.faceResults = currentDiceFaces.ToArray();
+
+
+            int m = 0;
+            for (int i = 0; i < enemies.Count; i++)
+            {
+                int diceAmount = enemies[i].dices.Count;
+                if (diceAmount <= 0)
+                {
+                    diceAmount = 1;
+                }
+
+                for (int k = 0; k < diceAmount; k++)
+                {
+                    // //CRITICS SERVER SIDE
+                    // if (_playerData.characterData.stats.luck > Random.Range(0, 100))
+                    // {
+                    //     diceValues[m] *= 2;
+                    //     diceEnemySelectionUI.AnimateDiceCard(m, diceValues[m], true);
+                    // }
+                    // else
+                    // {
+                    //     diceEnemySelectionUI.AnimateDiceCard(m, diceValues[m], false);
+                    // }
+
+                    int difference = result[m] - enemies[i].diceResults[k];
+
+                    playerTowerProgress.PlayerData.gold += difference;
+                    if (playerTowerProgress.PlayerData.gold < 0)
+                    {
+                        playerTowerProgress.PlayerData.gold = 0;
+                    }
+
+                    if (difference >= 0)
+                    {
+                        enemies[i].stats.health -= 1 + difference;
+                    }
+
+                    m++;
+                    if (playerTowerProgress.PlayerData.gold <= 0)
+                    {
+                        combatResponse.isVictory = false;
+                        break;
+                    }
+                }
+            }
+
+            if (playerTowerProgress.PlayerData.gold > 0)
+            {
+                combatResponse.isVictory = true;
+            }
+
+            return (combatResponse, playerTowerProgress);
+        }
+
+        public static PlayerTowerProgress CreatePlayerProgress(TowerMap towerMap)
+        {
+            PlayerTowerProgress playerTowerProgress = new PlayerTowerProgress();
+            playerTowerProgress.TowerId = towerMap.id;
+            playerTowerProgress.TowerProgress = new TowerProgress[towerMap.floors.Count];
+            playerTowerProgress.TowerMap = CreateTower(towerMap);
+            playerTowerProgress.PlayerData = new PlayerData();
+            playerTowerProgress.PlayerData.gold = 10;
+            for (int i = 0; i < playerTowerProgress.TowerProgress.Length; i++)
+            {
+                playerTowerProgress.TowerProgress[i] = new TowerProgress();
+            }
+
+            return playerTowerProgress;
         }
     }
 }
