@@ -1,0 +1,53 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AzureFunctionsVersion>v4</AzureFunctionsVersion>
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\Assets\_DiceTower\Scripts\DataClasses\SharedModels\DataClasses.cs">
+      <Link>SharedModels\DataClasses.cs</Link>
+    </Compile>
+    <Compile Include="..\Assets\_DiceTower\Scripts\DataClasses\SharedModels\DiceEnum.cs">
+      <Link>SharedModels\DiceEnum.cs</Link>
+    </Compile>
+    <Compile Include="..\Assets\_DiceTower\Scripts\DataClasses\SharedModels\Enums.cs">
+      <Link>SharedModels\Enums.cs</Link>
+    </Compile>
+    <Compile Include="..\Assets\_DiceTower\Scripts\DataClasses\SharedModels\Responses.cs">
+      <Link>SharedModels\Responses.cs</Link>
+    </Compile>
+    <Compile Include="..\Assets\_DiceTower\Scripts\DataClasses\SharedModels\ServerUtilities.cs">
+      <Link>SharedModels\ServerUtilities.cs</Link>
+    </Compile>
+    <PackageReference Include="Microsoft.NET.Sdk.Functions" Version="4.0.1" />
+    <PackageReference Include="PlayFabAllSDK" Version="1.105.211108" />
+    <Compile Include="../Assets/CBS/Scripts/Core/Models/*.cs" />
+    <Compile Remove="Enums.cs" />
+    <Compile Remove="DataClasses.cs" />
+    <Compile Remove="Responses.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Update="host.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="local.settings.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>Never</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="..\Assets\_DiceTower\Scripts\DataClasses\SharedModels\DataClasses.cs.meta">
+      <Link>SharedModels\DataClasses.cs.meta</Link>
+    </Content>
+    <Content Include="..\Assets\_DiceTower\Scripts\DataClasses\SharedModels\DiceEnum.cs.meta">
+      <Link>SharedModels\DiceEnum.cs.meta</Link>
+    </Content>
+    <Content Include="..\Assets\_DiceTower\Scripts\DataClasses\SharedModels\Enums.cs.meta">
+      <Link>SharedModels\Enums.cs.meta</Link>
+    </Content>
+    <Content Include="..\Assets\_DiceTower\Scripts\DataClasses\SharedModels\Responses.cs.meta">
+      <Link>SharedModels\Responses.cs.meta</Link>
+    </Content>
+  </ItemGroup>
+</Project>
