@@ -28,12 +28,13 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
                     SpriteDictionary.Add(spriteList[i].name, spriteList[i]);
                 }
             }
+
+            spriteList.Clear();
         }
 
 #if UNITY_EDITOR
-        private void CreateSpritesDictionary()
+        private void CreateSpritesDictionaryAndClearList()
         {
-            if (SpriteDictionary != null) return;
             SpriteDictionary = new Dictionary<string, Sprite>();
             for (int i = 0; i < spriteList.Count; i++)
             {
@@ -43,6 +44,7 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
                 }
             }
 
+            spriteList.Clear();
             EditorUtility.SetDirty(this);
             AssetDatabase.SaveAssets();
         }
