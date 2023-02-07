@@ -7,7 +7,8 @@ using _DiceTower.Scripts.DataClasses.SharedModels;
 using Timba.Patterns;
 // using _DiceTower.Scripts.DataClasses;
 using Unity.Plastic.Newtonsoft.Json;
-using Random = System.Random;
+using Random = UnityEngine.Random;
+using static _DiceTower.Scripts.DataClasses.NPCData;
 
 namespace _DiceTower.Scripts.LocalServer
 {
@@ -53,7 +54,7 @@ namespace _DiceTower.Scripts.LocalServer
             //     .RoomData[roomIndex].Treasure;
             TreasureData treasure = _playerTowerProgress.TowerMap.floors[layerIndex]
                 .RoomData[roomIndex].Treasure;
-            int random = UnityEngine.Random.Range(0, treasure.prizes.Count);
+            int random = Random.Range(0, treasure.prizes.Count);
             RouletteResponse rouletteResponse = new RouletteResponse
                 { rouletteData = treasure, chosen = treasure.prizes[random] };
             _playerTowerProgress.CurrencyAmount += treasure.prizes[random].amount;
@@ -99,6 +100,41 @@ namespace _DiceTower.Scripts.LocalServer
             //completedRoomResponse.roomData = completedRoom;
 
             return (T)(object)completedRoomResponse;
+        }
+
+        public T NPCPost<T>(Dictionary<string, object> functionParameter) {
+            var npcChoice = (NPCDecision)functionParameter["NPCDecision"];
+            int roomIndex = _playerTowerProgress.TowerProgress[_playerTowerProgress.CurrentFloor].SelectedRoom;
+
+            var roomData = _playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor].RoomData[roomIndex];
+            var conversationModel = (ConversationModel)roomData.NpcData.conversationsModels?.GetValue(Random.Range(0, roomData.NpcData.conversationsModels.Length));
+
+            var npcResponse = new NPCResponse() { responseState = ResponseState.Success };
+            switch (npcChoice) {
+                case NPCDecision.Leave: break;
+
+                case NPCDecision.HelpNPC:
+                    // TODO: is necesary consider the inclution of set items besides set currency
+                    _playerTowerProgress.CurrencyAmount += (npcResponse.coinsObtained = conversationModel.helpPlayerRewardModel.coinsToGet);
+                    break;
+
+                case NPCDecision.HurtNPC:
+                    _playerTowerProgress.CurrencyAmount += (npcResponse.coinsObtained = Random.Range(
+                        conversationModel.hurtNPCRewardModel.minCoins, 
+                        conversationModel.hurtNPCRewardModel.maxCoins + 1));
+                    break;
+
+                case NPCDecision.ChallengeNPC:
+                    break;
+
+                default:
+                    npcResponse.responseState = ResponseState.Error;
+                    npcResponse.message = $"<color>The {nameof(NPCDecision)} {npcChoice} is not included in any possible choises.</color>";
+                    return (T)(object)npcResponse;
+            }
+
+            // There is nothing to respond yet
+            return (T)(object)npcResponse;
         }
 
         #endregion

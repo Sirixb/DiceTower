@@ -1,37 +1,50 @@
 using System;
 using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses.SharedModels;
-using PixelCrushers.DialogueSystem;
-using UnityEngine;
-using Random = UnityEngine.Random;
 
 namespace _DiceTower.Scripts.DataClasses
 {
     [Serializable]
-    public class TowerMap
+    public class TowerMap : ICloneable
     {
         public string id;
         public List<TowerFloor> floors;
+
+        public TowerMap(string id)
+        {
+            this.id = id;
+            this.floors = new List<TowerFloor>();
+        }
+
+        public object Clone()
+        {
+            return (TowerMap)MemberwiseClone();
+        }
     }
+
     [Serializable]
-    public class CurrentTowerData
+    public class PlayerTowerProgress
     {
         public int CurrentFloor;
         public int CurrencyAmount;
         public string TowerId;
         public TowerProgress[] TowerProgress;
+        public TowerMap TowerMap;
     }
+
     [Serializable]
     public class TowerProgress
     {
         public int SelectedRoom;
         public bool IsCompleted;
+
         public TowerProgress()
         {
             SelectedRoom = -1;
             IsCompleted = false;
         }
     }
+
     [Serializable]
     public class RoomData : ICloneable
     {
@@ -41,7 +54,8 @@ namespace _DiceTower.Scripts.DataClasses
         public TrapData TrapData;
         public TreasureData Treasure;
         public List<int> connections;
-
+        public int cost;
+        
         public object Clone()
         {
             return (RoomData)MemberwiseClone();
@@ -76,7 +90,14 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public class TowerFloor
     {
+        public int amount;
         public List<RoomData> RoomData;
+
+
+        public TowerFloor()
+        {
+            RoomData = new List<RoomData>();
+        }
     }
 
     [Serializable]
@@ -153,20 +174,24 @@ namespace _DiceTower.Scripts.DataClasses
         // TODO: Add some dialogue database
         public object Clone() => MemberwiseClone();
 
-        public string GetRandomConversationTitle() => (string)conversationsModels?.GetValue(Random.Range(0, conversationsModels.Length));
-
         /// <summary>  Contains the necessaries conversation variables in each dialogue route </summary>
         [Serializable] public class ConversationModel {
             public string title;
-            public RangeInt hurtPlayerCoinReward;
-            public HelpRewardModel[] helpRewardModel; 
+            public HurtRewardModel hurtNPCRewardModel;
+            public HelpRewardModel helpPlayerRewardModel; 
 
             /// <summary> Get one of the possibilities reward before to help the NPC </summary>
+            [Serializable] public struct HurtRewardModel {
+                public byte minCoins;
+                public byte maxCoins;
+            }
+            
+            /// <summary> Get one of the possibilities reward before to help the NPC </summary>
             [Serializable] public class HelpRewardModel {
-                [Header("Possibility 1: Get Coins")]
+                // Possibility 1: Get Coins
                 public int coinsToGet = 2;
 
-                [Header("Possibility 2: Get Item(s)")]
+                // Possibility 2: Get Item(s)
                 public string itemID;
                 public int itemQuantity;
 
@@ -217,6 +242,4 @@ namespace _DiceTower.Scripts.DataClasses
         public int[] values;
         public string[] specialEffect;
     }
-
-    
 }

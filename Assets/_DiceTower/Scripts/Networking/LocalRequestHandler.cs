@@ -36,6 +36,9 @@ namespace _DiceTower.Scripts.Networking
                 case "CompleteRoom":
                     callback.Invoke(_localServer.CompleteRoom<T>(functionParameter));
                     break;
+                case nameof(_localServer.NPCPost):
+                    callback.Invoke(_localServer.NPCPost<T>(functionParameter));
+                    break;
             }
         }
 

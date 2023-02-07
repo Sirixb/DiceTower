@@ -13646,7 +13646,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f389183df12374344beaa33e9bd318f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _mapCreator: {fileID: 649569852}
   mapUI: {fileID: 1864379472}
 --- !u!114 &649569852
 MonoBehaviour:
@@ -27488,6 +27487,14 @@ PrefabInstance:
     - target: {fileID: 425660, guid: 58ac37417e60e534f91138088a3e6f70, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 11426068, guid: 58ac37417e60e534f91138088a3e6f70, type: 3}
+      propertyPath: m_BlockingMask.m_Bits
+      value: 55
+      objectReference: {fileID: 0}
+    - target: {fileID: 11426072, guid: 58ac37417e60e534f91138088a3e6f70, type: 3}
+      propertyPath: displaySettings.alertSettings.allowAlertsDuringConversations
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 58ac37417e60e534f91138088a3e6f70, type: 3}
