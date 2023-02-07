@@ -19,15 +19,6 @@ namespace Timba.Function
 {
     public static class RouletteInGame
     {
-        // Playfab settings based on Azure environment variables
-        private static PlayFabApiSettings FabSettingAPI = new PlayFabApiSettings
-        {
-            TitleId =
-                "BB218",
-            DeveloperSecretKey =
-                "Z9PWPCIOWD7X4A6IXABIAH1YBF64O6ZES5C9XNP63N87UGJTIK"
-        };
-
         [FunctionName("RouletteInGame")]
         public static async Task<IActionResult> Run(
             [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)]
@@ -55,7 +46,7 @@ namespace Timba.Function
             string towerId = playerTower.TowerId;
 
             //Get an instance of playfab server API
-            var serverApi = new PlayFabServerInstanceAPI(FabSettingAPI);
+            var serverApi = new PlayFabServerInstanceAPI(PlayfabMethods.FabSettingAPI);
 
             // var resultData =
             //     await PlayfabMethods.GetInternalTitleData(new List<string>() { towerId });
@@ -76,9 +67,10 @@ namespace Timba.Function
             // };
             //
             // await serverApi.AddUserVirtualCurrencyAsync(currecyRequest);
-            playerTower.CurrencyAmount += treasure.prizes[random].amount;
-            UpdateUserDataResult result = await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.PlayerTowerProgress, playerTower);
-            
+            playerTower.PlayerData.gold += treasure.prizes[random].amount;
+            UpdateUserDataResult result =
+                await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.PlayerTowerProgress, playerTower);
+
             responseMessage = JsonConvert.SerializeObject(rouletteResponse);
             return new OkObjectResult(responseMessage);
         }

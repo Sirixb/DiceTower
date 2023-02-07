@@ -46,7 +46,7 @@ public static class EnterRoom
         
         //TODO VALIDATE THAT THE PLAYER HAS ENOUGH MONEY TO ENTER THE ROOM
         //this is the cost to enter the room
-        playerTower.CurrencyAmount -= playerTower.TowerMap.floors[playerTower.CurrentFloor].RoomData[roomIndex].cost;
+        playerTower.PlayerData.gold -= playerTower.TowerMap.floors[playerTower.CurrentFloor].RoomData[roomIndex].cost;
 //TODO VALIDATE THAT THE TOWER HAS THAT AMOUNT OF ROOMS
         var updatedData =
             await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.PlayerTowerProgress, playerTower);

@@ -104,38 +104,13 @@ namespace _DiceTower.Scripts.LocalServer
             return (T)(object)completedRoomResponse;
         }
 
-        public T NPCPost<T>(Dictionary<string, object> functionParameter) {
+        public T NpcRequest<T>(Dictionary<string, object> functionParameter)
+        {
             var npcChoice = (NPCDecision)functionParameter["NPCDecision"];
-            int roomIndex = _playerTowerProgress.TowerProgress[_playerTowerProgress.CurrentFloor].SelectedRoom;
-
-            var roomData = _playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor].RoomData[roomIndex];
-            var conversationModel = (ConversationModel)roomData.NpcData.conversationsModels?.GetValue(Random.Range(0, roomData.NpcData.conversationsModels.Length));
-
-            var npcResponse = new NPCResponse() { responseState = ResponseState.Success };
-            switch (npcChoice) {
-                case NPCDecision.Leave: break;
-
-                case NPCDecision.HelpNPC:
-                    // TODO: is necesary consider the inclution of set items besides set currency
-                    _playerTowerProgress.PlayerData.gold += (npcResponse.coinsObtained = conversationModel.helpPlayerRewardModel.coinsToGet);
-                    break;
-
-                case NPCDecision.HurtNPC:
-                    _playerTowerProgress.PlayerData.gold += (npcResponse.coinsObtained = Random.Range(
-                        conversationModel.hurtNPCRewardModel.minCoins, 
-                        conversationModel.hurtNPCRewardModel.maxCoins + 1));
-                    break;
-
-                case NPCDecision.ChallengeNPC:
-                    break;
-
-                default:
-                    npcResponse.responseState = ResponseState.Error;
-                    npcResponse.message = $"<color>The {nameof(NPCDecision)} {npcChoice} is not included in any possible choises.</color>";
-                    return (T)(object)npcResponse;
-            }
-
-            // There is nothing to respond yet
+            
+            NPCResponse npcResponse;
+            (_playerTowerProgress, npcResponse) = ServerUtilities.NpcUtility(npcChoice, _playerTowerProgress);
+            
             return (T)(object)npcResponse;
         }
 

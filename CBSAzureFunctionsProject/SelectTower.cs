@@ -62,7 +62,7 @@ namespace Timba.Function
 //TODO VALIDATE IF THE PLAYER CAN ENTER THIS TOWER
                     PlayerTowerProgress currentTowerData = new PlayerTowerProgress();
                     currentTowerData.CurrentFloor = 0;
-                    currentTowerData.CurrencyAmount = 10;
+                    currentTowerData.PlayerData.gold = 10;
                     currentTowerData.TowerId = towerMap.id;
                     currentTowerData.TowerProgress = new TowerProgress[towerMap.floors.Count];
                     currentTowerData.TowerMap = playerTowerMap;

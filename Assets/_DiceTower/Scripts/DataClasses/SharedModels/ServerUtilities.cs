@@ -70,5 +70,48 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                 }
             }
         }
+
+        public static (PlayerTowerProgress, NPCResponse) NpcUtility(NPCDecision npcChoice,
+            PlayerTowerProgress playerTowerProgress)
+        {
+            int roomIndex = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].SelectedRoom;
+            RoomData roomData = playerTowerProgress.TowerMap.floors[playerTowerProgress.CurrentFloor]
+                .RoomData[roomIndex];
+            Random random = new Random();
+            var conversationModel =
+                (NPCData.ConversationModel)roomData.NpcData.conversationsModels?.GetValue(random.Next(0,
+                    roomData.NpcData.conversationsModels.Length));
+
+            var npcResponse = new NPCResponse() { responseState = ResponseState.Success };
+            switch (npcChoice)
+            {
+                case NPCDecision.Leave: break;
+
+                case NPCDecision.HelpNPC:
+                    // TODO: is necesary consider the inclution of set items besides set currency
+                    if (conversationModel != null)
+                        playerTowerProgress.PlayerData.gold +=
+                            (npcResponse.coinsObtained = conversationModel.helpPlayerRewardModel.coinsToGet);
+                    break;
+
+                case NPCDecision.HurtNPC:
+                    if (conversationModel != null)
+                        playerTowerProgress.PlayerData.gold += (npcResponse.coinsObtained = random.Next(
+                            conversationModel.hurtNPCRewardModel.minCoins,
+                            conversationModel.hurtNPCRewardModel.maxCoins + 1));
+                    break;
+
+                case NPCDecision.ChallengeNPC:
+                    break;
+
+                default:
+                    npcResponse.responseState = ResponseState.Error;
+                    npcResponse.message =
+                        $"<color>The {nameof(NPCDecision)} {npcChoice} is not included in any possible choises.</color>";
+                    break;
+            }
+
+            return (playerTowerProgress, npcResponse);
+        }
     }
 }

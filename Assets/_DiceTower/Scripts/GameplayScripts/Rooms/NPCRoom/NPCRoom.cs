@@ -59,7 +59,7 @@ namespace _DiceTower.Scripts.GameplayScripts {
 
                 // Make a request to process the NPC decision
                 _requestHandler.SendRequest<NPCResponse>(
-                        "NPCPost",
+                        "NpcRequest",
                         new Dictionary<string, object>() { ["NPCDecision"] = npcDecision },
                         _npcResponse => {
                             if (_npcResponse.responseState == ResponseState.Success) {

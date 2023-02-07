@@ -24,23 +24,23 @@ namespace _DiceTower.Scripts.Networking
         {
             switch (functionName)
             {
-                case "SelectTower":
+                case  nameof(_localServer.SelectTower):
                     callback.Invoke(_localServer.SelectTower<T>(functionParameter));
                     break;
-                case "Roulette":
+                case  nameof(_localServer.Roulette):
                     callback.Invoke(_localServer.Roulette<T>(functionParameter));
                     break;
-                case "Combat":
+                case  nameof(_localServer.Combat):
                     callback.Invoke(_localServer.Combat<T>(functionParameter));
                     break;
-                case "EnterRoom":
+                case  nameof(_localServer.EnterRoom):
                     callback.Invoke(_localServer.EnterRoom<T>(functionParameter));
                     break;
-                case "CompleteRoom":
+                case  nameof(_localServer.CompleteRoom):
                     callback.Invoke(_localServer.CompleteRoom<T>(functionParameter));
                     break;
-                case nameof(_localServer.NPCPost):
-                    callback.Invoke(_localServer.NPCPost<T>(functionParameter));
+                case nameof(_localServer.NpcRequest):
+                    callback.Invoke(_localServer.NpcRequest<T>(functionParameter));
                     break;
             }
         }
