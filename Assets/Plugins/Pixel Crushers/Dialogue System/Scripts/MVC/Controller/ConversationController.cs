@@ -93,7 +93,10 @@ namespace PixelCrushers.DialogueSystem
         // Records time when last conversation ended in case a new conversation starts on the same
         // frame and needs to know.
         private static int _frameLastConversationEnded = -1;
+
         public static int frameLastConversationEnded { get { return _frameLastConversationEnded; } }
+
+        public event Action OnClose; //Added
 
         public ConversationController()
         {
@@ -174,6 +177,8 @@ namespace PixelCrushers.DialogueSystem
                 m_model.InformParticipants(DialogueSystemMessages.OnConversationEnd, true);
                 if (m_endConversationHandler != null) m_endConversationHandler(this);
                 DialogueManager.instance.currentConversationState = null;
+
+                OnClose?.Invoke(); //Added
             }
         }
 

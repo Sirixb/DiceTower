@@ -1,63 +1,100 @@
-using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.Utilities;
-using Timba.Patterns;
+using PixelCrushers.DialogueSystem;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
-namespace _DiceTower.Scripts.GameplayScripts
-{
+namespace _DiceTower.Scripts.GameplayScripts {
     /// <summary>
-    /// Room that contains an NPC character, which presents you with various dialogues that will affect your progress in one way or another
+    /// Room that contains an NPC character, which presents you with various dialogues 
+    /// that will affect your progress in one way or another
     /// </summary>
-    public class NPCRoom : DiceRoomController
-    {
+    public class NPCRoom : DiceRoomController {
         [SerializeField] private Transform npcParent;
         [SerializeField] private NPCUI npcUI;
-
         private NPCController m_npcInstance;
 
-        public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
-        {
-            base.SetRoom(roomData, playerData, floor, roomIndex);
+        protected override void Awake() {
+            base.Awake();
 
-//            m_npcInstance = _poolManager.Spawn<NPCController>(roomData.NpcData.ID, npcParent.position, npcParent);
-
-            Victory();
+            // Register the function to be used by the Conversation like a event (referenced into a asset not gameObject)
+            Lua.RegisterFunction(
+                nameof(OnTakeDecision), 
+                this, 
+                SymbolExtensions.GetMethodInfo(() => OnTakeDecision(0)));
         }
 
-        void OnTakeDecision(NPCDecision _npcDecision)
-        {
-            switch (_npcDecision)
-            {
-                case NPCDecision.Leave:
-                    LeaveRoom();
-                    break;
-                case NPCDecision.HelpNPC:
-                    HelpNPC();
-                    break;
-                case NPCDecision.HurtNPC:
-                    HurtNPC();
-                    break;
-                case NPCDecision.ChallengeNPC:
-                    ChallengeNPC();
-                    break;
-            }
+        public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex) {
+            base.SetRoom(roomData, playerData, floor, roomIndex);
+            _uiHandler.ShowView("NPC");
 
-            void LeaveRoom() => Victory();
+            if (m_npcInstance != null) m_npcInstance.Release();
+            m_npcInstance = _poolManager.Spawn<NPCController>(roomData.NpcData.npcID, npcParent.position, npcParent);
 
-            void HelpNPC()
-            {
-            }
+            var conversationTitle = roomData.NpcData.conversationsModels
+                ?.Select(x => x.title)
+                ?.ToArray()?[Random.Range(0, roomData.NpcData.conversationsModels.Length)];
 
-            void HurtNPC()
-            {
-            }
+            npcUI.ShowDialogueTitle(conversationTitle);
 
-            // TODO: set npc stats like an enemy if the route chosen was hurt him
-            void ChallengeNPC()
-            {
+            // Start the conversation when the data is received
+            DialogueManager.StartConversation(conversationTitle);
+        }
+
+        /// <summary>
+        /// DON'T MODIFY THE NAME [OnTakeDecision]; this will used by a one CustomLuaFunctionInfo to link the function name
+        /// Make an action according the decision taked
+        /// </summary>
+        /// <param name="_npcDecisionValue"> This is Single value represents some NPCDecision </param>
+        public void OnTakeDecision(double _npcDecisionValue) {
+            var decisions = (NPCDecision[])Enum.GetValues(typeof(NPCDecision));
+            var npcDecision = decisions.FirstOrDefault(x => (int)x == _npcDecisionValue);
+
+            if (npcDecision != default) { 
+                Debug.Log($"<color=magenta>Choose <b>{npcDecision}</b> decision</color>");
+
+                // Make a request to process the NPC decision
+                _requestHandler.SendRequest<NPCResponse>(
+                        "NPCPost",
+                        new Dictionary<string, object>() { ["NPCDecision"] = npcDecision },
+                        _npcResponse => {
+                            if (_npcResponse.responseState == ResponseState.Success) {
+                                // Add and alert when receive something
+                                DialogueManager.ShowAlert(npcDecision switch {
+                                    // HelpNPC TODO: make switch or some type of selection when use items
+                                    NPCDecision.HelpNPC => $"<b>+{_npcResponse.coinsObtained}</b> coins",
+                                    NPCDecision.HurtNPC => $"<b>+{_npcResponse.coinsObtained}</b> coins",
+                                    NPCDecision.ChallengeNPC => throw new NotImplementedException(),
+                                        _ => null
+                                }, 3);
+
+                                // Subscribe a callback when the DialogueSystem is closed
+                                DialogueManager.conversationController.OnClose += 
+                                    npcDecision switch {
+                                        NPCDecision.Leave => Victory,
+                                        NPCDecision.HelpNPC => Victory,
+                                        NPCDecision.HurtNPC => Victory,
+                                        NPCDecision.ChallengeNPC => ChallengeNPC,
+                                        _ => null
+                                    };
+                            }
+                            else Debug.LogWarning(_npcResponse.message);
+                        
+                            #region OnTakeDecision - Internal
+                            void ChallengeNPC() {
+                                // TODO: set npc stats like an enemy if the route chosen was hurt him
+                                Victory();
+                            }
+                            #endregion OnTakeDecision - Internal
+                        });
             }
+            // Make request call to set values according the selected NPCDecision
+            else Debug.LogWarning($"<color=red>Couldn't get the {nameof(NPCDecision)} enum of value {_npcDecisionValue}");
+            
         }
 
         // UNNECESARY FUNCTION IN SUBCLASS (esto porque acto seguido de aceptar, inicia el combate; pero, en este caso, es un minijuego)

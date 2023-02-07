@@ -20,10 +20,11 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
     }
 
     public enum NPCDecision { 
-        Leave = 0,
-        HelpNPC = 1,
-        HurtNPC = 2,
-        ChallengeNPC = 3
+        None = 0,
+        Leave = 1,
+        HelpNPC = 2,
+        HurtNPC = 3,
+        ChallengeNPC = 4
     }
 
     public enum EnemyType

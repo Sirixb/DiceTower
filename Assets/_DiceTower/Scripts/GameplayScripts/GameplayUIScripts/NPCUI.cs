@@ -1,17 +1,28 @@
 using System.Collections;
-using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts { 
+namespace _DiceTower.Scripts.GameplayScripts {
     public class NPCUI : MonoBehaviour {
-        // Start is called before the first frame update
-        void Start() {
+        [SerializeField] private TMP_Text dialogueTitle;
+        [SerializeField] private float titleFadeDuration = 3;
 
-        }
+        public void ShowDialogueTitle(string _title) {
+            dialogueTitle.alpha = 255;
+            dialogueTitle.text = _title;
+            StartCoroutine(FadeTitle());
 
-        // Update is called once per frame
-        void Update() {
-
+            IEnumerator FadeTitle(){
+                var timeTranscurred = 0f;
+                while (timeTranscurred < titleFadeDuration) {
+                    dialogueTitle.alpha = Mathf.Lerp(
+                        timeTranscurred,
+                        0,
+                        timeTranscurred != 0 ? timeTranscurred / titleFadeDuration : 0);
+                    yield return new WaitForEndOfFrame();
+                    timeTranscurred += Time.deltaTime;
+                }
+            }
         }
     }
 }

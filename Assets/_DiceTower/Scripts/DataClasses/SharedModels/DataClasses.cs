@@ -171,15 +171,40 @@ namespace _DiceTower.Scripts.DataClasses
     }
 
     [Serializable]
-    public class NPCData : ICloneable
-    {
-        public string ID { get; private set; }
-        public string DisplayName { get; private set; }
+    public class NPCData : ICloneable {
+        /// <summary> The same as an addressable reference ID </summary>
+        public string npcID;
+        public string displayName;
 
-        public string SpriteID { get; private set; }
+        /// <summary> The title of the conversation. Tihs is used like an id to search in DialogueDatabase </summary>
+        public ConversationModel[] conversationsModels;
         // TODO: Add some dialogue database
-
         public object Clone() => MemberwiseClone();
+
+        /// <summary>  Contains the necessaries conversation variables in each dialogue route </summary>
+        [Serializable] public class ConversationModel {
+            public string title;
+            public HurtRewardModel hurtNPCRewardModel;
+            public HelpRewardModel helpPlayerRewardModel; 
+
+            /// <summary> Get one of the possibilities reward before to help the NPC </summary>
+            [Serializable] public struct HurtRewardModel {
+                public byte minCoins;
+                public byte maxCoins;
+            }
+            
+            /// <summary> Get one of the possibilities reward before to help the NPC </summary>
+            [Serializable] public class HelpRewardModel {
+                // Possibility 1: Get Coins
+                public int coinsToGet = 2;
+
+                // Possibility 2: Get Item(s)
+                public string itemID;
+                public int itemQuantity;
+
+                // TODO: 
+            }
+        }
     }
 
     [Serializable]

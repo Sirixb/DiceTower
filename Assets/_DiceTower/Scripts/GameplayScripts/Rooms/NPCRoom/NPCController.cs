@@ -1,20 +1,19 @@
 using _DiceTower.Scripts.Utilities;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Pool;
 
 namespace _DiceTower.Scripts.GameplayScripts {
     public class NPCController : MonoBehaviour, IPoolObject {
-        IObjectPool<MonoBehaviour> IPoolObject.MyPool => throw new System.NotImplementedException();
+        private IObjectPool<MonoBehaviour> _myPool;
+        IObjectPool<MonoBehaviour> IPoolObject.MyPool => _myPool;
 
-        public void SetPool(IObjectPool<MonoBehaviour> pool)
-        {
-            throw new System.NotImplementedException();
-        }
-
+        public void SetPool(IObjectPool<MonoBehaviour> pool) => _myPool = pool;
         public void Release() {
-            throw new System.NotImplementedException();
+            if (_myPool != null) _myPool.Release(this);
+            else {
+                Debug.LogError($"This object {name} is not pooled");
+                Destroy(this.gameObject);
+            }
         }
     }
 }

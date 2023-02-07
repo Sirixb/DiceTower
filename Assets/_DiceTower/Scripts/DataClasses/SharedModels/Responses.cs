@@ -24,4 +24,13 @@ namespace _DiceTower.Scripts.DataClasses
         public TreasureData rouletteData;
         public Prize chosen;
     }
+    
+    [Serializable]
+    public class NPCResponse
+    {
+        public ResponseState responseState;
+        public int coinsObtained;
+        public string message;
+    }
+    public enum ResponseState { Indeterminated = 0, Success = 1, Error = 2 }
 }
