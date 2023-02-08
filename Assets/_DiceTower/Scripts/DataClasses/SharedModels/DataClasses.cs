@@ -175,7 +175,8 @@ namespace _DiceTower.Scripts.DataClasses
         /// <summary> The same as an addressable reference ID </summary>
         public string npcID;
         public string displayName;
-
+        public MinigameType[] npminigameTypes;
+        
         /// <summary> The title of the conversation. Tihs is used like an id to search in DialogueDatabase </summary>
         public ConversationModel[] conversationsModels;
         // TODO: Add some dialogue database
@@ -256,5 +257,22 @@ namespace _DiceTower.Scripts.DataClasses
         public string id;
         public int[] values;
         public string[] specialEffect;
+    }
+
+    /// <summary> Contains the basic and the specific data information about one minigame </summary>
+    [Serializable] public class MinigameData {
+        public string minigameEnumName;
+        public string minigameName;
+
+        public RockPaperScissorModel rockPaperScissorModel;
+        [Serializable]
+        public class RockPaperScissorModel {
+            public float duration;
+        }
+    }
+
+    [Serializable] public class MinigameRoom {
+        public RoomType minigameRoomType;
+        public MinigameType[] minigamesTypes;
     }
 }

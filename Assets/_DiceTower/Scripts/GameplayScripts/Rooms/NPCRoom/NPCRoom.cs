@@ -5,6 +5,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Timba.Patterns;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -13,13 +14,18 @@ namespace _DiceTower.Scripts.GameplayScripts {
     /// Room that contains an NPC character, which presents you with various dialogues 
     /// that will affect your progress in one way or another
     /// </summary>
-    public class NPCRoom : DiceRoomController {
+    public class NPCRoom : DiceRoomController, IMinigame {
         [SerializeField] private Transform npcParent;
         [SerializeField] private NPCUI npcUI;
         private NPCController m_npcInstance;
 
+        public DataBaseManager DataBaseManager { get; set; }
+        public MinigameData MinigameData { get; set; }
+        public MinigameResult MinigameResult { get; set; }
+
         protected override void Awake() {
             base.Awake();
+            DataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
 
             // Register the function to be used by the Conversation like a event (referenced into a asset not gameObject)
             Lua.RegisterFunction(
@@ -86,8 +92,7 @@ namespace _DiceTower.Scripts.GameplayScripts {
                         
                             #region OnTakeDecision - Internal
                             void ChallengeNPC() {
-                                // TODO: set npc stats like an enemy if the route chosen was hurt him
-                                Victory();
+                                StartMinigame();
                             }
                             #endregion OnTakeDecision - Internal
                         });
@@ -105,5 +110,24 @@ namespace _DiceTower.Scripts.GameplayScripts {
 
         // UNNECESARY FUNCTION IN SUBCLASS
         public override int GetEnemiesAmount() => throw new System.NotImplementedException();
+
+        #region IMinigame Functions
+        public void StartMinigame() {
+            throw new NotImplementedException();
+        }
+
+        public void Win() {
+            Victory();
+
+        }
+
+        public void Tie() {
+        }
+
+        public void Lose() {
+            Defeated();
+
+        }
+        #endregion IMinigame Functions
     }
 }

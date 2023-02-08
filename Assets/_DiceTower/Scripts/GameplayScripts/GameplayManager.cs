@@ -94,6 +94,8 @@ namespace _DiceTower.Scripts.GameplayScripts
             _currentRoom = GetRoom(roomData.RoomType);
             SetRoomBindings();
             _currentRoom.SetRoom(roomData, playerData, floor, roomIndex);
+            SetMinigames(roomData.RoomType);
+
             diceRoller.ReleaseDices();
             combatUI.ActiveRollDices(false);
         }
@@ -147,6 +149,12 @@ namespace _DiceTower.Scripts.GameplayScripts
             }
         }
 
+        private void SetMinigames(RoomType _roomType) {
+            var roomMinigame = _currentRoom.GetComponent<IMinigame>();
+
+            if (roomMinigame != null) 
+                roomMinigame.SetMinigame(_roomType);
+        }
         private void SetRoomBindings()
         {
             RemoveRoomBindings();
