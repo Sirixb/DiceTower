@@ -24,17 +24,16 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
         {
             _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
             _dataBase = ServiceLocator.Instance.GetService<DataBaseManager>();
-            
+
             StartCoroutine(InitializeAsync());
         }
-
 
 
         private IEnumerator InitializeAsync()
         {
             yield return new WaitUntil(() => PlayFabSettings.staticPlayer.IsClientLoggedIn());
             InitializeDB();
-            
+
             yield return new WaitUntil(() => _dataBase.IsReady());
             mainUI.SetLevels(_dataBase.GetTowersData(), 0);
             mainUI.SelectTower -= SelectTower;
@@ -45,8 +44,9 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
         {
             _requestHandler.GetTitleData(new List<string>()
             {
-                "TowersData"
-            }, _dataBase.OnTowersDataLoaded);
+                "TowersData",
+                "DiceDB"
+            }, _dataBase.OnDataLoaded);
         }
 
         private void SelectTower(int towerSelected)

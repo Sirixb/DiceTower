@@ -293,12 +293,13 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         public void ChangeDiceOrder(int Dice1Index, int Dice2Index)
         {
-            if (Dice1Index != Dice2Index)
-            {
-                (_currentDiceValues[Dice1Index], _currentDiceValues[Dice2Index]) = (_currentDiceValues[Dice2Index],
-                    _currentDiceValues[Dice1Index]);
-                ShowDiceValues(_currentDiceValues.ToArray());
-            }
+            //CHANGE DICE ORDER IS DEACTIVATED UNTIL THE GAME REQUIRES IT
+            // if (Dice1Index != Dice2Index)
+            // {
+            //     (_currentDiceValues[Dice1Index], _currentDiceValues[Dice2Index]) = (_currentDiceValues[Dice2Index],
+            //         _currentDiceValues[Dice1Index]);
+            //     ShowDiceValues(_currentDiceValues.ToArray());
+            // }
         }
     }
 }

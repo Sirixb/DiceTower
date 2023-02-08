@@ -36,6 +36,7 @@ public static class PlayfabMethods
 
     public const string PlayerTowerProgress = "PlayerTowerProgress";
     public const string TowersData = "TowersData";
+    public const string DiceDB = "DiceDB";
 
     public static PlayFabApiSettings FabSettingAPI = new PlayFabApiSettings
     {
@@ -45,7 +46,9 @@ public static class PlayfabMethods
             "Z9PWPCIOWD7X4A6IXABIAH1YBF64O6ZES5C9XNP63N87UGJTIK"
     };
 
-    public static async Task<PlayFabResult<ModifyUserVirtualCurrencyResult>> AddVirtualCurrency(string playfabID, int amount)
+
+    public static async Task<PlayFabResult<ModifyUserVirtualCurrencyResult>> AddVirtualCurrency(string playfabID,
+        int amount)
     {
         var serverApi = new PlayFabServerInstanceAPI(FabSettingAPI);
         var currecyRequest = new AddUserVirtualCurrencyRequest
@@ -104,6 +107,21 @@ public static class PlayfabMethods
         };
         //Send request
         var getTitleData = await serverApi.GetTitleInternalDataAsync(request);
+
+        return getTitleData.Result.Data;
+    }
+
+    public static async Task<Dictionary<string, string>> GetTitleData(List<string> keys)
+    {
+        var serverApi = new PlayFabServerInstanceAPI(FabSettingAPI);
+
+        //Create request
+        var request = new GetTitleDataRequest
+        {
+            Keys = keys //new List<string>() { towerName }
+        };
+        //Send request
+        var getTitleData = await serverApi.GetTitleDataAsync(request);
 
         return getTitleData.Result.Data;
     }

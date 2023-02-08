@@ -63,7 +63,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         private Dice[] GetRandomWeapons(int amount)
         {
             Dice[] diceArray = new Dice[amount];
-            Dice[] allDices = _dataBaseManager.GetAllDices();
+            Dice[] allDices = _dataBaseManager.GetAllDices().dices;
             for (int i = 0; i < amount; i++)
             {
                 diceArray[i] = allDices[UnityEngine.Random.Range(0, allDices.Length)];

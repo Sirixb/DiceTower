@@ -52,7 +52,10 @@ namespace _DiceTower.Scripts.Networking
             {
                 dictionary.Add("TowersData", _localServer.LoadTowers());
             }
-
+            if (keys.Contains("DiceDB"))
+            {
+                dictionary.Add("DiceDB", _localServer.LoadDiceDB());
+            }
             onTitleReceived?.Invoke(dictionary);
         }
 

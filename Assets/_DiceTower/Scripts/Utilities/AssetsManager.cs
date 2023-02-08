@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses.DataScriptables;
+using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.Events;
@@ -12,6 +14,7 @@ public class AssetsManager : MonoBehaviour, IService
 
     private Dictionary<string, AsyncOperationHandle<GameObject>> _addressableDictionary;
     private Dictionary<string, AsyncOperationHandle<ScriptableObject>> _addressableContainerDictionary;
+
     private void Awake()
     {
         if (Instance == null)
@@ -27,8 +30,8 @@ public class AssetsManager : MonoBehaviour, IService
         DontDestroyOnLoad(gameObject);
 
 
-        //_addressableDictionary = new Dictionary<string, AsyncOperationHandle<MonoBehaviour>>();
-       _addressableDictionary = new Dictionary<string, AsyncOperationHandle<GameObject>>();
+        _addressableContainerDictionary = new Dictionary<string, AsyncOperationHandle<ScriptableObject>>();
+        _addressableDictionary = new Dictionary<string, AsyncOperationHandle<GameObject>>();
     }
 
 
@@ -48,20 +51,42 @@ public class AssetsManager : MonoBehaviour, IService
         return null;
     }
 
-    public Sprite LoadSprite(string container, string objectID)
+    public Sprite LoadSprite(string container, string spriteID)
+    {
+        SpriteContainer spriteContainer = LoadContainer<SpriteContainer>(container);
+        if (spriteContainer == null)
+        {
+            Debug.LogError($"There is no sprite container with this name {container}");
+            return null;
+        }
+
+        spriteContainer.CreateDictionary();
+        if (spriteContainer.SpriteDictionary.ContainsKey(spriteID))
+        {
+            return spriteContainer.SpriteDictionary[spriteID];
+        }
+        else
+        {
+            Debug.LogError($"There is no sprite with this id {spriteID}");
+        }
+
+
+        return null;
+    }
+
+    private T LoadContainer<T>(string objectID) where T : ScriptableObject
     {
         if (!_addressableContainerDictionary.ContainsKey(objectID))
         {
             _addressableContainerDictionary.Add(objectID, Addressables.LoadAssetAsync<ScriptableObject>(objectID));
         }
-
+    
         _addressableContainerDictionary[objectID].WaitForCompletion();
         if (_addressableContainerDictionary[objectID].Status == AsyncOperationStatus.Succeeded)
         {
-            //return _addressableDictionary[objectID].Result;
-            return null;
+            return (T)_addressableContainerDictionary[objectID].Result;
         }
-
+    
         return null;
     }
 
