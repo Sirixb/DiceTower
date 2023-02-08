@@ -148,8 +148,8 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
 
                     //This code gets the specific dice values of the different type of dices
                     Dice dice = currentDiceFaces.Count < playerTowerProgress.PlayerData.equippedDices.Count
-                        ? dicesDB.dices.First(x => x.id == playerTowerProgress.PlayerData.equippedDices[i])
-                        : dicesDB.dices.First(x => x.id == "Classic");
+                        ? dicesDB.dices.First(x => x.id == playerTowerProgress.PlayerData.equippedDices[i].ToString())
+                        : dicesDB.dices.First(x => x.id == DiceEnum.Classic.ToString());
 
                     result.Add(dice.values[faceIndex]);
                 }

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using _DiceTower.Scripts.DataClasses.DataScriptables;
+using _DiceTower.Scripts.DataClasses.SharedModels;
 using Microsoft.IdentityModel.Clients.ActiveDirectory;
 using PlayFab;
 using PlayFab.ClientModels;
@@ -44,6 +45,11 @@ namespace _DiceTower.Scripts.DataClasses
         public DiceDB GetAllDices()
         {
             return diceDB;
+        }
+
+        public Dice GetDice(DiceEnum id)
+        {
+            return GetDice(id.ToString());
         }
 
         public Dice GetDice(string id)

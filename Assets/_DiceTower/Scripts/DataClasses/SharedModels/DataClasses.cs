@@ -105,13 +105,13 @@ namespace _DiceTower.Scripts.DataClasses
     {
         public int gold;
         public CharacterData characterData;
-        public List<string> equippedDices;
+        public List<DiceEnum> equippedDices;
         public List<Equipment> equipments;
 
         public PlayerData() //(CharacterData characterData)
         {
             //this.characterData = characterData;
-            this.equippedDices = new List<string>();
+            this.equippedDices = new List<DiceEnum>();
             //this.equipments = equipments;
         }
     }
