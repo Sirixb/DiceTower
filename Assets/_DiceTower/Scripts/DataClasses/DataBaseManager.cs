@@ -75,6 +75,7 @@ namespace _DiceTower.Scripts.DataClasses
             }
         }
 
+        /// <summary> Intermediate to get a minigame data </summary>
         public MinigameData GetMinigameData(RoomType _minigameSegmentType, MinigameType _minigameType) =>
             minigameScriptable?.GetMinigameData(_minigameSegmentType, _minigameType);
         #endregion

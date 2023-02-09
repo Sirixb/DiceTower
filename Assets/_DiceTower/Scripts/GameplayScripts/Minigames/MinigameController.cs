@@ -1,17 +1,44 @@
 using _DiceTower.Scripts.DataClasses;
+using _DiceTower.Scripts.DataClasses.SharedModels;
+using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
+using System;
+using Timba.Patterns;
 using UnityEngine;
 
 namespace _DiceTower.Scripts.GameplayScripts {
     /// <summary> Controller abstract class that contains all minigames main data of the minigame to play </summary>
     public abstract class MinigameController : MonoBehaviour {
-        protected MinigameData m_minigameData;
         protected string m_name;
+        protected MinigameData m_minigameData;
+        protected AssetsManager m_assetManager;
+        protected UIHandler m_uiHandler;
+
+        public event Action<MinigameResult> OnFinishMinigame;
+
+        /// <summary> The type of minigame that this controller is </summary>
+        public abstract MinigameType MinigameType { get; }
+
+        /// <summary> The key used to open the Node UIView that match </summary>
+        protected abstract string MinigameUIView { get; }
+
+        private void Awake() {
+            m_assetManager = ServiceLocator.Instance.GetService<AssetsManager>();
+            m_uiHandler = ServiceLocator.Instance.GetService<UIHandler>();
+        }
 
         /// <summary> Set the main data of the controller class to use in their sub-classes </summary>
-        /// <param name="_minigameData"></param>
         public virtual void SetMinigame(MinigameData _minigameData) {
             m_name = _minigameData.minigameName;
             m_minigameData = _minigameData;
         }
+
+        /// <summary> Open the Doozy Node UI View </summary>
+        public virtual void OpenView() => m_uiHandler.ShowView(MinigameUIView);
+
+        /// <summary> Play the minigame according subclass conditions</summary>
+        public abstract void PlayMinigame();
+
+        /// <summary> Finish the minigame invoking each action subscribed into the finish event </summary>
+        public void FinalizeMinigame(MinigameResult _minigameResult) => OnFinishMinigame?.Invoke(_minigameResult);
     }
 }

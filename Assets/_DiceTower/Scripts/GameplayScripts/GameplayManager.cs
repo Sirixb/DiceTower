@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
 using _DiceTower.Scripts.GameplayScripts.Dices;
@@ -14,8 +15,11 @@ namespace _DiceTower.Scripts.GameplayScripts
     public class GameplayManager : MonoBehaviour, IService
     {
         private Dictionary<RoomType, DiceRoomController> rooms;
+        private List<MinigameController> minigames;
         private DiceRoomController _currentRoom;
+        private MinigameController _minigameController;
         private DataBaseManager _dataBaseManager;
+
         [SerializeField] private MapManager mapManager;
         [SerializeField] private UIHandler uiHandler;
         [SerializeField] private BetController betController;
@@ -23,11 +27,17 @@ namespace _DiceTower.Scripts.GameplayScripts
         [SerializeField] private DiceRoller diceRoller;
         [SerializeField] private PlayerData playerData;
 
-        void Start()
-        {
-            //Invoke(nameof(InitializeRoom), 1);
+        private void Awake() {
+            minigames = new List<MinigameController>(GetComponentsInChildren<MinigameController>());
+
             betController = ServiceLocator.Instance.GetService<BetController>();
             _dataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
+        }
+
+        private void Start()
+        {
+            //Invoke(nameof(InitializeRoom), 1);
+            
             mapManager.InitializeMap(TowerPersistentData.GetTowerMap());
             playerData = TowerPersistentData.GetPlayerData();
             mapManager.OnLevelSelected += InitializeRoom;
@@ -94,28 +104,22 @@ namespace _DiceTower.Scripts.GameplayScripts
             _currentRoom = GetRoom(roomData.RoomType);
             SetRoomBindings();
             _currentRoom.SetRoom(roomData, playerData, floor, roomIndex);
-            SetMinigames(roomData.RoomType);
+            ConfigureMinigame(roomData.RoomType);
 
             diceRoller.ReleaseDices();
             combatUI.ActiveRollDices(false);
         }
 
-        private DiceRoomController GetRoom(RoomType roomType)
-        {
-            if (rooms == null)
-            {
+        private DiceRoomController GetRoom(RoomType roomType) {
+            if (rooms == null) {
                 rooms = new Dictionary<RoomType, DiceRoomController>();
             }
 
-            if (rooms.ContainsKey(roomType))
-            {
+            if (rooms.ContainsKey(roomType)) {
                 return rooms[roomType];
-            }
-            else
-            {
+            } else {
                 DiceRoomController room = null;
-                switch (roomType)
-                {
+                switch (roomType) {
                     case RoomType.Combat:
                         room = GetComponentInChildren<CombatRoom>();
                         break;
@@ -136,12 +140,9 @@ namespace _DiceTower.Scripts.GameplayScripts
                         break;
                 }
 
-                if (room != null)
-                {
+                if (room != null) {
                     rooms.Add(roomType, room);
-                }
-                else
-                {
+                } else {
                     Debug.LogError("ROOM TYPE NOT FOUND IN ROOMS");
                 }
 
@@ -149,11 +150,29 @@ namespace _DiceTower.Scripts.GameplayScripts
             }
         }
 
-        private void SetMinigames(RoomType _roomType) {
+        /// <summary> Get and configure the room with a minigame selected randomly </summary>
+        /// <param name="_roomType"></param>
+        /// <returns>The IMinigame component attached to this room </returns>
+        private IMinigame ConfigureMinigame(RoomType _roomType) {
             var roomMinigame = _currentRoom.GetComponent<IMinigame>();
 
-            if (roomMinigame != null) 
+            if (roomMinigame != null) { 
                 roomMinigame.SetMinigame(_roomType);
+                roomMinigame.SetController(GetMinigameController());
+            }
+            else Debug.LogWarning($"<color=red>Couldn't get the {nameof(DiceRoomController)} the current room ({_currentRoom.name})</color>");
+            
+            return roomMinigame;
+
+            MinigameController GetMinigameController() { 
+                var searchedMinigameController = GetComponentsInChildren<MinigameController>()
+                    ?.FirstOrDefault(x => x.MinigameType.ToString() == roomMinigame.MinigameData.minigameEnumName);
+
+                if (searchedMinigameController == null)
+                    Debug.LogWarning($"<color=red>Couldn't get the MinigameController with type {roomMinigame.MinigameData.minigameEnumName} inside {name}</color>");
+
+                return searchedMinigameController;
+            }
         }
         private void SetRoomBindings()
         {

@@ -8,6 +8,8 @@ namespace _DiceTower.Scripts.GameplayScripts {
         IObjectPool<MonoBehaviour> IPoolObject.MyPool => _myPool;
 
         public void SetPool(IObjectPool<MonoBehaviour> pool) => _myPool = pool;
+
+        /// <summary> Own NPCController release function that release the NPC pool </summary>
         public void Release() {
             if (_myPool != null) _myPool.Release(this);
             else {

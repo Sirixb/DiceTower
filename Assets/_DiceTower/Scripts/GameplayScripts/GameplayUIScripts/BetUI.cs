@@ -1,20 +1,28 @@
+using Doozy.Runtime.UIManager.Components;
 using System;
+using TMPro;
 using UnityEngine;
 
 namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
 {
     public class BetUI : MonoBehaviour
     {
-        public event Action<bool> OnAcceptButtonPressed;
+        [SerializeField] private TMP_Text titleText, descriptionText;
+        [SerializeField] private UIButton acceptButton, rejectButton;
+        public event Action<bool> OnDetermineBet;
 
-        public void Accept()
-        {
-            OnAcceptButtonPressed?.Invoke(true);
+        private void Awake() {
+            acceptButton.onClickEvent.AddListener(Accept);
+            rejectButton.onClickEvent.AddListener(Reject);
         }
 
-        public void Reject()
-        {
-            OnAcceptButtonPressed?.Invoke(false);
+        public void SetTitleText(string _title) => titleText.text = _title;
+        public void SetDescriptionText(string _description) {
+            descriptionText.gameObject.SetActive(!string.IsNullOrEmpty(_description));
+            descriptionText.text = _description ?? default;
         }
+
+        private void Accept() => OnDetermineBet?.Invoke(true);
+        public void Reject() => OnDetermineBet?.Invoke(false);
     }
 }

@@ -110,7 +110,7 @@ MonoBehaviour:
   CanBeDeleted: 1
   Passthrough: 0
   ClearGraphHistory: 0
-  Position: {x: 463.20004, y: 315.8609}
+  Position: {x: 463.2, y: 310.47913}
   OnEnterShowViews:
   - Id:
       Category: Gameplay
@@ -125,7 +125,7 @@ MonoBehaviour:
       Name: Rewards
       Custom: 0
     Mode: 0
-  OnEnterHideAllViews: 0
+  OnEnterHideAllViews: 1
   OnExitHideAllViews: 0
 --- !u!114 &-3454895974494744556
 MonoBehaviour:
@@ -265,8 +265,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02761efe598a45c98fa1baf4d446c6a7, type: 3}
   m_Name: GameplayFlow
   m_EditorClassIdentifier: 
-  EditorPosition: {x: 316, y: 288.8, z: 0}
-  EditorScale: {x: 0.49717674, y: 0.49717674, z: 1}
+  EditorPosition: {x: -138.4, y: 290.4, z: 0}
+  EditorScale: {x: 0.57175326, y: 0.57175326, z: 1}
   Id: 18860f7a-a1bb-4d7f-942e-c813e1ddd071
   GraphName: Flow Graph
   GraphDescription: 
@@ -285,6 +285,7 @@ MonoBehaviour:
   - {fileID: -4687368143064465063}
   - {fileID: -4823480904620753693}
   - {fileID: -2373549215413268214}
+  - {fileID: 4702918109781531699}
   RootNode: {fileID: 2040792866681127432}
   ActiveNode: {fileID: 0}
 --- !u!114 &697229502232788040
@@ -399,7 +400,7 @@ MonoBehaviour:
   CanBeDeleted: 1
   Passthrough: 0
   ClearGraphHistory: 0
-  Position: {x: 227.99998, y: 65.99999}
+  Position: {x: 225.98863, y: 78.39999}
   OnEnterShowViews:
   - Id:
       Category: Gameplay
@@ -462,13 +463,13 @@ MonoBehaviour:
   CanBeDeleted: 1
   Passthrough: 0
   ClearGraphHistory: 0
-  Position: {x: 432, y: -272.24493}
+  Position: {x: 432, y: -272.7562}
   OnEnterShowViews:
   - Id:
       Category: Gameplay
       Name: NPC
       Custom: 0
-    Mode: 0
+    Mode: 1
   OnEnterHideViews: []
   OnExitShowViews: []
   OnExitHideViews: []
@@ -512,6 +513,69 @@ MonoBehaviour:
   ClearGraphHistory: 1
   Position: {x: 0, y: 0}
   SystemNodeType: 0
+--- !u!114 &4702918109781531699
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c01f9a7d07f5c04a9f277379e94a10b, type: 3}
+  m_Name: UI
+  m_EditorClassIdentifier: 
+  FlowGraphId: 18860f7a-a1bb-4d7f-942e-c813e1ddd071
+  NodeId: 77408ebc-a0da-4618-9b90-a2bd58f92bce
+  NodeType: 0
+  NodeName: RockPaperScissor
+  NodeDescription: 
+  InputPorts:
+  - NodeId: 77408ebc-a0da-4618-9b90-a2bd58f92bce
+    PortId: d8547ba4-a623-4d14-b5fd-15007ab01458
+    Direction: 0
+    Capacity: 1
+    Connections: []
+    Value: '{"CanGoBack":false}'
+    ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.GoBackInputPortData,
+      Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  OutputPorts:
+  - NodeId: 77408ebc-a0da-4618-9b90-a2bd58f92bce
+    PortId: f777d229-3f83-4be2-98c2-2d4df6842084
+    Direction: 1
+    Capacity: 0
+    Connections: []
+    Value: '{"Trigger":0,"TimeDelay":3.0,"SignalPayload":{"StreamId":{"Category":"None","Name":"None","Custom":false},"SignalValueType":0,"IntegerValue":0,"BooleanValue":false,"FloatValue":0.0,"StringValue":"","ColorValue":{"r":0.0,"g":0.0,"b":0.0,"a":0.0},"Vector2Value":{"x":0.0,"y":0.0},"Vector3Value":{"x":0.0,"y":0.0,"z":0.0},"Vector4Value":{"x":0.0,"y":0.0,"z":0.0,"w":0.0}},"ButtonId":{"Category":"None","Name":"None","Custom":false},"ToggleId":{"Category":"None","Name":"None","Custom":false},"CommandToggle":2,"ViewId":{"Category":"None","Name":"None","Custom":false},"CommandShowHide":0}'
+    ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.UIOutputPortData,
+      Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  RunUpdate: 0
+  RunFixedUpdate: 0
+  RunLateUpdate: 0
+  NodeState: 0
+  CanBeDeleted: 1
+  Passthrough: 0
+  ClearGraphHistory: 1
+  Position: {x: 847.9999, y: -302.54898}
+  OnEnterShowViews:
+  - Id:
+      Category: Minigames
+      Name: RockPaperScissorView
+      Custom: 0
+    Mode: 1
+  OnEnterHideViews: []
+  OnExitShowViews: []
+  OnExitHideViews:
+  - Id:
+      Category: Minigames
+      Name: RockPaperScissorView
+      Custom: 0
+    Mode: 0
+  OnEnterHideAllViews: 0
+  OnExitHideAllViews: 0
 --- !u!114 &5410648985605751333
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -559,7 +623,7 @@ MonoBehaviour:
   CanBeDeleted: 1
   Passthrough: 0
   ClearGraphHistory: 0
-  Position: {x: 570.4001, y: 42.090096}
+  Position: {x: 570.4, y: 26.799953}
   OnEnterShowViews:
   - Id:
       Category: Gameplay

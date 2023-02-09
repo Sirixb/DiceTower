@@ -18,7 +18,8 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables {
         public MinigameData GetMinigameData(RoomType _minigameRoomType, MinigameType _minigameType) {
             if (minigameRooms
                 ?.FirstOrDefault(x => x.minigameRoomType == _minigameRoomType)?.minigamesTypes
-                ?.Any(x => x == _minigameType) ?? false) {
+                ?.Any(x => x == _minigameType) ?? false) 
+            {
                 var minigameRoom = minigameDatas
                     ?.Where(x => x != null)
                     ?.FirstOrDefault(x => x.minigameEnumName == _minigameType.ToString());
@@ -50,7 +51,5 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables {
             AssetDatabase.Refresh();
         }
 #endif
-
-        public struct EnumGeneration { public string ID; }
     }
 }

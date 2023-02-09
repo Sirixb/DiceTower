@@ -36,10 +36,10 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
     #region Minigame
     public enum MinigameResult { Indeterminated = 0, Win = 1, Tie = 2, Lose = 3 }
 
-    public enum RockPaperScissors {
+    public enum RockPaperScissorType {
         rock = 0,
         paper = 1,
-        scissors = 2
+        scissor = 2
     }
     #endregion
 }
