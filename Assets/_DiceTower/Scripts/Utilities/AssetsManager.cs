@@ -51,12 +51,16 @@ public class AssetsManager : MonoBehaviour, IService
         return null;
     }
 
-    public Sprite LoadSprite(string container, string spriteID)
+    public Sprite LoadSprite(string container, string spriteID, bool showError = true)
     {
         SpriteContainer spriteContainer = LoadContainer<SpriteContainer>(container);
         if (spriteContainer == null)
         {
-            Debug.LogError($"There is no sprite container with this name {container}");
+            if (showError)
+            {
+                Debug.LogError($"There is no sprite container with this name {container}");
+            }
+
             return null;
         }
 
@@ -67,7 +71,10 @@ public class AssetsManager : MonoBehaviour, IService
         }
         else
         {
-            Debug.LogError($"There is no sprite with this id {spriteID}");
+            if (showError)
+            {
+                Debug.LogError($"There is no sprite with this id {spriteID}");
+            }
         }
 
 
@@ -80,13 +87,13 @@ public class AssetsManager : MonoBehaviour, IService
         {
             _addressableContainerDictionary.Add(objectID, Addressables.LoadAssetAsync<ScriptableObject>(objectID));
         }
-    
+
         _addressableContainerDictionary[objectID].WaitForCompletion();
         if (_addressableContainerDictionary[objectID].Status == AsyncOperationStatus.Succeeded)
         {
             return (T)_addressableContainerDictionary[objectID].Result;
         }
-    
+
         return null;
     }
 

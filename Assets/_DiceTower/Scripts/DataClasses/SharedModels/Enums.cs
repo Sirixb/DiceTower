@@ -19,7 +19,8 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
         Nerd
     }
 
-    public enum NPCDecision { 
+    public enum NPCDecision
+    {
         None = 0,
         Leave = 1,
         HelpNPC = 2,
@@ -32,5 +33,11 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
         Normal,
         Special
     }
-    
+
+    public enum TrapOptions
+    {
+        None = 0,
+        Trap = 1,
+        Reward = 2
+    }
 }

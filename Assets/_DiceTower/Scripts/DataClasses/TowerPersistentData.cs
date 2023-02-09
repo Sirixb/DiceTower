@@ -13,7 +13,7 @@ namespace _DiceTower.Scripts.DataClasses
 
         public static TowerMap GetTowerMap()
         {
-            return _towerProgressData.TowerMap;
+            return _towerProgressData?.TowerMap;
         }
 
         public static PlayerData GetPlayerData()

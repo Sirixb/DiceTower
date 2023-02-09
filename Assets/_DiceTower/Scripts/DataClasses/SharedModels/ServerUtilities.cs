@@ -25,7 +25,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                 List<RoomData> rooms = new List<RoomData>(towerMap.floors[i].RoomData);
                 for (int j = 0; j < towerMap.floors[i].amount; j++)
                 {
-                    RoomData roomData = GetRandomRoom(towerMap.floors[i].RoomData);
+                    RoomData roomData = GetRandomRoom(rooms);
                     playerTower.floors[i].RoomData.Add((RoomData)roomData.Clone());
                     rooms.Remove(roomData);
                     if (rooms.Count == 0)
@@ -72,7 +72,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             }
         }
 
-        public static (PlayerTowerProgress, NPCResponse) NpcUtility(NPCDecision npcChoice,
+        public static ( NPCResponse, PlayerTowerProgress) NpcUtility(NPCDecision npcChoice,
             PlayerTowerProgress playerTowerProgress)
         {
             int roomIndex = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].SelectedRoom;
@@ -112,7 +112,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                     break;
             }
 
-            return (playerTowerProgress, npcResponse);
+            return (npcResponse,playerTowerProgress);
         }
 
         public static (CombatResponse, PlayerTowerProgress) Combat(PlayerTowerProgress playerTowerProgress, bool isBet,
@@ -225,6 +225,84 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             }
 
             return playerTowerProgress;
+        }
+
+
+        public static TrapFloor[] CreateTrap(int size)
+        {
+            TrapFloor[] trapMatrix = new TrapFloor[size];
+            for (int i = 0; i < trapMatrix.Length; i++)
+            {
+                trapMatrix[i] = new TrapFloor();
+                trapMatrix[i].Traps = new TrapOptions[size];
+                Random random = new Random();
+                int trapOptionAmount = Enum.GetNames(typeof(TrapOptions)).Length;
+                int initValue = random.Next(0, trapOptionAmount);
+
+                for (int j = 0; j < trapMatrix[i].Traps.Length; j++)
+                {
+                    trapMatrix[i].Traps[j] = (TrapOptions)((initValue + j) % trapOptionAmount);
+                }
+            }
+
+            return trapMatrix;
+        }
+
+        public static ( TrapResponse trapResponse, PlayerTowerProgress _playerTowerProgress) TrapUtility(int tile,
+            int step, PlayerTowerProgress playerTowerProgress)
+        {
+            int roomIndex = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].SelectedRoom;
+            RoomData roomData = playerTowerProgress.TowerMap.floors[playerTowerProgress.CurrentFloor]
+                .RoomData[roomIndex];
+
+            TrapResponse trapResponse = new TrapResponse();
+
+            roomData.TrapData.TrapMatrix ??= CreateTrap(3);
+
+            if (step != playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step)
+            {
+                trapResponse.responseState = ResponseState.Error;
+                trapResponse.step = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step;
+                trapResponse.message =
+                    $"The step number is different to player step, update player step to this{playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step}";
+                return (trapResponse, playerTowerProgress);
+            }
+
+            if (step >= roomData.TrapData.TrapMatrix.Length)
+            {
+                trapResponse.responseState = ResponseState.Error;
+                trapResponse.step = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step;
+                trapResponse.message = $"This trap is already completed";
+                return (trapResponse, playerTowerProgress);
+            }
+
+            int coins = 0;
+            switch (roomData.TrapData
+                        .TrapMatrix[playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step]
+                        .Traps[tile])
+            {
+                case TrapOptions.None:
+                    break;
+                case TrapOptions.Trap:
+                    coins--;
+                    break;
+                case TrapOptions.Reward:
+                    coins++;
+                    break;
+                default:
+                    throw new ArgumentOutOfRangeException();
+            }
+
+            playerTowerProgress.PlayerData.gold += coins;
+
+            trapResponse.Floor = roomData.TrapData
+                .TrapMatrix[playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step];
+            playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step++;
+
+            trapResponse.coinsObtained = coins;
+            trapResponse.currentCoins = playerTowerProgress.PlayerData.gold;
+            trapResponse.step = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step;
+            return (trapResponse, playerTowerProgress);
         }
     }
 }

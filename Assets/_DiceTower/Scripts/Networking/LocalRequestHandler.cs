@@ -24,23 +24,26 @@ namespace _DiceTower.Scripts.Networking
         {
             switch (functionName)
             {
-                case  nameof(_localServer.SelectTower):
+                case nameof(_localServer.SelectTower):
                     callback.Invoke(_localServer.SelectTower<T>(functionParameter));
                     break;
-                case  nameof(_localServer.Roulette):
+                case nameof(_localServer.Roulette):
                     callback.Invoke(_localServer.Roulette<T>(functionParameter));
                     break;
-                case  nameof(_localServer.Combat):
+                case nameof(_localServer.Combat):
                     callback.Invoke(_localServer.Combat<T>(functionParameter));
                     break;
-                case  nameof(_localServer.EnterRoom):
+                case nameof(_localServer.EnterRoom):
                     callback.Invoke(_localServer.EnterRoom<T>(functionParameter));
                     break;
-                case  nameof(_localServer.CompleteRoom):
+                case nameof(_localServer.CompleteRoom):
                     callback.Invoke(_localServer.CompleteRoom<T>(functionParameter));
                     break;
                 case nameof(_localServer.NpcRequest):
                     callback.Invoke(_localServer.NpcRequest<T>(functionParameter));
+                    break;
+                case nameof(_localServer.TrapRequest):
+                    callback.Invoke(_localServer.TrapRequest<T>(functionParameter));
                     break;
             }
         }
@@ -52,10 +55,12 @@ namespace _DiceTower.Scripts.Networking
             {
                 dictionary.Add("TowersData", _localServer.LoadTowers());
             }
+
             if (keys.Contains("DiceDB"))
             {
                 dictionary.Add("DiceDB", _localServer.LoadDiceDB());
             }
+
             onTitleReceived?.Invoke(dictionary);
         }
 

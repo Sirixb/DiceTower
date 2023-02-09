@@ -5,6 +5,7 @@ using _DiceTower.Scripts.DataClasses.SharedModels;
 using _DiceTower.Scripts.GameplayScripts.Dices;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using _DiceTower.Scripts.GameplayScripts.Rooms;
+using _DiceTower.Scripts.Networking;
 using Timba.Patterns;
 using UnityEngine;
 using Random = System.Random;
@@ -16,26 +17,67 @@ namespace _DiceTower.Scripts.GameplayScripts
         private Dictionary<RoomType, DiceRoomController> rooms;
         private DiceRoomController _currentRoom;
         private DataBaseManager _dataBaseManager;
+        private AssetsManager _assetManager;
         [SerializeField] private MapManager mapManager;
         [SerializeField] private UIHandler uiHandler;
         [SerializeField] private BetController betController;
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
         [SerializeField] private PlayerData playerData;
+        private CharacterController _characterController;
+        private IRequestHandler _requestHandler;
 
         void Start()
+        {
+            TowerMap towerMap = TowerPersistentData.GetTowerMap();
+#if UNITY_EDITOR
+            if (towerMap == null)
+            {
+                CreateDummyTower();
+            }
+#endif
+            if (towerMap != null)
+            {
+                Initialize();
+            }
+        }
+
+        void Initialize()
         {
             //Invoke(nameof(InitializeRoom), 1);
             betController = ServiceLocator.Instance.GetService<BetController>();
             _dataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
+            _assetManager = ServiceLocator.Instance.GetService<AssetsManager>();
+            _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
+
             mapManager.InitializeMap(TowerPersistentData.GetTowerMap());
             playerData = TowerPersistentData.GetPlayerData();
             mapManager.OnLevelSelected += InitializeRoom;
             SetBindings();
+            if (_characterController == null)
+            {
+                _characterController = Instantiate(_assetManager.LoadPrefab<CharacterController>("Character1"));
+            }
         }
 
 #if UNITY_EDITOR
         [SerializeField] private WeaponSelectionUI weaponSelectionUI;
+
+        [SerializeField] private string towerID = "TowerMap1";
+
+        private void CreateDummyTower()
+        {
+            Dictionary<string, object> data = new Dictionary<string, object>();
+            data.Add("towerName", towerID);
+            _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
+            _requestHandler.SendRequest<PlayerTowerProgress>("SelectTower", data, StartBattleCallback);
+        }
+
+        private void StartBattleCallback(PlayerTowerProgress obj)
+        {
+            TowerPersistentData.SetTowerMap(obj);
+            Start();
+        }
 
         public void Update()
         {
@@ -93,6 +135,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             if (roomData == null) return;
             _currentRoom = GetRoom(roomData.RoomType);
             SetRoomBindings();
+            _currentRoom.SetCharacter(_characterController);
             _currentRoom.SetRoom(roomData, playerData, floor, roomIndex);
             diceRoller.ReleaseDices();
             combatUI.ActiveRollDices(false);

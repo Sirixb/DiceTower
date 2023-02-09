@@ -33,8 +33,8 @@ namespace _DiceTower.Scripts.LocalServer
             string towerName = (string)functionParameter["towerName"];
             TowerMap towerMap = _dataBaseManager.GetMainRoadTower(towerName);
 
-            _playerTowerProgress= ServerUtilities.CreatePlayerProgress(towerMap);
-            
+            _playerTowerProgress = ServerUtilities.CreatePlayerProgress(towerMap);
+
 
             return (T)(object)_playerTowerProgress;
         }
@@ -102,9 +102,20 @@ namespace _DiceTower.Scripts.LocalServer
             var npcChoice = (NPCDecision)functionParameter["NPCDecision"];
 
             NPCResponse npcResponse;
-            (_playerTowerProgress, npcResponse) = ServerUtilities.NpcUtility(npcChoice, _playerTowerProgress);
+            (npcResponse, _playerTowerProgress) = ServerUtilities.NpcUtility(npcChoice, _playerTowerProgress);
 
             return (T)(object)npcResponse;
+        }
+
+        public T TrapRequest<T>(Dictionary<string, object> functionParameter)
+        {
+            int playerTile = (int)functionParameter["playerTile"];
+            int stepNumber = (int)functionParameter["stepNumber"];
+            TrapResponse trapResponse;
+            (trapResponse, _playerTowerProgress) =
+                ServerUtilities.TrapUtility(playerTile, stepNumber, _playerTowerProgress);
+
+            return (T)(object)trapResponse;
         }
 
         #endregion

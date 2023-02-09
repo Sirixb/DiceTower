@@ -41,8 +41,7 @@ public static class NpcRequest
             JsonConvert.DeserializeObject<PlayerTowerProgress>(dataResult.Data[PlayfabMethods.PlayerTowerProgress]
                 .Value);
 
-        NPCResponse npcResponse;
-        (playerTowerProgress, npcResponse) = ServerUtilities.NpcUtility(npcChoice, playerTowerProgress);
+        (NPCResponse npcResponse, playerTowerProgress) = ServerUtilities.NpcUtility(npcChoice, playerTowerProgress);
 
         UpdateUserDataResult result =
             await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.PlayerTowerProgress, playerTowerProgress);

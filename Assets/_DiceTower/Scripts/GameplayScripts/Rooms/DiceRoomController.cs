@@ -15,6 +15,7 @@ namespace _DiceTower.Scripts.GameplayScripts
     {
         protected RoomData _roomData;
         protected PlayerData _playerData;
+        protected CharacterController _characterController;
         protected int _roomIndex;
         protected int _floorIndex;
         protected PoolManager _poolManager;
@@ -37,6 +38,11 @@ namespace _DiceTower.Scripts.GameplayScripts
             _floorIndex = floor;
             _roomData = roomData;
             _playerData = playerData;
+        }
+
+        public virtual void SetCharacter(CharacterController characterController)
+        {
+            _characterController = characterController;
         }
 
         public abstract void AcceptBet(bool isAccepted);
