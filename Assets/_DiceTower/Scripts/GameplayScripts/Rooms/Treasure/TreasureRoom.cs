@@ -75,7 +75,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
             //rouletteController.
         }
 
-        public override void AcceptBet(bool isAccepted)
+        protected override void AcceptBet(bool isAccepted)
         {
             throw new System.NotImplementedException();
         }

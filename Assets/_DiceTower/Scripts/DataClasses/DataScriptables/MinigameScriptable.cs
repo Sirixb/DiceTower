@@ -3,24 +3,24 @@ using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
+using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 
 namespace _DiceTower.Scripts.DataClasses.DataScriptables {
     [CreateAssetMenu(fileName = nameof(MinigameScriptable), menuName = "DiceTowerScriptables/MinigameDatabase")]
     public class MinigameScriptable : ScriptableObject {
-        public MinigameData[] minigameDatas;
-        public MinigameRoom[] minigameRooms;
+        [field: SerializeField] public MinigameDatabase MinigameDatabase { get; private set; } 
 
         public MinigameRoom GetMinigameRoom(RoomType _minigameRoomType)
-            => minigameRooms
+            => MinigameDatabase.minigameRooms
             ?.Where(x => x != null)
             ?.FirstOrDefault(x => x.minigameRoomType == _minigameRoomType);
 
         public MinigameData GetMinigameData(RoomType _minigameRoomType, MinigameType _minigameType) {
-            if (minigameRooms
+            if (MinigameDatabase.minigameRooms
                 ?.FirstOrDefault(x => x.minigameRoomType == _minigameRoomType)?.minigamesTypes
                 ?.Any(x => x == _minigameType) ?? false) 
             {
-                var minigameRoom = minigameDatas
+                var minigameRoom = MinigameDatabase.minigameDatas
                     ?.Where(x => x != null)
                     ?.FirstOrDefault(x => x.minigameEnumName == _minigameType.ToString());
 
@@ -37,7 +37,7 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables {
 #if UNITY_EDITOR
         [Sirenix.OdinInspector.Button]
         public void GenerateJson() {
-            string json = JsonUtility.ToJson(minigameDatas);
+            string json = JsonUtility.ToJson(MinigameDatabase, true);
 
 
             string path = $"{Application.dataPath}/_DiceTower/Jsons/{name}.txt";

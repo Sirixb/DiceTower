@@ -4,6 +4,7 @@ using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using System;
 using Timba.Patterns;
 using UnityEngine;
+using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 
 namespace _DiceTower.Scripts.GameplayScripts {
     /// <summary> Controller abstract class that contains all minigames main data of the minigame to play </summary>

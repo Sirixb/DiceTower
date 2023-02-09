@@ -1,14 +1,14 @@
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
+using PixelCrushers;
 using PixelCrushers.DialogueSystem;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Timba.Patterns;
 using UnityEngine;
+using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 using Random = UnityEngine.Random;
-using PixelCrushers;
 
 namespace _DiceTower.Scripts.GameplayScripts {
     /// <summary>
@@ -102,7 +102,7 @@ namespace _DiceTower.Scripts.GameplayScripts {
         }
 
         // UNNECESARY FUNCTION IN SUBCLASS (esto porque acto seguido de aceptar, inicia el combate; pero, en este caso, es un minijuego)
-        public override void AcceptBet(bool isAccepted) => throw new System.NotImplementedException();
+        protected override void AcceptBet(bool isAccepted) => throw new System.NotImplementedException();
 
         // UNNECESARY FUNCTION IN SUBCLASS (?) (No se que hace pero tiene relación con la batalla)
         public override void Calculate(List<int> ints) => throw new System.NotImplementedException();

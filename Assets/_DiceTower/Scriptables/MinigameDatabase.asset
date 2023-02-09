@@ -12,11 +12,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7cde67b51b13e7241ac4f66aa08b2a9e, type: 3}
   m_Name: MinigameDatabase
   m_EditorClassIdentifier: 
-  minigameDatas:
-  - minigameEnumName: RockPaperScissor
-    minigameName: Rock, Paper & Scissor
-    rockPaperScissorModel:
-      duration: 3
-  minigameRooms:
-  - minigameRoomType: 1
-    minigamesTypes: 01000000
+  <MinigameDatabase>k__BackingField:
+    minigameDatas:
+    - minigameEnumName: RockPaperScissor
+      minigameName: Rock, Paper & Scissor
+      rockPaperScissorModel:
+        duration: 3
+    minigameRooms:
+    - minigameRoomType: 0
+      minigamesTypes: 01000000

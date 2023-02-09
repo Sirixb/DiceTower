@@ -177,27 +177,24 @@ namespace _DiceTower.Scripts.GameplayScripts
         private void SetRoomBindings()
         {
             RemoveRoomBindings();
-            _currentRoom.OnShowBet += ShowBet;
             _currentRoom.OnVictory += OnRoomBeated;
             _currentRoom.OnDefeated += OnDefeated;
         }
 
         private void RemoveRoomBindings()
         {
-            _currentRoom.OnShowBet -= ShowBet;
             _currentRoom.OnVictory -= OnRoomBeated;
             _currentRoom.OnDefeated -= OnDefeated;
         }
 
         private void ShowBet()
         {
-            uiHandler.ShowView("Bet");
         }
 
         public void OnBetAccepted(bool isAccepted)
         {
             uiHandler.ShowView("Combat");
-            _currentRoom.AcceptBet(isAccepted);
+            //_currentRoom.AcceptBet(isAccepted); // TODO: call it since CombatRoom
             combatUI.ActiveRollDices(true);
         }
 

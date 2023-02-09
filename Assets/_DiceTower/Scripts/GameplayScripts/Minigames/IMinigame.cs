@@ -1,6 +1,7 @@
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
 using UnityEngine;
+using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 
 namespace _DiceTower.Scripts.GameplayScripts {
     /// <summary> Class used by the RoomController. </summary>

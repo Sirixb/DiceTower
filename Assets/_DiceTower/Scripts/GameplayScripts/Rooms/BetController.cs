@@ -8,7 +8,8 @@ namespace _DiceTower.Scripts.GameplayScripts
     {
         [SerializeField] private BetUI betUI;
 
-        public void Config(string _titleText, string _descriptionText = null) {
+        public void Config(string _titleText = null, string _descriptionText = null, bool _isOnlyAcceptingTheBet = false) {
+            betUI.IsOnlyAccepting(_isOnlyAcceptingTheBet);
             betUI.SetTitleText(_titleText);
             betUI.SetDescriptionText(_descriptionText);
         }

@@ -54,7 +54,7 @@ namespace _DiceTower.Scripts.DataClasses
         public TrapData TrapData;
         public TreasureData Treasure;
         public List<int> connections;
-        public int cost;
+        public int betCost;
 
         public object Clone()
         {
@@ -259,22 +259,34 @@ namespace _DiceTower.Scripts.DataClasses
         public string[] specialEffect;
     }
 
-    /// <summary> Contains the basic and the specific data information about one minigame </summary>
-    [Serializable] public class MinigameData {
-        public string minigameEnumName;
-        public string minigameName;
+    /// <summary> Class that contains all info about the minigames of DiceTower </summary>
+    [Serializable] public class MinigameDatabase : ICloneable{
+        public MinigameData[] minigameDatas;
+        public MinigameRoom[] minigameRooms;
 
-        public RockPaperScissorModel rockPaperScissorModel;
-
-        #region Minigames Models
-        [Serializable] public class RockPaperScissorModel {
-            public float duration;
+        public object Clone() {
+            return MemberwiseClone();
         }
-        #endregion Minigames Models
-    }
 
-    [Serializable] public class MinigameRoom {
-        public RoomType minigameRoomType;
-        public MinigameType[] minigamesTypes;
+        /// <summary> Contains the basic and the specific data information about one minigame </summary>
+        [Serializable] public class MinigameData {
+            public string minigameEnumName;
+            public string minigameName;
+
+            public RockPaperScissorModel rockPaperScissorModel;
+
+            #region Minigames Models
+            [Serializable]
+            public class RockPaperScissorModel {
+                public float duration;
+            }
+            #endregion Minigames Models
+        }
+
+        /// <summary> Information of all the minigameType that could be in the room </summary>
+        [Serializable] public class MinigameRoom {
+            public RoomType minigameRoomType;
+            public MinigameType[] minigamesTypes;
+        }
     }
 }

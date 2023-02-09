@@ -2,7 +2,8 @@ using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
 using System.Collections.Generic;
 using UnityEngine;
-using static _DiceTower.Scripts.DataClasses.MinigameData;
+using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
+using static _DiceTower.Scripts.DataClasses.MinigameDatabase.MinigameData;
 
 namespace _DiceTower.Scripts.GameplayScripts {
     public class RockPaperScissorsController : MinigameController {

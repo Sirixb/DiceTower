@@ -1,20 +1,15 @@
-using System;
-using System.Collections;
+using _DiceTower.Scripts.DataClasses.DataScriptables;
+using _DiceTower.Scripts.DataClasses.SharedModels;
+using PixelCrushers;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using _DiceTower.Scripts.DataClasses.DataScriptables;
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using Microsoft.IdentityModel.Clients.ActiveDirectory;
-using PixelCrushers;
-using PlayFab;
-using PlayFab.ClientModels;
 using Timba.Patterns;
 using UnityEditor;
 using UnityEngine;
+using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 
-namespace _DiceTower.Scripts.DataClasses
-{
+namespace _DiceTower.Scripts.DataClasses {
     public class DataBaseManager : SingletonMonoBehaviour<DataBaseManager>, IService
     {
         [SerializeField] private DiceDB diceDB;
@@ -138,8 +133,8 @@ namespace _DiceTower.Scripts.DataClasses
             string enumStr = "namespace _DiceTower.Scripts.DataClasses.SharedModels \n" + "{\n";
             enumStr += "    public enum " + $"{MinigameEnumName}" + "\n" +
                        "    {\n        None = 0,\n";
-            for (int i = 0; i < minigameScriptable.minigameDatas.Length; i++) {
-                enumStr += $"        {minigameScriptable.minigameDatas[i].minigameEnumName} {(i < minigameScriptable.minigameDatas.Length ? ",\n" : "")}";
+            for (int i = 0; i < minigameScriptable.MinigameDatabase.minigameDatas.Length; i++) {
+                enumStr += $"        {minigameScriptable.MinigameDatabase.minigameDatas[i].minigameEnumName} {(i < minigameScriptable.MinigameDatabase.minigameDatas.Length ? ",\n" : "")}";
             }
 
             enumStr += "    }\n";

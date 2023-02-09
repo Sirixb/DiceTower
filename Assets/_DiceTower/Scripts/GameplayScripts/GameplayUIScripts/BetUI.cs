@@ -16,7 +16,12 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
             rejectButton.onClickEvent.AddListener(Reject);
         }
 
-        public void SetTitleText(string _title) => titleText.text = _title;
+        public void IsOnlyAccepting(bool _onlyAccepting) => rejectButton.gameObject.SetActive(_onlyAccepting);
+
+        public void SetTitleText(string _title) {
+            titleText.gameObject.SetActive(!string.IsNullOrEmpty(_title));
+            titleText.text = _title ?? default;
+        }
         public void SetDescriptionText(string _description) {
             descriptionText.gameObject.SetActive(!string.IsNullOrEmpty(_description));
             descriptionText.text = _description ?? default;
