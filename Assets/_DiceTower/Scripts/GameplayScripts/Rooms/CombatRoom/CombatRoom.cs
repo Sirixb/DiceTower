@@ -60,8 +60,17 @@ namespace _DiceTower.Scripts.GameplayScripts
             //SetBet();
         }
 
+        protected override void SetBet()
+        {
+            _uiHandler.ShowView("Bet");
+            betController.Config(
+                _descriptionText: $"Do you want to increase the amount of enemies?");
+            betController.BindOnAcceptAction(AcceptBet);
+        }
+
         protected override void AcceptBet(bool isAccepted)
         {
+            _uiHandler.ShowView("Combat");
             _isBetAccepted = isAccepted;
             if (isAccepted)
             {

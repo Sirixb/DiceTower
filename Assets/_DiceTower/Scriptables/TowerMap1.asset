@@ -64,11 +64,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 0000000001000000
-        cost: 0
+        betCost: 0
       - RoomType: 2
         CombatData:
           Enemies: []
@@ -76,6 +77,7 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes:
@@ -88,7 +90,7 @@ MonoBehaviour:
           - id: Gold 4
             amount: 20
         connections: 00000000
-        cost: 0
+        betCost: 0
       - RoomType: 0
         CombatData:
           Enemies:
@@ -97,7 +99,7 @@ MonoBehaviour:
             dices: 08000000
             diceResults: 03000000
             stats:
-              health: 0
+              health: -4
               speed: 0
               luck: 0
           - enemyType: 0
@@ -105,7 +107,7 @@ MonoBehaviour:
             dices: 08000000
             diceResults: 03000000
             stats:
-              health: 0
+              health: -6
               speed: 0
               luck: 0
           BetEnemies:
@@ -114,33 +116,34 @@ MonoBehaviour:
             dices: 08000000
             diceResults: 03000000
             stats:
-              health: -22
-              speed: 0
-              luck: 0
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: -27
-              speed: 0
-              luck: 0
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
               health: -23
+              speed: 0
+              luck: 0
+          - enemyType: 0
+            enemyID: Goblin
+            dices: 08000000
+            diceResults: 03000000
+            stats:
+              health: -28
+              speed: 0
+              luck: 0
+          - enemyType: 0
+            enemyID: Goblin
+            dices: 08000000
+            diceResults: 03000000
+            stats:
+              health: -25
               speed: 0
               luck: 0
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 00000000
-        cost: 0
+        betCost: 0
     - amount: 2
       RoomData:
       - RoomType: 3
@@ -150,6 +153,7 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes:
@@ -162,7 +166,7 @@ MonoBehaviour:
           - id: Gold 4
             amount: 20
         connections: 0100000002000000
-        cost: 0
+        betCost: 0
     - amount: 3
       RoomData:
       - RoomType: 3
@@ -172,6 +176,7 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes:
@@ -184,7 +189,7 @@ MonoBehaviour:
           - id: Gold 4
             amount: 20
         connections: 0300000004000000
-        cost: 0
+        betCost: 0
     - amount: 5
       RoomData:
       - RoomType: 0
@@ -234,11 +239,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 00000000
-        cost: 0
+        betCost: 0
       - RoomType: 0
         CombatData:
           Enemies:
@@ -286,11 +292,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 01000000
-        cost: 0
+        betCost: 0
     - amount: 2
       RoomData:
       - RoomType: 0
@@ -340,11 +347,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 0000000001000000
-        cost: 0
+        betCost: 0
       - RoomType: 0
         CombatData:
           Enemies:
@@ -392,11 +400,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 0100000002000000
-        cost: 0
+        betCost: 0
     - amount: 3
       RoomData:
       - RoomType: 0
@@ -438,11 +447,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 00000000
-        cost: 0
+        betCost: 0
       - RoomType: 3
         CombatData:
           Enemies:
@@ -482,11 +492,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 00000000
-        cost: 0
+        betCost: 0
       - RoomType: 0
         CombatData:
           Enemies:
@@ -526,11 +537,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 01000000
-        cost: 0
+        betCost: 0
     - amount: 2
       RoomData:
       - RoomType: 1
@@ -572,11 +584,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 0500000006000000070000000800000009000000
-        cost: 0
+        betCost: 0
     - amount: 5
       RoomData:
       - RoomType: 2
@@ -634,11 +647,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 00000000
-        cost: 0
+        betCost: 0
       - RoomType: 3
         CombatData:
           Enemies:
@@ -694,11 +708,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 00000000
-        cost: 0
+        betCost: 0
       - RoomType: 4
         CombatData:
           Enemies:
@@ -754,11 +769,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 00000000
-        cost: 0
+        betCost: 0
     - amount: 1
       RoomData:
       - RoomType: 0
@@ -768,11 +784,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 0000000001000000
-        cost: 0
+        betCost: 0
       - RoomType: 0
         CombatData:
           Enemies: []
@@ -780,11 +797,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 01000000
-        cost: 0
+        betCost: 0
     - amount: 2
       RoomData:
       - RoomType: 2
@@ -794,11 +812,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 00000000
-        cost: 0
+        betCost: 0
       - RoomType: 2
         CombatData:
           Enemies: []
@@ -806,11 +825,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 01000000
-        cost: 0
+        betCost: 0
     - amount: 1
       RoomData:
       - RoomType: 0
@@ -836,11 +856,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 00000000
-        cost: 0
+        betCost: 0
       - RoomType: 0
         CombatData:
           Enemies:
@@ -864,11 +885,12 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 00000000
-        cost: 0
+        betCost: 0
     - amount: 1
       RoomData:
       - RoomType: 5
@@ -878,8 +900,9 @@ MonoBehaviour:
         NpcData:
           npcID: 
           displayName: 
+          npcMinigamesTypes: 
           conversationsModels: []
         Treasure:
           prizes: []
         connections: 00000000
-        cost: 0
+        betCost: 0
