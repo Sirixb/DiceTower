@@ -55,7 +55,7 @@ namespace _DiceTower.Scripts.DataClasses
         public TrapData TrapData;
         public TreasureData Treasure;
         public List<int> connections;
-        public int cost;
+        public int betCost;
 
         public object Clone()
         {
@@ -185,7 +185,8 @@ namespace _DiceTower.Scripts.DataClasses
         public string npcID;
 
         public string displayName;
-
+        public MinigameType[] npcMinigamesTypes;
+        
         /// <summary> The title of the conversation. Tihs is used like an id to search in DialogueDatabase </summary>
         public ConversationModel[] conversationsModels;
 
@@ -273,5 +274,36 @@ namespace _DiceTower.Scripts.DataClasses
         public string id;
         public int[] values;
         public string[] specialEffect;
+    }
+
+    /// <summary> Class that contains all info about the minigames of DiceTower </summary>
+    [Serializable] public class MinigameDatabase : ICloneable{
+        public MinigameData[] minigameDatas;
+        public MinigameRoom[] minigameRooms;
+
+        public object Clone() {
+            return MemberwiseClone();
+        }
+
+        /// <summary> Contains the basic and the specific data information about one minigame </summary>
+        [Serializable] public class MinigameData {
+            public string minigameEnumName;
+            public string minigameName;
+
+            public RockPaperScissorModel rockPaperScissorModel;
+
+            #region Minigames Models
+            [Serializable]
+            public class RockPaperScissorModel {
+                public float duration;
+            }
+            #endregion Minigames Models
+        }
+
+        /// <summary> Information of all the minigameType that could be in the room </summary>
+        [Serializable] public class MinigameRoom {
+            public RoomType minigameRoomType;
+            public MinigameType[] minigamesTypes;
+        }
     }
 }

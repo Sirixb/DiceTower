@@ -72,7 +72,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             trapUI.Clean(_step);
         }
 
-        public override void AcceptBet(bool isAccepted)
+        protected override void AcceptBet(bool isAccepted)
         {
             throw new System.NotImplementedException();
         }

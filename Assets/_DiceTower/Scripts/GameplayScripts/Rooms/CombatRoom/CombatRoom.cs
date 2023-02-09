@@ -60,7 +60,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             //SetBet();
         }
 
-        public override void AcceptBet(bool isAccepted)
+        protected override void AcceptBet(bool isAccepted)
         {
             _isBetAccepted = isAccepted;
             if (isAccepted)

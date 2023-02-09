@@ -52,6 +52,7 @@
      <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\Rooms\Treasure\Roulette\Scripts\RouletteElement.cs" />
      <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\Rooms\NPCRoom\NPCController.cs" />
      <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\GameplayUIScripts\WeaponSelectionUI.cs" />
+     <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\Minigames\RockPaperScissor\RockPaperScissorsController.cs" />
      <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\Rooms\Treasure\TreasureRoom.cs" />
      <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\Map\MapManager.cs" />
      <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\Dices\DiceRoller.cs" />
@@ -74,8 +75,13 @@
      <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\Rooms\Treasure\Roulette\Scripts\DragAreaRoulette.cs" />
      <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\GameplayUIScripts\TreasureUI.cs" />
      <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\GameplayUIScripts\NPCUI.cs" />
+     <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\GameplayUIScripts\Minigames\RockPaperScissorUI.cs" />
+     <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\Minigames\IMinigame.cs" />
+     <Compile Include="Assets\_DiceTower\Scripts\GameplayScripts\Minigames\MinigameController.cs" />
+     <Folder Include="Assets\_DiceTower\Scripts\GameplayScripts\GameplayUIScripts\Minigames" />
      <Folder Include="Assets\_DiceTower\Scripts\GameplayScripts\Rooms\Treasure\Roulette\UI" />
      <Folder Include="Assets\_DiceTower\Scripts\GameplayScripts" />
+     <Folder Include="Assets\_DiceTower\Scripts\GameplayScripts\Minigames\RockPaperScissor" />
      <Folder Include="Assets\_DiceTower\Scripts\GameplayScripts\Rooms" />
      <Folder Include="Assets\_DiceTower\Scripts\GameplayScripts\Rooms\Treasure" />
      <Folder Include="Assets\_DiceTower\Scripts\GameplayScripts\Rooms\PvP" />
@@ -92,6 +98,7 @@
      <Folder Include="Assets\_DiceTower\Scripts\GameplayScripts\Rooms\Treasure\Roulette\Animations" />
      <Folder Include="Assets\_DiceTower\Scripts\GameplayScripts\Rooms\Treasure\Roulette" />
      <Folder Include="Assets\_DiceTower\Scripts\GameplayScripts\Player" />
+     <Folder Include="Assets\_DiceTower\Scripts\GameplayScripts\Minigames" />
      <Reference Include="UnityEngine">
      <HintPath>C:\Program Files\Unity\Hub\Editor\2021.3.16f1\Editor\Data\Managed\UnityEngine\UnityEngine.dll</HintPath>
      </Reference>

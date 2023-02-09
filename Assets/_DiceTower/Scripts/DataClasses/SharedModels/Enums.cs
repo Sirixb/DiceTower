@@ -19,8 +19,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
         Nerd
     }
 
-    public enum NPCDecision
-    {
+    public enum NPCDecision { 
         None = 0,
         Leave = 1,
         HelpNPC = 2,
@@ -34,10 +33,20 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
         Special
     }
 
+    #region Minigame
+    public enum MinigameResult { Indeterminated = 0, Win = 1, Tie = 2, Lose = 3 }
+
+    public enum RockPaperScissorType {
+        rock = 0,
+        paper = 1,
+        scissor = 2
+    }
+
     public enum TrapOptions
     {
-        None = 0,
-        Trap = 1,
-        Reward = 2
+        None,
+        Trap,
+        Reward,
     }
+    #endregion
 }

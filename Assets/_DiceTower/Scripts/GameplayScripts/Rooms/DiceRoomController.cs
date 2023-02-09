@@ -15,13 +15,13 @@ namespace _DiceTower.Scripts.GameplayScripts
     {
         protected RoomData _roomData;
         protected PlayerData _playerData;
-        protected CharacterController _characterController;
         protected int _roomIndex;
         protected int _floorIndex;
         protected PoolManager _poolManager;
         protected UIHandler _uiHandler;
+        protected BetController betController;
         protected IRequestHandler _requestHandler;
-        public event Action OnShowBet;
+        protected CharacterController _characterController;
         public event Action<int, int> OnVictory;
         public event Action OnDefeated;
 
@@ -29,8 +29,10 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
             _uiHandler = ServiceLocator.Instance.GetService<UIHandler>();
+            betController = ServiceLocator.Instance.GetService<BetController>();
             _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
         }
+
 
         public virtual void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
         {
@@ -45,12 +47,19 @@ namespace _DiceTower.Scripts.GameplayScripts
             _characterController = characterController;
         }
 
-        public abstract void AcceptBet(bool isAccepted);
-
         protected virtual void SetBet()
         {
-            OnShowBet?.Invoke();
+            // Even if the cost over zero, make a bet
+            if (_roomData.betCost <= 0) return;
+
+            _uiHandler.ShowView("Bet");
+            betController.Config(
+                _descriptionText: $"Bet {_roomData.betCost} coin{(_roomData.betCost > 1 ? "s" : "")} to continue");
+            betController.BindOnAcceptAction(AcceptBet);
         }
+
+        /// <summary> Modify this function by subclass </summary>
+        protected abstract void AcceptBet(bool isAccepted);
 
         protected virtual void Victory()
         {
