@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses.SharedModels;
+using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 
 namespace _DiceTower.Scripts.DataClasses
 {
@@ -54,6 +55,10 @@ namespace _DiceTower.Scripts.DataClasses
         public NPCData NpcData;
         public TrapData TrapData;
         public TreasureData Treasure;
+
+        /// <summary> Data of the minigame used by the controller to set the necessaries to play </summary>
+        public MinigameData MinigameData;
+
         public List<int> connections;
         public int betCost;
 
@@ -259,6 +264,7 @@ namespace _DiceTower.Scripts.DataClasses
         public int speed;
 
         public int luck;
+
         public bool isAlive = true;
 
         // public int damage;
@@ -291,10 +297,8 @@ namespace _DiceTower.Scripts.DataClasses
         public MinigameData[] minigameDatas;
         public MinigameRoom[] minigameRooms;
 
-        public object Clone()
-        {
-            return MemberwiseClone();
-        }
+        public const string DATABASE_ID = "MinigameDB";
+        public object Clone() => MemberwiseClone();
 
         /// <summary> Contains the basic and the specific data information about one minigame </summary>
         [Serializable]

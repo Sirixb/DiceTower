@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
+using static _DiceTower.Scripts.DataClasses.Response;
 
 namespace _DiceTower.Scripts.DataClasses.SharedModels
 {
@@ -37,6 +39,119 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
 
             CreateConnections(playerTower);
             return playerTower;
+        }
+
+        public static (EnterRoomResponse, PlayerTowerProgress) EnterRoomUtility(PlayerTowerProgress _playerTowerProgress, MinigameDatabase _minigameDatabase, int roomIndex) {
+            var roomProgress = _playerTowerProgress.TowerProgress[_playerTowerProgress.CurrentFloor];
+            var currentFloor = _playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor];
+
+            // If the player was playing before, return a error and the last progress room saved
+            if (!roomProgress.IsCompleted && roomProgress.SelectedRoom >= 0) {
+                return (new EnterRoomResponse(){
+                    roomData =  currentFloor.RoomData[roomProgress.SelectedRoom],
+                    floor = _playerTowerProgress.CurrentFloor,
+                    roomIndex = roomProgress.SelectedRoom,
+                    response = new Response(){
+                        responseState = ResponseState.Error,
+                        message =
+                            "<color=red>The player is trying to acceed into a incomplete played room by the wrong way. \n" 
+                            + $"Is necessary redirect into the last played RoomData. <b>Floor: {_playerTowerProgress.CurrentFloor}, Room: {roomProgress.SelectedRoom}</b> </color"
+                    } 
+                }, _playerTowerProgress);
+            }
+            
+            // If the player select a room that exceed the amount of rooms of the floor of the tower
+            if (roomIndex >= currentFloor.RoomData.Count){
+                return (new EnterRoomResponse(){
+                    response = new Response(){
+                        responseState = ResponseState.Error,
+                        message =
+                            $"<color=red>The room index tried to use {roomIndex} exceed the amount of the current floor.\nIs necessary go back to the main menu</color>"
+                    } 
+                }, _playerTowerProgress);
+            }
+
+            //TODO VALIDATE THAT THE TOWER HAS THAT AMOUNT OF ROOMS
+            roomProgress.SelectedRoom = roomIndex;
+            var currentRoom = currentFloor.RoomData[roomIndex];
+            
+            // Subtrack the initial cost of the room
+            _playerTowerProgress.PlayerData.gold -= currentRoom.betCost;
+
+            // Set the minigame data according the roomType
+            currentRoom.MinigameData = currentRoom.RoomType != RoomType.NPC ? 
+                GetRandomMinigameDataByRoom(currentRoom.RoomType) : 
+                GetRandomMinigameDataByNPC(currentRoom.RoomType);
+
+            return (new EnterRoomResponse() {
+                roomData = currentRoom,
+                floor = _playerTowerProgress.CurrentFloor,
+                roomIndex = roomIndex,
+                isAbleToEnter = _playerTowerProgress.PlayerData.gold >= 0,
+                response = new Response(){ responseState = ResponseState.Success } 
+            }, _playerTowerProgress);
+
+            #region Minigames Functions
+
+            // Get a RoomData accoridng its type
+            MinigameRoom GetMinigameRoom(RoomType _minigameRoomType)
+                => _minigameDatabase.minigameRooms
+                ?.Where(x => x != null)
+                ?.FirstOrDefault(x => x.minigameRoomType == _minigameRoomType);
+
+            // Get a Minigame according the RoomType and its MinigameType
+            MinigameData GetMinigameData(RoomType _minigameRoomType, MinigameType _minigameType) {
+                MinigameData minigameData = null;
+                // Try to find a minigame of a specific room type
+                if (_minigameDatabase.minigameRooms
+                    ?.FirstOrDefault(x => x.minigameRoomType == _minigameRoomType)?.minigamesTypes
+                    ?.Any(x => x == _minigameType) ?? false) 
+                {
+                    // Get a minigame according the type
+                    var searchedMinigameData = _minigameDatabase.minigameDatas
+                        ?.Where(x => x != null)
+                        ?.FirstOrDefault(x => x.minigameEnumName == _minigameType.ToString());
+
+                    minigameData = searchedMinigameData;
+                }
+                return minigameData;
+            }
+
+            // Get a random minigame according its minigame room type
+            MinigameData GetRandomMinigameDataByRoom(RoomType _minigameRoomType) {
+                MinigameData minigameData = null;
+
+                var minigameRoom = GetMinigameRoom(_minigameRoomType);
+                if (minigameRoom != null) {
+                    var minigames = minigameRoom.minigamesTypes.MixUp();
+                    minigameData = GetMinigameData(_minigameRoomType, minigames[0]);
+                } 
+                return minigameData;
+            }
+
+            // Get a random minigame according its NPC data. If the NPCData obtained still being null, get data according the room
+            MinigameData GetRandomMinigameDataByNPC(RoomType _minigameRoomType) {
+                MinigameData minigameData = null;
+
+                // Check if npc have minigames attached. Else, use minigames of the room
+                if (currentRoom is not null and { NpcData: not null and { npcMinigamesTypes: not null } }) {
+                    // Set a random value in queue to try for each Minigame linked in the NPC
+                    var minigameTypesQueue = new Queue<MinigameType>(currentRoom.NpcData.npcMinigamesTypes.MixUp());
+
+                    for (int i = 0; i < minigameTypesQueue.Count;) {
+                        var minigameType = minigameTypesQueue.Dequeue();
+                        minigameData = GetMinigameData(_minigameRoomType, minigameType);
+
+                        if (minigameData != null) break;
+                    }
+
+                    // Try to assign the searched NPCMinigame to Data; but, if its value is null, get a random minigame by the room
+                    minigameData = minigameData ?? GetRandomMinigameDataByRoom(_minigameRoomType);
+
+                }
+                return minigameData;
+            }
+            #endregion Minigames Functions
         }
 
         private static RoomData GetRandomRoom(List<RoomData> rooms)
@@ -83,7 +198,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                 (NPCData.ConversationModel)roomData.NpcData.conversationsModels?.GetValue(random.Next(0,
                     roomData.NpcData.conversationsModels.Length));
 
-            var npcResponse = new NPCResponse() { responseState = ResponseState.Success };
+            var npcResponse = new NPCResponse() { response = new Response(){ responseState = ResponseState.Success  }};
             switch (npcChoice)
             {
                 case NPCDecision.Leave: break;
@@ -106,9 +221,11 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                     break;
 
                 default:
-                    npcResponse.responseState = ResponseState.Error;
-                    npcResponse.message =
-                        $"<color>The {nameof(NPCDecision)} {npcChoice} is not included in any possible choises.</color>";
+                    npcResponse.response = new Response(){
+                        responseState = ResponseState.Error,
+                        message =
+                            $"<color>The {nameof(NPCDecision)} {npcChoice} is not included in any possible choises.</color>"
+                    };
                     break;
             }
 
@@ -315,5 +432,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             trapResponse.step = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step;
             return (trapResponse, playerTowerProgress);
         }
+
+
     }
 }

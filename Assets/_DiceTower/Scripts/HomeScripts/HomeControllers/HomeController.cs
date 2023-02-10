@@ -45,7 +45,8 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
             _requestHandler.GetTitleData(new List<string>()
             {
                 "TowersData",
-                "DiceDB"
+                "DiceDB",
+                MinigameDatabase.DATABASE_ID
             }, _dataBase.OnDataLoaded);
         }
 
