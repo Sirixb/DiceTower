@@ -27,6 +27,8 @@ namespace _DiceTower.Scripts.GameplayScripts
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
         private bool _isBetAccepted;
+        private int _enemyMaxHealth;
+        private int _characterMaxHealth;
 
         protected override void Awake()
         {
@@ -42,11 +44,13 @@ namespace _DiceTower.Scripts.GameplayScripts
 
             _uiHandler.ShowView("Combat");
             ReleaseAllEnemies();
-            //THIS SHOULD BE SERVER SIDE
-            ThrowEnemyDices(roomData.CombatData.Enemies);
-            ThrowEnemyDices(roomData.CombatData.BetEnemies);
 
-            combatUI.SetCharacterHealth(_playerData.gold, _playerData.gold);
+            _enemyMaxHealth = GetEnemiesTotalHealth(roomData.CombatData.Enemies);
+            _characterMaxHealth = playerData.gold;
+            combatUI.SetUI(_roomData.RoomType == RoomType.Boss);
+            combatUI.SetCharacterGold(_playerData.gold);
+            combatUI.SetCharacterHealth(playerData.gold, playerData.gold);
+            combatUI.SetBossHealth(GetEnemiesTotalHealth(roomData.CombatData.Enemies), _enemyMaxHealth);
             _diceResponses = new List<DiceResponse>();
             diceEnemySelectionUI.Set(_roomData.CombatData.Enemies,
                 Array.Empty<int>()); //, _playerData.characterData.stats.intuition);
@@ -59,6 +63,20 @@ namespace _DiceTower.Scripts.GameplayScripts
             // Some time to see the combar room
             Invoke(nameof(SetBet), 2);
             //SetBet();
+        }
+
+        private int GetEnemiesTotalHealth(EnemyData[] enemyData)
+        {
+            int m = 0;
+            for (int i = 0; i < enemyData.Length; i++)
+            {
+                if (enemyData[i].stats.isAlive)
+                {
+                    m += enemyData[i].stats.health;
+                }
+            }
+
+            return m;
         }
 
         protected override void SetBet()
@@ -82,6 +100,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                 SpawnBetEnemies();
                 diceEnemySelectionUI.Set(enemyDatas.ToArray(),
                     Array.Empty<int>()); //,_playerData.characterData.stats.intuition);
+                combatUI.SetBossHealth(GetEnemiesTotalHealth(_roomData.CombatData.Enemies), _enemyMaxHealth);
             }
         }
 
@@ -100,6 +119,11 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             //TODO THIS IS SERVER SIDE
             //int gold = _playerData.gold;
+            List<EnemyData> enemiesList = new List<EnemyData>();
+            for (int i = 0; i < _enemies.Count; i++)
+            {
+                enemiesList.Add(_enemies[i].CurrentEnemyData);
+            }
 
             int j = 0;
             for (int i = 0; i < _enemies.Count; i++)
@@ -124,17 +148,36 @@ namespace _DiceTower.Scripts.GameplayScripts
 
                     int difference = diceResponse[j].diceResult - _enemies[i].CurrentEnemyData.diceResults[k];
 
-                    _playerData.gold += difference;
-                    if (_playerData.gold < 0)
+                    if (_roomData.RoomType == RoomType.Boss)
                     {
-                        _playerData.gold = 0;
+                        if (difference < 0)
+                        {
+                            _playerData.health += difference;
+                            if (_playerData.health < 0)
+                            {
+                                _playerData.health = 0;
+                            }
+                        }
+
+                        combatUI.SetCharacterHealth(_playerData.health, _characterMaxHealth);
+                    }
+                    else
+                    {
+                        _playerData.gold += difference;
+                        if (_playerData.gold < 0)
+                        {
+                            _playerData.gold = 0;
+                        }
+
+                        combatUI.SetCharacterGold(_playerData.gold);
                     }
 
-                    combatUI.SetCharacterHealth(_playerData.gold, _playerData.gold);
                     if (difference >= 0)
                     {
                         _enemies[i].CurrentEnemyData.stats.health -= 1 + difference;
                         diceEnemySelectionUI.UpdateEnemyCard(i, _enemies[i].CurrentEnemyData);
+
+                        combatUI.SetBossHealth(GetEnemiesTotalHealth(enemiesList.ToArray()), _enemyMaxHealth);
                         if (_enemies[i].CurrentEnemyData.stats.health <= 0)
                         {
                             KillEnemy(_enemies[i]);
@@ -161,13 +204,13 @@ namespace _DiceTower.Scripts.GameplayScripts
                     Defeated();
                 }
 
-                if (_roomData.RoomType == RoomType.Boss && _playerData.gold < 0)
+                if (_roomData.RoomType == RoomType.Boss && _playerData.health < 0)
                 {
                     Defeated();
                 }
 
                 //SET TO REROLL SHOULD BE CALL AFTER THE PLAYER PURCHASE A REROLL
-                combatUI.SetCharacterHealth(_playerData.gold, _playerData.gold);
+                combatUI.SetCharacterGold(_playerData.gold);
                 SetToReroll();
             }
         }
@@ -215,23 +258,23 @@ namespace _DiceTower.Scripts.GameplayScripts
             }
         }
 
-        private void ThrowEnemyDices(EnemyData[] enemyData)
-        {
-            for (int i = 0; i < enemyData.Length; i++)
-            {
-                if (enemyData[i].dices == null || enemyData[i].dices.Count == 0)
-                {
-                    enemyData[i].dices = new List<DiceEnum>() { DiceEnum.EnemyBasic };
-                }
-
-                enemyData[i].diceResults = new List<int>();
-                for (int j = 0; j < enemyData[i].dices.Count; j++)
-                {
-                    Dice dice = _dataBase.GetDice(enemyData[i].dices[j].ToString());
-                    enemyData[i].diceResults.Add(dice.values[Random.Range(0, dice.values.Length)]);
-                }
-            }
-        }
+        // private void ThrowEnemyDices(EnemyData[] enemyData)
+        // {
+        //     for (int i = 0; i < enemyData.Length; i++)
+        //     {
+        //         if (enemyData[i].dices == null || enemyData[i].dices.Count == 0)
+        //         {
+        //             enemyData[i].dices = new List<DiceEnum>() { DiceEnum.EnemyBasic };
+        //         }
+        //
+        //         enemyData[i].diceResults = new List<int>();
+        //         for (int j = 0; j < enemyData[i].dices.Count; j++)
+        //         {
+        //             Dice dice = _dataBase.GetDice(enemyData[i].dices[j].ToString());
+        //             enemyData[i].diceResults.Add(dice.values[Random.Range(0, dice.values.Length)]);
+        //         }
+        //     }
+        // }
 
         public void SpawnBetEnemies()
         {
@@ -273,6 +316,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         private void OnDiceReceived(CombatResponse response)
         {
             combatUI.ActiveRollDices(false);
+            _roomData = response.roomData;
             _isVictory = response.isVictory;
             RollDices(response.diceResults);
         }

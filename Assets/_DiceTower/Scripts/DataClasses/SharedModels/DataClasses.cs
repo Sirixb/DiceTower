@@ -110,6 +110,7 @@ namespace _DiceTower.Scripts.DataClasses
     public class PlayerData
     {
         public int gold;
+        public int health;
         public CharacterData characterData;
         public List<DiceEnum> equippedDices;
         public List<Equipment> equipments;
@@ -245,6 +246,8 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public class CombatResponse
     {
+        public RoomData roomData;
+        public PlayerData playerData;
         public DiceResponse[] diceResults;
         public bool isVictory;
     }
