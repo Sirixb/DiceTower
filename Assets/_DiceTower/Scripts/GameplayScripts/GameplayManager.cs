@@ -52,8 +52,6 @@ namespace _DiceTower.Scripts.GameplayScripts
 
             betController = ServiceLocator.Instance.GetService<BetController>();
             _dataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
-            betController = ServiceLocator.Instance.GetService<BetController>();
-            _dataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
             _assetManager = ServiceLocator.Instance.GetService<AssetsManager>();
             _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
             
@@ -193,15 +191,17 @@ namespace _DiceTower.Scripts.GameplayScripts
         private IMinigame ConfigureMinigame(RoomType _roomType) {
             var roomMinigame = _currentRoom.GetComponent<IMinigame>();
 
-            if (roomMinigame != null) { 
-                roomMinigame.SetMinigame(_roomType);
-                roomMinigame.SetController(GetMinigameController());
-            }
+            if (roomMinigame != null) roomMinigame.SetController(GetMinigameController());
             else Debug.LogWarning($"<color=red>Couldn't get the {nameof(DiceRoomController)} the current room ({_currentRoom.name})</color>");
             
             return roomMinigame;
 
-            MinigameController GetMinigameController() { 
+            MinigameController GetMinigameController() {
+                if (roomMinigame is null or { MinigameData: null or { minigameEnumName: null } }) { 
+                    Debug.LogWarning($"<color=red>The minigameController, MinigameData or the mingameType are null</color>");
+                    return null;
+                }
+
                 var searchedMinigameController = GetComponentsInChildren<MinigameController>()
                     ?.FirstOrDefault(x => x.MinigameType.ToString() == roomMinigame.MinigameData.minigameEnumName);
 

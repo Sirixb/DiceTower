@@ -5,9 +5,11 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public class EnterRoomResponse
     {
+        public Response response;
         public RoomData roomData;
         public int floor;
         public int roomIndex;
+        public bool isAbleToEnter;
     }
 
     [Serializable]
@@ -28,9 +30,8 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public class NPCResponse
     {
-        public ResponseState responseState;
+        public Response response;
         public int coinsObtained;
-        public string message;
     }
 
     [Serializable]
@@ -41,6 +42,11 @@ namespace _DiceTower.Scripts.DataClasses
         public int coinsObtained;
         public int step;
         public TrapFloor Floor;
+        public string message;
+    }
+
+    [Serializable] public class Response{
+        public ResponseState responseState;
         public string message;
     }
 

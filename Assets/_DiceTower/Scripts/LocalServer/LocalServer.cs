@@ -60,17 +60,12 @@ namespace _DiceTower.Scripts.LocalServer
         {
             int roomIndex = (int)functionParameter["roomIndex"];
 
-            _playerTowerProgress.TowerProgress[_playerTowerProgress.CurrentFloor].SelectedRoom = roomIndex;
+            EnterRoomResponse enterRoomResponse = null;
+            (enterRoomResponse, _playerTowerProgress) = ServerUtilities.EnterRoomUtility(
+                _playerTowerProgress, 
+                _dataBaseManager.MinigameDatabase, roomIndex);
 
-
-            EnterRoomResponse response = new EnterRoomResponse();
-            response.roomData = _playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor]
-                .RoomData[roomIndex];
-            // response.roomData = _dataBaseManager.GetMainRoadTower(_playerTowerProgress.TowerId)
-            //     .floors[_playerTowerProgress.CurrentFloor].RoomData[roomIndex];
-            response.floor = _playerTowerProgress.CurrentFloor;
-            response.roomIndex = roomIndex;
-            return (T)(object)response;
+            return (T)(object)enterRoomResponse;
         }
 
         public T CompleteRoom<T>(Dictionary<string, object> functionParameter)
@@ -131,6 +126,9 @@ namespace _DiceTower.Scripts.LocalServer
         {
             return JsonConvert.SerializeObject(_dataBaseManager.GetAllDices());
         }
+        
+        /// <summary> Load locally the minigameDB and serialize it </summary>
+        public string LoadMinigameDB() => JsonConvert.SerializeObject(_dataBaseManager.MinigameDatabase);
 
         #endregion
 

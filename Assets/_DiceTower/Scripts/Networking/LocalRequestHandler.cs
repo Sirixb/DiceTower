@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.Testing;
 using Newtonsoft.Json;
 using PlayFab;
@@ -60,6 +61,9 @@ namespace _DiceTower.Scripts.Networking
             {
                 dictionary.Add("DiceDB", _localServer.LoadDiceDB());
             }
+            
+            if (keys.Contains(MinigameDatabase.DATABASE_ID))
+                dictionary.Add(MinigameDatabase.DATABASE_ID, _localServer.LoadMinigameDB());
 
             onTitleReceived?.Invoke(dictionary);
         }

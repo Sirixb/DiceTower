@@ -1,31 +1,39 @@
 using _DiceTower.Scripts.DataClasses.DataScriptables;
 using _DiceTower.Scripts.DataClasses.SharedModels;
-using PixelCrushers;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Timba.Patterns;
 using UnityEditor;
 using UnityEngine;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 
 namespace _DiceTower.Scripts.DataClasses {
     public class DataBaseManager : SingletonMonoBehaviour<DataBaseManager>, IService
     {
         [SerializeField] private DiceDB diceDB;
         [SerializeField] private TowersData towers;
-        [SerializeField] private MinigameScriptable minigameScriptable;
+        public MinigameDatabase MinigameDatabase { get; private set; }
 
         private bool _isDataLoaded = false;
 
+        #region Testing Only
+#if UNITY_EDITOR
         //THIS IS ONLY FOR TESTING BUT IT SHOULD BE REMOVED, OR MAKE IT UNITY EDITOR ONLY, THIS DATA SHOULDN'T BE INSIDE THE GAME
         [SerializeField] private TowerContainer towerContainer;
+        [SerializeField] private MinigameLocalTitleData minigameLocalTitleData;
 
+        public override void Awake() {
+            base.Awake();
+            MinigameDatabase = (MinigameDatabase)minigameLocalTitleData.MinigameDatabase.Clone();
+        }
+#endif
+#endregion
 
         public void OnDataLoaded(Dictionary<string, string> result)
         {
             towers = JsonUtility.FromJson<TowersData>(result["TowersData"]);
             diceDB = JsonUtility.FromJson<DiceDB>(result["DiceDB"]);
+            MinigameDatabase = JsonUtility.FromJson<MinigameDatabase>(result[MinigameDatabase.DATABASE_ID]);
             _isDataLoaded = true;
         }
 
@@ -54,27 +62,6 @@ namespace _DiceTower.Scripts.DataClasses {
         {
             return diceDB.dices.FirstOrDefault((x) => x.id == id);
         }
-
-        #region Mingames
-        /// <summary> Get a random minigame according its minigame room type. This make a shuffle funcion maked by PixelCrushers</summary>
-        public MinigameData GetRandomMinigameData(RoomType _minigameRoomType) { 
-            var minigameRoom = minigameScriptable.GetMinigameRoom(_minigameRoomType);
-            if (minigameRoom != null) {
-                var minigames = new List<MinigameType>(minigameRoom.minigamesTypes);
-                minigames.Shuffle();
-                return minigameScriptable.GetMinigameData(_minigameRoomType, minigames[0]);
-            } 
-            else {
-                Debug.LogWarning($"<color=red>Couldn't get any minigame of {nameof(RoomType)} in this {nameof(DataBaseManager)} </color>");
-                return null;
-            }
-        }
-
-        /// <summary> Intermediate to get a minigame data </summary>
-        public MinigameData GetMinigameData(RoomType _minigameSegmentType, MinigameType _minigameType) =>
-            minigameScriptable?.GetMinigameData(_minigameSegmentType, _minigameType);
-        #endregion
-
 
 #if UNITY_EDITOR
 
@@ -133,8 +120,8 @@ namespace _DiceTower.Scripts.DataClasses {
             string enumStr = "namespace _DiceTower.Scripts.DataClasses.SharedModels \n" + "{\n";
             enumStr += "    public enum " + $"{MinigameEnumName}" + "\n" +
                        "    {\n        None = 0,\n";
-            for (int i = 0; i < minigameScriptable.MinigameDatabase.minigameDatas.Length; i++) {
-                enumStr += $"        {minigameScriptable.MinigameDatabase.minigameDatas[i].minigameEnumName} {(i < minigameScriptable.MinigameDatabase.minigameDatas.Length ? ",\n" : "")}";
+            for (int i = 0; i < MinigameDatabase.minigameDatas.Length; i++) {
+                enumStr += $"        {MinigameDatabase.minigameDatas[i].minigameEnumName} {(i < MinigameDatabase.minigameDatas.Length ? ",\n" : "")}";
             }
 
             enumStr += "    }\n";
