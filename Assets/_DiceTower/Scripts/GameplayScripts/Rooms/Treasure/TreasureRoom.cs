@@ -79,16 +79,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms
         {
             throw new System.NotImplementedException();
         }
-
-        public override void Calculate(List<int> ints)
-        {
-            throw new System.NotImplementedException();
-        }
-
-        public override int GetEnemiesAmount()
-        {
-            throw new System.NotImplementedException();
-        }
+        
 
         public void OnSpinEnd()
         {

@@ -56,7 +56,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             _dataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
             _assetManager = ServiceLocator.Instance.GetService<AssetsManager>();
             _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
-            
+
             mapManager.InitializeMap(TowerPersistentData.GetTowerMap());
             playerData = TowerPersistentData.GetPlayerData();
             mapManager.OnLevelSelected += InitializeRoom;
@@ -65,12 +65,12 @@ namespace _DiceTower.Scripts.GameplayScripts
             {
                 _characterController = Instantiate(_assetManager.LoadPrefab<CharacterController>("Character1"));
             }
-
         }
 
 #if UNITY_EDITOR
         [SerializeField] private WeaponSelectionUI weaponSelectionUI;
         [SerializeField] private string towerID = "TowerMap1";
+
         private void CreateDummyTower()
         {
             Dictionary<string, object> data = new Dictionary<string, object>();
@@ -78,11 +78,13 @@ namespace _DiceTower.Scripts.GameplayScripts
             _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
             _requestHandler.SendRequest<PlayerTowerProgress>("SelectTower", data, StartCallback);
         }
+
         private void StartCallback(PlayerTowerProgress obj)
         {
             TowerPersistentData.SetTowerMap(obj);
             Start();
         }
+
         public void Update()
         {
             if (Input.GetKeyDown(KeyCode.Q))
@@ -147,16 +149,22 @@ namespace _DiceTower.Scripts.GameplayScripts
             combatUI.ActiveRollDices(false);
         }
 
-        private DiceRoomController GetRoom(RoomType roomType) {
-            if (rooms == null) {
+        private DiceRoomController GetRoom(RoomType roomType)
+        {
+            if (rooms == null)
+            {
                 rooms = new Dictionary<RoomType, DiceRoomController>();
             }
 
-            if (rooms.ContainsKey(roomType)) {
+            if (rooms.ContainsKey(roomType))
+            {
                 return rooms[roomType];
-            } else {
+            }
+            else
+            {
                 DiceRoomController room = null;
-                switch (roomType) {
+                switch (roomType)
+                {
                     case RoomType.Combat:
                         room = GetComponentInChildren<CombatRoom>();
                         break;
@@ -177,9 +185,12 @@ namespace _DiceTower.Scripts.GameplayScripts
                         break;
                 }
 
-                if (room != null) {
+                if (room != null)
+                {
                     rooms.Add(roomType, room);
-                } else {
+                }
+                else
+                {
                     Debug.LogError("ROOM TYPE NOT FOUND IN ROOMS");
                 }
 
@@ -190,27 +201,34 @@ namespace _DiceTower.Scripts.GameplayScripts
         /// <summary> Get and configure the room with a minigame selected randomly </summary>
         /// <param name="_roomType"></param>
         /// <returns>The IMinigame component attached to this room </returns>
-        private IMinigame ConfigureMinigame(RoomType _roomType) {
+        private IMinigame ConfigureMinigame(RoomType _roomType)
+        {
             var roomMinigame = _currentRoom.GetComponent<IMinigame>();
 
-            if (roomMinigame != null) { 
+            if (roomMinigame != null)
+            {
                 roomMinigame.SetMinigame(_roomType);
                 roomMinigame.SetController(GetMinigameController());
             }
-            else Debug.LogWarning($"<color=red>Couldn't get the {nameof(DiceRoomController)} the current room ({_currentRoom.name})</color>");
-            
+            else
+                Debug.LogWarning(
+                    $"<color=red>Couldn't get the {nameof(DiceRoomController)} the current room ({_currentRoom.name})</color>");
+
             return roomMinigame;
 
-            MinigameController GetMinigameController() { 
+            MinigameController GetMinigameController()
+            {
                 var searchedMinigameController = GetComponentsInChildren<MinigameController>()
                     ?.FirstOrDefault(x => x.MinigameType.ToString() == roomMinigame.MinigameData.minigameEnumName);
 
                 if (searchedMinigameController == null)
-                    Debug.LogWarning($"<color=red>Couldn't get the MinigameController with type {roomMinigame.MinigameData.minigameEnumName} inside {name}</color>");
+                    Debug.LogWarning(
+                        $"<color=red>Couldn't get the MinigameController with type {roomMinigame.MinigameData.minigameEnumName} inside {name}</color>");
 
                 return searchedMinigameController;
             }
         }
+
         private void SetRoomBindings()
         {
             RemoveRoomBindings();
@@ -238,13 +256,6 @@ namespace _DiceTower.Scripts.GameplayScripts
         public bool IsReady()
         {
             return true;
-        }
-
-
-        //TODO CHECK IF WE HAVE TO ROLL INDIVIDUAL OR ALL DICES AND THIS IS SERVER SIDE
-        public void Battle()
-        {
-            _currentRoom.Calculate(diceRoller.GetDicesValues());
         }
 
         private void OnRoomBeated(int roomBeated, int nextFloor)

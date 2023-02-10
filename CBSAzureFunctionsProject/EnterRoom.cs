@@ -46,7 +46,7 @@ public static class EnterRoom
         
         //TODO VALIDATE THAT THE PLAYER HAS ENOUGH MONEY TO ENTER THE ROOM
         //this is the cost to enter the room
-        playerTower.PlayerData.gold -= playerTower.TowerMap.floors[playerTower.CurrentFloor].RoomData[roomIndex].cost;
+        playerTower.PlayerData.gold -= playerTower.TowerMap.floors[playerTower.CurrentFloor].RoomData[roomIndex].betCost;
 
 //TODO VALIDATE THAT THE TOWER HAS THAT AMOUNT OF ROOMS
         var updatedData =

@@ -22,7 +22,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         [SerializeField] private ParticleSystem particleSystem;
         private readonly WaitForSeconds _waitForSeconds = new WaitForSeconds(1);
         [SerializeField] private DiceEnemySelectionUI diceEnemySelectionUI;
-        private List<int> _currentDiceValues;
+        private List<DiceResponse> _diceResponses;
         private bool _isVictory = false;
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
@@ -47,12 +47,13 @@ namespace _DiceTower.Scripts.GameplayScripts
             ThrowEnemyDices(roomData.CombatData.BetEnemies);
 
             combatUI.SetCharacterHealth(_playerData.gold, _playerData.gold);
-            _currentDiceValues = new List<int>();
+            _diceResponses = new List<DiceResponse>();
             diceEnemySelectionUI.Set(_roomData.CombatData.Enemies,
                 Array.Empty<int>()); //, _playerData.characterData.stats.intuition);
             diceEnemySelectionUI.OnCardOderChanged -= ChangeDiceOrder;
             diceEnemySelectionUI.OnCardOderChanged += ChangeDiceOrder;
             SpawnEnemies();
+            _isVictory = false;
             combatUI.OnRollDiceButton -= AskServerDices;
             combatUI.OnRollDiceButton += AskServerDices;
             // Some time to see the combar room
@@ -84,18 +85,18 @@ namespace _DiceTower.Scripts.GameplayScripts
             }
         }
 
-        public override void Calculate(List<int> ints)
+        public void Calculate()
         {
-            if (ints.Count <= 0) return;
+            if (_diceResponses.Count <= 0) return;
             diceEnemySelectionUI.ShowEnemyValues(true);
 //TODO CALCULATE MUST BE RAN BY SERVER
-            StartCoroutine(CalculateAndKillEnemies(_currentDiceValues));
+            StartCoroutine(CalculateAndKillEnemies(_diceResponses));
         }
 
 
         //THIS SHOULD BE SERVER SIDE HERE WE ONLY SHOW THE RESULTS
 
-        private IEnumerator CalculateAndKillEnemies(List<int> diceValues)
+        private IEnumerator CalculateAndKillEnemies(List<DiceResponse> diceResponse)
         {
             //TODO THIS IS SERVER SIDE
             //int gold = _playerData.gold;
@@ -111,18 +112,17 @@ namespace _DiceTower.Scripts.GameplayScripts
 
                 for (int k = 0; k < diceAmount; k++)
                 {
-                    //CRITICS SERVER SIDE
-                    if (false) //(_playerData.characterData.stats.luck > Random.Range(0, 100))
+                    if (diceResponse[j].isCritic)
                     {
-                        diceValues[j] *= 2;
-                        diceEnemySelectionUI.AnimateDiceCard(j, diceValues[j], true);
+                        diceResponse[j].diceResult *= 2;
+                        diceEnemySelectionUI.AnimateDiceCard(j, diceResponse[j].diceResult, true);
                     }
                     else
                     {
-                        diceEnemySelectionUI.AnimateDiceCard(j, diceValues[j], false);
+                        diceEnemySelectionUI.AnimateDiceCard(j, diceResponse[j].diceResult, false);
                     }
 
-                    int difference = diceValues[j] - _enemies[i].CurrentEnemyData.diceResults[k];
+                    int difference = diceResponse[j].diceResult - _enemies[i].CurrentEnemyData.diceResults[k];
 
                     _playerData.gold += difference;
                     if (_playerData.gold < 0)
@@ -156,7 +156,16 @@ namespace _DiceTower.Scripts.GameplayScripts
             }
             else
             {
-                Defeated();
+                if (_roomData.RoomType == RoomType.Combat)
+                {
+                    Defeated();
+                }
+
+                if (_roomData.RoomType == RoomType.Boss && _playerData.gold < 0)
+                {
+                    Defeated();
+                }
+
                 //SET TO REROLL SHOULD BE CALL AFTER THE PLAYER PURCHASE A REROLL
                 combatUI.SetCharacterHealth(_playerData.gold, _playerData.gold);
                 SetToReroll();
@@ -166,8 +175,8 @@ namespace _DiceTower.Scripts.GameplayScripts
         public void SetToReroll()
         {
             diceRoller.ReleaseDices();
-            _currentDiceValues = new List<int>();
-            diceEnemySelectionUI.ShowDices(_currentDiceValues.ToArray());
+            List<DiceResponse> diceResponses = new List<DiceResponse>();
+            diceEnemySelectionUI.ShowDices(Array.Empty<int>());
             List<EnemyData> enemyData = new List<EnemyData>();
             for (int i = 0; i < _enemies.Count; i++)
             {
@@ -239,7 +248,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                 }
         }
 
-        public override int GetEnemiesAmount()
+        public int GetEnemiesAmount()
         {
             return _enemies.Count;
         }
@@ -263,16 +272,23 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         private void OnDiceReceived(CombatResponse response)
         {
+            combatUI.ActiveRollDices(false);
             _isVictory = response.isVictory;
-            RollDices(response.diceResults.ToList(), response.faceResults.ToList());
+            RollDices(response.diceResults);
         }
 
-        private void RollDices(List<int> diceResult, List<int> currentDiceFaces)
+        private void RollDices(DiceResponse[] diceResponses)
         {
-            _currentDiceValues = diceResult;
+            _diceResponses = diceResponses.ToList();
+            List<int> currentDiceFaces = new List<int>();
+            for (int i = 0; i < diceResponses.Length; i++)
+            {
+                currentDiceFaces.Add(diceResponses[i].faceResult);
+            }
+
             //THIS FOR IS JUST FOR VISUAL
             List<Dice> dices = new List<Dice>();
-            for (int i = 0; i < currentDiceFaces.Count; i++)
+            for (int i = 0; i < diceResponses.Length; i++)
             {
                 Dice dice = new Dice();
                 if (i < _playerData.equippedDices.Count)
@@ -290,14 +306,21 @@ namespace _DiceTower.Scripts.GameplayScripts
             diceRoller.SetDices(dices, currentDiceFaces);
             diceRoller.Roll();
 
-
-            Invoke(nameof(ShowDiceValue), 2);
-            //Invoke(nameof(Calculate), 4);
+            CancelInvoke(nameof(ShowDiceValue));
+            CancelInvoke(nameof(Calculate));
+            Invoke(nameof(ShowDiceValue), 1);
+            Invoke(nameof(Calculate), 2);
         }
 
         private void ShowDiceValue()
         {
-            ShowDiceValues(_currentDiceValues.ToArray());
+            var currentDiceValues = new List<int>();
+            for (int i = 0; i < _diceResponses.Count; i++)
+            {
+                currentDiceValues.Add(_diceResponses[i].diceResult);
+            }
+
+            ShowDiceValues(currentDiceValues.ToArray());
         }
 
         public void ChangeDiceOrder(int Dice1Index, int Dice2Index)

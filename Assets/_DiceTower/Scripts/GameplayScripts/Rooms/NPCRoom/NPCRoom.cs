@@ -104,12 +104,6 @@ namespace _DiceTower.Scripts.GameplayScripts {
         // UNNECESARY FUNCTION IN SUBCLASS (esto porque acto seguido de aceptar, inicia el combate; pero, en este caso, es un minijuego)
         protected override void AcceptBet(bool isAccepted) => throw new System.NotImplementedException();
 
-        // UNNECESARY FUNCTION IN SUBCLASS (?) (No se que hace pero tiene relación con la batalla)
-        public override void Calculate(List<int> ints) => throw new System.NotImplementedException();
-
-        // UNNECESARY FUNCTION IN SUBCLASS
-        public override int GetEnemiesAmount() => throw new System.NotImplementedException();
-
         #region IMinigame Functions
 
         void IMinigame.SetMinigame(RoomType _minigameRoomType) {

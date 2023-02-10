@@ -28,6 +28,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -36,6 +37,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Goblin
@@ -45,6 +47,7 @@ MonoBehaviour:
               health: -22
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -53,6 +56,7 @@ MonoBehaviour:
               health: -27
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -61,6 +65,7 @@ MonoBehaviour:
               health: -23
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -99,42 +104,71 @@ MonoBehaviour:
             dices: 08000000
             diceResults: 03000000
             stats:
-              health: -4
+              health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
             diceResults: 03000000
             stats:
-              health: -6
+              health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
             diceResults: 03000000
             stats:
-              health: -23
+              health: -33
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
             diceResults: 03000000
             stats:
-              health: -28
+              health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
             diceResults: 03000000
             stats:
-              health: -25
+              health: 0
               speed: 0
               luck: 0
+              isAlive: 1
+        NpcData:
+          npcID: 
+          displayName: 
+          npcMinigamesTypes: 
+          conversationsModels: []
+        Treasure:
+          prizes: []
+        connections: 00000000
+        betCost: 0
+    - amount: 1
+      RoomData:
+      - RoomType: 5
+        CombatData:
+          Enemies:
+          - enemyType: 1
+            enemyID: Orc
+            dices: 090000000900000007000000
+            diceResults: 040000000400000003000000
+            stats:
+              health: 15
+              speed: 0
+              luck: 0
+              isAlive: 1
+          BetEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -203,6 +237,7 @@ MonoBehaviour:
               health: -8
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -211,6 +246,7 @@ MonoBehaviour:
               health: -12
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Goblin
@@ -220,6 +256,7 @@ MonoBehaviour:
               health: -19
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -228,6 +265,7 @@ MonoBehaviour:
               health: -26
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -236,6 +274,7 @@ MonoBehaviour:
               health: -12
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -256,6 +295,7 @@ MonoBehaviour:
               health: -4
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -264,6 +304,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Goblin
@@ -273,6 +314,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -281,6 +323,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -289,6 +332,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -311,6 +355,7 @@ MonoBehaviour:
               health: -5
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -319,6 +364,7 @@ MonoBehaviour:
               health: -5
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Orc
@@ -328,6 +374,7 @@ MonoBehaviour:
               health: -7
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 08000000
@@ -336,6 +383,7 @@ MonoBehaviour:
               health: -4
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 08000000
@@ -344,6 +392,7 @@ MonoBehaviour:
               health: -8
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -364,6 +413,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -372,6 +422,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Goblin
@@ -381,6 +432,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -389,6 +441,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -397,6 +450,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -419,6 +473,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 
@@ -427,6 +482,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Generic
@@ -436,6 +492,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -444,6 +501,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -464,6 +522,7 @@ MonoBehaviour:
               health: -8
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -472,6 +531,7 @@ MonoBehaviour:
               health: -1
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Generic
@@ -481,6 +541,7 @@ MonoBehaviour:
               health: -3
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 08000000
@@ -489,6 +550,7 @@ MonoBehaviour:
               health: -3
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -509,6 +571,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -517,6 +580,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Generic
@@ -526,6 +590,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 08000000
@@ -534,6 +599,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -556,6 +622,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Orc
@@ -565,6 +632,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -573,6 +641,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -581,6 +650,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -603,6 +673,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -611,6 +682,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -619,6 +691,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Orc
@@ -628,6 +701,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -636,6 +710,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -644,6 +719,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -664,6 +740,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -672,6 +749,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -680,6 +758,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Orc
@@ -689,6 +768,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -697,6 +777,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -705,6 +786,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -725,6 +807,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -733,6 +816,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -741,6 +825,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Orc
@@ -750,6 +835,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -758,6 +844,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Orc
             dices: 
@@ -766,6 +853,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -844,6 +932,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Boss
@@ -853,6 +942,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 
@@ -873,6 +963,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Boss
@@ -882,21 +973,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
-        NpcData:
-          npcID: 
-          displayName: 
-          npcMinigamesTypes: 
-          conversationsModels: []
-        Treasure:
-          prizes: []
-        connections: 00000000
-        betCost: 0
-    - amount: 1
-      RoomData:
-      - RoomType: 5
-        CombatData:
-          Enemies: []
-          BetEnemies: []
+              isAlive: 1
         NpcData:
           npcID: 
           displayName: 

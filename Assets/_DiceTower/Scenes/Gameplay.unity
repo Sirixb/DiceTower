@@ -27287,6 +27287,7 @@ MonoBehaviour:
         health: 4
         speed: 0
         luck: 1
+        isAlive: 1
     equippedDices: 
     equipments: []
   weaponSelectionUI: {fileID: 182632339}
@@ -27493,10 +27494,10 @@ MonoBehaviour:
       Event:
         m_PersistentCalls:
           m_Calls:
-          - m_Target: {fileID: 1105560590}
-            m_TargetAssemblyTypeName: _DiceTower.Scripts.GameplayScripts.RoomManager,
+          - m_Target: {fileID: 1353319758}
+            m_TargetAssemblyTypeName: _DiceTower.Scripts.GameplayScripts.CombatRoom,
               _DiceTower.Scripts.GameplayScripts
-            m_MethodName: Battle
+            m_MethodName: Calculate
             m_Mode: 1
             m_Arguments:
               m_ObjectArgument: {fileID: 0}

@@ -186,7 +186,7 @@ namespace _DiceTower.Scripts.DataClasses
 
         public string displayName;
         public MinigameType[] npcMinigamesTypes;
-        
+
         /// <summary> The title of the conversation. Tihs is used like an id to search in DialogueDatabase </summary>
         public ConversationModel[] conversationsModels;
 
@@ -240,9 +240,16 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public class CombatResponse
     {
-        public int[] diceResults;
-        public int[] faceResults;
+        public DiceResponse[] diceResults;
         public bool isVictory;
+    }
+
+    [Serializable]
+    public class DiceResponse
+    {
+        public int diceResult;
+        public int faceResult;
+        public bool isCritic;
     }
 
     [Serializable]
@@ -252,6 +259,7 @@ namespace _DiceTower.Scripts.DataClasses
         public int speed;
 
         public int luck;
+        public bool isAlive = true;
 
         // public int damage;
         // public int intuition;
@@ -277,31 +285,41 @@ namespace _DiceTower.Scripts.DataClasses
     }
 
     /// <summary> Class that contains all info about the minigames of DiceTower </summary>
-    [Serializable] public class MinigameDatabase : ICloneable{
+    [Serializable]
+    public class MinigameDatabase : ICloneable
+    {
         public MinigameData[] minigameDatas;
         public MinigameRoom[] minigameRooms;
 
-        public object Clone() {
+        public object Clone()
+        {
             return MemberwiseClone();
         }
 
         /// <summary> Contains the basic and the specific data information about one minigame </summary>
-        [Serializable] public class MinigameData {
+        [Serializable]
+        public class MinigameData
+        {
             public string minigameEnumName;
             public string minigameName;
 
             public RockPaperScissorModel rockPaperScissorModel;
 
             #region Minigames Models
+
             [Serializable]
-            public class RockPaperScissorModel {
+            public class RockPaperScissorModel
+            {
                 public float duration;
             }
+
             #endregion Minigames Models
         }
 
         /// <summary> Information of all the minigameType that could be in the room </summary>
-        [Serializable] public class MinigameRoom {
+        [Serializable]
+        public class MinigameRoom
+        {
             public RoomType minigameRoomType;
             public MinigameType[] minigamesTypes;
         }

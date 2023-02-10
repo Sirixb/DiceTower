@@ -77,16 +77,6 @@ namespace _DiceTower.Scripts.GameplayScripts
             throw new System.NotImplementedException();
         }
 
-        public override void Calculate(List<int> ints)
-        {
-            throw new System.NotImplementedException();
-        }
-
-        public override int GetEnemiesAmount()
-        {
-            throw new System.NotImplementedException();
-        }
-
         [Serializable]
         public class TrapLevelPosition
         {

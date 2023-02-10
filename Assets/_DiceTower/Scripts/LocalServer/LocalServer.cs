@@ -31,8 +31,8 @@ namespace _DiceTower.Scripts.LocalServer
         public T SelectTower<T>(Dictionary<string, object> functionParameter)
         {
             string towerName = (string)functionParameter["towerName"];
-            TowerMap towerMap = _dataBaseManager.GetMainRoadTower(towerName);
-
+            string towerMapJson=JsonConvert.SerializeObject(_dataBaseManager.GetMainRoadTower(towerName));
+            TowerMap towerMap = JsonConvert.DeserializeObject<TowerMap>(towerMapJson);
             _playerTowerProgress = ServerUtilities.CreatePlayerProgress(towerMap);
 
 

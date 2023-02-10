@@ -85,10 +85,6 @@ namespace _DiceTower.Scripts.GameplayScripts
             OnDefeated?.Invoke();
         }
 
-        //THIS IS MADE BY SERVER
-        public abstract void Calculate(List<int> ints);
-        public abstract int GetEnemiesAmount();
-
         public virtual void ShowDiceValues(int[] toArray)
         {
         }
