@@ -120,8 +120,8 @@ namespace _DiceTower.Scripts.DataClasses {
             string enumStr = "namespace _DiceTower.Scripts.DataClasses.SharedModels \n" + "{\n";
             enumStr += "    public enum " + $"{MinigameEnumName}" + "\n" +
                        "    {\n        None = 0,\n";
-            for (int i = 0; i < MinigameDatabase.minigameDatas.Length; i++) {
-                enumStr += $"        {MinigameDatabase.minigameDatas[i].minigameEnumName} {(i < MinigameDatabase.minigameDatas.Length ? ",\n" : "")}";
+            for (int i = 0; i < minigameLocalTitleData.MinigameDatabase.minigameDatas.Length; i++) {
+                enumStr += $"        {minigameLocalTitleData.MinigameDatabase.minigameDatas[i].minigameEnumName} {(i < minigameLocalTitleData.MinigameDatabase.minigameDatas.Length ? ",\n" : "")}";
             }
 
             enumStr += "    }\n";
