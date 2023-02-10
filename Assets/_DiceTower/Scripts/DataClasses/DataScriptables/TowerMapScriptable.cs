@@ -45,7 +45,7 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
         public void GenerateJson()
         {
             towerMap.id = name;
-            string json = JsonUtility.ToJson(towerMap);
+            string json = JsonUtility.ToJson(towerMap, true);
 
 
             string path = $"{Application.dataPath}/_DiceTower/Jsons/{name}.txt";

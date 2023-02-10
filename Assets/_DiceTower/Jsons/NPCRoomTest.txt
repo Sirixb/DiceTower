@@ -1,0 +1,130 @@
+{
+    "id": "NPCRoomTest",
+    "floors": [
+        {
+            "amount": 1,
+            "RoomData": [
+                {
+                    "RoomType": 1,
+                    "CombatData": {
+                        "Enemies": [
+                            {
+                                "enemyType": 0,
+                                "enemyID": "Goblin",
+                                "dices": [
+                                    8
+                                ],
+                                "diceResults": [
+                                    3
+                                ],
+                                "stats": {
+                                    "health": 0,
+                                    "speed": 0,
+                                    "luck": 0
+                                }
+                            },
+                            {
+                                "enemyType": 0,
+                                "enemyID": "Goblin",
+                                "dices": [
+                                    8
+                                ],
+                                "diceResults": [
+                                    3
+                                ],
+                                "stats": {
+                                    "health": 0,
+                                    "speed": 0,
+                                    "luck": 0
+                                }
+                            }
+                        ],
+                        "BetEnemies": [
+                            {
+                                "enemyType": 0,
+                                "enemyID": "Goblin",
+                                "dices": [
+                                    8
+                                ],
+                                "diceResults": [
+                                    3
+                                ],
+                                "stats": {
+                                    "health": -22,
+                                    "speed": 0,
+                                    "luck": 0
+                                }
+                            },
+                            {
+                                "enemyType": 0,
+                                "enemyID": "Goblin",
+                                "dices": [
+                                    8
+                                ],
+                                "diceResults": [
+                                    3
+                                ],
+                                "stats": {
+                                    "health": -27,
+                                    "speed": 0,
+                                    "luck": 0
+                                }
+                            },
+                            {
+                                "enemyType": 0,
+                                "enemyID": "Goblin",
+                                "dices": [
+                                    8
+                                ],
+                                "diceResults": [
+                                    3
+                                ],
+                                "stats": {
+                                    "health": -23,
+                                    "speed": 0,
+                                    "luck": 0
+                                }
+                            }
+                        ]
+                    },
+                    "NpcData": {
+                        "npcID": "AssassinNPC",
+                        "displayName": "Assassin",
+                        "npcMinigamesTypes": [
+                            1
+                        ],
+                        "conversationsModels": [
+                            {
+                                "title": "Assassin Conversation",
+                                "hurtNPCRewardModel": {
+                                    "minCoins": 2,
+                                    "maxCoins": 3
+                                },
+                                "helpPlayerRewardModel": {
+                                    "coinsToGet": 2,
+                                    "itemID": "",
+                                    "itemQuantity": 0
+                                }
+                            }
+                        ]
+                    },
+                    "TrapData": {},
+                    "Treasure": {
+                        "prizes": []
+                    },
+                    "MinigameData": {
+                        "minigameEnumName": "",
+                        "minigameName": "",
+                        "rockPaperScissorModel": {
+                            "duration": 0.0
+                        }
+                    },
+                    "connections": [
+                        0
+                    ],
+                    "betCost": 0
+                }
+            ]
+        }
+    ]
+}

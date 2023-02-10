@@ -6,16 +6,11 @@ using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 namespace _DiceTower.Scripts.GameplayScripts {
     /// <summary> Class used by the RoomController. </summary>
     public interface IMinigame {
-        DataBaseManager DataBaseManager { get; set; }
-
-        /// <summary> Data of the minigame used by the controller to set the necessaries to play </summary>
-        MinigameData MinigameData { get; set; }
+        /// <summary> CONFIGURE IN ROOM CONTROLLER: Data of the minigame used by the controller to set the necessaries to play </summary>
+        MinigameData MinigameData { get; }
 
         /// <summary> Controller used to play the minigame according controller rules and parameters </summary>
         MinigameController MinigameController { get; set; }
-
-        public void SetMinigame(RoomType _minigameSegmentType) =>
-            MinigameData = DataBaseManager.GetRandomMinigameData(_minigameSegmentType);
 
         public void SetController(MinigameController _minigameController) {
             MinigameController = _minigameController;
@@ -25,7 +20,7 @@ namespace _DiceTower.Scripts.GameplayScripts {
             else
                 Debug.LogWarning($"<color=red>Couldn't set minigame to controller because the minigameData is null</color>");
 
-            MinigameController.OnFinishMinigame += FinishMinigame;
+            if (MinigameController != null) MinigameController.OnFinishMinigame += FinishMinigame;
         }
 
         /// <summary> Funcion used to start the minigame </summary>
@@ -33,7 +28,7 @@ namespace _DiceTower.Scripts.GameplayScripts {
 
         /// <summary> Finish the minigame and invoke a function according the result </summary>
         void FinishMinigame(MinigameResult _minigameResult) {
-            MinigameController.OnFinishMinigame -= FinishMinigame;
+            if (MinigameController != null) MinigameController.OnFinishMinigame -= FinishMinigame;
             GoToNextRoom();
         }
 

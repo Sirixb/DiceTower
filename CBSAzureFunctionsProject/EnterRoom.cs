@@ -26,47 +26,28 @@ public static class EnterRoom
     {
         log.LogInformation("C# HTTP trigger function processed a request.");
 
-        var context =
-            JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
+        var context = JsonConvert.DeserializeObject<FunctionExecutionContext<dynamic>>(await req.ReadAsStringAsync());
         var args = context.FunctionArgument;
         var playfabID = context.CallerEntityProfile.Lineage.MasterPlayerAccountId;
+
         //Get RequestBody
         string requestBody = await new StreamReader(req.Body).ReadToEndAsync();
         dynamic data = JsonConvert.DeserializeObject(requestBody);
+        var dataResult = await PlayfabMethods.GetPlayerData<GetUserDataResult>(playfabID, PlayfabMethods.PlayerTowerProgress);
+
+        PlayerTowerProgress playerTower = JsonConvert.DeserializeObject<PlayerTowerProgress>(
+            dataResult.Data[PlayfabMethods.PlayerTowerProgress].Value);
+
         //Get from post
         int roomIndex = data.FunctionArgument.Keys["roomIndex"];
+        var minigameDBSerialized = await PlayfabMethods.GetTitleData(new List<string>(){ "MinigameDB" });
 
-        var dataResult =
-            await PlayfabMethods.GetPlayerData<GetUserDataResult>(playfabID, PlayfabMethods.PlayerTowerProgress);
-        PlayerTowerProgress playerTower =
-            JsonConvert.DeserializeObject<PlayerTowerProgress>(
-                dataResult.Data[PlayfabMethods.PlayerTowerProgress].Value);
-
-        playerTower.TowerProgress[playerTower.CurrentFloor].SelectedRoom = roomIndex;
+        var minigameDB = JsonConvert.DeserializeObject<MinigameDatabase>(minigameDBSerialized["MinigameDB"]);
+        (EnterRoomResponse enterRoomResponse, playerTower) = ServerUtilities.EnterRoomUtility(playerTower, minigameDB, roomIndex);
         
-        //TODO VALIDATE THAT THE PLAYER HAS ENOUGH MONEY TO ENTER THE ROOM
-        //this is the cost to enter the room
-        playerTower.PlayerData.gold -= playerTower.TowerMap.floors[playerTower.CurrentFloor].RoomData[roomIndex].cost;
+        var updatedData = await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.PlayerTowerProgress, playerTower);
 
-//TODO VALIDATE THAT THE TOWER HAS THAT AMOUNT OF ROOMS
-        var updatedData =
-            await PlayfabMethods.SavePlayerData(playfabID, PlayfabMethods.PlayerTowerProgress, playerTower);
-
-
-        // var roomDataStr =
-        //     await PlayfabMethods.GetInternalTitleData(new List<string>() { playerTower.TowerId });
-        // TowerMap map =
-        //     JsonConvert.DeserializeObject<TowerMap>(roomDataStr[playerTower.TowerId]);
-
-        RoomData roomData = playerTower.TowerMap.floors[playerTower.CurrentFloor]
-            .RoomData[playerTower.TowerProgress[playerTower.CurrentFloor].SelectedRoom];
-
-        EnterRoomResponse response = new EnterRoomResponse();
-        response.roomData = roomData;
-        response.floor = playerTower.CurrentFloor;
-        response.roomIndex = roomIndex;
-
-        string responseStr = JsonConvert.SerializeObject(response);
+        string responseStr = JsonConvert.SerializeObject(enterRoomResponse);
         return responseStr != null
             ? (ActionResult)new OkObjectResult(responseStr)
             : new BadRequestObjectResult("Something wrong");

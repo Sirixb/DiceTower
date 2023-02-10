@@ -1,11 +1,9 @@
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
-using PixelCrushers;
 using PixelCrushers.DialogueSystem;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using Timba.Patterns;
 using UnityEngine;
 using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 using Random = UnityEngine.Random;
@@ -20,13 +18,12 @@ namespace _DiceTower.Scripts.GameplayScripts {
         [SerializeField] private NPCUI npcUI;
         private NPCController m_npcInstance;
 
-        public DataBaseManager DataBaseManager { get; set; }
-        public MinigameData MinigameData { get; set; }
+        public MinigameData MinigameData => _roomData.MinigameData;
         public MinigameController MinigameController { get; set; }
+
 
         protected override void Awake() {
             base.Awake();
-            DataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
 
             // Register the function to be used by the Conversation like a event (referenced into a asset not gameObject)
             Lua.RegisterFunction(
@@ -69,7 +66,7 @@ namespace _DiceTower.Scripts.GameplayScripts {
                         "NpcRequest",
                         new Dictionary<string, object>() { ["NPCDecision"] = npcDecision },
                         _npcResponse => {
-                            if (_npcResponse.responseState == ResponseState.Success) {
+                            if (_npcResponse.response.responseState == ResponseState.Success) {
                                 // Add and alert when receive something
                                 DialogueManager.ShowAlert(npcDecision switch {
                                     // HelpNPC TODO: make switch or some type of selection when use items
@@ -87,7 +84,7 @@ namespace _DiceTower.Scripts.GameplayScripts {
                                         NPCDecision.ChallengeNPC => ChallengeNPC,
                                         _ => null
                                     };
-                            } else Debug.LogWarning(_npcResponse.message);
+                            } else Debug.LogWarning(_npcResponse.response.message);
 
                             #region OnTakeDecision - Internal
                             void ChallengeNPC() {
@@ -101,6 +98,13 @@ namespace _DiceTower.Scripts.GameplayScripts {
 
         }
 
+        public void StartMinigame() {
+            MinigameController?.OpenView();
+            SetBet();
+        }
+
+        public void GoToNextRoom() => Victory();
+
         // UNNECESARY FUNCTION IN SUBCLASS (esto porque acto seguido de aceptar, inicia el combate; pero, en este caso, es un minijuego)
         protected override void AcceptBet(bool isAccepted) => throw new System.NotImplementedException();
 
@@ -110,45 +114,6 @@ namespace _DiceTower.Scripts.GameplayScripts {
         // UNNECESARY FUNCTION IN SUBCLASS
         public override int GetEnemiesAmount() => throw new System.NotImplementedException();
 
-        #region IMinigame Functions
-
-        void IMinigame.SetMinigame(RoomType _minigameRoomType) {
-            // Check if npc have minigames attached. Else, use minigames of the room
-            if (_roomData is null or { NpcData: null or { npcMinigamesTypes: null } }) {
-                MinigameData = DataBaseManager.GetRandomMinigameData(_minigameRoomType);
-                Debug.LogWarning(
-                    "<color=red>The RoomData, NPCData or NPCMinigameTypes array is null\n" +
-                    $"Setting a random value form database according the room type {_minigameRoomType} </color>");
-                
-                return;
-            }
-
-            // Set a random value in queue to try for each Minigame linked in the NPC
-            var randomRoomMinigamesTypes = new List<MinigameType>(_roomData.NpcData.npcMinigamesTypes);
-            randomRoomMinigamesTypes.Shuffle();
-            var minigameTypesQueue = new Queue<MinigameType>(randomRoomMinigamesTypes);
-
-            MinigameData searchedMinigame = null;
-            for (int i = 0; i < minigameTypesQueue.Count; ) {
-                var minigameType = minigameTypesQueue.Dequeue();
-                searchedMinigame = DataBaseManager.GetMinigameData(_minigameRoomType, minigameType);
-
-                if (searchedMinigame != null) break;
-            }
-
-            // Try to assign the searched NPCMinigame to Data; but, if its value is null, get a random minigame by the room
-            MinigameData = searchedMinigame != null ? 
-                searchedMinigame : 
-                DataBaseManager.GetRandomMinigameData(_minigameRoomType);
-        }
-
-        public void StartMinigame() { 
-            MinigameController.OpenView();
-            SetBet();
-        }
-
-        public void GoToNextRoom() => Victory();
-
-        #endregion IMinigame Functions
+       
     }
 }
