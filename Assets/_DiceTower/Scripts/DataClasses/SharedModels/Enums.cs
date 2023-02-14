@@ -10,6 +10,20 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
         Boss
     }
 
+    public enum ItemType { 
+        None = 0,
+        Weapon = 1,
+        Armor = 2,
+        Gloves = 3,
+        Helmet = 4
+    }
+
+    public enum RewardType { 
+        None = 0,
+        Currency = 1,
+        Item = 10
+    }
+
     public enum NPCType
     {
         Princess,
@@ -34,12 +48,17 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
     }
 
     #region Minigame
-    public enum MinigameResult { Indeterminated = 0, Win = 1, Tie = 2, Lose = 3 }
+    public enum MinigameResult { 
+        Indeterminated = 0, 
+        Win = 1, 
+        Tie = 2,
+        Lose = 3 
+    }
 
     public enum RockPaperScissorType {
         rock = 0,
         paper = 1,
-        scissor = 2
+        scissor = 2,
     }
 
     public enum TrapOptions

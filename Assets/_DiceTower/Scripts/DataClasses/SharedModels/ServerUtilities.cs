@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
+using static _DiceTower.Scripts.DataClasses.MinigameDatabase.MinigameData;
 using static _DiceTower.Scripts.DataClasses.Response;
 
 namespace _DiceTower.Scripts.DataClasses.SharedModels
@@ -187,7 +188,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             }
         }
 
-        public static ( NPCResponse, PlayerTowerProgress) NpcUtility(NPCDecision npcChoice,
+        public static (NPCResponse, PlayerTowerProgress) NpcUtility(NPCDecision npcChoice,
             PlayerTowerProgress playerTowerProgress)
         {
             int roomIndex = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].SelectedRoom;
@@ -376,7 +377,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             return trapMatrix;
         }
 
-        public static ( TrapResponse trapResponse, PlayerTowerProgress _playerTowerProgress) TrapUtility(int tile,
+        public static (TrapResponse trapResponse, PlayerTowerProgress _playerTowerProgress) TrapUtility(int tile,
             int step, PlayerTowerProgress playerTowerProgress)
         {
             int roomIndex = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].SelectedRoom;
@@ -434,5 +435,72 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
         }
 
 
+        #region Minigame Utilities
+
+        public static (RPSResponse _rpsResponse, PlayerTowerProgress _playerTowerProgress) RPSRequest(RockPaperScissorType _playerSelection, PlayerTowerProgress _playerTowerProgress) {
+            var roomProgress = _playerTowerProgress.TowerProgress[_playerTowerProgress.CurrentFloor];
+            var currentRoom = _playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor].RoomData[roomProgress.SelectedRoom];
+            var rpcTypes = (RockPaperScissorType[])Enum.GetValues(typeof(RockPaperScissorType));
+            
+            var random = new Random();
+            var randomType = rpcTypes[random.Next(0, rpcTypes.Length)];
+            var minigameResult = DetermineWinner();
+
+            // Register into the progress the minigame result to use it in analitics in a future
+            roomProgress.MinigameResultData = new MinigameResultData() { 
+                MinigameType = MinigameType.RockPaperScissor,
+                MinigameResult = minigameResult
+            };
+
+            // If the player won, set the stats into playerTowerProgress
+            if (minigameResult == MinigameResult.Win) 
+                SetMinigameRewards(_playerTowerProgress, currentRoom.MinigameRewardModels);
+
+            // Return the RPS response with the request result, the minigame result and the rewards if exists
+            return (new RPSResponse() {
+                response = new Response() { responseState = ResponseState.Success },
+                MinigameResult = minigameResult,
+                NPCResultType = randomType,
+                minigameRewardModels = currentRoom.MinigameRewardModels?.Select(x => (MinigameRewardModel)x.Clone())?.ToArray() 
+            }, _playerTowerProgress);
+
+            #region RPSRequest - Internal
+            // Determine the winner of the RPS according the value of the NPC and the value of the Player
+            MinigameResult DetermineWinner() =>
+                _playerSelection == randomType ?
+                    // If the value is equal than npc, tie.
+                    MinigameResult.Tie
+                    : 
+                    (_playerSelection, randomType) switch {
+                        // If the value of the player and enemy is one of these, win. 
+                        (RockPaperScissorType.rock, RockPaperScissorType.scissor) or
+                        (RockPaperScissorType.scissor, RockPaperScissorType.paper) or
+                        (RockPaperScissorType.paper, RockPaperScissorType.rock)
+                            => MinigameResult.Win,
+
+                        // If the values is not determined up, lose.
+                        _ => MinigameResult.Lose,
+                    };
+            #endregion RPSRequest - Internal
+        }
+
+        /// <summary> Set player values according the rewards getted in the minigame </summary>
+        private static void SetMinigameRewards(PlayerTowerProgress _playerTowerProgres, MinigameRewardModel[] _minigameRewards) {
+            if (_minigameRewards != null)
+                foreach (var rewardModel in _minigameRewards) {
+                    switch (rewardModel.RewardType) {
+                        case RewardType.Currency:
+                            _playerTowerProgres.PlayerData.gold += rewardModel.Quantity;
+                            break;
+
+                        case RewardType.Item:
+                            // TODO: set items and their quantity
+                            break;
+
+                        default: break;
+                    }
+                }
+        }
+        #endregion
     }
 }

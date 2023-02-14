@@ -28,6 +28,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -36,6 +37,7 @@ MonoBehaviour:
               health: 0
               speed: 0
               luck: 0
+              isAlive: 1
           BetEnemies:
           - enemyType: 0
             enemyID: Goblin
@@ -45,6 +47,7 @@ MonoBehaviour:
               health: -22
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -53,6 +56,7 @@ MonoBehaviour:
               health: -27
               speed: 0
               luck: 0
+              isAlive: 1
           - enemyType: 0
             enemyID: Goblin
             dices: 08000000
@@ -61,6 +65,7 @@ MonoBehaviour:
               health: -23
               speed: 0
               luck: 0
+              isAlive: 1
         NpcData:
           npcID: AssassinNPC
           displayName: Assassin
@@ -76,6 +81,10 @@ MonoBehaviour:
               itemQuantity: 0
         Treasure:
           prizes: []
+        MinigameRewardModels:
+        - RewardType: 1
+          Quantity: 10
+          itemType: 0
         MinigameData:
           minigameEnumName: 
           minigameName: 

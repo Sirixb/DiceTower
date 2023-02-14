@@ -1,3 +1,4 @@
+using _DiceTower.Scripts.DataClasses.SharedModels;
 using System;
 
 namespace _DiceTower.Scripts.DataClasses
@@ -34,6 +35,8 @@ namespace _DiceTower.Scripts.DataClasses
         public int coinsObtained;
     }
 
+
+    #region Minigame Responses
     [Serializable]
     public class TrapResponse
     {
@@ -44,6 +47,15 @@ namespace _DiceTower.Scripts.DataClasses
         public TrapFloor Floor;
         public string message;
     }
+
+    [Serializable]
+    public class RPSResponse {
+        public Response response;
+        public MinigameResult MinigameResult;
+        public RockPaperScissorType NPCResultType;
+        public MinigameRewardModel[] minigameRewardModels;
+    }
+    #endregion
 
     [Serializable] public class Response{
         public ResponseState responseState;
