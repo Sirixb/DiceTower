@@ -28,7 +28,10 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
             StartCoroutine(InitializeAsync());
         }
 
-
+        /// <summary>
+        /// InitializeAsync is a IEnumerator method that initializes the data for the home scene.
+        /// </summary>
+        /// <returns>A wait until the client is logged in and the database is ready.</returns>
         private IEnumerator InitializeAsync()
         {
             yield return new WaitUntil(() => PlayFabSettings.staticPlayer.IsClientLoggedIn());
@@ -39,7 +42,9 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
             mainUI.SelectTower -= SelectTower;
             mainUI.SelectTower += SelectTower;
         }
-
+        /// <summary>
+        /// InitializeDB is a void method that initializes the database.
+        /// </summary>
         private void InitializeDB()
         {
             _requestHandler.GetTitleData(new List<string>()
@@ -49,14 +54,19 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
                 MinigameDatabase.DATABASE_ID
             }, _dataBase.OnDataLoaded);
         }
-
+        /// <summary>
+        /// SelectTower is a void method that assigns the selected tower to the UserManager.
+        /// </summary>
+        /// <param name="towerSelected">The tower selected.</param>
         private void SelectTower(int towerSelected)
         {
             //TODO VALIDATE IF THAT TOWER IS UNLOCKED
             UserManager.Instance.SelectTower(towerSelected);
         }
 
-        //MAYBE HERE WE HAVE TO SEND THE SERVER THE SELECTED LEVEL AND WAIT FOR RESPONSE 
+        /// <summary>
+        /// Battle is a void method that sends a request to select the tower, and then starts the battle.
+        /// </summary>
         public void Battle()
         {
             Dictionary<string, object> data = new Dictionary<string, object>();
@@ -65,13 +75,18 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
 
             _requestHandler.SendRequest<PlayerTowerProgress>("SelectTower", data, StartBattleCallback);
         }
-
+        /// <summary>
+        /// StartBattleCallback is a void method that sets the tower map, and then goes to the game play scene.
+        /// </summary>
+        /// <param name="result">The result of the request.</param>
         private void StartBattleCallback(PlayerTowerProgress result)
         {
             TowerPersistentData.SetTowerMap(result);
             GoToGameplay();
         }
-
+        /// <summary>
+        /// GoToGameplay is a void method that loads the game play scene.
+        /// </summary>
         private void GoToGameplay()
         {
             SceneManager.LoadScene(2);

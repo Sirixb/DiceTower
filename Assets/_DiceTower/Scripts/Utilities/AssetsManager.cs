@@ -34,7 +34,12 @@ public class AssetsManager : MonoBehaviour, IService
         _addressableDictionary = new Dictionary<string, AsyncOperationHandle<GameObject>>();
     }
 
-
+    /// <summary>
+    /// Loads a prefab with the given object ID.
+    /// </summary>
+    /// <param name="objectID">The object ID of the prefab to be loaded.</param>
+    /// <typeparam name="T">The type of MonoBehaviour of the prefab.</typeparam>
+    /// <returns>Returns a prefab of type T.</returns>
     public T LoadPrefab<T>(string objectID) where T : MonoBehaviour
     {
         if (!_addressableDictionary.ContainsKey(objectID))
@@ -50,7 +55,13 @@ public class AssetsManager : MonoBehaviour, IService
 
         return null;
     }
-
+    /// <summary>
+    /// Loads a Sprite from the given container and ID.
+    /// </summary>
+    /// <param name="container">The object ID of the container.</param>
+    /// <param name="spriteID">The sprite ID.</param>
+    /// <param name="showError">If true an error will be logged if the sprite is not found.</param>
+    /// <returns>Returns a Sprite.</returns>
     public Sprite LoadSprite(string container, string spriteID, bool showError = true)
     {
         SpriteContainer spriteContainer = LoadContainer<SpriteContainer>(container);
@@ -80,7 +91,12 @@ public class AssetsManager : MonoBehaviour, IService
 
         return null;
     }
-
+    /// <summary>
+    /// Loads a container with the given object ID.
+    /// </summary>
+    /// <param name="objectID">The object ID of the container.</param>
+    /// <typeparam name="T">The type of ScriptableObject of the container.</typeparam>
+    /// <returns>Returns a container of type T.</returns>
     private T LoadContainer<T>(string objectID) where T : ScriptableObject
     {
         if (!_addressableContainerDictionary.ContainsKey(objectID))
@@ -96,7 +112,10 @@ public class AssetsManager : MonoBehaviour, IService
 
         return null;
     }
-
+    /// <summary>
+    /// Releases the asset associated with the given object ID.
+    /// </summary>
+    /// <param name="objectID">The object ID of the asset to be released.</param>
     public void Release(string objectID)
     {
         if (_addressableDictionary.ContainsKey(objectID))
@@ -105,7 +124,10 @@ public class AssetsManager : MonoBehaviour, IService
             _addressableDictionary.Remove(objectID);
         }
     }
-
+    /// <summary>
+    /// Checks if the service is ready to be used.
+    /// </summary>
+    /// <returns>Returns true.</returns>
     public bool IsReady()
     {
         return true;

@@ -29,32 +29,52 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
         }
-
+        ///<summary>
+        ///Initializes the map
+        ///</summary>
+        ///<param name="towerMapScriptable">Scriptable object with the map data</param>
         public void InitializeMap(TowerMap towerMapScriptable)
         {
             _towerMap = towerMapScriptable;
             mapUI.CreateMap(_towerMap, 0, _previousRoom);
             mapUI.OnLevelSelected += SelectLevel;
         }
-
+        ///<summary>
+        ///Gets the RoomData of a particular level
+        ///</summary>
+        ///<param name="layerIndex">Index of the floor</param>
+        ///<param name="roomIndex">Index of the room</param>
+        ///<returns>RoomData of the specified level</returns>
         public RoomData GetRoomData(int layerIndex, int roomIndex)
         {
             return (RoomData)_towerMap.floors[layerIndex].RoomData[roomIndex].Clone();
         }
-
+        ///<summary>
+        ///Goes to the next level in the map
+        ///</summary>
+        ///<param name="previousRoom">Index of the previous room</param>
+        ///<param name="currentFloor">Index of the current floor</param>
         public void NextLevel(int previousRoom, int currentFloor)
         {
       
             _previousRoom = previousRoom;
             mapUI.CreateMap(_towerMap, currentFloor, _previousRoom);
         }
-
+        ///<summary>
+        ///Sends a request to the server to enter a level
+        ///</summary>
+        ///<param name="floor">Index of the floor</param>
+        ///<param name="roomIndex">Index of the room</param>
         private void SelectLevel(int floor, int roomIndex)
         {
             EnterLevel(floor, roomIndex);
             //OnLevelSelected?.Invoke((RoomData)_towerMap.floors[layer].RoomData[level].Clone(), layer, level);
         }
-
+        ///<summary>
+        ///Sends a request to the server to enter a level
+        ///</summary>
+        ///<param name="floor">Index of the floor</param>
+        ///<param name="roomIndex">Index of the room</param>
         private void EnterLevel(int floor, int roomIndex)
         {
             Dictionary<string, object> dictionary = new Dictionary<string, object>();
@@ -63,7 +83,10 @@ namespace _DiceTower.Scripts.GameplayScripts
             
             
         }
-
+        ///<summary>
+        ///Callback for the response of the server when trying to enter a level
+        ///</summary>
+        ///<param name="result">Result of the server response</param>
         private void OnEnterLevelResponse(EnterRoomResponse result)
         {
             if (result != null)

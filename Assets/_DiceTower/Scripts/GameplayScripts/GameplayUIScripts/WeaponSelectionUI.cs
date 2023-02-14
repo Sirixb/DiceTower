@@ -10,6 +10,10 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         [SerializeField] private WeaponCardUI[] _weaponCard;
         public event Action<Dice> OnWeaponSelected;
 
+        /// <summary>
+        ///it is a method used to show the WeaponCards UI with the given Dice array
+        /// </summary>
+        /// <param name="dices">Array of Dice objects to be shown in the WeaponCards UI</param>
         public void ShowWeaponCards(Dice[] dices)
         {
             for (int i = 0; i < _weaponCard.Length; i++)

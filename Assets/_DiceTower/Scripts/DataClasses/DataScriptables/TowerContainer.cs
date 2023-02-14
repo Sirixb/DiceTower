@@ -15,7 +15,12 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
         public List<TowerMapScriptable> eventTowers;
 
 #if UNITY_EDITOR
-
+        /// <summary>
+        /// Generates JSON files with data
+        /// </summary>
+        /// <param name="mainRoadTowers">list of TowerMapScriptables for the main road</param>
+        /// <param name="eventTowers">list of TowerMapScriptables for the events</param>
+        /// <returns>JSON file with data</returns>
         [Sirenix.OdinInspector.Button]
         public void GenerateTowersDataJson()
         {

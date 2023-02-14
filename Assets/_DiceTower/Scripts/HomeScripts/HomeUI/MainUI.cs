@@ -16,12 +16,13 @@ namespace _DiceTower.Scripts.HomeScripts.HomeUI
 
         public event Action<int> SelectTower;
 
-
-        // Update is called once per frame
-        void Update()
-        {
-        }
-
+        
+        /// <summary>
+        /// SetLevels instantiates TowerHomeUI prefabs and sets them active.
+        /// It also sets the HorizontalScrollSnap component to the specified index.
+        /// </summary>
+        /// <param name="towerData">Data of towers.</param>
+        /// <param name="index">Index of the scroll snap.</param>
         public void SetLevels(TowersData towerData, int index)
         {
             for (int j = 0; j < towerData.MainRoadTowers.Count || j < _towerHomeUI.Count; j++)
@@ -43,7 +44,10 @@ namespace _DiceTower.Scripts.HomeScripts.HomeUI
             //scrollSnap.OnSelectionChangeEndEvent.AddListener(OnSelectTower);
             scrollSnap.OnSelectionPageChangedEvent.AddListener(OnSelectTower);
         }
-
+        /// <summary>
+        /// OnSelectTower is an event handler for the HorizontalScrollSnap component which invokes the SelectTower event.
+        /// </summary>
+        /// <param name="towerIndex">Index of the selected tower.</param>
         public void OnSelectTower(int towerIndex)
         {
             // Debug.Log($"Tower index = {towerIndex}");

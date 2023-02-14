@@ -24,6 +24,9 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         IObjectPool<MonoBehaviour> IPoolObject.MyPool => _myPool;
         public TMP_Text[] tex;
         
+        public Transform diceMesh;
+        public Transform[] positions;
+
     
         public enum diceTypeList
         {
@@ -35,26 +38,12 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
             D16 = 16,
             D20 = 20,
         }
-
-        void Start()
-        {
-            //Here you can add Torque and Force do a dice manually if you would like.
-           
-        }
-
-        public void SetDiceFaces(Dice diceData)
-        {
-            // if (listTMP.Count != diceData.values)
-            // {
-            //     Debug.LogError($"Dice Values {diceData.values} and Dice Faces {listTMP.Count}does not match");
-            //     return;
-            // }
-            // for (int i = 0; i < diceData.values.Length; i++)
-            // {
-            //     listTMP[i].text = diceData.values[i].ToString();
-            // }
-        }
-        // Update is called once per frame
+        
+       
+        
+        /// <summary>
+        /// Checks when the dice is sleeping and assigns the topmost side to the diceRoll variable
+        /// </summary>
         void Update()
         {
             //Only execute when the dice has stopped rolling
@@ -111,31 +100,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
                 }
 
                 diceSleeping = true;
-
-                //Sometimes dices land exactly on their edge, this makes sure that they dont but applying a small downforce when they have stopped.
-
-                /*
-            Vector3 rollPosition = gameObject.transform.GetChild(diceRoll - 1).transform.position;
-            Vector3 dicePosition = gameObject.transform.position;
-            Vector3 forceDirection = (rollPosition - dicePosition);
-            Vector3 forceDirectionInverted = (dicePosition - rollPosition);
-
-
-            Debug.Log(forceDirection);
-            Debug.Log(forceDirectionInverted);
-
-            
-            Debug.DrawRay(rollPosition, forceDirectionInverted, Color.red, 5);
-
-            if (edgelandinginverter)
-            { 
-
-            gameObject.GetComponent<Rigidbody>().AddForceAtPosition(forceDirectionInverted * 100 * edgelandingforce, rollPosition);
-
-            }
-
-            gameObject.GetComponent<Rigidbody>().AddForceAtPosition(forceDirection * 10 * edgelandingforce, rollPosition);
-            */
+                
             }
 
             else
@@ -143,12 +108,18 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
                 diceSleeping = false;
             }
         }
-
+        
+        /// <summary>
+        /// Sets the pool of the object
+        /// </summary>
+        /// <param name="pool">Object pool</param>
         public void SetPool(IObjectPool<MonoBehaviour> pool)
         {
             _myPool = pool;
         }
-
+        /// <summary>
+        /// Releases the object
+        /// </summary>
         public void Release()
         {
             if (_myPool != null)
@@ -161,7 +132,10 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
                 Destroy(this.gameObject);
             }
         }
-
+        /// <summary>
+        /// Assigns a number to each of the sides of the dice
+        /// </summary>
+        /// <param name="diceD">Data of the dice</param>
         public void SetNumberOfDiceFaces(Dice diceD)
         {
             if (diceD.values.Length!=tex.Length)

@@ -1,134 +1,159 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using CBS;
-using CBS.Scriptable;
 using CBS.UI;
 using CBS.Utils;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class LoginUI : MonoBehaviour
+namespace _DiceTower.Scripts.LoginScripts
 {
-    [SerializeField] private InputField MailInput;
-    [SerializeField] private InputField PasswordInput;
-    [SerializeField] private InputField CustomIDInput;
-
-    public event Action<CBSLoginResult, string, string> OnLogined;
-
-    private IAuth Auth { get; set; }
-
-    private string _mail;
-    private string _password;
-
-    private void OnDisable()
+    public class LoginUI : MonoBehaviour
     {
-        Clear();
-    }
+        [SerializeField] private InputField MailInput;
+        [SerializeField] private InputField PasswordInput;
+        [SerializeField] private InputField CustomIDInput;
 
-    public void Initialize()
-    {
-        Auth = CBSModule.Get<CBSAuth>();
-    }
+        public event Action<CBSLoginResult, string, string> OnLogined;
 
-    public void Login(string mail, string password)
-    {
-        this._mail = mail;
-        this._password = password;
-        var loginRequest = new CBSMailLoginRequest
+        private IAuth Auth { get; set; }
+
+        private string _mail;
+        private string _password;
+
+        private void OnDisable()
         {
-            Mail = mail,
-            Password = password
-        };
-        new PopupViewer().ShowLoadingPopup();
-        Auth.LoginWithMailAndPassword(loginRequest, OnUserLogined);
-    }
-
-    // button click
-    public void OnLoginWithMail()
-    {
-        if (InputValid())
+            Clear();
+        }
+        /// <summary>
+        /// Initializes the LoginUI.
+        /// </summary>
+        public void Initialize()
         {
-            // get credentials
-            _mail = MailInput.text;
-            _password = PasswordInput.text;
-            // start login
+            Auth = CBSModule.Get<CBSAuth>();
+        }
+        /// <summary>
+        /// Logs in with provided mail and password credentials.
+        /// </summary>
+        /// <param name="mail">The user's mail address.</param>
+        /// <param name="password">The user's password.</param>
+        public void Login(string mail, string password)
+        {
+            this._mail = mail;
+            this._password = password;
             var loginRequest = new CBSMailLoginRequest
             {
-                Mail = _mail,
-                Password = _password
+                Mail = mail,
+                Password = password
             };
-            // login request
             new PopupViewer().ShowLoadingPopup();
             Auth.LoginWithMailAndPassword(loginRequest, OnUserLogined);
         }
-        else
+
+        /// <summary>
+        /// Logs in with provided mail and password credentials.
+        /// </summary>
+        public void OnLoginWithMail()
         {
-            // show error message
-            new PopupViewer().ShowSimplePopup(new PopupRequest
+            if (InputValid())
             {
-                Title = AuthTXTHandler.ErrorTitle,
-                Body = AuthTXTHandler.InvalidInput
-            });
+                // get credentials
+                _mail = MailInput.text;
+                _password = PasswordInput.text;
+                // start login
+                var loginRequest = new CBSMailLoginRequest
+                {
+                    Mail = _mail,
+                    Password = _password
+                };
+                // login request
+                new PopupViewer().ShowLoadingPopup();
+                Auth.LoginWithMailAndPassword(loginRequest, OnUserLogined);
+            }
+            else
+            {
+                // show error message
+                new PopupViewer().ShowSimplePopup(new PopupRequest
+                {
+                    Title = AuthTXTHandler.ErrorTitle,
+                    Body = AuthTXTHandler.InvalidInput
+                });
+            }
         }
-    }
-
-    public void OnLoginWithdeviceID()
-    {
-        new PopupViewer().ShowLoadingPopup();
-        Auth.LoginWithDeviceID(OnUserLogined);
-    }
-
-    public void OnLoginWithCustomID()
-    {
-        string customID = CustomIDInput.text;
-        if (!string.IsNullOrEmpty(customID))
+        /// <summary>
+        /// Logs in with device ID.
+        /// </summary>
+        public void OnLoginWithdeviceID()
         {
             new PopupViewer().ShowLoadingPopup();
-            Auth.LoginWithCustomID(customID, OnUserLogined);
+            Auth.LoginWithDeviceID(OnUserLogined);
         }
-    }
-
-    private void OnUserLogined(CBSLoginResult result)
-    {
-        new PopupViewer().HideLoadingPopup();
-        if (result.IsSuccess)
+        /// <summary>
+        /// Logs in with custom ID.
+        /// </summary>
+        public void OnLoginWithCustomID()
         {
-            // goto main screen
-            OnLogined?.Invoke(result, _mail, _password);
+            string customID = CustomIDInput.text;
+            if (!string.IsNullOrEmpty(customID))
+            {
+                new PopupViewer().ShowLoadingPopup();
+                Auth.LoginWithCustomID(customID, OnUserLogined);
+            }
+        }
+        /// <summary>
+        /// Callback for user login.
+        /// </summary>
+        /// <param name="result">The login result.</param>
+        private void OnUserLogined(CBSLoginResult result)
+        {
+            new PopupViewer().HideLoadingPopup();
+            if (result.IsSuccess)
+            {
+                // goto main screen
+                OnLogined?.Invoke(result, _mail, _password);
+                gameObject.SetActive(false);
+            }
+            else
+            {
+                // show error message
+                new PopupViewer().ShowFabError(result.Error);
+            }
+        }
+        /// <summary>
+        /// Checks if a subscription to login is active.
+        /// </summary>
+        /// <returns>bool</returns>
+        public bool IsSubscribeToLogin()
+        {
+            return OnLogined.GetInvocationList().Length != 0;
+        }
+    
+        /// <summary>
+        /// Checks if inputs in LoginUI are valid.
+        /// </summary>
+        /// <returns>bool</returns>
+        private bool InputValid()
+        {
+            bool mailValid = !string.IsNullOrEmpty(MailInput.text);
+            bool passwordValid = !string.IsNullOrEmpty(PasswordInput.text);
+            return mailValid && passwordValid;
+        }
+
+        /// <summary>
+        /// Resets LoginUI view.
+        /// </summary>
+        private void Clear()
+        {
+            MailInput.text = string.Empty;
+            PasswordInput.text = string.Empty;
+            _mail = string.Empty;
+            _password = string.Empty;
+        }
+        /// <summary>
+        /// Hides the LoginUI gameobject.
+        /// </summary>
+        private void HideWindow()
+        {
             gameObject.SetActive(false);
         }
-        else
-        {
-            // show error message
-            new PopupViewer().ShowFabError(result.Error);
-        }
-    }
-
-    public bool IsSubscribeToLogin()
-    {
-        return OnLogined.GetInvocationList().Length != 0;
-    }
-    
-    // check if inputs is not null
-    private bool InputValid()
-    {
-        bool mailValid = !string.IsNullOrEmpty(MailInput.text);
-        bool passwordValid = !string.IsNullOrEmpty(PasswordInput.text);
-        return mailValid && passwordValid;
-    }
-
-    // reset view
-    private void Clear()
-    {
-        MailInput.text = string.Empty;
-        PasswordInput.text = string.Empty;
-        _mail = string.Empty;
-        _password = string.Empty;
-    }
-
-    private void HideWindow()
-    {
-        gameObject.SetActive(false);
     }
 }

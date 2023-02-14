@@ -1,9 +1,11 @@
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
+using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using PixelCrushers.DialogueSystem;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using _DiceTower.Scripts.GameplayScripts.Minigames;
 using UnityEngine;
 using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 using Random = UnityEngine.Random;
@@ -13,6 +15,7 @@ namespace _DiceTower.Scripts.GameplayScripts {
     /// Room that contains an NPC character, which presents you with various dialogues 
     /// that will affect your progress in one way or another
     /// </summary>
+   
     public class NPCRoom : DiceRoomController, IMinigame {
         [SerializeField] private Transform npcParent;
         [SerializeField] private NPCUI npcUI;
@@ -31,7 +34,13 @@ namespace _DiceTower.Scripts.GameplayScripts {
                 this,
                 SymbolExtensions.GetMethodInfo(() => OnTakeDecision(0)));
         }
-
+        /// <summary>
+        /// Sets the room with the data provided
+        /// </summary>
+        /// <param name="roomData">Data of the room</param>
+        /// <param name="playerData">Data of the player</param>
+        /// <param name="floor">Floor in which the room is located</param>
+        /// <param name="roomIndex">Index of the room</param>
         public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex) {
             base.SetRoom(roomData, playerData, floor, roomIndex);
             _uiHandler.ShowView("NPC");
@@ -97,12 +106,16 @@ namespace _DiceTower.Scripts.GameplayScripts {
             else Debug.LogWarning($"<color=red>Couldn't get the {nameof(NPCDecision)} enum of value {_npcDecisionValue}");
 
         }
-
+        /// <summary>
+        /// Starts the minigame
+        /// </summary>
         public void StartMinigame() {
             MinigameController?.OpenView();
             SetBet();
         }
-
+        /// <summary>
+        /// Moves to the next room
+        /// </summary>
         public void GoToNextRoom() => Victory();
 
         // UNNECESARY FUNCTION IN SUBCLASS (esto porque acto seguido de aceptar, inicia el combate; pero, en este caso, es un minijuego)

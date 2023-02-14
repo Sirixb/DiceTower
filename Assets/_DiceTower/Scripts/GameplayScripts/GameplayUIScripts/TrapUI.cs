@@ -18,16 +18,27 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         [SerializeField] private Color darkColor;
         [SerializeField] private Color lightColor;
 
+        /// <summary>
+        /// Get the services
+        /// </summary>
         public void Awake()
         {
             _assetsManager = ServiceLocator.Instance.GetService<AssetsManager>();
         }
-
+        /// <summary>
+        /// Activates the tile selected
+        /// </summary>
+        /// <param name="option">The option to be selected</param>
+        /// <returns>void</returns>
         public void SelectTile(int option)
         {
             OnTileSelected?.Invoke(option);
         }
-
+        /// <summary>
+        /// Displays the results of the TrapFloor
+        /// </summary>
+        /// <param name="floor">The TrapFloor to be displayed</param>
+        /// <param name="message">The message to be displayed</param>
         public void ShowResults(TrapFloor floor, string message)
         {
             this.message.text = message;
@@ -37,7 +48,10 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
                 options[i].SetResult(_assetsManager.LoadSprite(TRAP_SPRITES, floor.Traps[i].ToString(), false));
             }
         }
-
+        /// <summary>
+        /// Cleans the options
+        /// </summary>
+        /// <param name="step">The step of the cleaning</param>
         public void Clean(int step)
         {
             message.text = "";

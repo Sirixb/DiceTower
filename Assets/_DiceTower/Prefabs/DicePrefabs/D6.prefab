@@ -771,89 +771,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!1 &1755432763242799287
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 3316853935808811684}
-  - component: {fileID: 6006908737912219794}
-  - component: {fileID: 27121381090612331}
-  m_Layer: 0
-  m_Name: DiceMesh
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!4 &3316853935808811684
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1755432763242799287}
-  m_LocalRotation: {x: 0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 7672738754647514269}
-  m_RootOrder: 6
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!33 &6006908737912219794
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1755432763242799287}
-  m_Mesh: {fileID: -5495902117074765545, guid: c2c0148edd7c5cd4398436fb7df8a0b7, type: 3}
---- !u!23 &27121381090612331
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1755432763242799287}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 1216bb63dbff6894d97739c4130a7be5, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!1 &2102348440282835758
 GameObject:
   m_ObjectHideFlags: 0
@@ -1319,7 +1236,7 @@ GameObject:
   - component: {fileID: 8510867989420589004}
   - component: {fileID: 5591384391840690989}
   m_Layer: 0
-  m_Name: DiceMesh (1)
+  m_Name: DiceMesh
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1339,7 +1256,7 @@ Transform:
   m_Children:
   - {fileID: 181445528814341721}
   m_Father: {fileID: 7672738754647514269}
-  m_RootOrder: 7
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!33 &8510867989420589004
 MeshFilter:
@@ -1559,7 +1476,7 @@ GameObject:
   - component: {fileID: 7672738754647514268}
   - component: {fileID: 6887547024062404032}
   m_Layer: 0
-  m_Name: 'D6 '
+  m_Name: D6
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1583,7 +1500,6 @@ Transform:
   - {fileID: 7672738754888255676}
   - {fileID: 7672738753732606881}
   - {fileID: 7672738754635155649}
-  - {fileID: 3316853935808811684}
   - {fileID: 6657115268218266688}
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -1615,13 +1531,14 @@ MonoBehaviour:
   - {fileID: 3748968950665544160}
   - {fileID: 5822545815060326485}
   - {fileID: 289644065951556981}
-  Num:
-  - 6
-  - 5
-  - 4
-  - 3
-  - 2
-  - 1
+  diceMesh: {fileID: 6657115268218266688}
+  positions:
+  - {fileID: 7672738754548949950}
+  - {fileID: 7672738753430991715}
+  - {fileID: 7672738753322585513}
+  - {fileID: 7672738754888255676}
+  - {fileID: 7672738753732606881}
+  - {fileID: 7672738754635155649}
 --- !u!54 &7672738754647514268
 Rigidbody:
   m_ObjectHideFlags: 0

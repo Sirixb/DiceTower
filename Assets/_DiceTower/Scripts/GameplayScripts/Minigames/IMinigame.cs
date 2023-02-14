@@ -1,5 +1,6 @@
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
+using _DiceTower.Scripts.GameplayScripts.Minigames;
 using UnityEngine;
 using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 

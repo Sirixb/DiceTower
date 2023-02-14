@@ -1,13 +1,9 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using Timba.Patterns;
 using UnityEngine;
-using UnityEngine.Networking;
-using UnityEngine.Serialization;
-using UnityEngine.UI;
 
 public class RouletteController : MonoBehaviour
 {
@@ -36,6 +32,11 @@ public class RouletteController : MonoBehaviour
     private bool isRotating = false;
     public Action OnEndSpin;
 
+    /// <summary>
+    /// Initializes the RouletteController
+    /// </summary>
+    /// <param name="prizes">List of prizes</param>
+    /// <param name="result">Result of the roulette (-1 for random results)</param>
     public void Initialize(List<PrizeData> prizes, int result = -1)
     {
         this.result = result;
@@ -47,11 +48,19 @@ public class RouletteController : MonoBehaviour
         isInitialized = true;
     }
 
+    /// <summary>
+    /// Sets the result of the roulette
+    /// </summary>
+    /// <param name="result">Result of the roulette</param>
     public void SetResult(int result)
     {
         this.result = result;
     }
 
+    /// <summary>
+    /// Sets the number of divisions of the roulette
+    /// </summary>
+    /// <param name="numberOfDivisions">Number of divisions of the roulette</param>
     public void SetDivisions(int numberOfDivisions)
     {
         this.numberOfDivisions = numberOfDivisions;
@@ -59,12 +68,6 @@ public class RouletteController : MonoBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.T))
-        {
-            ServiceLocator.Instance.GetService<UIHandler>().ShowView("Treasure");
-            Initialize(prizeList, result);
-        }
-
         if (!isInitialized) return;
 
         if (result != -1)
@@ -77,7 +80,9 @@ public class RouletteController : MonoBehaviour
         }
     }
 
-
+    /// <summary>
+    /// Updates the Roulette circle in Normal Update mode.
+    /// </summary>
     private void NormalUpdate()
     {
         currentAngle = NormalizeAngle(currentAngle);
@@ -113,12 +118,16 @@ public class RouletteController : MonoBehaviour
 
         CheckForChangeCurrentDivision();
     }
-
+    /// <summary>
+    /// Ends the Roulette Spin.
+    /// </summary>
     private void EndSpin()
     {
         OnEndSpin.Invoke();
     }
-
+    /// <summary>
+    /// Updates the Roulette circle in Deterministic Result Update mode.
+    /// </summary>
     private void DeterministicResultUpdate()
     {
         currentAngle = NormalizeAngle(currentAngle);
@@ -170,7 +179,9 @@ public class RouletteController : MonoBehaviour
 
         CheckForChangeCurrentDivision();
     }
-
+    /// <summary>
+    /// Checks for change the current division
+    /// </summary>
     private void CheckForChangeCurrentDivision()
     {
         if (currentDivision != GetCloserDivisionToAngle(currentAngle))
@@ -181,7 +192,12 @@ public class RouletteController : MonoBehaviour
         }
     }
 
-//1 right -1 left
+    /// <summary>
+    /// Gets the left or right direction from two angles
+    /// </summary>
+    /// <param name="angle1Input">First angle</param>
+    /// <param name="angle2Input">Second angle</param>
+    /// <returns>1 right -1 left</returns>
     public int GetLeftOrRigth(float angle1Input, float angle2Input)
     {
         if (GetAngleDistance(angle1Input, angle2Input + 1) < GetAngleDistance(angle1Input, angle2Input))
@@ -194,11 +210,20 @@ public class RouletteController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Gets the current direction
+    /// </summary>
+    /// <returns>Current direction</returns>
     private int GetCurrentDirection()
     {
         return (int)(Mathf.Abs(speed) / speed);
     }
 
+    /// <summary>
+    /// Normalizes an angle (between 0 and 360)
+    /// </summary>
+    /// <param name="angleInput">Angle to normalize</param>
+    /// <returns>Normalized angle</returns>
     public float NormalizeAngle(float angleInput)
     {
         for (int i = 0; i < 200 && (angleInput < 0 || angleInput >= 360); i++)
@@ -216,6 +241,9 @@ public class RouletteController : MonoBehaviour
         return angleInput;
     }
 
+    /// <summary>
+    /// Creates the positions of the divisions
+    /// </summary>
     public void CreatePositions()
     {
         rouletteDivisionList = new RouletteDivision[numberOfDivisions];
@@ -231,6 +259,10 @@ public class RouletteController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Gets the number of divisions
+    /// </summary>
+    /// <returns>Number of divisions</returns>
     public int GetNumberOfDivisions()
     {
         int divisions;
@@ -269,6 +301,9 @@ public class RouletteController : MonoBehaviour
         return divisions;
     }
 
+    /// <summary>
+    /// Create all the roulette objects
+    /// </summary>
     public void CreateObjects()
     {
         int objectCounter = 0;
@@ -286,11 +321,16 @@ public class RouletteController : MonoBehaviour
         DragAreaRoulette[] dragAreaRoulette = GetComponentsInChildren<DragAreaRoulette>();
         for (int i = 0; i < dragAreaRoulette.Length; i++)
         {
-            dragAreaRoulette[i].OnEndDragAction -= OnEnDrag;
-            dragAreaRoulette[i].OnEndDragAction += OnEnDrag;
+            dragAreaRoulette[i].OnEndDragAction -= OnEndDrag;
+            dragAreaRoulette[i].OnEndDragAction += OnEndDrag;
         }
     }
 
+    /// <summary>
+    /// Gets the closest division to the angle
+    /// </summary>
+    /// <param name="angle">Angle to compare with</param>
+    /// <returns>Closest RouletteDivision to the angle</returns>
     public RouletteDivision GetCloserDivisionToAngle(float angle)
     {
         RouletteDivision tempDivision = rouletteDivisionList[0];
@@ -311,6 +351,11 @@ public class RouletteController : MonoBehaviour
         return tempDivision;
     }
 
+    /// <summary>
+    /// Gets the closest division to the angle with result
+    /// </summary>
+    /// <param name="angle">Angle to compare with</param>
+    /// <returns>Closest RouletteDivision to the angle with result</returns>
     private RouletteDivision GetCloserDivisionToAngleResult(float angle)
     {
         RouletteDivision tempDivision = null;
@@ -337,6 +382,10 @@ public class RouletteController : MonoBehaviour
         return tempDivision;
     }
 
+    /// <summary>
+    /// Gets the determined divisions
+    /// </summary>
+    /// <returns>Determined divisions</returns>
     private RouletteDivision[] GetDeterminedDivision()
     {
         RouletteDivision[] divisions;
@@ -344,6 +393,11 @@ public class RouletteController : MonoBehaviour
         return divisions;
     }
 
+    /// <summary>
+    /// Gets the angle distance between an angle and the current angle
+    /// </summary>
+    /// <param name="angleInput">Angle to compare with</param>
+    /// <returns>Distance between the two angles</returns>
     public float GetAngleDistance(float angleInput)
     {
         for (int i = 0; i < 100 && Mathf.Abs(currentAngle - angleInput) >= 360; i++)
@@ -361,7 +415,12 @@ public class RouletteController : MonoBehaviour
         return Mathf.Abs(currentAngle - angleInput);
     }
 
-
+    /// <summary>
+    /// Gets the angle distance between two angles
+    /// </summary>
+    /// <param name="angle1Input">First angle</param>
+    /// <param name="angle2Input">Second angle</param>
+    /// <returns>Distance between the two angles</returns>
     public float GetAngleDistance(float angleInput1, float angleInput2)
     {
         angleInput1 = NormalizeAngle(angleInput1);
@@ -381,25 +440,35 @@ public class RouletteController : MonoBehaviour
 
         return Mathf.Abs(angleInput2 - angleInput1);
     }
-
+    /// <summary>
+    /// Adds an angle to the target angle by the angle division.
+    /// </summary>
     public void AddAngle()
     {
         speed = speedMin;
         targetAngle += _angleDivision;
     }
-
+    
+    /// <summary>
+    /// Reduces an angle from the target angle by the angle division.
+    /// </summary>
     public void ReduceAngle()
     {
         speed = -speedMin;
         targetAngle -= _angleDivision;
     }
-
+    /// <summary>
+    /// Spins with speed 300.
+    /// </summary>
     public void Spin()
     {
-        OnEnDrag(10);
+        OnEndDrag(300);
     }
-
-    public void OnEnDrag(float speedInput)
+    /// <summary>
+    /// Sets the speed, direction and rotation by friction.
+    /// </summary>
+    /// <param name="speedInput">The input speed.</param>
+    public void OnEndDrag(float speedInput)
     {
         if (speedInput == 0)
         {
@@ -409,7 +478,7 @@ public class RouletteController : MonoBehaviour
 
         int direction = (int)(speedInput / Mathf.Abs(speedInput));
         speed = speedInput;
-        
+
         if (Mathf.Abs(speedInput) < speedMin)
         {
             speed = speedMin * UnityEngine.Random.Range(1.8f, 2.2f) * direction;
@@ -440,7 +509,9 @@ public class RouletteController : MonoBehaviour
 
         isRotating = true;
     }
-
+    /// <summary>
+    /// Destroys all the roulette division list game objects.
+    /// </summary>
     private void CleanAll()
     {
         if (rouletteDivisionList == null) return;
@@ -450,6 +521,10 @@ public class RouletteController : MonoBehaviour
         }
     }
 
+    /// <summary>
+    /// Animate the little thing
+    /// </summary>
+    /// <param name="goRight">True if goes to the right</param>
     public void AnimateLittleThing(bool isRight)
     {
         if (littleThingAnimator != null)
