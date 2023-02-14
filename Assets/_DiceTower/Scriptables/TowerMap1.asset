@@ -19,53 +19,8 @@ MonoBehaviour:
       RoomData:
       - RoomType: 2
         CombatData:
-          Enemies:
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: -22
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: -27
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: -23
-              speed: 0
-              luck: 0
-              isAlive: 1
+          Enemies: []
+          BetEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -73,6 +28,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 0000000001000000
         betCost: 0
       - RoomType: 2
@@ -94,6 +54,11 @@ MonoBehaviour:
             amount: 5
           - id: Gold 4
             amount: 20
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 00000000
         betCost: 0
       - RoomType: 0
@@ -152,6 +117,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 00000000
         betCost: 0
     - amount: 1
@@ -176,6 +146,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 00000000
         betCost: 0
     - amount: 2
@@ -199,6 +174,11 @@ MonoBehaviour:
             amount: 5
           - id: Gold 4
             amount: 20
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 0100000002000000
         betCost: 0
     - amount: 3
@@ -222,6 +202,11 @@ MonoBehaviour:
             amount: 5
           - id: Gold 4
             amount: 20
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 0300000004000000
         betCost: 0
     - amount: 5
@@ -282,6 +267,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 00000000
         betCost: 0
       - RoomType: 0
@@ -340,6 +330,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 01000000
         betCost: 0
     - amount: 2
@@ -400,6 +395,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 0000000001000000
         betCost: 0
       - RoomType: 0
@@ -458,6 +458,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 0100000002000000
         betCost: 0
     - amount: 3
@@ -509,6 +514,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 00000000
         betCost: 0
       - RoomType: 3
@@ -558,6 +568,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 00000000
         betCost: 0
       - RoomType: 0
@@ -607,6 +622,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 01000000
         betCost: 0
     - amount: 2
@@ -658,6 +678,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 0500000006000000070000000800000009000000
         betCost: 0
     - amount: 5
@@ -727,6 +752,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 00000000
         betCost: 0
       - RoomType: 3
@@ -794,6 +824,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 00000000
         betCost: 0
       - RoomType: 4
@@ -861,6 +896,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 00000000
         betCost: 0
     - amount: 1
@@ -876,6 +916,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 0000000001000000
         betCost: 0
       - RoomType: 0
@@ -889,6 +934,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 01000000
         betCost: 0
     - amount: 2
@@ -904,6 +954,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 00000000
         betCost: 0
       - RoomType: 2
@@ -917,6 +972,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 01000000
         betCost: 0
     - amount: 1
@@ -950,6 +1010,11 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 00000000
         betCost: 0
       - RoomType: 0
@@ -981,5 +1046,10 @@ MonoBehaviour:
           conversationsModels: []
         Treasure:
           prizes: []
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
         connections: 00000000
         betCost: 0

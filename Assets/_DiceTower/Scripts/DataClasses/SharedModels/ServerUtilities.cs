@@ -42,54 +42,63 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             return playerTower;
         }
 
-        public static (EnterRoomResponse, PlayerTowerProgress) EnterRoomUtility(PlayerTowerProgress _playerTowerProgress, MinigameDatabase _minigameDatabase, int roomIndex) {
+        public static (EnterRoomResponse, PlayerTowerProgress) EnterRoomUtility(
+            PlayerTowerProgress _playerTowerProgress, MinigameDatabase _minigameDatabase, int roomIndex)
+        {
             var roomProgress = _playerTowerProgress.TowerProgress[_playerTowerProgress.CurrentFloor];
             var currentFloor = _playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor];
 
             // If the player was playing before, return a error and the last progress room saved
-            if (!roomProgress.IsCompleted && roomProgress.SelectedRoom >= 0) {
-                return (new EnterRoomResponse(){
-                    roomData =  currentFloor.RoomData[roomProgress.SelectedRoom],
+            if (!roomProgress.IsCompleted && roomProgress.SelectedRoom >= 0)
+            {
+                return (new EnterRoomResponse()
+                {
+                    roomData = currentFloor.RoomData[roomProgress.SelectedRoom],
                     floor = _playerTowerProgress.CurrentFloor,
                     roomIndex = roomProgress.SelectedRoom,
-                    response = new Response(){
+                    response = new Response()
+                    {
                         responseState = ResponseState.Error,
                         message =
-                            "<color=red>The player is trying to acceed into a incomplete played room by the wrong way. \n" 
+                            "<color=red>The player is trying to acceed into a incomplete played room by the wrong way. \n"
                             + $"Is necessary redirect into the last played RoomData. <b>Floor: {_playerTowerProgress.CurrentFloor}, Room: {roomProgress.SelectedRoom}</b> </color"
-                    } 
+                    }
                 }, _playerTowerProgress);
             }
-            
+
             // If the player select a room that exceed the amount of rooms of the floor of the tower
-            if (roomIndex >= currentFloor.RoomData.Count){
-                return (new EnterRoomResponse(){
-                    response = new Response(){
+            if (roomIndex >= currentFloor.RoomData.Count)
+            {
+                return (new EnterRoomResponse()
+                {
+                    response = new Response()
+                    {
                         responseState = ResponseState.Error,
                         message =
                             $"<color=red>The room index tried to use {roomIndex} exceed the amount of the current floor.\nIs necessary go back to the main menu</color>"
-                    } 
+                    }
                 }, _playerTowerProgress);
             }
 
             //TODO VALIDATE THAT THE TOWER HAS THAT AMOUNT OF ROOMS
             roomProgress.SelectedRoom = roomIndex;
             var currentRoom = currentFloor.RoomData[roomIndex];
-            
+
             // Subtrack the initial cost of the room
             _playerTowerProgress.PlayerData.gold -= currentRoom.betCost;
 
             // Set the minigame data according the roomType
-            currentRoom.MinigameData = currentRoom.RoomType != RoomType.NPC ? 
-                GetRandomMinigameDataByRoom(currentRoom.RoomType) : 
-                GetRandomMinigameDataByNPC(currentRoom.RoomType);
+            currentRoom.MinigameData = currentRoom.RoomType != RoomType.NPC
+                ? GetRandomMinigameDataByRoom(currentRoom.RoomType)
+                : GetRandomMinigameDataByNPC(currentRoom.RoomType);
 
-            return (new EnterRoomResponse() {
+            return (new EnterRoomResponse()
+            {
                 roomData = currentRoom,
                 floor = _playerTowerProgress.CurrentFloor,
                 roomIndex = roomIndex,
                 isAbleToEnter = _playerTowerProgress.PlayerData.gold >= 0,
-                response = new Response(){ responseState = ResponseState.Success } 
+                response = new Response() { responseState = ResponseState.Success }
             }, _playerTowerProgress);
 
             #region Minigames Functions
@@ -97,16 +106,17 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             // Get a RoomData accoridng its type
             MinigameRoom GetMinigameRoom(RoomType _minigameRoomType)
                 => _minigameDatabase.minigameRooms
-                ?.Where(x => x != null)
-                ?.FirstOrDefault(x => x.minigameRoomType == _minigameRoomType);
+                    ?.Where(x => x != null)
+                    ?.FirstOrDefault(x => x.minigameRoomType == _minigameRoomType);
 
             // Get a Minigame according the RoomType and its MinigameType
-            MinigameData GetMinigameData(RoomType _minigameRoomType, MinigameType _minigameType) {
+            MinigameData GetMinigameData(RoomType _minigameRoomType, MinigameType _minigameType)
+            {
                 MinigameData minigameData = null;
                 // Try to find a minigame of a specific room type
                 if (_minigameDatabase.minigameRooms
-                    ?.FirstOrDefault(x => x.minigameRoomType == _minigameRoomType)?.minigamesTypes
-                    ?.Any(x => x == _minigameType) ?? false) 
+                        ?.FirstOrDefault(x => x.minigameRoomType == _minigameRoomType)?.minigamesTypes
+                        ?.Any(x => x == _minigameType) ?? false)
                 {
                     // Get a minigame according the type
                     var searchedMinigameData = _minigameDatabase.minigameDatas
@@ -115,31 +125,38 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
 
                     minigameData = searchedMinigameData;
                 }
+
                 return minigameData;
             }
 
             // Get a random minigame according its minigame room type
-            MinigameData GetRandomMinigameDataByRoom(RoomType _minigameRoomType) {
+            MinigameData GetRandomMinigameDataByRoom(RoomType _minigameRoomType)
+            {
                 MinigameData minigameData = null;
 
                 var minigameRoom = GetMinigameRoom(_minigameRoomType);
-                if (minigameRoom != null) {
+                if (minigameRoom != null)
+                {
                     var minigames = minigameRoom.minigamesTypes.MixUp();
                     minigameData = GetMinigameData(_minigameRoomType, minigames[0]);
-                } 
+                }
+
                 return minigameData;
             }
 
             // Get a random minigame according its NPC data. If the NPCData obtained still being null, get data according the room
-            MinigameData GetRandomMinigameDataByNPC(RoomType _minigameRoomType) {
+            MinigameData GetRandomMinigameDataByNPC(RoomType _minigameRoomType)
+            {
                 MinigameData minigameData = null;
 
                 // Check if npc have minigames attached. Else, use minigames of the room
-                if (currentRoom is not null and { NpcData: not null and { npcMinigamesTypes: not null } }) {
+                if (currentRoom is not null and { NpcData: not null and { npcMinigamesTypes: not null } })
+                {
                     // Set a random value in queue to try for each Minigame linked in the NPC
                     var minigameTypesQueue = new Queue<MinigameType>(currentRoom.NpcData.npcMinigamesTypes.MixUp());
 
-                    for (int i = 0; i < minigameTypesQueue.Count;) {
+                    for (int i = 0; i < minigameTypesQueue.Count;)
+                    {
                         var minigameType = minigameTypesQueue.Dequeue();
                         minigameData = GetMinigameData(_minigameRoomType, minigameType);
 
@@ -148,10 +165,11 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
 
                     // Try to assign the searched NPCMinigame to Data; but, if its value is null, get a random minigame by the room
                     minigameData = minigameData ?? GetRandomMinigameDataByRoom(_minigameRoomType);
-
                 }
+
                 return minigameData;
             }
+
             #endregion Minigames Functions
         }
 
@@ -199,7 +217,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                 (NPCData.ConversationModel)roomData.NpcData.conversationsModels?.GetValue(random.Next(0,
                     roomData.NpcData.conversationsModels.Length));
 
-            var npcResponse = new NPCResponse() { response = new Response(){ responseState = ResponseState.Success  }};
+            var npcResponse = new NPCResponse() { response = new Response() { responseState = ResponseState.Success } };
             switch (npcChoice)
             {
                 case NPCDecision.Leave: break;
@@ -222,7 +240,8 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                     break;
 
                 default:
-                    npcResponse.response = new Response(){
+                    npcResponse.response = new Response()
+                    {
                         responseState = ResponseState.Error,
                         message =
                             $"<color>The {nameof(NPCDecision)} {npcChoice} is not included in any possible choises.</color>"
@@ -245,6 +264,14 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             int roomIndex = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].SelectedRoom;
             RoomData roomData = playerTowerProgress.TowerMap.floors[playerTowerProgress.CurrentFloor]
                 .RoomData[roomIndex];
+            bool isBossRoom = roomData.RoomType == RoomType.Boss;
+            if (isBossRoom && playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step == 0)
+            {
+                playerTowerProgress.PlayerData.health = playerTowerProgress.PlayerData.gold;
+            }
+
+            playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step++;
+
             List<EnemyData> enemies = roomData.CombatData.Enemies.ToList();
             if (isBet)
             {
@@ -298,7 +325,18 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                         : diceResponses[m].diceResult;
                     int difference = result - enemies[i].diceResults[k];
 
-                    playerTowerProgress.PlayerData.gold += difference;
+                    if (isBossRoom)
+                    {
+                        if (difference < 0)
+                        {
+                            playerTowerProgress.PlayerData.health += difference;
+                        }
+                    }
+                    else
+                    {
+                        playerTowerProgress.PlayerData.gold += difference;
+                    }
+
 
                     if (difference >= 0)
                     {
@@ -308,31 +346,46 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                             enemies[i].stats.isAlive = false;
                         }
                     }
-
                     m++;
-                    if (playerTowerProgress.PlayerData.gold <= 0)
+                    if (isBossRoom)
                     {
-                        playerTowerProgress.PlayerData.gold = 0;
-                        combatResponse.isVictory = false;
-                        break;
+                        if (playerTowerProgress.PlayerData.health <= 0)
+                        {
+                            playerTowerProgress.PlayerData.health = 0;
+                            combatResponse.isVictory = false;
+                            break;
+                        }
+                    }
+                    else
+                    {
+                        if (playerTowerProgress.PlayerData.gold <= 0)
+                        {
+                            playerTowerProgress.PlayerData.gold = 0;
+                            combatResponse.isVictory = false;
+                            break;
+                        }
                     }
                 }
             }
 
             combatResponse.diceResults = diceResponses.ToArray();
-            if (playerTowerProgress.PlayerData.gold <= 0) return (combatResponse, playerTowerProgress);
 
-            if (roomData.RoomType == RoomType.Boss && AreAllEnemiesKilled(enemies))
+            if (roomData.RoomType == RoomType.Boss && playerTowerProgress.PlayerData.health > 0 &&
+                AreAllEnemiesKilled(enemies))
             {
                 combatResponse.isVictory = true;
             }
 
-            if (roomData.RoomType == RoomType.Combat)
+            if (roomData.RoomType == RoomType.Combat && playerTowerProgress.PlayerData.gold > 0)
             {
                 combatResponse.isVictory = true;
             }
 
+            combatResponse.playerData = playerTowerProgress.PlayerData;
+            combatResponse.roomData = roomData;
+            
             return (combatResponse, playerTowerProgress);
+
 
             bool AreAllEnemiesKilled(List<EnemyData> enemyData)
             {
@@ -433,7 +486,6 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             trapResponse.step = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step;
             return (trapResponse, playerTowerProgress);
         }
-
 
         #region Minigame Utilities
 

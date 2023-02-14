@@ -8,9 +8,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
 {
     public class DiceRoller : MonoBehaviour
     {
-        [SerializeField] private List<int> receivedValues;
         private PoolManager _poolManager;
-        public int[] num;
 
         void Start()
         {
@@ -658,26 +656,22 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
                             if (simulatedDiceRoll[dicelistcount] != 0)
                             {
                                 //Reset Mesh to original position.
-                                dice.transform.GetChild(dicesSidesList[dicelistcount]).localEulerAngles =
+                                dice.diceMesh.localEulerAngles =
                                     new Vector3(0, 0, 0);
                                 defaultVector = new Vector3(0, 0, 0);
 
                                 //Get the directions for the roll we want.
                                 wantedRollDirection =
-                                    dice.transform.GetChild(dice.diceRollDeterministic - 1).localPosition -
+                                    dice.positions[dice.diceRollDeterministic - 1].localPosition -
                                     defaultVector;
-                                //Debug.DrawLine(dice.transform.GetChild((wantedRoll[dicelistcount]) - 1).localPosition, defaultVector, Color.green, 200);
-
                                 //Get the directions for the roll we simulated.
                                 simulatedRollDirection =
-                                    dice.transform.GetChild((simulatedDiceRoll[dicelistcount]) - 1).localPosition -
+                                    dice.positions[(simulatedDiceRoll[dicelistcount]) - 1].localPosition -
                                     defaultVector;
-                                //Debug.DrawLine(dice.transform.GetChild((simulatedDiceRoll[dicelistcount]) - 1).localPosition, defaultVector, Color.red, 200);
-
                                 //Rotate the mesh to the correct position
-                                dice.transform.GetChild(dicesSidesList[dicelistcount]).localRotation *=
+                                dice.diceMesh.localRotation *=
                                     Quaternion.FromToRotation(wantedRollDirection, simulatedRollDirection);
-                                //Debug.Log("Rotating: " + wantedRollDirection + " " + simulatedRollDirection);
+
 
                                 dicelistcount++;
                             }

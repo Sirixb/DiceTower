@@ -24,6 +24,9 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         IObjectPool<MonoBehaviour> IPoolObject.MyPool => _myPool;
         public TMP_Text[] tex;
         
+        public Transform diceMesh;
+        public Transform[] positions;
+
     
         public enum diceTypeList
         {
