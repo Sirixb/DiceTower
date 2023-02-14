@@ -5,6 +5,9 @@ using UnityEngine;
 
 namespace _DiceTower.Scripts.HomeScripts.HomeUI
 {
+    /// <summary>
+    /// VersionUI serves as a singleton to display the current version of the application.
+    /// </summary>
     public class VersionUI : MonoBehaviour
     {
         [SerializeField] private TMP_Text versionText;
@@ -25,7 +28,9 @@ namespace _DiceTower.Scripts.HomeScripts.HomeUI
 
             DontDestroyOnLoad(this.gameObject);
         }
-
+        /// <summary>
+        /// On Start, sets the versionText to the Application.version.
+        /// </summary>
         void Start()
         {
             versionText.text = Application.version;

@@ -9,6 +9,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using PixelCrushers.DialogueSystem;
 using _DiceTower.Scripts.DataClasses;
+using _DiceTower.Scripts.GameplayScripts.Minigames;
 using TMPro;
 
 namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts {

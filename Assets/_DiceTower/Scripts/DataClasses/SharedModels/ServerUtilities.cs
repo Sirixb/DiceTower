@@ -9,6 +9,11 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
 {
     public static class ServerUtilities
     {
+        /// <summary>
+        /// Creates a TowerMap with randomly selected RoomData.
+        /// </summary>
+        /// <param name="towerMap">TowerMap to create.</param>
+        /// <returns>A TowerMap with randomly selected RoomData.</returns>
         public static TowerMap CreateTower(TowerMap towerMap)
         {
             TowerMap playerTower = new TowerMap(towerMap.id);
@@ -42,6 +47,13 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             return playerTower;
         }
 
+        /// <summary>
+        /// Enters a room and sets the MinigameData of the room.
+        /// </summary>
+        /// <param name="_playerTowerProgress">PlayerTowerProgress to use.</param>
+        /// <param name="_minigameDatabase">MinigameDatabase to use.</param>
+        /// <param name="roomIndex">Index of the room to enter.</param>
+        /// <returns>An EnterRoomResponse.</returns>
         public static (EnterRoomResponse, PlayerTowerProgress) EnterRoomUtility(
             PlayerTowerProgress _playerTowerProgress, MinigameDatabase _minigameDatabase, int roomIndex)
         {
@@ -173,6 +185,12 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             #endregion Minigames Functions
         }
 
+        /// <summary>
+        /// Gets a random RoomData from a list of RoomData.
+        /// </summary>
+        /// <param name="rooms">List of RoomData.</param>
+        /// <returns>A random RoomData from the list.</returns>
+        /// TODO ADD SOME RULES IN ORDER TO HAVE SOME PRIORITIES LIKE GET A TREASURE FIRST IF THERE IS NO TREASURE IN THE TOWER YET
         private static RoomData GetRandomRoom(List<RoomData> rooms)
         {
             Random r = new Random();
@@ -180,6 +198,10 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             return rooms[index];
         }
 
+        /// <summary>
+        /// Creates the connections between the RoomData of the TowerMap.
+        /// </summary>
+        /// <param name="towerMap">TowerMap to create connections.</param>
         private static void CreateConnections(TowerMap towerMap)
         {
             for (int i = 0; i < towerMap.floors.Count - 1; i++)
@@ -206,6 +228,12 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             }
         }
 
+        /// <summary>
+        /// Handles the NPC interactions and rewards.
+        /// </summary>
+        /// <param name="npcChoice">Choice of the NPC.</param>
+        /// <param name="playerTowerProgress">PlayerTowerProgress to use.</param>
+        /// <returns>An NPCResponse.</returns>
         public static (NPCResponse, PlayerTowerProgress) NpcUtility(NPCDecision npcChoice,
             PlayerTowerProgress playerTowerProgress)
         {
@@ -252,6 +280,14 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             return (npcResponse, playerTowerProgress);
         }
 
+        /// <summary>
+        /// Executes a turn in a combat between the player and a set of enemies
+        /// </summary>
+        /// <param name="playerTowerProgress">Player progress with current tower information</param>
+        /// <param name="isBet">Whether the combat includes bet enemies or not</param>
+        /// <param name="dicesDB">Database of available dices</param>
+        /// <returns>Tuple with CombatResponse and updated PlayerTowerProgress</returns>
+        /// <returns>Tuple containing a CombatResponse with the combat data and the updated PlayerTowerProgress</returns>
         public static (CombatResponse, PlayerTowerProgress) Combat(PlayerTowerProgress playerTowerProgress, bool isBet,
             DiceDB dicesDB)
         {
@@ -346,6 +382,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                             enemies[i].stats.isAlive = false;
                         }
                     }
+
                     m++;
                     if (isBossRoom)
                     {
@@ -383,7 +420,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
 
             combatResponse.playerData = playerTowerProgress.PlayerData;
             combatResponse.roomData = roomData;
-            
+
             return (combatResponse, playerTowerProgress);
 
 
@@ -393,6 +430,13 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             }
         }
 
+        /// <summary>
+        /// Handles the trap utility.
+        /// </summary>
+        /// <param name="tile">The tile of the trap.</param>
+        /// <param name="step">The step of the trap.</param>
+        /// <param name="playerTowerProgress">The <see cref="PlayerTowerProgress"/> object.</param>
+        /// <returns>A <see cref="TrapResponse"/> object with the trap result and the <see cref="PlayerTowerProgress"/> object updated.</returns>
         public static PlayerTowerProgress CreatePlayerProgress(TowerMap towerMap)
         {
             PlayerTowerProgress playerTowerProgress = new PlayerTowerProgress();
@@ -409,7 +453,11 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             return playerTowerProgress;
         }
 
-
+        /// <summary>
+        /// Creates a new <see cref="TrapFloor"/> array with the specified size and random <see cref="TrapOptions"/>.
+        /// </summary>
+        /// <param name="size">The size of the array.</param>
+        /// <returns>A new <see cref="TrapFloor"/> array.</returns>
         public static TrapFloor[] CreateTrap(int size)
         {
             TrapFloor[] trapMatrix = new TrapFloor[size];
@@ -430,6 +478,13 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             return trapMatrix;
         }
 
+        /// <summary>
+        /// Handles the trap utility.
+        /// </summary>
+        /// <param name="tile">The tile of the trap.</param>
+        /// <param name="step">The step of the trap.</param>
+        /// <param name="playerTowerProgress">The <see cref="PlayerTowerProgress"/> object.</param>
+        /// <returns>A <see cref="TrapResponse"/> object with the trap result and the <see cref="PlayerTowerProgress"/> object updated.</returns>
         public static (TrapResponse trapResponse, PlayerTowerProgress _playerTowerProgress) TrapUtility(int tile,
             int step, PlayerTowerProgress playerTowerProgress)
         {
@@ -489,58 +544,80 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
 
         #region Minigame Utilities
 
-        public static (RPSResponse _rpsResponse, PlayerTowerProgress _playerTowerProgress) RPSRequest(RockPaperScissorType _playerSelection, PlayerTowerProgress _playerTowerProgress) {
+        /// <summary>
+        /// Handles the Rock-Paper-Scissor request.
+        /// </summary>
+        /// <param name="_playerSelection">The selection of the player.</param>
+        /// <param name="_playerTowerProgress">The <see cref="PlayerTowerProgress"/> object.</param>
+        /// <returns>A <see cref="RPSResponse"/> object with the request result, the minigame result and the rewards if exists.</returns>
+        public static (RPSResponse _rpsResponse, PlayerTowerProgress _playerTowerProgress) RPSRequest(
+            RockPaperScissorType _playerSelection, PlayerTowerProgress _playerTowerProgress)
+        {
             var roomProgress = _playerTowerProgress.TowerProgress[_playerTowerProgress.CurrentFloor];
-            var currentRoom = _playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor].RoomData[roomProgress.SelectedRoom];
+            var currentRoom = _playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor]
+                .RoomData[roomProgress.SelectedRoom];
             var rpcTypes = (RockPaperScissorType[])Enum.GetValues(typeof(RockPaperScissorType));
-            
+
             var random = new Random();
             var randomType = rpcTypes[random.Next(0, rpcTypes.Length)];
             var minigameResult = DetermineWinner();
 
             // Register into the progress the minigame result to use it in analitics in a future
-            roomProgress.MinigameResultData = new MinigameResultData() { 
+            roomProgress.MinigameResultData = new MinigameResultData()
+            {
                 MinigameType = MinigameType.RockPaperScissor,
                 MinigameResult = minigameResult
             };
 
             // If the player won, set the stats into playerTowerProgress
-            if (minigameResult == MinigameResult.Win) 
+            if (minigameResult == MinigameResult.Win)
                 SetMinigameRewards(_playerTowerProgress, currentRoom.MinigameRewardModels);
 
             // Return the RPS response with the request result, the minigame result and the rewards if exists
-            return (new RPSResponse() {
+            return (new RPSResponse()
+            {
                 response = new Response() { responseState = ResponseState.Success },
                 MinigameResult = minigameResult,
                 NPCResultType = randomType,
-                minigameRewardModels = currentRoom.MinigameRewardModels?.Select(x => (MinigameRewardModel)x.Clone())?.ToArray() 
+                minigameRewardModels = currentRoom.MinigameRewardModels?.Select(x => (MinigameRewardModel)x.Clone())
+                    ?.ToArray()
             }, _playerTowerProgress);
 
             #region RPSRequest - Internal
+
             // Determine the winner of the RPS according the value of the NPC and the value of the Player
             MinigameResult DetermineWinner() =>
-                _playerSelection == randomType ?
+                _playerSelection == randomType
+                    ?
                     // If the value is equal than npc, tie.
                     MinigameResult.Tie
-                    : 
-                    (_playerSelection, randomType) switch {
+                    : (_playerSelection, randomType) switch
+                    {
                         // If the value of the player and enemy is one of these, win. 
                         (RockPaperScissorType.rock, RockPaperScissorType.scissor) or
-                        (RockPaperScissorType.scissor, RockPaperScissorType.paper) or
-                        (RockPaperScissorType.paper, RockPaperScissorType.rock)
+                            (RockPaperScissorType.scissor, RockPaperScissorType.paper) or
+                            (RockPaperScissorType.paper, RockPaperScissorType.rock)
                             => MinigameResult.Win,
 
                         // If the values is not determined up, lose.
                         _ => MinigameResult.Lose,
                     };
+
             #endregion RPSRequest - Internal
         }
 
-        /// <summary> Set player values according the rewards getted in the minigame </summary>
-        private static void SetMinigameRewards(PlayerTowerProgress _playerTowerProgres, MinigameRewardModel[] _minigameRewards) {
+        /// <summary>
+        /// Set player values according the rewards got in the minigame 
+        /// </summary>
+        /// <param name="_playerTowerProgres">Player's
+        private static void SetMinigameRewards(PlayerTowerProgress _playerTowerProgres,
+            MinigameRewardModel[] _minigameRewards)
+        {
             if (_minigameRewards != null)
-                foreach (var rewardModel in _minigameRewards) {
-                    switch (rewardModel.RewardType) {
+                foreach (var rewardModel in _minigameRewards)
+                {
+                    switch (rewardModel.RewardType)
+                    {
                         case RewardType.Currency:
                             _playerTowerProgres.PlayerData.gold += rewardModel.Quantity;
                             break;
@@ -553,6 +630,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                     }
                 }
         }
+
         #endregion
     }
 }

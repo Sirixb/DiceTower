@@ -19,7 +19,13 @@ namespace _DiceTower.Scripts.Networking
         {
             _localServer = gameObject.AddComponent<LocalServer.LocalServer>();
         }
-
+        /// <summary>
+        /// Sends a request to the local server.
+        /// </summary>
+        /// <typeparam name="T">The type of the returned object.</typeparam>
+        /// <param name="functionName">The name of the function to call.</param>
+        /// <param name="functionParameter">The function parameters.</param>
+        /// <param name="callback">The callback action.</param>
         public void SendRequest<T>(string functionName, Dictionary<string, object> functionParameter,
             Action<T> callback)
         {
@@ -54,7 +60,11 @@ namespace _DiceTower.Scripts.Networking
                     break;
             }
         }
-
+        /// <summary>
+        /// Gets the title data associated with the given keys.
+        /// </summary>
+        /// <param name="keys">The keys.</param>
+        /// <param name="onTitleReceived">The callback action.</param>
         public void GetTitleData(List<string> keys, Action<Dictionary<string, string>> onTitleReceived)
         {
             Dictionary<string, string> dictionary = new Dictionary<string, string>();
@@ -73,7 +83,10 @@ namespace _DiceTower.Scripts.Networking
 
             onTitleReceived?.Invoke(dictionary);
         }
-
+        /// <summary>
+        /// Checks if the request handler is ready.
+        /// </summary>
+        /// <returns>Returns true if the request handler is ready.</returns>
         public bool IsReady()
         {
             return true;

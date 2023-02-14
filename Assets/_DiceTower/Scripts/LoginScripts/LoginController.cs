@@ -24,14 +24,18 @@ namespace _DiceTower.Scripts.LoginScripts
             AutoLogin();
         }
 
-
+        ///<summary>
+        /// Shows the LoginScreen with an OnLoginComplete event to check if the login was successful.
+        ///</summary>
+        ///<param name="result">The result of the login.</param>
+        ///<param name="mail">The mail of the user.</param>
+        ///<param name="password">The password of the user.</param>
         private void ShowLoginScreen()
         {
             // subscribe to success login
             LoginForm.Initialize();
             LoginForm.OnLogined += OnLoginComplete;
         }
-
         private void OnLoginComplete(CBSLoginResult result, string mail, string password)
         {
             if (result.IsSuccess)
@@ -45,7 +49,9 @@ namespace _DiceTower.Scripts.LoginScripts
                 SceneManager.LoadScene(1);
             }
         }
-
+        ///<summary>
+        /// AutoLogins the user if the mail and password are saved in the PlayerPrefs.
+        ///</summary>
         private void AutoLogin()
         {
             string mail = PlayerPrefs.GetString("mail");
@@ -55,7 +61,11 @@ namespace _DiceTower.Scripts.LoginScripts
                 LoginForm.Login(mail, password);
             }
         }
-
+        ///<summary>
+        /// Saves the user's mail and password in the PlayerPrefs.
+        ///</summary>
+        ///<param name="mail">The mail of the user.</param>
+        ///<param name="password">The password of the user.</param>
         private void SaveUserInfo(string mail, string password)
         {
             PlayerPrefs.SetString("mail", mail);

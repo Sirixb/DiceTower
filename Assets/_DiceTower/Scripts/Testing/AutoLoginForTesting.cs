@@ -1,42 +1,50 @@
-using System.Collections;
-using System.Collections.Generic;
 using CBS;
 using PlayFab;
 using UnityEngine;
-using UnityEngine.Serialization;
 
-public class AutoLoginForTesting : MonoBehaviour
+namespace _DiceTower.Scripts.Testing
 {
+    public class AutoLoginForTesting : MonoBehaviour
+    {
 #if UNITY_EDITOR
-    public string mail = "test@test.com";
-    public string password = "123456";
-    private IAuth Auth { get; set; }
+        public string mail = "test@test.com";
+        public string password = "123456";
+        private IAuth Auth { get; set; }
 
-    void Start()
-    {
-        Auth = CBSModule.Get<CBSAuth>();
-        if (!PlayFabSettings.staticPlayer.IsClientLoggedIn())
+        void Start()
         {
-            Login(mail, password);
+            Auth = CBSModule.Get<CBSAuth>();
+            if (!PlayFabSettings.staticPlayer.IsClientLoggedIn())
+            {
+                Login(mail, password);
+            }
         }
-    }
-
-    public void Login(string mail, string password)
-    {
-        var loginRequest = new CBSMailLoginRequest
+        /// <summary>
+        /// Automatically Logs in the user using the mail and password provided
+        /// </summary>
+        /// <param name="mail">The mail of the user</param>
+        /// <param name="password">The password of the user</param>
+        /// <returns>If the login was successful</returns>
+        public void Login(string mail, string password)
         {
-            Mail = mail,
-            Password = password
-        };
-        Auth.LoginWithMailAndPassword(loginRequest, OnUserLogined);
-    }
-
-    private void OnUserLogined(CBSLoginResult result)
-    {
-        if (result.IsSuccess)
-        {
-            Debug.Log("Successfully Login in");
+            var loginRequest = new CBSMailLoginRequest
+            {
+                Mail = mail,
+                Password = password
+            };
+            Auth.LoginWithMailAndPassword(loginRequest, OnUserLogined);
         }
-    }
+        /// <summary>
+        /// Checks if the user successfully logged in
+        /// </summary>
+        /// <param name="result">The result of the login request</param>
+        private void OnUserLogined(CBSLoginResult result)
+        {
+            if (result.IsSuccess)
+            {
+                Debug.Log("Successfully Login in");
+            }
+        }
 #endif
+    }
 }

@@ -11,7 +11,10 @@ namespace _DiceTower.Scripts.GameplayScripts
         private IObjectPool<MonoBehaviour> _myPool;
         IObjectPool<MonoBehaviour> IPoolObject.MyPool => _myPool;
 
-        // Start is called before the first frame update
+        /// <summary>
+        /// Sets the enemy data to the current enemy data.
+        /// </summary>
+        /// <param name="enemyData">The EnemyData to set.</param>
         public void SetEnemy(EnemyData enemyData)
         {
             CurrentEnemyData = new EnemyData();
@@ -19,12 +22,17 @@ namespace _DiceTower.Scripts.GameplayScripts
             CurrentEnemyData.stats = (Stats)enemyData.stats.Clone();
         }
 
-
+        /// <summary>
+        /// Sets the object pool.
+        /// </summary>
+        /// <param name="pool">The IObjectPool to set.</param>
         public void SetPool(IObjectPool<MonoBehaviour> pool)
         {
             _myPool = pool;
         }
-
+        /// <summary>
+        /// Releases the object back into the pool.
+        /// </summary>
         public void Release()
         {
             if (_myPool != null)

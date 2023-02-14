@@ -2,6 +2,7 @@ using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using System.Collections.Generic;
+using _DiceTower.Scripts.GameplayScripts.Minigames;
 using UnityEngine;
 using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 using static _DiceTower.Scripts.DataClasses.MinigameDatabase.MinigameData;
@@ -13,7 +14,10 @@ namespace _DiceTower.Scripts.GameplayScripts {
 
         public override MinigameType MinigameType => MinigameType.RockPaperScissor;
         protected override string MinigameUIView => "RockPaperScissor";
-
+        /// <summary>
+        /// Initializes the minigame with a given <paramref name="_minigameData"/>
+        /// </summary>
+        /// <param name="_minigameData">the minigame's data</param>
         public override void SetMinigame(MinigameData _minigameData) {
             base.SetMinigame(_minigameData);
 

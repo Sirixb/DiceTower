@@ -8,6 +8,12 @@ using UnityEngine.Pool;
 
 namespace _DiceTower.Scripts.Utilities
 {
+    /// <summary>
+    /// PoolManager class is a service used to handle objects pooling.
+    /// </summary>
+    /// <param name="Instance">Instance of the PoolManager </param>
+    /// <param name="_poolDictionary">A dictionary of the IObjectPool of MonoBehaviour</param>
+    /// <param name="_assetsManager">AssetsManager instance</param>
     public class PoolManager : MonoBehaviour, IService
     {
         public static PoolManager Instance = null;
@@ -32,7 +38,11 @@ namespace _DiceTower.Scripts.Utilities
             _poolDictionary = new Dictionary<string, IObjectPool<MonoBehaviour>>();
         }
 
-
+        /// <summary>
+        /// Creates a pool of objects of type T.
+        /// </summary>
+        /// <param name="id">The identifier of the object pool</param>
+        /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
         private void CreatePool<T>(string id) where T : MonoBehaviour
         {
             if (!_poolDictionary.ContainsKey(id))
@@ -44,7 +54,12 @@ namespace _DiceTower.Scripts.Utilities
                 );
             }
         }
-
+        /// <summary>
+        /// Spawns an object from the pool.
+        /// </summary>
+        /// <param name="id">The identifier of the object pool</param>
+        /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
+        /// <returns>A MonoBehaviour object</returns>
         public T Spawn<T>(string id) where T : MonoBehaviour
         {
             if (!_poolDictionary.ContainsKey(id))
@@ -54,7 +69,14 @@ namespace _DiceTower.Scripts.Utilities
 
             return (T)_poolDictionary[id].Get();
         }
-
+        /// <summary>
+        /// Spawns an object from the pool with a given position and parent transform.
+        /// </summary>
+        /// <param name="id">The identifier of the object pool</param>
+        /// <param name="position">The position at which the object will be spawned</param>
+        /// <param name="parent">The Transform of the parent of the spawned object</param>
+        /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
+        /// <returns>A MonoBehaviour object</returns>
         public T Spawn<T>(string id, Vector3 position, Transform parent) where T : MonoBehaviour
         {
             if (!_poolDictionary.ContainsKey(id))
@@ -67,7 +89,12 @@ namespace _DiceTower.Scripts.Utilities
             spawnedObject.transform.parent = parent;
             return (T)spawnedObject;
         }
-
+        /// <summary>
+        /// Initializes an object pool.
+        /// </summary>
+        /// <param name="id">The identifier of the object pool</param>
+        /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
+        /// <returns>A MonoBehaviour object</returns>
         private MonoBehaviour IntializePool<T>(string id) where T : MonoBehaviour
         {
             MonoBehaviour prefab = _assetsManager.LoadPrefab<T>(id);
@@ -83,17 +110,26 @@ namespace _DiceTower.Scripts.Utilities
 
             return objectBase;
         }
-
+        /// <summary>
+        /// Takes an object from the pool.
+        /// </summary>
+        /// <param name="objectBase">The MonoBehaviour object to take from the pool</param>
         private void TakeFromPool(MonoBehaviour objectBase)
         {
             objectBase.gameObject.SetActive(true);
         }
-
+        /// <summary>
+        /// Removes an object from the pool.
+        /// </summary>
+        /// <param name="objectBase">The MonoBehaviour object to remove from the pool</param>
         private void RemoveFromPool(MonoBehaviour objectBase)
         {
             objectBase.gameObject.SetActive(false);
         }
-
+        /// <summary>
+        /// Checks if the service is ready.
+        /// </summary>
+        /// <returns>True if the service is ready</returns>
         public bool IsReady()
         {
             return true;
@@ -107,26 +143,4 @@ namespace _DiceTower.Scripts.Utilities
         public void Release();
     }
 
-// public class OtherPoolObject : MonoBehaviour
-// {
-//     public IObjectPool<OtherPoolObject> myPool;
-//     public void SetPool(IObjectPool<OtherPoolObject> pool)
-//     {
-//         myPool = pool;
-//     }
-//
-//     public void Release()
-//     {
-//         if (myPool != null)
-//         {
-//         myPool.Release(this);
-//
-//         }
-//         else
-//         {
-//             Debug.LogError($"This object {name} is not pooled");
-//             Destroy(this.gameObject);
-//         }
-//     }
-// }
 }

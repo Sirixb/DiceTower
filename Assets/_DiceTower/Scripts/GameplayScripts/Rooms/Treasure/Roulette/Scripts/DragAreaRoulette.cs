@@ -15,7 +15,10 @@ public class DragAreaRoulette : MonoBehaviour, IDragHandler, IEndDragHandler
 
 
     public event Action<float> OnEndDragAction;
-
+    /// <summary>
+    /// Handles the drag and end drag events
+    /// </summary>
+    /// <param name="eventData">Event data of the drag</param>
     public void OnDrag(PointerEventData eventData)
     {
         if (!isDragging)
@@ -25,7 +28,10 @@ public class DragAreaRoulette : MonoBehaviour, IDragHandler, IEndDragHandler
             isDragging = true;
         }
     }
-
+    /// <summary>
+    /// Handles the end drag event
+    /// </summary>
+    /// <param name="eventData">Event data of the end drag</param>
     public void OnEndDrag(PointerEventData eventData)
     {
         isDragging = false;
@@ -35,7 +41,10 @@ public class DragAreaRoulette : MonoBehaviour, IDragHandler, IEndDragHandler
         OnEndDragAction?.Invoke(speed);
         //gameObject.SetActive(false);
     }
-
+    /// <summary>
+    /// Calculates the speed of the drag
+    /// </summary>
+    /// <returns>Speed of the drag</returns>
     public float CalculateSpeed()
     {
         float distance = Vector3.Distance(startDragPosition, endDragPosition) *
