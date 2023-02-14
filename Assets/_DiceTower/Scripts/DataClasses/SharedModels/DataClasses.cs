@@ -311,11 +311,17 @@ namespace _DiceTower.Scripts.DataClasses
             public string minigameName;
 
             public RockPaperScissorModel rockPaperScissorModel;
+            public the_straw_warriorsModel The_straw_warriorsModel;
 
             #region Minigames Models
 
             [Serializable]
             public class RockPaperScissorModel
+            {
+                public float duration;
+            }
+            [Serializable]
+            public class the_straw_warriorsModel
             {
                 public float duration;
             }
