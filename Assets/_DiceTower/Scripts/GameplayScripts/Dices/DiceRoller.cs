@@ -10,11 +10,16 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
     {
         private PoolManager _poolManager;
 
-        void Start()
+        /// <summary>
+        /// Awake method to get the Pool Manager.
+        /// </summary>
+        void Awake()
         {
             _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
         }
-
+        /// <summary>
+        /// Initialize the dices.
+        /// </summary>
         private void InitializeDices()
         {
             //Store all dice positions
@@ -23,16 +28,18 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
                 StorePosition(dice.gameObject);
             }
         }
-
+        /// <summary>
+        /// Update method to call RollUpdate.
+        /// </summary>
         public void Update()
         {
             RollUpdate();
         }
-
-        /* public void SetDiceFaces(List<Dice> diceList)
-         {
-             
-         }*/
+        /// <summary>
+        /// Set the dice list and values.
+        /// </summary>
+        /// <param name="diceList">List of dice.</param>
+        /// <param name="values">Roll values of dice.</param>
         public void SetDices(List<Dice> diceList, List<int> values)
         {
             ReleaseDices();
@@ -60,7 +67,10 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
 
             InitializeDices();
         }
-
+        /// <summary>
+        /// Get the dice values.
+        /// </summary>
+        /// <returns>List of dice values.</returns>
         public List<int> GetDicesValues()
         {
             List<int> values = new List<int>();
@@ -71,7 +81,9 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
 
             return values;
         }
-
+        /// <summary>
+        /// Release the dices in the pool to use them later.
+        /// </summary>
         public void ReleaseDices()
         {
             if (dicesList != null)
@@ -84,7 +96,9 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
 
             dicesList = new List<DeterministicDiceTimba>();
         }
-
+        /// <summary>
+        /// Roll the dice.
+        /// </summary>
         public void Roll()
         {
             rollDice = true;

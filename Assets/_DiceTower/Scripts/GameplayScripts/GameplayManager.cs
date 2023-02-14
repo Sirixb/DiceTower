@@ -6,6 +6,7 @@ using _DiceTower.Scripts.DataClasses.SharedModels;
 using _DiceTower.Scripts.GameplayScripts.Dices;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using _DiceTower.Scripts.GameplayScripts.Rooms;
+using _DiceTower.Scripts.GameplayScripts.Rooms.Treasure;
 using _DiceTower.Scripts.Networking;
 using Timba.Patterns;
 using UnityEngine;

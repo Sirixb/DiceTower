@@ -23,6 +23,12 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         private bool _isLinesCreated = false;
         public event Action<int, int> OnLevelSelected;
 
+        /// <summary>
+        /// CreateMap creates the map UI displaying all the levels and connections between them.
+        /// </summary>
+        /// <param name="map"> Tower map to be created.</param>
+        /// <param name="currentLayer"> Int representing the current floor in the tower.</param>
+        /// <param name="previewsRoom"> Int representing the previews room.</param>
         public void CreateMap(TowerMap map, int currentLayer, int previewsRoom)
         {
             DestroyRooms();
@@ -43,11 +49,17 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
             }
 
             StartCoroutine(CreateLinesDelayed(map, currentLayer));
-//SET THE SCROLL POSITION TU THE CURRENT LEVEL
-            //    SetScrollLevel(1 - ((float)currentLayer / map.layers.Count));
-            //SetScrollLevel(((float)currentLayer / map.layers.Count));
         }
 
+        /// <summary>
+        /// Determines if a room is active.
+        /// </summary>
+        /// <param name="map">The map.</param>
+        /// <param name="currentLayer">The current floor in the tower.</param>
+        /// <param name="previewsRoom">The previews room in the tower.</param>
+        /// <param name="roomLayer">The room's floor.</param>
+        /// <param name="roomIndex">The room's index.</param>
+        /// <returns>True if the room is active, false otherwise.</returns>
         private bool IsThisRoomActive(TowerMap map, int currentLayer, int previewsRoom, int roomLayer, int roomIndex)
         {
             if (currentLayer != roomLayer)
@@ -65,7 +77,11 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
                 return true;
             }
         }
-
+        /// <summary>
+        /// Creates lines that connect rooms.
+        /// </summary>
+        /// <param name="map">The map.</param>
+        /// <param name="currentLayer">The current floor in the map.</param>
         private IEnumerator CreateLinesDelayed(TowerMap map, int currentLayer)
         {
             if (!_isLinesCreated)
@@ -87,7 +103,9 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
 
             yield return new WaitForSeconds(2);
         }
-
+        /// <summary>
+        /// Destroys all lines.
+        /// </summary>
         private void DestroyLines()
         {
             if (_lines != null && _lines.Count > 0)
@@ -98,7 +116,11 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
                 }
             }
         }
-
+        /// <summary>
+        /// Creates all lines.
+        /// </summary>
+        /// <param name="map">The map.</param>
+        /// <param name="currentLayer">The current floor in the map.</param>
         private void CreateLines(TowerMap map, int currentLayer)
         {
             _lines = new List<UILineRenderer>();
@@ -140,12 +162,18 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
                 }
             }
         }
-
+        /// <summary>
+        /// Selects a level.
+        /// </summary>
+        /// <param name="layer">The level's layer.</param>
+        /// <param name="level">The level's index.</param>
         private void SelectLevel(int layer, int level)
         {
             OnLevelSelected?.Invoke(layer, level);
         }
-
+        /// <summary>
+        /// Destroys all rooms.
+        /// </summary>
         private void DestroyRooms()
         {
             if (_layers != null)
@@ -159,7 +187,10 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
             _layers = new List<GameObject>();
             _levels = new List<List<MapUILevel>>();
         }
-
+        /// <summary>
+        /// Sets the scrollview level.
+        /// </summary>
+        /// <param name="value">The scrollview level.</param>
         public void SetScrollLevel(float value)
         {
             scrollView.verticalScrollbar.value = value;

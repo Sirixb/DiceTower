@@ -14,6 +14,9 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables {
         private DataBaseManager DataBaseManager { get; set; }
 
 #if UNITY_EDITOR
+        /// <summary>
+        /// Generates a JSON file from the MinigameDatabase object of this ScriptableObject.
+        /// </summary>
         [Sirenix.OdinInspector.Button]
         public void GenerateJson() {
             string json = JsonUtility.ToJson(MinigameDatabase, true);

@@ -15,8 +15,10 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
         [SerializeField] private List<Sprite> spriteList;
         public Dictionary<string, Sprite> SpriteDictionary;
 
-        // Update is called once per frame
-        [Sirenix.OdinInspector.Button]
+        /// <summary>
+        /// Create a dictionary of the sprites from the list.
+        /// </summary>
+        /// <param name="spriteList">The list of sprites.</param>
         public void CreateDictionary()
         {
             if (SpriteDictionary != null) return;
@@ -33,6 +35,12 @@ namespace _DiceTower.Scripts.DataClasses.DataScriptables
         }
 
 #if UNITY_EDITOR
+        
+        /// <summary>
+        /// Create a dictionary of the sprites from the list and clear the list.
+        /// </summary>
+        /// <param name="spriteList">The list of sprites.</param>
+        [Sirenix.OdinInspector.Button]
         private void CreateSpritesDictionaryAndClearList()
         {
             SpriteDictionary = new Dictionary<string, Sprite>();
