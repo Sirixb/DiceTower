@@ -113,6 +113,16 @@ namespace _DiceTower.Scripts.LocalServer
             return (T)(object)trapResponse;
         }
 
+        public T RPSRequest<T>(Dictionary<string, object> functionParameter) { 
+            var playerSelection = (RockPaperScissorType)functionParameter["playerSelection"];
+
+            RPSResponse rpsResponse;
+            (rpsResponse, _playerTowerProgress) =
+                ServerUtilities.RPSRequest(playerSelection, _playerTowerProgress);
+
+            return (T)(object)rpsResponse;
+        }
+
         #endregion
 
         #region FUNCTIONS

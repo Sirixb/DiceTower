@@ -40,6 +40,8 @@ namespace _DiceTower.Scripts.DataClasses
         public bool IsCompleted;
         public int step;
 
+        public MinigameResultData MinigameResultData;
+
         public TowerProgress()
         {
             SelectedRoom = -1;
@@ -56,7 +58,10 @@ namespace _DiceTower.Scripts.DataClasses
         public TrapData TrapData;
         public TreasureData Treasure;
 
-        /// <summary> Data of the minigame used by the controller to set the necessaries to play </summary>
+        /// <summary> The reward given to the player if he successfully completed the designated minigame on this floor. </summary>
+        public MinigameRewardModel[] MinigameRewardModels;
+
+        /// <summary> Set on run. Data of the minigame used by the controller to set the necessaries to play </summary>
         public MinigameData MinigameData;
 
         public List<int> connections;
@@ -314,9 +319,13 @@ namespace _DiceTower.Scripts.DataClasses
 
             #region Minigames Models
 
+            [Serializable] public abstract class MinigameModel {
+                public abstract string ID { get; }
+            }
+
             [Serializable]
-            public class RockPaperScissorModel
-            {
+            public class RockPaperScissorModel : MinigameModel {
+                public override string ID => "RockPaperScissor";
                 public float duration;
             }
 
@@ -330,5 +339,23 @@ namespace _DiceTower.Scripts.DataClasses
             public RoomType minigameRoomType;
             public MinigameType[] minigamesTypes;
         }
+
+    }
+
+    [Serializable]
+    public class MinigameRewardModel : ICloneable{
+        public RewardType RewardType;
+        public int Quantity;
+
+        /// <summary> Only valid if the RewardType is an item. The type of the item won </summary> .
+        public ItemType itemType;
+
+        public object Clone() => MemberwiseClone();
+    }
+
+    [Serializable]
+    public class MinigameResultData {
+        public MinigameType MinigameType;
+        public MinigameResult MinigameResult;
     }
 }

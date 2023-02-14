@@ -46,6 +46,12 @@ namespace _DiceTower.Scripts.Networking
                 case nameof(_localServer.TrapRequest):
                     callback.Invoke(_localServer.TrapRequest<T>(functionParameter));
                     break;
+                case nameof(_localServer.RPSRequest):
+                    callback.Invoke(_localServer.RPSRequest<T>(functionParameter));
+                    break;
+                default: 
+                    Debug.LogWarning($"<color=red>Couldn't get any request of name {functionName}</color>");
+                    break;
             }
         }
 

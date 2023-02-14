@@ -10,13 +10,14 @@ using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 namespace _DiceTower.Scripts.GameplayScripts {
     /// <summary> Controller abstract class that contains all minigames main data of the minigame to play </summary>
     public abstract class MinigameController : MonoBehaviour {
-        protected string m_name;
+        public string MinigameName { get; protected set; }
         protected MinigameData m_minigameData;
         protected AssetsManager m_assetManager;
         protected UIHandler m_uiHandler;
         protected IRequestHandler m_requestHandler;
 
         public event Action<MinigameResult> OnFinishMinigame;
+        public event Action OnOpenView;
 
         /// <summary> The type of minigame that this controller is </summary>
         public abstract MinigameType MinigameType { get; }
@@ -30,14 +31,22 @@ namespace _DiceTower.Scripts.GameplayScripts {
             m_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
         }
 
+        protected void OnEnable() {
+            OnFinishMinigame = null;
+            OnOpenView = null;
+        }
+
         /// <summary> Set the main data of the controller class to use in their sub-classes </summary>
         public virtual void SetMinigame(MinigameData _minigameData) {
-            m_name = _minigameData.minigameName;
+            MinigameName = _minigameData.minigameName;
             m_minigameData = _minigameData;
         }
 
         /// <summary> Open the Doozy Node UI View </summary>
-        public virtual void OpenView() => m_uiHandler.ShowView(MinigameUIView);
+        public virtual void OpenView() { 
+            m_uiHandler.ShowView(MinigameUIView);
+            OnOpenView?.Invoke();
+        }
 
         /// <summary> Play the minigame according subclass conditions</summary>
         public abstract void PlayMinigame();
