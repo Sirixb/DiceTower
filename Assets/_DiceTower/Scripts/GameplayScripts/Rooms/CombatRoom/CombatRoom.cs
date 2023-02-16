@@ -204,7 +204,7 @@ namespace _DiceTower.Scripts.GameplayScripts
                     Defeated();
                 }
 
-                if (_roomData.RoomType == RoomType.Boss && _playerData.health < 0)
+                if (_roomData.RoomType == RoomType.Boss && _playerData.health <= 0)
                 {
                     Defeated();
                 }
