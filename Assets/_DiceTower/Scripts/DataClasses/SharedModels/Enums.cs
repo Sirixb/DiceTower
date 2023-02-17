@@ -60,18 +60,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
         paper = 1,
         scissor = 2,
     }
-    public enum the_straw_warriorsType
-    {
-        warriors1 = 0,
-        warriors2 = 1,
-        warriors3 = 2,
-        warriors4 = 3,
-        warriors5 = 4,
-        warriors6 = 5,
-        warriors7 = 6,
-        warriors8 = 7,
-        warriors9 = 8,
-    }
+   
     public enum TrapOptions
     {
         None,
