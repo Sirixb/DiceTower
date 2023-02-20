@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses.SharedModels;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using _DiceTower.Scripts.Networking;
@@ -10,8 +11,9 @@ namespace _DiceTower.Scripts.GameplayScripts.Minigames {
     /// <summary> Controller abstract class that contains all minigames main data of the minigame to play </summary>
     public abstract class MinigameController : MonoBehaviour {
         public string MinigameName { get; protected set; }
+        public Dictionary<string, object> RoomVariables { get; protected set; }
+
         protected MinigameData m_minigameData;
-        protected AssetsManager m_assetManager;
         protected UIHandler m_uiHandler;
         protected IRequestHandler m_requestHandler;
 
@@ -25,7 +27,6 @@ namespace _DiceTower.Scripts.GameplayScripts.Minigames {
         protected abstract string MinigameUIView { get; }
 
         private void Awake() {
-            m_assetManager = ServiceLocator.Instance.GetService<AssetsManager>();
             m_uiHandler = ServiceLocator.Instance.GetService<UIHandler>();
             m_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
         }
@@ -40,6 +41,9 @@ namespace _DiceTower.Scripts.GameplayScripts.Minigames {
             MinigameName = _minigameData.minigameName;
             m_minigameData = _minigameData;
         }
+        
+        /// <summary> Set the room specific data required by the minigame </summary>
+        public void SetRoomVaribles(Dictionary<string, object> _roomVariables = null) => RoomVariables = _roomVariables;
 
         /// <summary> Open the Doozy Node UI View </summary>
         public virtual void OpenView() { 
@@ -51,6 +55,6 @@ namespace _DiceTower.Scripts.GameplayScripts.Minigames {
         public abstract void PlayMinigame();
 
         /// <summary> Finish the minigame invoking each action subscribed into the finish event </summary>
-        public void FinalizeMinigame(MinigameResult _minigameResult) => OnFinishMinigame?.Invoke(_minigameResult);
+        public virtual void FinalizeMinigame(MinigameResult _minigameResult) => OnFinishMinigame?.Invoke(_minigameResult);
     }
 }

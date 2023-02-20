@@ -1,6 +1,6 @@
-using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
 using _DiceTower.Scripts.GameplayScripts.Minigames;
+using System.Collections.Generic;
 using UnityEngine;
 using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 
@@ -13,8 +13,12 @@ namespace _DiceTower.Scripts.GameplayScripts {
         /// <summary> Controller used to play the minigame according controller rules and parameters </summary>
         MinigameController MinigameController { get; set; }
 
-        public void SetController(MinigameController _minigameController) {
+        /// <summary> Self reference to acced since inherited classes </summary>
+        IMinigame IMinigame { get; set; }
+
+        public sealed void SetController(MinigameController _minigameController) {
             MinigameController = _minigameController;
+            IMinigame = this;
 
             if (MinigameData != null)
                 MinigameController.SetMinigame(MinigameData);
@@ -24,15 +28,29 @@ namespace _DiceTower.Scripts.GameplayScripts {
             if (MinigameController != null) MinigameController.OnFinishMinigame += FinishMinigame;
         }
 
-        /// <summary> Funcion used to start the minigame </summary>
-        void StartMinigame();
+        /// <summary> Funtion used to start the minigame </summary>
+        public sealed void StartMinigame(Dictionary<string, object> _roomVariables = null) {
+            MinigameController?.SetRoomVaribles(_roomVariables);
+            MinigameController?.OpenView();
+            MinigameController?.PlayMinigame();
+
+            OnStartMinigame();
+        }
 
         /// <summary> Finish the minigame and invoke a function according the result </summary>
-        void FinishMinigame(MinigameResult _minigameResult) {
+        public sealed void FinishMinigame(MinigameResult _minigameResult) {
             if (MinigameController != null) MinigameController.OnFinishMinigame -= FinishMinigame;
             GoToNextRoom();
         }
 
+        /// <summary>
+        /// Abstract action invoked when the minigame is played. This will being used by the inherited class
+        /// </summary>
+        void OnStartMinigame();
+
+        /// <summary>
+        /// Abstract action invoked when the minigame is ended. This will being used by the inherited class
+        /// </summary>
         void GoToNextRoom();
     }
 }

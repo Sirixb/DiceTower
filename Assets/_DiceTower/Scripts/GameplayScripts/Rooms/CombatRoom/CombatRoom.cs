@@ -1,25 +1,23 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
 using _DiceTower.Scripts.GameplayScripts.Dices;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
-using _DiceTower.Scripts.Utilities;
+using _DiceTower.Scripts.GameplayScripts.Rooms;
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Linq;
 using Timba.Patterns;
 using UnityEngine;
-using Random = UnityEngine.Random;
 
-namespace _DiceTower.Scripts.GameplayScripts
-{
-    public class CombatRoom : DiceRoomController
+namespace _DiceTower.Scripts.GameplayScripts {
+    public class CombatRoom : AbstractRoom
     {
         [SerializeField] private Transform[] positions;
         private List<EnemyController> _enemies;
         private DataBaseManager _dataBase;
 
-        [SerializeField] private ParticleSystem particleSystem;
+        [SerializeField] private new ParticleSystem particleSystem;
         private readonly WaitForSeconds _waitForSeconds = new WaitForSeconds(1);
         [SerializeField] private DiceEnemySelectionUI diceEnemySelectionUI;
         private List<DiceResponse> _diceResponses;
@@ -60,10 +58,11 @@ namespace _DiceTower.Scripts.GameplayScripts
             _isVictory = false;
             combatUI.OnRollDiceButton -= AskServerDices;
             combatUI.OnRollDiceButton += AskServerDices;
+        }
+
+        public override void PlayRoom() =>
             // Some time to see the combar room
             Invoke(nameof(SetBet), 2);
-            //SetBet();
-        }
 
         private int GetEnemiesTotalHealth(EnemyData[] enemyData)
         {
@@ -195,7 +194,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
             if (_isVictory)
             {
-                Victory();
+                CompleteRoom();
             }
             else
             {

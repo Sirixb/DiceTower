@@ -7,8 +7,6 @@ using _DiceTower.Scripts.GameplayScripts.Dices;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
 using _DiceTower.Scripts.GameplayScripts.Minigames;
 using _DiceTower.Scripts.GameplayScripts.Rooms;
-using _DiceTower.Scripts.GameplayScripts.Rooms.TrapRoom;
-using _DiceTower.Scripts.GameplayScripts.Rooms.Treasure;
 using _DiceTower.Scripts.Networking;
 using Timba.Patterns;
 using UnityEngine;
@@ -18,9 +16,9 @@ namespace _DiceTower.Scripts.GameplayScripts
 {
     public class GameplayManager : MonoBehaviour, IService
     {
-        private Dictionary<RoomType, DiceRoomController> rooms;
+        private Dictionary<RoomType, AbstractRoom> rooms;
         private List<MinigameController> minigames;
-        private DiceRoomController _currentRoom;
+        private AbstractRoom _currentRoom;
         private MinigameController _minigameController;
         private DataBaseManager _dataBaseManager;
 
@@ -146,17 +144,19 @@ namespace _DiceTower.Scripts.GameplayScripts
 
             diceRoller.ReleaseDices();
             combatUI.ActiveRollDices(false);
+
+            _currentRoom.PlayRoom();
         }
 
-        private DiceRoomController GetRoom(RoomType roomType) {
+        private AbstractRoom GetRoom(RoomType roomType) {
             if (rooms == null) {
-                rooms = new Dictionary<RoomType, DiceRoomController>();
+                rooms = new Dictionary<RoomType, AbstractRoom>();
             }
 
             if (rooms.ContainsKey(roomType)) {
                 return rooms[roomType];
             } else {
-                DiceRoomController room = null;
+                AbstractRoom room = null;
                 switch (roomType) {
                     case RoomType.Combat:
                         room = GetComponentInChildren<CombatRoom>();
@@ -195,7 +195,7 @@ namespace _DiceTower.Scripts.GameplayScripts
             var roomMinigame = _currentRoom.GetComponent<IMinigame>();
 
             if (roomMinigame != null) roomMinigame.SetController(GetMinigameController());
-            else Debug.LogWarning($"<color=red>Couldn't get the {nameof(DiceRoomController)} the current room ({_currentRoom.name})</color>");
+            else Debug.LogWarning($"<color=red>Couldn't get the {nameof(AbstractRoom)} the current room ({_currentRoom.name})</color>");
             
             return roomMinigame;
 

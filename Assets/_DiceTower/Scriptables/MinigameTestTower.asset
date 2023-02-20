@@ -10,12 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 06b0a12f05895a6499ee4eff3e596769, type: 3}
-  m_Name: NPCRoomTest
+  m_Name: MinigameTestTower
   m_EditorClassIdentifier: 
   towerMap:
-    id: NPCRoomTest
+    id: MinigameTestTower
     floors:
-    - amount: 1
+    - amount: 2
       RoomData:
       - RoomType: 1
         CombatData:
@@ -79,11 +79,13 @@ MonoBehaviour:
               coinsToGet: 2
               itemID: 
               itemQuantity: 0
+        TrapData:
+          TrapMatrix: []
         Treasure:
           prizes: []
         MinigameRewardModels:
         - RewardType: 1
-          Quantity: 10
+          Quantity: 3
           itemType: 0
         MinigameData:
           minigameEnumName: 
@@ -91,4 +93,28 @@ MonoBehaviour:
           rockPaperScissorModel:
             duration: 0
         connections: 00000000
+        betCost: 0
+      - RoomType: 2
+        CombatData:
+          Enemies: []
+          BetEnemies: []
+        NpcData:
+          npcID: 
+          displayName: 
+          npcMinigamesTypes: 
+          conversationsModels: []
+        TrapData:
+          TrapMatrix: []
+        Treasure:
+          prizes: []
+        MinigameRewardModels:
+        - RewardType: 1
+          Quantity: 1
+          itemType: 0
+        MinigameData:
+          minigameEnumName: 
+          minigameName: 
+          rockPaperScissorModel:
+            duration: 0
+        connections: 
         betCost: 0

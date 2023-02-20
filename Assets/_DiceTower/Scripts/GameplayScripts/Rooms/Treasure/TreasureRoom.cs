@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.Rooms.Treasure
+namespace _DiceTower.Scripts.GameplayScripts.Rooms
 {
-    public class TreasureRoom : DiceRoomController
+    public class TreasureRoom : AbstractRoom
     {
         private TreasureData _treasureData;
         [SerializeField] private RouletteController rouletteController;
@@ -21,8 +21,9 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms.Treasure
         {
             base.SetRoom(roomData, playerData, floor, roomIndex);
             _uiHandler.ShowView("Treasure");
-            AskRouletteToServer(floor, roomIndex);
         }
+
+        public override void PlayRoom() => AskRouletteToServer(_floorIndex, _roomIndex);
 
         /// <summary>
         /// Sends a request to the server for the roulette
@@ -82,7 +83,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms.Treasure
         private IEnumerator EndSpinDelayed()
         {
             yield return new WaitForSeconds(1);
-            Victory();
+            CompleteRoom();
         }
         
         /// <summary>

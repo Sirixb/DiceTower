@@ -14,58 +14,60 @@ namespace _DiceTower.Scripts.DataClasses
     }
 
     [Serializable]
-    public class CompletedRoomResponse
-    {
+    public class Response {
+        public ResponseState responseState;
+        public string message;
+
+        public enum ResponseState {
+            Indeterminated = 0,
+            Success = 1,
+            Error = 2
+        }
+    }
+
+    [Serializable]
+    public class CompletedRoomResponse : Response {
         //public RoomData roomData;
         public int roomIndex;
         public int newFloor;
     }
 
     [Serializable]
-    public class RouletteResponse
-    {
+    public class RouletteResponse : Response {
         public TreasureData rouletteData;
         public Prize chosen;
     }
 
     [Serializable]
-    public class NPCResponse
-    {
-        public Response response;
+    public class NPCResponse : Response {
         public int coinsObtained;
     }
 
 
     #region Minigame Responses
+    public interface IMinigameResponse {
+        public MinigameResult MinigameResult { get; set; }
+        public MinigameRewardModel[] MinigameRewardModels { get; set; }
+
+    }
+
     [Serializable]
-    public class TrapResponse
-    {
-        public ResponseState responseState;
+    public class TrapResponse : Response, IMinigameResponse {
         public int currentCoins;
         public int coinsObtained;
         public int step;
         public TrapFloor Floor;
-        public string message;
+
+        public MinigameRewardModel[] MinigameRewardModels { get; set; }
+        public MinigameResult MinigameResult { get; set; }
     }
 
     [Serializable]
-    public class RPSResponse {
-        public Response response;
-        public MinigameResult MinigameResult;
+    public class RPSResponse : Response, IMinigameResponse {
         public RockPaperScissorType NPCResultType;
-        public MinigameRewardModel[] minigameRewardModels;
-    }
-    #endregion
 
-    [Serializable] public class Response{
-        public ResponseState responseState;
-        public string message;
+        public MinigameRewardModel[] MinigameRewardModels { get; set; }
+        public MinigameResult MinigameResult { get; set; }
     }
-
-    public enum ResponseState
-    {
-        Indeterminated = 0,
-        Success = 1,
-        Error = 2
-    }
+    #endregion Minigame Responses
 }

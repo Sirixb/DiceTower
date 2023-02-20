@@ -120,12 +120,10 @@ namespace _DiceTower.Scripts.DataClasses {
             string enumStr = "namespace _DiceTower.Scripts.DataClasses.SharedModels \n" + "{\n";
             enumStr += "    public enum " + $"{MinigameEnumName}" + "\n" +
                        "    {\n        None = 0,\n";
-            for (int i = 0; i < minigameLocalTitleData.MinigameDatabase.minigameDatas.Length; i++) {
-                enumStr += $"        {minigameLocalTitleData.MinigameDatabase.minigameDatas[i].minigameEnumName} {(i < minigameLocalTitleData.MinigameDatabase.minigameDatas.Length ? ",\n" : "")}";
-            }
+            for (int i = 0; i < minigameLocalTitleData.MinigameDatabase.minigameDatas.Length; i++) 
+                enumStr += $"        {minigameLocalTitleData.MinigameDatabase.minigameDatas[i].minigameEnumName}{(i < minigameLocalTitleData.MinigameDatabase.minigameDatas.Length - 1 ? "," : "")}\n";
 
-            enumStr += "    }\n";
-            enumStr += "}";
+            enumStr += "    }\n}";
 
             if (File.Exists(path)) {
                 File.Delete(path);

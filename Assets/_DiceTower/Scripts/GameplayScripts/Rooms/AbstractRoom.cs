@@ -7,8 +7,8 @@ using System.Collections.Generic;
 using Timba.Patterns;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts {
-    public abstract class DiceRoomController : MonoBehaviour
+namespace _DiceTower.Scripts.GameplayScripts.Rooms {
+    public abstract class AbstractRoom : MonoBehaviour
     {
         protected RoomData _roomData;
         protected PlayerData _playerData;
@@ -21,6 +21,11 @@ namespace _DiceTower.Scripts.GameplayScripts {
         protected CharacterController _characterController;
         public event Action<int, int> OnVictory;
         public event Action OnDefeated;
+
+        // The constant keys used by the minigames to get the respective information 
+        #region RoomVariables Keys
+        public const string CHARACTER_CONTROLLER_KEY = "CharacterController";
+        #endregion RoomVariables Keys
 
         protected virtual void Awake()
         {
@@ -55,21 +60,17 @@ namespace _DiceTower.Scripts.GameplayScripts {
             betController.BindOnAcceptAction(AcceptBet);
         }
 
+        public abstract void PlayRoom();
+
         /// <summary> Modify this function by subclass </summary>
         protected abstract void AcceptBet(bool isAccepted);
 
-        protected virtual void Victory()
-        {
-            SendRoomCompleted();
-        }
-
-//THIS IS TEMPORAL THE COMPLETED ROOM SHOULD BE CALL SERVER SIDE AND REMOVED FORM PLAYFAB
-        private void SendRoomCompleted()
-        {
-            Dictionary<string, object> dictionary = new Dictionary<string, object>();
-            dictionary.Add("floor", _floorIndex);
-            _requestHandler.SendRequest<CompletedRoomResponse>("CompleteRoom", dictionary, RoomCompleted);
-        }
+        /// <summary> Call a request to complete the room and remove it from playfab </summary>
+        protected virtual void CompleteRoom() => 
+            _requestHandler.SendRequest<CompletedRoomResponse>(
+                "CompleteRoom", 
+                new Dictionary<string, object>() { ["floor"] = _floorIndex }, 
+                RoomCompleted);
 
         private void RoomCompleted(CompletedRoomResponse response)
         {

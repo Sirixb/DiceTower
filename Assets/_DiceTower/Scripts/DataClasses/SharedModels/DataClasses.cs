@@ -184,6 +184,7 @@ namespace _DiceTower.Scripts.DataClasses
         }
     }
 
+    [Serializable]
     public class TrapFloor
     {
         public TrapOptions[] Traps;
@@ -316,6 +317,7 @@ namespace _DiceTower.Scripts.DataClasses
             public string minigameName;
 
             public RockPaperScissorModel rockPaperScissorModel;
+            public TilesAndTrapsModel tileAndTrapsModel;
 
             #region Minigames Models
 
@@ -323,10 +325,13 @@ namespace _DiceTower.Scripts.DataClasses
                 public abstract string ID { get; }
             }
 
-            [Serializable]
-            public class RockPaperScissorModel : MinigameModel {
+            [Serializable] public class RockPaperScissorModel : MinigameModel {
                 public override string ID => "RockPaperScissor";
                 public float duration;
+            }
+            
+            [Serializable] public class TilesAndTrapsModel : MinigameModel {
+                public override string ID => "TilesAndTraps";
             }
 
             #endregion Minigames Models

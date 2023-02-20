@@ -245,7 +245,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                 (NPCData.ConversationModel)roomData.NpcData.conversationsModels?.GetValue(random.Next(0,
                     roomData.NpcData.conversationsModels.Length));
 
-            var npcResponse = new NPCResponse() { response = new Response() { responseState = ResponseState.Success } };
+            var npcResponse = new NPCResponse() { responseState = ResponseState.Success };
             switch (npcChoice)
             {
                 case NPCDecision.Leave: break;
@@ -268,12 +268,9 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                     break;
 
                 default:
-                    npcResponse.response = new Response()
-                    {
-                        responseState = ResponseState.Error,
-                        message =
-                            $"<color>The {nameof(NPCDecision)} {npcChoice} is not included in any possible choises.</color>"
-                    };
+                    npcResponse.responseState = ResponseState.Error;
+                    npcResponse.message =
+                        $"<color>The {nameof(NPCDecision)} {npcChoice} is not included in any possible choises.</color>";
                     break;
             }
 
@@ -453,94 +450,9 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             return playerTowerProgress;
         }
 
-        /// <summary>
-        /// Creates a new <see cref="TrapFloor"/> array with the specified size and random <see cref="TrapOptions"/>.
-        /// </summary>
-        /// <param name="size">The size of the array.</param>
-        /// <returns>A new <see cref="TrapFloor"/> array.</returns>
-        public static TrapFloor[] CreateTrap(int size)
-        {
-            TrapFloor[] trapMatrix = new TrapFloor[size];
-            for (int i = 0; i < trapMatrix.Length; i++)
-            {
-                trapMatrix[i] = new TrapFloor();
-                trapMatrix[i].Traps = new TrapOptions[size];
-                Random random = new Random();
-                int trapOptionAmount = Enum.GetNames(typeof(TrapOptions)).Length;
-                int initValue = random.Next(0, trapOptionAmount);
+        
 
-                for (int j = 0; j < trapMatrix[i].Traps.Length; j++)
-                {
-                    trapMatrix[i].Traps[j] = (TrapOptions)((initValue + j) % trapOptionAmount);
-                }
-            }
-
-            return trapMatrix;
-        }
-
-        /// <summary>
-        /// Handles the trap utility.
-        /// </summary>
-        /// <param name="tile">The tile of the trap.</param>
-        /// <param name="step">The step of the trap.</param>
-        /// <param name="playerTowerProgress">The <see cref="PlayerTowerProgress"/> object.</param>
-        /// <returns>A <see cref="TrapResponse"/> object with the trap result and the <see cref="PlayerTowerProgress"/> object updated.</returns>
-        public static (TrapResponse trapResponse, PlayerTowerProgress _playerTowerProgress) TrapUtility(int tile,
-            int step, PlayerTowerProgress playerTowerProgress)
-        {
-            int roomIndex = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].SelectedRoom;
-            RoomData roomData = playerTowerProgress.TowerMap.floors[playerTowerProgress.CurrentFloor]
-                .RoomData[roomIndex];
-
-            TrapResponse trapResponse = new TrapResponse();
-
-            roomData.TrapData.TrapMatrix ??= CreateTrap(3);
-
-            if (step != playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step)
-            {
-                trapResponse.responseState = ResponseState.Error;
-                trapResponse.step = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step;
-                trapResponse.message =
-                    $"The step number is different to player step, update player step to this{playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step}";
-                return (trapResponse, playerTowerProgress);
-            }
-
-            if (step >= roomData.TrapData.TrapMatrix.Length)
-            {
-                trapResponse.responseState = ResponseState.Error;
-                trapResponse.step = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step;
-                trapResponse.message = $"This trap is already completed";
-                return (trapResponse, playerTowerProgress);
-            }
-
-            int coins = 0;
-            switch (roomData.TrapData
-                        .TrapMatrix[playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step]
-                        .Traps[tile])
-            {
-                case TrapOptions.None:
-                    break;
-                case TrapOptions.Trap:
-                    coins--;
-                    break;
-                case TrapOptions.Reward:
-                    coins++;
-                    break;
-                default:
-                    throw new ArgumentOutOfRangeException();
-            }
-
-            playerTowerProgress.PlayerData.gold += coins;
-
-            trapResponse.Floor = roomData.TrapData
-                .TrapMatrix[playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step];
-            playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step++;
-
-            trapResponse.coinsObtained = coins;
-            trapResponse.currentCoins = playerTowerProgress.PlayerData.gold;
-            trapResponse.step = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step;
-            return (trapResponse, playerTowerProgress);
-        }
+       
 
         #region Minigame Utilities
 
@@ -576,11 +488,10 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             // Return the RPS response with the request result, the minigame result and the rewards if exists
             return (new RPSResponse()
             {
-                response = new Response() { responseState = ResponseState.Success },
+                responseState = ResponseState.Success,
                 MinigameResult = minigameResult,
                 NPCResultType = randomType,
-                minigameRewardModels = currentRoom.MinigameRewardModels?.Select(x => (MinigameRewardModel)x.Clone())
-                    ?.ToArray()
+                MinigameRewardModels = currentRoom.MinigameRewardModels?.Select(x => (MinigameRewardModel)x.Clone())?.ToArray()
             }, _playerTowerProgress);
 
             #region RPSRequest - Internal
@@ -606,18 +517,96 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             #endregion RPSRequest - Internal
         }
 
-        /// <summary>
-        /// Set player values according the rewards got in the minigame 
-        /// </summary>
+        
+
+        /// <summary> Handles the trap utility </summary>
+        /// <param name="tile">The tile of the trap.</param>
+        /// <param name="step">The step of the trap.</param>
+        /// <param name="playerTowerProgress">The <see cref="PlayerTowerProgress"/> object.</param>
+        /// <returns>A <see cref="TrapResponse"/> object with the trap result and the <see cref="PlayerTowerProgress"/> object updated.</returns>
+        public static (TrapResponse trapResponse, PlayerTowerProgress _playerTowerProgress) TrapUtility(int tile, int step, PlayerTowerProgress playerTowerProgress) {
+            int roomIndex = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].SelectedRoom;
+            RoomData roomData = playerTowerProgress.TowerMap.floors[playerTowerProgress.CurrentFloor]
+                .RoomData[roomIndex];
+
+            TrapResponse trapResponse = new TrapResponse();
+
+            if (roomData.TrapData.TrapMatrix is null or { Length: 0 })
+                roomData.TrapData.TrapMatrix = CreateTrap(3);
+
+            if (step != playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step) {
+                trapResponse.responseState = ResponseState.Error;
+                trapResponse.step = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step;
+                trapResponse.message =
+                    $"The step number is different to player step, update player step to this{playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step}";
+                return (trapResponse, playerTowerProgress);
+            }
+
+            if (step >= roomData.TrapData.TrapMatrix.Length) {
+                trapResponse.responseState = ResponseState.Error;
+                trapResponse.step = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step;
+                trapResponse.message = $"This trap is already completed";
+                return (trapResponse, playerTowerProgress);
+            }
+
+            var rewardsModels = roomData.MinigameRewardModels?.Select(x => (MinigameRewardModel)x.Clone())?.ToArray(); 
+            switch (roomData.TrapData
+                        .TrapMatrix[playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step]
+                        .Traps[tile]) {
+                case TrapOptions.Reward:
+                    trapResponse.MinigameResult = MinigameResult.Win;
+                    break;
+
+                case TrapOptions.Trap:
+                    Array.ForEach(rewardsModels, x => x.Quantity *= -1);
+                    trapResponse.MinigameResult = MinigameResult.Lose;
+                    break;
+
+                default:
+                    rewardsModels = null;
+                    trapResponse.MinigameResult = MinigameResult.Indeterminated;
+                    break;
+            }
+
+            var towerProgress = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor];
+            trapResponse.Floor = roomData.TrapData.TrapMatrix[towerProgress.step];
+            towerProgress.step++;
+
+            trapResponse.coinsObtained = rewardsModels?.Where(x => x.RewardType == RewardType.Currency)?.Sum(x => x.Quantity) ?? 0;
+            trapResponse.currentCoins = playerTowerProgress.PlayerData.gold;
+            trapResponse.step = towerProgress.step;
+            trapResponse.MinigameRewardModels = roomData.MinigameRewardModels?.Select(x => (MinigameRewardModel)x.Clone())?.ToArray();
+
+            return (trapResponse, playerTowerProgress);
+
+            #region TrapUtility - Internal
+            // Creates a new TrapFloor array with the specified size and random TrapOption
+            TrapFloor[] CreateTrap(int size) {
+                TrapFloor[] trapMatrix = new TrapFloor[size];
+
+                for (int i = 0; i < trapMatrix.Length; i++) {
+                    trapMatrix[i] = new TrapFloor();
+                    trapMatrix[i].Traps = new TrapOptions[size];
+                    Random random = new Random();
+                    int trapOptionAmount = Enum.GetNames(typeof(TrapOptions)).Length;
+                    int initValue = random.Next(0, trapOptionAmount);
+
+                    for (int j = 0; j < trapMatrix[i].Traps.Length; j++) 
+                        trapMatrix[i].Traps[j] = (TrapOptions)((initValue + j) % trapOptionAmount);
+                }
+
+                return trapMatrix;
+            }
+            #endregion TrapUtility - Internal
+        }
+
+        /// <summary> Set player values according the rewards got in the minigame </summary>
         /// <param name="_playerTowerProgres">Player's
         private static void SetMinigameRewards(PlayerTowerProgress _playerTowerProgres,
-            MinigameRewardModel[] _minigameRewards)
-        {
+            MinigameRewardModel[] _minigameRewards) {
             if (_minigameRewards != null)
-                foreach (var rewardModel in _minigameRewards)
-                {
-                    switch (rewardModel.RewardType)
-                    {
+                foreach (var rewardModel in _minigameRewards) {
+                    switch (rewardModel.RewardType) {
                         case RewardType.Currency:
                             _playerTowerProgres.PlayerData.gold += rewardModel.Quantity;
                             break;
@@ -630,7 +619,6 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
                     }
                 }
         }
-
         #endregion
     }
 }
