@@ -1,18 +1,12 @@
-using System;
-using System.Collections;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames;
 using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames.TilesAndTraps;
 using _DiceTower.Scripts.GameplayScripts.Minigames;
-using Doozy.Runtime.UIManager.Components;
-using PixelCrushers.DialogueSystem;
-using Timba.Patterns;
-using TMPro;
+using System;
+using System.Collections;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
-{
+namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames {
     public class TilesAnsTrapsUI : MinigameUI {
         [SerializeField] private TileUI[] options;
 
@@ -21,7 +15,7 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         
         public event Action<int> OnTileSelected;
 
-        protected override string SPRITE_CONTAINER_ADDRESSABLE_KEY => "TrapSprites";
+        protected override string SPRITE_CONTAINER_ADDRESSABLE_KEY => "TilesAnsTrapsSprites";
 
         /// <summary> Get the services </summary>
         public override void Config(MinigameController minigameController) {

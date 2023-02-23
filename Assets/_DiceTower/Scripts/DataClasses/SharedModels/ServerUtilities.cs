@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 using static _DiceTower.Scripts.DataClasses.MinigameDatabase.MinigameData;
+using static _DiceTower.Scripts.DataClasses.MinigameDatabase.MinigameData.TheStrawWarriorsModel;
 using static _DiceTower.Scripts.DataClasses.Response;
 
 namespace _DiceTower.Scripts.DataClasses.SharedModels
@@ -157,18 +158,15 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             }
 
             // Get a random minigame according its NPC data. If the NPCData obtained still being null, get data according the room
-            MinigameData GetRandomMinigameDataByNPC(RoomType _minigameRoomType)
-            {
+            MinigameData GetRandomMinigameDataByNPC(RoomType _minigameRoomType) {
                 MinigameData minigameData = null;
 
                 // Check if npc have minigames attached. Else, use minigames of the room
-                if (currentRoom is not null and { NpcData: not null and { npcMinigamesTypes: not null } })
-                {
+                if (currentRoom is not null and { NpcData: not null and { npcMinigamesTypes: not null } }) {
                     // Set a random value in queue to try for each Minigame linked in the NPC
                     var minigameTypesQueue = new Queue<MinigameType>(currentRoom.NpcData.npcMinigamesTypes.MixUp());
 
-                    for (int i = 0; i < minigameTypesQueue.Count;)
-                    {
+                    for (int i = 0; i < minigameTypesQueue.Count;) {
                         var minigameType = minigameTypesQueue.Dequeue();
                         minigameData = GetMinigameData(_minigameRoomType, minigameType);
 
@@ -177,7 +175,10 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
 
                     // Try to assign the searched NPCMinigame to Data; but, if its value is null, get a random minigame by the room
                     minigameData = minigameData ?? GetRandomMinigameDataByRoom(_minigameRoomType);
-                }
+                } 
+                
+                // If the NPCTypes aren't defined, use any minigame asociated to the room
+                else minigameData = GetRandomMinigameDataByRoom(currentRoom.RoomType);
 
                 return minigameData;
             }
@@ -288,22 +289,29 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
         public static (CombatResponse, PlayerTowerProgress) Combat(PlayerTowerProgress playerTowerProgress, bool isBet,
             DiceDB dicesDB)
         {
-            CombatResponse combatResponse = new CombatResponse();
+            var combatResponse = new CombatResponse();
+            var stepKey = "Step";
+            var extraDices = 0;
 
-            int extraDices = 0;
             //int extraDices = _playerData.characterData.stats.speed / 10;
-            List<DiceResponse> diceResponses = new List<DiceResponse>();
+            var diceResponses = new List<DiceResponse>();
 
-            int roomIndex = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].SelectedRoom;
-            RoomData roomData = playerTowerProgress.TowerMap.floors[playerTowerProgress.CurrentFloor]
-                .RoomData[roomIndex];
-            bool isBossRoom = roomData.RoomType == RoomType.Boss;
-            if (isBossRoom && playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step == 0)
-            {
+            var roomProgress = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor];
+            var roomIndex = roomProgress.SelectedRoom;
+            var roomData = playerTowerProgress.TowerMap.floors[playerTowerProgress.CurrentFloor].RoomData[roomIndex];
+            var isBossRoom = roomData.RoomType == RoomType.Boss;
+
+            // If the register data has not the key of the current progress, register it
+            if (roomProgress.roomRegisterData == null) 
+                roomProgress.roomRegisterData = new() { [stepKey] = 0};
+
+            var currentStep = (int)roomProgress.roomRegisterData[stepKey];
+
+            // Set the health according the gold only if combat is beginning or is the boss combat
+            if (isBossRoom && currentStep == 0)
                 playerTowerProgress.PlayerData.health = playerTowerProgress.PlayerData.gold;
-            }
 
-            playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step++;
+            roomProgress.roomRegisterData[stepKey] = (int)roomProgress.roomRegisterData[stepKey] + 1;
 
             List<EnemyData> enemies = roomData.CombatData.Enemies.ToList();
             if (isBet)
@@ -456,9 +464,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
 
         #region Minigame Utilities
 
-        /// <summary>
-        /// Handles the Rock-Paper-Scissor request.
-        /// </summary>
+        /// <summary> Handles the Rock-Paper-Scissor request. </summary>
         /// <param name="_playerSelection">The selection of the player.</param>
         /// <param name="_playerTowerProgress">The <see cref="PlayerTowerProgress"/> object.</param>
         /// <returns>A <see cref="RPSResponse"/> object with the request result, the minigame result and the rewards if exists.</returns>
@@ -466,8 +472,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             RockPaperScissorType _playerSelection, PlayerTowerProgress _playerTowerProgress)
         {
             var roomProgress = _playerTowerProgress.TowerProgress[_playerTowerProgress.CurrentFloor];
-            var currentRoom = _playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor]
-                .RoomData[roomProgress.SelectedRoom];
+            var currentRoom = _playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor].RoomData[roomProgress.SelectedRoom];
             var rpcTypes = (RockPaperScissorType[])Enum.GetValues(typeof(RockPaperScissorType));
 
             var random = new Random();
@@ -475,8 +480,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             var minigameResult = DetermineWinner();
 
             // Register into the progress the minigame result to use it in analitics in a future
-            roomProgress.MinigameResultData = new MinigameResultData()
-            {
+            roomProgress.MinigameResultData = new MinigameResultData() {
                 MinigameType = MinigameType.RockPaperScissor,
                 MinigameResult = minigameResult
             };
@@ -517,65 +521,66 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             #endregion RPSRequest - Internal
         }
 
-        
-
         /// <summary> Handles the trap utility </summary>
         /// <param name="tile">The tile of the trap.</param>
-        /// <param name="step">The step of the trap.</param>
         /// <param name="playerTowerProgress">The <see cref="PlayerTowerProgress"/> object.</param>
         /// <returns>A <see cref="TrapResponse"/> object with the trap result and the <see cref="PlayerTowerProgress"/> object updated.</returns>
-        public static (TrapResponse trapResponse, PlayerTowerProgress _playerTowerProgress) TrapUtility(int tile, int step, PlayerTowerProgress playerTowerProgress) {
-            int roomIndex = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].SelectedRoom;
-            RoomData roomData = playerTowerProgress.TowerMap.floors[playerTowerProgress.CurrentFloor]
-                .RoomData[roomIndex];
+        public static (TrapResponse trapResponse, PlayerTowerProgress _playerTowerProgress) TilesAnsTrapsUtility(
+            int tile, PlayerTowerProgress playerTowerProgress) 
+        {
+            var trapResponse = new TrapResponse();
+            var stepKey = "Step";
 
-            TrapResponse trapResponse = new TrapResponse();
+            var roomProgress = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor];
+            var roomIndex = roomProgress.SelectedRoom;
+            var roomData = playerTowerProgress.TowerMap.floors[playerTowerProgress.CurrentFloor].RoomData[roomIndex];
 
+            // Check if the matrix was setted into the TowerDatabase roomData. If so, use it. If not, create it
             if (roomData.TrapData.TrapMatrix is null or { Length: 0 })
-                roomData.TrapData.TrapMatrix = CreateTrap(3);
+                roomData.TrapData.TrapMatrix = CreateTrap(roomData.MinigameData.tileAndTrapsModel.matrixLenght);
 
-            if (step != playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step) {
-                trapResponse.responseState = ResponseState.Error;
-                trapResponse.step = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step;
-                trapResponse.message =
-                    $"The step number is different to player step, update player step to this{playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step}";
-                return (trapResponse, playerTowerProgress);
+            // If the register data has not the key of the current progress, register it since the start line (-1 value)
+            if (roomProgress.roomRegisterData == null) 
+                roomProgress.roomRegisterData = new() { [stepKey] = 0 };
+
+            var currentStep = (int)roomProgress.roomRegisterData[stepKey];
+
+            // If the steps is over -1 (one grid selected) show rewards
+            if (currentStep >= 0) { 
+                var rewardsModels = roomData.MinigameRewardModels?.Select(x => (MinigameRewardModel)x.Clone())?.ToArray(); 
+                switch (roomData.TrapData.TrapMatrix[currentStep].Traps[tile]) {
+                    case TrapOptions.Reward:
+                        trapResponse.MinigameResult = MinigameResult.Win;
+                        break;
+
+                    case TrapOptions.Trap:
+                        Array.ForEach(rewardsModels, x => x.Quantity *= -1);
+                        trapResponse.MinigameResult = MinigameResult.Lose;
+                        break;
+
+                    default:
+                        rewardsModels = null;
+                        trapResponse.MinigameResult = MinigameResult.Indeterminated;
+                        break;
+                }
+
+                SetMinigameRewards(playerTowerProgress, rewardsModels);
+
+                var towerProgress = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor];
+                trapResponse.Floor = roomData.TrapData.TrapMatrix[currentStep];
+
+                trapResponse.coinsObtained = rewardsModels?.Where(x => x.RewardType == RewardType.Currency)?.Sum(x => x.Quantity) ?? 0;
+                trapResponse.currentCoins = playerTowerProgress.PlayerData.gold;
+                trapResponse.MinigameRewardModels = roomData.MinigameRewardModels?.Select(x => (MinigameRewardModel)x.Clone())?.ToArray();
             }
 
-            if (step >= roomData.TrapData.TrapMatrix.Length) {
-                trapResponse.responseState = ResponseState.Error;
-                trapResponse.step = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step;
-                trapResponse.message = $"This trap is already completed";
-                return (trapResponse, playerTowerProgress);
-            }
-
-            var rewardsModels = roomData.MinigameRewardModels?.Select(x => (MinigameRewardModel)x.Clone())?.ToArray(); 
-            switch (roomData.TrapData
-                        .TrapMatrix[playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor].step]
-                        .Traps[tile]) {
-                case TrapOptions.Reward:
-                    trapResponse.MinigameResult = MinigameResult.Win;
-                    break;
-
-                case TrapOptions.Trap:
-                    Array.ForEach(rewardsModels, x => x.Quantity *= -1);
-                    trapResponse.MinigameResult = MinigameResult.Lose;
-                    break;
-
-                default:
-                    rewardsModels = null;
-                    trapResponse.MinigameResult = MinigameResult.Indeterminated;
-                    break;
-            }
-
-            var towerProgress = playerTowerProgress.TowerProgress[playerTowerProgress.CurrentFloor];
-            trapResponse.Floor = roomData.TrapData.TrapMatrix[towerProgress.step];
-            towerProgress.step++;
-
-            trapResponse.coinsObtained = rewardsModels?.Where(x => x.RewardType == RewardType.Currency)?.Sum(x => x.Quantity) ?? 0;
-            trapResponse.currentCoins = playerTowerProgress.PlayerData.gold;
-            trapResponse.step = towerProgress.step;
-            trapResponse.MinigameRewardModels = roomData.MinigameRewardModels?.Select(x => (MinigameRewardModel)x.Clone())?.ToArray();
+            // If the index is below that matrix lenght, plus another step. If not, finish the minigame
+            if (currentStep < roomData.TrapData.TrapMatrix.Length) {
+                currentStep++;
+                trapResponse.step = currentStep;
+                roomProgress.roomRegisterData[stepKey] = currentStep;
+            } 
+            else roomProgress.IsCompleted = true;
 
             return (trapResponse, playerTowerProgress);
 
@@ -600,12 +605,154 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             #endregion TrapUtility - Internal
         }
 
+
+        /// <summary> Handles the Rock-Paper-Scissor request. </summary>
+        /// <param name="_warriorsCount"> SETTED FIRST TIME. The amount that the user expect to guess</param>
+        /// <param name="_warriorIndex"> SET IN EACH CALL BEFORE THE FIRST ONE. The selection index of the player.</param>
+        /// <param name="_playerTowerProgress">The <see cref="PlayerTowerProgress"/> object.</param>
+        /// <returns>A <see cref="RPSResponse"/> object with the request result, the minigame result and the rewards if exists.</returns>
+        public static (TSWResponse _tswResponse, PlayerTowerProgress _playerTowerProgress) TSWUtility(
+            byte? _warriorsCount, byte? _warriorIndex, PlayerTowerProgress _playerTowerProgress) 
+        {
+            // Define the keys used to get the roomRegisterData of the current floor
+            var quantityDefinedKey = "QuantityDefined";
+            var playerWarriorsKey = "PlayedWarriors";
+            var bombKey = "BombIndex";
+            var warriorsGrid = "WarriorsGrid";
+            var warriorsBombLenght = "WarriorsBombLenght";
+
+            var roomProgress = _playerTowerProgress.TowerProgress[_playerTowerProgress.CurrentFloor];
+            var currentRoom = _playerTowerProgress.TowerMap.floors[_playerTowerProgress.CurrentFloor].RoomData[roomProgress.SelectedRoom];
+
+            // If the minigame was completed before, return the registered data in that room
+            if (roomProgress.IsCompleted) 
+                return MakeResponse(_message: "<color=yellow>The room was completed before. Check the request calls</color>");
+            
+
+            // ## Configure Minigame Phase ##
+            // If the register data has not the key of the current progress, register it since the start line (-1 value)
+            if (roomProgress.roomRegisterData == null) {
+                roomProgress.roomRegisterData = new();
+                roomProgress.IsCompleted = false;
+                roomProgress.MinigameResultData = new MinigameResultData() { MinigameType = MinigameType.TheStrawWarriors };
+
+                // Get the warriors lenght considering the grid. If the lenght is less than 2, set the lenght as 2
+                var grid = currentRoom.MinigameData.theStrawWarriorsModel.warriorsGrid;
+                var gridLenght = grid.WarriorsCount();
+                if (gridLenght < 2) { 
+                    gridLenght = 2;
+                    grid.SetWarriorsGrid(new(2, 1)); 
+                }
+
+                // Get the bomb lenght considering the model. If the lenght is less than warriors lenght, set the lenght as warrior lenght less 1
+                var bombLenght = currentRoom.MinigameData.theStrawWarriorsModel.bombWarriors;
+                if (bombLenght >= gridLenght) bombLenght = (byte)(gridLenght - 1);
+
+                // Get randomly the warriors bomb index
+                var bombWarriors = new List<byte>(Enumerable.Range(0, (byte)gridLenght)
+                    ?.Select(x => (byte)x))
+                    ?.MixUp()
+                    ?.Take(currentRoom.MinigameData.theStrawWarriorsModel.bombWarriors)
+                    ?.OrderBy(x => x);
+
+                // Register necesary data of the room
+                roomProgress.roomRegisterData.Add(playerWarriorsKey, new List<byte>()); 
+                roomProgress.roomRegisterData.Add(quantityDefinedKey, _warriorsCount);
+                roomProgress.roomRegisterData.Add(warriorsGrid, grid);
+                roomProgress.roomRegisterData.Add(warriorsBombLenght, bombLenght);
+                roomProgress.roomRegisterData.Add(bombKey, bombWarriors.ToArray());
+                return MakeResponse();
+            }
+
+            // ## Determine the Warriors Count Phase ##
+            if (roomProgress.roomRegisterData.ContainsKey(quantityDefinedKey) && roomProgress.roomRegisterData[quantityDefinedKey] == null) { 
+                roomProgress.roomRegisterData[quantityDefinedKey] = _warriorsCount ?? 1;
+                return MakeResponse();
+            }
+
+            // ## Select Warrior Phase ##
+            var quantityDefined = (byte)roomProgress.roomRegisterData[quantityDefinedKey];
+            var playedWarrior = (List<byte>)roomProgress.roomRegisterData[playerWarriorsKey];
+            var selectedBombWarriors = (byte[])roomProgress.roomRegisterData[bombKey];
+
+            // In the case that a warrior is selected, check if this is previosuly registered
+            if (_warriorIndex.HasValue) {
+                // Check if the warrior asociated with the index pressed was added before to the played warriors list
+                if (playedWarrior.Contains(_warriorIndex.Value)) {
+                    roomProgress.MinigameResultData.MinigameResult = MinigameResult.Indeterminated;
+                    return MakeResponse(
+                        _responseState: ResponseState.Indeterminated,
+                        _message: "<color=yellow>The warrior asociated with the index pressed was added before to the played warriors list.</color>\n<color=yellow>Nothing will happen</color>");
+                }
+
+                var bombResult = !selectedBombWarriors.Contains(_warriorIndex.Value) ? MinigameResult.Win : MinigameResult.Lose;
+
+                if (bombResult == MinigameResult.Win) {
+                    playedWarrior.Add(_warriorIndex.Value);
+                    roomProgress.roomRegisterData[playerWarriorsKey] = playedWarrior;
+                    roomProgress.MinigameResultData.MinigameResult = MinigameResult.Win;
+
+                    // If the defeat objective was accomplish, complete the minigame
+                    if (playedWarrior.Count >= quantityDefined) { 
+                        roomProgress.IsCompleted = true;
+
+                        // Create a new prize list and filter the elements with equal requirements
+                        var prizesByDefeats = new List<WarriorsDefeatedPrizeModel>(currentRoom.MinigameData.theStrawWarriorsModel.warriorsDefeatedPrizeModels)
+                            ?.GroupBy(x => x.defeatRequiredQuantity)
+                            ?.Select(x => x.FirstOrDefault())
+                            ?.OrderBy(x => x.defeatRequiredQuantity)
+                            ?.ToArray();
+
+                        // Get the last prize with the most defeat required quantity allowed
+                        var reward = prizesByDefeats.LastOrDefault(x => x.defeatRequiredQuantity <= playedWarrior.Count);
+                        _playerTowerProgress.PlayerData.gold += reward.coinsPrize;
+
+                        return MakeResponse(_prizeModel: reward);
+                    }
+
+                    return MakeResponse();
+                } 
+                else if (bombResult == MinigameResult.Lose) {
+                    roomProgress.IsCompleted = true;
+                    roomProgress.MinigameResultData.MinigameResult = MinigameResult.Lose;
+                    return MakeResponse();
+                }
+            } 
+            
+            // If the player send a request without warrior index in selection phase, return an indeterminated state
+            else {
+                roomProgress.MinigameResultData.MinigameResult = MinigameResult.Indeterminated;
+                return MakeResponse(_message: "<color=yellow>The pressed warrior submit a null index.</color> \n<color=yellow>Nothing will happen</color>");
+            }
+
+            return MakeResponse();
+
+            #region TSWUtility - Internal
+            // The basic response of this function
+            (TSWResponse _tswResponse, PlayerTowerProgress _playerTowerProgress) MakeResponse(ResponseState _responseState = ResponseState.Success, string _message = null, WarriorsDefeatedPrizeModel _prizeModel = null) 
+                =>
+                (_tswResponse: new TSWResponse() {
+                    responseState = _responseState,
+                    message = _message,
+                    warriorsDefeatedPrizeModel = _prizeModel,
+
+                    isMinigameFinished = roomProgress?.IsCompleted ?? false,
+                    MinigameResult = roomProgress?.MinigameResultData?.MinigameResult ?? MinigameResult.Indeterminated,
+
+                    quantityDefinedToDefeat = Convert.ToByte(roomProgress?.roomRegisterData?[quantityDefinedKey]),
+                    warriorsGrid = (WarriorsGrid)roomProgress?.roomRegisterData?[warriorsGrid],
+                    warriorsBombLenght = Convert.ToByte(roomProgress?.roomRegisterData?[warriorsBombLenght]),
+                    playedWarriors = roomProgress?.roomRegisterData?[playerWarriorsKey] as List<byte>,
+                },
+                _playerTowerProgress: _playerTowerProgress);
+            #endregion TSWUtility - Internal
+        }
+
         /// <summary> Set player values according the rewards got in the minigame </summary>
         /// <param name="_playerTowerProgres">Player's
-        private static void SetMinigameRewards(PlayerTowerProgress _playerTowerProgres,
-            MinigameRewardModel[] _minigameRewards) {
+        private static void SetMinigameRewards(PlayerTowerProgress _playerTowerProgres, MinigameRewardModel[] _minigameRewards) {
             if (_minigameRewards != null)
-                foreach (var rewardModel in _minigameRewards) {
+                foreach (var rewardModel in _minigameRewards) 
                     switch (rewardModel.RewardType) {
                         case RewardType.Currency:
                             _playerTowerProgres.PlayerData.gold += rewardModel.Quantity;
@@ -617,7 +764,6 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
 
                         default: break;
                     }
-                }
         }
         #endregion
     }

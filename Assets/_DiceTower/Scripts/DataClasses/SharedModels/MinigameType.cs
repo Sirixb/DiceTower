@@ -4,6 +4,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
     {
         None = 0,
         RockPaperScissor,
-        TilesAndTraps
+        TilesAndTraps,
+        TheStrawWarriors
     }
 }

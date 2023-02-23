@@ -3,7 +3,7 @@ using _DiceTower.Scripts.GameplayScripts.Minigames;
 using System.Collections.Generic;
 using UnityEngine;
 using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
-using static _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.TilesAnsTrapsUI;
+using static _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames.TilesAnsTrapsUI;
 
 namespace _DiceTower.Scripts.GameplayScripts.Rooms {
     public class TrapRoom : AbstractRoom, IMinigame {

@@ -18,12 +18,54 @@ MonoBehaviour:
       minigameName: Rock, Paper & Scissor
       rockPaperScissorModel:
         duration: 3
+      tileAndTrapsModel:
+        matrixLenght: 3
+      theStrawWarriorsModel:
+        bombWarriors: 1
+        warriorsGrid:
+          widthCount: 0
+          heightCount: 0
+        warriorsDefeatedPrizeModels:
+        - defeatRequiredQuantity: 0
+          coinsPrize: 0
     - minigameEnumName: TilesAndTraps
       minigameName: Tiles & Traps
       rockPaperScissorModel:
         duration: 0
+      tileAndTrapsModel:
+        matrixLenght: 3
+      theStrawWarriorsModel:
+        bombWarriors: 1
+        warriorsGrid:
+          widthCount: 0
+          heightCount: 0
+        warriorsDefeatedPrizeModels: []
+    - minigameEnumName: TheStrawWarriors
+      minigameName: The Straw Warriors
+      rockPaperScissorModel:
+        duration: 0
+      tileAndTrapsModel:
+        matrixLenght: 3
+      theStrawWarriorsModel:
+        bombWarriors: 1
+        warriorsGrid:
+          widthCount: 3
+          heightCount: 2
+        warriorsDefeatedPrizeModels:
+        - defeatRequiredQuantity: 1
+          coinsPrize: 0
+        - defeatRequiredQuantity: 2
+          coinsPrize: 1
+        - defeatRequiredQuantity: 3
+          coinsPrize: 1
+        - defeatRequiredQuantity: 4
+          coinsPrize: 2
+        - defeatRequiredQuantity: 5
+          coinsPrize: 2
+        - defeatRequiredQuantity: 6
+          coinsPrize: 2
     minigameRooms:
     - minigameRoomType: 1
-      minigamesTypes: 01000000
+      minigamesTypes: 0100000003000000
     - minigameRoomType: 2
       minigamesTypes: 02000000

@@ -9,7 +9,7 @@ using Timba.Patterns;
 using TMPro;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames {
+namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts {
     public abstract class MinigameUI : MonoBehaviour {
         [SerializeField] protected float timeToWaitToFinishGame = 2f, rewardWaitTime = 1.5f;
         [SerializeField] protected CanvasGroup canvasGroup;

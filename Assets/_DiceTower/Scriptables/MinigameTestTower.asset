@@ -69,7 +69,7 @@ MonoBehaviour:
         NpcData:
           npcID: AssassinNPC
           displayName: Assassin
-          npcMinigamesTypes: 01000000
+          npcMinigamesTypes: 
           conversationsModels:
           - title: Assassin Conversation
             hurtNPCRewardModel:
@@ -87,11 +87,6 @@ MonoBehaviour:
         - RewardType: 1
           Quantity: 3
           itemType: 0
-        MinigameData:
-          minigameEnumName: 
-          minigameName: 
-          rockPaperScissorModel:
-            duration: 0
         connections: 00000000
         betCost: 0
       - RoomType: 2
@@ -111,10 +106,5 @@ MonoBehaviour:
         - RewardType: 1
           Quantity: 1
           itemType: 0
-        MinigameData:
-          minigameEnumName: 
-          minigameName: 
-          rockPaperScissorModel:
-            duration: 0
         connections: 
         betCost: 0

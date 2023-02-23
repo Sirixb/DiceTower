@@ -124,29 +124,12 @@ namespace _DiceTower.Scripts.LocalServer
 
             return (T)(object)npcResponse;
         }
-        /// <summary>
-        /// Makes a request to a trap and creates a <see cref="TrapResponse"/>
-        /// </summary>
-        /// <typeparam name="T">Type of object</typeparam>
-        /// <param name="functionParameter">Dictionary containing the parameters</param>
-        /// <returns>A <see cref="TrapResponse"/> object</returns>
-        public T TrapRequest<T>(Dictionary<string, object> functionParameter)
-        {
-            int playerTile = (int)functionParameter["playerTile"];
-            int stepNumber = (int)functionParameter["stepNumber"];
-            TrapResponse trapResponse;
-            (trapResponse, _playerTowerProgress) =
-                ServerUtilities.TrapUtility(playerTile, stepNumber, _playerTowerProgress);
 
-            return (T)(object)trapResponse;
-        }
-        /// <summary>
-        /// Makes a request to Rock Paper Scissors minigame and creates a <see cref="RPSResponse"/>
-        /// </summary>
+        /// <summary> Makes a request to Rock Paper Scissors minigame and creates a <see cref="RPSResponse"/> </summary>
         /// <typeparam name="T">Type of object</typeparam>
         /// <param name="functionParameter">Dictionary containing the parameters</param>
         /// <returns>A <see cref="RPSResponse"/> object</returns>
-        public T RPSRequest<T>(Dictionary<string, object> functionParameter) { 
+        public T RPSRequest<T>(Dictionary<string, object> functionParameter) {
             var playerSelection = (RockPaperScissorType)functionParameter["playerSelection"];
 
             RPSResponse rpsResponse;
@@ -154,6 +137,43 @@ namespace _DiceTower.Scripts.LocalServer
                 ServerUtilities.RPSRequest(playerSelection, _playerTowerProgress);
 
             return (T)(object)rpsResponse;
+        }
+
+        /// <summary> Makes a request to a trap and creates a <see cref="TrapResponse"/> </summary>
+        /// <typeparam name="T">Type of object</typeparam>
+        /// <param name="functionParameter">Dictionary containing the parameters</param>
+        /// <returns>A <see cref="TrapResponse"/> object</returns>
+        public T TilesAnsTrapsRequest<T>(Dictionary<string, object> functionParameter)
+        {
+            int playerTile = (int)functionParameter["playerTile"];
+            TrapResponse trapResponse;
+            (trapResponse, _playerTowerProgress) =
+                ServerUtilities.TilesAnsTrapsUtility(playerTile, _playerTowerProgress);
+
+            return (T)(object)trapResponse;
+        }
+
+        /// <summary> Makes a request to The Straw Warriors utility and creates a <see cref="TSWResponse"/> </summary>
+        /// <typeparam name="T">Type of object</typeparam>
+        /// <param name="functionParameter">Dictionary containing the parameters</param>
+        /// <returns>A <see cref="TSWResponse"/> object</returns>
+        public T TSWRequest<T>(Dictionary<string, object> functionParameter)
+        {
+            var warriorsCountKey = "warriorsCount";
+            var warriorIndexKey = "warriorIndex";
+
+            byte? warriorsCount = null;
+            byte? warriorIndex = null;
+            if (functionParameter != null) { 
+                warriorsCount = functionParameter.ContainsKey(warriorsCountKey) ? (byte?)functionParameter[warriorsCountKey] : null;
+                warriorIndex = functionParameter.ContainsKey(warriorIndexKey) ? (byte?)functionParameter[warriorIndexKey] : null;
+            }
+
+            TSWResponse tswResponse;
+            (tswResponse, _playerTowerProgress) =
+                ServerUtilities.TSWUtility(warriorsCount, warriorIndex, _playerTowerProgress);
+
+            return (T)(object)tswResponse;
         }
 
         #endregion

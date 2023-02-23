@@ -10,7 +10,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels {
 
             if (_enumerable == null || _enumerable.Count() < 2) return newList;
 
-            for (int i = 0; i < _enumerable.Count() - 2; i++) {
+            for (int i = 0; i < _enumerable.Count() - 1; i++) {
                 var random = new Random();
                 int j = random.Next(i, newList.Count);
 

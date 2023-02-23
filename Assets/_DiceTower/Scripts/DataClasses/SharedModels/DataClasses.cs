@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Numerics;
 using _DiceTower.Scripts.DataClasses.SharedModels;
 using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
 
@@ -38,7 +39,7 @@ namespace _DiceTower.Scripts.DataClasses
     {
         public int SelectedRoom;
         public bool IsCompleted;
-        public int step;
+        public Dictionary<string, object> roomRegisterData;
 
         public MinigameResultData MinigameResultData;
 
@@ -62,7 +63,7 @@ namespace _DiceTower.Scripts.DataClasses
         public MinigameRewardModel[] MinigameRewardModels;
 
         /// <summary> Set on run. Data of the minigame used by the controller to set the necessaries to play </summary>
-        public MinigameData MinigameData;
+        public MinigameData MinigameData { get; set; }
 
         public List<int> connections;
         public int betCost;
@@ -197,12 +198,16 @@ namespace _DiceTower.Scripts.DataClasses
         public string npcID;
 
         public string displayName;
+        
+        /// <summary>
+        /// The minigames directly associated with tihs NPCData. 
+        /// Set Null or empty to use every minigame related with the MPCRoom
+        /// </summary>
         public MinigameType[] npcMinigamesTypes;
 
         /// <summary> The title of the conversation. Tihs is used like an id to search in DialogueDatabase </summary>
         public ConversationModel[] conversationsModels;
 
-        // TODO: Add some dialogue database
         public object Clone() => MemberwiseClone();
 
         /// <summary>  Contains the necessaries conversation variables in each dialogue route </summary>
@@ -318,6 +323,7 @@ namespace _DiceTower.Scripts.DataClasses
 
             public RockPaperScissorModel rockPaperScissorModel;
             public TilesAndTrapsModel tileAndTrapsModel;
+            public TheStrawWarriorsModel theStrawWarriorsModel;
 
             #region Minigames Models
 
@@ -332,6 +338,30 @@ namespace _DiceTower.Scripts.DataClasses
             
             [Serializable] public class TilesAndTrapsModel : MinigameModel {
                 public override string ID => "TilesAndTraps";
+                public byte matrixLenght = 3;
+            }
+
+            [Serializable] public class TheStrawWarriorsModel : MinigameModel {
+                public override string ID => "TheStrawWarriors";
+                public byte bombWarriors = 1;
+                public WarriorsGrid warriorsGrid;
+                public WarriorsDefeatedPrizeModel[] warriorsDefeatedPrizeModels;
+
+                [Serializable] public struct WarriorsGrid {
+                    public byte widthCount, heightCount;
+
+                    public byte WarriorsCount() => (byte)(widthCount * heightCount);
+                    public void SetWarriorsGrid(Vector2 _dimension) {
+                        // Set the X axies the dimensioon that could be minimum 2 and the Y axies could be 1 as normally
+                        widthCount = (byte)(_dimension.X >= 2 ? _dimension.X : 2);
+                        heightCount = (byte)(_dimension.Y >= 1 ? _dimension.Y : 1);
+                    }
+                }
+
+                [Serializable] public class WarriorsDefeatedPrizeModel {
+                    public byte defeatRequiredQuantity;
+                    public int coinsPrize;
+                }
             }
 
             #endregion Minigames Models

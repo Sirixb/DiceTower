@@ -60,7 +60,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
         paper = 1,
         scissor = 2,
     }
-
+   
     public enum TrapOptions
     {
         None,

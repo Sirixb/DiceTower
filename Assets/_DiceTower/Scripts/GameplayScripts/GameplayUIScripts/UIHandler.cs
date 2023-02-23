@@ -1,4 +1,5 @@
 using Doozy.Runtime.Nody;
+using Doozy.Runtime.UIManager.Containers;
 using UnityEngine;
 
 namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
@@ -16,6 +17,13 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
             Debug.Log($"Show {node}");
             flowController.SetActiveNodeByName(node);
         }
+
+        public UIPopup GetPopUpView(string _popUpName, bool _isShowing = true) { 
+            var popUp = UIPopup.Get(_popUpName);
+            if (_isShowing) popUp.Show();
+            return popUp;
+        }
+
         /// <summary>
         /// Checks if the UIHandler is ready
         /// </summary>

@@ -14,11 +14,12 @@ namespace _DiceTower.Scripts.GameplayScripts.Minigames {
         public Dictionary<string, object> RoomVariables { get; protected set; }
 
         protected MinigameData m_minigameData;
-        protected UIHandler m_uiHandler;
         protected IRequestHandler m_requestHandler;
 
         public event Action<MinigameResult> OnFinishMinigame;
         public event Action OnOpenView;
+
+        public UIHandler UIHandler { get; protected set; }
 
         /// <summary> The type of minigame that this controller is </summary>
         public abstract MinigameType MinigameType { get; }
@@ -27,7 +28,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Minigames {
         protected abstract string MinigameUIView { get; }
 
         private void Awake() {
-            m_uiHandler = ServiceLocator.Instance.GetService<UIHandler>();
+            UIHandler = ServiceLocator.Instance.GetService<UIHandler>();
             m_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
         }
 
@@ -47,7 +48,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Minigames {
 
         /// <summary> Open the Doozy Node UI View </summary>
         public virtual void OpenView() { 
-            m_uiHandler.ShowView(MinigameUIView);
+            UIHandler.ShowView(MinigameUIView);
             OnOpenView?.Invoke();
         }
 

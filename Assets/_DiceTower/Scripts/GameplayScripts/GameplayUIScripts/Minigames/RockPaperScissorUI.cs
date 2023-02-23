@@ -10,7 +10,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts {
+namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames {
     public class RockPaperScissorUI : MinigameUI {
         public Image npcImage;
         public PlayerOption[] playerChoiseButton;
