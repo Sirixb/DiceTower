@@ -2193,7 +2193,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 120, y: 200}
+  m_SizeDelta: {x: 240, y: 400}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7561107147025948314
 MonoBehaviour:
@@ -2207,9 +2207,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 757057ed506eb8c459aa49a6d091d4e0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _uiButton: {fileID: 7561107145906473905}
   diceValue: {fileID: 7561107147455461580}
   cardColor: {fileID: 2237794237937414111}
   animator: {fileID: 7561107145906473905}
+  diceResponse:
+    diceResult: 0
+    faceResult: 0
+    isCritic: 0
 --- !u!1 &7561107147455461578
 GameObject:
   m_ObjectHideFlags: 0
@@ -2303,7 +2308,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 41.4
+  m_fontSize: 50
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1

@@ -12,7 +12,7 @@ namespace _DiceTower.Scripts.HomeScripts.HomeUI
         [SerializeField] private TowerHomeUI towerUIPrefab;
         [SerializeField] private Transform towerContainer;
         [SerializeField] private HorizontalScrollSnap scrollSnap;
-        private List<TowerHomeUI> _towerHomeUI = new List<TowerHomeUI>();
+        public List<TowerHomeUI> _towerHomeUI = new List<TowerHomeUI>();
 
         public event Action<int> SelectTower;
 

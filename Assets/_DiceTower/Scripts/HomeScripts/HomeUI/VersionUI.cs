@@ -16,7 +16,7 @@ namespace _DiceTower.Scripts.HomeScripts.HomeUI
 
         void Awake()
         {
-            if (_instance == null)
+            /*if (_instance == null)
             {
                 _instance = this;
             }
@@ -26,7 +26,7 @@ namespace _DiceTower.Scripts.HomeScripts.HomeUI
                 Destroy(gameObject);
             }
 
-            DontDestroyOnLoad(this.gameObject);
+            DontDestroyOnLoad(this.gameObject);*/
         }
         /// <summary>
         /// On Start, sets the versionText to the Application.version.

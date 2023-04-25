@@ -37,6 +37,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             _towerMap = towerMapScriptable;
             mapUI.CreateMap(_towerMap, 0, _previousRoom);
+            mapUI.OnLevelSelected -= SelectLevel;
             mapUI.OnLevelSelected += SelectLevel;
         }
         ///<summary>
@@ -65,7 +66,7 @@ namespace _DiceTower.Scripts.GameplayScripts
         ///</summary>
         ///<param name="floor">Index of the floor</param>
         ///<param name="roomIndex">Index of the room</param>
-        private void SelectLevel(int floor, int roomIndex)
+        public void SelectLevel(int floor, int roomIndex)
         {
             EnterLevel(floor, roomIndex);
             //OnLevelSelected?.Invoke((RoomData)_towerMap.floors[layer].RoomData[level].Clone(), layer, level);
@@ -79,9 +80,8 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             Dictionary<string, object> dictionary = new Dictionary<string, object>();
             dictionary.Add("roomIndex", roomIndex);
+            _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
             _requestHandler.SendRequest<EnterRoomResponse>("EnterRoom", dictionary, OnEnterLevelResponse);
-            
-            
         }
         ///<summary>
         ///Callback for the response of the server when trying to enter a level

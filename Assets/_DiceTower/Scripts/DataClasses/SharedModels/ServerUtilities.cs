@@ -94,7 +94,9 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             }
 
             //TODO VALIDATE THAT THE TOWER HAS THAT AMOUNT OF ROOMS
-            roomProgress.SelectedRoom = roomIndex;
+            //TODO REMOVE THIS SO THERE IS PROGRESS IN THE TOWERS
+            // roomProgress.SelectedRoom = roomIndex;
+            roomProgress.SelectedRoom = -1;
             var currentRoom = currentFloor.RoomData[roomIndex];
 
             // Subtrack the initial cost of the room
@@ -104,6 +106,23 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             currentRoom.MinigameData = currentRoom.RoomType != RoomType.NPC
                 ? GetRandomMinigameDataByRoom(currentRoom.RoomType)
                 : GetRandomMinigameDataByNPC(currentRoom.RoomType);
+
+            Random rand = new Random();
+            List<EnemyData> enemies = new List<EnemyData>();
+            int amountOfEnemies = rand.Next(currentRoom.CombatData.minEnemyAmount, currentRoom.CombatData.Enemies.Length + 1);
+
+            for (int i = 0; i < amountOfEnemies; i++)
+            {
+                enemies.Add(currentRoom.CombatData.Enemies[i]);
+            }
+
+            currentRoom.CombatData.CurrentEnemies = enemies.ToArray();
+            
+            foreach (EnemyData enemy in currentRoom.CombatData.Enemies)
+            {
+                enemy.diceResults.Clear();
+                enemy.diceResults.Add(rand.Next(enemy.minDiceValue, enemy.maxDiceValue + 1));
+            }
 
             return (new EnterRoomResponse()
             {
@@ -278,6 +297,33 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             return (npcResponse, playerTowerProgress);
         }
 
+        public static (RollDicesResponse, PlayerTowerProgress) RollDices(PlayerTowerProgress playerTowerProgress, int amountOfDices, DiceDB dicesDB)
+        {
+            var diceResponse = new RollDicesResponse();
+
+            var diceResponses = new List<DiceResponse>();
+            Random random = new Random();
+            for (int i = 0; i < amountOfDices; i++)
+            {
+                int faceIndex = random.Next(0, 6);
+                diceResponses.Add(new DiceResponse());
+                diceResponses[^1].faceResult = faceIndex;
+
+                //This code gets the specific dice values of the different type of dices
+                Dice dice = diceResponses.Count < playerTowerProgress.PlayerData.equippedDices.Count
+                    ? dicesDB.dices.First(x => x.id == playerTowerProgress.PlayerData.equippedDices[i].ToString())
+                    : dicesDB.dices.First(x => x.id == DiceEnum.Classic.ToString());
+
+                diceResponses[^1].diceResult = dice.values[faceIndex];
+                
+                diceResponses[^1].isCritic = 0 > random.Next(0, 100);
+            }
+
+            diceResponse.dices = diceResponses;
+            
+            return  (diceResponse, playerTowerProgress);
+        }
+
         /// <summary>
         /// Executes a turn in a combat between the player and a set of enemies
         /// </summary>
@@ -317,7 +363,7 @@ namespace _DiceTower.Scripts.DataClasses.SharedModels
             if (isBet)
             {
                 enemies.AddRange(playerTowerProgress.TowerMap.floors[playerTowerProgress.CurrentFloor]
-                    .RoomData[roomIndex].CombatData.BetEnemies);
+                    .RoomData[roomIndex].CombatData.CurrentEnemies);
             }
 
             enemies = enemies.Where(x => x.stats.isAlive).ToList();

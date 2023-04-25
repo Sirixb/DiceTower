@@ -10,6 +10,7 @@ using _DiceTower.Scripts.GameplayScripts.Rooms;
 using _DiceTower.Scripts.Networking;
 using Timba.Patterns;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using Random = System.Random;
 
 namespace _DiceTower.Scripts.GameplayScripts
@@ -34,6 +35,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
         void Start()
         {
+            
             TowerMap towerMap = TowerPersistentData.GetTowerMap();
 #if UNITY_EDITOR
             if (towerMap == null)
@@ -57,7 +59,8 @@ namespace _DiceTower.Scripts.GameplayScripts
             _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
             
             mapManager.InitializeMap(TowerPersistentData.GetTowerMap());
-            playerData = TowerPersistentData.GetPlayerData();
+            //TODO Change this to get PlayerData from somewhere (Currently set on GameplayManager)
+            //playerData = TowerPersistentData.GetPlayerData();
             mapManager.OnLevelSelected += InitializeRoom;
             SetBindings();
             if (_characterController == null)
@@ -69,7 +72,7 @@ namespace _DiceTower.Scripts.GameplayScripts
 
 #if UNITY_EDITOR
         [SerializeField] private WeaponSelectionUI weaponSelectionUI;
-        [SerializeField] private string towerID = "TowerMap1";
+        [SerializeField] private string towerID = "TowerMap6";
         private void CreateDummyTower()
         {
             Dictionary<string, object> data = new Dictionary<string, object>();
@@ -219,12 +222,15 @@ namespace _DiceTower.Scripts.GameplayScripts
             RemoveRoomBindings();
             _currentRoom.OnVictory += OnRoomBeated;
             _currentRoom.OnDefeated += OnDefeated;
+            _currentRoom.OnResetRoom += OnReset;
         }
 
         private void RemoveRoomBindings()
         {
             _currentRoom.OnVictory -= OnRoomBeated;
             _currentRoom.OnDefeated -= OnDefeated;
+            _currentRoom.OnResetRoom -= OnReset;
+
         }
 
         public void OnBetAccepted(bool isAccepted)
@@ -249,5 +255,24 @@ namespace _DiceTower.Scripts.GameplayScripts
         {
             uiHandler.ShowView("LastChance");
         }
+
+        private void OnReset()
+        {
+            mapManager.OnLevelSelected -= InitializeRoom;
+            TowerMap towerMap = TowerPersistentData.GetTowerMap();
+            towerMap = null;
+#if UNITY_EDITOR
+            if (towerMap == null)
+            {
+                CreateDummyTower();
+            }
+#endif
+            if (towerMap != null)
+            {
+                Initialize();
+            }
+            uiHandler.ShowView("Map");
+        }
+        
     }
 }

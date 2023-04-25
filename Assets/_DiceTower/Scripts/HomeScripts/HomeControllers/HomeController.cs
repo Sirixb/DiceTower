@@ -86,10 +86,11 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
         }
         /// <summary>
         /// GoToGameplay is a void method that loads the game play scene.
+        /// TODO CHANGE THIS 
         /// </summary>
         private void GoToGameplay()
         {
-            SceneManager.LoadScene(2);
+            SceneManager.LoadScene("Gameplay2");
         }
     }
 }

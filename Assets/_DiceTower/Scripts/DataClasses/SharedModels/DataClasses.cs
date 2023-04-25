@@ -146,8 +146,11 @@ namespace _DiceTower.Scripts.DataClasses
     {
         public EnemyType enemyType;
         public string enemyID;
+        public string addressableName;
         public List<DiceEnum> dices;
         public List<int> diceResults;
+        public int minDiceValue;
+        public int maxDiceValue;
         public Stats stats;
 
         public object Clone()
@@ -245,8 +248,9 @@ namespace _DiceTower.Scripts.DataClasses
     [Serializable]
     public class CombatData : ICloneable
     {
+        public int minEnemyAmount;
         public EnemyData[] Enemies;
-        public EnemyData[] BetEnemies;
+        public EnemyData[] CurrentEnemies;
 
         public object Clone()
         {

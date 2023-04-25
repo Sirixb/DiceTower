@@ -21,6 +21,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms {
         protected CharacterController _characterController;
         public event Action<int, int> OnVictory;
         public event Action OnDefeated;
+        public event Action OnResetRoom;
 
         // The constant keys used by the minigames to get the respective information 
         #region RoomVariables Keys
@@ -83,7 +84,12 @@ namespace _DiceTower.Scripts.GameplayScripts.Rooms {
             OnDefeated?.Invoke();
         }
 
-        public virtual void ShowDiceValues(int[] toArray)
+        protected virtual void ResetRoom()
+        {
+            OnResetRoom?.Invoke();
+        }
+
+        public virtual void ShowDiceValues(List<DiceResponse> diceResponses)
         {
         }
     }

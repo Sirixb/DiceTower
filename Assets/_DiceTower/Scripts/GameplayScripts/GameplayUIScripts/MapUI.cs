@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using _DiceTower.Scripts.DataClasses;
 using _DiceTower.Scripts.DataClasses.DataScriptables;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.UI.Extensions;
 using UnityEngine.UIElements;
@@ -194,6 +195,11 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         public void SetScrollLevel(float value)
         {
             scrollView.verticalScrollbar.value = value;
+        }
+        
+        public void OnBackButtonPressed()
+        {
+            SceneManager.LoadScene("MainMenu");
         }
     }
 }

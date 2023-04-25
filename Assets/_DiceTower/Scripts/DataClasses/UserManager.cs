@@ -11,8 +11,8 @@ public class UserManager : SingletonMonoBehaviour<UserManager>
 
     public override void Awake()
     {
-        base.Awake();
         DontDestroyOnLoad(this.gameObject);
+        base.Awake();
     }
 
     public void SelectTower(int selectedTower)

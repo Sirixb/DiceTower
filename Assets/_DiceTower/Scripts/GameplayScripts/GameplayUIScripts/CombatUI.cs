@@ -15,11 +15,37 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
 
         [SerializeField] private HealthBarUI playerHealthBar;
         [SerializeField] private HealthBarUI bossHealthBar;
-        [SerializeField] private TMP_Text healthValue;
+        
+        [SerializeField] private TMP_Text _healthText;
+        [SerializeField] private TMP_Text _goldText;
 
-        public void SetCharacterHealth(int health, int maxHealth)
+        private int _totalHealth;
+        private int _maxHealth;
+
+        public void SetValues(int maxHealth)
         {
-            playerHealthBar.SetFillAmount((float)health / maxHealth);
+            _totalHealth = maxHealth;
+            _maxHealth = maxHealth;
+            SetHealthText(_totalHealth);
+        }
+
+        public void SetPlayerDamageReceived(int damage)
+        {
+            _totalHealth -= damage;
+            if (_totalHealth <= 0)
+            {
+                Debug.Log($"Player Dead");
+            }
+            else
+            {
+                playerHealthBar.SetFillAmount((float)_totalHealth / _maxHealth);
+                SetHealthText(_totalHealth);
+            }
+        }
+
+        private void SetHealthText(int currentHealth)
+        {
+            _healthText.text = $"{currentHealth}";
         }
 
         public void SetBossHealth(int health, int maxHealth)
@@ -29,7 +55,7 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
 
         public void SetCharacterGold(int value)
         {
-            healthValue.text = value.ToString();
+            _goldText.text = value.ToString();
         }
 
         public void RollDices()

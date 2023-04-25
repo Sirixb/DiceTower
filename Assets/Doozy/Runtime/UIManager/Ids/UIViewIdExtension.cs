@@ -14,9 +14,21 @@ namespace Doozy.Runtime.UIManager.Containers
 {
     public partial class UIView
     {
+        public static IEnumerable<UIView> GetViews(UIViewId.Gameplay id) => GetViews(nameof(UIViewId.Gameplay), id.ToString());
+        public static void Show(UIViewId.Gameplay id, bool instant = false) => Show(nameof(UIViewId.Gameplay), id.ToString(), instant);
+        public static void Hide(UIViewId.Gameplay id, bool instant = false) => Hide(nameof(UIViewId.Gameplay), id.ToString(), instant);
+
         public static IEnumerable<UIView> GetViews(UIViewId.Home id) => GetViews(nameof(UIViewId.Home), id.ToString());
         public static void Show(UIViewId.Home id, bool instant = false) => Show(nameof(UIViewId.Home), id.ToString(), instant);
         public static void Hide(UIViewId.Home id, bool instant = false) => Hide(nameof(UIViewId.Home), id.ToString(), instant);
+
+        public static IEnumerable<UIView> GetViews(UIViewId.Login id) => GetViews(nameof(UIViewId.Login), id.ToString());
+        public static void Show(UIViewId.Login id, bool instant = false) => Show(nameof(UIViewId.Login), id.ToString(), instant);
+        public static void Hide(UIViewId.Login id, bool instant = false) => Hide(nameof(UIViewId.Login), id.ToString(), instant);
+
+        public static IEnumerable<UIView> GetViews(UIViewId.Minigames id) => GetViews(nameof(UIViewId.Minigames), id.ToString());
+        public static void Show(UIViewId.Minigames id, bool instant = false) => Show(nameof(UIViewId.Minigames), id.ToString(), instant);
+        public static void Hide(UIViewId.Minigames id, bool instant = false) => Hide(nameof(UIViewId.Minigames), id.ToString(), instant);
     }
 }
 
@@ -24,10 +36,23 @@ namespace Doozy.Runtime.UIManager
 {
     public partial class UIViewId
     {
+        public enum Gameplay
+        {
+            Bet,
+            Combat,
+            Map,
+            NPC,
+            Purchase,
+            PvP,
+            Rewards,
+            Trap,
+            Treasure,
+            WeaponSelection
+        }
+
         public enum Home
         {
             Achievements,
-            Back,
             Battle,
             BattlePass,
             Dailies,
@@ -39,10 +64,22 @@ namespace Doozy.Runtime.UIManager
             Main,
             Notifications,
             Profile,
-            PvP,
             Settings,
             Store,
             Upgrades
+        }
+
+        public enum Login
+        {
+            Login,
+            Recovery,
+            Register
+        }
+
+        public enum Minigames
+        {
+            RockPaperScissorView,
+            TheStrawWarriors
         }    
     }
 }

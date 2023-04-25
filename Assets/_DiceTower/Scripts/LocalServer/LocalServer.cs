@@ -229,5 +229,18 @@ namespace _DiceTower.Scripts.LocalServer
 
             return (T)(object)combatResponse;
         }
+
+        
+        public T GetDices<T>(Dictionary<string, object> functionParameter)
+        {
+            int amountOfDices = (int)functionParameter["amountOfDices"];
+            //public List<DiceResponse> GetDices(int amountOfDices)
+            RollDicesResponse dicesResponse = new RollDicesResponse();
+
+            (dicesResponse, _playerTowerProgress) = 
+                ServerUtilities.RollDices(_playerTowerProgress, amountOfDices, _dataBaseManager.GetAllDices());
+            
+            return (T)(object)dicesResponse;
+        }
     }
 }

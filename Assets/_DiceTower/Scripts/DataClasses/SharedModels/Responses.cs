@@ -44,6 +44,11 @@ namespace _DiceTower.Scripts.DataClasses
     public class NPCResponse : Response {
         public int coinsObtained;
     }
+    
+    [Serializable]
+    public class RollDicesResponse : Response {
+        public List<DiceResponse> dices;
+    }
 
 
     #region Minigame Responses

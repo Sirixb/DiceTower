@@ -15,7 +15,7 @@ namespace _DiceTower.Scripts.Networking
     {
         private LocalServer.LocalServer _localServer;
 
-        private void Start()
+        private void OnEnable()
         {
             _localServer = gameObject.AddComponent<LocalServer.LocalServer>();
         }
@@ -58,6 +58,9 @@ namespace _DiceTower.Scripts.Networking
                     break;
                 case nameof(_localServer.TSWRequest):
                     callback.Invoke(_localServer.TSWRequest<T>(functionParameter));
+                    break;
+                case nameof(_localServer.GetDices):
+                    callback.Invoke(_localServer.GetDices<T>(functionParameter));
                     break;
 
                 default: 
