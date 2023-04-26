@@ -1,4 +1,5 @@
-﻿/* [REMOVE THIS LINE]
+#if UNITY_EDITOR
+/* [REMOVE THIS LINE]
  * [REMOVE THIS LINE] This is an example custom field type. To use it, remove all lines that
  * [REMOVE THIS LINE] contain the text "[REMOVE THIS LINE]".
  * [REMOVE THIS LINE]
@@ -60,3 +61,5 @@ namespace PixelCrushers.DialogueSystem
 
 
 /**/
+
+#endif

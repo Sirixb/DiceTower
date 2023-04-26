@@ -2,15 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using DiceTower;
-using DiceTower;
-using DiceTower;
 using Sirenix.Utilities;
 using Timba.Patterns;
 // using _DiceTower;
-using Unity.Plastic.Newtonsoft.Json;
 using Random = UnityEngine.Random;
 using static DiceTower.NPCData;
+using Newtonsoft.Json;
 
 namespace DiceTower.LocalServer
 {

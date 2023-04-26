@@ -1,4 +1,5 @@
-﻿#if USE_AURORA
+#if UNITY_EDITOR
+#if USE_AURORA
 // Copyright (c) Pixel Crushers. All rights reserved.
 
 using UnityEngine;
@@ -308,4 +309,6 @@ namespace PixelCrushers.DialogueSystem.Aurora
     }
 
 }
+#endif
+
 #endif

@@ -1,4 +1,5 @@
-﻿// Copyright (c) Pixel Crushers. All rights reserved.
+#if UNITY_EDITOR
+// Copyright (c) Pixel Crushers. All rights reserved.
 
 using UnityEngine;
 
@@ -23,3 +24,5 @@ namespace PixelCrushers.DialogueSystem
         public const string USE_STM = "USE_STM";
     }
 }
+
+#endif

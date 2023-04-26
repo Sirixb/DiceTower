@@ -1,4 +1,5 @@
-﻿#if USE_TWINE
+#if UNITY_EDITOR
+#if USE_TWINE
 // Copyright (c) Pixel Crushers. All rights reserved.
 
 using UnityEngine;
@@ -293,4 +294,6 @@ namespace PixelCrushers.DialogueSystem.Twine
 
     }
 }
+#endif
+
 #endif

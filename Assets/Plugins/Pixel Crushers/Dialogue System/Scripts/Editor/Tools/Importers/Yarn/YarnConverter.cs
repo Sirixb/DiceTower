@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 #if USE_YARN
 using System;
 using System.IO;
@@ -1838,4 +1839,6 @@ namespace PixelCrushers.DialogueSystem.Yarn
         }
     }
 }
+#endif
+
 #endif

@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 #if USE_YARN
 
 using System.Collections.Generic;
@@ -99,4 +100,5 @@ namespace PixelCrushers.DialogueSystem.Yarn
     }
 }
 
+#endif
 #endif

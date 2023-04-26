@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 #if USE_TIMELINE
 #if UNITY_2017_1_OR_NEWER
 using UnityEngine;
@@ -53,4 +54,6 @@ namespace PixelCrushers.DialogueSystem
     }
 }
 #endif
+#endif
+
 #endif

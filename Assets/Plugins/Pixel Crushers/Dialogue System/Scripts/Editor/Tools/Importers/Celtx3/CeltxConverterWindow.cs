@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 #if USE_CELTX3
 // Copyright (c) Pixel Crushers. All rights reserved.
 
@@ -361,4 +362,5 @@ namespace PixelCrushers.DialogueSystem
         }
     }
 }
+#endif
 #endif

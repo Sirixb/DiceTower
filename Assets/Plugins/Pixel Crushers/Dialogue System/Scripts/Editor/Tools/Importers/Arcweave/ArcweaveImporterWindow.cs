@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 #if USE_ARCWEAVE
 
 using System;
@@ -1389,5 +1390,7 @@ namespace PixelCrushers.DialogueSystem.ArcweaveSupport
 
     }
 }
+
+#endif
 
 #endif

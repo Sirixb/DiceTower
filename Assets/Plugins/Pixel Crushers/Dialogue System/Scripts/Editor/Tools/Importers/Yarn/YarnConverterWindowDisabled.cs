@@ -1,4 +1,5 @@
-﻿#if !USE_YARN
+#if UNITY_EDITOR
+#if !USE_YARN
 // Copyright (c) Pixel Crushers. All rights reserved.
 
 using UnityEngine;
@@ -20,4 +21,6 @@ namespace PixelCrushers.DialogueSystem.Yarn
         }
     }
 }
+#endif
+
 #endif

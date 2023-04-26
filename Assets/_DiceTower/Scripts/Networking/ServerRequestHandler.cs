@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using PlayFab;
 using PlayFab.ClientModels;
 using PlayFab.CloudScriptModels;
-using Unity.Plastic.Newtonsoft.Json;
 using UnityEngine;
+using Newtonsoft.Json;
 
 namespace DiceTower
 {

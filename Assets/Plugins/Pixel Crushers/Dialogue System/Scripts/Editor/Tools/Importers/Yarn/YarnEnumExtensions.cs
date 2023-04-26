@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 #if USE_YARN
 
 using System.Collections.Generic;
@@ -204,4 +205,5 @@ namespace Yarn
     }
 }
 
+#endif
 #endif

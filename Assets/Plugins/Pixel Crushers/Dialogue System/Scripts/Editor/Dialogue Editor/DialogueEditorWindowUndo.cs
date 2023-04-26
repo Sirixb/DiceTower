@@ -1,4 +1,5 @@
-﻿// Copyright (c) Pixel Crushers. All rights reserved.
+#if UNITY_EDITOR
+// Copyright (c) Pixel Crushers. All rights reserved.
 
 using UnityEngine;
 using UnityEditor;
@@ -132,3 +133,4 @@ namespace PixelCrushers.DialogueSystem.DialogueEditor
     }
 
 }
+#endif

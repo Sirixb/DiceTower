@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using Timba.Patterns;
-using UnityEditor;
 using UnityEngine;
 
 namespace DiceTower {
@@ -17,10 +16,10 @@ namespace DiceTower {
         private bool _isDataLoaded = false;
 
         #region Testing Only
-#if UNITY_EDITOR
         //THIS IS ONLY FOR TESTING BUT IT SHOULD BE REMOVED, OR MAKE IT UNITY EDITOR ONLY, THIS DATA SHOULDN'T BE INSIDE THE GAME
         [SerializeField] private TowerContainer towerContainer;
         [SerializeField] private MinigameLocalTitleData minigameLocalTitleData;
+#if UNITY_EDITOR
 
         public override void Awake() {
             base.Awake();
@@ -83,7 +82,7 @@ namespace DiceTower {
             }
 
             File.WriteAllText(path, json);
-            AssetDatabase.Refresh();
+            UnityEditor.AssetDatabase.Refresh();
         }
 
         [Sirenix.OdinInspector.Button]
@@ -109,7 +108,7 @@ namespace DiceTower {
             }
 
             File.WriteAllText(path, enumStr);
-            AssetDatabase.Refresh();
+            UnityEditor.AssetDatabase.Refresh();
         }
 
         [Sirenix.OdinInspector.Button]
@@ -130,7 +129,7 @@ namespace DiceTower {
             }
 
             File.WriteAllText(path, enumStr);
-            AssetDatabase.Refresh();
+            UnityEditor.AssetDatabase.Refresh();
         }
 #endif
         public bool IsReady()

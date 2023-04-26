@@ -56,98 +56,98 @@
     <Analyzer Include="C:\Program Files\Microsoft Visual Studio\2022\Community\Common7\IDE\Extensions\Microsoft\Visual Studio Tools for Unity\Analyzers\Microsoft.Unity.Analyzers.dll" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Assets\PlayFabSDK\Shared\Internal\wsaReflectionExtensions.cs" />
-    <Compile Include="Assets\PlayFabSDK\Experimentation\PlayFabExperimentationAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Internal\PlayFabHttp\PlayFabHTTP.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Internal\PlayFabErrors.cs" />
-    <Compile Include="Assets\PlayFabSDK\Events\PlayFabEventsAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Profiles\PlayFabProfilesInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Public\PlayFabLogger.cs" />
-    <Compile Include="Assets\PlayFabSDK\Experimentation\PlayFabExperimentationInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Experimentation\PlayFabExperimentationModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Client\PlayFabDeviceUtil.cs" />
-    <Compile Include="Assets\PlayFabSDK\Matchmaker\PlayFabMatchmakerModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Internal\SimpleJson.cs" />
-    <Compile Include="Assets\PlayFabSDK\Insights\PlayFabInsightsModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Public\PlayFabApiSettings.cs" />
-    <Compile Include="Assets\PlayFabSDK\Admin\PlayFabAdminInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Multiplayer\PlayFabMultiplayerAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Public\PluginManager.cs" />
-    <Compile Include="Assets\PlayFabSDK\Localization\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Data\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Internal\PlayFabHttp\IPlayFabHttp.cs" />
-    <Compile Include="Assets\PlayFabSDK\Server\PlayFabServerAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Economy\PlayFabEconomyModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Economy\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Groups\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Groups\PlayFabGroupsAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Admin\PlayFabAdminModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Public\PluginContractKey.cs" />
-    <Compile Include="Assets\PlayFabSDK\Events\PlayFabEventsInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Public\IPlayFabPlugin.cs" />
-    <Compile Include="Assets\PlayFabSDK\Entity\ScreenTimeTracker.cs" />
-    <Compile Include="Assets\PlayFabSDK\Server\PlayFabServerInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\CloudScript\PlayFabCloudScriptInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Experimentation\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Insights\PlayFabInsightsInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Matchmaker\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Admin\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Public\PlayFabAuthenticationContext.cs" />
-    <Compile Include="Assets\PlayFabSDK\Admin\PlayFabAdminAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Public\ITransportPlugin.cs" />
-    <Compile Include="Assets\PlayFabSDK\Insights\PlayFabInsightsAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Server\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Authentication\PlayFabAuthenticationModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Data\PlayFabDataAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Economy\PlayFabEconomyAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Client\PlayFabClientModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Public\PlayFabDataGatherer.cs" />
-    <Compile Include="Assets\PlayFabSDK\Multiplayer\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Internal\PlayFabHttp\PlayFabWebRequest.cs" />
-    <Compile Include="Assets\PlayFabSDK\Events\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Profiles\PlayFabProfilesModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Groups\PlayFabGroupsInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Data\PlayFabDataModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Authentication\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Client\PlayFabClientAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Matchmaker\PlayFabMatchmakerAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Authentication\PlayFabAuthenticationAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Matchmaker\PlayFabMatchmakerInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Internal\PlayFabHttp\PlayFabUnityHttp.cs" />
-    <Compile Include="Assets\PlayFabSDK\Server\PlayFabServerModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Multiplayer\PlayFabMultiplayerInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Models\PlayFabSharedSettings.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Internal\PlayFabHttp\PlayFabWWW.cs" />
-    <Compile Include="Assets\PlayFabSDK\Localization\PlayFabLocalizationInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Profiles\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Economy\PlayFabEconomyInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Client\PlayFabClientInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Public\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Internal\ISerializer.cs" />
-    <Compile Include="Assets\PlayFabSDK\Groups\PlayFabGroupsModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Events\PlayFabEventsModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Internal\Util.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Public\ISerializerPlugin.cs" />
-    <Compile Include="Assets\PlayFabSDK\Localization\PlayFabLocalizationAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Models\SharedModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\CloudScript\PlayFabCloudScriptAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Public\PlayFabSettings.cs" />
-    <Compile Include="Assets\PlayFabSDK\Insights\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\CloudScript\PlayFabCloudScriptModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Multiplayer\PlayFabMultiplayerModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\CloudScript\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Internal\SingletonMonoBehaviour.cs" />
-    <Compile Include="Assets\PlayFabSDK\Client\PlayFabEvents.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Internal\Log.cs" />
-    <Compile Include="Assets\PlayFabSDK\Profiles\PlayFabProfilesAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Shared\Public\PluginContract.cs" />
-    <Compile Include="Assets\PlayFabSDK\Localization\PlayFabLocalizationModels.cs" />
-    <Compile Include="Assets\PlayFabSDK\Data\PlayFabDataInstanceAPI.cs" />
-    <Compile Include="Assets\PlayFabSDK\Authentication\PlayFabAuthenticationInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Internal\wsaReflectionExtensions.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Experimentation\PlayFabExperimentationAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Internal\PlayFabHttp\PlayFabHTTP.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Internal\PlayFabErrors.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Events\PlayFabEventsAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Profiles\PlayFabProfilesInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Public\PlayFabLogger.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Experimentation\PlayFabExperimentationInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Experimentation\PlayFabExperimentationModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Client\PlayFabDeviceUtil.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Matchmaker\PlayFabMatchmakerModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Internal\SimpleJson.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Insights\PlayFabInsightsModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Public\PlayFabApiSettings.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Admin\PlayFabAdminInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Multiplayer\PlayFabMultiplayerAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Public\PluginManager.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Localization\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Data\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Internal\PlayFabHttp\IPlayFabHttp.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Server\PlayFabServerAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Economy\PlayFabEconomyModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Economy\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Groups\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Groups\PlayFabGroupsAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Admin\PlayFabAdminModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Public\PluginContractKey.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Events\PlayFabEventsInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Public\IPlayFabPlugin.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Entity\ScreenTimeTracker.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Server\PlayFabServerInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\CloudScript\PlayFabCloudScriptInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Experimentation\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Insights\PlayFabInsightsInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Matchmaker\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Admin\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Public\PlayFabAuthenticationContext.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Admin\PlayFabAdminAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Public\ITransportPlugin.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Insights\PlayFabInsightsAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Server\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Authentication\PlayFabAuthenticationModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Data\PlayFabDataAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Economy\PlayFabEconomyAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Client\PlayFabClientModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Public\PlayFabDataGatherer.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Multiplayer\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Internal\PlayFabHttp\PlayFabWebRequest.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Events\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Profiles\PlayFabProfilesModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Groups\PlayFabGroupsInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Data\PlayFabDataModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Authentication\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Client\PlayFabClientAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Matchmaker\PlayFabMatchmakerAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Authentication\PlayFabAuthenticationAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Matchmaker\PlayFabMatchmakerInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Internal\PlayFabHttp\PlayFabUnityHttp.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Server\PlayFabServerModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Multiplayer\PlayFabMultiplayerInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Models\PlayFabSharedSettings.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Internal\PlayFabHttp\PlayFabWWW.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Localization\PlayFabLocalizationInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Profiles\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Economy\PlayFabEconomyInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Client\PlayFabClientInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Public\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Internal\ISerializer.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Groups\PlayFabGroupsModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Events\PlayFabEventsModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Internal\Util.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Public\ISerializerPlugin.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Localization\PlayFabLocalizationAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Models\SharedModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\CloudScript\PlayFabCloudScriptAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Public\PlayFabSettings.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Insights\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\CloudScript\PlayFabCloudScriptModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Multiplayer\PlayFabMultiplayerModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\CloudScript\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Internal\SingletonMonoBehaviour.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Client\PlayFabEvents.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Internal\Log.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Profiles\PlayFabProfilesAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Shared\Public\PluginContract.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Localization\PlayFabLocalizationModels.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Data\PlayFabDataInstanceAPI.cs" />
+    <Compile Include="Assets\Third\PlayFabSDK\Authentication\PlayFabAuthenticationInstanceAPI.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Assets\PlayFabSDK\link.xml" />
-    <None Include="Assets\PlayFabSDK\PlayFab.asmdef" />
+    <None Include="Assets\Third\PlayFabSDK\link.xml" />
+    <None Include="Assets\Third\PlayFabSDK\PlayFab.asmdef" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="UnityEngine">
@@ -397,13 +397,13 @@
       <HintPath>B:\UnityVers\2021.3.16f1\Editor\Data\PlaybackEngines\WindowsStandaloneSupport\UnityEditor.WindowsStandalone.Extensions.dll</HintPath>
     </Reference>
     <Reference Include="Ionic.Zip">
-      <HintPath>Assets\CBS\Plugins\Ionic.Zip.dll</HintPath>
+      <HintPath>Assets\Third\CBS\Plugins\Ionic.Zip.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.IdentityModel.JsonWebTokens">
       <HintPath>Assets\PlayFabEditorExtensions\Editor\Resources\Microsoft.IdentityModel.JsonWebTokens.dll</HintPath>
     </Reference>
     <Reference Include="RSG.Promise">
-      <HintPath>Assets\CBS\Plugins\RSG.Promise.dll</HintPath>
+      <HintPath>Assets\Third\CBS\Plugins\RSG.Promise.dll</HintPath>
     </Reference>
     <Reference Include="Sirenix.OdinValidator.Editor">
       <HintPath>Assets\Plugins\Sirenix\Assemblies\Sirenix.OdinValidator.Editor.dll</HintPath>
@@ -433,7 +433,7 @@
       <HintPath>Library\PackageCache\com.unity.nuget.newtonsoft-json@3.0.2\Runtime\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="Google.VersionHandler">
-      <HintPath>Assets\ExternalDependencyManager\Editor\Google.VersionHandler.dll</HintPath>
+      <HintPath>Assets\Third\ExternalDependencyManager\Editor\Google.VersionHandler.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.Identity.Client">
       <HintPath>Assets\PlayFabEditorExtensions\Editor\Resources\Microsoft.Identity.Client.dll</HintPath>
@@ -463,13 +463,13 @@
       <HintPath>Library\PackageCache\com.unity.collab-proxy@1.17.7\Lib\Editor\PlasticSCM\unityplastic.dll</HintPath>
     </Reference>
     <Reference Include="Google.VersionHandlerImpl">
-      <HintPath>Assets\ExternalDependencyManager\Editor\1.2.169\Google.VersionHandlerImpl.dll</HintPath>
+      <HintPath>Assets\Third\ExternalDependencyManager\Editor\1.2.169\Google.VersionHandlerImpl.dll</HintPath>
     </Reference>
     <Reference Include="Unity.Burst.Cecil">
       <HintPath>Library\PackageCache\com.unity.burst@1.8.2\Unity.Burst.CodeGen\Unity.Burst.Cecil.dll</HintPath>
     </Reference>
     <Reference Include="Google.IOSResolver">
-      <HintPath>Assets\ExternalDependencyManager\Editor\1.2.169\Google.IOSResolver.dll</HintPath>
+      <HintPath>Assets\Third\ExternalDependencyManager\Editor\1.2.169\Google.IOSResolver.dll</HintPath>
     </Reference>
     <Reference Include="Sirenix.Utilities">
       <HintPath>Assets\Plugins\Sirenix\Assemblies\Sirenix.Utilities.dll</HintPath>
@@ -487,10 +487,10 @@
       <HintPath>Assets\Plugins\Sirenix\Assemblies\Sirenix.Serialization.dll</HintPath>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
-      <HintPath>Assets\ExternalDependencyManager\Editor\1.2.169\Google.PackageManagerResolver.dll</HintPath>
+      <HintPath>Assets\Third\ExternalDependencyManager\Editor\1.2.169\Google.PackageManagerResolver.dll</HintPath>
     </Reference>
     <Reference Include="Google.JarResolver">
-      <HintPath>Assets\ExternalDependencyManager\Editor\1.2.169\Google.JarResolver.dll</HintPath>
+      <HintPath>Assets\Third\ExternalDependencyManager\Editor\1.2.169\Google.JarResolver.dll</HintPath>
     </Reference>
     <Reference Include="Unity.VisualScripting.TextureAssets">
       <HintPath>Library\PackageCache\com.unity.visualscripting@1.7.8\Editor\VisualScripting.Core\EditorAssetResources\Unity.VisualScripting.TextureAssets.dll</HintPath>

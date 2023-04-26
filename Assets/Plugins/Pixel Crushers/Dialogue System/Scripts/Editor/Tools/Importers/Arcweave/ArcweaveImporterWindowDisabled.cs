@@ -1,3 +1,4 @@
+#if UNITY_EDITOR
 #if !USE_ARCWEAVE
 
 // Copyright (c) Pixel Crushers. All rights reserved.
@@ -21,5 +22,7 @@ namespace PixelCrushers.DialogueSystem.ArcweaveSupport
         }
     }
 }
+
+#endif
 
 #endif

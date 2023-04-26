@@ -1,4 +1,5 @@
-﻿// From "Unity Editor Window Zooming" by Martin Ecker.
+#if UNITY_EDITOR
+// From "Unity Editor Window Zooming" by Martin Ecker.
 // http://martinecker.com/martincodes/unity-editor-window-zooming/
 
 using UnityEngine;
@@ -83,3 +84,5 @@ namespace PixelCrushers.DialogueSystem.DialogueEditor
     }
 }
 
+
+#endif

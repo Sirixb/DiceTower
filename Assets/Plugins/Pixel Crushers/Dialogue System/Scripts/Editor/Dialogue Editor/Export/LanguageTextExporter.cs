@@ -1,4 +1,5 @@
-﻿using System.IO;
+#if UNITY_EDITOR
+using System.IO;
 using System.Text;
 using System.Collections.Generic;
 using System.Linq;
@@ -204,3 +205,4 @@ namespace PixelCrushers.DialogueSystem
     }
 
 }
+#endif

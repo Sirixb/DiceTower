@@ -1,12 +1,5 @@
 using System.Collections.Generic;
 using System;
-using DiceTower.Testing;
-using Codice.CM.Common;
-using UnityEngine;
-using PlayFab;
-using PlayFab.ClientModels;
-using PlayFab.CloudScriptModels;
-using PlayFabError = PlayFab.PlayFabError;
 
 namespace DiceTower
 {

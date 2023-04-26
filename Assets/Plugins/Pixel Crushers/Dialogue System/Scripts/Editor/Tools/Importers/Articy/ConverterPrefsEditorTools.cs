@@ -1,4 +1,5 @@
-﻿#if USE_ARTICY
+#if UNITY_EDITOR
+#if USE_ARTICY
 // Copyright (c) Pixel Crushers. All rights reserved.
 
 using System.IO;
@@ -156,4 +157,6 @@ namespace PixelCrushers.DialogueSystem.Articy
     }
 
 }
+#endif
+
 #endif

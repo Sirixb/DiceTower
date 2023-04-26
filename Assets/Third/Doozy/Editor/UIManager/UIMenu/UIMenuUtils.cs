@@ -8,7 +8,7 @@ using System.Linq;
 using Doozy.Editor.EditorUI;
 using Doozy.Runtime.Common.Extensions;
 using UnityEditor;
-using UnityEditor.Experimental.SceneManagement;
+
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.EventSystems;
