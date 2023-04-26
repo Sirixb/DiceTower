@@ -1,8 +1,8 @@
 using System;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
+using DiceTower;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts
+namespace DiceTower
 {
     public class BetController : MonoBehaviour, IService
     {

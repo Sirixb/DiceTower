@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 
 
-namespace _DiceTower.Scripts.DataClasses.DataScriptables
+namespace DiceTower
 {
     [CreateAssetMenu(fileName = "TowerContainer", menuName = "DiceTowerScriptables/TowerContainer", order = 1)]
     public class TowerContainer : ScriptableObject

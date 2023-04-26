@@ -1,6 +1,6 @@
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames;
-using _DiceTower.Scripts.GameplayScripts.Minigames;
+using DiceTower;
+using DiceTower.Minigames;
+using DiceTower.Minigames;
 using Doozy.Runtime.UIManager;
 using Doozy.Runtime.UIManager.Components;
 using System;
@@ -10,7 +10,7 @@ using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames {
+namespace DiceTower.Minigames {
     public class RockPaperScissorUI : MinigameUI {
         public Image npcImage;
         public PlayerOption[] playerChoiseButton;

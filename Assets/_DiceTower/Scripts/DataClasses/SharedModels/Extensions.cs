@@ -3,7 +3,7 @@ using System.Linq;
 using System.Collections.Generic;
 using System.Collections;
 
-namespace _DiceTower.Scripts.DataClasses.SharedModels {
+namespace DiceTower {
     public static class Extensions  {
         public static List<T> MixUp<T>(this IEnumerable<T> _enumerable) {
             var newList = new List<T>(_enumerable);

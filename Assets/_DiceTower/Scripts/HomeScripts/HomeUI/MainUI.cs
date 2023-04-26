@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.DataClasses.DataScriptables;
+using DiceTower;
+using DiceTower;
 using UnityEngine;
 using UnityEngine.UI.Extensions;
 
-namespace _DiceTower.Scripts.HomeScripts.HomeUI
+namespace DiceTower
 {
     public class MainUI : MonoBehaviour
     {

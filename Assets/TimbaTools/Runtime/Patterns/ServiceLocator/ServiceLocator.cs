@@ -5,6 +5,8 @@ using System.Linq;
 using UnityEngine;
 
 namespace Timba.Patterns {
+
+    //[Obsolete("Not longer using singletons here", true)]
     public class ServiceLocator : SingletonMonoBehaviour<ServiceLocator> {
         public ServiceLocatorConfig config;
         private Dictionary<Type, IService> services;

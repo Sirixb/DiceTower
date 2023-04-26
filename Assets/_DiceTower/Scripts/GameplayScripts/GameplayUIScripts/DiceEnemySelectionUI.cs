@@ -2,8 +2,8 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
+using DiceTower;
+using DiceTower;
 using UnityEngine;
 
 public class DiceEnemySelectionUI : MonoBehaviour

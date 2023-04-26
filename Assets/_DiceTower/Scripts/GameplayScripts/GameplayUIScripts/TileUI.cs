@@ -2,7 +2,7 @@ using Doozy.Runtime.UIManager.Components;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames.TilesAndTraps {
+namespace DiceTower.Minigames.TilesAndTraps {
     public class TileUI : MonoBehaviour
     {
         [SerializeField] private Image image;

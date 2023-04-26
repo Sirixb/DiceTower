@@ -1,16 +1,16 @@
 using System;
 using System.Collections.Generic;
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.DataClasses.DataScriptables;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
-using _DiceTower.Scripts.Networking;
-using _DiceTower.Scripts.Testing;
+using DiceTower;
+using DiceTower;
+using DiceTower;
+using DiceTower;
+using DiceTower.Testing;
 using Newtonsoft.Json;
 using PlayFab.CloudScriptModels;
 using Timba.Patterns;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts
+namespace DiceTower
 {
     public class MapManager : MonoBehaviour
     {

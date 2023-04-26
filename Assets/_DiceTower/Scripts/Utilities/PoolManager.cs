@@ -6,7 +6,7 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Pool;
 
-namespace _DiceTower.Scripts.Utilities
+namespace DiceTower
 {
     /// <summary>
     /// PoolManager class is a service used to handle objects pooling.

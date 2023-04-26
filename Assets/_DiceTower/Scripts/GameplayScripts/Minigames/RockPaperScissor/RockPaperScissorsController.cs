@@ -1,13 +1,13 @@
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames;
+using DiceTower;
+using DiceTower;
+using DiceTower.Minigames;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase.MinigameData;
+using static DiceTower.MinigameDatabase;
+using static DiceTower.MinigameDatabase.MinigameData;
 
-namespace _DiceTower.Scripts.GameplayScripts.Minigames {
+namespace DiceTower.Minigames {
     public class RockPaperScissorsController : MinigameController {
         [SerializeField] private RockPaperScissorUI m_rockPaperScissorUI;
         private RockPaperScissorModel m_rockPaperScissorModel;

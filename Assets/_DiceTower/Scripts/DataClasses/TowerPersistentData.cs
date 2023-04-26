@@ -1,6 +1,6 @@
-using _DiceTower.Scripts.DataClasses.DataScriptables;
+using DiceTower;
 
-namespace _DiceTower.Scripts.DataClasses
+namespace DiceTower
 {
     public static class TowerPersistentData
     {

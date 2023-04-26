@@ -1,8 +1,8 @@
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.GameplayScripts.Dices;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
-using _DiceTower.Scripts.GameplayScripts.Rooms;
+using DiceTower;
+using DiceTower;
+using DiceTower.Dices;
+using DiceTower;
+using DiceTower;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -10,7 +10,7 @@ using System.Linq;
 using Timba.Patterns;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts {
+namespace DiceTower {
     public class CombatRoom : AbstractRoom
     {
         [SerializeField] private Transform[] positions;

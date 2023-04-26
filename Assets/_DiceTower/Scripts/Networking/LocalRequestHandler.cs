@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.Testing;
+using DiceTower;
+using DiceTower.Testing;
 using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.ClientModels;
@@ -9,7 +9,7 @@ using PlayFab.CloudScriptModels;
 using Timba.Patterns;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.Networking
+namespace DiceTower
 {
     public class LocalRequestHandler : MonoBehaviour, IRequestHandler
     {

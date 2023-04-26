@@ -4,7 +4,7 @@ using System;
 using TMPro;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames.TSW {
+namespace DiceTower.Minigames.TSW {
     public class DefineObjective_PopUp : MonoBehaviour {
         [SerializeField] private TMP_Text titleText;
         [SerializeField] private TMP_InputField quantityToDefeatInputField;

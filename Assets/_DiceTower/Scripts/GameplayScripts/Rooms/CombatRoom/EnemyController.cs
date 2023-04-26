@@ -1,9 +1,9 @@
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.Utilities;
+using DiceTower;
+using DiceTower;
 using UnityEngine;
 using UnityEngine.Pool;
 
-namespace _DiceTower.Scripts.GameplayScripts
+namespace DiceTower
 {
     public class EnemyController : MonoBehaviour, IPoolObject
     {

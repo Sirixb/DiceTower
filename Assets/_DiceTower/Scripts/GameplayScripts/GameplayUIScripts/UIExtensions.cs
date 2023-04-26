@@ -2,7 +2,7 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts {
+namespace DiceTower {
     public static class UIExtensions {
         public static void LinealFade(this TMP_Text _this, string _text = null, float _startFade = 0.75f, float _displayTime = 2, float _endFade = 0.75f) {
             if (_this == null) return;

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class BetCard : CardBase
     {

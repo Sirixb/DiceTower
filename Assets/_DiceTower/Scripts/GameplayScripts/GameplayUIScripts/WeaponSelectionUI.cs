@@ -1,9 +1,9 @@
 using System;
 using System.Collections.Generic;
-using _DiceTower.Scripts.DataClasses;
+using DiceTower;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class WeaponSelectionUI : MonoBehaviour
     {

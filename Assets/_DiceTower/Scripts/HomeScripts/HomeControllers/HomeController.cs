@@ -1,17 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.DataClasses.DataScriptables;
-using _DiceTower.Scripts.HomeScripts.HomeUI;
-using _DiceTower.Scripts.Networking;
-using _DiceTower.Scripts.Testing;
+using DiceTower.Testing;
 using PlayFab;
 using PlayFab.CloudScriptModels;
 using Timba.Patterns;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-namespace _DiceTower.Scripts.HomeScripts.HomeControllers
+namespace DiceTower
 {
     public class HomeController : MonoBehaviour
     {
@@ -24,7 +20,8 @@ namespace _DiceTower.Scripts.HomeScripts.HomeControllers
         {
             _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
             _dataBase = ServiceLocator.Instance.GetService<DataBaseManager>();
-
+ 
+            
             StartCoroutine(InitializeAsync());
         }
 

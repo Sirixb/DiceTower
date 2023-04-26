@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
+using DiceTower;
 using UnityEngine;
 
 public class BetRewardView : MonoBehaviour

@@ -1,6 +1,6 @@
 ﻿using UnityEngine;
 
-namespace _DiceTower.Scripts.HomeScripts.HomeUI
+namespace DiceTower
 {
     public class TowerHomeUI : MonoBehaviour
     {

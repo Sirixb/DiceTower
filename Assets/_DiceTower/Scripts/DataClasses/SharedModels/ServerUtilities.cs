@@ -1,12 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase.MinigameData;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase.MinigameData.TheStrawWarriorsModel;
-using static _DiceTower.Scripts.DataClasses.Response;
+using static DiceTower.MinigameDatabase;
+using static DiceTower.MinigameDatabase.MinigameData;
+using static DiceTower.MinigameDatabase.MinigameData.TheStrawWarriorsModel;
+using static DiceTower.Response;
 
-namespace _DiceTower.Scripts.DataClasses.SharedModels
+namespace DiceTower
 {
     public static class ServerUtilities
     {

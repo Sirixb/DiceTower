@@ -1,7 +1,7 @@
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.GameplayScripts.Rooms;
+using DiceTower;
+using DiceTower;
 
-namespace _DiceTower.Scripts.GameplayScripts {
+namespace DiceTower {
     public class PvPRoom : AbstractRoom {
         public override void PlayRoom() => CompleteRoom();
 

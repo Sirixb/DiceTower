@@ -3,7 +3,7 @@ using System.Runtime.CompilerServices;
 using TMPro;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.HomeScripts.HomeUI
+namespace DiceTower
 {
     /// <summary>
     /// VersionUI serves as a singleton to display the current version of the application.

@@ -1,13 +1,13 @@
 using System;
 using System.Collections.Generic;
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
-using _DiceTower.Scripts.Networking;
+using DiceTower;
+using DiceTower;
+using DiceTower;
 using Timba.Patterns;
 using UnityEngine;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
+using static DiceTower.MinigameDatabase;
 
-namespace _DiceTower.Scripts.GameplayScripts.Minigames {
+namespace DiceTower.Minigames {
     /// <summary> Controller abstract class that contains all minigames main data of the minigame to play </summary>
     public abstract class MinigameController : MonoBehaviour {
         public string MinigameName { get; protected set; }

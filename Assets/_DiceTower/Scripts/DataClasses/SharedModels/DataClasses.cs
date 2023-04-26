@@ -1,10 +1,10 @@
 using System;
 using System.Collections.Generic;
 using System.Numerics;
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
+using DiceTower;
+using static DiceTower.MinigameDatabase;
 
-namespace _DiceTower.Scripts.DataClasses
+namespace DiceTower
 {
     [Serializable]
     public class TowerMap : ICloneable

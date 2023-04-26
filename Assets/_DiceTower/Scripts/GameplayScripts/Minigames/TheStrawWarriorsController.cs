@@ -1,15 +1,15 @@
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames.TSW;
+using DiceTower;
+using DiceTower;
+using DiceTower.Minigames;
+using DiceTower.Minigames.TSW;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase.MinigameData;
+using static DiceTower.MinigameDatabase;
+using static DiceTower.MinigameDatabase.MinigameData;
 
-namespace _DiceTower.Scripts.GameplayScripts.Minigames {
+namespace DiceTower.Minigames {
     public class TheStrawWarriorsController : MinigameController
     {
         [SerializeField] private TheStrawWarriorsUI theStrawWarriorsUI;

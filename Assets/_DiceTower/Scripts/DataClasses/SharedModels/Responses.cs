@@ -1,9 +1,9 @@
-using _DiceTower.Scripts.DataClasses.SharedModels;
+using DiceTower;
 using System;
 using System.Collections.Generic;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase.MinigameData.TheStrawWarriorsModel;
+using static DiceTower.MinigameDatabase.MinigameData.TheStrawWarriorsModel;
 
-namespace _DiceTower.Scripts.DataClasses
+namespace DiceTower
 {
     [Serializable]
     public class EnterRoomResponse

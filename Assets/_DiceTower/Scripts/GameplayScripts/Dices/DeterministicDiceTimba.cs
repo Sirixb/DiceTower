@@ -1,11 +1,11 @@
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.Utilities;
+using DiceTower;
+using DiceTower;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Pool;
 
 
-namespace _DiceTower.Scripts.GameplayScripts.Dices
+namespace DiceTower.Dices
 {
     public class DeterministicDiceTimba : MonoBehaviour, IPoolObject
     {

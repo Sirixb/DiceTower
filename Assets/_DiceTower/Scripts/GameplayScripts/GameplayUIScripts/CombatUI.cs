@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class CombatUI : MonoBehaviour
     {

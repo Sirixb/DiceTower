@@ -1,6 +1,6 @@
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.GameplayScripts.Minigames;
+using DiceTower;
+using DiceTower;
+using DiceTower.Minigames;
 using PixelCrushers.DialogueSystem;
 using System;
 using System.Collections;
@@ -9,7 +9,7 @@ using Timba.Patterns;
 using TMPro;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts {
+namespace DiceTower {
     public abstract class MinigameUI : MonoBehaviour {
         [SerializeField] protected float timeToWaitToFinishGame = 2f, rewardWaitTime = 1.5f;
         [SerializeField] protected CanvasGroup canvasGroup;

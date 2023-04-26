@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace _DiceTower.Scripts.Networking
+namespace DiceTower
 {
     public class ServerHandler : MonoBehaviour
     {

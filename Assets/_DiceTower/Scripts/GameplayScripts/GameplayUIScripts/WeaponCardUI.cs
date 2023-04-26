@@ -1,9 +1,9 @@
 using System;
-using _DiceTower.Scripts.DataClasses;
+using DiceTower;
 using TMPro;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class WeaponCardUI : MonoBehaviour
     {

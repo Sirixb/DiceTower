@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-namespace _DiceTower.Scripts.DataClasses.DataScriptables
+namespace DiceTower
 {
     [CreateAssetMenu(fileName = "TowerMap", menuName = "DiceTowerScriptables/TowerMap", order = 1)]
     public class TowerMapScriptable : ScriptableObject

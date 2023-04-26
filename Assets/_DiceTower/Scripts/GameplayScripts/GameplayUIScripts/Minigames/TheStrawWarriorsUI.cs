@@ -1,7 +1,7 @@
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames.TSW;
-using _DiceTower.Scripts.GameplayScripts.Minigames;
+using DiceTower;
+using DiceTower;
+using DiceTower.Minigames.TSW;
+using DiceTower.Minigames;
 using Doozy.Runtime.UIManager;
 using PixelCrushers.DialogueSystem;
 using System;
@@ -9,7 +9,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames {
+namespace DiceTower.Minigames {
     public class TheStrawWarriorsUI : MinigameUI
     {
         public TSWWarriorOption warriorOptionPrefab;

@@ -1,19 +1,19 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.GameplayScripts.Dices;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
-using _DiceTower.Scripts.GameplayScripts.Minigames;
-using _DiceTower.Scripts.GameplayScripts.Rooms;
-using _DiceTower.Scripts.Networking;
+using DiceTower;
+using DiceTower;
+using DiceTower.Dices;
+using DiceTower;
+using DiceTower.Minigames;
+using DiceTower;
+using DiceTower;
 using Timba.Patterns;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Random = System.Random;
 
-namespace _DiceTower.Scripts.GameplayScripts
+namespace DiceTower
 {
     public class GameplayManager : MonoBehaviour, IService
     {

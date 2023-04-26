@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
-using _DiceTower.Scripts.Testing;
 using PlayFab;
 using PlayFab.ClientModels;
 using PlayFab.CloudScriptModels;
 using Unity.Plastic.Newtonsoft.Json;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.Networking
+namespace DiceTower
 {
     public class ServerRequestHandler : MonoBehaviour, IRequestHandler
     {

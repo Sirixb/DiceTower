@@ -1,10 +1,10 @@
 using System.Collections.Generic;
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.Utilities;
+using DiceTower;
+using DiceTower;
 using Timba.Patterns;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.Dices
+namespace DiceTower.Dices
 {
     public class DiceRoller : MonoBehaviour
     {

@@ -1,15 +1,15 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
+using DiceTower;
+using DiceTower;
 using Doozy.Runtime.UIManager;
 using Doozy.Runtime.UIManager.Components;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class DiceCard : CardBase
     {

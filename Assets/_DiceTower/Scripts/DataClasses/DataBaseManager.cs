@@ -1,5 +1,5 @@
-using _DiceTower.Scripts.DataClasses.DataScriptables;
-using _DiceTower.Scripts.DataClasses.SharedModels;
+using DiceTower;
+using DiceTower;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
@@ -7,7 +7,7 @@ using Timba.Patterns;
 using UnityEditor;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.DataClasses {
+namespace DiceTower {
     public class DataBaseManager : SingletonMonoBehaviour<DataBaseManager>, IService
     {
         [SerializeField] private DiceDB diceDB;
@@ -92,7 +92,7 @@ namespace _DiceTower.Scripts.DataClasses {
             string diceEnumName = "DiceEnum";
             var path = $"{Application.dataPath}/_DiceTower/Scripts/DataClasses/SharedModels/{diceEnumName}.cs";
 
-            string enumStr = "namespace _DiceTower.Scripts.DataClasses.SharedModels \n" + "{\n";
+            string enumStr = "namespace _DiceTower \n" + "{\n";
             enumStr += "public enum " + $"{diceEnumName}" + "\n" +
                        "{\n";
             for (int i = 0; i < diceDB.dices.Length; i++)
@@ -117,7 +117,7 @@ namespace _DiceTower.Scripts.DataClasses {
             string MinigameEnumName = "MinigameType";
             var path = $"{Application.dataPath}/_DiceTower/Scripts/DataClasses/SharedModels/{MinigameEnumName}.cs";
 
-            string enumStr = "namespace _DiceTower.Scripts.DataClasses.SharedModels \n" + "{\n";
+            string enumStr = "namespace _DiceTower \n" + "{\n";
             enumStr += "    public enum " + $"{MinigameEnumName}" + "\n" +
                        "    {\n        None = 0,\n";
             for (int i = 0; i < minigameLocalTitleData.MinigameDatabase.minigameDatas.Length; i++) 

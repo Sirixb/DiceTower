@@ -1,17 +1,17 @@
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
-using _DiceTower.Scripts.GameplayScripts.Minigames;
+using DiceTower;
+using DiceTower;
+using DiceTower;
+using DiceTower.Minigames;
 using PixelCrushers.DialogueSystem;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
-using static _DiceTower.Scripts.DataClasses.Response;
+using static DiceTower.MinigameDatabase;
+using static DiceTower.Response;
 using Random = UnityEngine.Random;
 
-namespace _DiceTower.Scripts.GameplayScripts.Rooms {
+namespace DiceTower {
     /// <summary>
     /// Room that contains an NPC character, which presents you with various dialogues 
     /// that will affect your progress in one way or another

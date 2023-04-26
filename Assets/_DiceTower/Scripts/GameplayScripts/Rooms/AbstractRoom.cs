@@ -1,13 +1,13 @@
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
-using _DiceTower.Scripts.Networking;
-using _DiceTower.Scripts.Utilities;
+using DiceTower;
+using DiceTower;
+using DiceTower;
+using DiceTower;
 using System;
 using System.Collections.Generic;
 using Timba.Patterns;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.Rooms {
+namespace DiceTower {
     public abstract class AbstractRoom : MonoBehaviour
     {
         protected RoomData _roomData;

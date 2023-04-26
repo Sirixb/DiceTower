@@ -5,7 +5,7 @@ using CBS.Utils;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _DiceTower.Scripts.LoginScripts
+namespace DiceTower.LoginScripts
 {
     public class LoginUI : MonoBehaviour
     {

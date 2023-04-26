@@ -1,12 +1,12 @@
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames.TilesAndTraps;
-using _DiceTower.Scripts.GameplayScripts.Minigames;
+using DiceTower;
+using DiceTower;
+using DiceTower.Minigames.TilesAndTraps;
+using DiceTower.Minigames;
 using System;
 using System.Collections;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts.Minigames {
+namespace DiceTower.Minigames {
     public class TilesAnsTrapsUI : MinigameUI {
         [SerializeField] private TileUI[] options;
 

@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using Doozy.Runtime.UIManager.Components;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class CardBase : MonoBehaviour
     {

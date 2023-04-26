@@ -1,9 +1,9 @@
 using System.Collections;
 using System.Collections.Generic;
-using _DiceTower.Scripts.DataClasses;
+using DiceTower;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.Rooms
+namespace DiceTower
 {
     public class TreasureRoom : AbstractRoom
     {

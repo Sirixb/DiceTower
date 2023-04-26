@@ -1,4 +1,4 @@
-namespace _DiceTower.Scripts.DataClasses.SharedModels
+namespace DiceTower
 {
     public enum RoomType
     {

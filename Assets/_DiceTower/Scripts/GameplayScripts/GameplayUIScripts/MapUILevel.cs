@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using _DiceTower.Scripts.DataClasses;
+using DiceTower;
 using Doozy.Runtime.UIManager.Components;
 using TMPro;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class MapUILevel : MonoBehaviour
     {

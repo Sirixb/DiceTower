@@ -2,7 +2,7 @@ using CBS;
 using PlayFab;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.Testing
+namespace DiceTower.Testing
 {
     public class AutoLoginForTesting : MonoBehaviour
     {

@@ -1,11 +1,11 @@
 using System;
-using _DiceTower.Scripts.DataClasses;
+using DiceTower;
 using Doozy.Runtime.UIManager.Components;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class EnemyCard : CardBase
     {

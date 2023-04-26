@@ -2,7 +2,7 @@ using Doozy.Runtime.Nody;
 using Doozy.Runtime.UIManager.Containers;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class UIHandler : MonoBehaviour, IService
     {

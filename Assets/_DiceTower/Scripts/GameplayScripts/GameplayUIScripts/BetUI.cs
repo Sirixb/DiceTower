@@ -3,7 +3,7 @@ using System;
 using TMPro;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class BetUI : MonoBehaviour
     {
@@ -13,7 +13,7 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
 
         private void Awake() {
             acceptButton.onClickEvent.AddListener(Accept);
-            rejectButton.onClickEvent.AddListener(Reject);
+            rejectButton.onClickEvent.AddListener(Reject); 
         }
 
         public void IsOnlyAccepting(bool onlyAccepting) => rejectButton.gameObject.SetActive(!onlyAccepting);

@@ -1,10 +1,10 @@
-using _DiceTower.Scripts.DataClasses.SharedModels;
-using _DiceTower.Scripts.GameplayScripts.Minigames;
+using DiceTower;
+using DiceTower.Minigames;
 using System.Collections.Generic;
 using UnityEngine;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
+using static DiceTower.MinigameDatabase;
 
-namespace _DiceTower.Scripts.GameplayScripts {
+namespace DiceTower {
     /// <summary> Class used by the RoomController. </summary>
     public interface IMinigame {
         /// <summary> CONFIGURE IN ROOM CONTROLLER: Data of the minigame used by the controller to set the necessaries to play </summary>

@@ -1,11 +1,11 @@
-using _DiceTower.Scripts.DataClasses.SharedModels;
+using DiceTower;
 using System.IO;
 using System.Linq;
 using UnityEditor;
 using UnityEngine;
-using static _DiceTower.Scripts.DataClasses.MinigameDatabase;
+using static DiceTower.MinigameDatabase;
 
-namespace _DiceTower.Scripts.DataClasses.DataScriptables {
+namespace DiceTower {
     /// <summary> ONLY USED TO MAKE MINIGAME TITLEDATA TO USE IN PLAYFAB </summary>
     [CreateAssetMenu(fileName = nameof(MinigameLocalTitleData), menuName = "DiceTowerScriptables/MinigameDatabase")]
     public class MinigameLocalTitleData : ScriptableObject {
