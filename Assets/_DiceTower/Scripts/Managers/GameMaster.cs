@@ -15,12 +15,14 @@ namespace DiceTower
         [SerializeField] private MapManager _mapManager;
         [SerializeField] private HomeController _homeController;
         [SerializeField] private UserManager _userManager;
+        [SerializeField] private ScreenManager _screenManager;
 
         private void Awake()
         {
+            //_screenManager.Init();
             _localServer.InitDependencies(_gameplayDependencies.DatabaseManager);
 
-            _homeController.InitDependencies(_gameplayDependencies.RequestHandler, _gameplayDependencies.DatabaseManager, _userManager);
+            _homeController.InitDependencies(_gameplayDependencies.RequestHandler, _gameplayDependencies.DatabaseManager, _userManager, _screenManager);
             _mapManager.InitDependencies(_gameplayDependencies.RequestHandler);
             _gameplayManager.InitDependencies(_gameplayDependencies);
             

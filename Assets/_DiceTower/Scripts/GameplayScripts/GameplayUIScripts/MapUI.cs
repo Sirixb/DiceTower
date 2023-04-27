@@ -1,10 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using DiceTower;
-using DiceTower;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using UnityEngine.UI.Extensions;
 using UnityEngine.UIElements;
@@ -18,6 +15,7 @@ namespace DiceTower
         [SerializeField] private MapUILevel levelPrefab;
         [SerializeField] private GameObject levelLayer;
         [SerializeField] private UILineRenderer linePrefab;
+        [SerializeField] private ScreenManager _screenManager;
         private List<List<MapUILevel>> _levels;
         private List<GameObject> _layers;
         private List<UILineRenderer> _lines;
@@ -199,7 +197,8 @@ namespace DiceTower
         
         public void OnBackButtonPressed()
         {
-            SceneManager.LoadScene("MainMenu");
+            _screenManager.GoTo(ScreenCategory.Home);
+            //SceneManager.LoadScene("MainMenu");
         }
     }
 }

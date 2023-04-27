@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using DiceTower.Testing;
 using PlayFab;
 using PlayFab.CloudScriptModels;
+using UnityEditor.PackageManager.Requests;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -14,7 +15,10 @@ namespace DiceTower
 
         private IRequestHandler _requestHandler;
         private DataBaseManager _dataBase;
+        private ScreenManager _screenManager;
         private UserManager _userManager;
+
+        private NetRequest _request;
 
         private void Start()
         {
@@ -25,10 +29,12 @@ namespace DiceTower
             StartCoroutine(InitializeAsync());
         }
 
-        public void InitDependencies(IRequestHandler requestHandler, DataBaseManager databaseManager, UserManager userManager)
+        public void InitDependencies(IRequestHandler requestHandler, DataBaseManager databaseManager, UserManager userManager, ScreenManager screenManager)
         {
             _requestHandler = requestHandler;
             _dataBase = databaseManager;
+            _userManager = userManager;
+            _screenManager = screenManager;
         }
 
         /// <summary>
@@ -72,12 +78,16 @@ namespace DiceTower
         /// <summary>
         /// Battle is a void method that sends a request to select the tower, and then starts the battle.
         /// </summary>
-        public void Battle()
+        public void Battle() // This Method is called from the editor
         {
             Dictionary<string, object> data = new Dictionary<string, object>();
             //int index = UserManager.Instance.GetSelectedTower();
             int index = _userManager.GetSelectedTower();
-            data.Add("towerName", _dataBase.GetTowersData().MainRoadTowers[index].id);
+            var id = _dataBase.GetTowersData().MainRoadTowers[index].id;
+
+            data.Add("towerName", id);
+
+            //--_request.SelectTowerRequest<PlayerTowerProgress>("towerName", id, StartBattleCallback);
 
             _requestHandler.SendRequest<PlayerTowerProgress>("SelectTower", data, StartBattleCallback);
         }
@@ -96,7 +106,9 @@ namespace DiceTower
         /// </summary>
         private void GoToGameplay()
         {
-            SceneManager.LoadScene("Gameplay2");
+            _screenManager.GoTo(ScreenCategory.Gameplay);
+
+           // SceneManager.LoadScene("Gameplay2");
         }
     }
 }

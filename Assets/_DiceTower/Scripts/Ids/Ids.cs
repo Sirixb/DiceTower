@@ -8,5 +8,10 @@ namespace DiceTower
     public class IDs
     {
         public const string EnterRoomFunction = "EnterRoom";
+
+        // Network Requests
+        public const string SelectTowerRequest = "SelectTower";
+
+        
     }
 }
