@@ -21,7 +21,7 @@ namespace DiceTower
         /// <param name="mainRoadTowers">list of TowerMapScriptables for the main road</param>
         /// <param name="eventTowers">list of TowerMapScriptables for the events</param>
         /// <returns>JSON file with data</returns>
-        [Sirenix.OdinInspector.Button]
+        
         public void GenerateTowersDataJson()
         {
             TowersData towersData = new TowersData();
@@ -54,5 +54,26 @@ namespace DiceTower
             AssetDatabase.Refresh();
         }
 #endif
+    }
+
+    [CustomEditor(typeof(TowerContainer))]
+    public class TowerEditor : Editor
+    {
+        private TowerContainer _target;
+        private void OnEnable()
+        {
+            _target = (target as TowerContainer);
+        }
+
+
+        public override void OnInspectorGUI()
+        {
+            base.OnInspectorGUI();
+
+            if (GUILayout.Button(nameof(_target.GenerateTowersDataJson)))
+            {
+                _target.GenerateTowersDataJson();
+            }
+        }
     }
 }

@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using Sirenix.OdinInspector;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -10,7 +9,7 @@ using UnityEngine.Serialization;
 namespace DiceTower
 {
     [CreateAssetMenu(fileName = "TowerContainer", menuName = "DiceTowerScriptables/SpriteContainer", order = 1)]
-    public class SpriteContainer : SerializedScriptableObject
+    public class SpriteContainer : ScriptableObject
     {
         [SerializeField] private List<Sprite> spriteList;
         public Dictionary<string, Sprite> SpriteDictionary;
@@ -21,6 +20,8 @@ namespace DiceTower
         /// <param name="spriteList">The list of sprites.</param>
         public void CreateDictionary()
         {
+            Debug.LogError("Fix sprite load");
+
             if (SpriteDictionary != null) return;
             SpriteDictionary = new Dictionary<string, Sprite>();
             for (int i = 0; i < spriteList.Count; i++)
@@ -40,8 +41,8 @@ namespace DiceTower
         /// Create a dictionary of the sprites from the list and clear the list.
         /// </summary>
         /// <param name="spriteList">The list of sprites.</param>
-        [Sirenix.OdinInspector.Button]
-        private void CreateSpritesDictionaryAndClearList()
+ 
+        private void _CreateSpritesDictionaryAndClearList()
         {
             SpriteDictionary = new Dictionary<string, Sprite>();
             for (int i = 0; i < spriteList.Count; i++)

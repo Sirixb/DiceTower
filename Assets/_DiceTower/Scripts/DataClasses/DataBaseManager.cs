@@ -62,8 +62,8 @@ namespace DiceTower
 
 #if UNITY_EDITOR
 
-        [Sirenix.OdinInspector.Button]
-        public void GenerateDiceJson()
+        // Editor Button
+        public void _GenerateDiceJson()
         {
             GenerateJson(diceDB);
         }
@@ -83,8 +83,8 @@ namespace DiceTower
             UnityEditor.AssetDatabase.Refresh();
         }
 
-        [Sirenix.OdinInspector.Button]
-        public void CreateDiceEnum()
+        // Editor Button
+        public void _CreateDiceEnum()
         {
             string diceEnumName = "DiceEnum";
             var path = $"{Application.dataPath}/_DiceTower/Scripts/DataClasses/SharedModels/{diceEnumName}.cs";
@@ -109,8 +109,8 @@ namespace DiceTower
             UnityEditor.AssetDatabase.Refresh();
         }
 
-        [Sirenix.OdinInspector.Button]
-        public void CreateMinigameEnum()
+        // Editor Button
+        public void _CreateMinigameEnum()
         {
             string MinigameEnumName = "MinigameType";
             var path = $"{Application.dataPath}/_DiceTower/Scripts/DataClasses/SharedModels/{MinigameEnumName}.cs";

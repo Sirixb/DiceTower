@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.IO;
+using UnityEditor;
 using UnityEngine;
-using UnityEngine.Serialization;
 
 namespace DiceTower
 {
@@ -14,8 +14,8 @@ namespace DiceTower
         /// <summary>
         /// Generates a json file by writing all the data in the TowerMapScriptable.
         /// </summary>
-        [Sirenix.OdinInspector.Button]
-        public void GenerateJson()
+        // editor button
+        public void _GenerateJson()
         {
             towerMap.id = name;
             string json = JsonUtility.ToJson(towerMap, true);
@@ -35,4 +35,29 @@ namespace DiceTower
         
 #endif
     }
+
+#if UNITY_EDITOR
+
+    [CustomEditor(typeof(TowerMapScriptable))]
+    public class TowerMapScriptableEditor : Editor
+    {
+        private TowerMapScriptable _target;
+        private void OnEnable()
+        {
+            _target = (target as TowerMapScriptable);
+        }
+
+
+        public override void OnInspectorGUI()
+        {
+            base.OnInspectorGUI();
+
+            if (GUILayout.Button(nameof(_target._GenerateJson)))
+            {
+                _target._GenerateJson();
+            }
+        }
+    }
+#endif
+
 }

@@ -17,8 +17,9 @@ namespace DiceTower {
         /// <summary>
         /// Generates a JSON file from the MinigameDatabase object of this ScriptableObject.
         /// </summary>
-        [Sirenix.OdinInspector.Button]
-        public void GenerateJson() {
+       
+        // Editor Button
+        public void _GenerateJson() {
             string json = JsonUtility.ToJson(MinigameDatabase, true);
 
             string path = $"{Application.dataPath}/_DiceTower/Jsons/{name}.txt";
