@@ -1,7 +1,7 @@
 using Timba.Database;
 using UnityEngine;
 
-public class ItemDefinitionTable : DefinitionTable<ItemDefinition>, IService
+public class ItemDefinitionTable : DefinitionTable<ItemDefinition>
 {
     public void FilterItemsByRarity()
     {

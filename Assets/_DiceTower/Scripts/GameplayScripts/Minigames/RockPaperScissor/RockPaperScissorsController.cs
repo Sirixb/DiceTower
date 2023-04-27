@@ -27,7 +27,7 @@ namespace DiceTower.Minigames {
             void SetPlayerRPSType(RockPaperScissorType result) =>
                 StartCoroutine(m_rockPaperScissorUI.DisplayNPCPossibilities(
                     m_rockPaperScissorModel.duration,
-                    () => m_requestHandler.SendRequest<RPSResponse>(
+                    () => _requestHandler.SendRequest<RPSResponse>(
                         "RPSRequest",
                         new Dictionary<string, object>() { ["playerSelection"] = result },
                         _rpsResponse => StartCoroutine(WaitForRPSAnimationEnd(_rpsResponse))

@@ -1,20 +1,18 @@
 using System;
 using System.Collections.Generic;
-using DiceTower;
-using DiceTower;
-using DiceTower;
-using Timba.Patterns;
 using UnityEngine;
 using static DiceTower.MinigameDatabase;
 
-namespace DiceTower.Minigames {
+namespace DiceTower.Minigames
+{
     /// <summary> Controller abstract class that contains all minigames main data of the minigame to play </summary>
-    public abstract class MinigameController : MonoBehaviour {
+    public abstract class MinigameController : MonoBehaviour
+    {
         public string MinigameName { get; protected set; }
         public Dictionary<string, object> RoomVariables { get; protected set; }
 
         protected MinigameData m_minigameData;
-        protected IRequestHandler m_requestHandler;
+        protected IRequestHandler _requestHandler;
 
         public event Action<MinigameResult> OnFinishMinigame;
         public event Action OnOpenView;
@@ -27,27 +25,37 @@ namespace DiceTower.Minigames {
         /// <summary> The key used to open the Node UIView that match </summary>
         protected abstract string MinigameUIView { get; }
 
-        private void Awake() {
-            UIHandler = ServiceLocator.Instance.GetService<UIHandler>();
-            m_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
+        private void Awake()
+        {
+            //UIHandler = ServiceLocator.Instance.GetService<UIHandler>();
+            //_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
         }
 
-        protected void OnEnable() {
+        public void InitDependencies(UIHandler uiHandler, IRequestHandler requestHandler)
+        {
+            UIHandler = uiHandler;
+            _requestHandler = requestHandler;
+        }
+
+        protected void OnEnable()
+        {
             OnFinishMinigame = null;
             OnOpenView = null;
         }
 
         /// <summary> Set the main data of the controller class to use in their sub-classes </summary>
-        public virtual void SetMinigame(MinigameData _minigameData) {
+        public virtual void SetMinigame(MinigameData _minigameData)
+        {
             MinigameName = _minigameData.minigameName;
             m_minigameData = _minigameData;
         }
-        
+
         /// <summary> Set the room specific data required by the minigame </summary>
         public void SetRoomVaribles(Dictionary<string, object> _roomVariables = null) => RoomVariables = _roomVariables;
 
         /// <summary> Open the Doozy Node UI View </summary>
-        public virtual void OpenView() { 
+        public virtual void OpenView()
+        {
             UIHandler.ShowView(MinigameUIView);
             OnOpenView?.Invoke();
         }

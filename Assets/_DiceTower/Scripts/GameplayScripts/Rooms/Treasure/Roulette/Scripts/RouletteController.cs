@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using DiceTower;
-using Timba.Patterns;
 using UnityEngine;
 
 public class RouletteController : MonoBehaviour

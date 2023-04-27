@@ -1,13 +1,8 @@
 using System;
 using System.Collections.Generic;
-using DiceTower;
-using DiceTower;
-using DiceTower;
-using DiceTower;
 using DiceTower.Testing;
 using Newtonsoft.Json;
 using PlayFab.CloudScriptModels;
-using Timba.Patterns;
 using UnityEngine;
 
 namespace DiceTower
@@ -27,8 +22,14 @@ namespace DiceTower
 
         private void Start()
         {
-            _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
+           //_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
         }
+
+        public void InitDependencies(IRequestHandler requestHandler)
+        {
+            _requestHandler = requestHandler;
+        }
+
         ///<summary>
         ///Initializes the map
         ///</summary>
@@ -80,7 +81,7 @@ namespace DiceTower
         {
             Dictionary<string, object> dictionary = new Dictionary<string, object>();
             dictionary.Add("roomIndex", roomIndex);
-            _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
+            //--_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
             _requestHandler.SendRequest<EnterRoomResponse>("EnterRoom", dictionary, OnEnterLevelResponse);
         }
         ///<summary>

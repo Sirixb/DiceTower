@@ -3,7 +3,7 @@ using System;
 
 namespace DiceTower
 {
-    public interface IRequestHandler : IService
+    public interface IRequestHandler
     {
         /// <summary>
         /// SendRequest will make a request to PlayFab with the provided function name and parameters and calls the provided callback with the result.

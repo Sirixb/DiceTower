@@ -59,7 +59,7 @@ namespace DiceTower
                 prizeData[i].title = _roomData.Treasure.prizes[i].id;
                 prizeData[i].amount = _roomData.Treasure.prizes[i].amount.ToString();
                 prizeData[i].icon =
-                    AssetsManager.Instance.LoadSprite("RouletteSprites", _roomData.Treasure.prizes[i].id);
+                    AssetManager.LoadSprite("RouletteSprites", _roomData.Treasure.prizes[i].id);
             }
 
             PrizeData chosenPrize = prizeData.Find((x => x.title == chosenResult));

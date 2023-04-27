@@ -8,24 +8,24 @@ using UnityEngine.AddressableAssets;
 using UnityEngine.Events;
 using UnityEngine.ResourceManagement.AsyncOperations;
 
-public class AssetsManager : MonoBehaviour, IService
+public class AssetsManager : MonoBehaviour
 {
-    public static AssetsManager Instance = null;
+    //public static AssetsManager Instance = null;
 
     private Dictionary<string, AsyncOperationHandle<GameObject>> _addressableDictionary;
     private Dictionary<string, AsyncOperationHandle<ScriptableObject>> _addressableContainerDictionary;
 
     private void Awake()
     {
-        if (Instance == null)
-        {
-            Instance = this;
-        }
+        //if (Instance == null)
+        //{
+        //    Instance = this;
+        //}
 
-        if (Instance != this)
-        {
-            Destroy(gameObject);
-        }
+        //if (Instance != this)
+        //{
+        //    Destroy(gameObject);
+        //}
 
         DontDestroyOnLoad(gameObject);
 

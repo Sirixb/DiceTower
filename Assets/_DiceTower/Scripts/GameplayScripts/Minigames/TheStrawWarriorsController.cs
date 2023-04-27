@@ -31,7 +31,7 @@ namespace DiceTower.Minigames {
             theStrawWarriorsUI.SetMinigameInteractable(false);
 
             // Send a request to configure and get the necessary data to this minigame
-            m_requestHandler.SendRequest<TSWResponse>(
+            _requestHandler.SendRequest<TSWResponse>(
                    "TSWRequest",
                    null,
                     _tswResponse => {
@@ -48,7 +48,7 @@ namespace DiceTower.Minigames {
 
             // Set the necesary warriors quantity to defeat defined by the user in frontend
             void SetQuantityToDefeatRequest(byte _quantityToDefeat, Action _onSuccessRequest) {
-                m_requestHandler.SendRequest<TSWResponse>(
+                _requestHandler.SendRequest<TSWResponse>(
                     "TSWRequest", 
                     new Dictionary<string, object>() { ["warriorsCount"] = _quantityToDefeat },
                     _tswResponse => {
@@ -70,7 +70,7 @@ namespace DiceTower.Minigames {
                 theStrawWarriorsUI.BlockTSWWarriorOption(playerOption);
                 theStrawWarriorsUI.ChangeWarriorSprite(playerOption, true);
 
-                m_requestHandler.SendRequest<TSWResponse>(
+                _requestHandler.SendRequest<TSWResponse>(
                     "TSWRequest",
                     new Dictionary<string, object>() { ["warriorIndex"] = index },
                     _tswResponse => {

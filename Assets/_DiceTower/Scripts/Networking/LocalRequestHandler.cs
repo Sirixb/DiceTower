@@ -1,12 +1,9 @@
 using System;
 using System.Collections.Generic;
-using DiceTower;
-using DiceTower.Testing;
 using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.ClientModels;
 using PlayFab.CloudScriptModels;
-using Timba.Patterns;
 using UnityEngine;
 
 namespace DiceTower

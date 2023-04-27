@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using DiceTower.Testing;
 using PlayFab;
 using PlayFab.CloudScriptModels;
-using Timba.Patterns;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -15,14 +14,20 @@ namespace DiceTower
 
         private IRequestHandler _requestHandler;
         private DataBaseManager _dataBase;
+        private UserManager _userManager;
 
         private void Start()
         {
-            _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
-            _dataBase = ServiceLocator.Instance.GetService<DataBaseManager>();
+            //_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
+            //_dataBase = ServiceLocator.Instance.GetService<DataBaseManager>();
  
-            
             StartCoroutine(InitializeAsync());
+        }
+
+        public void Init(IRequestHandler requestHandler, DataBaseManager databaseManager, UserManager userManager)
+        {
+            _requestHandler = requestHandler;
+            _dataBase = databaseManager;
         }
 
         /// <summary>
@@ -58,7 +63,9 @@ namespace DiceTower
         private void SelectTower(int towerSelected)
         {
             //TODO VALIDATE IF THAT TOWER IS UNLOCKED
-            UserManager.Instance.SelectTower(towerSelected);
+            //UserManager.Instance.SelectTower(towerSelected);
+
+            _userManager.SelectTower(towerSelected);
         }
 
         /// <summary>
@@ -67,7 +74,8 @@ namespace DiceTower
         public void Battle()
         {
             Dictionary<string, object> data = new Dictionary<string, object>();
-            int index = UserManager.Instance.GetSelectedTower();
+            //int index = UserManager.Instance.GetSelectedTower();
+            int index = _userManager.GetSelectedTower();
             data.Add("towerName", _dataBase.GetTowersData().MainRoadTowers[index].id);
 
             _requestHandler.SendRequest<PlayerTowerProgress>("SelectTower", data, StartBattleCallback);

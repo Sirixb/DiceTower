@@ -1,13 +1,11 @@
-using DiceTower;
-using DiceTower;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Timba.Patterns;
 using UnityEngine;
 
-namespace DiceTower {
-    public class DataBaseManager : SingletonMonoBehaviour<DataBaseManager>, IService
+namespace DiceTower
+{
+    public class DataBaseManager : MonoBehaviour
     {
         [SerializeField] private DiceDB diceDB;
         [SerializeField] private TowersData towers;
@@ -21,12 +19,12 @@ namespace DiceTower {
         [SerializeField] private MinigameLocalTitleData minigameLocalTitleData;
 #if UNITY_EDITOR
 
-        public override void Awake() {
-            base.Awake();
+        public void Awake()
+        {
             MinigameDatabase = (MinigameDatabase)minigameLocalTitleData.MinigameDatabase.Clone();
         }
 #endif
-#endregion
+        #endregion
 
         public void OnDataLoaded(Dictionary<string, string> result)
         {
@@ -112,19 +110,21 @@ namespace DiceTower {
         }
 
         [Sirenix.OdinInspector.Button]
-        public void CreateMinigameEnum() {
+        public void CreateMinigameEnum()
+        {
             string MinigameEnumName = "MinigameType";
             var path = $"{Application.dataPath}/_DiceTower/Scripts/DataClasses/SharedModels/{MinigameEnumName}.cs";
 
             string enumStr = "namespace _DiceTower \n" + "{\n";
             enumStr += "    public enum " + $"{MinigameEnumName}" + "\n" +
                        "    {\n        None = 0,\n";
-            for (int i = 0; i < minigameLocalTitleData.MinigameDatabase.minigameDatas.Length; i++) 
+            for (int i = 0; i < minigameLocalTitleData.MinigameDatabase.minigameDatas.Length; i++)
                 enumStr += $"        {minigameLocalTitleData.MinigameDatabase.minigameDatas[i].minigameEnumName}{(i < minigameLocalTitleData.MinigameDatabase.minigameDatas.Length - 1 ? "," : "")}\n";
 
             enumStr += "    }\n}";
 
-            if (File.Exists(path)) {
+            if (File.Exists(path))
+            {
                 File.Delete(path);
             }
 

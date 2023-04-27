@@ -48,7 +48,7 @@ namespace DiceTower.Minigames {
             // Moves the player to a selected tile and send a request
             void MovePlayerTile(int selectedTile) {
                 _currentTile = selectedTile;
-                m_requestHandler.SendRequest<TrapResponse>(
+                _requestHandler.SendRequest<TrapResponse>(
                     "TilesAnsTrapsRequest",
                     new Dictionary<string, object>() { { "playerTile", selectedTile } },
                     OnPlayerMoved);

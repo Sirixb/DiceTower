@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using Sirenix.Utilities;
-using Timba.Patterns;
 // using _DiceTower;
 using Random = UnityEngine.Random;
 using static DiceTower.NPCData;
@@ -20,7 +19,12 @@ namespace DiceTower.LocalServer
 
         public void Awake()
         {
-            _dataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
+            //_dataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
+        }
+
+        public void InitDependencies(DataBaseManager databaseManager)
+        {
+            _dataBaseManager = databaseManager;
         }
 
         #region FUNCTIONS

@@ -1,8 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Timba.Patterns;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -14,7 +12,7 @@ namespace DiceTower
     /// <param name="Instance">Instance of the PoolManager </param>
     /// <param name="_poolDictionary">A dictionary of the IObjectPool of MonoBehaviour</param>
     /// <param name="_assetsManager">AssetsManager instance</param>
-    public class PoolManager : MonoBehaviour, IService
+    public class PoolManager : MonoBehaviour
     {
         public static PoolManager Instance = null;
 
@@ -24,18 +22,23 @@ namespace DiceTower
 
         void Awake()
         {
-            if (Instance == null)
-            {
-                Instance = this;
-            }
+            //if (Instance == null)
+            //{
+            //    Instance = this;
+            //}
 
-            if (Instance != this)
-            {
-                Destroy(gameObject);
-            }
+            //if (Instance != this)
+            //{
+            //    Destroy(gameObject);
+            //}
 
-            _assetsManager = ServiceLocator.Instance.GetService<AssetsManager>();
+            //_assetsManager = ServiceLocator.Instance.GetService<AssetsManager>();
             _poolDictionary = new Dictionary<string, IObjectPool<MonoBehaviour>>();
+        }
+
+        public void InitDependencies(AssetsManager assetManager)
+        {
+            _assetsManager = assetManager;
         }
 
         /// <summary>

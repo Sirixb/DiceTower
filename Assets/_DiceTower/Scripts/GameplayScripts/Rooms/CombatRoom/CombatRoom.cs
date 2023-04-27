@@ -1,20 +1,15 @@
-using DiceTower;
-using DiceTower;
 using DiceTower.Dices;
-using DiceTower;
-using DiceTower;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using Timba.Patterns;
 using UnityEngine;
 
-namespace DiceTower {
+namespace DiceTower
+{
     public class CombatRoom : AbstractRoom
     {
         [SerializeField] private Transform[] positions;
-        private DataBaseManager _dataBase;
+        //private DataBaseManager DatabaseManager;
 
         [SerializeField] private new ParticleSystem particleSystem;
         private readonly WaitForSeconds _waitForSeconds = new WaitForSeconds(1);
@@ -26,14 +21,14 @@ namespace DiceTower {
         private bool _isBetAccepted;
         private int _enemyMaxHealth;
         private int _characterMaxHealth;
-        
+
         public List<EnemyController> _enemies;
         public List<DiceResponse> _diceResponses;
 
         protected override void Awake()
         {
             base.Awake();
-            _dataBase = ServiceLocator.Instance.GetService<DataBaseManager>();
+            //DatabaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
             _enemies = new List<EnemyController>();
         }
 
@@ -85,9 +80,9 @@ namespace DiceTower {
         protected override void SetBet()
         {
             _uiHandler.ShowView("Bet");
-            betController.Config(_descriptionText: $"Double your bet?");
-            betController.UnBindOnAcceptAction(AcceptBet);
-            betController.BindOnAcceptAction(AcceptBet);
+            _betController.Config(_descriptionText: $"Double your bet?");
+            _betController.UnBindOnAcceptAction(AcceptBet);
+            _betController.BindOnAcceptAction(AcceptBet);
         }
 
         protected override void AcceptBet(bool isAccepted)
@@ -114,7 +109,7 @@ namespace DiceTower {
         {
             if (_diceResponses.Count <= 0) return;
             diceEnemySelectionUI.ShowEnemyValues(true);
-//TODO CALCULATE MUST BE RAN BY SERVER
+            //TODO CALCULATE MUST BE RAN BY SERVER
             StartCoroutine(CalculateAndKillEnemies(_diceResponses));
         }
 
@@ -209,12 +204,13 @@ namespace DiceTower {
                 Debug.Log($"Victory!");
                 ResetRoom();
             }
-            
+
             yield return null;
         }
 
         //THIS SHOULD BE SERVER SIDE HERE WE ONLY SHOW THE RESULTS
 
+        [Obsolete]
         private IEnumerator CalculateAndKillEnemies(List<DiceResponse> diceResponse)
         {
             //TODO THIS IS SERVER SIDE
@@ -419,7 +415,7 @@ namespace DiceTower {
         {
             Dictionary<string, object> dictionary = new Dictionary<string, object>();
             dictionary.Add("amountOfDices", amountOfDices);
-            _requestHandler.SendRequest<RollDicesResponse>("GetDices", dictionary , OnDiceReceived);
+            _requestHandler.SendRequest<RollDicesResponse>("GetDices", dictionary, OnDiceReceived);
         }
 
         private void OnDiceReceived(RollDicesResponse diceResponse)
@@ -458,11 +454,11 @@ namespace DiceTower {
                 Dice dice = new Dice();
                 if (i < _playerData.equippedDices.Count)
                 {
-                    dice = _dataBase.GetDice(_playerData.equippedDices[i]);
+                    dice = DatabaseManager.GetDice(_playerData.equippedDices[i]);
                 }
                 else
                 {
-                    dice = _dataBase.GetDice("Classic");
+                    dice = DatabaseManager.GetDice("Classic");
                 }
 
                 dices.Add(dice);

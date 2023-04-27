@@ -2,8 +2,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Timba.Backend {
-    public interface IAuthentication : IService {
+namespace Timba.Backend
+{
+    public interface IAuthentication
+    {
         string PlayerId { get; }
         void Login();
         void Logout();

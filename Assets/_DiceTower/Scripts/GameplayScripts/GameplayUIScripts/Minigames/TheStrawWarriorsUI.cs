@@ -37,9 +37,9 @@ namespace DiceTower.Minigames {
             definedPopUp?.SubscribeOnPressConfirmButton(() => {
                 definedPopUp.DisableButton();
 
-                normalWarriorSprite = m_assetsManager.LoadSprite(SPRITE_CONTAINER_ADDRESSABLE_KEY, "StrawWarrior_Normal");
-                pressedWarriorSprite = m_assetsManager.LoadSprite(SPRITE_CONTAINER_ADDRESSABLE_KEY, "StrawWarrior_Pressed");
-                burstWarriorSprite = m_assetsManager.LoadSprite(SPRITE_CONTAINER_ADDRESSABLE_KEY, "StrawWarrior_Burst");
+                normalWarriorSprite = _assetsManager.LoadSprite(SPRITE_CONTAINER_ADDRESSABLE_KEY, "StrawWarrior_Normal");
+                pressedWarriorSprite = _assetsManager.LoadSprite(SPRITE_CONTAINER_ADDRESSABLE_KEY, "StrawWarrior_Pressed");
+                burstWarriorSprite = _assetsManager.LoadSprite(SPRITE_CONTAINER_ADDRESSABLE_KEY, "StrawWarrior_Burst");
 
                 _onRequestConfigure?.Invoke(
                     definedPopUp.GetInputfieldValue(),

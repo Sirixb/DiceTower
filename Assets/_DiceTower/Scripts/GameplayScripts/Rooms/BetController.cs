@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace DiceTower
 {
-    public class BetController : MonoBehaviour, IService
+    public class BetController : MonoBehaviour
     {
         [SerializeField] private BetUI betUI;
 

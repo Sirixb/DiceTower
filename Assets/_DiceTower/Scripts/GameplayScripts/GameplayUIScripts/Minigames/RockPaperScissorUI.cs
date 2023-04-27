@@ -31,7 +31,7 @@ namespace DiceTower.Minigames {
             m_gameSprites = new Dictionary<RockPaperScissorType, Sprite>();
             for (int i = 0; i < playerChoiseButton.Length; i++) {
                 var playerOption = playerChoiseButton[i];
-                playerOption.OptionImage.sprite = m_assetsManager.LoadSprite(SPRITE_CONTAINER_ADDRESSABLE_KEY, playerOption.RockPaperScissorsType.ToString());
+                playerOption.OptionImage.sprite = _assetsManager.LoadSprite(SPRITE_CONTAINER_ADDRESSABLE_KEY, playerOption.RockPaperScissorsType.ToString());
                 playerOption.OptionButton.onClickEvent.AddListener(() => _setPlayerOption(playerOption.RockPaperScissorsType));
 
                 m_gameSprites.Add(playerOption.RockPaperScissorsType, playerOption.OptionImage.sprite);

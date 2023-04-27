@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace DiceTower
 {
-    public class UIHandler : MonoBehaviour, IService
+    public class UIHandler : MonoBehaviour
     {
         [SerializeField] private FlowController flowController;
 

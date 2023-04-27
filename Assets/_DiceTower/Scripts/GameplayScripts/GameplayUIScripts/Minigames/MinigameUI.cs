@@ -1,22 +1,22 @@
-using DiceTower;
-using DiceTower;
 using DiceTower.Minigames;
 using PixelCrushers.DialogueSystem;
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Timba.Patterns;
 using TMPro;
 using UnityEngine;
 
-namespace DiceTower {
-    public abstract class MinigameUI : MonoBehaviour {
+namespace DiceTower
+{
+    public abstract class MinigameUI : MonoBehaviour
+    {
         [SerializeField] protected float timeToWaitToFinishGame = 2f, rewardWaitTime = 1.5f;
         [SerializeField] protected CanvasGroup canvasGroup;
         [SerializeField] protected TMP_Text titleText;
-        
-        protected AssetsManager m_assetsManager;
-        protected Dictionary<MinigameResult, (string _color, string _result)> m_colorsResult = new Dictionary<MinigameResult, (string _color, string _result)>() {
+
+        protected AssetsManager _assetsManager;
+        protected Dictionary<MinigameResult, (string _color, string _result)> m_colorsResult = new Dictionary<MinigameResult, (string _color, string _result)>()
+        {
             [MinigameResult.Win] = ("green", "won"),
             [MinigameResult.Tie] = ("yellow", "tied"),
             [MinigameResult.Lose] = ("blue", "lost"),
@@ -25,16 +25,22 @@ namespace DiceTower {
 
         protected abstract string SPRITE_CONTAINER_ADDRESSABLE_KEY { get; }
 
-        protected virtual void Awake() => m_assetsManager = ServiceLocator.Instance.GetService<AssetsManager>();
+        //protected virtual void Awake() => _assetsManager = ServiceLocator.Instance.GetService<AssetsManager>();
 
-        public virtual void Config(MinigameController minigameController) {
+        public void InitDependencies(AssetsManager assetManager)
+        {
+            _assetsManager = assetManager;
+        }
+
+        public virtual void Config(MinigameController minigameController)
+        {
             SetMinigameInteractable(true);
 
             // Show title fade when the view is opened
             minigameController.OnOpenView += () => titleText.LinealFade(minigameController.MinigameName);
         }
 
-        public IEnumerator DisplayReward(string _minigameName, MinigameResult _minigameResult, MinigameRewardModel[] _minigameRewardModels, Action _onFinish = null, string _customTitleMessage = null) 
+        public IEnumerator DisplayReward(string _minigameName, MinigameResult _minigameResult, MinigameRewardModel[] _minigameRewardModels, Action _onFinish = null, string _customTitleMessage = null)
         {
             var message = _customTitleMessage ?? SetColorByResult($"<b>{_minigameName}</b> was {m_colorsResult[_minigameResult]._result}", _minigameResult);
             Debug.LogWarning(message);
@@ -46,8 +52,10 @@ namespace DiceTower {
             // Only if the player won, show the rewards
             if (_minigameResult == MinigameResult.Win)
                 foreach (var rewardModel in _minigameRewardModels)
-                    if (rewardModel.Quantity > 0) {
-                        switch (rewardModel.RewardType) {
+                    if (rewardModel.Quantity > 0)
+                    {
+                        switch (rewardModel.RewardType)
+                        {
                             case RewardType.Currency:
                                 DialogueManager.ShowAlert($"Coins:\n<b>+{rewardModel.Quantity}</b>", rewardWaitTime);
                                 break;

@@ -42,7 +42,7 @@ namespace DiceTower.Minigames {
 
             for (int i = 0; i < options.Length; i++)
                 options[i].SetResult(
-                    m_assetsManager.LoadSprite(
+                    _assetsManager.LoadSprite(
                         SPRITE_CONTAINER_ADDRESSABLE_KEY, 
                         floor.Traps[i].ToString(), 
                         false));

@@ -1,21 +1,14 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DiceTower;
-using DiceTower;
 using DiceTower.Dices;
-using DiceTower;
 using DiceTower.Minigames;
-using DiceTower;
-using DiceTower;
-using Timba.Patterns;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using Random = System.Random;
 
 namespace DiceTower
 {
-    public class GameplayManager : MonoBehaviour, IService
+    public class GameplayManager : MonoBehaviour
     {
         private Dictionary<RoomType, AbstractRoom> rooms;
         private List<MinigameController> minigames;
@@ -29,13 +22,13 @@ namespace DiceTower
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
         [SerializeField] private PlayerData playerData;
+
         private AssetsManager _assetManager;
         private CharacterController _characterController;
         private IRequestHandler _requestHandler;
 
         void Start()
         {
-            
             TowerMap towerMap = TowerPersistentData.GetTowerMap();
 #if UNITY_EDITOR
             if (towerMap == null)
@@ -49,27 +42,40 @@ namespace DiceTower
             }
         }
 
-        void Initialize()
+        public void InitDependencies(TowerMap towerMap, BetController controller, DataBaseManager databaseManager, AssetsManager assetManager, IRequestHandler requestHandler)
         {
-            minigames = new List<MinigameController>(GetComponentsInChildren<MinigameController>());
 
             betController = ServiceLocator.Instance.GetService<BetController>();
             _dataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
             _assetManager = ServiceLocator.Instance.GetService<AssetsManager>();
             _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
-            
-            mapManager.InitializeMap(TowerPersistentData.GetTowerMap());
-            //TODO Change this to get PlayerData from somewhere (Currently set on GameplayManager)
-            //playerData = TowerPersistentData.GetPlayerData();
-            mapManager.OnLevelSelected += InitializeRoom;
-            SetBindings();
-            if (_characterController == null)
-            {
-                _characterController = Instantiate(_assetManager.LoadPrefab<CharacterController>("Character1"));
-            }
-
         }
 
+
+        private void initialize()
+        {
+            if (towerMap != null)
+            {
+                minigames = new List<MinigameController>(GetComponentsInChildren<MinigameController>());
+
+
+                mapManager.InitializeMap(TowerPersistentData.GetTowerMap());
+                //TODO Change this to get PlayerData from somewhere (Currently set on GameplayManager)
+                //playerData = TowerPersistentData.GetPlayerData();
+                mapManager.OnLevelSelected += InitializeRoom;
+                SetBindings();
+                if (_characterController == null)
+                {
+                    _characterController = Instantiate(_assetManager.LoadPrefab<CharacterController>("Character1"));
+                }
+            }
+            else
+            {
+                Debug.LogError("TowermapError");
+            }
+        }
+
+   
 #if UNITY_EDITOR
         [SerializeField] private WeaponSelectionUI weaponSelectionUI;
         [SerializeField] private string towerID = "TowerMap6";
@@ -77,7 +83,7 @@ namespace DiceTower
         {
             Dictionary<string, object> data = new Dictionary<string, object>();
             data.Add("towerName", towerID);
-            _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
+            //_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
             _requestHandler.SendRequest<PlayerTowerProgress>("SelectTower", data, StartCallback);
         }
         private void StartCallback(PlayerTowerProgress obj)

@@ -1,13 +1,10 @@
-using DiceTower;
-using DiceTower;
-using DiceTower;
-using DiceTower;
 using System;
 using System.Collections.Generic;
-using Timba.Patterns;
+using UnityEditor.EditorTools;
 using UnityEngine;
 
-namespace DiceTower {
+namespace DiceTower
+{
     public abstract class AbstractRoom : MonoBehaviour
     {
         protected RoomData _roomData;
@@ -16,13 +13,15 @@ namespace DiceTower {
         protected int _floorIndex;
         protected PoolManager _poolManager;
         protected UIHandler _uiHandler;
-        protected BetController betController;
+        protected BetController _betController;
         protected IRequestHandler _requestHandler;
         protected CharacterController _characterController;
         public event Action<int, int> OnVictory;
         public event Action OnDefeated;
         public event Action OnResetRoom;
 
+        protected AssetsManager AssetManager { get; private set; }
+        protected DataBaseManager DatabaseManager { get; private set; }
         // The constant keys used by the minigames to get the respective information 
         #region RoomVariables Keys
         public const string CHARACTER_CONTROLLER_KEY = "CharacterController";
@@ -30,12 +29,27 @@ namespace DiceTower {
 
         protected virtual void Awake()
         {
-            _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
-            _uiHandler = ServiceLocator.Instance.GetService<UIHandler>();
-            betController = ServiceLocator.Instance.GetService<BetController>();
-            _requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
+            //_poolManager = ServiceLocator.Instance.GetService<PoolManager>();
+            //_uiHandler = ServiceLocator.Instance.GetService<UIHandler>();
+            //_betController = ServiceLocator.Instance.GetService<BetController>();
+            //_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
         }
 
+        public void InitDependencies(PoolManager poolManager, 
+            UIHandler uiHandler, 
+            BetController betController, 
+            IRequestHandler requestHandler, 
+            AssetsManager assetManager,
+            DataBaseManager databaseManager)
+        {
+            _poolManager = poolManager;
+            _uiHandler = uiHandler;
+            _betController = betController;
+            _requestHandler = requestHandler;
+
+            AssetManager = assetManager;
+            DatabaseManager = databaseManager;
+        }
 
         public virtual void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
         {
@@ -56,9 +70,9 @@ namespace DiceTower {
             if (_roomData.betCost <= 0) return;
 
             _uiHandler.ShowView("Bet");
-            betController.Config(
+            _betController.Config(
                 _descriptionText: $"Bet {_roomData.betCost} coin{(_roomData.betCost > 1 ? "s" : "")} to continue");
-            betController.BindOnAcceptAction(AcceptBet);
+            _betController.BindOnAcceptAction(AcceptBet);
         }
 
         public abstract void PlayRoom();
@@ -67,10 +81,10 @@ namespace DiceTower {
         protected abstract void AcceptBet(bool isAccepted);
 
         /// <summary> Call a request to complete the room and remove it from playfab </summary>
-        protected virtual void CompleteRoom() => 
+        protected virtual void CompleteRoom() =>
             _requestHandler.SendRequest<CompletedRoomResponse>(
-                "CompleteRoom", 
-                new Dictionary<string, object>() { ["floor"] = _floorIndex }, 
+                "CompleteRoom",
+                new Dictionary<string, object>() { ["floor"] = _floorIndex },
                 RoomCompleted);
 
         private void RoomCompleted(CompletedRoomResponse response)

@@ -9,7 +9,7 @@ using UnityEngine.ResourceManagement.AsyncOperations;
 namespace Timba.Database
 {
     [CreateAssetMenu(fileName = "DefinitionDatabase", menuName = "Timba/Database/Definition Database")]
-    public class DefinitionDatabase : ScriptableObject, IService
+    public class DefinitionDatabase : ScriptableObject
     {
         public DefinitionTable<CharacterRigDefinition> rigs;
         public DefinitionTable<CharacterDefinition> characters;
