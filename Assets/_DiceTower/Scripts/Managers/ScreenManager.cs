@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PixelCrushers.DialogueSystem;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,6 +11,12 @@ namespace DiceTower
     {
         Home,
         Gameplay
+    }
+
+    public abstract class GameScreenBase
+    {
+        public abstract void OnScreenEnter();
+        public abstract void OnScreenExit();
     }
 
     public class ScreenManager : MonoBehaviour

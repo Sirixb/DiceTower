@@ -32,7 +32,12 @@ namespace DiceTower
             _enemies = new List<EnemyController>();
         }
 
-        public override void InitDependencies(PoolManager poolManager, UIHandler uiHandler, BetController betController, IRequestHandler requestHandler, AssetsManager assetManager, DataBaseManager databaseManager)
+        public override void InitDependencies(PoolManager poolManager, 
+            UIHandler uiHandler, 
+            BetController betController, 
+            IRequestHandler requestHandler, 
+            AssetsManager assetManager, 
+            DataBaseManager databaseManager)
         {
             base.InitDependencies(poolManager, uiHandler, betController, requestHandler, assetManager, databaseManager);
 

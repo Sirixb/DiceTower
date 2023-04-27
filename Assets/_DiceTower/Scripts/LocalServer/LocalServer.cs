@@ -19,6 +19,7 @@ namespace DiceTower
 
         public void Awake()
         {
+            
             //_dataBaseManager = ServiceLocator.Instance.GetService<DataBaseManager>();
         }
 

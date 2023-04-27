@@ -87,6 +87,7 @@ namespace DiceTower
             //_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
             _requestHandler.SendRequest<PlayerTowerProgress>("SelectTower", data, StartCallback);
         }
+
         private void StartCallback(PlayerTowerProgress obj)
         {
             TowerPersistentData.SetTowerMap(obj);
