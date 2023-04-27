@@ -32,6 +32,7 @@ namespace DiceTower
             if (GetComponent<IRequestHandler>() != null) return;
             if (isServerless)
             {
+                if(GetComponent<LocalRequestHandler>() == null)
                 gameObject.AddComponent<LocalRequestHandler>();
                 Debug.Log("THIS IS IN SERVERLESS TESTING MODE");
             }

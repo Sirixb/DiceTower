@@ -10,17 +10,8 @@ namespace DiceTower
 {
     public class LocalRequestHandler : MonoBehaviour, IRequestHandler
     {
-        private LocalServer _localServer;
+        [SerializeField] private LocalServer _localServer;
 
-        private void OnEnable()
-        {
-            _localServer = GetComponent<LocalServer>();
-
-            if(_localServer == null)
-            {
-                _localServer = gameObject.AddComponent<LocalServer>();
-            }
-        }
         /// <summary>
         /// Sends a request to the local server.
         /// </summary>

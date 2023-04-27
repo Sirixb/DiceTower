@@ -18,9 +18,9 @@ namespace DiceTower
 
         private void Awake()
         {
-            //_homeController.InitDependencies(_gameplayDependencies.RequestHandler, _gameplayDependencies.DatabaseManager, _userManager);
-
             _localServer.InitDependencies(_gameplayDependencies.DatabaseManager);
+
+            _homeController.InitDependencies(_gameplayDependencies.RequestHandler, _gameplayDependencies.DatabaseManager, _userManager);
             _mapManager.InitDependencies(_gameplayDependencies.RequestHandler);
             _gameplayManager.InitDependencies(_gameplayDependencies);
             
