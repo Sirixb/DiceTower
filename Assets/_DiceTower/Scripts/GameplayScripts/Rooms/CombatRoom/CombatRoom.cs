@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace DiceTower
 {
-    public class CombatRoom : AbstractRoom
+    public class CombatRoom : RoomBase
     {
         [SerializeField] private Transform[] positions;
         //private DataBaseManager DatabaseManager;
@@ -32,7 +32,12 @@ namespace DiceTower
             _enemies = new List<EnemyController>();
         }
 
+        public override void InitDependencies(PoolManager poolManager, UIHandler uiHandler, BetController betController, IRequestHandler requestHandler, AssetsManager assetManager, DataBaseManager databaseManager)
+        {
+            base.InitDependencies(poolManager, uiHandler, betController, requestHandler, assetManager, databaseManager);
 
+            diceRoller.InitDependencies(poolManager);
+        }
         public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
         {
             base.SetRoom(roomData, playerData, floor, roomIndex);

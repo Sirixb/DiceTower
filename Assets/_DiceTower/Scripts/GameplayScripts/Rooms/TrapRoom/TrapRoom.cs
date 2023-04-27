@@ -6,7 +6,7 @@ using static DiceTower.MinigameDatabase;
 using static DiceTower.Minigames.TilesAnsTrapsUI;
 
 namespace DiceTower {
-    public class TrapRoom : AbstractRoom, IMinigame {
+    public class TrapRoom : RoomBase, IMinigame {
         [SerializeField] private GameObject cells;
         [SerializeField] private GameObject startPosition;
         [SerializeField] private GameObject endPosition;

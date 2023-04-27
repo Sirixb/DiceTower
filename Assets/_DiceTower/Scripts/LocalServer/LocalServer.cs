@@ -8,7 +8,7 @@ using Random = UnityEngine.Random;
 using static DiceTower.NPCData;
 using Newtonsoft.Json;
 
-namespace DiceTower.LocalServer
+namespace DiceTower
 {
     public class LocalServer : MonoBehaviour
     {

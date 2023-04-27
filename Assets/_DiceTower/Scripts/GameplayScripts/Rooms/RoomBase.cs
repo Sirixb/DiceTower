@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace DiceTower
 {
-    public abstract class AbstractRoom : MonoBehaviour
+    public abstract class RoomBase : MonoBehaviour
     {
         protected RoomData _roomData;
         protected PlayerData _playerData;
@@ -35,7 +35,7 @@ namespace DiceTower
             //_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
         }
 
-        public void InitDependencies(PoolManager poolManager, 
+        public virtual void InitDependencies(PoolManager poolManager, 
             UIHandler uiHandler, 
             BetController betController, 
             IRequestHandler requestHandler, 

@@ -17,7 +17,7 @@ namespace DiceTower.Dices
             //_poolManager = ServiceLocator.Instance.GetService<PoolManager>();
         }
 
-        public void Init(PoolManager poolManager)
+        public void InitDependencies(PoolManager poolManager)
         {
             _poolManager = poolManager;
         }

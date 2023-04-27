@@ -2,7 +2,7 @@ using DiceTower;
 using DiceTower;
 
 namespace DiceTower {
-    public class PvPRoom : AbstractRoom {
+    public class PvPRoom : RoomBase {
         public override void PlayRoom() => CompleteRoom();
 
         /// <summary> Accepts or rejects the bet </summary>

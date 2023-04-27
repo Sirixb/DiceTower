@@ -20,11 +20,12 @@ namespace DiceTower
         {
             //_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
             //_dataBase = ServiceLocator.Instance.GetService<DataBaseManager>();
- 
+
+            Debug.Log("Home");
             StartCoroutine(InitializeAsync());
         }
 
-        public void Init(IRequestHandler requestHandler, DataBaseManager databaseManager, UserManager userManager)
+        public void InitDependencies(IRequestHandler requestHandler, DataBaseManager databaseManager, UserManager userManager)
         {
             _requestHandler = requestHandler;
             _dataBase = databaseManager;

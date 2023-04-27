@@ -19,11 +19,15 @@ MonoBehaviour:
       RoomData:
       - RoomType: 0
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 08000000
             diceResults: 01000000
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: -8
               speed: 0
@@ -31,41 +35,17 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 08000000
             diceResults: 03000000
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: -12
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 01000000
-            stats:
-              health: -19
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 01000000
-            stats:
-              health: -26
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 01000000
-            stats:
-              health: -12
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -80,11 +60,15 @@ MonoBehaviour:
         betCost: 0
       - RoomType: 0
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 08000000
             diceResults: 03000000
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: -4
               speed: 0
@@ -92,41 +76,17 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 08000000
             diceResults: 03000000
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -143,11 +103,15 @@ MonoBehaviour:
       RoomData:
       - RoomType: 0
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 08000000
             diceResults: 03000000
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: -5
               speed: 0
@@ -155,41 +119,17 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 08000000
             diceResults: 03000000
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: -5
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Orc
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: -7
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: -4
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: -8
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -204,11 +144,15 @@ MonoBehaviour:
         betCost: 0
       - RoomType: 0
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 08000000
             diceResults: 03000000
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
@@ -216,41 +160,17 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 08000000
             diceResults: 03000000
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Goblin
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -267,11 +187,15 @@ MonoBehaviour:
       RoomData:
       - RoomType: 0
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
@@ -279,32 +203,17 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Generic
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -319,11 +228,15 @@ MonoBehaviour:
         betCost: 0
       - RoomType: 3
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 08000000
             diceResults: 01000000
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: -8
               speed: 0
@@ -331,32 +244,17 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 08000000
             diceResults: 01000000
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: -1
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Generic
-            dices: 08000000
-            diceResults: 01000000
-            stats:
-              health: -3
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: -3
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -371,11 +269,15 @@ MonoBehaviour:
         betCost: 0
       - RoomType: 0
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 08000000
             diceResults: 03000000
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
@@ -383,32 +285,17 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Goblin
+            addressableName: 
             dices: 08000000
             diceResults: 03000000
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Generic
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 08000000
-            diceResults: 03000000
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -425,44 +312,21 @@ MonoBehaviour:
       RoomData:
       - RoomType: 1
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Generic
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -479,11 +343,15 @@ MonoBehaviour:
       RoomData:
       - RoomType: 2
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Orc
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
@@ -491,8 +359,11 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Orc
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
@@ -500,41 +371,17 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Orc
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -549,11 +396,15 @@ MonoBehaviour:
         betCost: 0
       - RoomType: 3
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Orc
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
@@ -561,8 +412,11 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Orc
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
@@ -570,41 +424,17 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Orc
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -619,11 +449,15 @@ MonoBehaviour:
         betCost: 0
       - RoomType: 4
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Orc
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
@@ -631,8 +465,11 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Orc
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
@@ -640,41 +477,17 @@ MonoBehaviour:
               isAlive: 1
           - enemyType: 0
             enemyID: Orc
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
-          - enemyType: 0
-            enemyID: Orc
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -691,8 +504,9 @@ MonoBehaviour:
       RoomData:
       - RoomType: 0
         CombatData:
+          minEnemyAmount: 0
           Enemies: []
-          BetEnemies: []
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -707,8 +521,9 @@ MonoBehaviour:
         betCost: 0
       - RoomType: 0
         CombatData:
+          minEnemyAmount: 0
           Enemies: []
-          BetEnemies: []
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -725,8 +540,9 @@ MonoBehaviour:
       RoomData:
       - RoomType: 2
         CombatData:
+          minEnemyAmount: 0
           Enemies: []
-          BetEnemies: []
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -741,8 +557,9 @@ MonoBehaviour:
         betCost: 0
       - RoomType: 2
         CombatData:
+          minEnemyAmount: 0
           Enemies: []
-          BetEnemies: []
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -759,26 +576,21 @@ MonoBehaviour:
       RoomData:
       - RoomType: 0
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Boss
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Boss
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
@@ -793,26 +605,21 @@ MonoBehaviour:
         betCost: 0
       - RoomType: 0
         CombatData:
+          minEnemyAmount: 0
           Enemies:
           - enemyType: 0
             enemyID: Boss
+            addressableName: 
             dices: 
             diceResults: 
+            minDiceValue: 0
+            maxDiceValue: 0
             stats:
               health: 0
               speed: 0
               luck: 0
               isAlive: 1
-          BetEnemies:
-          - enemyType: 0
-            enemyID: Boss
-            dices: 
-            diceResults: 
-            stats:
-              health: 0
-              speed: 0
-              luck: 0
-              isAlive: 1
+          CurrentEnemies: []
         NpcData:
           npcID: 
           displayName: 
