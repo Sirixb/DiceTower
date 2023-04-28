@@ -1,7 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -22,7 +21,7 @@ namespace DiceTower
         /// <param name="eventTowers">list of TowerMapScriptables for the events</param>
         /// <returns>JSON file with data</returns>
         
-        public void GenerateTowersDataJson()
+        public void _GenerateTowersDataJson()
         {
             TowersData towersData = new TowersData();
             for (int i = 0; i < mainRoadTowers.Count; i++)
@@ -51,13 +50,14 @@ namespace DiceTower
             }
 
             File.WriteAllText(path, json);
-            AssetDatabase.Refresh();
+
+            UnityEditor.AssetDatabase.Refresh();
         }
 #endif
     }
-
-    [CustomEditor(typeof(TowerContainer))]
-    public class TowerEditor : Editor
+#if UNITY_EDITOR
+    [UnityEditor.CustomEditor(typeof(TowerContainer))]
+    public class TowerEditor : UnityEditor.Editor
     {
         private TowerContainer _target;
         private void OnEnable()
@@ -70,10 +70,11 @@ namespace DiceTower
         {
             base.OnInspectorGUI();
 
-            if (GUILayout.Button(nameof(_target.GenerateTowersDataJson)))
+            if (GUILayout.Button(nameof(_target._GenerateTowersDataJson)))
             {
-                _target.GenerateTowersDataJson();
+                _target._GenerateTowersDataJson();
             }
         }
     }
+#endif
 }

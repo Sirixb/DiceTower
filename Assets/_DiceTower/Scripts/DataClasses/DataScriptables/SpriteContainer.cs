@@ -13,7 +13,7 @@ namespace DiceTower
     {
         [SerializeField] private List<Sprite> spriteList;
         public Dictionary<string, Sprite> SpriteDictionary;
-
+          
         /// <summary>
         /// Create a dictionary of the sprites from the list.
         /// </summary>
