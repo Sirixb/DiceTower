@@ -74,6 +74,33 @@ namespace DiceTower
         }
     }
 
+    public class RoomInfo : ICloneable
+    {
+        public RoomType RoomType;
+        public RoomBaseData RoomData { get; set; }
+        public int _betCost;
+
+        public object Clone()
+        {
+            return (RoomInfo)MemberwiseClone();
+        }
+    }
+
+    public class RoomBaseData : ICloneable
+    {
+        public object Clone()
+        {
+            return MemberwiseClone();
+        }
+    }
+
+    public class NewMinigameData
+    {
+       public MinigameData.MinigameModel Model { get; set; }
+       
+       
+    }
+
     [Serializable]
     public class TowersData
     {
@@ -160,7 +187,7 @@ namespace DiceTower
     }
 
     [Serializable]
-    public class TreasureData : ICloneable
+    public class TreasureData : RoomBaseData, ICloneable
     {
         public List<Prize> prizes;
 
@@ -178,7 +205,7 @@ namespace DiceTower
     }
 
     [Serializable]
-    public class TrapData : ICloneable
+    public class TrapData : RoomBaseData, ICloneable
     {
         public TrapFloor[] TrapMatrix;
 
@@ -195,7 +222,7 @@ namespace DiceTower
     }
 
     [Serializable]
-    public class NPCData : ICloneable
+    public class NPCData : RoomBaseData, ICloneable
     {
         /// <summary> The same as an addressable reference ID </summary>
         public string npcID;
@@ -246,16 +273,16 @@ namespace DiceTower
     }
 
     [Serializable]
-    public class CombatData : ICloneable
+    public class CombatData : RoomBaseData//, ICloneable
     {
         public int minEnemyAmount;
         public EnemyData[] Enemies;
         public EnemyData[] CurrentEnemies;
 
-        public object Clone()
-        {
-            return MemberwiseClone();
-        }
+        //public object Clone()
+        //{
+        //    return MemberwiseClone();
+        //}
     }
 
     [Serializable]

@@ -242,8 +242,8 @@
     <Compile Include="Assets\Third\Doozy\Runtime\Common\Extensions\DoubleExtensions.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\UIManager\Behaviours\UIBehaviourExtension.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\Reactor\Animations\IntAnimation.cs" />
-    <Compile Include="Assets\Third\Doozy\Runtime\Reactor\Targets\ProgressTargets\UnityEventProgressTarget.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\UIManager\ScriptableObjects\UITooltipLink.cs" />
+    <Compile Include="Assets\Third\Doozy\Runtime\Reactor\Targets\ProgressTargets\UnityEventProgressTarget.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\Reactor\Animations\UIAnimation.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\Reactor\Animators\Vector2Animator.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\UIManager\Enums\Axis.cs" />
@@ -407,8 +407,8 @@
     <Compile Include="Assets\Third\Doozy\Runtime\UIManager\Triggers\UITooltipTrigger.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\UIManager\ScriptableObjects\UITooltipDatabase.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\UIManager\Animators\UIToggleIntAnimator.cs" />
-    <Compile Include="Assets\Third\Doozy\Runtime\Mody\Actions\Vector2ModyAction.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\UIManager\ScriptableObjects\UIManagerInputSettings.cs" />
+    <Compile Include="Assets\Third\Doozy\Runtime\Mody\Actions\Vector2ModyAction.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\UIManager\Events\UISelectionStateEvent.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\Reactor\ScriptableObjects\Internal\PresetCategory.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\Reactor\Targets\ProgressTargets\TextMeshProProgressTarget.cs" />
@@ -476,8 +476,8 @@
     <Compile Include="Assets\Third\Doozy\Runtime\Reactor\Reactions\UIRotateReaction.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\UIManager\Containers\UIPopup.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\UIManager\Triggers\PointerExitTrigger.cs" />
-    <Compile Include="Assets\Third\Doozy\Runtime\UIManager\Animators\UIContainerUIAnimator.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\Reactor\Easings\Ease.cs" />
+    <Compile Include="Assets\Third\Doozy\Runtime\UIManager\Animators\UIContainerUIAnimator.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\Signals\SignalReceiver.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\UIManager\Enums\SlideDirection.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\Common\Extensions\Vector3Extensions.cs" />
@@ -485,8 +485,8 @@
     <Compile Include="Assets\Third\Doozy\Runtime\Common\Utils\ReflectionUtils.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\Reactor\Enums\AnimatorBehaviour.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\UIElements\Extensions\TextFieldExtensions.cs" />
-    <Compile Include="Assets\Third\Doozy\Runtime\Mody\Actions\Texture2DModyAction.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\UIManager\ScriptableObjects\UIPopupDatabase.cs" />
+    <Compile Include="Assets\Third\Doozy\Runtime\Mody\Actions\Texture2DModyAction.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\Common\Events\ValueChangedEventBase.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\Mody\Actions\GenericModyAction.cs" />
     <Compile Include="Assets\Third\Doozy\Runtime\Nody\Enums\PortDirection.cs" />
@@ -806,11 +806,11 @@
     <Reference Include="Newtonsoft.Json">
       <HintPath>Library\PackageCache\com.unity.nuget.newtonsoft-json@3.0.2\Runtime\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="Microsoft.Identity.Client">
-      <HintPath>Assets\PlayFabEditorExtensions\Editor\Resources\Microsoft.Identity.Client.dll</HintPath>
-    </Reference>
     <Reference Include="Google.VersionHandler">
       <HintPath>Assets\Third\ExternalDependencyManager\Editor\Google.VersionHandler.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Identity.Client">
+      <HintPath>Assets\PlayFabEditorExtensions\Editor\Resources\Microsoft.Identity.Client.dll</HintPath>
     </Reference>
     <Reference Include="Unity.Plastic.Newtonsoft.Json">
       <HintPath>Library\PackageCache\com.unity.collab-proxy@1.17.7\Lib\Editor\PlasticSCM\Unity.Plastic.Newtonsoft.Json.dll</HintPath>
@@ -839,23 +839,23 @@
     <Reference Include="Google.IOSResolver">
       <HintPath>Assets\Third\ExternalDependencyManager\Editor\1.2.169\Google.IOSResolver.dll</HintPath>
     </Reference>
-    <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
-      <HintPath>Library\PackageCache\com.unity.visualscripting@1.7.8\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
-    </Reference>
     <Reference Include="Unity.Burst.Cecil.Rocks">
       <HintPath>Library\PackageCache\com.unity.burst@1.8.2\Unity.Burst.CodeGen\Unity.Burst.Cecil.Rocks.dll</HintPath>
     </Reference>
-    <Reference Include="System.IdentityModel.Tokens.Jwt">
-      <HintPath>Assets\PlayFabEditorExtensions\Editor\Resources\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    <Reference Include="Unity.VisualScripting.Antlr3.Runtime">
+      <HintPath>Library\PackageCache\com.unity.visualscripting@1.7.8\Runtime\VisualScripting.Flow\Dependencies\NCalc\Unity.VisualScripting.Antlr3.Runtime.dll</HintPath>
     </Reference>
     <Reference Include="Google.PackageManagerResolver">
       <HintPath>Assets\Third\ExternalDependencyManager\Editor\1.2.169\Google.PackageManagerResolver.dll</HintPath>
     </Reference>
-    <Reference Include="Google.JarResolver">
-      <HintPath>Assets\Third\ExternalDependencyManager\Editor\1.2.169\Google.JarResolver.dll</HintPath>
-    </Reference>
     <Reference Include="Unity.VisualScripting.TextureAssets">
       <HintPath>Library\PackageCache\com.unity.visualscripting@1.7.8\Editor\VisualScripting.Core\EditorAssetResources\Unity.VisualScripting.TextureAssets.dll</HintPath>
+    </Reference>
+    <Reference Include="System.IdentityModel.Tokens.Jwt">
+      <HintPath>Assets\PlayFabEditorExtensions\Editor\Resources\System.IdentityModel.Tokens.Jwt.dll</HintPath>
+    </Reference>
+    <Reference Include="Google.JarResolver">
+      <HintPath>Assets\Third\ExternalDependencyManager\Editor\1.2.169\Google.JarResolver.dll</HintPath>
     </Reference>
     <Reference Include="Unity.Android.Types">
       <HintPath>B:\UnityVers\2021.3.16f1\Editor\Data\PlaybackEngines\AndroidPlayer\Unity.Android.Types.dll</HintPath>
