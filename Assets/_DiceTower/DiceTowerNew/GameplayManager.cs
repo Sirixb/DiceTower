@@ -1,0 +1,59 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using UnityEditor;
+using UnityEngine;
+
+namespace DiceTowerNew
+{
+    public class GameplayManager : GameSystemBase
+    {
+        // RoomInfo { Combat, NPC, }
+        private CombatRoomController _combatRoom;
+        private PlayerData _playerData;
+        private PoolManager _poolManager;
+        private GameAssetsManager _assetDatabase;
+
+        public GameplayManager()
+        {
+            _assetDatabase = new GameAssetsManager();
+
+            _poolManager = new PoolManager(_assetDatabase);
+        }
+
+        public override void OnInit()
+        {
+            _combatRoom = new CombatRoomController(_poolManager);
+
+            _playerData = new PlayerData()
+            {
+                RunData = new PlayerRunData() { Coins = 12, Life = 10, Intuition = 0, Equipment = new PlayerEquipment() }
+            };
+
+            _combatRoom.OnInitialized();
+        }
+
+        public override void OnExit()
+        {
+
+        }
+
+        public void Update()
+        {
+
+        }
+
+        public int CalculatePlayerBet()
+        {
+            // Depends on number and types of enemies that are in the room
+
+            return 0;
+        }
+
+        public void ThrowDice()
+        {
+
+        }
+    }
+}

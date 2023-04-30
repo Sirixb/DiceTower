@@ -36,12 +36,22 @@ namespace DiceTowerNew
 
     }
 
+    public enum EnemyFightingStyle 
+    {
+        Dice,
+        Threshold,
+        DiceNumberEvenness // Take damage depending if the paired dice is even or odd
+    }
+
+    // This is the base class of any type of enemy, even a boss
     public abstract class EnemyBaseData 
     {
         //public bool IsCompanion { get; set; }
-        public EnemyType Type { get; protected set; }
+        public EnemyRaceType Race { get; protected set; }
+        public Status Weaknesses { get; protected set; }
+        public EnemyFightingStyle FightingStyle { get; protected set; }
+        public int Power { get; set; }
         public int Life { get; protected set; } = 1;
-        public Status Weakness { get; protected set; }
         public int ConcealmentLevel { get; protected set; } = 1;
         public EnemyUpdagradeRules UpgradeRules { get; set; }
     }
@@ -51,12 +61,12 @@ namespace DiceTowerNew
 
     }
 
-    public class GlobinEnemyData : EnemyBaseData
+    public class GoblinEnemyData : EnemyBaseData
     {
         public int MyProperty { get; set; }
     }
 
-    public enum EnemyType
+    public enum EnemyRaceType
     {
         Null,
         Globin,

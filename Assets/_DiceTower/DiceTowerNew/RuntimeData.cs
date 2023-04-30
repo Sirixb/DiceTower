@@ -17,7 +17,7 @@ namespace DiceTowerNew
     [Serializable]
     public class PlayerData
     {
-        public PlayerRunData MyProperty { get; set; }
+        public PlayerRunData RunData { get; set; }
     }
 
     public enum EquipmentType

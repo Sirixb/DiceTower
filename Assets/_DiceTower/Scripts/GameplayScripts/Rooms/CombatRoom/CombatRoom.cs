@@ -115,13 +115,13 @@ namespace DiceTower
             }
         }
 
-        public void Calculate()
-        {
-            if (_diceResponses.Count <= 0) return;
-            diceEnemySelectionUI.ShowEnemyValues(true);
-            //TODO CALCULATE MUST BE RAN BY SERVER
-            StartCoroutine(CalculateAndKillEnemies(_diceResponses));
-        }
+        //public void Calculate()
+        //{
+        //    if (_diceResponses.Count <= 0) return;
+        //    diceEnemySelectionUI.ShowEnemyValues(true);
+        //    //TODO CALCULATE MUST BE RAN BY SERVER
+        //    StartCoroutine(CalculateAndKillEnemies(_diceResponses));
+        //}
 
         private void OnAllCardsPairedHanlder(List<DiceEnemySelectionUI.PairedCards> pairedCardsList)
         {
@@ -220,106 +220,106 @@ namespace DiceTower
 
         //THIS SHOULD BE SERVER SIDE HERE WE ONLY SHOW THE RESULTS
 
-        [Obsolete]
-        private IEnumerator CalculateAndKillEnemies(List<DiceResponse> diceResponse)
-        {
-            //TODO THIS IS SERVER SIDE
-            //int gold = _playerData.gold;
-            List<EnemyData> enemiesList = new List<EnemyData>();
-            for (int i = 0; i < _enemies.Count; i++)
-            {
-                enemiesList.Add(_enemies[i].CurrentEnemyData);
-            }
+        //[Obsolete]
+        //private IEnumerator CalculateAndKillEnemies(List<DiceResponse> diceResponse)
+        //{
+        //    //TODO THIS IS SERVER SIDE
+        //    //int gold = _playerData.gold;
+        //    List<EnemyData> enemiesList = new List<EnemyData>();
+        //    for (int i = 0; i < _enemies.Count; i++)
+        //    {
+        //        enemiesList.Add(_enemies[i].CurrentEnemyData);
+        //    }
 
-            int j = 0;
-            for (int i = 0; i < _enemies.Count; i++)
-            {
-                int diceAmount = _enemies[i].CurrentEnemyData.dices.Count;
-                if (diceAmount <= 0)
-                {
-                    diceAmount = 1;
-                }
+        //    int j = 0;
+        //    for (int i = 0; i < _enemies.Count; i++)
+        //    {
+        //        int diceAmount = _enemies[i].CurrentEnemyData.dices.Count;
+        //        if (diceAmount <= 0)
+        //        {
+        //            diceAmount = 1;
+        //        }
 
-                for (int k = 0; k < diceAmount; k++)
-                {
-                    if (diceResponse[j].isCritic)
-                    {
-                        diceResponse[j].diceResult *= 2;
-                        diceEnemySelectionUI.AnimateDiceCard(j, diceResponse[j], true);
-                    }
-                    else
-                    {
-                        diceEnemySelectionUI.AnimateDiceCard(j, diceResponse[j], false);
-                    }
+        //        for (int k = 0; k < diceAmount; k++)
+        //        {
+        //            if (diceResponse[j].isCritic)
+        //            {
+        //                diceResponse[j].diceResult *= 2;
+        //                diceEnemySelectionUI.AnimateDiceCard(j, diceResponse[j], true);
+        //            }
+        //            else
+        //            {
+        //                diceEnemySelectionUI.AnimateDiceCard(j, diceResponse[j], false);
+        //            }
 
-                    int difference = diceResponse[j].diceResult - _enemies[i].CurrentEnemyData.diceResults[k];
+        //            int difference = diceResponse[j].diceResult - _enemies[i].CurrentEnemyData.diceResults[k];
 
-                    if (_roomData.RoomType == RoomType.Boss)
-                    {
-                        if (difference < 0)
-                        {
-                            _playerData.health += difference;
-                            if (_playerData.health < 0)
-                            {
-                                _playerData.health = 0;
-                            }
-                        }
+        //            if (_roomData.RoomType == RoomType.Boss)
+        //            {
+        //                if (difference < 0)
+        //                {
+        //                    _playerData.health += difference;
+        //                    if (_playerData.health < 0)
+        //                    {
+        //                        _playerData.health = 0;
+        //                    }
+        //                }
 
-                        combatUI.SetPlayerDamageReceived(_playerData.health);
-                    }
-                    else
-                    {
-                        _playerData.gold += difference;
-                        if (_playerData.gold < 0)
-                        {
-                            _playerData.gold = 0;
-                        }
+        //                combatUI.SetPlayerDamageReceived(_playerData.health);
+        //            }
+        //            else
+        //            {
+        //                _playerData.gold += difference;
+        //                if (_playerData.gold < 0)
+        //                {
+        //                    _playerData.gold = 0;
+        //                }
 
-                        combatUI.SetCharacterGold(_playerData.gold);
-                    }
+        //                combatUI.SetCharacterGold(_playerData.gold);
+        //            }
 
-                    if (difference >= 0)
-                    {
-                        _enemies[i].CurrentEnemyData.stats.health -= 1 + difference;
-                        diceEnemySelectionUI.UpdateEnemyCard(i, _enemies[i].CurrentEnemyData);
+        //            if (difference >= 0)
+        //            {
+        //                _enemies[i].CurrentEnemyData.stats.health -= 1 + difference;
+        //                diceEnemySelectionUI.UpdateEnemyCard(i, _enemies[i].CurrentEnemyData);
 
-                        combatUI.SetBossHealth(GetEnemiesTotalHealth(enemiesList.ToArray()), _enemyMaxHealth);
-                        if (_enemies[i].CurrentEnemyData.stats.health <= 0)
-                        {
-                            // KillEnemy(_enemies[i]);
-                            i--;
-                            j++;
-                            yield return _waitForSeconds;
-                            break;
-                        }
-                    }
+        //                combatUI.SetBossHealth(GetEnemiesTotalHealth(enemiesList.ToArray()), _enemyMaxHealth);
+        //                if (_enemies[i].CurrentEnemyData.stats.health <= 0)
+        //                {
+        //                    // KillEnemy(_enemies[i]);
+        //                    i--;
+        //                    j++;
+        //                    yield return _waitForSeconds;
+        //                    break;
+        //                }
+        //            }
 
-                    j++;
-                    yield return _waitForSeconds;
-                }
-            }
+        //            j++;
+        //            yield return _waitForSeconds;
+        //        }
+        //    }
 
-            if (_isVictory)
-            {
-                CompleteRoom();
-            }
-            else
-            {
-                if (_roomData.RoomType == RoomType.Combat)
-                {
-                    Defeated();
-                }
+        //    if (_isVictory)
+        //    {
+        //        CompleteRoom();
+        //    }
+        //    else
+        //    {
+        //        if (_roomData.RoomType == RoomType.Combat)
+        //        {
+        //            Defeated();
+        //        }
 
-                if (_roomData.RoomType == RoomType.Boss && _playerData.health <= 0)
-                {
-                    Defeated();
-                }
+        //        if (_roomData.RoomType == RoomType.Boss && _playerData.health <= 0)
+        //        {
+        //            Defeated();
+        //        }
 
-                //SET TO REROLL SHOULD BE CALL AFTER THE PLAYER PURCHASE A REROLL
-                combatUI.SetCharacterGold(_playerData.gold);
-                SetToReroll();
-            }
-        }
+        //        //SET TO REROLL SHOULD BE CALL AFTER THE PLAYER PURCHASE A REROLL
+        //        combatUI.SetCharacterGold(_playerData.gold);
+        //        SetToReroll();
+        //    }
+        //}
 
         public void SetToReroll()
         {

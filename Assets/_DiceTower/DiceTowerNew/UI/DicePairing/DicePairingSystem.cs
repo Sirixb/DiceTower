@@ -5,11 +5,8 @@ using System.Text;
 
 namespace DiceTowerNew
 {
-    public class CombatRoomController
+    public class DicePairingSystem
     {
-        public void Init()
-        {
 
-        }
     }
 }

@@ -5,8 +5,10 @@ using System.Text;
 
 namespace DiceTowerNew
 {
-    public class RoomBase
+    public abstract class RoomBase
     {
-
+        public abstract void OnInitialized();
+        public abstract void Update();
+        public abstract void OnClosed();
     }
 }
