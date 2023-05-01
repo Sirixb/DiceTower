@@ -2,10 +2,16 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using UnityEditor;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
+    [Serializable]
+    public class PlayerData
+    {
+        public PlayerRunData RunData { get; set; }
+    }
+
     public class PlayerRunData
     {
         public int Coins { get; set; }
@@ -14,12 +20,8 @@ namespace DiceTowerNew
         public PlayerEquipment Equipment { get; set; }
     }
 
-    [Serializable]
-    public class PlayerData
-    {
-        public PlayerRunData RunData { get; set; }
-    }
-
+    
+    // this enum should be splited between body parts instead.
     public enum EquipmentType
     {
         Default,
@@ -32,6 +34,16 @@ namespace DiceTowerNew
 
         // 
     }
+
+    public enum HeadEquipment 
+    {
+    
+    }
+    public enum FeetEquipment
+    {
+
+    }
+
 
     public enum BodyPart
     {
@@ -54,6 +66,15 @@ namespace DiceTowerNew
             EquipmentType = type;
             Level = level;
         }
+    }
+
+    // This values could be either posive or negative and will be added to the player original values
+    // named as these below.
+    public struct EquipmentEnhancements 
+    {
+        public int Life { get; set; }
+        public int Intuition { get; set; }
+
     }
 
     public class PlayerEquipment
@@ -100,6 +121,12 @@ namespace DiceTowerNew
         public Equipment GetEquipment(BodyPart bodyPart)
         {
             return _bodyEquipment[bodyPart];
+        }
+
+        public EquipmentEnhancements GetEnhancements()
+        {
+            Debug.LogError("TODO");
+            return default;
         }
     }
 

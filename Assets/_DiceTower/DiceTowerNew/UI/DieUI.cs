@@ -17,7 +17,7 @@ namespace DiceTowerNew
             _text.text = value.ToString();
         }
 
-        // Called from editor
+        // Called from the editor
         public void _OnDieClicked()
         {
             Debug.Log("Die click");
