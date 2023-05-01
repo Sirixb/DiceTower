@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DiceTower;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,11 +9,21 @@ namespace DiceTowerNew
 {
     public class GoblinEnemy : EnemyBase
     {
-        public override void OnInit(EnemyBaseData data)
-        {
-            var goblinData = data as GoblinEnemyData;
+        [SerializeField] private EnemyUIControl _uiControl;
 
-           
+        protected override void Init(EnemyBaseData data, Action<EnemyBase> OnPairing)
+        {
+            _uiControl.OnPairingAction = () => OnPairing(this);
+        }
+
+        public override void OnGameStarted()
+        {
+
+        }
+
+        public override void OnBetIncreased()
+        {
+
         }
     }
 }

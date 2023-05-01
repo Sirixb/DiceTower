@@ -15,6 +15,8 @@ namespace DiceTowerNew
         private PoolManager _poolManager;
         private GameAssetsManager _assetDatabase;
 
+        [SerializeField] private Camera _mainCamera;
+
         public GameplayManager()
         {
             _assetDatabase = new GameAssetsManager();
@@ -24,14 +26,14 @@ namespace DiceTowerNew
 
         public override void OnInit()
         {
-            _combatRoom = new CombatRoomController(_poolManager);
+            _combatRoom = new CombatRoomController(_poolManager, _mainCamera);
 
             _playerData = new PlayerData()
             {
                 RunData = new PlayerRunData() { Coins = 12, Life = 10, Intuition = 0, Equipment = new PlayerEquipment() }
             };
 
-            _combatRoom.OnInitialized();
+            _combatRoom.OnInitialized(new CombatRoomData() { Enemies = { EnemyRaceType.Goblin, EnemyRaceType.Goblin } });
         }
 
         public override void OnExit()
