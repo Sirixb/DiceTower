@@ -7,7 +7,7 @@ using UnityEngine.Pool;
 
 namespace DiceTowerNew
 {
-    public class PoolManagedObject : MonoBehaviour, IPoolObject
+    public class PoolManagedBehavior : MonoBehaviour, IPoolObject
     {
         private IObjectPool<MonoBehaviour> _myPool;
         IObjectPool<MonoBehaviour> IPoolObject.MyPool => _myPool;

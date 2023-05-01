@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class DieUI : PoolManagedObject
+    public class DieUI : PoolManagedBehavior
     {
         [SerializeField] private TextMeshProUGUI _text;
         public Action OnDieCliked;
@@ -17,6 +17,7 @@ namespace DiceTowerNew
             _text.text = value.ToString();
         }
 
+        // Called from editor
         public void _OnDieClicked()
         {
             Debug.Log("Die click");

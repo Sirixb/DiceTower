@@ -19,7 +19,7 @@ namespace DiceTowerNew
 
     }
 
-    public abstract class EnemyBase : PoolManagedObject, IEnemyBase
+    public abstract class EnemyBase : PoolManagedBehavior, IEnemyBase
     {
         private EnemyBaseData _data;
         public EnemyBaseData Data => _data;

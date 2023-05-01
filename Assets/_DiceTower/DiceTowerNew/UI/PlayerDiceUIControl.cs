@@ -51,13 +51,12 @@ namespace DiceTowerNew
                 var value = UnityEngine.Random.Range(1, 6);
                 die.SetNumber(value);
 
+                // copying the values to use it with the delegate object
+                var index = i;
+
                 die.OnDieCliked = () =>
                 {
-                    // copying the values inside the delegate object
-                    var index = i;
-                    var v = value;
-
-                    OnDieCliked(index, v);
+                    OnDieCliked(index, value);
                 };
 
                 _diceValues.Add(die);
