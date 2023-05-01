@@ -19,36 +19,14 @@ namespace DiceTowerNew
 
     }
 
-    public abstract class EnemyBase : MonoBehaviour, IPoolObject, IEnemyBase
+    public abstract class EnemyBase : PoolManagedObject, IEnemyBase
     {
         private EnemyBaseData _data;
         public EnemyBaseData Data => _data;
 
         [SerializeField] private EnemyUIControl _enemyUIControl;
-
-        private IObjectPool<MonoBehaviour> _myPool;
-        IObjectPool<MonoBehaviour> IPoolObject.MyPool => _myPool;
         public EnemyRaceType Type { get; protected set; }
 
-        void IPoolObject.SetPool(IObjectPool<MonoBehaviour> pool)
-        {
-            _myPool = pool;
-            transform.position = default;
-            transform.rotation = Quaternion.identity;
-        }
-
-        void IPoolObject.Release()
-        {
-            if (_myPool != null)
-            {
-                _myPool.Release(this);
-            }
-            else
-            {
-                Debug.LogError($"This object {name} is not pooled");
-                Destroy(this.gameObject);
-            }
-        }
         public virtual void OnGameStarted() { }
         public virtual void OnBetIncreased() { }
 

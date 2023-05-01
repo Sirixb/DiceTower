@@ -9,7 +9,7 @@ namespace DiceTowerNew
     public enum PoolType
     {
         EnemyPool,
-
+        PlayerDie
     }
 
     /// <summary>
