@@ -13,7 +13,14 @@ namespace DiceTowerNew
 
         protected override void Init(EnemyBaseData data, Action<EnemyBase> OnPairing)
         {
+            var dat = data as GoblinEnemyData;
+
+            dat.CurrentThreshold = UnityEngine.Random.Range(dat.MinThreshold, dat.MaxThreshold + 1);
+
+            _uiControl.SetThresholdAmount(dat.CurrentThreshold);
+
             _uiControl.OnPairingAction = () => OnPairing(this);
+
         }
 
         public override void OnGameStarted()

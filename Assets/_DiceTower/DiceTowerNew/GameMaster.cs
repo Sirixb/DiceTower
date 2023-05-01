@@ -13,10 +13,14 @@ namespace DiceTowerNew
 
         private List<GameSystemBase> _gameSystems;
 
+        private ClientMsgSender _clientSender;
+
         private void Awake()
         {
             //// Maybe this is not necessary since this object will be load always in scene
             //DontDestroyOnLoad(this);
+
+            _clientSender = new ClientMsgSender(new LocalRequestHandler());
 
             _assetDatabase = new GameAssetsManager();
 
@@ -25,7 +29,7 @@ namespace DiceTowerNew
                 _gameplayManager,
             };
 
-            _gameplayManager.OnInit();
+            _gameplayManager.OnInit(_clientSender);
         }
 
         private void Update()

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
@@ -23,53 +24,55 @@ namespace DiceTowerNew
         [SerializeField] private RectTransform _parent;
 
         private Action<DiePairInfo> _onDieClicked;
+        public Action OnRollDice;
 
-        private List<DieUI> _diceValues;
+        [SerializeField] private Button _rollDiceButton;
+
 
         private PoolManager _pool;
+
+        private void Awake()
+        {
+            _rollDiceButton.onClick.AddListener(_OnRollDice);
+        }
 
         public void Init(PoolManager pool, Action<DiePairInfo> onDieClicked)
         {
             _pool = pool;
-            _diceValues = new List<DieUI>();
 
             _onDieClicked = onDieClicked;
-
-            // this is simulating the effects of an equipment the player might have
-            List<List<int>> dicesRanges = new List<List<int>>()
-            {
-                new List<int>() { -1, 2, 4, 7, 1, 3 }, // simulating an equipment
-                new List<int>() { 1, 2, 3, 4, 5, 6 },  // simulating no equipment (normal die)
-
-            };
-
-            CalcDice(dicesRanges);
         }
 
-        public void CalcDice(List<List<int>> range)
+        public void _OnRollDice()
         {
-            _diceValues.Clear();
+            _rollDiceButton.interactable = false;
 
-            for (int i = 0; i < range.Count; i++)
+            OnRollDice?.Invoke();
+        }
+
+        public void Restart()
+        {
+            _rollDiceButton.interactable = true;
+        }
+
+        public void ShowDice(List<Die> dice)
+        {
+            for (int i = 0; i < dice.Count; i++)
             {
+                // TODO: the pool has to reuse the prev spawned, not spawn always
                 var die = _pool.Spawn<DieUI>(PoolType.PlayerDie, "DieNew", default, _parent);
                 die.transform.localScale = Vector3.one;
 
-
-                // 
-
-                var value = range[i][UnityEngine.Random.Range(0, 5)]; // dice range value is controlled by the equipment.
-                die.SetNumber(value);
-
+                die.SetNumber(dice[i].DieValue);
+                
                 // copying the values to use it with the delegate object
                 var index = i;
+                var value = dice[index].DieValue;
 
                 die.OnDieCliked = () =>
                 {
                     OnDieCliked(index, value);
                 };
-
-                _diceValues.Add(die);
             }
         }
 

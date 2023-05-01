@@ -25,16 +25,16 @@ namespace DiceTowerNew
             _poolManager = new PoolManager(_assetDatabase);
         }
 
-        public override void OnInit()
+        public override void OnInit(ClientMsgSender clientSender)
         {
-            _combatRoom = new CombatRoomController(_playerDiceUIControl, _poolManager, _mainCamera);
+            _combatRoom = new CombatRoomController(clientSender, _playerDiceUIControl, _poolManager, _mainCamera);
 
             _playerData = new PlayerData()
             {
                 RunData = new PlayerRunData() { Coins = 12, Life = 10, Intuition = 0, Equipment = new PlayerEquipment() }
             };
 
-            _combatRoom.OnInitialized(new CombatRoomData() { Enemies = { EnemyRaceType.Goblin, EnemyRaceType.Goblin } });
+            _combatRoom.OnInitialized(_playerData.RunData, new CombatRoomData() { Enemies = { EnemyRaceType.Goblin, EnemyRaceType.Goblin } });
         }
 
         public override void OnExit()

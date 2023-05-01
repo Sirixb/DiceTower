@@ -115,7 +115,11 @@ namespace DiceTowerNew
 
     public class GoblinEnemyData : EnemyBaseData
     {
-        public int Threshold { get; set; }
+        public int MinThreshold { get; set; } = 2;
+        public int MaxThreshold { get; set; } = 4;
+
+        public int CurrentThreshold { get; set; } = 0;
+
         public override EnemyRaceType Race => EnemyRaceType.Goblin;
         public override Status Weaknesses { get; protected set; } = Status.Poison;
     }

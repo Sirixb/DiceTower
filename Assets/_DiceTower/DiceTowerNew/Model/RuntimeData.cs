@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -30,8 +29,8 @@ namespace DiceTowerNew
 
         // Boots
 
-        // 
-
+        // Head
+        PoisonusHelmet
         // 
     }
 
@@ -50,7 +49,6 @@ namespace DiceTowerNew
         Head,
         Shoulders,
         Hips,
-        Arms,
         Hands,
         Legs,
         Feets
@@ -68,12 +66,17 @@ namespace DiceTowerNew
         }
     }
 
-    // This values could be either posive or negative and will be added to the player original values
-    // named as these below.
-    public struct EquipmentEnhancements 
+    public class EquipmentEnhancements 
     {
         public int Life { get; set; }
         public int Intuition { get; set; }
+        public List<int> DieValues { get;  }
+        public Status Status { get; set; } // The effect that contains this equipment
+
+        public EquipmentEnhancements()
+        {
+            DieValues = new List<int>();
+        }
 
     }
 
@@ -90,14 +93,13 @@ namespace DiceTowerNew
                 { BodyPart.Head, defaultEquipment},
                 { BodyPart.Shoulders, defaultEquipment },
                 { BodyPart.Hips, defaultEquipment },
-                { BodyPart.Arms, defaultEquipment },
                 { BodyPart.Hands, defaultEquipment },
                 { BodyPart.Legs, defaultEquipment },
                 { BodyPart.Feets, defaultEquipment},
             };
         }
 
-        public void SetEquipment<T>(BodyPart bodyPart, EquipmentType type, int level)
+        public void SetEquipment(BodyPart bodyPart, EquipmentType type, int level)
         {
             var equipment = new Equipment(type, level);
 
@@ -123,10 +125,9 @@ namespace DiceTowerNew
             return _bodyEquipment[bodyPart];
         }
 
-        public EquipmentEnhancements GetEnhancements()
+        public Equipment GetEquipment(int index)
         {
-            Debug.LogError("TODO");
-            return default;
+            return _bodyEquipment.Values.ElementAt(index);
         }
     }
 

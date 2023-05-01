@@ -8,7 +8,7 @@ namespace DiceTowerNew
 {
     public abstract class GameSystemBase : MonoBehaviour
     {
-        public abstract void OnInit();
+        public abstract void OnInit(ClientMsgSender clientSender);
         public abstract void OnExit();
     }
 }
