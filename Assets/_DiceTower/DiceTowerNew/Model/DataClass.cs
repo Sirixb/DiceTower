@@ -37,6 +37,14 @@ namespace DiceTowerNew
 
     }
 
+    [Serializable]
+    public struct Die
+    {
+        public int DieValue { get; set; }
+        public Status Status { get; set; }
+        public bool IsCritic { get; set; }
+    }
+
     public class EnemyConfigBase 
     {
         public int Bet { get; set; }
@@ -52,6 +60,41 @@ namespace DiceTowerNew
         Fire
 
     }
+
+    [Serializable]
+    public struct PairCompare
+    {
+        // Maybe will be more secure to use the die index instead of the actual value
+        public int PlayerValue { get; set; }
+
+        // Maybe will be more secure to use the enemy index instead of the actual value
+        public int EnemyValue { get; set; }
+    }
+
+    public enum PairCompareResultType
+    {
+        None,
+        /// <summary>The player got the same value as the enemy</summary>
+        Equal,
+        /// <summary>The player got a smaller value than enemy</summary>
+        Less,
+        /// <summary>The player got a higher value than enemy</summary>
+        Greater
+    }
+
+    [Serializable]
+    public struct PairCompareResult
+    {
+        public int Difference { get; }
+        public PairCompareResultType ComparisonType { get; }
+
+        public PairCompareResult(int difference, PairCompareResultType result)
+        {
+            Difference = difference;
+            ComparisonType = result;
+        }
+    }
+
 
     //public enum EnemyFightingStyle 
     //{
@@ -70,6 +113,7 @@ namespace DiceTowerNew
         public int Power { get; set; }
         public int Life { get; set; } = 1;
         public int ConcealmentLevel { get; set; } = 1;
+        public int EnemyIndex { get; set; } 
 
         public object Clone()
         {
@@ -128,6 +172,7 @@ namespace DiceTowerNew
     {
         Null,
         Goblin,
+        Rat
 
     }
 

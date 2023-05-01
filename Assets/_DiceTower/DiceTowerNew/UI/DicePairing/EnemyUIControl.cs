@@ -15,7 +15,6 @@ namespace DiceTowerNew
         public Action OnPairingAction;
         public void OnPairing()
         {
-            Debug.Log("click");
             OnPairingAction?.Invoke();
         }
 

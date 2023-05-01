@@ -13,13 +13,11 @@ namespace DiceTowerNew
         {
             _functions = new Dictionary<Type, Func<C2S_MessageBase, S2C_ResponseBase>>()
             {
-                { typeof(C2S_DiceRoll), SendRollDice }
-            };
-        }
+                { typeof(C2S_ReqDiceRoll), x => ServerFunctions.SendRollDices(x as C2S_ReqDiceRoll) },
+                { typeof(C2S_ReqTower),    x => ServerFunctions.SendTower(x as C2S_ReqTower) },
+                { typeof(C2S_ReqPairsComparison),    x => ServerFunctions.SendComparePair(x as C2S_ReqPairsComparison) },
 
-        private S2C_ResponseBase SendRollDice(C2S_MessageBase msg)
-        {
-            return (S2C_ResponseBase)ServerFunctions.RollDices(msg as C2S_DiceRoll);
+            };
         }
 
         public void CallFunction(C2S_MessageBase msg, S2cCallback callback)

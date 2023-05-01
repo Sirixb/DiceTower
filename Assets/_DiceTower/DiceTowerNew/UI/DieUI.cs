@@ -20,7 +20,6 @@ namespace DiceTowerNew
         // Called from the editor
         public void _OnDieClicked()
         {
-            Debug.Log("Die click");
             OnDieCliked?.Invoke();
         }
     }

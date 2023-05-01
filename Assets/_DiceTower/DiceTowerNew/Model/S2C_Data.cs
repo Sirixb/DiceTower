@@ -15,29 +15,38 @@ namespace DiceTowerNew
     {
         public ErrorCode Success { get; set; }
     }
-
+    
     [Serializable]
-    public struct Die
+    public class S2C_ReqDiceRoll : S2C_ResponseBase
     {
-        public int DieValue { get; set; }
-        public Status Status { get; set; }
-        public bool IsCritic { get; set; }
-    }
+        public List<Die> Dice { get; }
 
-    [Serializable]
-    public class S2C_DiceRoll : S2C_ResponseBase
-    {
-        public List<Die> Dice { get; private set; }
-
-        public S2C_DiceRoll()
+        public S2C_ReqDiceRoll()
         {
             Dice = new List<Die>();
         }
-
-        public ErrorCode Success { get; set; }
     }
 
+    [Serializable]
+    public class S2C_ReqTower : S2C_ResponseBase
+    {
+        public List<CombatRoomData> RoomsData { get; }
 
+        public S2C_ReqTower()
+        {
+            RoomsData = new List<CombatRoomData>();
+        }
+    }
 
+    [Serializable]
+    public class S2C_ReqPairsComparison : S2C_ResponseBase
+    {
+        // make this an array
+        public List<PairCompareResult> Results { get; }
 
+        public S2C_ReqPairsComparison()
+        {
+            Results = new List<PairCompareResult>();
+        }
+    }
 }

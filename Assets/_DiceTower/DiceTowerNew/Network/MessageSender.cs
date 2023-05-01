@@ -21,15 +21,41 @@ namespace DiceTowerNew
             _server = server;
         }
 
-        public void OnReqDiceRoll(int diceCount, PlayerEquipment equipment, S2cCallback onResult)
+        public void ReqDiceRoll(int diceCount, PlayerEquipment equipment, S2cCallback onResult)
         {
-            var rollDiceMsg = new C2S_DiceRoll()
+            var req = new C2S_ReqDiceRoll()
             {
                 DiceCount = diceCount,
                 Equipment = equipment
             };
 
-            Send(rollDiceMsg, onResult);
+            Send(req, onResult);
+        }
+
+        public void ReqTower(int towerIndex, S2cCallback onResult)
+        {
+            var req = new C2S_ReqTower()
+            {
+                 TowerIndex = towerIndex,
+            };
+
+            Send(req, onResult);
+        }
+
+        // TODO: This is for the home menu
+        public void ReqTowersInfo(S2cCallback onResult)
+        {
+
+        }
+
+        public void ReqComparePairs(PairCompare[] comparisons, S2cCallback onResult)
+        {
+            var req = new C2S_ReqPairsComparison()
+            {
+                Pairs = comparisons
+            };
+
+            Send(req, onResult);
         }
 
         private void Send(C2S_MessageBase msg, S2cCallback onResult)

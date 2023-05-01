@@ -22,12 +22,11 @@ namespace DiceTowerNew
     public class PlayerDiceUIControl : MonoBehaviour
     {
         [SerializeField] private RectTransform _parent;
-
-        private Action<DiePairInfo> _onDieClicked;
         public Action OnRollDice;
 
-        [SerializeField] private Button _rollDiceButton;
+        private Action<DiePairInfo> _onDieClicked;
 
+        [SerializeField] private Button _rollDiceButton;
 
         private PoolManager _pool;
 
@@ -74,6 +73,17 @@ namespace DiceTowerNew
                     OnDieCliked(index, value);
                 };
             }
+        }
+
+
+        public void LockButton(int index)
+        {
+
+        }
+
+        public void UnLockButton(int index)
+        {
+
         }
 
         private void OnDieCliked(int index, int value)

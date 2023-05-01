@@ -34,7 +34,17 @@ namespace DiceTowerNew
                 RunData = new PlayerRunData() { Coins = 12, Life = 10, Intuition = 0, Equipment = new PlayerEquipment() }
             };
 
-            _combatRoom.OnInitialized(_playerData.RunData, new CombatRoomData() { Enemies = { EnemyRaceType.Goblin, EnemyRaceType.Goblin } });
+            //--clientSender.OnReqEnemies();
+
+            clientSender.ReqTower(0, S2C_ReqTower);
+        }
+
+
+        private void S2C_ReqTower(S2C_ResponseBase response)
+        {
+            var res = response as S2C_ReqTower;
+
+            _combatRoom.OnInitialized(_playerData.RunData, res.RoomsData[1]);
         }
 
         public override void OnExit()

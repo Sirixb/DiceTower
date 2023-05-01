@@ -9,9 +9,9 @@ namespace DiceTowerNew
     // this has to be in a dll
     public class ServerFunctions
     {
-        public static object RollDices(C2S_DiceRoll msg)
+        public static S2C_ResponseBase SendRollDices(C2S_ReqDiceRoll msg)
         {
-            var diceResponse = new S2C_DiceRoll();
+            var diceResponse = new S2C_ReqDiceRoll();
 
             var random = new Random();
 
@@ -21,12 +21,12 @@ namespace DiceTowerNew
 
                 var dieValue = enhancements.DieValues[random.Next(0, 6)];
 
-                diceResponse.Dice.Add(new Die() 
+                diceResponse.Dice.Add(new Die()
                 {
-                    DieValue = dieValue, 
+                    DieValue = dieValue,
                     IsCritic = 0 > random.Next(0, 100),
                     Status = enhancements.Status
-                    
+
                 });
             }
             diceResponse.Success = ErrorCode.Success;
@@ -40,7 +40,7 @@ namespace DiceTowerNew
             switch (equipment.EquipmentType)
             {
                 case EquipmentType.Default:
-                    return new EquipmentEnhancements() 
+                    return new EquipmentEnhancements()
                     {
                         DieValues = { 1, 2, 3, 4, 5, 6 },
                         Life = 0,
@@ -58,6 +58,82 @@ namespace DiceTowerNew
                 default:
                     return null;
             }
+        }
+
+        public static S2C_ResponseBase SendTower(C2S_ReqTower msg)
+        {
+            // TODO: the real behavior is: if the tower doesn't exist, generate one, if exist get that data from playfab and return it.
+
+            var towerIndex = msg.TowerIndex;
+
+            var response = new S2C_ReqTower();
+
+            response.RoomsData.Add(new CombatRoomData()
+            {
+                Enemies =
+                {
+                   EnemyRaceType.Goblin,
+                   EnemyRaceType.Goblin,
+                }
+            });
+
+            response.RoomsData.Add(new CombatRoomData()
+            {
+                Enemies =
+                {
+                   EnemyRaceType.Goblin,
+                   EnemyRaceType.Goblin,
+                   EnemyRaceType.Goblin,
+                }
+            });
+
+            response.RoomsData.Add(new CombatRoomData()
+            {
+                Enemies =
+                {
+                   EnemyRaceType.Rat,
+                   EnemyRaceType.Goblin,
+                   EnemyRaceType.Rat,
+                }
+            });
+
+            response.Success = ErrorCode.Success;
+
+            return response;
+        }
+
+        public static S2C_ResponseBase SendComparePair(C2S_ReqPairsComparison msg)
+        {
+            var response = new S2C_ReqPairsComparison();
+
+            for (int i = 0; i < msg.Pairs.Length; i++)
+            {
+                var pairInfo = default(PairCompareResult);
+
+                var pair = msg.Pairs[i];
+
+                var diff = pair.EnemyValue - pair.PlayerValue;
+
+                if(diff < 0)
+                {
+                    pairInfo = new PairCompareResult(diff, PairCompareResultType.Greater);
+                }
+                else if (diff > 0)
+                {
+                    pairInfo = new PairCompareResult(diff, PairCompareResultType.Less);
+                }
+                else
+                {
+                    pairInfo = new PairCompareResult(diff, PairCompareResultType.Equal);
+                }
+
+                response.Results.Add(pairInfo);
+            }
+
+
+            response.Success = ErrorCode.Success;
+
+            return response;
         }
     }
 }
