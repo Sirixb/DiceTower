@@ -1,6 +1,7 @@
 ﻿using PlayFab;
 using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Linq;
 using System.Text;
 using Unity.VisualScripting;
@@ -12,7 +13,7 @@ namespace DiceTowerNew
     // This is the base class for combat rooms both normal enemies and boss room
     public class CombatRoomController : RoomBase<CombatRoomData>
     {
-        private readonly PlayerDiceUIControl _playerDiceUIControl;
+        private readonly CombatRoomUI _combatRoomUI;
         private readonly List<EnemyBase> _enemiesInRoom;
         private readonly PoolManager _poolManager;
         private readonly ClientMsgSender _sender;
@@ -28,12 +29,12 @@ namespace DiceTowerNew
         private Action _onRoomCompleted;
         private Action _onRoomLoss;
 
-        public CombatRoomController(ClientMsgSender clientSender, PlayerDiceUIControl playerDiceControl, PoolManager poolManager, Camera camera)
+        public CombatRoomController(ClientMsgSender clientSender, CombatRoomUI combatRoomUI, PoolManager poolManager, Camera camera)
         {
             _sender = clientSender;
             _poolManager = poolManager;
             _camera = camera;
-            _playerDiceUIControl = playerDiceControl;
+            _combatRoomUI = combatRoomUI;
 
             _enemiesInRoom = new List<EnemyBase>();
         }
@@ -70,8 +71,11 @@ namespace DiceTowerNew
                 _enemiesInRoom.Add(enemy);
             }
 
-            _playerDiceUIControl.Init(roomData.Enemies.Count, _poolManager, OnPlayerDieClick);
-            _playerDiceUIControl.OnRollDice = OnRollDice;
+            UpdateStats();
+
+            // Dice UI
+            _combatRoomUI.DiceUI.Init(roomData.Enemies.Count, _poolManager, OnPlayerDieClick);
+            _combatRoomUI.DiceUI.OnRollDice = OnRollDice;
         }
 
         private void OnRollDice()
@@ -116,7 +120,7 @@ namespace DiceTowerNew
 
                 // Block Enemy Button
                 _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(false);
-                _playerDiceUIControl.DieInteraction(_currentComparison.PlayerDieIndex, false);
+                _combatRoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
                 _currentComparison = new PairCompare();
             }
@@ -137,7 +141,7 @@ namespace DiceTowerNew
 
             if (res.Success == ErrorCode.Success)
             {
-                _playerDiceUIControl.ShowDice(res.Dice);
+                _combatRoomUI.DiceUI.ShowDice(res.Dice);
 
                 // Enable enemies interaction, so the dices can be paired.
                 SetEnemiesInteraction(true);
@@ -169,29 +173,50 @@ namespace DiceTowerNew
                     {
                         enemy.InteractionEnabled(true);
 
+                        _runData.Life -= diff;
+                        UpdateStats();
+
                         Debug.Log("Loss: " + diff);
                     }
                 }
 
-                // RPH: This checks if the room is clear (no enemies left)
-                if (_enemiesInRoom.All(x => !x.Data.IsAlive))
+                if (_runData.Life > 0)
                 {
-                    _playerDiceUIControl.Restart(false);
+                    // RPH: This checks if the room is clear (no enemies left)
+                    if (_enemiesInRoom.All(x => !x.Data.IsAlive))
+                    {
+                        _combatRoomUI.DiceUI.Restart(false);
 
-                    _onRoomCompleted?.Invoke();
-                    Debug.Log("Room is clear, player wins!");
+                        _onRoomCompleted?.Invoke();
+                        Debug.Log("Room is clear, player wins!");
+                    }
+                    else
+                    {
+                        SetEnemiesInteraction(false);
+
+                        _combatRoomUI.DiceUI.Restart();
+                    }
                 }
                 else
                 {
+                    Debug.Log("Player died, run lost");
+
                     SetEnemiesInteraction(false);
 
-                    _playerDiceUIControl.Restart();
+                    _combatRoomUI.DiceUI.Restart(false);
                 }
+
             }
             else
             {
                 Debug.LogError("Pair comparison error");
             }
+        }
+
+        private void UpdateStats()
+        {
+            _combatRoomUI.StatsUI.SetCoinsValue(_runData.Coins);
+            _combatRoomUI.StatsUI.SetLifeValue(_runData.Life);
         }
 
         private void SetEnemiesInteraction(bool enabled)

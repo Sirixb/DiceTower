@@ -277,6 +277,7 @@ namespace DiceTowerNew
 
     }
 
+    [Serializable]
     public class PlayerEquipment
     {
         private Dictionary<BodyPart, Equipment> _bodyEquipment;
@@ -325,21 +326,6 @@ namespace DiceTowerNew
         public Equipment GetEquipment(int index)
         {
             return _bodyEquipment.Values.ElementAt(index);
-        }
-    }
-
-    public class EnemyRuntimeData
-    {
-        private readonly EnemyBaseData _enemyBaseData;
-        public EnemyBaseData EnemyBaseData => _enemyBaseData;
-
-        public int CurrentLife { get; set; }
-
-        public EnemyRuntimeData(EnemyBaseData enemyData)
-        {
-            _enemyBaseData = enemyData;
-
-            CurrentLife = _enemyBaseData.Life;
         }
     }
 

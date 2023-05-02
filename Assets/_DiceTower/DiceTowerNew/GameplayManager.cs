@@ -16,7 +16,7 @@ namespace DiceTowerNew
         private GameAssetsManager _assetDatabase;
 
         [SerializeField] private Camera _mainCamera;
-        [SerializeField] private PlayerDiceUIControl _playerDiceUIControl;
+        [SerializeField] private CombatRoomUI _playerUI;
 
         public GameplayManager()
         {
@@ -27,7 +27,7 @@ namespace DiceTowerNew
 
         public override void OnInit(ClientMsgSender clientSender)
         {
-            _combatRoom = new CombatRoomController(clientSender, _playerDiceUIControl, _poolManager, _mainCamera);
+            _combatRoom = new CombatRoomController(clientSender, _playerUI, _poolManager, _mainCamera);
 
             _playerData = new PlayerData()
             {
