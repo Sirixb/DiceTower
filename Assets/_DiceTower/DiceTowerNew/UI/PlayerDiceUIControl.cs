@@ -29,10 +29,13 @@ namespace DiceTowerNew
         [SerializeField] private Button _rollDiceButton;
 
         private PoolManager _pool;
+        private List<DieUI> _dices;
 
         private void Awake()
         {
             _rollDiceButton.onClick.AddListener(_OnRollDice);
+
+            _dices = new List<DieUI>();
         }
 
         public void Init(PoolManager pool, Action<DiePairInfo> onDieClicked)
@@ -49,13 +52,15 @@ namespace DiceTowerNew
             OnRollDice?.Invoke();
         }
 
-        public void Restart()
+        public void TurnOnRollDiceButton()
         {
             _rollDiceButton.interactable = true;
         }
 
         public void ShowDice(List<Die> dice)
         {
+            _dices.Clear();
+
             for (int i = 0; i < dice.Count; i++)
             {
                 // TODO: the pool has to reuse the prev spawned, not spawn always
@@ -72,23 +77,21 @@ namespace DiceTowerNew
                 {
                     OnDieCliked(index, value);
                 };
+
+                _dices.Add(die);
             }
         }
 
-
-        public void LockButton(int index)
+        public void DieInteraction(int index, bool enabled)
         {
-
-        }
-
-        public void UnLockButton(int index)
-        {
-
+            _dices[index].EnabledButton(enabled);
         }
 
         private void OnDieCliked(int index, int value)
         {
             _onDieClicked?.Invoke(new DiePairInfo(index, value));
         }
+
+        
     }
 }

@@ -44,7 +44,18 @@ namespace DiceTowerNew
         {
             var res = response as S2C_ReqTower;
 
-            _combatRoom.OnInitialized(_playerData.RunData, res.RoomsData[1]);
+            _combatRoom.OnInitialized(_playerData.RunData, res.RoomsData[1], OnPlayerWin, OnPlayerLoss);
+        }
+
+
+        private void OnPlayerWin()
+        {
+            Debug.Log("Player wins");
+        }
+
+        private void OnPlayerLoss()
+        {
+
         }
 
         public override void OnExit()
@@ -64,9 +75,5 @@ namespace DiceTowerNew
             return 0;
         }
 
-        public void ThrowDice()
-        {
-
-        }
     }
 }

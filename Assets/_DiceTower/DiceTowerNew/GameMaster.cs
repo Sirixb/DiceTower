@@ -29,6 +29,10 @@ namespace DiceTowerNew
                 _gameplayManager,
             };
 
+        }
+
+        private void Start()
+        {
             _gameplayManager.OnInit(_clientSender);
         }
 

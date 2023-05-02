@@ -24,6 +24,7 @@ namespace DiceTowerNew
         private EnemyBaseData _data;
         public EnemyBaseData Data => _data;
 
+
         [SerializeField] private EnemyUIControl _enemyUIControl;
         public EnemyRaceType Type { get; protected set; }
 
@@ -36,6 +37,8 @@ namespace DiceTowerNew
             _enemyUIControl.SetEventCamera(camera);
             Init(_data, OnPairing);
         }
+
+        public abstract void InteractionEnabled(bool enabled);
 
         protected virtual void Init(EnemyBaseData data, Action<EnemyBase> OnPairing) { }
     }

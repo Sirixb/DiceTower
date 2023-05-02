@@ -22,6 +22,11 @@ namespace DiceTowerNew
             _uiControl.OnPairingAction = () => OnPairing(this);
 
         }
+        
+        public override void InteractionEnabled(bool enabled)
+        {
+            _uiControl.EnabledButton(enabled);
+        }
 
         public override void OnGameStarted()
         {

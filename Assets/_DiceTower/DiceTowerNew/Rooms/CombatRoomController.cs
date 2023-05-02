@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PlayFab;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -25,6 +26,9 @@ namespace DiceTowerNew
 
         private PairCompare _currentComparison;
 
+        private Action _onRoomCompleted;
+        private Action _onRoomLoss;
+
         public CombatRoomController(ClientMsgSender clientSender, PlayerDiceUIControl playerDiceControl, PoolManager poolManager, Camera camera)
         {
             _sender = clientSender;
@@ -35,13 +39,16 @@ namespace DiceTowerNew
             _enemiesInRoom = new List<EnemyBase>();
         }
 
-        public override void OnInitialized(PlayerRunData runData, CombatRoomData roomData)
+        public override void OnInitialized(PlayerRunData runData, CombatRoomData roomData, Action onRoomCompleted, Action onRoomLoss)
         {
             _runData = runData;
             _currentRoom = roomData;
 
             _pairing = new Stack<PairCompare>();
             _currentComparison = new PairCompare();
+
+            _onRoomCompleted = onRoomCompleted;
+            _onRoomLoss = onRoomLoss;
 
             // TODO: the positions should be determined by the layout of the level.
             var pos = new Vector3[]
@@ -58,6 +65,9 @@ namespace DiceTowerNew
 
                 ((IEnemyBase)enemy).Init(new GoblinEnemyData() { Life = 1, EnemyIndex = i }, OnEnemyCliked, _camera);
 
+                // Enemies cannot be clicked before the player rolls the dices
+                enemy.InteractionEnabled(false);
+
                 _enemiesInRoom.Add(enemy);
             }
 
@@ -65,30 +75,19 @@ namespace DiceTowerNew
             _playerDiceUIControl.OnRollDice = OnRollDice;
         }
 
-        // Server side.
-        
         private void OnRollDice()
         {
             // :Testing delete-----------------------
             _runData.Equipment.SetEquipment(BodyPart.Head, EquipmentType.PoisonusHelmet, 0);
 
-            // req server to roll the dice
+            // req server to roll the dices
             _sender.ReqDiceRoll(_currentRoom.Enemies.Count, _runData.Equipment, S2C_OnDicesRolled);
-        }
-
-        private void S2C_OnDicesRolled(S2C_ResponseBase msg)
-        {
-            var res = msg as S2C_ReqDiceRoll;
-
-            if (res.Success == ErrorCode.Success)
-            {
-                _playerDiceUIControl.ShowDice(res.Dice);
-            }
         }
 
         private void OnPlayerDieClick(DiePairInfo dieInfo)
         {
             _currentComparison.PlayerValue = dieInfo.Value;
+            _currentComparison.PlayerDieIndex = dieInfo.Index;
 
             CheckComparison();
 
@@ -103,6 +102,7 @@ namespace DiceTowerNew
             _currentComparison.EnemyIndex = goblinData.EnemyIndex;
             _currentComparison.CompType = ComparisonType.Threshold;
 
+
             CheckComparison();
             // Add to the pair list and if the pair is completed lock the buttons
         }
@@ -114,6 +114,10 @@ namespace DiceTowerNew
                 // When a comparison is finished move the stack.
                 Debug.Log("P: " + _currentComparison.PlayerValue + " vs, E:" + _currentComparison.EnemyValue);
                 _pairing.Push(_currentComparison);
+
+                // Block Enemy Button
+                _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(false);
+                _playerDiceUIControl.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
                 _currentComparison = new PairCompare();
             }
@@ -128,10 +132,23 @@ namespace DiceTowerNew
             }
         }
 
+        private void S2C_OnDicesRolled(S2C_ResponseBase msg)
+        {
+            var res = msg as S2C_ReqDiceRoll;
+
+            if (res.Success == ErrorCode.Success)
+            {
+                _playerDiceUIControl.ShowDice(res.Dice);
+
+                // Enable enemies interaction, so the dices can be paired.
+                SetEnemiesInteraction(true);
+            }
+        }
+
         private void S2C_OnPairingCompleted(S2C_ResponseBase msg)
         {
             var res = msg as S2C_ReqPairsComparison;
-            
+
             if (res.Success == ErrorCode.Success)
             {
                 for (int i = 0; i < res.Results.Length; i++)
@@ -139,23 +156,36 @@ namespace DiceTowerNew
                     var comparisonResult = res.Results[i];
 
                     var diff = comparisonResult.Difference;
-                    
+
+                    var enemy = _enemiesInRoom[comparisonResult.EnemyIndex];
+
                     if (comparisonResult.IsWin)
                     {
-                        _enemiesInRoom[comparisonResult.EnemyIndex].gameObject.SetActive(false);
+                        enemy.gameObject.SetActive(false);
+                        enemy.Data.IsAlive = false;
 
                         Debug.Log("Win: " + diff);
                     }
                     else
                     {
+                        enemy.InteractionEnabled(true);
+
                         Debug.Log("Loss: " + diff);
                     }
                 }
 
-                // RPH: Check if room is clear
-                if (_enemiesInRoom.All(x => !x.isActiveAndEnabled))
+                // RPH: This checks if the room is clear (no enemies left)
+                if (_enemiesInRoom.All(x => !x.Data.IsAlive))
                 {
+                    _onRoomCompleted?.Invoke();
                     Debug.Log("Room is clear, player wins!");
+                }
+                else
+                {
+                    SetEnemiesInteraction(false);
+
+                    _playerDiceUIControl.TurnOnRollDiceButton();
+
                 }
             }
             else
@@ -164,6 +194,13 @@ namespace DiceTowerNew
             }
         }
 
+        private void SetEnemiesInteraction(bool enabled)
+        {
+            for (int i = 0; i < _enemiesInRoom.Count; i++)
+            {
+                _enemiesInRoom[i].InteractionEnabled(enabled);
+            }
+        }
         public override void Update()
         {
 

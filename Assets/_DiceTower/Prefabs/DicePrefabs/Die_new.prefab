@@ -150,6 +150,7 @@ GameObject:
   - component: {fileID: 3947545296686948822}
   - component: {fileID: 3947545296686948820}
   - component: {fileID: 3947545296686948821}
+  - component: {fileID: 1268475455592449594}
   m_Layer: 0
   m_Name: Die_new
   m_TagString: Untagged
@@ -229,6 +230,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _text: {fileID: 3947545295699784528}
+  _button: {fileID: 3947545296686948822}
 --- !u!114 &3947545296686948822
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -344,11 +346,11 @@ MonoBehaviour:
           Type: 0
           Category: Pointer
           Name: Down
-        ProviderReference: {fileID: 0}
+        ProviderReference: {fileID: 1268475455592449594}
         StreamId:
           Category: None
           Name: None
-          Custom: 0
+          Custom: 1
       Cooldown: 0
       Selectable: {fileID: 3947545296686948822}
     SignalSource: {fileID: 3947545296686948827}
@@ -383,7 +385,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca817101ee6c409fb4e92db226cd172b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Controller: {fileID: 0}
+  Controller: {fileID: 3947545296686948822}
   IsOn: 0
   ToggleCommand: 0
   NormalAnimation:
@@ -1736,3 +1738,21 @@ MonoBehaviour:
       ToCustomValue: 0
       FromOffset: 0
       ToOffset: 0.4
+--- !u!114 &1268475455592449594
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3947545296686948827}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 017ca8b858ac4209b394991b57d0d424, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  ProviderCurrentState: 20
+  SignalCooldown: 0
+  SignalTimescale: 0
+  OnTrigger:
+    m_PersistentCalls:
+      m_Calls: []

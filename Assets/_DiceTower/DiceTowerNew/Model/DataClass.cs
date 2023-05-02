@@ -7,14 +7,15 @@ using System.Text;
 
 namespace DiceTowerNew
 {
-    public class RoomBaseData {  }
+    [Serializable]
+    public abstract class RoomBaseData { }
 
     public class NPCRoomData : RoomBaseData
     {
 
     }
 
-
+    [Serializable]
     public class CombatRoomData : RoomBaseData
     {
         private List<EnemyRaceType> _enemiesRaceType;
@@ -65,13 +66,15 @@ namespace DiceTowerNew
     {
         // Maybe will be more secure to use the die index instead of the actual value
         public int PlayerValue { get; set; } = int.MaxValue;
+        public int PlayerDieIndex { get; set; } = int.MaxValue;
 
         // Maybe will be more secure to use the enemy index instead of the actual value
         public int EnemyValue { get; set; } = int.MaxValue;
         public int EnemyIndex { get; set; } = int.MaxValue;
         public ComparisonType CompType { get; set; }
 
-        [JsonIgnore] public bool IsValid => PlayerValue != int.MaxValue && EnemyValue != int.MaxValue && EnemyIndex != int.MaxValue;
+        [JsonIgnore] public bool IsValid => PlayerValue != int.MaxValue && PlayerDieIndex != int.MaxValue &&
+                                            EnemyValue != int.MaxValue && EnemyIndex != int.MaxValue;
     }
 
     public enum PairCompareResultType
@@ -118,7 +121,9 @@ namespace DiceTowerNew
         public int Power { get; set; } = 0;
         public int Life { get; set; } = 1;
         public int ConcealmentLevel { get; set; } = 1;
-        public int EnemyIndex { get; set; }
+
+        [JsonIgnore] public int EnemyIndex { get; set; } = -1;
+        [JsonIgnore] public bool IsAlive { get; set; } = true;
 
         public object Clone()
         {
@@ -162,12 +167,14 @@ namespace DiceTowerNew
         }
     }
 
+
+    [Serializable]
     public class GoblinEnemyData : EnemyBaseData
     {
         public int MinThreshold { get; set; } = 2;
         public int MaxThreshold { get; set; } = 4;
 
-        public int CurrentThreshold { get; set; } = 0;
+        [JsonIgnore] public int CurrentThreshold { get; set; } = 0;
 
         public override EnemyRaceType Race => EnemyRaceType.Goblin;
         public override Status Weaknesses { get; protected set; } = Status.Poison;
@@ -195,6 +202,159 @@ namespace DiceTowerNew
     }
 
 
-    //public class 
+    [Serializable]
+    public class PlayerData
+    {
+        public PlayerRunData RunData { get; set; }
+    }
+
+    public class PlayerRunData
+    {
+        public int Coins { get; set; }
+        public int Life { get; set; }
+        public int Intuition { get; set; }
+        public PlayerEquipment Equipment { get; set; }
+    }
+
+
+    // this enum should be splited between body parts instead.
+    public enum EquipmentType
+    {
+        Default,
+
+        // Armor
+
+        // Boots
+
+        // Head
+        PoisonusHelmet
+        // 
+    }
+
+    public enum HeadEquipment
+    {
+
+    }
+    public enum FeetEquipment
+    {
+
+    }
+
+
+    public enum BodyPart
+    {
+        Head,
+        Shoulders,
+        Hips,
+        Hands,
+        Legs,
+        Feets
+    }
+
+    public struct Equipment
+    {
+        public EquipmentType EquipmentType { get; }
+        public int Level { get; }
+
+        public Equipment(EquipmentType type, int level)
+        {
+            EquipmentType = type;
+            Level = level;
+        }
+    }
+
+    public class EquipmentEnhancements
+    {
+        public int Life { get; set; }
+        public int Intuition { get; set; }
+        public List<int> DieValues { get; }
+        public Status Status { get; set; } // The effect that contains this equipment
+
+        public EquipmentEnhancements()
+        {
+            DieValues = new List<int>();
+        }
+
+    }
+
+    public class PlayerEquipment
+    {
+        private Dictionary<BodyPart, Equipment> _bodyEquipment;
+
+        public PlayerEquipment()
+        {
+            var defaultEquipment = new Equipment(type: EquipmentType.Default, level: 1);
+
+            _bodyEquipment = new Dictionary<BodyPart, Equipment>()
+            {
+                { BodyPart.Head, defaultEquipment},
+                { BodyPart.Shoulders, defaultEquipment },
+                { BodyPart.Hips, defaultEquipment },
+                { BodyPart.Hands, defaultEquipment },
+                { BodyPart.Legs, defaultEquipment },
+                { BodyPart.Feets, defaultEquipment},
+            };
+        }
+
+        public void SetEquipment(BodyPart bodyPart, EquipmentType type, int level)
+        {
+            var equipment = new Equipment(type, level);
+
+            if (!_bodyEquipment.ContainsKey(bodyPart))
+            {
+                _bodyEquipment.Add(bodyPart, equipment);
+            }
+            else
+            {
+                _bodyEquipment[bodyPart] = equipment;
+            }
+        }
+
+        public void UpgradeEquipment(BodyPart bodyPart, int amount)
+        {
+            var equipment = _bodyEquipment[bodyPart];
+
+            _bodyEquipment[bodyPart] = new Equipment(equipment.EquipmentType, equipment.Level + amount);
+        }
+
+        public Equipment GetEquipment(BodyPart bodyPart)
+        {
+            return _bodyEquipment[bodyPart];
+        }
+
+        public Equipment GetEquipment(int index)
+        {
+            return _bodyEquipment.Values.ElementAt(index);
+        }
+    }
+
+    public class EnemyRuntimeData
+    {
+        private readonly EnemyBaseData _enemyBaseData;
+        public EnemyBaseData EnemyBaseData => _enemyBaseData;
+
+        public int CurrentLife { get; set; }
+
+        public EnemyRuntimeData(EnemyBaseData enemyData)
+        {
+            _enemyBaseData = enemyData;
+
+            CurrentLife = _enemyBaseData.Life;
+        }
+    }
+
+    [Serializable]
+    public class TowerData
+    {
+        public int RoomCount { get; set; }
+        public string TowerNameID { get; set; } // localization
+
+        public List<RoomBaseData> Rooms { get; private set; }// contain enemies of diferent types.
+
+        public TowerData()
+        {
+            Rooms = new List<RoomBaseData>();
+        }
+    }
 
 }

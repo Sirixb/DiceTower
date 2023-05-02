@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Doozy.Runtime.UIManager.Components;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,11 +11,18 @@ namespace DiceTowerNew
     public class DieUI : PoolManagedBehavior
     {
         [SerializeField] private TextMeshProUGUI _text;
+        [SerializeField] private UIButton _button;
+
         public Action OnDieCliked;
 
         public void SetNumber(int value)
         {
             _text.text = value.ToString();
+        }
+
+        public void EnabledButton(bool enabled)
+        {
+            _button.interactable = enabled;
         }
 
         // Called from the editor

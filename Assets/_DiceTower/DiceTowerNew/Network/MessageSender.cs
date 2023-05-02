@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PlayFab;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -61,6 +62,18 @@ namespace DiceTowerNew
         private void Send(C2S_MessageBase msg, S2cCallback onResult)
         {
             _server.Send(msg, onResult);
+
+            //PlayFabCloudScriptAPI.ExecuteFunction(new PlayFab.CloudScriptModels.ExecuteFunctionRequest()
+            //{
+            //    Entity = new PlayFab.CloudScriptModels.EntityKey()
+            //    {
+            //        Id = PlayFabSettings.staticPlayer.EntityId,
+            //        Type = PlayFabSettings.staticPlayer.EntityType,
+            //    },
+            //    FunctionName = "FuncName",
+            //    FunctionParameter = ,
+
+            //});
         }
     }
 }
