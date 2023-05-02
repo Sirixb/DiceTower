@@ -18,5 +18,5 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyTitleAttribute("CBS_Azure_Functions")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
 
-// Generado por la clase WriteCodeFragment de MSBuild.
+// Создано классом WriteCodeFragment MSBuild.
 

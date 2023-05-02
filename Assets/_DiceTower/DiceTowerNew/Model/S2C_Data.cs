@@ -43,11 +43,11 @@ namespace DiceTowerNew
     {
         // TODO: Abstract result type 
         // TODO: Also make this an array.
-        public List<PairCompareResult> Results { get; private set; }
+        public List<PairCompareResultBase> Results { get; private set; }
 
         public S2C_ReqPairsComparison()
         {
-            Results = new List<PairCompareResult>();
+            Results = new List<PairCompareResultBase>();
         }
     }
 }

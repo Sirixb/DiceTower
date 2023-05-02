@@ -139,7 +139,7 @@ namespace DiceTowerNew
                     var comparisonResult = res.Results[i];
 
                     var diff = comparisonResult.Difference;
-
+                    
                     if (comparisonResult.IsWin)
                     {
                         _enemiesInRoom[comparisonResult.EnemyIndex].gameObject.SetActive(false);
@@ -156,7 +156,7 @@ namespace DiceTowerNew
 
             if(_enemiesInRoom.All(x => !x.isActiveAndEnabled))
             {
-                Debug.Log("Room is finished");
+                Debug.Log("Room is clear, player wins!");
             }
         }
 

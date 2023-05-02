@@ -110,14 +110,18 @@ namespace DiceTowerNew
             {
                 var pair = msg.Pairs[i];
 
-                var diff = pair.EnemyValue - pair.PlayerValue;
+                var compare = GetCompareResult(pair);
 
-                response.Results.Add(new PairCompareResultsssssss() 
-                { 
-                    Difference = Math.Abs(diff),  
-                    Result = (PairCompareResultType)Math.Sign(diff),
-                    EnemyIndex = pair.EnemyIndex
-                });
+                if (compare != null)
+                {
+                    response.Results.Add(compare);
+                }
+                else
+                {
+                    response.Success = ErrorCode.Fail;
+                    return response;
+                }
+
             }
 
             response.Success = ErrorCode.Success;
@@ -125,9 +129,31 @@ namespace DiceTowerNew
             return response;
         }
 
-        private static void ThresholdComp()
+        private static PairCompareResultBase GetCompareResult(PairCompare pair)
         {
-            pair
+            switch (pair.CompType)
+            {
+                case ComparisonType.Threshold:
+                    return GetThresholdComp(pair);
+                case ComparisonType.Evenness:
+                    break;
+                default:
+                    break;
+            }
+
+            return null;
+        }
+
+        private static PairCompareResultBase GetThresholdComp(PairCompare pair)
+        {
+            var diff = pair.EnemyValue - pair.PlayerValue;
+
+            return new PairCompareThreshold()
+            {
+                Difference = -diff,
+                Result = (PairCompareResultType)Math.Sign(diff),
+                EnemyIndex = pair.EnemyIndex,
+            };
         }
     }
 }
