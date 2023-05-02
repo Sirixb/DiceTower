@@ -1,5 +1,4 @@
 ﻿using Newtonsoft.Json;
-using PlayFab.MultiplayerModels;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -8,12 +7,7 @@ using System.Text;
 
 namespace DiceTowerNew
 {
-
-    public class RoomBaseData
-    {
-
-
-    }
+    public class RoomBaseData {  }
 
     public class NPCRoomData : RoomBaseData
     {
@@ -35,7 +29,6 @@ namespace DiceTowerNew
         {
             _enemiesRaceType = new List<EnemyRaceType>();
         }
-
     }
 
     [Serializable]
@@ -59,7 +52,12 @@ namespace DiceTowerNew
         Curse,
         Ice,
         Fire
+    }
 
+    public enum ComparisonType
+    {
+        Threshold,
+        Evenness,
     }
 
     [Serializable]
@@ -71,6 +69,7 @@ namespace DiceTowerNew
         // Maybe will be more secure to use the enemy index instead of the actual value
         public int EnemyValue { get; set; } = int.MaxValue;
         public int EnemyIndex { get; set; } = int.MaxValue;
+        public ComparisonType CompType { get; set; }
 
         [JsonIgnore] public bool IsValid => PlayerValue != int.MaxValue && EnemyValue != int.MaxValue && EnemyIndex != int.MaxValue;
     }
@@ -89,10 +88,24 @@ namespace DiceTowerNew
     public struct PairCompareResult
     {
         public int Difference { get; set; }
-        public PairCompareResultType ComparisonType { get; set; }
+        public PairCompareResultType Result { get; set; }
         public int EnemyIndex { get; set; }
 
-        [JsonIgnore] public bool PlayerWon => ((int)ComparisonType) <= 0;
+        [JsonIgnore] public bool IsWin => ((int)Result) <= 0;
+    }
+
+    // TODO
+    public class PairCompResultBase--
+    {
+        public int Difference { get; set; }
+        public int EnemyIndex { get; set; }
+    }
+
+    // TODO
+    public class PairCompThreshold : PairCompResultBase
+    {
+        public PairCompareResultType Result { get; set; }
+
     }
 
 
@@ -110,7 +123,7 @@ namespace DiceTowerNew
         public abstract EnemyRaceType Race { get; }
         public abstract Status Weaknesses { get; protected set; }
         //public EnemyFightingStyle FightingStyle { get; set; }
-        public int Power { get; set; }
+        public int Power { get; set; } = 0;
         public int Life { get; set; } = 1;
         public int ConcealmentLevel { get; set; } = 1;
         public int EnemyIndex { get; set; }

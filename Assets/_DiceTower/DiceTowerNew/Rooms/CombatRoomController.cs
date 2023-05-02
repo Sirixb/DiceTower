@@ -101,6 +101,7 @@ namespace DiceTowerNew
 
             _currentComparison.EnemyValue = goblinData.CurrentThreshold;
             _currentComparison.EnemyIndex = goblinData.EnemyIndex;
+            _currentComparison.CompType = ComparisonType.Threshold;
 
             CheckComparison();
             // Add to the pair list and if the pair is completed lock the buttons
@@ -139,7 +140,7 @@ namespace DiceTowerNew
 
                     var diff = comparisonResult.Difference;
 
-                    if (comparisonResult.PlayerWon)
+                    if (comparisonResult.IsWin)
                     {
                         _enemiesInRoom[comparisonResult.EnemyIndex].gameObject.SetActive(false);
 

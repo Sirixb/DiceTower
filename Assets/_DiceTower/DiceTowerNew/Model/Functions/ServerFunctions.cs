@@ -112,10 +112,10 @@ namespace DiceTowerNew
 
                 var diff = pair.EnemyValue - pair.PlayerValue;
 
-                response.Results.Add(new PairCompareResult() 
+                response.Results.Add(new PairCompareResultsssssss() 
                 { 
-                    Difference= Math.Abs(diff),  
-                    ComparisonType = (PairCompareResultType)Math.Sign(diff),
+                    Difference = Math.Abs(diff),  
+                    Result = (PairCompareResultType)Math.Sign(diff),
                     EnemyIndex = pair.EnemyIndex
                 });
             }
@@ -123,6 +123,11 @@ namespace DiceTowerNew
             response.Success = ErrorCode.Success;
 
             return response;
+        }
+
+        private static void ThresholdComp()
+        {
+            pair
         }
     }
 }
