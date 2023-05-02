@@ -112,7 +112,12 @@ namespace DiceTowerNew
 
                 var diff = pair.EnemyValue - pair.PlayerValue;
 
-                response.Results.Add(new PairCompareResult(Math.Abs(diff), (PairCompareResultType)Math.Sign(diff)));
+                response.Results.Add(new PairCompareResult() 
+                { 
+                    Difference= Math.Abs(diff),  
+                    ComparisonType = (PairCompareResultType)Math.Sign(diff),
+                    EnemyIndex = pair.EnemyIndex
+                });
             }
 
             response.Success = ErrorCode.Success;

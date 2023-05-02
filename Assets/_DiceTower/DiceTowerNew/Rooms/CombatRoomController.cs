@@ -21,7 +21,7 @@ namespace DiceTowerNew
 
         private Stack<PairCompare> _pairing;
 
-        private readonly List<EnemyBase> _enemiesAlive;
+        private readonly List<EnemyBase> _enemiesInRoom;
 
         private PairCompare _currentComparison;
 
@@ -32,7 +32,7 @@ namespace DiceTowerNew
             _camera = camera;
             _playerDiceUIControl = playerDiceControl;
 
-            _enemiesAlive = new List<EnemyBase>();
+            _enemiesInRoom = new List<EnemyBase>();
         }
 
         public override void OnInitialized(PlayerRunData runData, CombatRoomData roomData)
@@ -41,6 +41,7 @@ namespace DiceTowerNew
             _currentRoom = roomData;
 
             _pairing = new Stack<PairCompare>();
+            _currentComparison = new PairCompare();
 
             // TODO: the positions should be determined by the layout of the level.
             var pos = new Vector3[]
@@ -57,7 +58,7 @@ namespace DiceTowerNew
 
                 ((IEnemyBase)enemy).Init(new GoblinEnemyData() { Life = 1, EnemyIndex = i }, OnEnemyCliked, _camera);
 
-                _enemiesAlive.Add(enemy);
+                _enemiesInRoom.Add(enemy);
             }
 
             _playerDiceUIControl.Init(_poolManager, OnPlayerDieClick);
@@ -87,7 +88,10 @@ namespace DiceTowerNew
 
         private void OnPlayerDieClick(DiePairInfo dieInfo)
         {
-            SetPairValues(dieInfo.Value, true);
+            _currentComparison.PlayerValue = dieInfo.Value;
+
+            CheckComparison();
+
             // Add to the pair list and if the pair is completed lock the buttons
         }
 
@@ -95,47 +99,35 @@ namespace DiceTowerNew
         {
             var goblinData = enemy.Data as GoblinEnemyData;
 
-            SetPairValues(goblinData.CurrentThreshold, false);
+            _currentComparison.EnemyValue = goblinData.CurrentThreshold;
+            _currentComparison.EnemyIndex = goblinData.EnemyIndex;
 
+            CheckComparison();
             // Add to the pair list and if the pair is completed lock the buttons
         }
 
-        private void SetPairValues(int value, bool isPlayer)
+        private void CheckComparison()
         {
-            if(_currentComparison == null)
-            {
-                _currentComparison = new PairCompare();
-            }
-
-            if (isPlayer)
-            {
-                _currentComparison.PlayerValue = value;
-            }
-            else
-            {
-                _currentComparison.EnemyValue = value;
-            }
-
             if (_currentComparison.IsValid)
             {
                 // When a comparison is finished move the stack.
-
                 Debug.Log("P: " + _currentComparison.PlayerValue + " vs, E:" + _currentComparison.EnemyValue);
                 _pairing.Push(_currentComparison);
 
                 _currentComparison = new PairCompare();
             }
 
-            if (_pairing.Count == _enemiesAlive.Count)
+            if (_pairing.Count == _enemiesInRoom.Count(x => x.isActiveAndEnabled))
             {
-                _sender.ReqComparePairs(_pairing.ToArray(), S2C_OnPairsCompared);
+                _sender.ReqComparePairs(_pairing.ToArray(), S2C_OnPairingCompleted);
 
-                _currentComparison = null;
+                _currentComparison = new PairCompare();
+
                 _pairing.Clear();
             }
         }
 
-        private void S2C_OnPairsCompared(S2C_ResponseBase msg)
+        private void S2C_OnPairingCompleted(S2C_ResponseBase msg)
         {
             var res = msg as S2C_ReqPairsComparison;
             
@@ -146,17 +138,10 @@ namespace DiceTowerNew
                     var comparisonResult = res.Results[i];
 
                     var diff = comparisonResult.Difference;
-                    var compType = comparisonResult.ComparisonType;
 
-                    // this has issues, the right enemy isn't picked.
-                    var enemy = _enemiesAlive[i];
-
-                    if (compType == PairCompareResultType.Greater || compType == PairCompareResultType.Equal)
+                    if (comparisonResult.PlayerWon)
                     {
-                        enemy.gameObject.SetActive(false);
-
-                        // TODO: Not remove inside the loop.
-                        //--_enemiesAlive.RemoveAt(i);
+                        _enemiesInRoom[comparisonResult.EnemyIndex].gameObject.SetActive(false);
 
                         Debug.Log("Win: " + diff);
                     }
@@ -166,6 +151,11 @@ namespace DiceTowerNew
                     }
                 }
                 
+            }
+
+            if(_enemiesInRoom.All(x => !x.isActiveAndEnabled))
+            {
+                Debug.Log("Room is finished");
             }
         }
 

@@ -1,4 +1,5 @@
-﻿using PlayFab.MultiplayerModels;
+﻿using Newtonsoft.Json;
+using PlayFab.MultiplayerModels;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -69,8 +70,9 @@ namespace DiceTowerNew
 
         // Maybe will be more secure to use the enemy index instead of the actual value
         public int EnemyValue { get; set; } = int.MaxValue;
+        public int EnemyIndex { get; set; } = int.MaxValue;
 
-        public bool IsValid => PlayerValue != int.MaxValue && EnemyValue != int.MaxValue;
+        [JsonIgnore] public bool IsValid => PlayerValue != int.MaxValue && EnemyValue != int.MaxValue && EnemyIndex != int.MaxValue;
     }
 
     public enum PairCompareResultType
@@ -86,14 +88,11 @@ namespace DiceTowerNew
     [Serializable]
     public struct PairCompareResult
     {
-        public int Difference { get; }
-        public PairCompareResultType ComparisonType { get; }
+        public int Difference { get; set; }
+        public PairCompareResultType ComparisonType { get; set; }
+        public int EnemyIndex { get; set; }
 
-        public PairCompareResult(int difference, PairCompareResultType result)
-        {
-            Difference = difference;
-            ComparisonType = result;
-        }
+        [JsonIgnore] public bool PlayerWon => ((int)ComparisonType) <= 0;
     }
 
 
