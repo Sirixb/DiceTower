@@ -104,7 +104,7 @@ namespace DiceTowerNew
 
         public static S2C_ResponseBase SendComparePair(C2S_ReqPairsComparison msg)
         {
-            var response = new S2C_ReqPairsComparison();
+            var response = new S2C_ReqPairsComparison(msg.Pairs.Length);
 
             for (int i = 0; i < msg.Pairs.Length; i++)
             {
@@ -114,14 +114,12 @@ namespace DiceTowerNew
 
                 if (compare != null)
                 {
-                    response.Results.Add(compare);
+                    response.Results[i] = compare;
                 }
                 else
                 {
-                    response.Success = ErrorCode.Fail;
-                    return response;
+                    return new S2C_ReqPairsComparison(0) { Success = ErrorCode.Fail };
                 }
-
             }
 
             response.Success = ErrorCode.Success;
@@ -150,7 +148,7 @@ namespace DiceTowerNew
 
             return new PairCompareThreshold()
             {
-                Difference = -diff,
+                Difference = Math.Abs(diff),
                 Result = (PairCompareResultType)Math.Sign(diff),
                 EnemyIndex = pair.EnemyIndex,
             };

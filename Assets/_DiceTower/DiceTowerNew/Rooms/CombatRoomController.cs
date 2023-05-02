@@ -134,7 +134,7 @@ namespace DiceTowerNew
             
             if (res.Success == ErrorCode.Success)
             {
-                for (int i = 0; i < res.Results.Count; i++)
+                for (int i = 0; i < res.Results.Length; i++)
                 {
                     var comparisonResult = res.Results[i];
 
@@ -151,12 +151,16 @@ namespace DiceTowerNew
                         Debug.Log("Loss: " + diff);
                     }
                 }
-                
-            }
 
-            if(_enemiesInRoom.All(x => !x.isActiveAndEnabled))
+                // RPH: Check if room is clear
+                if (_enemiesInRoom.All(x => !x.isActiveAndEnabled))
+                {
+                    Debug.Log("Room is clear, player wins!");
+                }
+            }
+            else
             {
-                Debug.Log("Room is clear, player wins!");
+                Debug.LogError("Pair comparison error");
             }
         }
 

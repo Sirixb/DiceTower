@@ -41,13 +41,18 @@ namespace DiceTowerNew
     [Serializable]
     public class S2C_ReqPairsComparison : S2C_ResponseBase
     {
-        // TODO: Abstract result type 
-        // TODO: Also make this an array.
-        public List<PairCompareResultBase> Results { get; private set; }
+        // TODO: make this an array.
+        public PairCompareResultBase[] Results { get; protected set; }
 
-        public S2C_ReqPairsComparison()
+        // A deserializer might need this
+        protected S2C_ReqPairsComparison() { }
+
+        public S2C_ReqPairsComparison(int arraySize)
         {
-            Results = new List<PairCompareResultBase>();
+            if(arraySize > 0)
+            {
+                Results = new PairCompareResultBase[arraySize];
+            }
         }
     }
 }

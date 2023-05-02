@@ -76,18 +76,18 @@ namespace DiceTowerNew
 
     public enum PairCompareResultType
     {
-        Greater,
+        Greater = -1,
         /// <summary>The player got the same value as the enemy</summary>
-        Equal,
+        Equal = 0,
         /// <summary>The player got a smaller value than enemy</summary>
-        Less,
+        Less = 1,
         /// <summary>The player got a higher value than enemy</summary>
     }
 
     [Serializable]
     public abstract class PairCompareResultBase
     {
-        /// <summary>This can be either positive or negative depending if the player wins or loses the comparison respectively</summary>
+        /// <summary>This value is always positive.</summary>
         public int Difference { get; set; }
         public int EnemyIndex { get; set; }
         [JsonIgnore] public abstract bool IsWin { get; }
@@ -97,7 +97,7 @@ namespace DiceTowerNew
     public class PairCompareThreshold : PairCompareResultBase
     {
         public PairCompareResultType Result { get; set; }
-        [JsonIgnore] public override bool IsWin => Difference >= 0;
+        [JsonIgnore] public override bool IsWin => ((int)Result) <= 0;
     }
 
 
