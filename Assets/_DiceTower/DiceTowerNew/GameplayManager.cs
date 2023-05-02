@@ -10,7 +10,8 @@ namespace DiceTowerNew
     public class GameplayManager : GameSystemBase
     {
         // RoomInfo { Combat, NPC, }
-        private CombatRoomController _combatRoom;
+        private IRoomBase _combatRoom;
+
         private PlayerData _playerData;
         private PoolManager _poolManager;
         private GameAssetsManager _assetDatabase;
@@ -39,23 +40,26 @@ namespace DiceTowerNew
             clientSender.ReqTower(0, S2C_ReqTower);
         }
 
-
         private void S2C_ReqTower(S2C_ResponseBase response)
         {
             var res = response as S2C_ReqTower;
 
-            _combatRoom.OnInitialized(_playerData.RunData, res.RoomsData[1], OnPlayerWin, OnPlayerLoss);
+            _combatRoom.OnInitialized(_playerData.RunData, res.RoomsData[1], OnRoomActivityFinished);
         }
 
-
-        private void OnPlayerWin()
+        private void OnRoomActivityFinished(RoomActivityResult result)
         {
-            Debug.Log("Player wins");
-        }
+            // TODO: Remove all this, this should has a tunelling to decide what to do depending the result type.
+            var test_Remove = result as CombatRoomActivityResult;
 
-        private void OnPlayerLoss()
-        {
-
+            if (test_Remove.IsPlayerWin)
+            {
+                Debug.Log("Player wins");
+            }
+            else
+            {
+                Debug.Log("Player loses");
+            }
         }
 
         public override void OnExit()

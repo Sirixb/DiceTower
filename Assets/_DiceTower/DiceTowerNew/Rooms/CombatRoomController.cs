@@ -1,12 +1,8 @@
-﻿using PlayFab;
-using System;
+﻿using System;
 using System.Collections.Generic;
-using System.Data;
 using System.Linq;
 using System.Text;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.Analytics;
 
 namespace DiceTowerNew
 {
@@ -19,15 +15,11 @@ namespace DiceTowerNew
         private readonly ClientMsgSender _sender;
         private readonly Camera _camera;
 
-        private CombatRoomData _currentRoom;
-        private PlayerRunData _runData;
+        private PlayerRunData _playerRunData;
 
         private Stack<PairCompare> _pairing;
 
         private PairCompare _currentComparison;
-
-        private Action _onRoomCompleted;
-        private Action _onRoomLoss;
 
         public CombatRoomController(ClientMsgSender clientSender, CombatRoomUI combatRoomUI, PoolManager poolManager, Camera camera)
         {
@@ -35,20 +27,16 @@ namespace DiceTowerNew
             _poolManager = poolManager;
             _camera = camera;
             _combatRoomUI = combatRoomUI;
-
+            
             _enemiesInRoom = new List<EnemyBase>();
         }
 
-        public override void OnInitialized(PlayerRunData runData, CombatRoomData roomData, Action onRoomCompleted, Action onRoomLoss)
+        protected override void OnInitialized(PlayerRunData runData, CombatRoomData roomData)
         {
-            _runData = runData;
-            _currentRoom = roomData;
+            _playerRunData = runData;
 
             _pairing = new Stack<PairCompare>();
             _currentComparison = new PairCompare();
-
-            _onRoomCompleted = onRoomCompleted;
-            _onRoomLoss = onRoomLoss;
 
             // TODO: the positions should be determined by the layout of the level.
             var pos = new Vector3[]
@@ -81,10 +69,10 @@ namespace DiceTowerNew
         private void OnRollDice()
         {
             // :Testing delete-----------------------
-            _runData.Equipment.SetEquipment(BodyPart.Head, EquipmentType.PoisonusHelmet, 0);
+            _playerRunData.Equipment.SetEquipment(BodyPart.Head, EquipmentType.PoisonusHelmet, 0);
 
             // req server to roll the dices
-            _sender.ReqDiceRoll(_enemiesInRoom.Count(x => x.Data.IsAlive), _runData.Equipment, S2C_OnDicesRolled);
+            _sender.ReqDiceRoll(_enemiesInRoom.Count(x => x.Data.IsAlive), _playerRunData.Equipment, S2C_OnDicesRolled);
         }
 
         private void OnPlayerDieClick(DiePairInfo dieInfo)
@@ -167,27 +155,36 @@ namespace DiceTowerNew
                         enemy.gameObject.SetActive(false);
                         enemy.Data.IsAlive = false;
 
+                        // Bet system.
+                        // TODO: Give player the coins he won
+
                         Debug.Log("Win: " + diff);
                     }
                     else
                     {
                         enemy.InteractionEnabled(true);
 
-                        _runData.Life -= diff;
+                        _playerRunData.Life = Mathf.Clamp(_playerRunData.Life - diff, 0, Consts.MaxPlayerLife);
+
                         UpdateStats();
 
                         Debug.Log("Loss: " + diff);
                     }
                 }
 
-                if (_runData.Life > 0)
+                if (_playerRunData.Life > 0)
                 {
                     // RPH: This checks if the room is clear (no enemies left)
                     if (_enemiesInRoom.All(x => !x.Data.IsAlive))
                     {
                         _combatRoomUI.DiceUI.Restart(false);
 
-                        _onRoomCompleted?.Invoke();
+                        OnRoomActivityFinish.Invoke(new CombatRoomActivityResult()
+                        {
+                            IsPlayerWin = true,
+                            TotalCoins = _playerRunData.Coins,
+                            TotalLife = _playerRunData.Life
+                        });
                         Debug.Log("Room is clear, player wins!");
                     }
                     else
@@ -202,10 +199,15 @@ namespace DiceTowerNew
                     Debug.Log("Player died, run lost");
 
                     SetEnemiesInteraction(false);
-
                     _combatRoomUI.DiceUI.Restart(false);
-                }
 
+                    OnRoomActivityFinish.Invoke(new CombatRoomActivityResult()
+                    {
+                        IsPlayerWin = false,
+                        TotalCoins = _playerRunData.Coins,
+                        TotalLife = _playerRunData.Life
+                    });
+                }
             }
             else
             {
@@ -215,8 +217,8 @@ namespace DiceTowerNew
 
         private void UpdateStats()
         {
-            _combatRoomUI.StatsUI.SetCoinsValue(_runData.Coins);
-            _combatRoomUI.StatsUI.SetLifeValue(_runData.Life);
+            _combatRoomUI.StatsUI.SetCoinsValue(_playerRunData.Coins);
+            _combatRoomUI.StatsUI.SetLifeValue(_playerRunData.Life);
         }
 
         private void SetEnemiesInteraction(bool enabled)

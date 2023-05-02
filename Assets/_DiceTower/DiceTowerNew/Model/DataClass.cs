@@ -7,6 +7,7 @@ using System.Text;
 
 namespace DiceTowerNew
 {
+
     [Serializable]
     public abstract class RoomBaseData { }
 
@@ -30,6 +31,29 @@ namespace DiceTowerNew
         {
             _enemiesRaceType = new List<EnemyRaceType>();
         }
+    }
+
+    [Serializable]
+    public class RoomActivityResult // this contains valuable info about the outcome of the room (winning/losing, etc.. :)
+    {
+
+    }
+
+    public class TreasureRoomActivityResult : RoomActivityResult
+    {
+        public EquipmentType EquipmentWon { get; set; }
+    }
+
+    public class CombatRoomActivityResult : RoomActivityResult
+    {
+        public bool IsPlayerWin { get; set; }
+        public int TotalCoins { get; set; }
+        public int TotalLife { get; set; }
+    }
+
+    public class BossRoomActivityResult : CombatRoomActivityResult
+    { 
+
     }
 
     [Serializable]
@@ -215,7 +239,6 @@ namespace DiceTowerNew
         public int Intuition { get; set; }
         public PlayerEquipment Equipment { get; set; }
     }
-
 
     // this enum should be splited between body parts instead.
     public enum EquipmentType
