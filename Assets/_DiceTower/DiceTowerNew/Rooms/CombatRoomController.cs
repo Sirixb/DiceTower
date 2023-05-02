@@ -12,17 +12,16 @@ namespace DiceTowerNew
     // This is the base class for combat rooms both normal enemies and boss room
     public class CombatRoomController : RoomBase<CombatRoomData>
     {
-        private readonly PoolManager _poolManager;
-        private readonly Camera _camera;
         private readonly PlayerDiceUIControl _playerDiceUIControl;
+        private readonly List<EnemyBase> _enemiesInRoom;
+        private readonly PoolManager _poolManager;
         private readonly ClientMsgSender _sender;
+        private readonly Camera _camera;
 
         private CombatRoomData _currentRoom;
         private PlayerRunData _runData;
 
         private Stack<PairCompare> _pairing;
-
-        private readonly List<EnemyBase> _enemiesInRoom;
 
         private PairCompare _currentComparison;
 
@@ -71,7 +70,7 @@ namespace DiceTowerNew
                 _enemiesInRoom.Add(enemy);
             }
 
-            _playerDiceUIControl.Init(_poolManager, OnPlayerDieClick);
+            _playerDiceUIControl.Init(roomData.Enemies.Count, _poolManager, OnPlayerDieClick);
             _playerDiceUIControl.OnRollDice = OnRollDice;
         }
 
@@ -81,7 +80,7 @@ namespace DiceTowerNew
             _runData.Equipment.SetEquipment(BodyPart.Head, EquipmentType.PoisonusHelmet, 0);
 
             // req server to roll the dices
-            _sender.ReqDiceRoll(_currentRoom.Enemies.Count, _runData.Equipment, S2C_OnDicesRolled);
+            _sender.ReqDiceRoll(_enemiesInRoom.Count(x => x.Data.IsAlive), _runData.Equipment, S2C_OnDicesRolled);
         }
 
         private void OnPlayerDieClick(DiePairInfo dieInfo)
@@ -177,6 +176,8 @@ namespace DiceTowerNew
                 // RPH: This checks if the room is clear (no enemies left)
                 if (_enemiesInRoom.All(x => !x.Data.IsAlive))
                 {
+                    _playerDiceUIControl.Restart(false);
+
                     _onRoomCompleted?.Invoke();
                     Debug.Log("Room is clear, player wins!");
                 }
@@ -184,8 +185,7 @@ namespace DiceTowerNew
                 {
                     SetEnemiesInteraction(false);
 
-                    _playerDiceUIControl.TurnOnRollDiceButton();
-
+                    _playerDiceUIControl.Restart();
                 }
             }
             else
@@ -207,11 +207,6 @@ namespace DiceTowerNew
         }
 
         public override void OnClosed()
-        {
-
-        }
-
-        private void OnCompareDices()
         {
 
         }

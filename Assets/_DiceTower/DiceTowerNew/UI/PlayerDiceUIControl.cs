@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DiceTower;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -30,6 +31,7 @@ namespace DiceTowerNew
 
         private PoolManager _pool;
         private List<DieUI> _dices;
+        private int _maxDices;
 
         private void Awake()
         {
@@ -38,11 +40,32 @@ namespace DiceTowerNew
             _dices = new List<DieUI>();
         }
 
-        public void Init(PoolManager pool, Action<DiePairInfo> onDieClicked)
+        public void Init(int maxDices, PoolManager pool, Action<DiePairInfo> onDieClicked)
         {
+            _maxDices = maxDices;
             _pool = pool;
 
             _onDieClicked = onDieClicked;
+
+            SpawnDices(maxDices);
+        }
+
+        private void SpawnDices(int maxDices)
+        {
+            var totalDiceToSpawn = maxDices- _dices.Count;
+
+            if(totalDiceToSpawn > 0)
+            {
+                for (int i = 0; i < totalDiceToSpawn; i++)
+                {
+                    var die = _pool.Spawn<DieUI>(PoolType.PlayerDie, "DieNew", default, _parent);
+                    die.transform.localScale = Vector3.one;
+
+                    _dices.Add(die);
+                }
+            }
+
+            Restart();
         }
 
         public void _OnRollDice()
@@ -52,24 +75,38 @@ namespace DiceTowerNew
             OnRollDice?.Invoke();
         }
 
-        public void TurnOnRollDiceButton()
+        public void Restart(bool interactableRollButton = true)
         {
-            _rollDiceButton.interactable = true;
+            _rollDiceButton.interactable = interactableRollButton;
+
+            for (int i = 0; i < _dices.Count; i++)
+            {
+                _dices[i].gameObject.SetActive(false);
+            }
         }
 
         public void ShowDice(List<Die> dice)
         {
-            _dices.Clear();
-
-            for (int i = 0; i < dice.Count; i++)
+            for (int i = 0; i < _dices.Count; i++)
             {
-                // TODO: the pool has to reuse the prev spawned, not spawn always
-                var die = _pool.Spawn<DieUI>(PoolType.PlayerDie, "DieNew", default, _parent);
-                die.transform.localScale = Vector3.one;
+                // copying the values to use it with the delegate object
+
+                if(i >= dice.Count)
+                {
+                    _dices[i].gameObject.SetActive(false);
+
+                    DieInteraction(i, false); // not neccessary
+                    
+                    continue;
+                }
+
+                var die = _dices[i];
 
                 die.SetNumber(dice[i].DieValue);
-                
-                // copying the values to use it with the delegate object
+                die.gameObject.SetActive(true);
+
+                DieInteraction(i, true);
+
                 var index = i;
                 var value = dice[index].DieValue;
 
@@ -77,8 +114,6 @@ namespace DiceTowerNew
                 {
                     OnDieCliked(index, value);
                 };
-
-                _dices.Add(die);
             }
         }
 
