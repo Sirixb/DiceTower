@@ -88,7 +88,6 @@ namespace DiceTowerNew
 
         private void OnDieCliked(int index, int value)
         {
-            Debug.Log(index + ", v: " + value);
             _onDieClicked?.Invoke(new DiePairInfo(index, value));
         }
     }

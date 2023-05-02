@@ -108,28 +108,12 @@ namespace DiceTowerNew
 
             for (int i = 0; i < msg.Pairs.Length; i++)
             {
-                var pairInfo = default(PairCompareResult);
-
                 var pair = msg.Pairs[i];
 
                 var diff = pair.EnemyValue - pair.PlayerValue;
 
-                if(diff < 0)
-                {
-                    pairInfo = new PairCompareResult(diff, PairCompareResultType.Greater);
-                }
-                else if (diff > 0)
-                {
-                    pairInfo = new PairCompareResult(diff, PairCompareResultType.Less);
-                }
-                else
-                {
-                    pairInfo = new PairCompareResult(diff, PairCompareResultType.Equal);
-                }
-
-                response.Results.Add(pairInfo);
+                response.Results.Add(new PairCompareResult(Math.Abs(diff), (PairCompareResultType)Math.Sign(diff)));
             }
-
 
             response.Success = ErrorCode.Success;
 

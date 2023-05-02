@@ -19,7 +19,7 @@ namespace DiceTowerNew
     [Serializable]
     public class S2C_ReqDiceRoll : S2C_ResponseBase
     {
-        public List<Die> Dice { get; }
+        public List<Die> Dice { get; private set; }
 
         public S2C_ReqDiceRoll()
         {
@@ -30,7 +30,7 @@ namespace DiceTowerNew
     [Serializable]
     public class S2C_ReqTower : S2C_ResponseBase
     {
-        public List<CombatRoomData> RoomsData { get; }
+        public List<CombatRoomData> RoomsData { get; private set; }
 
         public S2C_ReqTower()
         {
@@ -42,7 +42,7 @@ namespace DiceTowerNew
     public class S2C_ReqPairsComparison : S2C_ResponseBase
     {
         // make this an array
-        public List<PairCompareResult> Results { get; }
+        public List<PairCompareResult> Results { get; private set; }
 
         public S2C_ReqPairsComparison()
         {

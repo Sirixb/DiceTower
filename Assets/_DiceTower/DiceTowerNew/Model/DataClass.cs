@@ -7,10 +7,10 @@ using System.Text;
 
 namespace DiceTowerNew
 {
-    
+
     public class RoomBaseData
     {
-    
+
 
     }
 
@@ -20,7 +20,7 @@ namespace DiceTowerNew
     }
 
 
-    public class CombatRoomData : RoomBaseData 
+    public class CombatRoomData : RoomBaseData
     {
         private List<EnemyRaceType> _enemiesRaceType;
         public List<EnemyRaceType> Enemies => _enemiesRaceType;
@@ -45,7 +45,7 @@ namespace DiceTowerNew
         public bool IsCritic { get; set; }
     }
 
-    public class EnemyConfigBase 
+    public class EnemyConfigBase
     {
         public int Bet { get; set; }
     }
@@ -62,24 +62,25 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public struct PairCompare
+    public class PairCompare
     {
         // Maybe will be more secure to use the die index instead of the actual value
-        public int PlayerValue { get; set; }
+        public int PlayerValue { get; set; } = int.MaxValue;
 
         // Maybe will be more secure to use the enemy index instead of the actual value
-        public int EnemyValue { get; set; }
+        public int EnemyValue { get; set; } = int.MaxValue;
+
+        public bool IsValid => PlayerValue != int.MaxValue && EnemyValue != int.MaxValue;
     }
 
     public enum PairCompareResultType
     {
-        None,
+        Greater = -1,
         /// <summary>The player got the same value as the enemy</summary>
-        Equal,
+        Equal = 0,
         /// <summary>The player got a smaller value than enemy</summary>
-        Less,
+        Less = 1,
         /// <summary>The player got a higher value than enemy</summary>
-        Greater
     }
 
     [Serializable]
@@ -113,7 +114,7 @@ namespace DiceTowerNew
         public int Power { get; set; }
         public int Life { get; set; } = 1;
         public int ConcealmentLevel { get; set; } = 1;
-        public int EnemyIndex { get; set; } 
+        public int EnemyIndex { get; set; }
 
         public object Clone()
         {
@@ -144,7 +145,7 @@ namespace DiceTowerNew
         /// <returns></returns>
         public EnemyBaseData GetEnemyDataByBetIndex(int index)
         {
-            if(_enemyDataByBetIndexLevel.Count > index)
+            if (_enemyDataByBetIndexLevel.Count > index)
             {
                 return _enemyDataByBetIndexLevel[index];
             }
@@ -176,7 +177,7 @@ namespace DiceTowerNew
 
     }
 
-   
+
     public enum HeroType
     {
         Warrior,
@@ -189,7 +190,7 @@ namespace DiceTowerNew
 
     }
 
-    
+
     //public class 
 
 }

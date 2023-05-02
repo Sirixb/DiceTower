@@ -11,8 +11,6 @@ namespace DiceTowerNew
     // This is the base class for combat rooms both normal enemies and boss room
     public class CombatRoomController : RoomBase<CombatRoomData>
     {
-        public int EnemyCount { get; set; }
-
         private readonly PoolManager _poolManager;
         private readonly Camera _camera;
         private readonly PlayerDiceUIControl _playerDiceUIControl;
@@ -20,7 +18,12 @@ namespace DiceTowerNew
 
         private CombatRoomData _currentRoom;
         private PlayerRunData _runData;
-        private PairCompare[] _pairing;
+
+        private Stack<PairCompare> _pairing;
+
+        private readonly List<EnemyBase> _enemiesAlive;
+
+        private PairCompare _currentComparison;
 
         public CombatRoomController(ClientMsgSender clientSender, PlayerDiceUIControl playerDiceControl, PoolManager poolManager, Camera camera)
         {
@@ -29,6 +32,7 @@ namespace DiceTowerNew
             _camera = camera;
             _playerDiceUIControl = playerDiceControl;
 
+            _enemiesAlive = new List<EnemyBase>();
         }
 
         public override void OnInitialized(PlayerRunData runData, CombatRoomData roomData)
@@ -36,7 +40,7 @@ namespace DiceTowerNew
             _runData = runData;
             _currentRoom = roomData;
 
-            _pairing = new PairCompare[roomData.Enemies.Count];
+            _pairing = new Stack<PairCompare>();
 
             // TODO: the positions should be determined by the layout of the level.
             var pos = new Vector3[]
@@ -49,9 +53,11 @@ namespace DiceTowerNew
 
             for (int i = 0; i < roomData.Enemies.Count; i++)
             {
-                var globin = _poolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, "GoblinNew", pos[i], null) as IEnemyBase;
+                var enemy = _poolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, "GoblinNew", pos[i], null);
 
-                globin.Init(new GoblinEnemyData() { Life = 1, EnemyIndex = i }, OnEnemyCliked, _camera);
+                ((IEnemyBase)enemy).Init(new GoblinEnemyData() { Life = 1, EnemyIndex = i }, OnEnemyCliked, _camera);
+
+                _enemiesAlive.Add(enemy);
             }
 
             _playerDiceUIControl.Init(_poolManager, OnPlayerDieClick);
@@ -66,10 +72,10 @@ namespace DiceTowerNew
             _runData.Equipment.SetEquipment(BodyPart.Head, EquipmentType.PoisonusHelmet, 0);
 
             // req server to roll the dice
-            _sender.ReqDiceRoll(_currentRoom.Enemies.Count, _runData.Equipment, S2C_OnDiceRolled);
+            _sender.ReqDiceRoll(_currentRoom.Enemies.Count, _runData.Equipment, S2C_OnDicesRolled);
         }
 
-        private void S2C_OnDiceRolled(S2C_ResponseBase msg)
+        private void S2C_OnDicesRolled(S2C_ResponseBase msg)
         {
             var res = msg as S2C_ReqDiceRoll;
 
@@ -81,7 +87,7 @@ namespace DiceTowerNew
 
         private void OnPlayerDieClick(DiePairInfo dieInfo)
         {
-            SetPairValues(dieInfo.Index, dieInfo.Value, true);
+            SetPairValues(dieInfo.Value, true);
             // Add to the pair list and if the pair is completed lock the buttons
         }
 
@@ -89,37 +95,50 @@ namespace DiceTowerNew
         {
             var goblinData = enemy.Data as GoblinEnemyData;
 
-            SetPairValues(goblinData.EnemyIndex, goblinData.CurrentThreshold, false);
+            SetPairValues(goblinData.CurrentThreshold, false);
 
             // Add to the pair list and if the pair is completed lock the buttons
         }
 
-        private void SetPairValues(int index, int value, bool isPlayer)
+        private void SetPairValues(int value, bool isPlayer)
         {
-            var pairValue = _pairing[index];
+            if(_currentComparison == null)
+            {
+                _currentComparison = new PairCompare();
+            }
 
             if (isPlayer)
             {
-                pairValue.PlayerValue = value;
+                _currentComparison.PlayerValue = value;
             }
             else
             {
-                pairValue.EnemyValue = value;
+                _currentComparison.EnemyValue = value;
             }
 
-            _pairing[index] = pairValue;
-
-            if(_pairing.Length == _currentRoom.Enemies.Count)
+            if (_currentComparison.IsValid)
             {
-                Debug.Log("Compare");
-                _sender.ReqComparePairs(_pairing, S2C_OnPairsCompared);
+                // When a comparison is finished move the stack.
+
+                Debug.Log("P: " + _currentComparison.PlayerValue + " vs, E:" + _currentComparison.EnemyValue);
+                _pairing.Push(_currentComparison);
+
+                _currentComparison = new PairCompare();
+            }
+
+            if (_pairing.Count == _enemiesAlive.Count)
+            {
+                _sender.ReqComparePairs(_pairing.ToArray(), S2C_OnPairsCompared);
+
+                _currentComparison = null;
+                _pairing.Clear();
             }
         }
 
         private void S2C_OnPairsCompared(S2C_ResponseBase msg)
         {
             var res = msg as S2C_ReqPairsComparison;
-
+            
             if (res.Success == ErrorCode.Success)
             {
                 for (int i = 0; i < res.Results.Count; i++)
@@ -129,10 +148,21 @@ namespace DiceTowerNew
                     var diff = comparisonResult.Difference;
                     var compType = comparisonResult.ComparisonType;
 
+                    // this has issues, the right enemy isn't picked.
+                    var enemy = _enemiesAlive[i];
 
-                    if (compType == PairCompareResultType.Greater)
+                    if (compType == PairCompareResultType.Greater || compType == PairCompareResultType.Equal)
                     {
+                        enemy.gameObject.SetActive(false);
 
+                        // TODO: Not remove inside the loop.
+                        //--_enemiesAlive.RemoveAt(i);
+
+                        Debug.Log("Win: " + diff);
+                    }
+                    else
+                    {
+                        Debug.Log("Loss: " + diff);
                     }
                 }
                 
