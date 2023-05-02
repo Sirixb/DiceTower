@@ -11,6 +11,7 @@ namespace DiceTowerNew
         Success
     }
 
+    // S2C = "Server to client"
     public class S2C_ResponseBase
     {
         public ErrorCode Success { get; set; }

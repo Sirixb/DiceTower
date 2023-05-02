@@ -1,0 +1,33 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using UnityEngine;
+
+namespace DiceTowerNew
+{
+    public class TowerMapRowUI : MonoBehaviour
+    {
+        private List<TowerRoomNodeUI> _nodes;
+
+        private void Awake()
+        {
+            if (_nodes == null)
+            {
+                _nodes = new List<TowerRoomNodeUI>();
+            }
+        }
+
+        public void AddNode(TowerRoomNodeUI node)
+        {
+            if (_nodes == null)
+            {
+                _nodes = new List<TowerRoomNodeUI>();
+            }
+
+            node.SetRowParent(transform);
+
+            _nodes.Add(node);
+        }
+    }
+}

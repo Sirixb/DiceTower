@@ -14,14 +14,15 @@ namespace DiceTowerNew
     public abstract class RoomBase { }
     public abstract class RoomBase<T> : RoomBase, IRoomBase where T : RoomBaseData
     {
-        protected Action<RoomActivityResult> OnRoomActivityFinish { get; private set; }
+        /// <summary>Notifies to the Gameplay Manager, and all the others possible listeners, that the current room activity is finished.</summary>
+        protected Action<RoomActivityResult> OnRoomActivityFinished { get; private set; }
 
-        public abstract void Update();
-        public abstract void OnClosed();
+        public virtual void Update() { }
+        public virtual void OnClosed() { }
 
         void IRoomBase.OnInitialized(PlayerRunData playerRunData, RoomBaseData data, Action<RoomActivityResult> onRoomActivityFinish)
         {
-            OnRoomActivityFinish = onRoomActivityFinish;
+            OnRoomActivityFinished = onRoomActivityFinish;
 
             OnInitialized(playerRunData, data as T);
         }

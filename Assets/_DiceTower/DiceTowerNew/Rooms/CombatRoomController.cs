@@ -12,7 +12,7 @@ namespace DiceTowerNew
         private readonly CombatRoomUI _combatRoomUI;
         private readonly List<EnemyBase> _enemiesInRoom;
         private readonly PoolManager _poolManager;
-        private readonly ClientMsgSender _sender;
+        private readonly ClientMsgSender _netSender;
         private readonly Camera _camera;
 
         private PlayerRunData _playerRunData;
@@ -21,9 +21,10 @@ namespace DiceTowerNew
 
         private PairCompare _currentComparison;
 
+        // If another room needs any of these please abstract.
         public CombatRoomController(ClientMsgSender clientSender, CombatRoomUI combatRoomUI, PoolManager poolManager, Camera camera)
         {
-            _sender = clientSender;
+            _netSender = clientSender;
             _poolManager = poolManager;
             _camera = camera;
             _combatRoomUI = combatRoomUI;
@@ -72,7 +73,7 @@ namespace DiceTowerNew
             _playerRunData.Equipment.SetEquipment(BodyPart.Head, EquipmentType.PoisonusHelmet, 0);
 
             // req server to roll the dices
-            _sender.ReqDiceRoll(_enemiesInRoom.Count(x => x.Data.IsAlive), _playerRunData.Equipment, S2C_OnDicesRolled);
+            _netSender.ReqDiceRoll(_enemiesInRoom.Count(x => x.Data.IsAlive), _playerRunData.Equipment, S2C_ReqDiceRollReceive);
         }
 
         private void OnPlayerDieClick(DiePairInfo dieInfo)
@@ -80,7 +81,7 @@ namespace DiceTowerNew
             _currentComparison.PlayerValue = dieInfo.Value;
             _currentComparison.PlayerDieIndex = dieInfo.Index;
 
-            CheckComparison();
+            CheckPairsComparison();
 
             // Add to the pair list and if the pair is completed lock the buttons
         }
@@ -94,11 +95,11 @@ namespace DiceTowerNew
             _currentComparison.CompType = ComparisonType.Threshold;
 
 
-            CheckComparison();
+            CheckPairsComparison();
             // Add to the pair list and if the pair is completed lock the buttons
         }
 
-        private void CheckComparison()
+        private void CheckPairsComparison()
         {
             if (_currentComparison.IsValid)
             {
@@ -115,7 +116,7 @@ namespace DiceTowerNew
 
             if (_pairing.Count == _enemiesInRoom.Count(x => x.isActiveAndEnabled))
             {
-                _sender.ReqComparePairs(_pairing.ToArray(), S2C_OnPairingCompleted);
+                _netSender.ReqComparePairs(_pairing.ToArray(), S2C_ReqPairsComparisonReceive);
 
                 _currentComparison = new PairCompare();
 
@@ -123,7 +124,7 @@ namespace DiceTowerNew
             }
         }
 
-        private void S2C_OnDicesRolled(S2C_ResponseBase msg)
+        private void S2C_ReqDiceRollReceive(S2C_ResponseBase msg)
         {
             var res = msg as S2C_ReqDiceRoll;
 
@@ -136,7 +137,7 @@ namespace DiceTowerNew
             }
         }
 
-        private void S2C_OnPairingCompleted(S2C_ResponseBase msg)
+        private void S2C_ReqPairsComparisonReceive(S2C_ResponseBase msg)
         {
             var res = msg as S2C_ReqPairsComparison;
 
@@ -155,9 +156,6 @@ namespace DiceTowerNew
                         enemy.gameObject.SetActive(false);
                         enemy.Data.IsAlive = false;
 
-                        // Bet system.
-                        // TODO: Give player the coins he won
-
                         Debug.Log("Win: " + diff);
                     }
                     else
@@ -172,46 +170,52 @@ namespace DiceTowerNew
                     }
                 }
 
-                if (_playerRunData.Life > 0)
-                {
-                    // RPH: This checks if the room is clear (no enemies left)
-                    if (_enemiesInRoom.All(x => !x.Data.IsAlive))
-                    {
-                        _combatRoomUI.DiceUI.Restart(false);
-
-                        OnRoomActivityFinish.Invoke(new CombatRoomActivityResult()
-                        {
-                            IsPlayerWin = true,
-                            TotalCoins = _playerRunData.Coins,
-                            TotalLife = _playerRunData.Life
-                        });
-                        Debug.Log("Room is clear, player wins!");
-                    }
-                    else
-                    {
-                        SetEnemiesInteraction(false);
-
-                        _combatRoomUI.DiceUI.Restart();
-                    }
-                }
-                else
-                {
-                    Debug.Log("Player died, run lost");
-
-                    SetEnemiesInteraction(false);
-                    _combatRoomUI.DiceUI.Restart(false);
-
-                    OnRoomActivityFinish.Invoke(new CombatRoomActivityResult()
-                    {
-                        IsPlayerWin = false,
-                        TotalCoins = _playerRunData.Coins,
-                        TotalLife = _playerRunData.Life
-                    });
-                }
+                CheckRoomActivityStatus();
             }
             else
             {
                 Debug.LogError("Pair comparison error");
+            }
+        }
+
+        private void CheckRoomActivityStatus()
+        {
+            if (_playerRunData.Life > 0)
+            {
+                // RPH: This checks if the room is clear (no enemies left)
+                if (_enemiesInRoom.All(x => !x.Data.IsAlive))
+                {
+                    _combatRoomUI.DiceUI.Restart(false);
+
+                    OnRoomActivityFinished.Invoke(new CombatRoomActivityResult()
+                    {
+                        IsPlayerWin = true,
+                        TotalCoins = _playerRunData.Coins,
+                        TotalLife = _playerRunData.Life
+                    });
+
+                    Debug.Log("Room is clear, player wins!");
+                }
+                else
+                {
+                    SetEnemiesInteraction(false);
+
+                    _combatRoomUI.DiceUI.Restart();
+                }
+            }
+            else
+            {
+                Debug.Log("Player died, run lost");
+
+                SetEnemiesInteraction(false);
+                _combatRoomUI.DiceUI.Restart(false);
+
+                OnRoomActivityFinished.Invoke(new CombatRoomActivityResult()
+                {
+                    IsPlayerWin = false,
+                    TotalCoins = _playerRunData.Coins,
+                    TotalLife = _playerRunData.Life
+                });
             }
         }
 
@@ -227,15 +231,6 @@ namespace DiceTowerNew
             {
                 _enemiesInRoom[i].InteractionEnabled(enabled);
             }
-        }
-        public override void Update()
-        {
-
-        }
-
-        public override void OnClosed()
-        {
-
         }
     }
 }

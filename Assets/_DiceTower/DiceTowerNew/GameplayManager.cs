@@ -17,7 +17,10 @@ namespace DiceTowerNew
         private GameAssetsManager _assetDatabase;
 
         [SerializeField] private Camera _mainCamera;
+
+        // TODO: This should not be here, but requested to another system that gives you UI's
         [SerializeField] private CombatRoomUI _playerUI;
+        [SerializeField] private TowerMapController _towerMapController;
 
         public GameplayManager()
         {
@@ -35,8 +38,6 @@ namespace DiceTowerNew
                 RunData = new PlayerRunData() { Coins = 12, Life = 10, Intuition = 0, Equipment = new PlayerEquipment() }
             };
 
-            //--clientSender.OnReqEnemies();
-
             clientSender.ReqTower(0, S2C_ReqTower);
         }
 
@@ -50,11 +51,14 @@ namespace DiceTowerNew
         private void OnRoomActivityFinished(RoomActivityResult result)
         {
             // TODO: Remove all this, this should has a tunelling to decide what to do depending the result type.
-            var test_Remove = result as CombatRoomActivityResult;
+            var test_REMOVE = result as CombatRoomActivityResult;
 
-            if (test_Remove.IsPlayerWin)
+            if (test_REMOVE.IsPlayerWin)
             {
                 Debug.Log("Player wins");
+
+                // Bet system.
+                // TODO: Give player the coins he won
             }
             else
             {

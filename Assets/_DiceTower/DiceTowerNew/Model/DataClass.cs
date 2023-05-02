@@ -52,7 +52,7 @@ namespace DiceTowerNew
     }
 
     public class BossRoomActivityResult : CombatRoomActivityResult
-    { 
+    {
 
     }
 
@@ -97,7 +97,8 @@ namespace DiceTowerNew
         public int EnemyIndex { get; set; } = int.MaxValue;
         public ComparisonType CompType { get; set; }
 
-        [JsonIgnore] public bool IsValid => PlayerValue != int.MaxValue && PlayerDieIndex != int.MaxValue &&
+        [JsonIgnore]
+        public bool IsValid => PlayerValue != int.MaxValue && PlayerDieIndex != int.MaxValue &&
                                             EnemyValue != int.MaxValue && EnemyIndex != int.MaxValue;
     }
 
@@ -355,14 +356,17 @@ namespace DiceTowerNew
     [Serializable]
     public class TowerData
     {
-        public int RoomCount { get; set; }
+        [JsonIgnore] public int TotalRoomCount => RoomsPerRow.Sum(x => x.Count);
+        [JsonIgnore] public int RowsCount => RoomsPerRow.Count;
+
         public string TowerNameID { get; set; } // localization
 
-        public List<RoomBaseData> Rooms { get; private set; }// contain enemies of diferent types.
+        /// <summary>Rooms per row, sequential, index 0 is the first row</summary>
+        public List<List<RoomBaseData>> RoomsPerRow { get; private set; }// contain enemies of diferent types.
 
         public TowerData()
         {
-            Rooms = new List<RoomBaseData>();
+            RoomsPerRow = new List<List<RoomBaseData>>();
         }
     }
 
