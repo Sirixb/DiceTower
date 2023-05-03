@@ -11,9 +11,12 @@ namespace DiceTowerNew
     {
         Normal, Big
     }
+
     public class TowerRoomNodeUI : MonoBehaviour
     {
         [SerializeField] private Image _image;
+
+        public Action OnClick { get; set; }
 
         public void SetIcon(Sprite icon, TowerNodeSize size) 
         {
@@ -32,15 +35,9 @@ namespace DiceTowerNew
             }
         }
 
-        public void SetRowParent(Transform parent)
+        public void _OnRoomSelected()
         {
-            transform.parent = parent;
-            
-            var rect = transform as RectTransform;
-            rect.transform.localScale = Vector2.one;
-
-
+            OnClick?.Invoke();
         }
-
     }
 }

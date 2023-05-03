@@ -45,7 +45,9 @@ namespace DiceTowerNew
         {
             var res = response as S2C_ReqTower;
 
-            _combatRoom.OnInitialized(_playerData.RunData, res.RoomsData[1], OnRoomActivityFinished);
+            _towerMapController.BuildTower(res.RoomsPerRow);
+
+            //--_combatRoom.OnInitialized(_playerData.RunData, res.RoomsPerRow[0][1], OnRoomActivityFinished);
         }
 
         private void OnRoomActivityFinished(RoomActivityResult result)

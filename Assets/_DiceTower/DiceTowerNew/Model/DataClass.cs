@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using PlayFab.MultiplayerModels;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -7,7 +8,6 @@ using System.Text;
 
 namespace DiceTowerNew
 {
-
     [Serializable]
     public abstract class RoomBaseData { }
 
@@ -17,12 +17,24 @@ namespace DiceTowerNew
     }
 
     [Serializable]
+    public class TreasureRoomData : RoomBaseData
+    {
+
+    }
+
+    [Serializable]
+    public class TrapRoomData : RoomBaseData
+    {
+
+    }
+
+
+    [Serializable]
     public class CombatRoomData : RoomBaseData
     {
         private List<EnemyRaceType> _enemiesRaceType;
         public List<EnemyRaceType> Enemies => _enemiesRaceType;
 
-        // maybe this should not be here.
         public bool IsUnlocked { get; set; }
 
         public CombatRoomData(List<EnemyRaceType> enemyData)
@@ -241,7 +253,14 @@ namespace DiceTowerNew
         public int Coins { get; set; }
         public int Life { get; set; }
         public int Intuition { get; set; }
+        public List<(int, int)> RoomsUnlocked { get; private set; }
+
         public PlayerEquipment Equipment { get; set; }
+
+        public PlayerRunData()
+        {
+            RoomsUnlocked = new List<(int, int)>();
+        }
     }
 
     // this enum should be splited between body parts instead.
@@ -355,22 +374,4 @@ namespace DiceTowerNew
             return _bodyEquipment.Values.ElementAt(index);
         }
     }
-
-    [Serializable]
-    public class TowerData
-    {
-        [JsonIgnore] public int TotalRoomCount => RoomsPerRow.Sum(x => x.Count);
-        [JsonIgnore] public int RowsCount => RoomsPerRow.Count;
-
-        public string TowerNameID { get; set; } // localization
-
-        /// <summary>Rooms per row, sequential, index 0 is the first row</summary>
-        public List<List<RoomBaseData>> RoomsPerRow { get; private set; }// contain enemies of diferent types.
-
-        public TowerData()
-        {
-            RoomsPerRow = new List<List<RoomBaseData>>();
-        }
-    }
-
 }

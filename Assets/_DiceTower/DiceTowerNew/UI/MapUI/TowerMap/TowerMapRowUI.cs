@@ -25,7 +25,8 @@ namespace DiceTowerNew
                 _nodes = new List<TowerRoomNodeUI>();
             }
 
-            node.SetRowParent(transform);
+            node.transform.parent = transform;
+            node.transform.localScale = Vector3.one;
 
             _nodes.Add(node);
         }

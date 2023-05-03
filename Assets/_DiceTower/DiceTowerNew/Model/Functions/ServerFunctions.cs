@@ -37,6 +37,7 @@ namespace DiceTowerNew
         // This function contains design data.
         private static EquipmentEnhancements GetEnhancements(Equipment equipment)
         {
+            // Testing
             switch (equipment.EquipmentType)
             {
                 case EquipmentType.Default:
@@ -66,36 +67,85 @@ namespace DiceTowerNew
 
             var towerIndex = msg.TowerIndex;
 
-            var response = new S2C_ReqTower();
+            // This is for testing
+            var response = new S2C_ReqTower(3);
 
-            response.RoomsData.Add(new CombatRoomData()
+            var row1 = new RoomBaseData[]
             {
-                Enemies =
+                new CombatRoomData()
                 {
-                   EnemyRaceType.Goblin,
-                   EnemyRaceType.Goblin,
-                }
-            });
+                    Enemies =
+                    {
+                        EnemyRaceType.Goblin,
+                    },
+                    IsUnlocked = true,
+                },
+                new CombatRoomData()
+                {
+                    Enemies =
+                    {
+                       EnemyRaceType.Goblin,
+                       EnemyRaceType.Goblin,
+                       EnemyRaceType.Goblin,
+                    },
 
-            response.RoomsData.Add(new CombatRoomData()
-            {
-                Enemies =
+                },
+                new CombatRoomData()
                 {
-                   EnemyRaceType.Goblin,
-                   EnemyRaceType.Goblin,
-                   EnemyRaceType.Goblin,
+                    Enemies =
+                    {
+                       EnemyRaceType.Rat,
+                       EnemyRaceType.Goblin,
+                       EnemyRaceType.Rat,
+                    }
                 }
-            });
+            };
 
-            response.RoomsData.Add(new CombatRoomData()
+
+            var row2 = new RoomBaseData[] 
             {
-                Enemies =
+                new CombatRoomData()
                 {
-                   EnemyRaceType.Rat,
-                   EnemyRaceType.Goblin,
-                   EnemyRaceType.Rat,
+                    Enemies =
+                    {
+                       EnemyRaceType.Goblin,
+                       EnemyRaceType.Goblin,
+                       EnemyRaceType.Goblin,
+                       EnemyRaceType.Goblin,
+                    }
                 }
-            });
+            };
+
+
+            var row3 = new RoomBaseData[] 
+            {
+                new TreasureRoomData()
+                {
+
+                },
+                new TrapRoomData()
+                {
+
+                },
+                new CombatRoomData()
+                {
+                    Enemies =
+                    {
+                       EnemyRaceType.Goblin,
+                       EnemyRaceType.Goblin,
+                       EnemyRaceType.Goblin,
+                    },
+                },
+                new NPCRoomData()
+                {
+
+                }
+            };
+
+            response.RoomsPerRow[1] = row1;
+            response.RoomsPerRow[0] = row2;
+            response.RoomsPerRow[2] = row3;
+
 
             response.Success = ErrorCode.Success;
 

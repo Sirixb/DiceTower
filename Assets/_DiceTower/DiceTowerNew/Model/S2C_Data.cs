@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -31,11 +32,18 @@ namespace DiceTowerNew
     [Serializable]
     public class S2C_ReqTower : S2C_ResponseBase
     {
-        public List<CombatRoomData> RoomsData { get; private set; }
+        /// <summary>Rooms per row, sequential, index 0 is the first row</summary>
+        public RoomBaseData[][] RoomsPerRow { get; private set; }
+        [JsonIgnore] public int TotalRoomCount => RoomsPerRow.Sum(x => x.Length);
 
-        public S2C_ReqTower()
+        public string TowerNameID { get; set; } // localization
+
+        // Deserializer needs this.
+        protected S2C_ReqTower() {  }
+
+        public S2C_ReqTower(int size)
         {
-            RoomsData = new List<CombatRoomData>();
+            RoomsPerRow = new RoomBaseData[size][];
         }
     }
 
