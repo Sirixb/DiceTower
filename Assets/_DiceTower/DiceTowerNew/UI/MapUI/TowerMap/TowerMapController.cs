@@ -4,35 +4,34 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
-using UnityEngine.Tilemaps;
 
 namespace DiceTowerNew
 {
     public class TowerMapController : MonoBehaviour
     {
         [SerializeField] private TowerMapUI _mapUI;
-        private RoomType[][] _roomsData;
+        private TowerFloorData[] _roomsData;
 
         public Action<RoomType> OnLoadRoom { get; set; }
 
         public void BuildTower(S2C_ReqTower towerData)
         {
-            _roomsData = towerData.RoomsPerRow;
+            _roomsData = towerData.Floors;
             _mapUI.Init(_roomsData, OnRoomNodeClick);
 
-            UpdateRoomTowerNodes(towerData.RoomsUnlocked);
+            UpdateRoomTowerNodes(towerData.Floors);
         }
 
-        public void UpdateRoomTowerNodes(List<(int, int)> runData)
+        public void UpdateRoomTowerNodes(TowerFloorData[] floorsData)
         {
-            _mapUI.UpdateNodeLockState(runData);
+            _mapUI.UpdateNodeLockState(floorsData);
         }
 
         private void OnRoomNodeClick(int rowIndex, int roomIndex)
         {
-            OnLoadRoom?.Invoke(_roomsData[rowIndex][roomIndex]);
+            OnLoadRoom?.Invoke(_roomsData[rowIndex].Rooms[roomIndex]);
 
-            Debug.Log("Row: " + rowIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[rowIndex][roomIndex].GetType().Name);
+            Debug.Log("Floor: " + rowIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[rowIndex].Rooms[roomIndex].GetType().Name);
 
             HideMap();
         }

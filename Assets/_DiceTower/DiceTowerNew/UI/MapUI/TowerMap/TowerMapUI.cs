@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEngine.Rendering.DebugUI.Table;
 
 namespace DiceTowerNew
 {
@@ -16,30 +15,30 @@ namespace DiceTowerNew
         // Delete this two
         [SerializeField] private RectTransform _levelNode_TEST;
         [SerializeField] private Sprite[] _Icons_Test;
-        [SerializeField] private TowerMapRowUI _rowPrefab_TEST;
+        [SerializeField] private TowerMapFloorUI _rowPrefab_TEST;
 
-        private List<TowerMapRowUI> _rows;
+        private List<TowerMapFloorUI> _floors;
 
         private void Awake()
         {
-            _rows = new List<TowerMapRowUI>();
+            _floors = new List<TowerMapFloorUI>();
         }
 
-        public void Init(RoomType[][] roomsData, Action<int, int> onRoomNodeClickCallback)
+        public void Init(TowerFloorData[] floorsData, Action<int, int> onRoomNodeClickCallback)
         {
-            _rows.Clear();
+            _floors.Clear();
 
-            for (int i = 0; i < roomsData.Length; i++)
+            for (int i = 0; i < floorsData.Length; i++)
             {
-                var row = Instantiate(_rowPrefab_TEST, _rowsParent).GetComponent<TowerMapRowUI>();
+                var row = Instantiate(_rowPrefab_TEST, _rowsParent).GetComponent<TowerMapFloorUI>();
 
                 row.name = "Row: " + (i + 1);
 
-                _rows.Add(row);
+                _floors.Add(row);
 
-                for (int j = 0; j < roomsData[i].Length; j++)
+                for (int j = 0; j < floorsData[i].Rooms.Length; j++)
                 {
-                    var room = roomsData[i][j];
+                    var room = floorsData[i].Rooms[j];
 
                     var nodeTest = Instantiate(_levelNode_TEST).GetComponent<TowerRoomNodeUI>();
                     row.AddNode(nodeTest);
@@ -72,19 +71,19 @@ namespace DiceTowerNew
                     }
                 }
             }
-
         }
 
-        public void UpdateNodeLockState(List<(int, int)> lockState)
+        public void UpdateNodeLockState(TowerFloorData[] floorsData)
         {
-            for (int i = 0; i < lockState.Count; i++)
+            for (int i = 0; i < floorsData.Length; i++)
             {
-                var rowIndex = lockState[i].Item1;
-                var roomIndex = lockState[i].Item2;
+                for (int j = 0; j < floorsData[i].Rooms.Length; j++)
+                {
+                    var node = _floors[i].GetNode(j);
+                    node.SetUnlockState(floorsData[i].IsFloorUnLocked);
 
-                var node = _rows[rowIndex].GetNode(roomIndex);
+                }
 
-                node.SetUnlockState(true);
             }
         }
     }

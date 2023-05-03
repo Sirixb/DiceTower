@@ -1,5 +1,4 @@
-﻿using DiceTower;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -68,13 +67,24 @@ namespace DiceTowerNew
 
             var response = new S2C_ReqTower(3);
 
-            response.RoomsUnlocked.Add((0, 0));
-            response.RoomsUnlocked.Add((1, 2));
-
             // Map Configuration
-            response.RoomsPerRow[0] = new RoomType[] { RoomType.Combat };
-            response.RoomsPerRow[1] = new RoomType[] { RoomType.Combat, RoomType.NPC, RoomType.Treasure };
-            response.RoomsPerRow[2] = new RoomType[] { RoomType.Trap, RoomType.NPC };
+            response.Floors[0] = new TowerFloorData()
+            {
+                Rooms = new RoomType[] { RoomType.Combat },
+                IsFloorUnLocked = false
+            };
+
+            response.Floors[1] = new TowerFloorData()
+            {
+                Rooms = new RoomType[] { RoomType.Combat, RoomType.NPC, RoomType.Treasure },
+                IsFloorUnLocked = true
+            };
+
+            response.Floors[2] = new TowerFloorData()
+            {
+                Rooms = new RoomType[] { RoomType.Trap, RoomType.NPC },
+                IsFloorUnLocked = false
+            };
 
             response.Success = ErrorCode.Success;
 

@@ -42,8 +42,6 @@ namespace DiceTowerNew
         private List<EnemyRaceType> _enemiesRaceType;
         public List<EnemyRaceType> Enemies => _enemiesRaceType;
 
-        public bool IsUnlocked { get; set; }
-
         public CombatRoomData(List<EnemyRaceType> enemyData)
         {
             _enemiesRaceType = enemyData;
@@ -386,5 +384,12 @@ namespace DiceTowerNew
         NPC,
         Trap,
         Boss
+    }
+
+    [Serializable]
+    public class TowerFloorData
+    {
+        public RoomType[] Rooms { get; set; }
+        public bool IsFloorUnLocked { get; set; }
     }
 }

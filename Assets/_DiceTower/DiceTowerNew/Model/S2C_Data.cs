@@ -33,9 +33,8 @@ namespace DiceTowerNew
     public class S2C_ReqTower : S2C_ResponseBase
     {
         /// <summary>Rooms per row, sequential, index 0 is the first row</summary>
-        public RoomType[][] RoomsPerRow { get; private set; }
-        [JsonIgnore] public int TotalRoomCount => RoomsPerRow.Sum(x => x.Length);
-        public List<(int, int)> RoomsUnlocked { get; private set; }
+        public TowerFloorData[] Floors { get; private set; }
+        [JsonIgnore] public int TotalRoomCount => Floors.Sum(x => x.Rooms.Length);
 
         public string TowerNameID { get; set; } // localization
 
@@ -44,8 +43,7 @@ namespace DiceTowerNew
 
         public S2C_ReqTower(int size)
         {
-            RoomsUnlocked = new List<(int, int)>();
-            RoomsPerRow = new RoomType[size][];
+            Floors = new TowerFloorData[size];
         }
     }
 

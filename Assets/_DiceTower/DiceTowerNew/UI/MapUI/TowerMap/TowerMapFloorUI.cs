@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class TowerMapRowUI : MonoBehaviour
+    public class TowerMapFloorUI : MonoBehaviour
     {
         private List<TowerRoomNodeUI> _nodes;
 
