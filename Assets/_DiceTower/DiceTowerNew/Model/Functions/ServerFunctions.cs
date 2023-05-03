@@ -61,92 +61,67 @@ namespace DiceTowerNew
             }
         }
 
-        public static S2C_ResponseBase SendTower(C2S_ReqTower msg)
+        public static S2C_ResponseBase SendTowerLayout(C2S_ReqTower msg)
         {
             // TODO: the real behavior is: if the tower doesn't exist, generate one, if exist get that data from playfab and return it.
-
             var towerIndex = msg.TowerIndex;
 
-            // This is for testing
             var response = new S2C_ReqTower(3);
 
-            var row1 = new RoomBaseData[]
+            response.RoomsUnlocked.Add((0, 0));
+            response.RoomsUnlocked.Add((1, 2));
+
+            // Map Configuration
+            response.RoomsPerRow[0] = new RoomType[] { RoomType.Combat };
+            response.RoomsPerRow[1] = new RoomType[] { RoomType.Combat, RoomType.NPC, RoomType.Treasure };
+            response.RoomsPerRow[2] = new RoomType[] { RoomType.Trap, RoomType.NPC };
+
+            response.Success = ErrorCode.Success;
+
+            return response;
+        }
+
+        public static S2C_ReqGeneratedRoom SendGeneratedRoom(C2S_ReqGeneratedRoom msg)
+        {
+            var response = new S2C_ReqGeneratedRoom();
+
+            var room = default(RoomBaseData);
+
+            switch (msg.RoomType)
             {
-                new CombatRoomData()
-                {
-                    Enemies =
+                case RoomType.Combat:
+                    room = new CombatRoomData()
                     {
-                        EnemyRaceType.Goblin,
-                    },
-                    IsUnlocked = true,
-                },
-                new CombatRoomData()
-                {
-                    Enemies =
+                        Enemies =
+                        {
+                            EnemyRaceType.Goblin,
+                            EnemyRaceType.Goblin,
+                            EnemyRaceType.Goblin,
+                        }
+                    };
+                    break;
+                case RoomType.Treasure:
+                    room = new TreasureRoomData()
                     {
-                       EnemyRaceType.Goblin,
-                       EnemyRaceType.Goblin,
-                       EnemyRaceType.Goblin,
-                    },
 
-                },
-                new CombatRoomData()
-                {
-                    Enemies =
+                    };
+                    break;
+                case RoomType.NPC:
+                    room = new NPCRoomData()
                     {
-                       EnemyRaceType.Rat,
-                       EnemyRaceType.Goblin,
-                       EnemyRaceType.Rat,
-                    }
-                }
-            };
 
-
-            var row2 = new RoomBaseData[] 
-            {
-                new CombatRoomData()
-                {
-                    Enemies =
+                    };
+                    break;
+                case RoomType.Boss:
+                    room = new NPCRoomData()
                     {
-                       EnemyRaceType.Goblin,
-                       EnemyRaceType.Goblin,
-                       EnemyRaceType.Goblin,
-                       EnemyRaceType.Goblin,
-                    }
-                }
-            };
 
+                    };
+                    break;
 
-            var row3 = new RoomBaseData[] 
-            {
-                new TreasureRoomData()
-                {
+            }
 
-                },
-                new TrapRoomData()
-                {
-
-                },
-                new CombatRoomData()
-                {
-                    Enemies =
-                    {
-                       EnemyRaceType.Goblin,
-                       EnemyRaceType.Goblin,
-                       EnemyRaceType.Goblin,
-                    },
-                },
-                new NPCRoomData()
-                {
-
-                }
-            };
-
-            response.RoomsPerRow[1] = row1;
-            response.RoomsPerRow[0] = row2;
-            response.RoomsPerRow[2] = row3;
-
-
+            response.Room = room;
             response.Success = ErrorCode.Success;
 
             return response;

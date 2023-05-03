@@ -59,6 +59,17 @@ namespace DiceTowerNew
             Send(req, onResult);
         }
 
+        public void ReqGeneratedRoom(RoomType roomData, S2cCallback onResult)
+        {
+            var req = new C2S_ReqGeneratedRoom()
+            {
+                RoomType = roomData
+            };
+
+            Send(req, onResult);
+
+        }
+
         private void Send(C2S_MessageBase msg, S2cCallback onResult)
         {
             _server.Send(msg, onResult);
@@ -75,5 +86,7 @@ namespace DiceTowerNew
 
             //});
         }
+
+        
     }
 }

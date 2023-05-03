@@ -14,8 +14,9 @@ namespace DiceTowerNew
             _functions = new Dictionary<Type, Func<C2S_MessageBase, S2C_ResponseBase>>()
             {
                 { typeof(C2S_ReqDiceRoll), x => ServerFunctions.SendRollDices(x as C2S_ReqDiceRoll) },
-                { typeof(C2S_ReqTower),    x => ServerFunctions.SendTower(x as C2S_ReqTower) },
+                { typeof(C2S_ReqTower),    x => ServerFunctions.SendTowerLayout(x as C2S_ReqTower) },
                 { typeof(C2S_ReqPairsComparison),    x => ServerFunctions.SendComparePair(x as C2S_ReqPairsComparison) },
+                { typeof(C2S_ReqGeneratedRoom),    x => ServerFunctions.SendGeneratedRoom(x as C2S_ReqGeneratedRoom) },
 
             };
         }

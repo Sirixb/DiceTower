@@ -30,5 +30,10 @@ namespace DiceTowerNew
 
             _nodes.Add(node);
         }
+
+        public TowerRoomNodeUI GetNode(int index)
+        {
+            return _nodes[index];
+        }
     }
 }

@@ -17,7 +17,7 @@ namespace DiceTowerNew
     {
         public ErrorCode Success { get; set; }
     }
-    
+
     [Serializable]
     public class S2C_ReqDiceRoll : S2C_ResponseBase
     {
@@ -33,17 +33,19 @@ namespace DiceTowerNew
     public class S2C_ReqTower : S2C_ResponseBase
     {
         /// <summary>Rooms per row, sequential, index 0 is the first row</summary>
-        public RoomBaseData[][] RoomsPerRow { get; private set; }
+        public RoomType[][] RoomsPerRow { get; private set; }
         [JsonIgnore] public int TotalRoomCount => RoomsPerRow.Sum(x => x.Length);
+        public List<(int, int)> RoomsUnlocked { get; private set; }
 
         public string TowerNameID { get; set; } // localization
 
         // Deserializer needs this.
-        protected S2C_ReqTower() {  }
+        protected S2C_ReqTower() { }
 
         public S2C_ReqTower(int size)
         {
-            RoomsPerRow = new RoomBaseData[size][];
+            RoomsUnlocked = new List<(int, int)>();
+            RoomsPerRow = new RoomType[size][];
         }
     }
 
@@ -58,10 +60,16 @@ namespace DiceTowerNew
 
         public S2C_ReqPairsComparison(int arraySize)
         {
-            if(arraySize > 0)
+            if (arraySize > 0)
             {
                 Results = new PairCompareResultBase[arraySize];
             }
         }
+    }
+
+    [Serializable]
+    public class S2C_ReqGeneratedRoom : S2C_ResponseBase
+    {
+        public RoomBaseData Room { get; set; }
     }
 }

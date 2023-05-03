@@ -232,5 +232,10 @@ namespace DiceTowerNew
                 _enemiesInRoom[i].InteractionEnabled(enabled);
             }
         }
+
+        public override void OnClosed()
+        {
+            Debug.Log("Closing combat room");
+        }
     }
 }

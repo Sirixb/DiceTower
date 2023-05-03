@@ -11,9 +11,16 @@ namespace DiceTowerNew
     [Serializable]
     public abstract class RoomBaseData { }
 
+    [Serializable]
     public class NPCRoomData : RoomBaseData
     {
         
+    }
+
+    [Serializable]
+    public class BossRoomData : RoomBaseData
+    {
+
     }
 
     [Serializable]
@@ -253,14 +260,11 @@ namespace DiceTowerNew
         public int Coins { get; set; }
         public int Life { get; set; }
         public int Intuition { get; set; }
-        public List<(int, int)> RoomsUnlocked { get; private set; }
+        /// <summary>Row by room indexes</summary>
+   
 
         public PlayerEquipment Equipment { get; set; }
 
-        public PlayerRunData()
-        {
-            RoomsUnlocked = new List<(int, int)>();
-        }
     }
 
     // this enum should be splited between body parts instead.
@@ -373,5 +377,14 @@ namespace DiceTowerNew
         {
             return _bodyEquipment.Values.ElementAt(index);
         }
+    }
+
+    public enum RoomType
+    {
+        Combat,
+        Treasure,
+        NPC,
+        Trap,
+        Boss
     }
 }

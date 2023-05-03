@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
+using static UnityEngine.Rendering.DebugUI.Table;
 
 namespace DiceTowerNew
 {
@@ -24,13 +25,17 @@ namespace DiceTowerNew
             _rows = new List<TowerMapRowUI>();
         }
 
-        public void Init(RoomBaseData[][] roomsData, Action<int, int> onRoomNodeClickCallback)
+        public void Init(RoomType[][] roomsData, Action<int, int> onRoomNodeClickCallback)
         {
+            _rows.Clear();
+
             for (int i = 0; i < roomsData.Length; i++)
             {
                 var row = Instantiate(_rowPrefab_TEST, _rowsParent).GetComponent<TowerMapRowUI>();
 
                 row.name = "Row: " + (i + 1);
+
+                _rows.Add(row);
 
                 for (int j = 0; j < roomsData[i].Length; j++)
                 {
@@ -48,25 +53,39 @@ namespace DiceTowerNew
                         onRoomNodeClickCallback(rowIndex, roomIndex);
                     };
 
-                    if (room.GetType().IsAssignableFrom(typeof(CombatRoomData)))
+                    // testing, please remove this.
+                    if (room == RoomType.Combat)
                     {
                         nodeTest.SetIcon(_Icons_Test[0], TowerNodeSize.Normal);
                     }
-                    else if (room.GetType().IsAssignableFrom(typeof(TreasureRoomData)))
+                    else if (room == RoomType.Treasure)
                     {
                         nodeTest.SetIcon(_Icons_Test[1], TowerNodeSize.Normal);
                     }
-                    else if (room.GetType().IsAssignableFrom(typeof(NPCRoomData)))
+                    else if (room == RoomType.NPC)
                     {
                         nodeTest.SetIcon(_Icons_Test[2], TowerNodeSize.Normal);
                     }
-                    else if (room.GetType().IsAssignableFrom(typeof(TrapRoomData)))
+                    else if (room == RoomType.Trap)
                     {
                         nodeTest.SetIcon(_Icons_Test[3], TowerNodeSize.Normal);
                     }
                 }
             }
 
+        }
+
+        public void UpdateNodeLockState(List<(int, int)> lockState)
+        {
+            for (int i = 0; i < lockState.Count; i++)
+            {
+                var rowIndex = lockState[i].Item1;
+                var roomIndex = lockState[i].Item2;
+
+                var node = _rows[rowIndex].GetNode(roomIndex);
+
+                node.SetUnlockState(true);
+            }
         }
     }
 }

@@ -29,4 +29,14 @@ namespace DiceTowerNew
     {
         public PairCompare[] Pairs { get; set; }
     }
+
+    [Serializable]
+    public class C2S_ReqGeneratedRoom : C2S_MessageBase
+    {
+        public RoomType RoomType { get; set; }
+
+        // TODO 'RoomParameterInfo': contains the parameters to generate the room ex:
+        //       -"combat room" with 5 enemies, with only rats, and goblins, around 'x' level .etc..
+        //       -Bet amount
+    }
 }

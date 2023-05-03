@@ -8,6 +8,7 @@ namespace DiceTowerNew
 
     public interface IRoomBase
     {
+        void OnClosed();
         public void OnInitialized(PlayerRunData playerRunData, RoomBaseData data, Action<RoomActivityResult> onRoomActivityFinish);
     }
 
@@ -18,7 +19,6 @@ namespace DiceTowerNew
         protected Action<RoomActivityResult> OnRoomActivityFinished { get; private set; }
 
         public virtual void Update() { }
-        public virtual void OnClosed() { }
 
         void IRoomBase.OnInitialized(PlayerRunData playerRunData, RoomBaseData data, Action<RoomActivityResult> onRoomActivityFinish)
         {
@@ -28,5 +28,6 @@ namespace DiceTowerNew
         }
 
         protected abstract void OnInitialized(PlayerRunData playerRunData, T data);
+        public abstract void OnClosed();
     }
 }
