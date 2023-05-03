@@ -40,6 +40,7 @@ namespace DiceTowerNew
         {
             _clientSender = clientSender;
 
+            // RPH: this line should not be here.---------------------------
             _currentRoom = new CombatRoomController(_clientSender, _playerUI, _poolManager, _mainCamera);
 
             clientSender.ReqTower(0, S2C_ReqTower);

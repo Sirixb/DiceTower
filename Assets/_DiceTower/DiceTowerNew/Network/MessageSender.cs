@@ -67,7 +67,6 @@ namespace DiceTowerNew
             };
 
             Send(req, onResult);
-
         }
 
         private void Send(C2S_MessageBase msg, S2cCallback onResult)

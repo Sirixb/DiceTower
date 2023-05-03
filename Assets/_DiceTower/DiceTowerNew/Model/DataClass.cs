@@ -389,7 +389,7 @@ namespace DiceTowerNew
     [Serializable]
     public class TowerFloorData
     {
-        public RoomType[] Rooms { get; set; }
+        public RoomType[] RoomTypes { get; set; }
         public bool IsFloorUnLocked { get; set; }
     }
 }

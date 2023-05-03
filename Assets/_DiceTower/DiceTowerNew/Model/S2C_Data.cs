@@ -34,7 +34,7 @@ namespace DiceTowerNew
     {
         /// <summary>Rooms per row, sequential, index 0 is the first row</summary>
         public TowerFloorData[] Floors { get; private set; }
-        [JsonIgnore] public int TotalRoomCount => Floors.Sum(x => x.Rooms.Length);
+        [JsonIgnore] public int TotalRoomCount => Floors.Sum(x => x.RoomTypes.Length);
 
         public string TowerNameID { get; set; } // localization
 

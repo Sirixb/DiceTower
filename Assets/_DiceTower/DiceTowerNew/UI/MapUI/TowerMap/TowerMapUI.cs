@@ -36,9 +36,9 @@ namespace DiceTowerNew
 
                 _floors.Add(row);
 
-                for (int j = 0; j < floorsData[i].Rooms.Length; j++)
+                for (int j = 0; j < floorsData[i].RoomTypes.Length; j++)
                 {
-                    var room = floorsData[i].Rooms[j];
+                    var room = floorsData[i].RoomTypes[j];
 
                     var nodeTest = Instantiate(_levelNode_TEST).GetComponent<TowerRoomNodeUI>();
                     row.AddNode(nodeTest);
@@ -77,7 +77,7 @@ namespace DiceTowerNew
         {
             for (int i = 0; i < floorsData.Length; i++)
             {
-                for (int j = 0; j < floorsData[i].Rooms.Length; j++)
+                for (int j = 0; j < floorsData[i].RoomTypes.Length; j++)
                 {
                     var node = _floors[i].GetNode(j);
                     node.SetUnlockState(floorsData[i].IsFloorUnLocked);

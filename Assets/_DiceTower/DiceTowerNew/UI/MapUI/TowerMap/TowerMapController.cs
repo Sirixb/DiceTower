@@ -29,9 +29,9 @@ namespace DiceTowerNew
 
         private void OnRoomNodeClick(int rowIndex, int roomIndex)
         {
-            OnLoadRoom?.Invoke(_roomsData[rowIndex].Rooms[roomIndex]);
+            OnLoadRoom?.Invoke(_roomsData[rowIndex].RoomTypes[roomIndex]);
 
-            Debug.Log("Floor: " + rowIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[rowIndex].Rooms[roomIndex].GetType().Name);
+            Debug.Log("Floor: " + rowIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[rowIndex].RoomTypes[roomIndex].GetType().Name);
 
             HideMap();
         }

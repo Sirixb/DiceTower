@@ -70,19 +70,19 @@ namespace DiceTowerNew
             // Map Configuration
             response.Floors[0] = new TowerFloorData()
             {
-                Rooms = new RoomType[] { RoomType.Combat },
+                RoomTypes = new RoomType[] { RoomType.Combat },
                 IsFloorUnLocked = false
             };
 
             response.Floors[1] = new TowerFloorData()
             {
-                Rooms = new RoomType[] { RoomType.Combat, RoomType.NPC, RoomType.Treasure },
+                RoomTypes = new RoomType[] { RoomType.Combat, RoomType.NPC, RoomType.Treasure },
                 IsFloorUnLocked = true
             };
 
             response.Floors[2] = new TowerFloorData()
             {
-                Rooms = new RoomType[] { RoomType.Trap, RoomType.NPC },
+                RoomTypes = new RoomType[] { RoomType.Trap, RoomType.NPC },
                 IsFloorUnLocked = false
             };
 
