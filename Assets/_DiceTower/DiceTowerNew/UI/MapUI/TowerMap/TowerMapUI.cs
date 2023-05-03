@@ -19,9 +19,12 @@ namespace DiceTowerNew
             _rows = new List<TowerMapRowUI>();
         }
 
-        public void AddRow(int count, )
+        public void AddRow(List<RoomBaseData> roomsData)
         {
-
+            if(roomsData.GetType().IsAssignableFrom(typeof(CombatRoomData)))
+            {
+               // Icon for combat room
+            }
         }
     }
 }

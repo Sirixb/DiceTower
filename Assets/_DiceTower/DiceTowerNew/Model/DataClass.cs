@@ -13,7 +13,7 @@ namespace DiceTowerNew
 
     public class NPCRoomData : RoomBaseData
     {
-
+        
     }
 
     [Serializable]
@@ -21,6 +21,9 @@ namespace DiceTowerNew
     {
         private List<EnemyRaceType> _enemiesRaceType;
         public List<EnemyRaceType> Enemies => _enemiesRaceType;
+
+        // maybe this should not be here.
+        public bool IsUnlocked { get; set; }
 
         public CombatRoomData(List<EnemyRaceType> enemyData)
         {
