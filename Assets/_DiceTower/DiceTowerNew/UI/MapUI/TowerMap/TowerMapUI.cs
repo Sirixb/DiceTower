@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
+using static PixelCrushers.DestructibleSaver;
 
 namespace DiceTowerNew
 {
@@ -16,6 +17,7 @@ namespace DiceTowerNew
         [SerializeField] private RectTransform _levelNode_TEST;
         [SerializeField] private Sprite[] _Icons_Test;
         [SerializeField] private TowerMapFloorUI _rowPrefab_TEST;
+        [SerializeField] private ContentSizeFitter _contentSizeFilter;
 
         private List<TowerMapFloorUI> _floors;
 
@@ -24,9 +26,19 @@ namespace DiceTowerNew
             _floors = new List<TowerMapFloorUI>();
         }
 
+        private void DestroyNodes()
+        {
+            for (int i = 0; i < _floors.Count; i++)
+            {
+                Destroy(_floors[i].gameObject);
+            }
+
+            _floors.Clear();
+        }
+
         public void Init(TowerFloorData[] floorsData, Action<int, int> onRoomNodeClickCallback)
         {
-            _floors.Clear();
+            DestroyNodes();
 
             for (int i = 0; i < floorsData.Length; i++)
             {
@@ -73,14 +85,14 @@ namespace DiceTowerNew
             }
         }
 
-        public void UpdateNodeLockState(TowerFloorData[] floorsData)
+        public void UpdateNodeLockState(TowerFloorData[] floorsData, int currentFloorIndex)
         {
             for (int i = 0; i < floorsData.Length; i++)
             {
                 for (int j = 0; j < floorsData[i].RoomTypes.Length; j++)
                 {
                     var node = _floors[i].GetNode(j);
-                    node.SetUnlockState(floorsData[i].IsFloorUnLocked);
+                    node.SetUnlockState(currentFloorIndex == i);
 
                 }
 

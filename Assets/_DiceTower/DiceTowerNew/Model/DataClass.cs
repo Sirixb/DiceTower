@@ -1,10 +1,7 @@
 ﻿using Newtonsoft.Json;
-using PlayFab.MultiplayerModels;
 using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
-using System.Text;
 
 namespace DiceTowerNew
 {
@@ -32,9 +29,8 @@ namespace DiceTowerNew
     [Serializable]
     public class TrapRoomData : RoomBaseData
     {
-
+        
     }
-
 
     [Serializable]
     public class CombatRoomData : RoomBaseData
@@ -390,6 +386,5 @@ namespace DiceTowerNew
     public class TowerFloorData
     {
         public RoomType[] RoomTypes { get; set; }
-        public bool IsFloorUnLocked { get; set; }
     }
 }

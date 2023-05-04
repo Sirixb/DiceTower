@@ -9,7 +9,8 @@ namespace DiceTowerNew
     public enum ErrorCode
     {
         Fail,
-        Success
+        Success,
+        NoMoreFloorsToLoad
     }
 
     // S2C = "Server to client"
@@ -33,17 +34,14 @@ namespace DiceTowerNew
     public class S2C_ReqTower : S2C_ResponseBase
     {
         /// <summary>Rooms per row, sequential, index 0 is the first row</summary>
-        public TowerFloorData[] Floors { get; private set; }
+        public TowerFloorData[] Floors { get; set; }
         [JsonIgnore] public int TotalRoomCount => Floors.Sum(x => x.RoomTypes.Length);
+        public int CurrentFloor { get; set; }
 
         public string TowerNameID { get; set; } // localization
 
-        // Deserializer needs this.
-        protected S2C_ReqTower() { }
-
-        public S2C_ReqTower(int size)
+        public S2C_ReqTower()
         {
-            Floors = new TowerFloorData[size];
         }
     }
 
@@ -69,5 +67,13 @@ namespace DiceTowerNew
     public class S2C_ReqGeneratedRoom : S2C_ResponseBase
     {
         public RoomBaseData Room { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqTowerNextFloor : S2C_ResponseBase
+    {
+        public int FloorIndex { get; set; }
+
+        public bool Is { get; set; }
     }
 }

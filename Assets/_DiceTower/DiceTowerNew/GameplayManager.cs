@@ -39,9 +39,8 @@ namespace DiceTowerNew
             _clientSender = clientSender;
 
             _roomsContainer = new RoomsControllersContainer(_clientSender, _mainCamera);
-         
 
-            clientSender.ReqTower(0, S2C_ReqTower);
+            _clientSender.ReqTower(S2C_ReqTower);
         }
         
         private void OnLoadRoom(RoomType roomData)
@@ -59,11 +58,14 @@ namespace DiceTowerNew
             var res = msg as S2C_ReqTower;
 
             _towerMapController.BuildTower(res);
+
         }
 
         private void S2C_ReqGeneratedRoom(S2C_ResponseBase msg)
         {
             var res = msg as S2C_ReqGeneratedRoom;
+            
+            Debug.Log(msg.GetType().Name);
 
             _currentRoom = _roomsContainer.GetRoom(res.Room.GetType());
 
@@ -85,18 +87,32 @@ namespace DiceTowerNew
             if (test_REMOVE.IsPlayerWin)
             {
                 Debug.Log("Player wins");
+                _clientSender.ReqTowerNextFloor((msg) => 
+                {
+                    var res = msg as S2C_ReqTowerNextFloor;
 
+                    if(res.Success == ErrorCode.Success)
+                    {
+                        _towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
+                    }
+                    else
+                    {
+                        _clientSender.ReqTower(S2C_ReqTower);
+                    }
+
+                    _currentRoom?.OnClosed();
+                    _towerMapController.ShowMap();
+                });
                 // Bet system.
                 // TODO: Give player the coins he won
             }
             else
             {
                 Debug.Log("Player loses");
+
+                _currentRoom?.OnClosed();
+                _towerMapController.ShowMap();
             }
-
-            _towerMapController.ShowMap();
-
-            _currentRoom.OnClosed();
         }
 
         public override void OnExit()
