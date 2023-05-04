@@ -31,9 +31,7 @@ namespace DiceTowerNew
         {
             OnLoadRoom?.Invoke(_roomsData[rowIndex].RoomTypes[roomIndex]);
 
-            Debug.Log("Floor: " + rowIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[rowIndex].RoomTypes[roomIndex].GetType().Name);
-
-            HideMap();
+            Debug.Log("Floor: " + rowIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[rowIndex].RoomTypes[roomIndex]);
         }
 
         public void HideMap()

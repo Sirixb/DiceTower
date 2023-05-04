@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
+using static PixelCrushers.AnimatorSaver;
 
 namespace DiceTowerNew
 {
@@ -40,15 +41,17 @@ namespace DiceTowerNew
 
             _roomsContainer = new RoomsControllersContainer(_clientSender, _mainCamera);
 
+            _playerData = new PlayerData()
+            {
+                RunData = new PlayerRunData() { Coins = 12, Life = 10, Intuition = 0, Equipment = new PlayerEquipment() }
+            };
+
             _clientSender.ReqTower(S2C_ReqTower);
         }
         
         private void OnLoadRoom(RoomType roomData)
         {
-            _playerData = new PlayerData()
-            {
-                RunData = new PlayerRunData() { Coins = 12, Life = 10, Intuition = 0, Equipment = new PlayerEquipment() }
-            };
+            _playerData.RunData.Life = 10;
 
             _clientSender.ReqGeneratedRoom(roomData, S2C_ReqGeneratedRoom);
         }
@@ -65,12 +68,13 @@ namespace DiceTowerNew
         {
             var res = msg as S2C_ReqGeneratedRoom;
             
-            Debug.Log(msg.GetType().Name);
+            Debug.Log(res.Room.GetType().Name);
 
             _currentRoom = _roomsContainer.GetRoom(res.Room.GetType());
 
             if(_currentRoom != null)
             {
+                _towerMapController.HideMap();
                 _currentRoom.OnInitialized(_playerData.RunData, res.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
             }
             else
@@ -95,7 +99,7 @@ namespace DiceTowerNew
                     {
                         _towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
                     }
-                    else
+                    else if (res.Success == ErrorCode.NoMoreFloorsToLoad)
                     {
                         _clientSender.ReqTower(S2C_ReqTower);
                     }

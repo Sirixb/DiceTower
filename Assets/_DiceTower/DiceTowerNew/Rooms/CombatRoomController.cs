@@ -22,7 +22,7 @@ namespace DiceTowerNew
         {
             _netSender = clientSender;
             _camera = camera;
-            
+
             _enemiesInRoom = new List<EnemyBase>();
         }
 
@@ -33,7 +33,7 @@ namespace DiceTowerNew
             _pairing = new Stack<PairCompare>();
             _currentComparison = new PairCompare();
 
-            
+
             _enemiesInRoom.Clear();
 
             // TODO: the positions should be determined by the layout of the level.
@@ -187,10 +187,11 @@ namespace DiceTowerNew
                 {
                     RoomUI.DiceUI.Restart(false);
 
+                    _playerRunData.Coins += _enemiesInRoom.Count * 2;
                     OnRoomActivityFinished.Invoke(new CombatRoomActivityResult()
                     {
                         IsPlayerWin = true,
-                        TotalCoins = _enemiesInRoom.Count * 2 + _playerRunData.Coins,
+                        TotalCoins = _playerRunData.Coins,
                         TotalLife = _playerRunData.Life
                     });
 

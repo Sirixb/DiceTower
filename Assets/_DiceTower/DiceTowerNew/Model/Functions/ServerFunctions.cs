@@ -159,8 +159,14 @@ namespace DiceTowerNew
 
                     };
                     break;
+                case RoomType.Trap:
+                    room = new TrapRoomData()
+                    {
+
+                    };
+                    break;
                 case RoomType.Boss:
-                    room = new NPCRoomData()
+                    room = new BossRoomData()
                     {
 
                     };
