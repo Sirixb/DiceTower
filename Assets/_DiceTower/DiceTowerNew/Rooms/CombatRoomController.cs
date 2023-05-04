@@ -1,17 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using UnityEngine;
 
 namespace DiceTowerNew
 {
-    // This is the base class for combat rooms both normal enemies and boss room
-    public class CombatRoomController : RoomBase<CombatRoomData>
+    public class CombatRoomController : RoomBase<CombatRoomData, CombatRoomUI>
     {
-        private readonly CombatRoomUI _combatRoomUI;
         private readonly List<EnemyBase> _enemiesInRoom;
-        private readonly PoolManager _poolManager;
         private readonly ClientMsgSender _netSender;
         private readonly Camera _camera;
 
@@ -22,12 +18,10 @@ namespace DiceTowerNew
         private PairCompare _currentComparison;
 
         // If another room needs any of these please abstract.
-        public CombatRoomController(ClientMsgSender clientSender, CombatRoomUI combatRoomUI, PoolManager poolManager, Camera camera)
+        public CombatRoomController(ClientMsgSender clientSender, Camera camera)
         {
             _netSender = clientSender;
-            _poolManager = poolManager;
             _camera = camera;
-            _combatRoomUI = combatRoomUI;
             
             _enemiesInRoom = new List<EnemyBase>();
         }
@@ -38,6 +32,7 @@ namespace DiceTowerNew
 
             _pairing = new Stack<PairCompare>();
             _currentComparison = new PairCompare();
+            _enemiesInRoom.Clear();
 
             // TODO: the positions should be determined by the layout of the level.
             var pos = new Vector3[]
@@ -50,7 +45,7 @@ namespace DiceTowerNew
 
             for (int i = 0; i < roomData.Enemies.Count; i++)
             {
-                var enemy = _poolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, "GoblinNew", pos[i], null);
+                var enemy = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, "GoblinNew", pos[i], null);
 
                 ((IEnemyBase)enemy).Init(new GoblinEnemyData() { Life = 1, EnemyIndex = i }, OnEnemyCliked, _camera);
 
@@ -63,8 +58,8 @@ namespace DiceTowerNew
             UpdateStats();
 
             // Dice UI
-            _combatRoomUI.DiceUI.Init(roomData.Enemies.Count, _poolManager, OnPlayerDieClick);
-            _combatRoomUI.DiceUI.OnRollDice = OnRollDice;
+            RoomUI.DiceUI.Init(roomData.Enemies.Count, PoolManager, OnPlayerDieClick);
+            RoomUI.DiceUI.OnRollDice = OnRollDice;
         }
 
         private void OnRollDice()
@@ -109,7 +104,7 @@ namespace DiceTowerNew
 
                 // Block Enemy Button
                 _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(false);
-                _combatRoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
+                RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
                 _currentComparison = new PairCompare();
             }
@@ -130,7 +125,7 @@ namespace DiceTowerNew
 
             if (res.Success == ErrorCode.Success)
             {
-                _combatRoomUI.DiceUI.ShowDice(res.Dice);
+                RoomUI.DiceUI.ShowDice(res.Dice);
 
                 // Enable enemies interaction, so the dices can be paired.
                 SetEnemiesInteraction(true);
@@ -185,7 +180,7 @@ namespace DiceTowerNew
                 // RPH: This checks if the room is clear (no enemies left)
                 if (_enemiesInRoom.All(x => !x.Data.IsAlive))
                 {
-                    _combatRoomUI.DiceUI.Restart(false);
+                    RoomUI.DiceUI.Restart(false);
 
                     OnRoomActivityFinished.Invoke(new CombatRoomActivityResult()
                     {
@@ -200,7 +195,7 @@ namespace DiceTowerNew
                 {
                     SetEnemiesInteraction(false);
 
-                    _combatRoomUI.DiceUI.Restart();
+                    RoomUI.DiceUI.Restart();
                 }
             }
             else
@@ -208,7 +203,7 @@ namespace DiceTowerNew
                 Debug.Log("Player died, run lost");
 
                 SetEnemiesInteraction(false);
-                _combatRoomUI.DiceUI.Restart(false);
+                RoomUI.DiceUI.Restart(false);
 
                 OnRoomActivityFinished.Invoke(new CombatRoomActivityResult()
                 {
@@ -221,8 +216,8 @@ namespace DiceTowerNew
 
         private void UpdateStats()
         {
-            _combatRoomUI.StatsUI.SetCoinsValue(_playerRunData.Coins);
-            _combatRoomUI.StatsUI.SetLifeValue(_playerRunData.Life);
+            RoomUI.StatsUI.SetCoinsValue(_playerRunData.Coins);
+            RoomUI.StatsUI.SetLifeValue(_playerRunData.Life);
         }
 
         private void SetEnemiesInteraction(bool enabled)
@@ -233,8 +228,17 @@ namespace DiceTowerNew
             }
         }
 
+        public int CalculatePlayerBet()
+        {
+            // Depends on number and types of enemies that are in the room
+
+            return 0;
+        }
+
         public override void OnClosed()
         {
+            base.OnClosed();
+
             Debug.Log("Closing combat room");
         }
     }

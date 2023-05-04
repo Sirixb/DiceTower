@@ -58,7 +58,7 @@ namespace DiceTowerNew
             {
                 for (int i = 0; i < totalDiceToSpawn; i++)
                 {
-                    var die = _pool.Spawn<DieUI>(PoolType.PlayerDie, "DieNew", default, _parent);
+                    var die = _pool.Spawn<DieUI>(PoolType.PlayerDicePool, "DieNew", default, _parent);
                     die.transform.localScale = Vector3.one;
 
                     _dices.Add(die);

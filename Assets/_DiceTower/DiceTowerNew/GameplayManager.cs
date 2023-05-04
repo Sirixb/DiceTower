@@ -11,7 +11,6 @@ namespace DiceTowerNew
 {
     public class GameplayManager : GameSystemBase
     {
-        // RoomInfo { Combat, NPC, }
         private IRoomBase _currentRoom;
 
         private PlayerData _playerData;
@@ -22,11 +21,10 @@ namespace DiceTowerNew
 
         [SerializeField] private TowerMapController _towerMapController;
 
-
-        // TODO: CombatRoomUI should not be here, but requested to another system that gives you UI's
-        [SerializeField] private CombatRoomUI _playerUI;
-
+        private RoomsControllersContainer _roomsContainer;
+        [SerializeField] private Canvas _canvasRoom;
         private ClientMsgSender _clientSender;
+
         private void Awake()
         {
             _assetDatabase = new GameAssetsManager();
@@ -40,13 +38,12 @@ namespace DiceTowerNew
         {
             _clientSender = clientSender;
 
-            // RPH: this line should not be here.---------------------------
-            _currentRoom = new CombatRoomController(_clientSender, _playerUI, _poolManager, _mainCamera);
+            _roomsContainer = new RoomsControllersContainer(_clientSender, _mainCamera);
+         
 
             clientSender.ReqTower(0, S2C_ReqTower);
         }
-
-       
+        
         private void OnLoadRoom(RoomType roomData)
         {
             _playerData = new PlayerData()
@@ -68,12 +65,11 @@ namespace DiceTowerNew
         {
             var res = msg as S2C_ReqGeneratedRoom;
 
-            // TODO: 1-Get the apropiate controller for the room
-            //       2-Initialize.
+            _currentRoom = _roomsContainer.GetRoom(res.Room.GetType());
 
-            _currentRoom.OnInitialized(_playerData.RunData, res.Room, OnRoomActivityFinished);
+            _currentRoom.OnInitialized(_playerData.RunData, res.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
         }
-
+        
         private void OnRoomActivityFinished(RoomActivityResult result)
         {
             // TODO: Remove all this, this should has a tunelling to decide what to do depending the result type.
@@ -83,8 +79,6 @@ namespace DiceTowerNew
             {
                 Debug.Log("Player wins");
 
-                _currentRoom.OnClosed();
-                _towerMapController.ShowMap();
                 // Bet system.
                 // TODO: Give player the coins he won
             }
@@ -92,6 +86,10 @@ namespace DiceTowerNew
             {
                 Debug.Log("Player loses");
             }
+
+            _towerMapController.ShowMap();
+
+            _currentRoom.OnClosed();
         }
 
         public override void OnExit()
@@ -101,15 +99,10 @@ namespace DiceTowerNew
 
         public void Update()
         {
-
+            if(_currentRoom != null)
+            {
+                _currentRoom.Update();
+            }
         }
-
-        public int CalculatePlayerBet()
-        {
-            // Depends on number and types of enemies that are in the room
-
-            return 0;
-        }
-
     }
 }

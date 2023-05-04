@@ -9,7 +9,9 @@ namespace DiceTowerNew
     public enum PoolType
     {
         EnemyPool,
-        PlayerDie
+        PlayerDicePool,
+        RoomUIPool
+
     }
 
     /// <summary>
@@ -41,7 +43,7 @@ namespace DiceTowerNew
         {
             if (!_poolDictionary.ContainsKey(id))
             {
-                CreatePool<T>(id, objectID);
+                CreatePool<T>(id, objectID, null);
             }
 
             return (T)_poolDictionary[id].Get();
@@ -52,12 +54,12 @@ namespace DiceTowerNew
         /// </summary>
         /// <param name="id">The identifier of the object pool</param>
         /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
-        private void CreatePool<T>(PoolType id, string objectID) where T : MonoBehaviour
+        private void CreatePool<T>(PoolType id, string objectID, Transform parent) where T : MonoBehaviour
         {
             if (!_poolDictionary.ContainsKey(id))
             {
                 _poolDictionary.Add(id, new ObjectPool<MonoBehaviour>(
-                    () => IntializePool<T>(id, objectID),
+                    () => IntializePool<T>(id, objectID, parent),
                     TakeFromPool,
                     RemoveFromPool,
                     OnDestroyObject)
@@ -78,12 +80,13 @@ namespace DiceTowerNew
         {
             if (!_poolDictionary.ContainsKey(id))
             {
-                CreatePool<T>(id, objectID);
+                CreatePool<T>(id, objectID, parent);
             }
 
             _poolDictionary[id].Get(out MonoBehaviour spawnedObject);
             spawnedObject.transform.position = position;
             spawnedObject.transform.parent = parent;
+
             return (T)spawnedObject;
         }
 
@@ -93,10 +96,11 @@ namespace DiceTowerNew
         /// <param name="id">The identifier of the object pool</param>
         /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
         /// <returns>A MonoBehaviour object</returns>
-        private MonoBehaviour IntializePool<T>(PoolType id, string objectID) where T : MonoBehaviour
+        private MonoBehaviour IntializePool<T>(PoolType id, string objectID, Transform parent) where T : MonoBehaviour
         {
             MonoBehaviour prefab = _assetsManager.LoadPrefab<T>(objectID);
-            MonoBehaviour objectBase = UnityEngine.Object.Instantiate(prefab);
+            MonoBehaviour objectBase = UnityEngine.Object.Instantiate(prefab, parent);
+
             if (objectBase.GetComponent<IPoolObject>() != null)
             {
                 objectBase.GetComponent<IPoolObject>().SetPool(_poolDictionary[id]);

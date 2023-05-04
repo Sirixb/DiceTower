@@ -2,32 +2,63 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
-
     public interface IRoomBase
     {
         void OnClosed();
-        public void OnInitialized(PlayerRunData playerRunData, RoomBaseData data, Action<RoomActivityResult> onRoomActivityFinish);
+        public void OnInitialized(PlayerRunData playerRunData, RoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<RoomActivityResult> onRoomActivityFinish);
+        void Update();
     }
 
     public abstract class RoomBase { }
-    public abstract class RoomBase<T> : RoomBase, IRoomBase where T : RoomBaseData
+    public abstract class RoomBase<T, UI> : RoomBase, IRoomBase where T : RoomBaseData where UI : RoomUIBase
     {
         /// <summary>Notifies to the Gameplay Manager, and all the others possible listeners, that the current room activity is finished.</summary>
         protected Action<RoomActivityResult> OnRoomActivityFinished { get; private set; }
 
+        private PoolManager _poolManager;
+        public PoolManager PoolManager => _poolManager;
+
+        private Canvas _canvasRoom;
+        private UI _roomUI;
+        public UI RoomUI 
+        {
+            get 
+            {
+                if(_roomUI == null)
+                {
+                    _roomUI = _poolManager.Spawn<UI>(PoolType.RoomUIPool, Consts.IDs.GetUIObjectID<UI>(), default, _canvasRoom.transform);
+                }
+
+                return _roomUI;
+            }
+        }
+
         public virtual void Update() { }
 
-        void IRoomBase.OnInitialized(PlayerRunData playerRunData, RoomBaseData data, Action<RoomActivityResult> onRoomActivityFinish)
+        void IRoomBase.OnInitialized(PlayerRunData playerRunData, RoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<RoomActivityResult> onRoomActivityFinish)
         {
             OnRoomActivityFinished = onRoomActivityFinish;
 
+            _canvasRoom = canvasRoom;
+            _poolManager = poolManager;
             OnInitialized(playerRunData, data as T);
         }
 
         protected abstract void OnInitialized(PlayerRunData playerRunData, T data);
-        public abstract void OnClosed();
+        
+        /// <summary>Clean and close room's resources.</summary>
+        public virtual void OnClosed()
+        {
+            // TODO: don't destroy, reuse
+            GameObject.Destroy(_roomUI.gameObject);
+            _roomUI = null;
+
+
+            // Clear resources.
+        }
     }
 }

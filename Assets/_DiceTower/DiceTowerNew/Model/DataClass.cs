@@ -108,7 +108,7 @@ namespace DiceTowerNew
     [Serializable]
     public class PairCompare
     {
-        // Maybe will be more secure to use the die index instead of the actual value
+        // Maybe will be more safe to use the die index instead of the actual value
         public int PlayerValue { get; set; } = int.MaxValue;
         public int PlayerDieIndex { get; set; } = int.MaxValue;
 
