@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,13 +18,18 @@ namespace DiceTowerNew
         [SerializeField] private RectTransform _levelNode_TEST;
         [SerializeField] private Sprite[] _Icons_Test;
         [SerializeField] private TowerMapFloorUI _rowPrefab_TEST;
-        [SerializeField] private ContentSizeFitter _contentSizeFilter;
+        [SerializeField] private ContentSizeFitter _contentSizeFitter;
 
         private List<TowerMapFloorUI> _floors;
 
         private void Awake()
         {
             _floors = new List<TowerMapFloorUI>();
+        }
+
+        private void OnEnable()
+        {
+            _contentSizeFitter.enabled = true;
         }
 
         private void DestroyNodes()
@@ -83,6 +89,8 @@ namespace DiceTowerNew
                     }
                 }
             }
+
+            _contentSizeFitter.enabled = false;
         }
 
         public void UpdateNodeLockState(TowerFloorData[] floorsData, int currentFloorIndex)
