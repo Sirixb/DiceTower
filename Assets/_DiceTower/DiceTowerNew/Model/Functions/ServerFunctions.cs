@@ -75,7 +75,8 @@ namespace DiceTowerNew
 
             for (int i = 0; i < floors.Length; i++)
             {
-                var roomsCount = random.Next(1, 3);
+                // fix, from 1 to 3
+                var roomsCount = random.Next(0, 3);
 
                 // remove the "+1"
                 var roomsTypes = new RoomType[roomsCount + 1];
@@ -138,6 +139,7 @@ namespace DiceTowerNew
                     {
                         enemyNumber.Add(EnemyRaceType.Goblin);
                     }
+
                     room = new CombatRoomData()
                     {
                         Enemies = enemyNumber

@@ -30,7 +30,6 @@ namespace DiceTowerNew
         private void OnRoomNodeClick(int rowIndex, int roomIndex)
         {
             OnLoadRoom?.Invoke(_roomsData[rowIndex].RoomTypes[roomIndex]);
-
             Debug.Log("Floor: " + rowIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[rowIndex].RoomTypes[roomIndex]);
         }
 
