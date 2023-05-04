@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.VisualScripting;
 
 namespace DiceTowerNew
 {
@@ -153,15 +154,16 @@ namespace DiceTowerNew
     //}
 
     // This is the base class of any type of enemy, even a boss
+    [Serializable]
     public abstract class EnemyBaseData : ICloneable
     {
         public bool IsCompanion { get; set; }
         public abstract EnemyRaceType Race { get; }
         public abstract Status Weaknesses { get; protected set; }
         //public EnemyFightingStyle FightingStyle { get; set; }
-        public int Power { get; set; } = 0;
-        public int Life { get; set; } = 1;
-        public int ConcealmentLevel { get; set; } = 1;
+        public virtual int Power { get; set; } = 0;
+        public virtual int Life { get; set; } = 1;
+        public virtual int ConcealmentLevel { get; set; } = 1;
 
         [JsonIgnore] public int EnemyIndex { get; set; } = -1;
         [JsonIgnore] public bool IsAlive { get; set; } = true;
@@ -214,12 +216,27 @@ namespace DiceTowerNew
     {
         public int MinThreshold { get; set; } = 2;
         public int MaxThreshold { get; set; } = 4;
+        public override int ConcealmentLevel { get; set; } = 4;
 
         [JsonIgnore] public int CurrentThreshold { get; set; } = 0;
 
         public override EnemyRaceType Race => EnemyRaceType.Goblin;
         public override Status Weaknesses { get; protected set; } = Status.Poison;
+
+
+        public static GoblinEnemyData operator+(GoblinEnemyData a, GoblinEnemyData b)
+        {
+            // TODO
+            return new GoblinEnemyData()
+            {
+                MinThreshold = a.MinThreshold + b.MinThreshold, 
+                MaxThreshold = a.MaxThreshold + b.MaxThreshold,
+                
+                
+            };
+        }
     }
+
 
     public enum EnemyRaceType
     {

@@ -33,7 +33,6 @@ namespace DiceTowerNew
             _pairing = new Stack<PairCompare>();
             _currentComparison = new PairCompare();
 
-
             _enemiesInRoom.Clear();
 
             // TODO: the positions should be determined by the layout of the level.
