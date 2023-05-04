@@ -40,7 +40,7 @@ namespace DiceTowerNew
     public class CombatRoomData : RoomBaseData
     {
         private List<EnemyRaceType> _enemiesRaceType;
-        public List<EnemyRaceType> Enemies => _enemiesRaceType;
+        public List<EnemyRaceType> Enemies { get; set; } //=> _enemiesRaceType;
 
         public CombatRoomData(List<EnemyRaceType> enemyData)
         {

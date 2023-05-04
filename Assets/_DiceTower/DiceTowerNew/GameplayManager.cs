@@ -67,7 +67,14 @@ namespace DiceTowerNew
 
             _currentRoom = _roomsContainer.GetRoom(res.Room.GetType());
 
-            _currentRoom.OnInitialized(_playerData.RunData, res.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
+            if(_currentRoom != null)
+            {
+                _currentRoom.OnInitialized(_playerData.RunData, res.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
+            }
+            else
+            {
+                Debug.Log("The room for this game doesn't exist");
+            }
         }
         
         private void OnRoomActivityFinished(RoomActivityResult result)

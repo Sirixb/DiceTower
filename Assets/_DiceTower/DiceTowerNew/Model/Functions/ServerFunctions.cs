@@ -71,13 +71,13 @@ namespace DiceTowerNew
             response.Floors[0] = new TowerFloorData()
             {
                 RoomTypes = new RoomType[] { RoomType.Combat },
-                IsFloorUnLocked = false
+                IsFloorUnLocked = true
             };
 
             response.Floors[1] = new TowerFloorData()
             {
                 RoomTypes = new RoomType[] { RoomType.Combat, RoomType.NPC, RoomType.Treasure },
-                IsFloorUnLocked = true
+                IsFloorUnLocked = false
             };
 
             response.Floors[2] = new TowerFloorData()
@@ -100,14 +100,21 @@ namespace DiceTowerNew
             switch (msg.RoomType)
             {
                 case RoomType.Combat:
+
+                    var randomRooms = UnityEngine.Random.Range(1, 5);
+                    var enemyNumber = new List<EnemyRaceType>();
+
+                    for (int i = 0; i < randomRooms; i++)
+                    {
+                        enemyNumber.Add(EnemyRaceType.Goblin);
+                    }
                     room = new CombatRoomData()
                     {
-                        Enemies =
-                        {
-                            EnemyRaceType.Goblin,
-                            EnemyRaceType.Goblin,
-                            EnemyRaceType.Goblin,
-                        }
+                        Enemies = enemyNumber
+                        //{
+                        //    EnemyRaceType.Goblin,
+                        //    EnemyRaceType.Goblin,
+                        //}
                     };
                     break;
                 case RoomType.Treasure:
