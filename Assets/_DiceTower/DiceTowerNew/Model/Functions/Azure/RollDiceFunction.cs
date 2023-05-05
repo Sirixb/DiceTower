@@ -1,11 +1,4 @@
-﻿using CBS.UI;
-using DiceTower;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-
-namespace DiceTowerNew
+﻿namespace DiceTowerNew
 {
     public class RollDiceFunction
     {
