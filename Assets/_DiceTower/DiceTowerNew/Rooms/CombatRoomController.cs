@@ -22,7 +22,7 @@ namespace DiceTowerNew
         {
             _netSender = clientSender;
             _camera = camera;
-            
+
             _enemiesInRoom = new List<EnemyBase>();
         }
 
@@ -32,6 +32,7 @@ namespace DiceTowerNew
 
             _pairing = new Stack<PairCompare>();
             _currentComparison = new PairCompare();
+
             _enemiesInRoom.Clear();
 
             // TODO: the positions should be determined by the layout of the level.
@@ -55,11 +56,14 @@ namespace DiceTowerNew
                 _enemiesInRoom.Add(enemy);
             }
 
+            _playerRunData.Coins -= _enemiesInRoom.Count;
+
             UpdateStats();
 
             // Dice UI
             RoomUI.DiceUI.Init(roomData.Enemies.Count, PoolManager, OnPlayerDieClick);
             RoomUI.DiceUI.OnRollDice = OnRollDice;
+
         }
 
         private void OnRollDice()
@@ -182,6 +186,7 @@ namespace DiceTowerNew
                 {
                     RoomUI.DiceUI.Restart(false);
 
+                    _playerRunData.Coins += _enemiesInRoom.Count * 2;
                     OnRoomActivityFinished.Invoke(new CombatRoomActivityResult()
                     {
                         IsPlayerWin = true,
@@ -238,6 +243,12 @@ namespace DiceTowerNew
         public override void OnClosed()
         {
             base.OnClosed();
+
+            // TODO: Don't destroy reuse
+            for (int i = 0; i < _enemiesInRoom.Count; i++)
+            {
+                GameObject.Destroy(_enemiesInRoom[i].gameObject);
+            }
 
             Debug.Log("Closing combat room");
         }

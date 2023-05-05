@@ -6,6 +6,7 @@ using System.Security.Cryptography;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
+using static PixelCrushers.AnimatorSaver;
 
 namespace DiceTowerNew
 {
@@ -39,17 +40,18 @@ namespace DiceTowerNew
             _clientSender = clientSender;
 
             _roomsContainer = new RoomsControllersContainer(_clientSender, _mainCamera);
-         
 
-            clientSender.ReqTower(0, S2C_ReqTower);
-        }
-        
-        private void OnLoadRoom(RoomType roomData)
-        {
             _playerData = new PlayerData()
             {
                 RunData = new PlayerRunData() { Coins = 12, Life = 10, Intuition = 0, Equipment = new PlayerEquipment() }
             };
+
+            _clientSender.ReqTower(S2C_ReqTower);
+        }
+        
+        private void OnLoadRoom(RoomType roomData)
+        {
+            _playerData.RunData.Life = 10;
 
             _clientSender.ReqGeneratedRoom(roomData, S2C_ReqGeneratedRoom);
         }
@@ -59,15 +61,24 @@ namespace DiceTowerNew
             var res = msg as S2C_ReqTower;
 
             _towerMapController.BuildTower(res);
+
         }
 
         private void S2C_ReqGeneratedRoom(S2C_ResponseBase msg)
         {
             var res = msg as S2C_ReqGeneratedRoom;
-
+            
             _currentRoom = _roomsContainer.GetRoom(res.Room.GetType());
 
-            _currentRoom.OnInitialized(_playerData.RunData, res.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
+            if(_currentRoom != null)
+            {
+                _towerMapController.HideMap();
+                _currentRoom.OnInitialized(_playerData.RunData, res.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
+            }
+            else
+            {
+                Debug.Log("The room for this game doesn't exist");
+            }
         }
         
         private void OnRoomActivityFinished(RoomActivityResult result)
@@ -78,18 +89,32 @@ namespace DiceTowerNew
             if (test_REMOVE.IsPlayerWin)
             {
                 Debug.Log("Player wins");
+                _clientSender.ReqTowerNextFloor((msg) => 
+                {
+                    var res = msg as S2C_ReqTowerNextFloor;
 
+                    if(res.Success == ErrorCode.Success)
+                    {
+                        _towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
+                    }
+                    else if (res.Success == ErrorCode.NoMoreFloorsToLoad)
+                    {
+                        _clientSender.ReqTower(S2C_ReqTower);
+                    }
+
+                    _currentRoom?.OnClosed();
+                    _towerMapController.ShowMap();
+                });
                 // Bet system.
                 // TODO: Give player the coins he won
             }
             else
             {
                 Debug.Log("Player loses");
+
+                _currentRoom?.OnClosed();
+                _towerMapController.ShowMap();
             }
-
-            _towerMapController.ShowMap();
-
-            _currentRoom.OnClosed();
         }
 
         public override void OnExit()

@@ -6,9 +6,9 @@ using System.Text;
 
 namespace DiceTowerNew
 {
-    public interface IRequestHandler 
+    public interface IRequestHandler
     {
-        void Send(C2S_MessageBase msg, S2cCallback onResult);    
+        void Send(C2S_MessageBase msg, S2cCallback onResult);
     }
 
     public delegate void S2cCallback(S2C_ResponseBase response);
@@ -33,21 +33,15 @@ namespace DiceTowerNew
             Send(req, onResult);
         }
 
-        public void ReqTower(int towerIndex, S2cCallback onResult)
+        public void ReqTower(S2cCallback onResult)
         {
-            var req = new C2S_ReqTower()
-            {
-                 TowerIndex = towerIndex,
-            };
+            var req = new C2S_ReqTower();
 
             Send(req, onResult);
         }
 
         // TODO: This is for the home menu
-        public void ReqTowersInfo(S2cCallback onResult)
-        {
-
-        }
+        public void ReqTowersInfo(S2cCallback onResult) { }
 
         public void ReqComparePairs(PairCompare[] comparisons, S2cCallback onResult)
         {
@@ -69,6 +63,13 @@ namespace DiceTowerNew
             Send(req, onResult);
         }
 
+        public void ReqTowerNextFloor(S2cCallback onResult)
+        {
+            var req = new C2S_ReqTowerNextFloor();
+
+            Send(req, onResult);
+        }
+
         private void Send(C2S_MessageBase msg, S2cCallback onResult)
         {
             _server.Send(msg, onResult);
@@ -86,6 +87,6 @@ namespace DiceTowerNew
             //});
         }
 
-        
+
     }
 }

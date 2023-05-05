@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -16,6 +17,7 @@ namespace DiceTowerNew
         [SerializeField] private RectTransform _levelNode_TEST;
         [SerializeField] private Sprite[] _Icons_Test;
         [SerializeField] private TowerMapFloorUI _rowPrefab_TEST;
+        [SerializeField] private ContentSizeFitter _contentSizeFitter;
 
         private List<TowerMapFloorUI> _floors;
 
@@ -24,9 +26,24 @@ namespace DiceTowerNew
             _floors = new List<TowerMapFloorUI>();
         }
 
+        private void OnEnable()
+        {
+            _contentSizeFitter.enabled = true;
+        }
+
+        private void DestroyNodes()
+        {
+            for (int i = 0; i < _floors.Count; i++)
+            {
+                Destroy(_floors[i].gameObject);
+            }
+
+            _floors.Clear();
+        }
+
         public void Init(TowerFloorData[] floorsData, Action<int, int> onRoomNodeClickCallback)
         {
-            _floors.Clear();
+            DestroyNodes();
 
             for (int i = 0; i < floorsData.Length; i++)
             {
@@ -71,16 +88,18 @@ namespace DiceTowerNew
                     }
                 }
             }
+
+            _contentSizeFitter.enabled = false;
         }
 
-        public void UpdateNodeLockState(TowerFloorData[] floorsData)
+        public void UpdateNodeLockState(TowerFloorData[] floorsData, int currentFloorIndex)
         {
             for (int i = 0; i < floorsData.Length; i++)
             {
                 for (int j = 0; j < floorsData[i].RoomTypes.Length; j++)
                 {
                     var node = _floors[i].GetNode(j);
-                    node.SetUnlockState(floorsData[i].IsFloorUnLocked);
+                    node.SetUnlockState(currentFloorIndex == i);
 
                 }
 

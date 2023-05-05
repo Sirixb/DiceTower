@@ -12,7 +12,6 @@ namespace DiceTowerNew
 
         // The current equipment the player is using.
         public PlayerEquipment Equipment { get; set; }
-        
     }
 
     [Serializable]
@@ -35,5 +34,11 @@ namespace DiceTowerNew
         // TODO 'RoomParameterInfo': contains the parameters to generate the room ex:
         //       -"combat room" with 5 enemies, with only rats, and goblins, around 'x' level .etc..
         //       -Bet amount
+    }
+
+    [Serializable]
+    public class C2S_ReqTowerNextFloor : C2S_MessageBase
+    {
+        public int UnlockFloorIndex { get; set; }
     }
 }

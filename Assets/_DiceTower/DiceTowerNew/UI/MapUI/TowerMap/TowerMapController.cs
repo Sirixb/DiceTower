@@ -19,21 +19,18 @@ namespace DiceTowerNew
             _roomsData = towerData.Floors;
             _mapUI.Init(_roomsData, OnRoomNodeClick);
 
-            UpdateRoomTowerNodes(towerData.Floors);
+            UpdateRoomTowerNodes(towerData.CurrentFloor);
         }
 
-        public void UpdateRoomTowerNodes(TowerFloorData[] floorsData)
+        public void UpdateRoomTowerNodes(int currentFloor)
         {
-            _mapUI.UpdateNodeLockState(floorsData);
+            _mapUI.UpdateNodeLockState(_roomsData, currentFloor);
         }
 
         private void OnRoomNodeClick(int rowIndex, int roomIndex)
         {
             OnLoadRoom?.Invoke(_roomsData[rowIndex].RoomTypes[roomIndex]);
-
-            Debug.Log("Floor: " + rowIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[rowIndex].RoomTypes[roomIndex].GetType().Name);
-
-            HideMap();
+            Debug.Log("Floor: " + rowIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[rowIndex].RoomTypes[roomIndex]);
         }
 
         public void HideMap()

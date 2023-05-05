@@ -1,8 +1,8 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace DiceTowerNew
 {
-    // this has to be in a dll
     public class ServerFunctions
     {
         public static S2C_ResponseBase SendRollDices(C2S_ReqDiceRoll msg)
@@ -57,38 +57,70 @@ namespace DiceTowerNew
             }
         }
 
+        // save this data in Playfab
+        private static int _currentFloor;
+        private static TowerFloorData[] _data;
+
         public static S2C_ResponseBase SendTowerLayout(C2S_ReqTower msg)
         {
             // TODO: the real behavior is: if the tower doesn't exist, generate one, if exist get that data from playfab and return it.
-            var towerIndex = msg.TowerIndex;
+            var response = new S2C_ReqTower();
 
-            var response = new S2C_ReqTower(3);
+            var random = new Random();
+
+            var floorsCount = random.Next(3, 7);
+            var floors = new TowerFloorData[floorsCount];
+
+            for (int i = 0; i < floors.Length; i++)
+            {
+                // fix, from 1 to 3
+                var roomsCount = random.Next(0, 3);
+
+                // remove the "+1"
+                var roomsTypes = new RoomType[roomsCount + 1];
+
+                for (int j = 0; j < roomsCount; j++)
+                {
+                    roomsTypes[j] = (RoomType)random.Next(0, 4);
+                }
+
+                // remove
+                roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
+
+                floors[i] = new TowerFloorData() { RoomTypes = roomsTypes };
+            }
 
             // Map Configuration
-            response.Floors[0] = new TowerFloorData()
-            {
-                RoomTypes = new RoomType[] { RoomType.Combat },
-                IsFloorUnLocked = false
-            };
+            _data = response.Floors = floors;
 
-            response.Floors[1] = new TowerFloorData()
-            {
-                RoomTypes = new RoomType[] { RoomType.Combat, RoomType.NPC, RoomType.Treasure },
-                IsFloorUnLocked = true
-            };
-
-            response.Floors[2] = new TowerFloorData()
-            {
-                RoomTypes = new RoomType[] { RoomType.Trap, RoomType.NPC },
-                IsFloorUnLocked = false
-            };
+            response.CurrentFloor = _currentFloor;
 
             response.Success = ErrorCode.Success;
 
             return response;
         }
 
-        public static S2C_ReqGeneratedRoom SendGeneratedRoom(C2S_ReqGeneratedRoom msg)
+        public static S2C_ResponseBase SendUpdateTower(C2S_ReqTowerNextFloor msg)
+        {
+            var res = new S2C_ReqTowerNextFloor();
+
+            if (_currentFloor + 1 < _data.Length)
+            {
+                _currentFloor++;
+                res.Success = ErrorCode.Success;
+            }
+            else
+            {
+                _currentFloor = 0;
+                res.Success = ErrorCode.NoMoreFloorsToLoad;
+            }
+
+            res.FloorIndex = _currentFloor;
+
+            return res;
+        }
+
+        public static S2C_ResponseBase SendGeneratedRoom(C2S_ReqGeneratedRoom msg)
         {
             var response = new S2C_ReqGeneratedRoom();
 
@@ -97,14 +129,22 @@ namespace DiceTowerNew
             switch (msg.RoomType)
             {
                 case RoomType.Combat:
+
+                    var randomRooms = UnityEngine.Random.Range(1, 5);
+                    var enemyNumber = new List<EnemyRaceType>();
+
+                    for (int i = 0; i < randomRooms; i++)
+                    {
+                        enemyNumber.Add(EnemyRaceType.Goblin);
+                    }
+
                     room = new CombatRoomData()
                     {
-                        Enemies =
-                        {
-                            EnemyRaceType.Goblin,
-                            EnemyRaceType.Goblin,
-                            EnemyRaceType.Goblin,
-                        }
+                        Enemies = enemyNumber
+                        //{
+                        //    EnemyRaceType.Goblin,
+                        //    EnemyRaceType.Goblin,
+                        //}
                     };
                     break;
                 case RoomType.Treasure:
@@ -119,8 +159,14 @@ namespace DiceTowerNew
 
                     };
                     break;
+                case RoomType.Trap:
+                    room = new TrapRoomData()
+                    {
+
+                    };
+                    break;
                 case RoomType.Boss:
-                    room = new NPCRoomData()
+                    room = new BossRoomData()
                     {
 
                     };
