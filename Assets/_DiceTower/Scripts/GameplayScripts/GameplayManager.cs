@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using DiceTower.Dices;
 using DiceTower.Minigames;
+using DiceTowerNew;
 using UnityEngine;
 using Random = System.Random;
 
@@ -18,7 +19,7 @@ namespace DiceTower
 
         [SerializeField] private MapManager mapManager;
         [SerializeField] private UIHandler uiHandler;
-        [SerializeField] private BetController betController;
+        [SerializeField] private BetUIControl betController;
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
         [SerializeField] private PlayerData playerData;

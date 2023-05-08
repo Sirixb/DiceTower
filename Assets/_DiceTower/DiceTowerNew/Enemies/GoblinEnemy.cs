@@ -1,5 +1,4 @@
-﻿using DiceTower;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -13,16 +12,19 @@ namespace DiceTowerNew
 
         protected override void Init(EnemyBaseData data, Action<EnemyBase> OnPairing)
         {
-            var dat = data as GoblinEnemyData;
+            SetThresholdValue();
+            _uiControl.OnPairingAction = () => OnPairing(this);
+        }
+
+        private void SetThresholdValue()
+        {
+            var dat = Data as GoblinEnemyData;
 
             dat.CurrentThreshold = UnityEngine.Random.Range(dat.MinThreshold, dat.MaxThreshold + 1);
 
             _uiControl.SetThresholdAmount(dat.CurrentThreshold);
-
-            _uiControl.OnPairingAction = () => OnPairing(this);
-
         }
-        
+
         public override void InteractionEnabled(bool enabled)
         {
             _uiControl.EnabledButton(enabled);
@@ -35,7 +37,8 @@ namespace DiceTowerNew
 
         public override void OnBetIncreased()
         {
-
+            var data = Data as GoblinEnemyData;
+            data.MinThreshold = -;
         }
     }
 }

@@ -21,9 +21,11 @@ namespace DiceTowerNew
 
         private PoolManager _poolManager;
         public PoolManager PoolManager => _poolManager;
-
+        private T _data;
+        protected T RoomData => _data;
         private Canvas _canvasRoom;
         private UI _roomUI;
+
         public UI RoomUI 
         {
             get 
@@ -45,7 +47,8 @@ namespace DiceTowerNew
 
             _canvasRoom = canvasRoom;
             _poolManager = poolManager;
-            OnInitialized(playerRunData, data as T);
+            _data = data as T;
+            OnInitialized(playerRunData, _data);
         }
 
         protected abstract void OnInitialized(PlayerRunData playerRunData, T data);

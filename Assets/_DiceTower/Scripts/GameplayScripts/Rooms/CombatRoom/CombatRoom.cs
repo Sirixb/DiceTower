@@ -1,4 +1,5 @@
 using DiceTower.Dices;
+using DiceTowerNew;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -33,8 +34,8 @@ namespace DiceTower
         }
 
         public override void InitDependencies(PoolManager poolManager, 
-            UIHandler uiHandler, 
-            BetController betController, 
+            UIHandler uiHandler,
+            BetUIControl betController, 
             IRequestHandler requestHandler, 
             AssetsManager assetManager, 
             DataBaseManager databaseManager)
@@ -90,7 +91,7 @@ namespace DiceTower
         protected override void SetBet()
         {
             _uiHandler.ShowView("Bet");
-            _betController.Config(_descriptionText: $"Double your bet?");
+            _betController.Show(descriptionText: $"Double your bet?");
             _betController.UnBindOnAcceptAction(AcceptBet);
             _betController.BindOnAcceptAction(AcceptBet);
         }

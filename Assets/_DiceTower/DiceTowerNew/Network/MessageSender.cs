@@ -43,7 +43,7 @@ namespace DiceTowerNew
         // TODO: This is for the home menu
         public void ReqTowersInfo(S2cCallback onResult) { }
 
-        public void ReqComparePairs(PairCompare[] comparisons, S2cCallback onResult)
+        public void ReqComparePairs(S2cCallback onResult, params PairCompare[] comparisons)
         {
             var req = new C2S_ReqPairsComparison()
             {
