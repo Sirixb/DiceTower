@@ -38,7 +38,7 @@ namespace DiceTowerNew
         public override void OnBetIncreased()
         {
             var data = Data as GoblinEnemyData;
-            data.MinThreshold = -;
+            //data.MinThreshold =  ;
         }
     }
 }

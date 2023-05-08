@@ -75,6 +75,12 @@ namespace DiceTowerNew
             OnRollDice?.Invoke();
         }
 
+        public void InteractableRollDiceButton(bool active) 
+        {
+            _rollDiceButton.interactable = active;
+
+        }
+
         public void Restart(bool interactableRollButton = true)
         {
             _rollDiceButton.interactable = interactableRollButton;

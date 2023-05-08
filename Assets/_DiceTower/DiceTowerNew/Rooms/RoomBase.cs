@@ -9,12 +9,12 @@ namespace DiceTowerNew
     public interface IRoomBase
     {
         void OnClosed();
-        public void OnInitialized(PlayerRunData playerRunData, RoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<RoomActivityResult> onRoomActivityFinish);
+        public void OnInitialized(PlayerRunData playerRunData, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<RoomActivityResult> onRoomActivityFinish);
         void Update();
     }
 
     public abstract class RoomBase { }
-    public abstract class RoomBase<T, UI> : RoomBase, IRoomBase where T : RoomBaseData where UI : RoomUIBase
+    public abstract class RoomBase<T, UI> : RoomBase, IRoomBase where T : IRoomBaseData where UI : RoomUIBase
     {
         /// <summary>Notifies to the Gameplay Manager, and all the others possible listeners, that the current room activity is finished.</summary>
         protected Action<RoomActivityResult> OnRoomActivityFinished { get; private set; }
@@ -41,13 +41,13 @@ namespace DiceTowerNew
 
         public virtual void Update() { }
 
-        void IRoomBase.OnInitialized(PlayerRunData playerRunData, RoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<RoomActivityResult> onRoomActivityFinish)
+        void IRoomBase.OnInitialized(PlayerRunData playerRunData, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<RoomActivityResult> onRoomActivityFinish)
         {
             OnRoomActivityFinished = onRoomActivityFinish;
 
             _canvasRoom = canvasRoom;
             _poolManager = poolManager;
-            _data = data as T;
+            _data = (T)data;
             OnInitialized(playerRunData, _data);
         }
 

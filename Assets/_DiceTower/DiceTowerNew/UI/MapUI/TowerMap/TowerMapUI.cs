@@ -44,7 +44,7 @@ namespace DiceTowerNew
         public void Init(TowerFloorData[] floorsData, Action<int, int> onRoomNodeClickCallback)
         {
             DestroyNodes();
-
+            gameObject.SetActive(true);
             for (int i = 0; i < floorsData.Length; i++)
             {
                 var row = Instantiate(_rowPrefab_TEST, _rowsParent).GetComponent<TowerMapFloorUI>();

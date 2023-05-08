@@ -5,35 +5,34 @@ using System.Linq;
 
 namespace DiceTowerNew
 {
-    [Serializable]
-    public abstract class RoomBaseData { }
+    public interface IRoomBaseData { }
 
     [Serializable]
-    public class NPCRoomData : RoomBaseData
+    public class NPCRoomData : IRoomBaseData
     {
         
     }
 
     [Serializable]
-    public class BossRoomData : RoomBaseData
+    public class BossRoomData : IRoomBaseData
     {
 
     }
 
     [Serializable]
-    public class TreasureRoomData : RoomBaseData
+    public class TreasureRoomData : IRoomBaseData
     {
 
     }
 
     [Serializable]
-    public class TrapRoomData : RoomBaseData
+    public class TrapRoomData : IRoomBaseData
     {
         
     }
 
     [Serializable]
-    public class CombatRoomData : RoomBaseData
+    public class CombatRoomData : IRoomBaseData
     {
         private List<EnemyRaceType> _enemiesRaceType;
         public List<EnemyRaceType> Enemies { get; set; } //=> _enemiesRaceType;

@@ -45,11 +45,13 @@ namespace DiceTowerNew
             // Dice UI
             RoomUI.DiceUI.Init(roomData.Enemies.Count, PoolManager, OnPlayerDieClick);
             RoomUI.DiceUI.OnRollDice = OnRollDice;
+            RoomUI.DiceUI.InteractableRollDiceButton(false);
+
 
             RoomUI.BetUIControl.UnBindOnAcceptAction(OnBetAccept);
             RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
-            //RoomUI.BetUIControl.Show("Double your bet?", "Enemies will get stronger");
 
+            RoomUI.BetUIControl.Show("Double your bet?", "Enemies will get stronger");
         }
 
         private void OnBetAccept(bool accepted)
@@ -63,6 +65,8 @@ namespace DiceTowerNew
                     _enemiesInRoom[i].OnBetIncreased();
                 }
             }
+            RoomUI.DiceUI.InteractableRollDiceButton(true);
+
         }
 
         private void InstanceEnemies()
