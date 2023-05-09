@@ -124,7 +124,7 @@ namespace DiceTowerNew
         {
             var response = new S2C_ReqGeneratedRoom();
 
-            var room = default(RoomBaseData);
+            var room = default(IRoomBaseData);
 
             switch (msg.RoomType)
             {

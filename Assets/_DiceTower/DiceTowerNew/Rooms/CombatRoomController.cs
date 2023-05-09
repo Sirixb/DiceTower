@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DiceTower;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -32,9 +33,44 @@ namespace DiceTowerNew
 
             _pairing = new Stack<PairCompare>();
             _currentComparison = new PairCompare();
-
+            
             _enemiesInRoom.Clear();
 
+            _playerRunData.Coins -= _enemiesInRoom.Count;
+
+            UpdateStats();
+
+            InstanceEnemies();
+
+            // Dice UI
+            RoomUI.DiceUI.Init(roomData.Enemies.Count, PoolManager, OnPlayerDieClick);
+            RoomUI.DiceUI.OnRollDice = OnRollDice;
+            RoomUI.DiceUI.InteractableRollDiceButton(false);
+
+
+            RoomUI.BetUIControl.UnBindOnAcceptAction(OnBetAccept);
+            RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
+
+            RoomUI.BetUIControl.Show("Double your bet?", "Enemies will get stronger");
+        }
+
+        private void OnBetAccept(bool accepted)
+        {
+            Debug.Log("Accept: " + accepted);
+
+            if (accepted)
+            {
+                for (int i = 0; i < _enemiesInRoom.Count; i++)
+                {
+                    _enemiesInRoom[i].OnBetIncreased();
+                }
+            }
+            RoomUI.DiceUI.InteractableRollDiceButton(true);
+
+        }
+
+        private void InstanceEnemies()
+        {
             // TODO: the positions should be determined by the layout of the level.
             var pos = new Vector3[]
             {
@@ -44,7 +80,7 @@ namespace DiceTowerNew
                 new Vector3(0, 100, 0),
             };
 
-            for (int i = 0; i < roomData.Enemies.Count; i++)
+            for (int i = 0; i < RoomData.Enemies.Count; i++)
             {
                 var enemy = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, "GoblinNew", pos[i], null);
 
@@ -55,14 +91,6 @@ namespace DiceTowerNew
 
                 _enemiesInRoom.Add(enemy);
             }
-
-            _playerRunData.Coins -= _enemiesInRoom.Count;
-
-            UpdateStats();
-
-            // Dice UI
-            RoomUI.DiceUI.Init(roomData.Enemies.Count, PoolManager, OnPlayerDieClick);
-            RoomUI.DiceUI.OnRollDice = OnRollDice;
 
         }
 
@@ -100,6 +128,22 @@ namespace DiceTowerNew
 
         private void CheckPairsComparison()
         {
+            //if (_currentComparison.IsValid)
+            //{
+            //    // When a comparison is finished move the stack.
+            //    Debug.Log("P: " + _currentComparison.PlayerValue + " vs, E:" + _currentComparison.EnemyValue);
+            //   // _pairing.Push(_currentComparison);
+
+            //    // Block Enemy Button
+            //    _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(false);
+            //    RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
+
+            //    _netSender.ReqComparePairs(S2C_ReqPairComparisonReceive, _currentComparison);
+
+            //    _currentComparison = new PairCompare();
+            //}
+
+           
             if (_currentComparison.IsValid)
             {
                 // When a comparison is finished move the stack.
@@ -115,7 +159,7 @@ namespace DiceTowerNew
 
             if (_pairing.Count == _enemiesInRoom.Count(x => x.isActiveAndEnabled))
             {
-                _netSender.ReqComparePairs(_pairing.ToArray(), S2C_ReqPairsComparisonReceive);
+                _netSender.ReqComparePairs(S2C_ReqPairsComparisonReceive, _pairing.ToArray());
 
                 _currentComparison = new PairCompare();
 
@@ -135,6 +179,47 @@ namespace DiceTowerNew
                 SetEnemiesInteraction(true);
             }
         }
+
+        //private void S2C_ReqPairComparisonReceive(S2C_ResponseBase msg)
+        //{
+        //    var res = msg as S2C_ReqPairsComparison;
+
+        //    if (res.Success == ErrorCode.Success)
+        //    {
+        //        for (int i = 0; i < res.Results.Length; i++)
+        //        {
+        //            var comparisonResult = res.Results[i];
+
+        //            var diff = comparisonResult.Difference;
+
+        //            var enemy = _enemiesInRoom[comparisonResult.EnemyIndex];
+
+        //            if (comparisonResult.IsWin)
+        //            {
+        //                enemy.gameObject.SetActive(false);
+        //                enemy.Data.IsAlive = false;
+
+        //                Debug.Log("Win: " + diff);
+        //            }
+        //            else
+        //            {
+        //                //--enemy.InteractionEnabled(true);
+
+        //                _playerRunData.Life = Mathf.Clamp(_playerRunData.Life - diff, 0, Consts.MaxPlayerLife);
+
+        //                UpdateStats();
+
+        //                Debug.Log("Loss: " + diff);
+        //            }
+        //        }
+
+        //        CheckRoomActivityStatus();
+        //    }
+        //    else
+        //    {
+        //        Debug.LogError("Pair comparison error");
+        //    }
+        //}
 
         private void S2C_ReqPairsComparisonReceive(S2C_ResponseBase msg)
         {
@@ -187,11 +272,13 @@ namespace DiceTowerNew
                     RoomUI.DiceUI.Restart(false);
 
                     _playerRunData.Coins += _enemiesInRoom.Count * 2;
-                    OnRoomActivityFinished.Invoke(new CombatRoomActivityResult()
+
+                    OnRoomActivityFinished.Invoke(new CombatRoomResultInfo()
                     {
                         IsPlayerWin = true,
                         TotalCoins = _playerRunData.Coins,
-                        TotalLife = _playerRunData.Life
+                        TotalLife = _playerRunData.Life,
+                        LostCoins = 0
                     });
 
                     Debug.Log("Room is clear, player wins!");
@@ -210,11 +297,12 @@ namespace DiceTowerNew
                 SetEnemiesInteraction(false);
                 RoomUI.DiceUI.Restart(false);
 
-                OnRoomActivityFinished.Invoke(new CombatRoomActivityResult()
+                OnRoomActivityFinished.Invoke(new CombatRoomResultInfo()
                 {
                     IsPlayerWin = false,
                     TotalCoins = _playerRunData.Coins,
-                    TotalLife = _playerRunData.Life
+                    TotalLife = _playerRunData.Life,
+                    LostCoins = _enemiesInRoom.Count // change this to accomodate to the bet system.
                 });
             }
         }
@@ -231,13 +319,6 @@ namespace DiceTowerNew
             {
                 _enemiesInRoom[i].InteractionEnabled(enabled);
             }
-        }
-
-        public int CalculatePlayerBet()
-        {
-            // Depends on number and types of enemies that are in the room
-
-            return 0;
         }
 
         public override void OnClosed()

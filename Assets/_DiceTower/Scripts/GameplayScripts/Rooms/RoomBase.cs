@@ -1,3 +1,4 @@
+using DiceTowerNew;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -12,7 +13,7 @@ namespace DiceTower
         protected int _floorIndex;
         protected PoolManager _poolManager;
         protected UIHandler _uiHandler;
-        protected BetController _betController;
+        protected BetUIControl _betController;
         protected IRequestHandler _requestHandler;
         protected CharacterController _characterController;
         public event Action<int, int> OnVictory;
@@ -36,7 +37,7 @@ namespace DiceTower
 
         public virtual void InitDependencies(PoolManager poolManager, 
             UIHandler uiHandler, 
-            BetController betController, 
+            BetUIControl betController, 
             IRequestHandler requestHandler, 
             AssetsManager assetManager,
             DataBaseManager databaseManager)
@@ -69,8 +70,8 @@ namespace DiceTower
             if (_roomData.betCost <= 0) return;
 
             _uiHandler.ShowView("Bet");
-            _betController.Config(
-                _descriptionText: $"Bet {_roomData.betCost} coin{(_roomData.betCost > 1 ? "s" : "")} to continue");
+            _betController.Show(
+                descriptionText: $"Bet {_roomData.betCost} coin{(_roomData.betCost > 1 ? "s" : "")} to continue");
             _betController.BindOnAcceptAction(AcceptBet);
         }
 

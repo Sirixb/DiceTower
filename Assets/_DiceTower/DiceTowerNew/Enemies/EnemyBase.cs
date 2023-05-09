@@ -29,7 +29,7 @@ namespace DiceTowerNew
         public EnemyRaceType Type { get; protected set; }
 
         public virtual void OnGameStarted() { }
-        public virtual void OnBetIncreased() { }
+        public abstract void OnBetIncreased();
 
         void IEnemyBase.Init(EnemyBaseData data, Action<EnemyBase> OnPairing, Camera camera)
         {

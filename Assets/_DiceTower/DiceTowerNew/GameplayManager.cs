@@ -1,12 +1,9 @@
-﻿using DiceTower;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
-using static PixelCrushers.AnimatorSaver;
 
 namespace DiceTowerNew
 {
@@ -18,12 +15,11 @@ namespace DiceTowerNew
         private PoolManager _poolManager;
         private GameAssetsManager _assetDatabase;
 
-        [SerializeField] private Camera _mainCamera;
-
         [SerializeField] private TowerMapController _towerMapController;
+        [SerializeField] private Camera _mainCamera;
+        [SerializeField] private Canvas _canvasRoom;
 
         private RoomsControllersContainer _roomsContainer;
-        [SerializeField] private Canvas _canvasRoom;
         private ClientMsgSender _clientSender;
 
         private void Awake()
@@ -81,19 +77,25 @@ namespace DiceTowerNew
             }
         }
         
-        private void OnRoomActivityFinished(RoomActivityResult result)
+        private void OnRoomActivityFinished(RoomResultInfo result)
         {
             // TODO: Remove all this, this should has a tunelling to decide what to do depending the result type.
-            var test_REMOVE = result as CombatRoomActivityResult;
+
+            _currentRoom.UI.ResultControl.ShowResult(result, () => OnContinue(result));
+        }
+
+        private void OnContinue(RoomResultInfo result)
+        {
+            var test_REMOVE = result as CombatRoomResultInfo;
 
             if (test_REMOVE.IsPlayerWin)
             {
                 Debug.Log("Player wins");
-                _clientSender.ReqTowerNextFloor((msg) => 
+                _clientSender.ReqTowerNextFloor((msg) =>
                 {
                     var res = msg as S2C_ReqTowerNextFloor;
 
-                    if(res.Success == ErrorCode.Success)
+                    if (res.Success == ErrorCode.Success)
                     {
                         _towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
                     }
