@@ -3,7 +3,7 @@ using System;
 using TMPro;
 using UnityEngine;
 
-namespace DiceTower
+namespace DiceTowerNew
 {
     public class BetUI : MonoBehaviour
     {
@@ -11,23 +11,36 @@ namespace DiceTower
         [SerializeField] private UIButton acceptButton, rejectButton;
         public event Action<bool> OnDetermineBet;
 
-        private void Awake() {
+        private void Awake()
+        {
             acceptButton.onClickEvent.AddListener(Accept);
-            rejectButton.onClickEvent.AddListener(Reject); 
+            rejectButton.onClickEvent.AddListener(Reject);
         }
 
         public void IsOnlyAccepting(bool onlyAccepting) => rejectButton.gameObject.SetActive(!onlyAccepting);
 
-        public void SetTitleText(string _title) {
+        public void SetTitleText(string _title)
+        {
             titleText.gameObject.SetActive(!string.IsNullOrEmpty(_title));
             titleText.text = _title ?? default;
         }
-        public void SetDescriptionText(string _description) {
+
+        public void SetDescriptionText(string _description)
+        {
             descriptionText.gameObject.SetActive(!string.IsNullOrEmpty(_description));
             descriptionText.text = _description ?? default;
         }
 
-        private void Accept() => OnDetermineBet?.Invoke(true);
-        public void Reject() => OnDetermineBet?.Invoke(false);
+        private void Accept()
+        {
+            gameObject.SetActive(false);
+            OnDetermineBet?.Invoke(true);
+        }
+
+        public void Reject()
+        {
+            gameObject.SetActive(false);
+            OnDetermineBet?.Invoke(false);
+        }
     }
 }

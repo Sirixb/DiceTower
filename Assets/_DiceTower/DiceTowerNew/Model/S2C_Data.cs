@@ -65,7 +65,7 @@ namespace DiceTowerNew
     [Serializable]
     public class S2C_ReqGeneratedRoom : S2C_ResponseBase
     {
-        public RoomBaseData Room { get; set; }
+        public IRoomBaseData Room { get; set; }
     }
 
     [Serializable]

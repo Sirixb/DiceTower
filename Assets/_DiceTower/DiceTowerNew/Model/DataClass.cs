@@ -5,35 +5,34 @@ using System.Linq;
 
 namespace DiceTowerNew
 {
-    [Serializable]
-    public abstract class RoomBaseData { }
+    public interface IRoomBaseData { }
 
     [Serializable]
-    public class NPCRoomData : RoomBaseData
+    public class NPCRoomData : IRoomBaseData
     {
         
     }
 
     [Serializable]
-    public class BossRoomData : RoomBaseData
+    public class BossRoomData : IRoomBaseData
     {
 
     }
 
     [Serializable]
-    public class TreasureRoomData : RoomBaseData
+    public class TreasureRoomData : IRoomBaseData
     {
 
     }
 
     [Serializable]
-    public class TrapRoomData : RoomBaseData
+    public class TrapRoomData : IRoomBaseData
     {
         
     }
 
     [Serializable]
-    public class CombatRoomData : RoomBaseData
+    public class CombatRoomData : IRoomBaseData
     {
         private List<EnemyRaceType> _enemiesRaceType;
         public List<EnemyRaceType> Enemies { get; set; } //=> _enemiesRaceType;
@@ -50,24 +49,25 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class RoomActivityResult // this contains valuable info about the outcome of the room (winning/losing, etc.. :)
+    public class RoomResultInfo // this contains valuable info about the outcome of the room (winning/losing, etc.. :)
     {
-
+        
     }
 
-    public class TreasureRoomActivityResult : RoomActivityResult
+    public class TreasureRoomActivityResult : RoomResultInfo
     {
         public EquipmentType EquipmentWon { get; set; }
     }
 
-    public class CombatRoomActivityResult : RoomActivityResult
+    public class CombatRoomResultInfo : RoomResultInfo
     {
         public bool IsPlayerWin { get; set; }
         public int TotalCoins { get; set; }
+        public int LostCoins { get; set; }
         public int TotalLife { get; set; }
     }
 
-    public class BossRoomActivityResult : CombatRoomActivityResult
+    public class BossRoomActivityResult : CombatRoomResultInfo
     {
 
     }
