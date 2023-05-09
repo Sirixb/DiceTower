@@ -8,15 +8,16 @@ namespace DiceTowerNew
 {
     public interface IRoomBase
     {
+        RoomUIBase UI { get; }
         void OnClosed();
-        public void OnInitialized(PlayerRunData playerRunData, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<RoomActivityResult> onRoomActivityFinish);
+        public void OnInitialized(PlayerRunData playerRunData, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<RoomResultInfo> onRoomActivityFinish);
         void Update();
     }
 
     public abstract class RoomBase<T, UI> : IRoomBase where T : IRoomBaseData where UI : RoomUIBase
     {
         /// <summary>Notifies to the Gameplay Manager, and all the others possible listeners, that the current room activity is finished.</summary>
-        protected Action<RoomActivityResult> OnRoomActivityFinished { get; private set; }
+        protected Action<RoomResultInfo> OnRoomActivityFinished { get; private set; }
 
         private PoolManager _poolManager;
         public PoolManager PoolManager => _poolManager;
@@ -24,6 +25,7 @@ namespace DiceTowerNew
         protected T RoomData => _data;
         private Canvas _canvasRoom;
         private UI _roomUI;
+        RoomUIBase IRoomBase.UI => _roomUI;
 
         public UI RoomUI 
         {
@@ -38,15 +40,18 @@ namespace DiceTowerNew
             }
         }
 
+
         public virtual void Update() { }
 
-        void IRoomBase.OnInitialized(PlayerRunData playerRunData, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<RoomActivityResult> onRoomActivityFinish)
+        void IRoomBase.OnInitialized(PlayerRunData playerRunData, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<RoomResultInfo> onRoomActivityFinish)
         {
             OnRoomActivityFinished = onRoomActivityFinish;
 
             _canvasRoom = canvasRoom;
             _poolManager = poolManager;
             _data = (T)data;
+            RoomUI.OnInitialize();
+
             OnInitialized(playerRunData, _data);
         }
 

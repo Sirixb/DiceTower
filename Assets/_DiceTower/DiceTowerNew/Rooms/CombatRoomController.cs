@@ -272,11 +272,13 @@ namespace DiceTowerNew
                     RoomUI.DiceUI.Restart(false);
 
                     _playerRunData.Coins += _enemiesInRoom.Count * 2;
-                    OnRoomActivityFinished.Invoke(new CombatRoomActivityResult()
+
+                    OnRoomActivityFinished.Invoke(new CombatRoomResultInfo()
                     {
                         IsPlayerWin = true,
                         TotalCoins = _playerRunData.Coins,
-                        TotalLife = _playerRunData.Life
+                        TotalLife = _playerRunData.Life,
+                        LostCoins = 0
                     });
 
                     Debug.Log("Room is clear, player wins!");
@@ -295,11 +297,12 @@ namespace DiceTowerNew
                 SetEnemiesInteraction(false);
                 RoomUI.DiceUI.Restart(false);
 
-                OnRoomActivityFinished.Invoke(new CombatRoomActivityResult()
+                OnRoomActivityFinished.Invoke(new CombatRoomResultInfo()
                 {
                     IsPlayerWin = false,
                     TotalCoins = _playerRunData.Coins,
-                    TotalLife = _playerRunData.Life
+                    TotalLife = _playerRunData.Life,
+                    LostCoins = _enemiesInRoom.Count // change this to accomodate to the bet system.
                 });
             }
         }
