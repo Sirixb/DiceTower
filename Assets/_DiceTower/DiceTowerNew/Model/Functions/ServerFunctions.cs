@@ -100,7 +100,7 @@ namespace DiceTowerNew
             return response;
         }
 
-        public static S2C_ResponseBase SendUpdateTower(C2S_ReqTowerNextFloor msg)
+        public static S2C_ResponseBase SendRoomCompleteSuccess(C2S_ReqTowerNextFloor msg)
         {
             var res = new S2C_ReqTowerNextFloor();
 
@@ -118,6 +118,13 @@ namespace DiceTowerNew
             res.FloorIndex = _currentFloor;
 
             return res;
+        }
+
+        public static S2C_ResponseBase SendRunLost(C2S_ReqRunLost msg)
+        {
+            _currentFloor = 0;
+
+            return new S2C_ResponseBase() { Success = ErrorCode.Success };
         }
 
         public static S2C_ResponseBase SendGeneratedRoom(C2S_ReqGeneratedRoom msg)

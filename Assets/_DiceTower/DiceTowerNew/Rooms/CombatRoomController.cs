@@ -33,7 +33,7 @@ namespace DiceTowerNew
 
             _pairing = new Stack<PairCompare>();
             _currentComparison = new PairCompare();
-            
+
             _enemiesInRoom.Clear();
 
             _playerRunData.Coins -= _enemiesInRoom.Count;
@@ -143,7 +143,7 @@ namespace DiceTowerNew
             //    _currentComparison = new PairCompare();
             //}
 
-           
+
             if (_currentComparison.IsValid)
             {
                 // When a comparison is finished move the stack.

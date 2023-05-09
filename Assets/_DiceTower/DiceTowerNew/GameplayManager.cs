@@ -21,6 +21,7 @@ namespace DiceTowerNew
 
         private RoomsControllersContainer _roomsContainer;
         private ClientMsgSender _clientSender;
+        private ScreenManager _screenManager;
 
         private void Awake()
         {
@@ -31,9 +32,10 @@ namespace DiceTowerNew
             _towerMapController.OnLoadRoom = OnLoadRoom;
         }
 
-        public override void OnInit(ClientMsgSender clientSender)
+        public override void OnInit(ClientMsgSender clientSender, ScreenManager screen)
         {
             _clientSender = clientSender;
+            _screenManager = screen;
 
             _roomsContainer = new RoomsControllersContainer(_clientSender, _mainCamera);
 
@@ -86,9 +88,7 @@ namespace DiceTowerNew
 
         private void OnContinue(RoomResultInfo result)
         {
-            var test_REMOVE = result as CombatRoomResultInfo;
-
-            if (test_REMOVE.IsPlayerWin)
+            if (result.IsPlayerWin)
             {
                 Debug.Log("Player wins");
                 _clientSender.ReqTowerNextFloor((msg) =>
@@ -112,10 +112,14 @@ namespace DiceTowerNew
             }
             else
             {
-                Debug.Log("Player loses");
+                _clientSender.ReqRunLost((msg) =>
+                {
+                    Debug.Log("Player loses");
 
-                _currentRoom?.OnClosed();
-                _towerMapController.ShowMap();
+                    _currentRoom?.OnClosed();
+                    _screenManager.GoTo(ScreenCategory.Home);
+                    //--_towerMapController.ShowMap();
+                });
             }
         }
 

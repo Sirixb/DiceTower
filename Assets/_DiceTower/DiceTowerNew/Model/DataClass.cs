@@ -51,7 +51,7 @@ namespace DiceTowerNew
     [Serializable]
     public class RoomResultInfo // this contains valuable info about the outcome of the room (winning/losing, etc.. :)
     {
-        
+        public bool IsPlayerWin { get; set; }
     }
 
     public class TreasureRoomActivityResult : RoomResultInfo
@@ -61,7 +61,6 @@ namespace DiceTowerNew
 
     public class CombatRoomResultInfo : RoomResultInfo
     {
-        public bool IsPlayerWin { get; set; }
         public int TotalCoins { get; set; }
         public int LostCoins { get; set; }
         public int TotalLife { get; set; }

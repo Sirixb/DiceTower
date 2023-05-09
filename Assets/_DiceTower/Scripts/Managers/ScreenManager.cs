@@ -1,11 +1,10 @@
-﻿using PixelCrushers.DialogueSystem;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
 
-namespace DiceTower
+namespace DiceTowerNew
 {
     public enum ScreenCategory
     {
@@ -24,18 +23,20 @@ namespace DiceTower
         [Serializable]
         private class ScreenInfo 
         {
-            public GameObject Obj;
+            public GameSystemBase Obj;
             public ScreenCategory Screen;
         }
 
         [SerializeField] private int _startFromIndex;
 
-        [SerializeField] private GameObject _currentScreen;
+        [SerializeField] private GameSystemBase _currentScreen;
         [SerializeField] private List<ScreenInfo> _screenList;
 
-        private void Awake()
+        private ClientMsgSender _sender;
+
+        public void Init(ClientMsgSender sender)
         {
-            GoTo(_screenList[_startFromIndex].Screen);
+            _sender = sender;
         }
 
         public void GoTo(ScreenCategory screen)
@@ -46,8 +47,8 @@ namespace DiceTower
             {
                 var target = _screenList.First(x => x.Screen == screen);
 
-                target.Obj.SetActive(true);
-
+                target.Obj.gameObject.SetActive(true);
+                target.Obj.OnInit(_sender, this);
                 _currentScreen = target.Obj;
             }
             else 
@@ -60,7 +61,8 @@ namespace DiceTower
         {
             if (_currentScreen)
             {
-                _currentScreen.SetActive(false);
+                _currentScreen.OnExit();
+                _currentScreen.gameObject.SetActive(false);
             }
         }
 

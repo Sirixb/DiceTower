@@ -6,14 +6,19 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class GameMaster : MonoBehaviour
+    public class Master : MonoBehaviour
     {
-        private GameAssetsManager _assetDatabase;
         [SerializeField] private GameplayManager _gameplayManager;
+        [SerializeField] private HomeController _homeControl;
+
+        [SerializeField] private ScreenManager _screen;
 
         private List<GameSystemBase> _gameSystems;
 
         private ClientMsgSender _clientSender;
+
+        private GameAssetsManager _assetDatabase;
+        [SerializeField] private ScreenCategory _startScreen;
 
         private void Awake()
         {
@@ -21,19 +26,24 @@ namespace DiceTowerNew
             //DontDestroyOnLoad(this);
 
             _clientSender = new ClientMsgSender(new LocalRequestHandler());
+            _screen.Init(_clientSender);
 
+            // maybe remove this
             _assetDatabase = new GameAssetsManager();
 
             _gameSystems = new List<GameSystemBase>()
             {
                 _gameplayManager,
             };
-
         }
 
         private void Start()
         {
-            _gameplayManager.OnInit(_clientSender);
+            _screen.GoTo(_startScreen);
+        }
+
+        public void InitGameplay()
+        {
         }
 
         private void Update()

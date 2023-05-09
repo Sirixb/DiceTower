@@ -21,11 +21,6 @@ namespace DiceTowerNew
 
         private List<TowerMapFloorUI> _floors;
 
-        private void Awake()
-        {
-            _floors = new List<TowerMapFloorUI>();
-        }
-
         private void OnEnable()
         {
             _contentSizeFitter.enabled = true;
@@ -43,7 +38,13 @@ namespace DiceTowerNew
 
         public void Init(TowerFloorData[] floorsData, Action<int, int> onRoomNodeClickCallback)
         {
+            if (_floors == null)
+            {
+                _floors = new List<TowerMapFloorUI>();
+            }
+
             DestroyNodes();
+
             gameObject.SetActive(true);
             for (int i = 0; i < floorsData.Length; i++)
             {
@@ -89,7 +90,7 @@ namespace DiceTowerNew
                 }
             }
 
-            _contentSizeFitter.enabled = false;
+            //--_contentSizeFitter.enabled = false;
         }
 
         public void UpdateNodeLockState(TowerFloorData[] floorsData, int currentFloorIndex)
