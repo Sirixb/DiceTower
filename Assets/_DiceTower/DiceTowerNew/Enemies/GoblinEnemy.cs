@@ -12,8 +12,10 @@ namespace DiceTowerNew
 
         protected override void Init(EnemyBaseData data, Action<EnemyBase> OnPairing)
         {
-            SetThresholdValue();
             _uiControl.OnPairingAction = () => OnPairing(this);
+
+            SetThresholdValue();
+            UpdateUI();
         }
 
         private void SetThresholdValue()
@@ -22,9 +24,15 @@ namespace DiceTowerNew
 
             dat.CurrentThreshold = UnityEngine.Random.Range(dat.MinThreshold, dat.MaxThreshold + 1);
 
-            _uiControl.SetThresholdAmount(dat.CurrentThreshold);
         }
 
+
+        private void UpdateUI()
+        {
+            var dat = Data as GoblinEnemyData;
+
+            _uiControl.SetThresholdAmount(dat.CurrentThreshold);
+        }
         public override void InteractionEnabled(bool enabled)
         {
             _uiControl.EnabledButton(enabled);
@@ -38,6 +46,9 @@ namespace DiceTowerNew
         public override void OnBetIncreased()
         {
             var data = Data as GoblinEnemyData;
+            data.CurrentThreshold += 2; // doc says it will increment by two, however this value should not be set here directly.
+
+            UpdateUI();
             //data.MinThreshold =  ;
         }
     }

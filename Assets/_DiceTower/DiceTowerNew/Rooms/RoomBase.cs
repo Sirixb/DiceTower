@@ -13,8 +13,7 @@ namespace DiceTowerNew
         void Update();
     }
 
-    public abstract class RoomBase { }
-    public abstract class RoomBase<T, UI> : RoomBase, IRoomBase where T : IRoomBaseData where UI : RoomUIBase
+    public abstract class RoomBase<T, UI> : IRoomBase where T : IRoomBaseData where UI : RoomUIBase
     {
         /// <summary>Notifies to the Gameplay Manager, and all the others possible listeners, that the current room activity is finished.</summary>
         protected Action<RoomActivityResult> OnRoomActivityFinished { get; private set; }

@@ -11,6 +11,8 @@ namespace DiceTowerNew
         [SerializeField] private PlayerStatsUI _statsUI;
         [SerializeField] private PlayerDiceUIControl _diceUI;
         [SerializeField] private BetUIControl _betController;
+        [SerializeField] private CombatResultUIControl _combatResult;
+
 
         public PlayerStatsUI StatsUI => _statsUI;
         public PlayerDiceUIControl DiceUI => _diceUI;

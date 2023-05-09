@@ -51,8 +51,9 @@ namespace DiceTowerNew
     [Serializable]
     public class RoomActivityResult // this contains valuable info about the outcome of the room (winning/losing, etc.. :)
     {
-
+        
     }
+
 
     public class TreasureRoomActivityResult : RoomActivityResult
     {
