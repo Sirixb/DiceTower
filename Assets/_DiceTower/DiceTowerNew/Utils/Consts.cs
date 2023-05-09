@@ -6,28 +6,32 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    /// <summary>Contains all the constants used in Dice Tower.</summary>
-    public static class Consts
-    {
-        public const int MaxPlayerLife = 20;
+	/// <summary>Contains all the constants used in Dice Tower.</summary>
+	public static class Consts
+	{
+		public const int MaxPlayerLife = 20;
 
-        public static class IDs
-        {
-            public const string GameName = "Dice Tower";
+		public static class IDs
+		{
+			public const string GameName = "Dice Tower";
 
-            public static string GetUIObjectID<T>() where T : RoomUIBase
-            {
-                if (typeof(T) == typeof(CombatRoomUI))
+			public static string GetUIObjectID<T>() where T : RoomUIBase
+			{
+				if (typeof(T) == typeof(CombatRoomUI))
+				{
+					return "CombatRoomUIPrefab";
+				}
+				if (typeof(T) == typeof(TreasureRoomUI))
                 {
-                    return "CombatRoomUIPrefab";
+                    return "TreasureRoomUI";
                 }
 
-                Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
+				Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
 
-                return null;
-            }
-        }
+				return null;
+			}
+		}
 
-        
-    }
+		
+	}
 }
