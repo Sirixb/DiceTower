@@ -1,6 +1,6 @@
 ﻿using CBS.Core;
+using CBS.Models;
 using CBS.Scriptable;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -17,21 +17,23 @@ namespace CBS.UI
 
         private void Awake()
         {
-            CBSInventory = CBSModule.Get<CBSInventory>();
+            CBSInventory = CBSModule.Get<CBSInventoryModule>();
             Prefabs = CBSScriptable.Get<InventoryPrefabs>();
         }
 
         private void OnEnable()
         {
             ItemsScroller.OnSpawn += OnItemSpawn;
-            CBSInventory.OnItemEquiped += OnItemEquiped;
+            CBSInventory.OnItemEquiped += OnItemEquipmentChange;
+            CBSInventory.OnItemUnEquiped += OnItemEquipmentChange;
             DisplayEquipments();
         }
 
         private void OnDisable()
         {
             ItemsScroller.OnSpawn -= OnItemSpawn;
-            CBSInventory.OnItemEquiped -= OnItemEquiped;
+            CBSInventory.OnItemEquiped -= OnItemEquipmentChange;
+            CBSInventory.OnItemUnEquiped -= OnItemEquipmentChange;
         }
 
         private void DisplayEquipments()
@@ -39,7 +41,7 @@ namespace CBS.UI
             CBSInventory.GetInventory(OnGetInvertory);
         }
 
-        private void OnGetInvertory(GetInventoryResult result)
+        private void OnGetInvertory(CBSGetInventoryResult result)
         {
             if (result.IsSuccess)
             {
@@ -60,12 +62,20 @@ namespace CBS.UI
         {
             var item = CurrentItems[index];
             var uiComponent = uiItem.GetComponent<InventorySlot>();
-            uiComponent.Init(item);
+            uiComponent.Init(item, OnItemClicked);
         }
 
-        private void OnItemEquiped(EquipInventoryItemResult result)
+        private void OnItemEquipmentChange(CBSInventoryItem item)
         {
             DisplayEquipments();
+        }
+
+        private void OnItemClicked(CBSInventoryItem item)
+        {
+            var uiPrefab = Prefabs.ItemInfo;
+            var uiObject = UIView.ShowWindow(uiPrefab);
+            var itemInfo = uiObject.GetComponent<InventoryItemInfo>();
+            itemInfo.Draw(item);
         }
     }
 }

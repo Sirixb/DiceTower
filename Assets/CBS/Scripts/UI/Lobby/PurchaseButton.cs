@@ -1,7 +1,7 @@
-﻿using CBS.Scriptable;
+﻿using CBS.Models;
+using CBS.Scriptable;
+using CBS.Utils;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -13,21 +13,21 @@ namespace CBS.UI
         [SerializeField]
         private Image CurrencyIcon;
         [SerializeField]
-        private Text CurrencyValue;
+        protected Text CurrencyValue;
 
         private Action<string, int> OnPress { get; set; }
 
         private string Code { get; set; }
         private int Value { get; set; }
 
-        private Button Button { get; set; }
+        protected Button Button { get; set; }
         private CurrencyIcons CurrencyIcons { get; set; }
+
+        private bool IsInited { get; set; }
 
         private void Awake()
         {
-            Button = gameObject.GetComponent<Button>();
-            Button.onClick.AddListener(OnClick);
-            CurrencyIcons = CBSScriptable.Get<CurrencyIcons>();
+            Init();
         }
 
         private void OnDestroy()
@@ -35,7 +35,17 @@ namespace CBS.UI
             Button.onClick.RemoveAllListeners();
         }
 
-        public void Display(string code, int value, Action<string, int> onPress)
+        public void Init()
+        {
+            if (IsInited)
+                return;
+            Button = gameObject.GetComponent<Button>();
+            Button.onClick.AddListener(OnClick);
+            CurrencyIcons = CBSScriptable.Get<CurrencyIcons>();
+            IsInited = true;
+        }
+
+        public virtual void Display(string code, int value, Action<string, int> onPress)
         {
             Code = code;
             Value = value;
@@ -43,7 +53,17 @@ namespace CBS.UI
             // display icon
             CurrencyIcon.sprite = CurrencyIcons.GetSprite(code);
             // display value
-            CurrencyValue.text = Value.ToString();
+            CurrencyValue.text = PlayfabUtils.CurrencyValueToString(Code, Value);
+        }
+
+        public virtual void Display(CBSPrice price, Action<string, int> onPress)
+        {
+            Display(price.CurrencyID, price.CurrencyValue, onPress);
+        }
+
+        public void SetActivity(bool activity)
+        {
+            Button.interactable = activity;
         }
 
         private void OnClick()

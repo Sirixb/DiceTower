@@ -1,14 +1,11 @@
 ﻿using CBS.Core;
-using CBS.Scriptable;
-using CBS.Utils;
-using System.Collections;
-using System.Collections.Generic;
+using CBS.Models;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace CBS.UI
 {
-    public class BaseTaskUI : MonoBehaviour, IScrollableItem<CBSTask>
+    public class BaseTaskUI<T> : MonoBehaviour, IScrollableItem<T> where T : CBSTask
     {
         [SerializeField]
         private Text Title;
@@ -22,20 +19,23 @@ namespace CBS.UI
         private Image IconImage;
         [SerializeField]
         private Slider StepsSlider;
+        [SerializeField]
+        private Text LevelTitle;
 
         [SerializeField]
-        private GameObject IconLock;
+        protected GameObject IconLock;
         [SerializeField]
-        private GameObject CompleteBtn;
+        protected GameObject CompleteBtn;
         [SerializeField]
-        private GameObject LockBtn;
+        protected GameObject LockBtn;
         [SerializeField]
-        private GameObject AddPointBt;
+        protected GameObject AddPointBt;
         [SerializeField]
-        private GameObject RewardBt;
+        protected GameObject RewardBt;
+        [SerializeField]
+        protected GameObject LevelIcon;
 
-        protected CBSTask Task { get; set; }
-        private TasksIcons Icons { get; set; }
+        protected T Task { get; set; }
 
         protected virtual string LockText { get; }
         protected virtual string NotCompleteText { get; }
@@ -47,24 +47,20 @@ namespace CBS.UI
             OnInit();
         }
 
-        protected virtual void OnInit()
-        {
-            Icons = CBSScriptable.Get<TasksIcons>();
-        }
+        protected virtual void OnInit() { }
 
-        public void Display(CBSTask task)
+        public void Display(T task)
         {
             Task = task;
-            var id = Task.ID;
             var isCompleted = Task.IsComplete;
-            var getReward = Task.Rewarded;
+            var rewardAvailable = Task.IsRewardAvailable();
 
             ToDefault();
             // draw title
             Title.text = Task.Title;
             Description.text = Task.Description;
             // draw sprite
-            var iconSprite = Icons.GetSprite(id);
+            var iconSprite = Task.GetSprite();
             IconImage.gameObject.SetActive(iconSprite != null);
             IconImage.sprite = iconSprite;
             // check locked
@@ -78,7 +74,7 @@ namespace CBS.UI
             {
                 NotifyLabel.text = NotCompleteText;
             }
-            else if (Task.Type == TaskType.STEPS && !isLocked)
+            else if ((Task.Type == TaskType.STEPS || Task.Type == TaskType.TIERED) && !isLocked)
             {
                 StepsSlider.gameObject.SetActive(true);
                 StepsSlider.maxValue = Task.Steps;
@@ -90,11 +86,22 @@ namespace CBS.UI
             // draw buttons
             if (isCompleted)
                 NotifyLabel.text = CompleteText;
+            // check tiered
+            if (Task.Type == TaskType.TIERED)
+            {
+                LevelTitle.text = Task.TierIndex.ToString();
+            }
 
+            DrawButtons(isLocked, isCompleted, rewardAvailable);
+        }
+
+        protected virtual void DrawButtons(bool isLocked, bool isCompleted, bool rewardAvailable)
+        {
             AddPointBt.SetActive(!isLocked && !isCompleted);
             LockBtn.SetActive(isLocked && !isCompleted);
-            RewardBt.SetActive(!isLocked && isCompleted && !getReward);
-            CompleteBtn.SetActive(!isLocked && isCompleted && getReward);
+            RewardBt.SetActive((!isLocked && isCompleted && rewardAvailable) || (Task.Type == TaskType.TIERED && !isLocked && rewardAvailable));
+            CompleteBtn.SetActive(!isLocked && isCompleted && !rewardAvailable);
+            LevelIcon.SetActive(Task.Type == TaskType.TIERED);
         }
 
         // button click

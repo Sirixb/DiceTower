@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
 using UnityEngine;
 
 namespace CBS.UI
@@ -7,18 +6,11 @@ namespace CBS.UI
     public class AchievementsTab : MonoBehaviour
     {
         [SerializeField]
-        private AchievementsTabType TabType;
+        private TasksState TabType;
 
-        public AchievementsTabType GetTabType()
+        public TasksState GetTabType()
         {
             return TabType;
         }
-    }
-
-    public enum AchievementsTabType
-    {
-        ALL,
-        ACTIVE,
-        COMPLETED
     }
 }

@@ -1,7 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using System.Linq;
+﻿using CBS.Models;
 
 namespace CBS.UI
 {
@@ -11,13 +8,13 @@ namespace CBS.UI
 
         private void Awake()
         {
-            CBSChat = CBSModule.Get<CBSChat>();
+            CBSChat = CBSModule.Get<CBSChatModule>();
             Back.SetActive(false);
         }
 
         private void OnEnable()
         {
-            CBSChat.GetUserDialogList(OnUserDialogGet);
+            CBSChat.GetProfileDialogBadge(OnGetDialogBadge);
 
             CBSChat.OnUnreadMessageClear += OnMessageClear;
         }
@@ -28,18 +25,18 @@ namespace CBS.UI
         }
 
         // events
-        private void OnUserDialogGet(GetDialogListResult result)
+        private void OnGetDialogBadge(CBSBadgeResult result)
         {
-            var list = result.Dialogs;
-            if (list == null)
-                return;
-            int unreadCount = list.Select(x => int.Parse(x.UnreadCount)).Sum();
-            UpdateCount(unreadCount);
+            if (result.IsSuccess)
+            {
+                var count = result.Count;
+                UpdateCount(count);
+            }
         }
 
-        private void OnMessageClear(string userID)
+        private void OnMessageClear(ChatDialogEntry dialogEntry)
         {
-            CBSChat.GetUserDialogList(OnUserDialogGet);
+            CBSChat.GetProfileDialogBadge(OnGetDialogBadge);
         }
     }
 }

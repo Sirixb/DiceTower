@@ -1,7 +1,6 @@
 ﻿using CBS.Core;
+using CBS.Models;
 using CBS.Scriptable;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -22,7 +21,7 @@ namespace CBS.UI
 
         private void Awake()
         {
-            Matchmaking = CBSModule.Get<CBSMatchmaking>();
+            Matchmaking = CBSModule.Get<CBSMatchmakingModule>();
             Prefabs = CBSScriptable.Get<MatchmakingPrefabs>();
         }
 
@@ -40,17 +39,17 @@ namespace CBS.UI
         {
             var queueName = Queue.QueueName;
 
-            Matchmaking.FindMatch(new FindMatchRequest
+            Matchmaking.FindMatch(new CBSFindMatchRequest
             {
                 QueueName = queueName,
                 StringEqualityValue = "val",
-                DifferenceValue = Random.Range(0,5)
+                DifferenceValue = Random.Range(0, 5)
             },
             OnFindMatch);
         }
 
         // event 
-        private void OnFindMatch(FindMatchResult result)
+        private void OnFindMatch(CBSFindMatchResult result)
         {
             if (result.IsSuccess)
             {

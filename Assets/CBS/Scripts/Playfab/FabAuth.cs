@@ -1,31 +1,26 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using CBS.Models;
+using CBS.Other;
+using CBS.Scriptable;
+using CBS.Utils;
 using PlayFab;
 using PlayFab.ClientModels;
+using PlayFab.CloudScriptModels;
 using System;
-using CBS.Scriptable;
 
 namespace CBS.Playfab
 {
     public class FabAuth : FabExecuter, IFabAuth
     {
-        private FabAccount PlayfabAccount { get; set; }
-        private FabInventory PlayfabInventory { get; set; }
         private AuthData AuthData { get; set; }
-        private IFabItems FabItems { get; set; }
 
         public bool IsLoggined => PlayFabClientAPI.IsClientLoggedIn();
 
         protected override void Init()
         {
-            PlayfabAccount = Get<FabAccount>();
-            PlayfabInventory = Get<FabInventory>();
-            FabItems = Get<FabItems>();
             AuthData = CBSScriptable.Get<AuthData>();
         }
 
-        public void RegisterWithMailAndPassword(CBSMailRegistrationRequest request, Action<RegisterPlayFabUserResult> onSuccess, Action<PlayFabError> onFailed)
+        public void RegisterWithMailAndPassword(CBSMailRegistrationRequest request, Action<RegisterPlayFabUserResult> onSuccess, Action<CBSError> onFailed)
         {
             var regRequest = new RegisterPlayFabUserRequest
             {
@@ -35,14 +30,16 @@ namespace CBS.Playfab
                 RequireBothUsernameAndEmail = false
             };
 
-            PlayFabClientAPI.RegisterPlayFabUser(regRequest, success => {
-                GrandRegistrationPrize(success.PlayFabId, grandResult => {
-                    onSuccess?.Invoke(success);
-                });
-            }, onFailed);
+            PlayFabClientAPI.RegisterPlayFabUser(regRequest, success =>
+            {
+                PostMailRegistrationProccess(success, onSuccess, onFailed);
+            }, onFail =>
+            {
+                onFailed?.Invoke(CBSError.FromTemplate(onFail));
+            });
         }
 
-        public void LoginWithMailAndPassword(CBSMailLoginRequest request, Action<LoginResult> onSuccess, Action<PlayFabError> onFailed)
+        public void LoginWithMailAndPassword(CBSMailLoginRequest request, Action<LoginResult, FunctionPostLoginResult> onSuccess, Action<CBSError> onFailed)
         {
             var loginRequest = new LoginWithEmailAddressRequest
             {
@@ -51,73 +48,123 @@ namespace CBS.Playfab
                 InfoRequestParameters = GetLoginRequestParams()
             };
 
-            PlayFabClientAPI.LoginWithEmailAddress(loginRequest, onSuccess, onFailed);
+            PlayFabClientAPI.LoginWithEmailAddress(loginRequest, result =>
+            {
+                PostAuthProccess(result, onSuccess, onFailed);
+            }, onFail =>
+            {
+                onFailed?.Invoke(CBSError.FromTemplate(onFail));
+            });
         }
 
-        public void LoginWithCustomID(string id, Action<LoginResult> onSuccess, Action<PlayFabError> onFailed)
+        public void LoginWithDevice(Action<LoginResult, FunctionPostLoginResult> onSuccess, Action<CBSError> onFailed)
         {
-            var request = new LoginWithCustomIDRequest { CustomId = id,
+            string deviceID = Device.DEVICE_ID;
+
+#if UNITY_ANDROID && !UNITY_EDITOR
+            var androidRequest = new LoginWithAndroidDeviceIDRequest
+            {
+                AndroidDeviceId = deviceID,
+                CreateAccount = true,
+                InfoRequestParameters = GetLoginRequestParams()
+            };
+            PlayFabClientAPI.LoginWithAndroidDeviceID(androidRequest, result =>
+            {
+                PostAuthProccess(result, onSuccess, onFailed);
+            }, onFail =>
+            {
+                onFailed?.Invoke(CBSError.FromTemplate(onFail));
+            });
+#elif UNITY_IOS && !UNITY_EDITOR
+            var iosRequest = new LoginWithIOSDeviceIDRequest
+            {
+                DeviceId = deviceID,
+                CreateAccount = true,
+                InfoRequestParameters = GetLoginRequestParams()
+            };
+            PlayFabClientAPI.LoginWithIOSDeviceID(iosRequest, result =>
+            {
+                PostAuthProccess(result, onSuccess, onFailed);
+            }, onFail =>
+            {
+                onFailed?.Invoke(CBSError.FromTemplate(onFail));
+            });
+#else
+            LoginWithCustomID(deviceID, onSuccess, onFailed);
+#endif
+        }
+
+        public void LoginWithCustomID(string id, Action<LoginResult, FunctionPostLoginResult> onSuccess, Action<CBSError> onFailed)
+        {
+            var request = new LoginWithCustomIDRequest
+            {
+                CustomId = id,
                 CreateAccount = true,
                 InfoRequestParameters = GetLoginRequestParams()
             };
 
-            PlayFabClientAPI.LoginWithCustomID(request, result => {
-                if (result.NewlyCreated)
-                {
-                    GrandRegistrationPrize(result.PlayFabId, grandResult => {
-                        PostRegistrationProccess(result, onSuccess, onFailed);
-                    });
-                }
-                else
-                {
-                    onSuccess.Invoke(result);
-                }
-            }, onFailed);
+            PlayFabClientAPI.LoginWithCustomID(request, result =>
+            {
+                PostAuthProccess(result, onSuccess, onFailed);
+            }, onFail =>
+            {
+                onFailed?.Invoke(CBSError.FromTemplate(onFail));
+            });
         }
 
-        public void LoginWithGoogle(string serverAuthCode, Action<LoginResult> onSuccess, Action<PlayFabError> onFailed)
+        public void LoginWithGoogle(string serverAuthCode, Action<LoginResult, FunctionPostLoginResult> onSuccess, Action<CBSError> onFailed)
         {
-            var request = new LoginWithGoogleAccountRequest {
+            var request = new LoginWithGoogleAccountRequest
+            {
                 CreateAccount = true,
                 InfoRequestParameters = GetLoginRequestParams(),
                 ServerAuthCode = serverAuthCode
             };
-            PlayFabClientAPI.LoginWithGoogleAccount(request, result=> {
-                if (result.NewlyCreated)
-                {
-                    GrandRegistrationPrize(result.PlayFabId, grandResult => {
-                        PostRegistrationProccess(result, onSuccess, onFailed);
-                    });
-                }
-                else
-                {
-                    onSuccess.Invoke(result);
-                }
-            }, onFailed);
+            PlayFabClientAPI.LoginWithGoogleAccount(request, result =>
+            {
+                PostAuthProccess(result, onSuccess, onFailed);
+            }, onFail =>
+            {
+                onFailed?.Invoke(CBSError.FromTemplate(onFail));
+            });
         }
 
-        public void LoginWithSteam(string steamTicket, Action<LoginResult> onSuccess, Action<PlayFabError> onFailed)
+        public void LoginWithOpenID(string connectionID, string IDToken, Action<LoginResult, FunctionPostLoginResult> onSuccess, Action<CBSError> onFailed)
         {
-            var request = new LoginWithSteamRequest {
+            var request = new LoginWithOpenIdConnectRequest
+            {
+                CreateAccount = true,
+                InfoRequestParameters = GetLoginRequestParams(),
+                ConnectionId = connectionID,
+                IdToken = IDToken
+            };
+            PlayFabClientAPI.LoginWithOpenIdConnect(request, result =>
+            {
+                PostAuthProccess(result, onSuccess, onFailed);
+            }, onFail =>
+            {
+                onFailed?.Invoke(CBSError.FromTemplate(onFail));
+            });
+        }
+
+        public void LoginWithSteam(string steamTicket, Action<LoginResult, FunctionPostLoginResult> onSuccess, Action<CBSError> onFailed)
+        {
+            var request = new LoginWithSteamRequest
+            {
                 CreateAccount = true,
                 InfoRequestParameters = GetLoginRequestParams(),
                 SteamTicket = steamTicket
             };
-            PlayFabClientAPI.LoginWithSteam(request, result => {
-                if (result.NewlyCreated)
-                {
-                    GrandRegistrationPrize(result.PlayFabId, grandResult => {
-                        PostRegistrationProccess(result, onSuccess, onFailed);
-                    });
-                }
-                else
-                {
-                    onSuccess.Invoke(result);
-                }
-            }, onFailed);
+            PlayFabClientAPI.LoginWithSteam(request, result =>
+            {
+                PostAuthProccess(result, onSuccess, onFailed);
+            }, onFail =>
+            {
+                onFailed?.Invoke(CBSError.FromTemplate(onFail));
+            });
         }
 
-        public void LoginWithFacebook(string accessToken, Action<LoginResult> onSuccess, Action<PlayFabError> onFailed)
+        public void LoginWithFacebook(string accessToken, Action<LoginResult, FunctionPostLoginResult> onSuccess, Action<CBSError> onFailed)
         {
             var request = new LoginWithFacebookRequest
             {
@@ -125,21 +172,16 @@ namespace CBS.Playfab
                 InfoRequestParameters = GetLoginRequestParams(),
                 AccessToken = accessToken
             };
-            PlayFabClientAPI.LoginWithFacebook(request, result => {
-                if (result.NewlyCreated)
-                {
-                    GrandRegistrationPrize(result.PlayFabId, grandResult => {
-                        PostRegistrationProccess(result, onSuccess, onFailed);
-                    });
-                }
-                else
-                {
-                    onSuccess.Invoke(result);
-                }
-            }, onFailed);
+            PlayFabClientAPI.LoginWithFacebook(request, result =>
+            {
+                PostAuthProccess(result, onSuccess, onFailed);
+            }, onFail =>
+            {
+                onFailed?.Invoke(CBSError.FromTemplate(onFail));
+            });
         }
 
-        public void LoginWithApple(string identityToken, Action<LoginResult> onSuccess, Action<PlayFabError> onFailed)
+        public void LoginWithApple(string identityToken, Action<LoginResult, FunctionPostLoginResult> onSuccess, Action<CBSError> onFailed)
         {
             var request = new LoginWithAppleRequest
             {
@@ -147,27 +189,83 @@ namespace CBS.Playfab
                 InfoRequestParameters = GetLoginRequestParams(),
                 IdentityToken = identityToken
             };
-            PlayFabClientAPI.LoginWithApple(request, result => {
-                if (result.NewlyCreated)
-                {
-                    GrandRegistrationPrize(result.PlayFabId, grandResult => {
-                        PostRegistrationProccess(result, onSuccess, onFailed);
-                    });
-                }
-                else
-                {
-                    onSuccess.Invoke(result);
-                }
-            }, onFailed);
+            PlayFabClientAPI.LoginWithApple(request, result =>
+            {
+                PostAuthProccess(result, onSuccess, onFailed);
+            }, onFail =>
+            {
+                onFailed?.Invoke(CBSError.FromTemplate(onFail));
+            });
         }
 
         public void SendPasswordRecovery(string mail, Action<SendAccountRecoveryEmailResult> onSuccess, Action<PlayFabError> onFailed)
         {
-            var request = new SendAccountRecoveryEmailRequest {
+            var request = new SendAccountRecoveryEmailRequest
+            {
                 Email = mail,
                 TitleId = PlayFabSettings.TitleId
             };
             PlayFabClientAPI.SendAccountRecoveryEmail(request, onSuccess, onFailed);
+        }
+
+        public void LinkFacebookAccount(string accessToken, Action<LinkFacebookAccountResult> onSuccess, Action<PlayFabError> onFailed)
+        {
+            var request = new LinkFacebookAccountRequest
+            {
+                AccessToken = accessToken
+            };
+            PlayFabClientAPI.LinkFacebookAccount(request, onSuccess, onFailed);
+        }
+
+        public void LinkAppleAccount(string identityToken, Action<PlayFab.ClientModels.EmptyResult> onSuccess, Action<PlayFabError> onFailed)
+        {
+            var request = new LinkAppleRequest
+            {
+                IdentityToken = identityToken
+            };
+            PlayFabClientAPI.LinkApple(request, onSuccess, onFailed);
+        }
+
+        public void LinkGoogleAccount(string serverAuthCode, Action<LinkGoogleAccountResult> onSuccess, Action<PlayFabError> onFailed)
+        {
+            var request = new LinkGoogleAccountRequest
+            {
+                ServerAuthCode = serverAuthCode
+            };
+            PlayFabClientAPI.LinkGoogleAccount(request, onSuccess, onFailed);
+        }
+
+        public void LinkSteamAccount(string steamTicket, Action<LinkSteamAccountResult> onSuccess, Action<PlayFabError> onFailed)
+        {
+            var request = new LinkSteamAccountRequest
+            {
+                SteamTicket = steamTicket
+            };
+            PlayFabClientAPI.LinkSteamAccount(request, onSuccess, onFailed);
+        }
+
+        public void UnlinkFacebookAccount(Action<UnlinkFacebookAccountResult> onSuccess, Action<PlayFabError> onFailed)
+        {
+            var request = new UnlinkFacebookAccountRequest();
+            PlayFabClientAPI.UnlinkFacebookAccount(request, onSuccess, onFailed);
+        }
+
+        public void UnlinkAppleAccount(Action<EmptyResponse> onSuccess, Action<PlayFabError> onFailed)
+        {
+            var request = new UnlinkAppleRequest();
+            PlayFabClientAPI.UnlinkApple(request, onSuccess, onFailed);
+        }
+
+        public void UnlinkGoogleAccount(Action<UnlinkGoogleAccountResult> onSuccess, Action<PlayFabError> onFailed)
+        {
+            var request = new UnlinkGoogleAccountRequest();
+            PlayFabClientAPI.UnlinkGoogleAccount(request, onSuccess, onFailed);
+        }
+
+        public void UnlinkSteamAccount(Action<UnlinkSteamAccountResult> onSuccess, Action<PlayFabError> onFailed)
+        {
+            var request = new UnlinkSteamAccountRequest();
+            PlayFabClientAPI.UnlinkSteamAccount(request, onSuccess, onFailed);
         }
 
         public void Logout()
@@ -175,75 +273,90 @@ namespace CBS.Playfab
             PlayFabClientAPI.ForgetAllCredentials();
         }
 
-        private void PostRegistrationProccess(LoginResult result, Action<LoginResult> onLogin, Action<PlayFabError> onFailed)
+        private void PostAuthProccess(LoginResult loginResult, Action<LoginResult, FunctionPostLoginResult> onLogin, Action<CBSError> onFailed)
         {
-            bool autoGenerateRandomName = AuthData.AutoGenerateRandomNickname;
-            string _playerId = result.PlayFabId;
-            string _newName = autoGenerateRandomName ? AuthData.RandomNamePrefix + _playerId : string.Empty;
-            Debug.Log("Registration name = "+_newName);
-            // set default name on player registration
-            if (autoGenerateRandomName)
-            {
-                PlayfabAccount.UpdateUserDisplayName(_newName, OnSuccess => {
-                    result.InfoResultPayload.AccountInfo.TitleInfo.DisplayName = OnSuccess.DisplayName;
+            var profileID = loginResult.PlayFabId;
+            var isNew = loginResult.NewlyCreated;
+            var autoRenerateName = AuthData.AutoGenerateRandomNickname;
+            var loadInventory = AuthData.PreloadInventory && isNew;
+            var loadLevel = AuthData.PreloadLevelData;
+            var loadAccountdata = AuthData.PreloadAccountInfo;
+            var loadCurrencies = AuthData.PreloadCurrency;
+            var loadClan = AuthData.PreloadClan;
+            var namePrefix = AuthData.RandomNamePrefix;
 
-                    bool preloadInvertory = AuthData.PreloadInventory;
-                    if (preloadInvertory)
-                    {
-                        // get invertory
-                        PlayfabInventory.GetInventory(OnGetInvertory =>
-                        {
-                            result.InfoResultPayload.UserInventory = OnGetInvertory.Inventory;
-                            onLogin.Invoke(result);
-                        }, OnFailedInvertory =>
-                        {
-                            onFailed.Invoke(OnFailedInvertory);
-                        });
-                    }
-                    else
-                    {
-                        onLogin.Invoke(result);
-                    }
-                }, OnError => {
-                    onFailed.Invoke(OnError);
-                });
-            }
-            else
+            var functionRequest = new ExecuteFunctionRequest
             {
-                bool preloadInvertory = AuthData.PreloadInventory;
-                if (preloadInvertory)
+                FunctionName = AzureFunctions.PostAuthMethod,
+                FunctionParameter = new FunctionPostLoginRequest
                 {
-                    // get invertory
-                    PlayfabInventory.GetInventory(OnGetInvertory =>
-                    {
-                        result.InfoResultPayload.UserInventory = OnGetInvertory.Inventory;
-                        onLogin.Invoke(result);
-                    }, OnFailedInvertory =>
-                    {
-                        onFailed.Invoke(OnFailedInvertory);
-                    });
+                    ProfileID = profileID,
+                    AuthGenerateName = autoRenerateName,
+                    NewlyCreated = isNew,
+                    RandomNamePrefix = namePrefix,
+                    PreloadPlayerLevel = loadLevel,
+                    PreloadAccountData = loadAccountdata,
+                    PreloadClan = loadClan
+                }
+            };
+
+            PlayFabCloudScriptAPI.ExecuteFunction(functionRequest, onExecute =>
+            {
+                var error = onExecute.GetCBSError();
+                if (error != null)
+                {
+                    onFailed?.Invoke(error);
                 }
                 else
                 {
-                    onLogin.Invoke(result);
+                    var postLoginResult = onExecute.GetResult<FunctionPostLoginResult>();
+                    if (isNew && autoRenerateName && AuthData.PreloadAccountInfo)
+                    {
+                        var profile = loginResult.InfoResultPayload.PlayerProfile ?? new PlayFab.ClientModels.PlayerProfileModel();
+                        profile.DisplayName = postLoginResult.DisplayName;
+                        loginResult.InfoResultPayload.PlayerProfile = profile;
+                    }
+                    onLogin?.Invoke(loginResult, postLoginResult);
                 }
-            }
-            
+            }, onError =>
+            {
+                onFailed?.Invoke(CBSError.FromTemplate(onError));
+            });
         }
 
-        private void GrandRegistrationPrize(string playerID, Action<CBSRegistrationPrizeResult> result)
+        private void PostMailRegistrationProccess(RegisterPlayFabUserResult registerResult, Action<RegisterPlayFabUserResult> onRegister, Action<CBSError> onFailed)
         {
-            FabItems.GrandRegistrationPrize(playerID, grandResult => {
-                result?.Invoke(new CBSRegistrationPrizeResult
+            var profileID = registerResult.PlayFabId;
+            var isNew = true;
+            var autoRenerateName = AuthData.AutoGenerateRandomNickname;
+            var namePrefix = AuthData.RandomNamePrefix;
+
+            var functionRequest = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.PostAuthMethod,
+                FunctionParameter = new FunctionPostLoginRequest
                 {
-                    IsSuccess = true
-                });
-            }, onError => {
-                result?.Invoke(new CBSRegistrationPrizeResult
+                    ProfileID = profileID,
+                    AuthGenerateName = autoRenerateName,
+                    NewlyCreated = isNew,
+                    RandomNamePrefix = namePrefix
+                }
+            };
+
+            PlayFabCloudScriptAPI.ExecuteFunction(functionRequest, onExecute =>
+            {
+                var error = onExecute.GetCBSError();
+                if (error != null)
                 {
-                    IsSuccess = false,
-                    Error = SimpleError.FromTemplate(onError)
-                });
+                    onFailed?.Invoke(error);
+                }
+                else
+                {
+                    onRegister?.Invoke(registerResult);
+                }
+            }, onError =>
+            {
+                onFailed?.Invoke(CBSError.FromTemplate(onError));
             });
         }
 
@@ -253,10 +366,11 @@ namespace CBS.Playfab
             {
                 GetUserAccountInfo = AuthData.PreloadAccountInfo,
                 GetPlayerProfile = AuthData.PreloadAccountInfo,
-                GetUserVirtualCurrency = AuthData.PreloadCurrency,
                 GetPlayerStatistics = AuthData.PreloadStatistics,
                 GetUserInventory = AuthData.PreloadInventory,
-                GetUserData = AuthData.PreloadUserData
+                GetUserData = AuthData.PreloadUserData,
+                GetTitleData = AuthData.PreloadTitleData,
+                GetUserVirtualCurrency = AuthData.PreloadCurrency
             };
         }
     }

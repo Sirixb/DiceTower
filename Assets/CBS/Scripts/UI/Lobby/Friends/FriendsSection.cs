@@ -1,7 +1,5 @@
 ﻿using CBS.Scriptable;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace CBS.UI
@@ -9,28 +7,33 @@ namespace CBS.UI
     public abstract class FriendsSection : MonoBehaviour
     {
         private IFriends friends { get; set; }
-        protected IFriends Friends { 
-            get {
-                friends = friends ?? CBSModule.Get<CBSFriends>();
+        protected IFriends Friends
+        {
+            get
+            {
+                friends = friends ?? CBSModule.Get<CBSFriendsModule>();
                 return friends;
-            } 
+            }
         }
 
         private ICBSChat chats { get; set; }
         protected ICBSChat Chats
         {
-            get {
-                chats = chats ?? CBSModule.Get<CBSChat>();
+            get
+            {
+                chats = chats ?? CBSModule.Get<CBSChatModule>();
                 return chats;
             }
         }
 
         private FriendsPrefabs prefabs { get; set; }
-        protected FriendsPrefabs Prefabs { 
-            get {
+        protected FriendsPrefabs Prefabs
+        {
+            get
+            {
                 prefabs = prefabs ?? CBSScriptable.Get<FriendsPrefabs>();
                 return prefabs;
-            } 
+            }
         }
 
         protected Action<string> SelectChatAction { get; set; }

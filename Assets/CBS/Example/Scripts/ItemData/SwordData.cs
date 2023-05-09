@@ -1,10 +1,6 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-namespace CBS.Example
+﻿namespace CBS.Example
 {
-    public class SwordData : CBSItemData
+    public class SwordData : CBSItemCustomData
     {
         public string Command;
         public int Attack;

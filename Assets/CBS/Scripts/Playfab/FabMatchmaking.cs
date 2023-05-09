@@ -1,25 +1,24 @@
-﻿using PlayFab;
-using PlayFab.ClientModels;
+﻿using CBS.Models;
+using PlayFab;
+using PlayFab.CloudScriptModels;
 using PlayFab.MultiplayerModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Playfab
 {
     public class FabMatchmaking : FabExecuter, IFabMatchmaking
     {
-        public void GetMatchmakingList(Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetMatchmakingList(Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
-            var request = new PlayFab.CloudScriptModels.ExecuteFunctionRequest
+            var request = new ExecuteFunctionRequest
             {
-                FunctionName = AzureFunctions.GetMatchmakingListMethod
+                FunctionName = AzureFunctions.GetMatchmakingListMethod,
+                FunctionParameter = new FunctionMatchmakingQueueRequest()
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void CreateTicket(string queueName, int waitTime, string entityID, MatchmakingPlayerAttributes attributes, Action<CreateMatchmakingTicketResult> OnCreate, Action<PlayFabError> OnFailed)
+        public void CreateTicket(string queueName, int waitTime, string entityID, MatchmakingPlayerAttributes attributes, Action<CreateMatchmakingTicketResult> onCreate, Action<PlayFabError> onFailed)
         {
             var request = new CreateMatchmakingTicketRequest
             {
@@ -35,33 +34,33 @@ namespace CBS.Playfab
                 QueueName = queueName,
                 GiveUpAfterSeconds = waitTime
             };
-            PlayFabMultiplayerAPI.CreateMatchmakingTicket(request, OnCreate, OnFailed);
+            PlayFabMultiplayerAPI.CreateMatchmakingTicket(request, onCreate, onFailed);
         }
 
-        public void GetMatchmakingTicket(string queueName, string ticketID, Action<GetMatchmakingTicketResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetMatchmakingTicket(string queueName, string ticketID, Action<GetMatchmakingTicketResult> onGet, Action<PlayFabError> onFailed)
         {
             var request = new GetMatchmakingTicketRequest
             {
                 QueueName = queueName,
                 TicketId = ticketID
             };
-            PlayFabMultiplayerAPI.GetMatchmakingTicket(request, OnGet, OnFailed);
+            PlayFabMultiplayerAPI.GetMatchmakingTicket(request, onGet, onFailed);
         }
 
-        public void GetQueue(string queueName, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetQueue(string queueName, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
-            var request = new PlayFab.CloudScriptModels.ExecuteFunctionRequest
+            var request = new ExecuteFunctionRequest
             {
                 FunctionName = AzureFunctions.GetMatchmakingQueueMethod,
-                FunctionParameter = new
+                FunctionParameter = new FunctionMatchmakingQueueRequest
                 {
-                    QueueName = queueName
+                    Queue = queueName
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void GetMatch(string queueName, string matchID, Action<GetMatchResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetMatch(string queueName, string matchID, Action<GetMatchResult> onGet, Action<PlayFabError> onFailed)
         {
             var request = new GetMatchRequest
             {
@@ -69,46 +68,62 @@ namespace CBS.Playfab
                 MatchId = matchID,
                 ReturnMemberAttributes = true
             };
-            PlayFabMultiplayerAPI.GetMatch(request, OnGet, OnFailed);
+            PlayFabMultiplayerAPI.GetMatch(request, onGet, onFailed);
         }
 
-        public void CancelMatctForPlayer(string queueName, string entityID, Action<CancelAllMatchmakingTicketsForPlayerResult> OnCancel, Action<PlayFabError> OnFailed)
+        public void CancelMatchForPlayer(string queueName, string entityID, Action<CancelAllMatchmakingTicketsForPlayerResult> onCancel, Action<PlayFabError> onFailed)
         {
             var request = new CancelAllMatchmakingTicketsForPlayerRequest
             {
                 QueueName = queueName,
-                Entity = new PlayFab.MultiplayerModels.EntityKey {
+                Entity = new PlayFab.MultiplayerModels.EntityKey
+                {
                     Id = entityID,
                     Type = CBSConstants.EntityPlayerType
                 }
             };
-            PlayFabMultiplayerAPI.CancelAllMatchmakingTicketsForPlayer(request, OnCancel, OnFailed);
+            PlayFabMultiplayerAPI.CancelAllMatchmakingTicketsForPlayer(request, onCancel, onFailed);
+        }
+
+        public void GetMatch(string queueName, string matchID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.GetMatchMethod,
+                FunctionParameter = new FunctionMatchRequest
+                {
+                    Queue = queueName,
+                    MatchID = matchID
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
 #if UNITY_EDITOR
-        public void UpdateMatchmakingQueue(MatchmakingQueueConfig queue, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed)
+        public void UpdateMatchmakingQueue(MatchmakingQueueConfig queue, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed)
         {
-            var request = new PlayFab.CloudScriptModels.ExecuteFunctionRequest
+            var request = new ExecuteFunctionRequest
             {
                 FunctionName = AzureFunctions.UpdateMatchmakingQueueMethod,
-                FunctionParameter = new {
+                FunctionParameter = new FunctionMatchmakingQueueRequest
+                {
                     Queue = queue.ToJson()
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnUpdate, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onUpdate, onFailed);
         }
 
-        public void RemoveMatchmakingQueue(string queueName, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnRemove, Action<PlayFabError> OnFailed)
+        public void RemoveMatchmakingQueue(string queueName, Action<ExecuteFunctionResult> onRemove, Action<PlayFabError> onFailed)
         {
-            var request = new PlayFab.CloudScriptModels.ExecuteFunctionRequest
+            var request = new ExecuteFunctionRequest
             {
                 FunctionName = AzureFunctions.RemoveMatchmakingQueueMethod,
-                FunctionParameter = new
+                FunctionParameter = new FunctionMatchmakingQueueRequest
                 {
-                    QueueName = queueName
+                    Queue = queueName
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnRemove, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onRemove, onFailed);
         }
 #endif
     }

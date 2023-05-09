@@ -1,174 +1,175 @@
-﻿using PlayFab;
-using PlayFab.ClientModels;
+﻿using CBS.Models;
+using PlayFab;
 using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Playfab
 {
     public class FabLeaderboard : FabExecuter, IFabLeaderboard
     {
-        public void GetLeaderboard(GetLeaderboardRequest leaderboardRequest, Action<ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetLeaderboard(string profileID, CBSGetLeaderboardRequest leaderboardRequest, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
             var request = new ExecuteFunctionRequest
             {
                 FunctionName = AzureFunctions.GetLeaderboardMethod,
-                FunctionParameter = new
+                FunctionParameter = new FunctionGetLeaderboardRequest
                 {
-                    profileID = leaderboardRequest.ProfileID,
-                    statisticName = leaderboardRequest.StatisticName,
-                    maxCount = leaderboardRequest.MaxCount
+                    ProfileID = profileID,
+                    Constraints = leaderboardRequest.Constraints,
+                    MaxCount = leaderboardRequest.MaxCount,
+                    StatisticName = leaderboardRequest.StatisticName,
+                    Version = leaderboardRequest.Version,
+                    StartPostion = leaderboardRequest.StartPosition
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void GetLeaderboardAroundPlayer(GetLeaderboardRequest leaderboardRequest, Action<ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetLeaderboardAroundProfile(string profileID, CBSGetLeaderboardRequest leaderboardRequest, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
             var request = new ExecuteFunctionRequest
             {
-                FunctionName = AzureFunctions.GetLeaderboardAroundPlayerMethod,
-                FunctionParameter = new
+                FunctionName = AzureFunctions.GetLeaderboardAroundProfileMethod,
+                FunctionParameter = new FunctionGetLeaderboardRequest
                 {
-                    profileID = leaderboardRequest.ProfileID,
-                    statisticName = leaderboardRequest.StatisticName,
-                    maxCount = leaderboardRequest.MaxCount
+                    ProfileID = profileID,
+                    Constraints = leaderboardRequest.Constraints,
+                    MaxCount = leaderboardRequest.MaxCount,
+                    StatisticName = leaderboardRequest.StatisticName,
+                    Version = leaderboardRequest.Version
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void GetFriendsLeaderboard(GetLeaderboardRequest leaderboardRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetFriendsLeaderboard(string profileID, CBSGetLeaderboardRequest leaderboardRequest, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
             var request = new ExecuteFunctionRequest
             {
-                FunctionName = AzureFunctions.GetFirendsLeaderboardMethod,
-                FunctionParameter = new
+                FunctionName = AzureFunctions.GetFriendsLeaderboardMethod,
+                FunctionParameter = new FunctionGetLeaderboardRequest
                 {
-                    profileID = leaderboardRequest.ProfileID,
-                    statisticName = leaderboardRequest.StatisticName,
-                    maxCount = leaderboardRequest.MaxCount
+                    ProfileID = profileID,
+                    Constraints = leaderboardRequest.Constraints,
+                    MaxCount = leaderboardRequest.MaxCount,
+                    StatisticName = leaderboardRequest.StatisticName,
+                    Version = leaderboardRequest.Version
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void GetLeaderboardOfClanAdmins(GetClanLeaderboardRequest leaderboardRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
-        {
-            var request = new ExecuteFunctionRequest
-            {
-                FunctionName = AzureFunctions.GetClanAdminLeadersMethod,
-                FunctionParameter = new
-                {
-                    viewerEntityID = leaderboardRequest.ViewerEntityID,
-                    statisticName = leaderboardRequest.StatisticName,
-                    maxCount = leaderboardRequest.MaxCount
-                }
-            };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
-        }
-
-        public void UpdateStatisticPoint(UpdateStatisticRequest updateRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void UpdateStatisticPoint(string profileID, string staticticName, int statisticValue, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed)
         {
             var request = new ExecuteFunctionRequest
             {
                 FunctionName = AzureFunctions.UpdateStatisticMethod,
-                FunctionParameter = new
+                FunctionParameter = new FunctionUpdateStatisticRequest
                 {
-                    profileID = updateRequest.ProfileID,
-                    statisticName = updateRequest.StatisticName,
-                    value = updateRequest.Value
+                    ProfileID = profileID,
+                    StatisticName = staticticName,
+                    StatisticValue = statisticValue
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onUpdate, onFailed);
         }
 
-        public void AddStatisticPoint(UpdateStatisticRequest updateRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void AddStatisticPoint(string profileID, string staticticName, int statisticValue, Action<ExecuteFunctionResult> onAdd, Action<PlayFabError> onFailed)
         {
             var request = new ExecuteFunctionRequest
             {
                 FunctionName = AzureFunctions.AddStatisticMethod,
-                FunctionParameter = new
+                FunctionParameter = new FunctionUpdateStatisticRequest
                 {
-                    profileID = updateRequest.ProfileID,
-                    statisticName = updateRequest.StatisticName,
-                    value = updateRequest.Value
+                    ProfileID = profileID,
+                    StatisticName = staticticName,
+                    StatisticValue = statisticValue
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onAdd, onFailed);
         }
 
-        public void AddClanStatisticPoint(UpdateClanStatisticRequest updateRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void ResetProfileLeaderboards(string profileID, Action<ExecuteFunctionResult> onReset, Action<PlayFabError> onFailed)
         {
             var request = new ExecuteFunctionRequest
             {
-                FunctionName = AzureFunctions.AddClanStatisticMethod,
-                FunctionParameter = new
-                {
-                    clanID = updateRequest.ClanID,
-                    statisticName = updateRequest.StatisticName,
-                    value = updateRequest.Value
-                }
-            };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
-        }
-
-        public void UpdateClanStatisticPoint(UpdateClanStatisticRequest updateRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
-        {
-            var request = new ExecuteFunctionRequest
-            {
-                FunctionName = AzureFunctions.UpdateClanStatisticMethod,
-                FunctionParameter = new
-                {
-                    clanID = updateRequest.ClanID,
-                    statisticName = updateRequest.StatisticName,
-                    value = updateRequest.Value
-                }
-            };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
-        }
-
-        public void ResetPlayerLeaderboards(string profileID, Action<ExecuteFunctionResult> OnReset, Action<PlayFabError> OnFailed)
-        {
-            var request = new ExecuteFunctionRequest
-            {
-                FunctionName = AzureFunctions.ResetPlayerStatisticsMethod,
-                FunctionParameter = new
+                FunctionName = AzureFunctions.ResetProfileStatisticsMethod,
+                FunctionParameter = new FunctionBaseRequest
                 {
                     ProfileID = profileID
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnReset, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onReset, onFailed);
         }
-    }
 
-    public struct GetLeaderboardRequest
-    {
-        public string ProfileID;
-        public string StatisticName;
-        public int MaxCount;
-    }
+        // CLANS
 
-    public struct GetClanLeaderboardRequest
-    {
-        public string ViewerEntityID;
-        public string StatisticName;
-        public int MaxCount;
-    }
+        public void AddClanStatisticPoint(string profileID, string clanID, string staticticName, int statisticValue, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.AddClanStatisticMethod,
+                FunctionParameter = new FunctionUpdateClanStatisticRequest
+                {
+                    ClanID = clanID,
+                    ProfileID = profileID,
+                    StatisticName = staticticName,
+                    StatisticValue = statisticValue
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
+        }
 
-    public struct UpdateStatisticRequest
-    {
-        public string ProfileID;
-        public string StatisticName;
-        public int Value;
-    }
+        public void UpdateClanStatisticPoint(string profileID, string clanID, string staticticName, int statisticValue, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.UpdateClanStatisticMethod,
+                FunctionParameter = new FunctionUpdateClanStatisticRequest
+                {
+                    ClanID = clanID,
+                    ProfileID = profileID,
+                    StatisticName = staticticName,
+                    StatisticValue = statisticValue
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
+        }
 
-    public struct UpdateClanStatisticRequest
-    {
-        public string ClanID;
-        public string StatisticName;
-        public int Value;
+        public void GetClanLeaderboard(string clanID, CBSGetClanLeaderboardRequest leaderboardRequest, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.GetClanLeaderboardMethod,
+                FunctionParameter = new FunctionGetClanLeaderboardRequest
+                {
+                    ClanID = clanID,
+                    Constraints = leaderboardRequest.Constraints,
+                    MaxCount = leaderboardRequest.MaxCount,
+                    StartPostion = leaderboardRequest.StartPosition,
+                    StatisticName = leaderboardRequest.StatisticName,
+                    Version = leaderboardRequest.Version
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
+        }
+
+        public void GetLeaderboardAroundClan(string clanID, CBSGetClanLeaderboardRequest leaderboardRequest, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.GetLeaderboardAroundClanMethod,
+                FunctionParameter = new FunctionGetClanLeaderboardRequest
+                {
+                    ClanID = clanID,
+                    Constraints = leaderboardRequest.Constraints,
+                    MaxCount = leaderboardRequest.MaxCount,
+                    StartPostion = leaderboardRequest.StartPosition,
+                    StatisticName = leaderboardRequest.StatisticName,
+                    Version = leaderboardRequest.Version
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
+        }
     }
 }

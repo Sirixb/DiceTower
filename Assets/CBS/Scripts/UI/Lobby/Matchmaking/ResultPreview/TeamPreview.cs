@@ -1,6 +1,6 @@
-﻿using CBS.Scriptable;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using CBS.Utils;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -18,10 +18,10 @@ namespace CBS.UI.Matchmaking
         private void Awake()
         {
             Prefabs = CBSScriptable.Get<MatchmakingPrefabs>();
-            
+
         }
 
-        public void Draw(StartMatchResult result)
+        public void Draw(CBSStartMatchResult result)
         {
             TeamList = new Dictionary<string, List<CBSMatchmakingPlayer>>();
 

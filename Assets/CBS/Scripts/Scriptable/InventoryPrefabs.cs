@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CBS.Scriptable
 {
@@ -11,5 +9,7 @@ namespace CBS.Scriptable
 
         public GameObject Inventory;
         public GameObject InventorySlot;
+        public GameObject ItemInfo;
+        public GameObject CategoryTab;
     }
 }

@@ -1,7 +1,4 @@
-﻿using CBS.Scriptable;
-using CBS.Utils;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,105 +13,51 @@ namespace CBS.UI
         [SerializeField]
         private Text Counter;
 
-        private ItemsIcons ItemIcons { get; set; }
-        private CBSInventoryItem Item { get; set; }
+        public CBSInventoryItem Item { get; private set; }
+        private Action<CBSInventoryItem> ClickAction { get; set; }
 
         private ICBSInventory CBSInventory { get; set; }
 
-        private void Awake()
+        protected virtual void Awake()
         {
-            CBSInventory = CBSModule.Get<CBSInventory>();
-            ItemIcons = CBSScriptable.Get<ItemsIcons>();
+            CBSInventory = CBSModule.Get<CBSInventoryModule>();
         }
 
-        public void Init(CBSInventoryItem item)
+        public void Init(CBSInventoryItem item, Action<CBSInventoryItem> onClick)
         {
             Item = item;
+            ClickAction = onClick;
             // draw icon
-            var sprite = ItemIcons.GetSprite(Item.ID);
-            Icon.sprite = sprite;
+            Icon.sprite = Item.GetSprite();
             // draw count
             bool hasCount = item.Count != null && item.Count != 0;
             CounterBack.SetActive(hasCount);
-            Counter.text = hasCount ? item.Count.ToString() : string.Empty;
+            var count = hasCount ? item.Count : 0;
+            UpdateCount((int)count);
+        }
+
+        public void UpdateCount(int count)
+        {
+            if (Item.IsConsumable)
+            {
+                CounterBack.GetComponent<Image>().color = Color.green;
+            }
+            else if (Item.IsStackable)
+            {
+                CounterBack.GetComponent<Image>().color = Color.red;
+            }
+
+            Counter.text = count.ToString();
+        }
+
+        public void UpdateItem(CBSInventoryItem item)
+        {
+            Item = item;
         }
 
         public void ClickSlot()
         {
-            if (Item.IsConsumable)
-            {
-                ConsumeItem();
-            }
-            else if (Item.IsEquippable)
-            {
-                if (Item.Equipped)
-                {
-                    UnEquipItem();
-                }
-                else
-                {
-                    EquipItem();
-                }
-            }
-        }
-
-        private void ConsumeItem()
-        {
-            new PopupViewer().ShowYesNoPopup(new YesNoPopupRequest {
-                Title = ItemTXTHandler.RequestConsumeTitle,
-                Body = ItemTXTHandler.RequestConsumeBody,
-                OnYesAction = ()=> {
-                    CBSInventory.ConsumeItem(Item.InventoryID, result => {
-                        if (result.IsSuccess)
-                        {
-                            if (result.CountLeft > 0)
-                            {
-                                // change counter
-                                Counter.text = result.CountLeft.ToString();
-                            }
-                            else
-                            {
-                                // hide in invertory
-                                gameObject.SetActive(false);
-                            }
-                        }
-                    });
-                }
-            });
-        }
-
-        private void EquipItem()
-        {
-            new PopupViewer().ShowYesNoPopup(new YesNoPopupRequest
-            {
-                Title = ItemTXTHandler.RequestEquipTitle,
-                Body = ItemTXTHandler.RequestEquipBody,
-                OnYesAction = () => {
-                    CBSInventory.EquipItem(Item.InventoryID, result => {
-                        if (result.IsSuccess)
-                        {
-                            gameObject.SetActive(false);
-                        }
-                    });
-                }
-            });
-        }
-
-        private void UnEquipItem()
-        {
-            new PopupViewer().ShowYesNoPopup(new YesNoPopupRequest
-            {
-                Title = ItemTXTHandler.RequestUnEquipTitle,
-                Body = ItemTXTHandler.RequestUnEquipBody,
-                OnYesAction = () => {
-                    CBSInventory.UnEquipItem(Item.InventoryID, result => {
-                        if (result.IsSuccess)
-                        {
-                            gameObject.SetActive(false);
-                        }
-                    });
-                }
-            });
+            ClickAction?.Invoke(Item);
         }
     }
 }

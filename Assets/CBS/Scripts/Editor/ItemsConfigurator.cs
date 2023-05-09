@@ -1,15 +1,15 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor;
-using UnityEngine;
+using CBS.Editor.Window;
+using CBS.Models;
+using CBS.Scriptable;
+using CBS.Utils;
 using PlayFab;
 using PlayFab.AdminModels;
-using CBS.Scriptable;
-using System.Linq;
-using CBS.Editor.Window;
-using CBS.Core;
 using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
 
 namespace CBS.Editor
 {
@@ -28,6 +28,8 @@ namespace CBS.Editor
         public List<RandomResultTable> RandomItems { get; private set; }
 
         public Categories ItemsCategories { get; private set; }
+        public CBSRecipeContainer Recipes { get; private set; }
+        public CBSItemUpgradesContainer Upgrades { get; private set; }
         private Categories PacksCategories { get; set; }
         private Categories LootBoxesCategories { get; set; }
         private List<VirtualCurrencyData> VirtualCurrencies { get; set; }
@@ -43,6 +45,8 @@ namespace CBS.Editor
         private bool ItemsInited { get; set; }
 
         private ItemsIcons Icons { get; set; }
+        private LinkedPrefabData PrefabData { get; set; }
+        private LinkedScriptableData ScriptableData { get; set; }
 
         private int[] CategoryIndex { get; set; } = new int[] { 0, 0, 0 };
 
@@ -50,7 +54,7 @@ namespace CBS.Editor
 
         protected override bool DrawScrollView => false;
 
-        private Rect CategoriesRect = new Rect(0,15,150,700);
+        private Rect CategoriesRect = new Rect(0, 15, 150, 700);
         private Rect ItemsRect = new Rect(150, 115, 935, 700);
         private Rect RendomItemRect = new Rect(0, 115, 1085, 700);
 
@@ -65,6 +69,8 @@ namespace CBS.Editor
         {
             base.Init(title);
             Icons = CBSScriptable.Get<ItemsIcons>();
+            PrefabData = CBSScriptable.Get<LinkedPrefabData>();
+            ScriptableData = CBSScriptable.Get<LinkedScriptableData>();
             EditorData = CBSScriptable.Get<EditorData>();
             AllConfigurator.Add(this);
         }
@@ -139,7 +145,8 @@ namespace CBS.Editor
                 style.fontSize = 12;
                 if (GUI.Button(new Rect(0, 170 + categoryHeight * categoriesMenu.Count, 150, categoryHeight), "Add category", style))
                 {
-                    ModifyCateroriesWindow.Show(onModify => {
+                    ModifyCateroriesWindow.Show(onModify =>
+                    {
                         SaveCategories(onModify);
                     }, categories);
                     GUIUtility.ExitGUI();
@@ -173,11 +180,12 @@ namespace CBS.Editor
                 GUILayout.Label("Price", titleStyle, GUILayout.Width(200));
 
                 // add new item
-                
+
                 if (EditorUtils.DrawButton("Add new item", EditorData.AddColor, 12, AddButtonOptions))
                 {
                     var currenciesList = VirtualCurrencies.Select(x => x.CurrencyCode).ToList();
-                    AddItemWindow.Show<AddItemWindow>(new CatalogItem(), newItem => {
+                    AddItemWindow.Show<AddItemWindow>(new CatalogItem(), newItem =>
+                    {
                         AddNewItem(newItem);
                     }, ItemAction.ADD, ItemsCategories.List, currenciesList, ItemType.ITEMS, CategoryIndex[0]);
                     GUIUtility.ExitGUI();
@@ -236,14 +244,26 @@ namespace CBS.Editor
                     {
                         GUILayout.FlexibleSpace();
                         var curList = item.VirtualCurrencyPrices;
-                        foreach(var currency in curList)
+                        foreach (var currency in curList)
                         {
                             GUILayout.BeginHorizontal(GUILayout.Width(200));
-                            var curSprite = CBSScriptable.Get<CurrencyIcons>().GetSprite(currency.Key);
-                            var curTexture = curSprite == null ? null : curSprite.texture;
-                            GUILayout.Button(curTexture, GUILayout.Width(25), GUILayout.Height(25));
-                            EditorGUILayout.LabelField(currency.Key, GUILayout.Width(25));
-                            EditorGUILayout.LabelField(currency.Value.ToString(), GUILayout.Width(100));
+                            var currencyKey = currency.Key;
+                            if (currencyKey == PlayfabUtils.REAL_MONEY_CODE)
+                            {
+                                var curTexture = ResourcesUtils.GetRealMoneyImage();
+                                GUILayout.Button(curTexture, GUILayout.Width(25), GUILayout.Height(25));
+                                EditorGUILayout.LabelField(currency.Key, GUILayout.Width(25));
+                                EditorGUILayout.LabelField(item.GetRMPriceString(), GUILayout.Width(100));
+                            }
+                            else
+                            {
+                                var curSprite = CBSScriptable.Get<CurrencyIcons>().GetSprite(currency.Key);
+                                var curTexture = curSprite == null ? null : curSprite.texture;
+                                GUILayout.Button(curTexture, GUILayout.Width(25), GUILayout.Height(25));
+                                EditorGUILayout.LabelField(currency.Key, GUILayout.Width(25));
+                                EditorGUILayout.LabelField(currency.Value.ToString(), GUILayout.Width(100));
+                            }
+
                             GUILayout.EndHorizontal();
                         }
                         GUILayout.FlexibleSpace();
@@ -252,7 +272,7 @@ namespace CBS.Editor
                     {
                         EditorGUILayout.LabelField("No prices", GUILayout.Width(200), GUILayout.Height(cellHeight));
                     }
-                    
+
                     GUILayout.EndVertical();
                     GUILayout.BeginVertical(GUILayout.Height(cellHeight));
                     GUILayout.FlexibleSpace();
@@ -260,7 +280,8 @@ namespace CBS.Editor
                     if (EditorUtils.DrawButton("Edit", EditorData.EditColor, 12, GUILayout.Width(75)))
                     {
                         var currenciesList = VirtualCurrencies.Select(x => x.CurrencyCode).ToList();
-                        AddItemWindow.Show<AddItemWindow>(item, newItem => {
+                        AddItemWindow.Show<AddItemWindow>(item, newItem =>
+                        {
                             AddNewItem(newItem);
                         }, ItemAction.EDIT, ItemsCategories.List, currenciesList, ItemType.ITEMS, CategoryIndex[0]);
                         GUIUtility.ExitGUI();
@@ -284,7 +305,8 @@ namespace CBS.Editor
                     // draw duplicate
                     if (EditorUtils.DrawButton("Duplicate", EditorData.DuplicateColor, 12, GUILayout.Width(75)))
                     {
-                        EditorInputDialog.Show("Duplicate item ?", "Please enter new id", item.GetNextID(), OnDuplicate => {
+                        EditorInputDialog.Show("Duplicate item ?", "Please enter new id", item.GetNextID(), OnDuplicate =>
+                        {
                             var newId = OnDuplicate;
                             var newItem = item.Duplicate(newId);
                             AddNewItem(newItem);
@@ -402,7 +424,7 @@ namespace CBS.Editor
                             GUILayout.EndHorizontal();
                         }
                     }
-                        
+
                     GUILayout.EndVertical();
 
 
@@ -414,7 +436,8 @@ namespace CBS.Editor
                     if (EditorUtils.DrawButton("Edit", EditorData.EditColor, 12, GUILayout.Width(75)))
                     {
                         var currenciesList = VirtualCurrencies.Select(x => x.CurrencyCode).ToList();
-                        AddPackWindow.Show<AddPackWindow>(pack, newItem => {
+                        AddPackWindow.Show<AddPackWindow>(pack, newItem =>
+                        {
                             AddNewItem(newItem);
                         }, ItemAction.EDIT, PacksCategories.List, currenciesList, ItemType.PACKS, CategoryIndex[1]);
                         GUIUtility.ExitGUI();
@@ -438,7 +461,8 @@ namespace CBS.Editor
                     // draw dublicate
                     if (EditorUtils.DrawButton("Duplicate", EditorData.DuplicateColor, 12, GUILayout.Width(75)))
                     {
-                        EditorInputDialog.Show("Duplicate item ?", "Please enter new id", pack.GetNextID(), OnDuplicate => {
+                        EditorInputDialog.Show("Duplicate item ?", "Please enter new id", pack.GetNextID(), OnDuplicate =>
+                        {
                             var newId = OnDuplicate;
                             var newItem = pack.Duplicate(newId);
                             AddNewItem(newItem);
@@ -557,7 +581,7 @@ namespace CBS.Editor
                             GUILayout.EndHorizontal();
                         }
                     }
-                        
+
                     GUILayout.EndVertical();
 
                     GUILayout.FlexibleSpace();
@@ -568,7 +592,8 @@ namespace CBS.Editor
                     if (EditorUtils.DrawButton("Edit", EditorData.EditColor, 12, GUILayout.Width(75)))
                     {
                         var currenciesList = VirtualCurrencies.Select(x => x.CurrencyCode).ToList();
-                        AddLootBoxWindow.Show<AddLootBoxWindow>(box, newItem => {
+                        AddLootBoxWindow.Show<AddLootBoxWindow>(box, newItem =>
+                        {
                             AddNewItem(newItem);
                         }, ItemAction.EDIT, LootBoxesCategories.List, currenciesList, ItemType.LOOT_BOXES, CategoryIndex[2]);
                         GUIUtility.ExitGUI();
@@ -592,7 +617,8 @@ namespace CBS.Editor
                     // draw dublicate
                     if (EditorUtils.DrawButton("Duplicate", EditorData.DuplicateColor, 12, GUILayout.Width(75)))
                     {
-                        EditorInputDialog.Show("Duplicate item ?", "Please enter new id", box.GetNextID(), OnDuplicate => {
+                        EditorInputDialog.Show("Duplicate item ?", "Please enter new id", box.GetNextID(), OnDuplicate =>
+                        {
                             var newId = OnDuplicate;
                             var newItem = box.Duplicate(newId);
                             AddNewItem(newItem);
@@ -677,11 +703,11 @@ namespace CBS.Editor
                     GUILayout.Space(10);
 
                     int allWeight = randomItem.Nodes.Select(x => x.Weight).Sum();
-                    
+
                     // draw nodes
                     for (int j = 0; j < randomItem.Nodes.Count; j++)
                     {
-                        if (j% rowCount == 0 && j != 0)
+                        if (j % rowCount == 0 && j != 0)
                         {
                             if (j <= rowCount)
                             {
@@ -793,22 +819,26 @@ namespace CBS.Editor
         private void InitConfigurator()
         {
             // get categories
-            GetCategories(categotyResult => {
-                OnCategiriesGetted(categotyResult);
+            GetTitleData(categotyResult =>
+            {
+                OnGetTitleData(categotyResult);
                 // get items
-                GetItemsCatalog(itemsResult => {
+                GetItemsCatalog(itemsResult =>
+                {
                     OnItemsCatalogGetted(itemsResult);
                     // currencies
-                    GetAllCurrencies(currenciesResult => {
+                    GetAllCurrencies(currenciesResult =>
+                    {
                         OnCurrenciesListGetted(currenciesResult);
                         // random items
-                        GetRandomItems(randomItemsResult => {
+                        GetRandomItems(randomItemsResult =>
+                        {
                             OnGetRandomTables(randomItemsResult);
                         });
                     });
                 });
             });
-            
+
             ItemsInited = true;
         }
 
@@ -821,7 +851,7 @@ namespace CBS.Editor
 
             var dataRequest = new GetRandomResultTablesRequest
             {
-                CatalogVersion = CBSConstants.ItemsCatalogID
+                CatalogVersion = CatalogKeys.ItemsCatalogID
             };
 
             var succesCallback = finish == null ? OnGetRandomTables : finish;
@@ -835,7 +865,8 @@ namespace CBS.Editor
 
             foreach (var table in result.Tables)
             {
-                RandomItems.Add(new RandomResultTable { 
+                RandomItems.Add(new RandomResultTable
+                {
                     TableId = table.Value.TableId,
                     Nodes = table.Value.Nodes
                 });
@@ -846,7 +877,6 @@ namespace CBS.Editor
         private void OnGetRandomTablesFailed(PlayFabError error)
         {
             HideProgress();
-            Debug.Log(error.Error);
             AddErrorLog(error);
         }
 
@@ -855,8 +885,9 @@ namespace CBS.Editor
         {
             ShowProgress();
 
-            var dataRequest = new UpdateRandomResultTablesRequest { 
-                CatalogVersion = CBSConstants.ItemsCatalogID,
+            var dataRequest = new UpdateRandomResultTablesRequest
+            {
+                CatalogVersion = CatalogKeys.ItemsCatalogID,
                 Tables = newList
             };
 
@@ -865,7 +896,6 @@ namespace CBS.Editor
 
         private void OnRandomTablesUpdated(UpdateRandomResultTablesResult result)
         {
-            Debug.Log("OnRandomTablesUpdated");
             HideProgress();
             GetRandomItems();
         }
@@ -873,84 +903,118 @@ namespace CBS.Editor
         private void OnUpdateRandomTablesFailed(PlayFabError error)
         {
             HideProgress();
-            Debug.Log(error.Error);
             AddErrorLog(error);
         }
 
         // get categories
-        public void GetCategories(Action<GetTitleDataResult> finish = null)
+        public void GetTitleData(Action<GetTitleDataResult> finish = null)
         {
             ShowProgress();
 
             var dataRequest = new GetTitleDataRequest
             {
-                Keys = new List<string> { 
-                    CBSConstants.CategoriesKey,
-                    CBSConstants.PackCategoriesKey,
-                    CBSConstants.LootboxesCategoriesKey
+                Keys = new List<string> {
+                    TitleKeys.ItemsCategoriesKey,
+                    TitleKeys.PackCategoriesKey,
+                    TitleKeys.LootboxesCategoriesKey,
+                    TitleKeys.ItemsRecipeKey,
+                    TitleKeys.ItemsUpgradeKey
                 }
             };
 
-            var succesCallback = finish == null ? OnCategiriesGetted : finish;
+            var succesCallback = finish == null ? OnGetTitleData : finish;
 
-            PlayFabAdminAPI.GetTitleData(dataRequest, succesCallback, OnGetTitleDataFailed);
+            PlayFabAdminAPI.GetTitleInternalData(dataRequest, succesCallback, OnGetTitleDataFailed);
         }
 
-        private void OnCategiriesGetted(GetTitleDataResult result)
+        private void OnGetTitleData(GetTitleDataResult result)
         {
             // items categories
-            if (result.Data.ContainsKey(CBSConstants.CategoriesKey))
+            if (result.Data.ContainsKey(TitleKeys.ItemsCategoriesKey))
             {
-                var rawData = result.Data[CBSConstants.CategoriesKey];
+                var rawData = result.Data[TitleKeys.ItemsCategoriesKey];
                 ItemsCategories = JsonUtility.FromJson<Categories>(rawData);
                 if (!ItemsCategories.List.Contains(CBSConstants.UndefinedCategory))
                 {
                     ItemsCategories.List.Insert(0, CBSConstants.UndefinedCategory);
                 }
-                ItemsCategories.TitleKey = CBSConstants.CategoriesKey;
+                ItemsCategories.TitleKey = TitleKeys.ItemsCategoriesKey;
             }
             else
             {
                 ItemsCategories = new Categories();
                 ItemsCategories.List = new List<string>();
                 ItemsCategories.List.Add(CBSConstants.UndefinedCategory);
-                ItemsCategories.TitleKey = CBSConstants.CategoriesKey;
+                ItemsCategories.TitleKey = TitleKeys.ItemsCategoriesKey;
             }
             // packs categories
-            if (result.Data.ContainsKey(CBSConstants.PackCategoriesKey))
+            if (result.Data.ContainsKey(TitleKeys.PackCategoriesKey))
             {
-                var rawData = result.Data[CBSConstants.PackCategoriesKey];
+                var rawData = result.Data[TitleKeys.PackCategoriesKey];
                 PacksCategories = JsonUtility.FromJson<Categories>(rawData);
                 if (!PacksCategories.List.Contains(CBSConstants.UndefinedCategory))
                 {
                     PacksCategories.List.Insert(0, CBSConstants.UndefinedCategory);
                 }
-                PacksCategories.TitleKey = CBSConstants.PackCategoriesKey;
+                PacksCategories.TitleKey = TitleKeys.PackCategoriesKey;
             }
             else
             {
                 PacksCategories = new Categories();
                 PacksCategories.List = new List<string>();
                 PacksCategories.List.Add(CBSConstants.UndefinedCategory);
-                PacksCategories.TitleKey = CBSConstants.PackCategoriesKey;
+                PacksCategories.TitleKey = TitleKeys.PackCategoriesKey;
             }
             // loot boxes categories
-            if (result.Data.ContainsKey(CBSConstants.LootboxesCategoriesKey))
+            if (result.Data.ContainsKey(TitleKeys.LootboxesCategoriesKey))
             {
-                var rawData = result.Data[CBSConstants.LootboxesCategoriesKey];
+                var rawData = result.Data[TitleKeys.LootboxesCategoriesKey];
                 LootBoxesCategories = JsonUtility.FromJson<Categories>(rawData);
                 if (!LootBoxesCategories.List.Contains(CBSConstants.UndefinedCategory))
                 {
                     LootBoxesCategories.List.Insert(0, CBSConstants.UndefinedCategory);
                 }
-                LootBoxesCategories.TitleKey = CBSConstants.LootboxesCategoriesKey;
+                LootBoxesCategories.TitleKey = TitleKeys.LootboxesCategoriesKey;
             }
             else
             {
                 LootBoxesCategories = new Categories();
                 LootBoxesCategories.List = new List<string>();
                 LootBoxesCategories.List.Add(CBSConstants.UndefinedCategory);
-                LootBoxesCategories.TitleKey = CBSConstants.LootboxesCategoriesKey;
+                LootBoxesCategories.TitleKey = TitleKeys.LootboxesCategoriesKey;
+            }
+            // get upgrade/recipe data
+            if (result.Data.ContainsKey(TitleKeys.ItemsRecipeKey))
+            {
+                var rawData = result.Data[TitleKeys.ItemsRecipeKey];
+                try
+                {
+                    Recipes = JsonPlugin.FromJsonDecompress<CBSRecipeContainer>(rawData);
+                }
+                catch
+                {
+                    Recipes = JsonPlugin.FromJson<CBSRecipeContainer>(rawData);
+                }
+            }
+            else
+            {
+                Recipes = new CBSRecipeContainer();
+            }
+            if (result.Data.ContainsKey(TitleKeys.ItemsUpgradeKey))
+            {
+                var rawData = result.Data[TitleKeys.ItemsUpgradeKey];
+                try
+                {
+                    Upgrades = JsonPlugin.FromJsonDecompress<CBSItemUpgradesContainer>(rawData);
+                }
+                catch
+                {
+                    Upgrades = JsonPlugin.FromJson<CBSItemUpgradesContainer>(rawData);
+                }
+            }
+            else
+            {
+                Upgrades = new CBSItemUpgradesContainer();
             }
             HideProgress();
         }
@@ -958,7 +1022,6 @@ namespace CBS.Editor
         private void OnGetTitleDataFailed(PlayFabError error)
         {
             HideProgress();
-            Debug.Log(error.Error);
             AddErrorLog(error);
         }
 
@@ -975,26 +1038,26 @@ namespace CBS.Editor
 
             categories.List = list;
 
-            string rawData = JsonUtility.ToJson(categories);
+            string rawData = JsonPlugin.ToJson(categories);
 
-            var dataRequest = new SetTitleDataRequest {
+            var dataRequest = new SetTitleDataRequest
+            {
                 Key = categories.TitleKey,
                 Value = rawData
             };
 
-            PlayFabAdminAPI.SetTitleData(dataRequest, OnCategoriesSaved, OnSaveCategoriesFailed);
+            PlayFabAdminAPI.SetTitleInternalData(dataRequest, OnCategoriesSaved, OnSeTitleDataFailed);
         }
 
         private void OnCategoriesSaved(SetTitleDataResult result)
         {
             HideProgress();
-            GetCategories();
+            GetTitleData();
         }
 
-        private void OnSaveCategoriesFailed(PlayFabError error)
+        private void OnSeTitleDataFailed(PlayFabError error)
         {
             HideProgress();
-            Debug.Log(error.Error);
             AddErrorLog(error);
         }
 
@@ -1006,26 +1069,29 @@ namespace CBS.Editor
         }
 
         // remove item
-        private void RemoveItem(CatalogItem pack)
+        private void RemoveItem(CatalogItem item)
         {
-            if (Items.Contains(pack))
+            var itemID = item.ItemId;
+            if (Items.Contains(item))
             {
-                Icons.RemoveSprite(pack.ItemId);
-                Items.Remove(pack);
+                Items.Remove(item);
                 Items.TrimExcess();
             }
-            if (Packs.Contains(pack))
+            if (Packs.Contains(item))
             {
-                Icons.RemoveSprite(pack.ItemId);
-                Packs.Remove(pack);
+                Packs.Remove(item);
                 Packs.TrimExcess();
             }
-            if (LootBoxes.Contains(pack))
+            if (LootBoxes.Contains(item))
             {
-                Icons.RemoveSprite(pack.ItemId);
-                LootBoxes.Remove(pack);
+                LootBoxes.Remove(item);
                 LootBoxes.TrimExcess();
             }
+            Icons.RemoveSprite(itemID);
+            Recipes.RemoveRecipe(itemID);
+            Upgrades.RemoveUpgrade(itemID);
+            PrefabData.RemoveAsset(itemID);
+            ScriptableData.RemoveAsset(itemID);
             OverrideCatalog();
         }
 
@@ -1040,7 +1106,7 @@ namespace CBS.Editor
             var dataRequest = new UpdateCatalogItemsRequest
             {
                 Catalog = allItems,
-                CatalogVersion = CBSConstants.ItemsCatalogID
+                CatalogVersion = CatalogKeys.ItemsCatalogID
             };
 
             PlayFabAdminAPI.SetCatalogItems(dataRequest, OnCatalogUpdated, OnCatalogUpdatedFailed);
@@ -1051,9 +1117,10 @@ namespace CBS.Editor
         {
             ShowProgress();
 
-            var dataRequest = new UpdateCatalogItemsRequest {
+            var dataRequest = new UpdateCatalogItemsRequest
+            {
                 Catalog = Items,
-                CatalogVersion = CBSConstants.ItemsCatalogID,
+                CatalogVersion = CatalogKeys.ItemsCatalogID,
                 SetAsDefaultCatalog = true
             };
 
@@ -1064,14 +1131,48 @@ namespace CBS.Editor
         {
             HideProgress();
 
-            GetItemsCatalog();
+            SaveItemsMetaData();
         }
 
         private void OnCatalogUpdatedFailed(PlayFabError error)
         {
             HideProgress();
-            Debug.Log(error.Error);
             AddErrorLog(error);
+        }
+
+        private void SaveItemsMetaData()
+        {
+            ShowProgress();
+
+            string recipesRawData = JsonPlugin.ToJsonCompress(Recipes);
+
+            var recipeRequest = new SetTitleDataRequest
+            {
+                Key = TitleKeys.ItemsRecipeKey,
+                Value = recipesRawData
+            };
+
+            PlayFabAdminAPI.SetTitleInternalData(recipeRequest, OnRecipeDataSaved, OnSeTitleDataFailed);
+        }
+
+        private void OnRecipeDataSaved(SetTitleDataResult result)
+        {
+            string upgradesRawData = JsonPlugin.ToJsonCompress(Upgrades);
+
+            var upgradesRequest = new SetTitleDataRequest
+            {
+                Key = TitleKeys.ItemsUpgradeKey,
+                Value = upgradesRawData
+            };
+
+            PlayFabAdminAPI.SetTitleInternalData(upgradesRequest, OnUpgradesDataSaved, OnSeTitleDataFailed);
+        }
+
+        private void OnUpgradesDataSaved(SetTitleDataResult result)
+        {
+            HideProgress();
+
+            GetItemsCatalog();
         }
 
         // get items
@@ -1080,7 +1181,7 @@ namespace CBS.Editor
             ShowProgress();
             var dataRequest = new GetCatalogItemsRequest
             {
-                CatalogVersion = CBSConstants.ItemsCatalogID
+                CatalogVersion = CatalogKeys.ItemsCatalogID
             };
 
             var succesCallback = finish == null ? OnItemsCatalogGetted : finish;
@@ -1091,7 +1192,7 @@ namespace CBS.Editor
         private void OnItemsCatalogGetted(GetCatalogItemsResult result)
         {
             HideProgress();
-            Items = result.Catalog.Where(x=>x.Bundle == null && x.Container == null).ToList();
+            Items = result.Catalog.Where(x => x.Bundle == null && x.Container == null).ToList();
             Packs = result.Catalog.Where(x => x.Bundle != null).ToList();
             LootBoxes = result.Catalog.Where(x => x.Container != null).ToList();
         }
@@ -1099,7 +1200,6 @@ namespace CBS.Editor
         private void OnGetCatalogFailed(PlayFabError error)
         {
             HideProgress();
-            Debug.Log(error.Error);
             AddErrorLog(error);
         }
 
@@ -1117,7 +1217,6 @@ namespace CBS.Editor
 
         private void OnCurrenciesListGetted(ListVirtualCurrencyTypesResult result)
         {
-            Debug.Log("OnCurrenciesListGetted");
             HideProgress();
             VirtualCurrencies = result.VirtualCurrencies;
         }

@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CBS.UI
 {
@@ -15,7 +13,7 @@ namespace CBS.UI
         {
             if (CircleTransform == null)
                 return;
-            CircleTransform.Rotate(new Vector3(0, 0 ,-AnimationSpeed * Time.deltaTime));
+            CircleTransform.Rotate(new Vector3(0, 0, -AnimationSpeed * Time.deltaTime));
         }
     }
 }

@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CBS.Scriptable
 {
@@ -8,9 +6,5 @@ namespace CBS.Scriptable
     public class TournamentPrefabs : CBSScriptable
     {
         public override string ResourcePath => "Scriptable/TournamentPrefabs";
-
-        public GameObject TournamentWindow;
-        public GameObject TournamentUser;
-        public GameObject TournamentFinish;
     }
 }

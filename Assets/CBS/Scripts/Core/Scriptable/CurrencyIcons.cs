@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Utils;
 using UnityEngine;
 
 namespace CBS.Scriptable
@@ -12,5 +11,15 @@ namespace CBS.Scriptable
         public override string EditorPath => "Assets/CBS_External/Resources";
 
         public override string EditorAssetName => "CurrencyIcons.asset";
+
+        public override Sprite GetSprite(string id)
+        {
+            if (id == PlayfabUtils.REAL_MONEY_CODE)
+            {
+                var currencyConfig = Get<CurrencyConfigData>();
+                return currencyConfig.RMCurrencyIcon;
+            }
+            return base.GetSprite(id);
+        }
     }
 }

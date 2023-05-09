@@ -1,6 +1,5 @@
-﻿using CBS.Scriptable;
-using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,38 +11,56 @@ namespace CBS.UI
         private Text ValueTitle;
         [SerializeField]
         private Image IconImage;
+        [SerializeField]
+        private CurrencyRechargeTimer Timer;
 
-        private string CurrencyCode { get; set; }
-        private int CurrencyValue { get; set; }
-
-        private CurrencyIcons Icons { get; set; }
+        private CBSCurrency Currency { get; set; }
         private CurrencyPrefabs Prefabs { get; set; }
 
         private void Awake()
         {
-            Icons = CBSScriptable.Get<CurrencyIcons>();
             Prefabs = CBSScriptable.Get<CurrencyPrefabs>();
         }
 
-        public void Display(string code, int value)
+        public void Display(CBSCurrency currency)
         {
-            CurrencyCode = code;
-            CurrencyValue = value;
+            Currency = currency;
             // draw ui
-            ValueTitle.text = CurrencyValue.ToString();
-            IconImage.sprite = Icons.GetSprite(CurrencyCode);
+            ValueTitle.text = Currency.ToString();
+            IconImage.sprite = Currency.GetSprite();
+            CheckTimer();
         }
 
-        public void UpdateCurrency(string code, int value)
+        public void UpdateCurrency(CBSCurrency currency)
         {
-            if (code == CurrencyCode)
+            if (currency.Code == Currency.Code)
             {
-                CurrencyValue = value;
-                ValueTitle.text = CurrencyValue.ToString();
+                Currency = currency;
+                ValueTitle.text = Currency.ToString();
+                CheckTimer();
             }
         }
 
-        public void AddCurrency()
+        private void CheckTimer()
+        {
+            if (!Currency.Rechargeable)
+            {
+                Timer.gameObject.SetActive(false);
+                return;
+            }
+            else if (!Currency.IsMaxRecharge())
+            {
+                Timer.gameObject.SetActive(true);
+                Timer.StartTimer(Currency);
+            }
+            else
+            {
+                Timer.gameObject.SetActive(false);
+            }
+        }
+
+        // button click
+        public void ShowCurrenciesWindow()
         {
             var shopPrefab = Prefabs.CurrenciesPacks;
             UIView.ShowWindow(shopPrefab);

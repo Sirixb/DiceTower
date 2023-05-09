@@ -1,6 +1,6 @@
 ﻿using PlayFab;
+using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -39,7 +39,13 @@ namespace CBS.Editor
 
         public static T Get<T>() where T : BaseConfigurator, new()
         {
-            return (T)AllConfigurator.LastOrDefault(x => x.GetType() == typeof(T));
+            var module = (T)AllConfigurator.LastOrDefault(x => x.GetType() == typeof(T));
+            if (module == null)
+            {
+                module = new T();
+                AllConfigurator.Add(module);
+            }
+            return module;
         }
 
 
@@ -65,9 +71,9 @@ namespace CBS.Editor
                 colorLine.a = 0.5f;
                 EditorUtils.DrawUILine(colorLine, 4, 20);
                 GUILayout.Space(2);
-                
+
                 OnDrawInside();
-                
+
                 if (DrawScrollView)
                     EditorGUILayout.EndScrollView();
             }
@@ -101,7 +107,18 @@ namespace CBS.Editor
 
         protected void AddErrorLog(PlayFabError error)
         {
-            Debug.LogError(error?.ErrorMessage);
+            Debug.LogError(error?.Error);
+            Debug.LogError(error?.GenerateErrorReport());
+        }
+
+        protected void AddErrorLog(CBSError error)
+        {
+            Debug.LogError(error?.Message);
+        }
+
+        protected void AddErrorLog(FunctionExecutionError error)
+        {
+            Debug.LogError(error.Message);
         }
     }
 }
