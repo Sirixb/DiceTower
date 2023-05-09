@@ -49,21 +49,28 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class RoomResultInfo // this contains valuable info about the outcome of the room (winning/losing, etc.. :)
+    public class ActivityResultInfo // this contains valuable info about the outcome of the room (winning/losing, etc.. :)
     {
         public bool IsPlayerWin { get; set; }
     }
 
-    public class TreasureRoomActivityResult : RoomResultInfo
+    public class TreasureRoomActivityResult : ActivityResultInfo
     {
         public EquipmentType EquipmentWon { get; set; }
     }
 
-    public class CombatRoomResultInfo : RoomResultInfo
+    public class CombatRoomResultInfo : ActivityResultInfo
     {
         public int TotalCoins { get; set; }
         public int LostCoins { get; set; }
         public int TotalLife { get; set; }
+
+        public int PlayerMaxLife { get; set; } = -1;
+    }
+
+    public class RunActivityResultInfo : ActivityResultInfo
+    {
+
     }
 
     public class BossRoomActivityResult : CombatRoomResultInfo

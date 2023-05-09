@@ -39,6 +39,7 @@ namespace DiceTowerNew
 
             _roomsContainer = new RoomsControllersContainer(_clientSender, _mainCamera);
 
+            // this should come from playfab/azure
             _playerData = new PlayerData()
             {
                 RunData = new PlayerRunData() { Coins = 12, Life = 10, Intuition = 0, Equipment = new PlayerEquipment() }
@@ -78,12 +79,12 @@ namespace DiceTowerNew
             }
         }
         
-        private void OnRoomActivityFinished(RoomResultInfo result)
+        private void OnRoomActivityFinished(ActivityResultInfo result)
         {
             _currentRoom.UI.ResultControl.ShowResult(result, () => OnContinue(result));
         }
 
-        private void OnContinue(RoomResultInfo result)
+        private void OnContinue(ActivityResultInfo result)
         {
             if (result.IsPlayerWin)
             {
@@ -107,9 +108,7 @@ namespace DiceTowerNew
                             // Do something if the tower is completed
                             Debug.Log("Tower completed");
 
-                            //TODO: It should show a message.
-
-                            _screenManager.GoTo(ScreenCategory.Home);
+                            ShowRunEndUI();
                         }
                     }
                   
@@ -126,11 +125,18 @@ namespace DiceTowerNew
                 {
                     Debug.Log("Player loses");
 
-                    _currentRoom?.OnClosed();
-                    _screenManager.GoTo(ScreenCategory.Home);
+                    ShowRunEndUI();
+
+                  
                     //--_towerMapController.ShowMap();
                 });
             }
+        }
+
+        private void ShowRunEndUI()
+        {
+            _currentRoom?.OnClosed();
+            _screenManager.GoTo(ScreenCategory.Home);
         }
 
         public override void OnExit()
