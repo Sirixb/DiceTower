@@ -12,7 +12,9 @@ namespace DiceTowerNew
 
         public override void ShowResult(RunActivityResultInfo result, Action onContinue)
         {
+            
 
+            _ui.OnContinue = onContinue;
         }
     }
 }

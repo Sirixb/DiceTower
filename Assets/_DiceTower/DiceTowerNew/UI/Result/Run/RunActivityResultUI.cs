@@ -8,6 +8,11 @@ namespace DiceTowerNew
 {
     public class RunActivityResultUI : MonoBehaviour
     {
+        public Action OnContinue { get; set; }
 
+        public void _OnContinue()
+        {
+            OnContinue.Invoke();
+        }
     }
 }
