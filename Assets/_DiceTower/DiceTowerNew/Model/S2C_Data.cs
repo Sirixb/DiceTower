@@ -73,6 +73,6 @@ namespace DiceTowerNew
     {
         public int FloorIndex { get; set; }
 
-        public bool Is { get; set; }
+        public bool IsTowerComplete { get; set; }
     }
 }

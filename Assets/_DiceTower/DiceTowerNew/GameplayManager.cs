@@ -95,15 +95,23 @@ namespace DiceTowerNew
                 {
                     var res = msg as S2C_ReqTowerNextFloor;
 
-                    if (res.Success == ErrorCode.Success)
+                    if (!res.IsTowerComplete)
                     {
-                        _towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
-                    }
-                    else if (res.Success == ErrorCode.NoMoreFloorsToLoad)
-                    {
-                        _clientSender.ReqTower(S2C_ReqTower);
-                    }
+                        if (res.Success == ErrorCode.Success)
+                        {
+                            _towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
+                        }
+                        else if (res.Success == ErrorCode.NoMoreFloorsToLoad)
+                        {
+                            _clientSender.ReqTower(S2C_ReqTower);
+                        }
 
+                    }
+                    else
+                    {
+                        // Do something if the tower is completed
+                    }
+                 
                     _currentRoom?.OnClosed();
                     _towerMapController.ShowMap();
                 });
