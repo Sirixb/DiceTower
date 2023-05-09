@@ -107,13 +107,14 @@ namespace DiceTowerNew
             if (_currentFloor + 1 < _data.Length)
             {
                 _currentFloor++;
-                res.Success = ErrorCode.Success;
             }
             else
             {
                 _currentFloor = 0;
-                res.Success = ErrorCode.NoMoreFloorsToLoad;
+                res.IsTowerComplete = true;
             }
+
+            res.Success = ErrorCode.Success;
 
             res.FloorIndex = _currentFloor;
 

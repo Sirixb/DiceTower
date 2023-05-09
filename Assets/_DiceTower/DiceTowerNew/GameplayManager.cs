@@ -59,19 +59,18 @@ namespace DiceTowerNew
             var res = msg as S2C_ReqTower;
 
             _towerMapController.BuildTower(res);
-
         }
 
         private void S2C_ReqGeneratedRoom(S2C_ResponseBase msg)
         {
-            var res = msg as S2C_ReqGeneratedRoom;
+            var response = msg as S2C_ReqGeneratedRoom;
             
-            _currentRoom = _roomsContainer.GetRoom(res.Room.GetType());
+            _currentRoom = _roomsContainer.GetRoom(response.Room.GetType());
 
             if(_currentRoom != null)
             {
                 _towerMapController.HideMap();
-                _currentRoom.OnInitialized(_playerData.RunData, res.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
+                _currentRoom.OnInitialized(_playerData.RunData, response.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
             }
             else
             {
@@ -81,8 +80,6 @@ namespace DiceTowerNew
         
         private void OnRoomActivityFinished(RoomResultInfo result)
         {
-            // TODO: Remove all this, this should has a tunelling to decide what to do depending the result type.
-
             _currentRoom.UI.ResultControl.ShowResult(result, () => OnContinue(result));
         }
 
@@ -95,23 +92,26 @@ namespace DiceTowerNew
                 {
                     var res = msg as S2C_ReqTowerNextFloor;
 
-                    if (!res.IsTowerComplete)
+                    if (res.Success == ErrorCode.Success)
                     {
-                        if (res.Success == ErrorCode.Success)
+                        if (!res.IsTowerComplete)
                         {
                             _towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
+                            //else if (res.Success == ErrorCode.NoMoreFloorsToLoad)
+                            //{
+                            //    _clientSender.ReqTower(S2C_ReqTower);
+                            //}
                         }
-                        else if (res.Success == ErrorCode.NoMoreFloorsToLoad)
+                        else
                         {
-                            _clientSender.ReqTower(S2C_ReqTower);
-                        }
+                            // Do something if the tower is completed
+                            Debug.Log("Tower completed");
 
+                            _screenManager.GoTo(ScreenCategory.Home);
+                        }
                     }
-                    else
-                    {
-                        // Do something if the tower is completed
-                    }
-                 
+                  
+                    
                     _currentRoom?.OnClosed();
                     _towerMapController.ShowMap();
                 });

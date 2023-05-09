@@ -8,8 +8,7 @@ namespace DiceTowerNew
     public enum ErrorCode
     {
         Fail,
-        Success,
-        NoMoreFloorsToLoad
+        Success
     }
 
     // S2C = "Server to client"
