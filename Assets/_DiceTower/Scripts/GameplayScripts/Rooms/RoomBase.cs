@@ -70,9 +70,9 @@ namespace DiceTower
             if (_roomData.betCost <= 0) return;
 
             _uiHandler.ShowView("Bet");
-            _betController.Show(
-                descriptionText: $"Bet {_roomData.betCost} coin{(_roomData.betCost > 1 ? "s" : "")} to continue");
-            _betController.BindOnAcceptAction(AcceptBet);
+            //_betController.Show(
+            //    descriptionText: $"Bet {_roomData.betCost} coin{(_roomData.betCost > 1 ? "s" : "")} to continue");
+            //_betController.BindOnAcceptAction(AcceptBet);
         }
 
         public abstract void PlayRoom();

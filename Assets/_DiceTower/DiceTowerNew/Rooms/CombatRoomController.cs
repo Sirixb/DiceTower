@@ -51,8 +51,9 @@ namespace DiceTowerNew
             RoomUI.BetUIControl.UnBindOnAcceptAction(OnBetAccept);
             RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
 
-            RoomUI.BetUIControl.Show("Double your bet?", "Enemies will get stronger");
+            RoomUI.BetUIControl.Show(RoomUI, "Double your bet?", "Enemies will get stronger", false, Consts.WaitToShowBetDoubleScreen);
         }
+
 
         private void OnBetAccept(bool accepted)
         {

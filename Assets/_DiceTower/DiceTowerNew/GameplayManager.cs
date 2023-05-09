@@ -107,6 +107,8 @@ namespace DiceTowerNew
                             // Do something if the tower is completed
                             Debug.Log("Tower completed");
 
+                            //TODO: It should show a message.
+
                             _screenManager.GoTo(ScreenCategory.Home);
                         }
                     }
