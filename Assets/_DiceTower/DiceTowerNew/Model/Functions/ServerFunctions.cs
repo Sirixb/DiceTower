@@ -57,7 +57,7 @@ namespace DiceTowerNew
             }
         }
 
-        // save this data in Playfab
+        // save this data in Playfab?
         private static int _currentFloor;
         private static TowerFloorData[] _data;
 
