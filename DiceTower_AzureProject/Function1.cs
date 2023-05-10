@@ -8,11 +8,11 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 
-namespace Timba.DiceTower.AzureFunctions
+namespace DiceTower_AzureProject
 {
-    public static class TestAzureFunction
+    public static class Function1
     {
-        [FunctionName("TestAzureFunction")]
+        [FunctionName("Function1")]
         public static async Task<IActionResult> Run(
             [HttpTrigger(AuthorizationLevel.Function, "get", "post", Route = null)] HttpRequest req,
             ILogger log)
