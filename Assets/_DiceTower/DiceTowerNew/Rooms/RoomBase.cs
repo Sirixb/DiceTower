@@ -20,12 +20,13 @@ namespace DiceTowerNew
         protected Action<ActivityResultInfo> OnRoomActivityFinished { get; private set; }
 
         private PoolManager _poolManager;
-        public PoolManager PoolManager => _poolManager;
-        private T _data;
-        protected T RoomData => _data;
         private Canvas _canvasRoom;
         private UI _roomUI;
+        private T _data;
+
+        protected PoolManager PoolManager => _poolManager;
         RoomUIBase IRoomBase.UI => _roomUI;
+        protected T RoomData => _data;
 
         public UI RoomUI 
         {
