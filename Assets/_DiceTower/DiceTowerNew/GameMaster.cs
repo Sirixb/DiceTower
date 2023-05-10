@@ -10,6 +10,7 @@ namespace DiceTowerNew
     {
         private GameAssetsManager _assetDatabase;
         [SerializeField] private GameplayManager _gameplayManager;
+        [SerializeField] private bool _isUsingRemoteRequests;
 
         private List<GameSystemBase> _gameSystems;
 
@@ -20,7 +21,7 @@ namespace DiceTowerNew
             //// Maybe this is not necessary since this object will be load always in scene
             //DontDestroyOnLoad(this);
 
-            _clientSender = new ClientMsgSender(new LocalRequestHandler());
+            _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() :  new LocalRequestHandler());
 
             _assetDatabase = new GameAssetsManager();
 

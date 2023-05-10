@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using DiceTower.Shared;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,6 +17,7 @@ namespace DiceTowerNew
     public class S2C_ResponseBase
     {
         public ErrorCode Success { get; set; }
+        public string ErrorMessage { get; set; } = null;
     }
 
     [Serializable]
@@ -74,5 +76,11 @@ namespace DiceTowerNew
         public int FloorIndex { get; set; }
 
         public bool Is { get; set; }
+    }
+    
+    [Serializable]
+    public class S2C_ReqCurrency: S2C_ResponseBase
+    {
+        public Dictionary<CurrencyType, int> Currencies { get; set; }
     }
 }
