@@ -24,7 +24,19 @@ namespace DiceTowerNew
 		}
 		
 		
-		
+		private void CheckRoomActivityStatus()
+        {
+
+
+            // OnRoomActivityFinished.Invoke(new CombatRoomResultInfo()
+            // {
+            //     IsPlayerWin = true,
+            //     TotalCoins = _playerRunData.Coins,
+            //     TotalLife = _playerRunData.Life,
+            //     LostCoins = 0
+            // });
+
+        }
 		
 	}
 }
