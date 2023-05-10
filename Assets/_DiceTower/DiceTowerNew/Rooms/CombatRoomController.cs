@@ -33,7 +33,7 @@ namespace DiceTowerNew
 
             _pairing = new Stack<PairCompare>();
             _currentComparison = new PairCompare();
-            
+
             _enemiesInRoom.Clear();
 
             _playerRunData.Coins -= _enemiesInRoom.Count;
@@ -51,8 +51,9 @@ namespace DiceTowerNew
             RoomUI.BetUIControl.UnBindOnAcceptAction(OnBetAccept);
             RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
 
-            RoomUI.BetUIControl.Show("Double your bet?", "Enemies will get stronger");
+            RoomUI.BetUIControl.Show(RoomUI, "Double your bet?", "Enemies will get stronger", false, Consts.WaitToShowBetDoubleScreen);
         }
+
 
         private void OnBetAccept(bool accepted)
         {
@@ -143,7 +144,7 @@ namespace DiceTowerNew
             //    _currentComparison = new PairCompare();
             //}
 
-           
+
             if (_currentComparison.IsValid)
             {
                 // When a comparison is finished move the stack.
@@ -321,10 +322,8 @@ namespace DiceTowerNew
             }
         }
 
-        public override void OnClosed()
+        protected override void OnClosed()
         {
-            base.OnClosed();
-
             // TODO: Don't destroy reuse
             for (int i = 0; i < _enemiesInRoom.Count; i++)
             {

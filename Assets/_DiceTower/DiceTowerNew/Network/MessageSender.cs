@@ -40,6 +40,13 @@ namespace DiceTowerNew
             Send(req, onResult);
         }
 
+        public void ReqRunLost(S2cCallback onResult)
+        {
+            var req = new C2S_ReqRunLost();
+
+            Send(req, onResult);
+        }
+
         // TODO: This is for the home menu
         public void ReqTowersInfo(S2cCallback onResult) { }
 

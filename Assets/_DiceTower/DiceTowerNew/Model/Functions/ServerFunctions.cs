@@ -57,7 +57,7 @@ namespace DiceTowerNew
             }
         }
 
-        // save this data in Playfab
+        // save this data in Playfab?
         private static int _currentFloor;
         private static TowerFloorData[] _data;
 
@@ -100,24 +100,32 @@ namespace DiceTowerNew
             return response;
         }
 
-        public static S2C_ResponseBase SendUpdateTower(C2S_ReqTowerNextFloor msg)
+        public static S2C_ResponseBase SendRoomCompleteSuccess(C2S_ReqTowerNextFloor msg)
         {
             var res = new S2C_ReqTowerNextFloor();
 
             if (_currentFloor + 1 < _data.Length)
             {
                 _currentFloor++;
-                res.Success = ErrorCode.Success;
             }
             else
             {
                 _currentFloor = 0;
-                res.Success = ErrorCode.NoMoreFloorsToLoad;
+                res.IsTowerComplete = true;
             }
+
+            res.Success = ErrorCode.Success;
 
             res.FloorIndex = _currentFloor;
 
             return res;
+        }
+
+        public static S2C_ResponseBase SendRunLost(C2S_ReqRunLost msg)
+        {
+            _currentFloor = 0;
+
+            return new S2C_ResponseBase() { Success = ErrorCode.Success };
         }
 
         public static S2C_ResponseBase SendGeneratedRoom(C2S_ReqGeneratedRoom msg)

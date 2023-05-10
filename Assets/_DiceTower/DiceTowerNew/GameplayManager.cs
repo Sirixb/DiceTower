@@ -7,149 +7,179 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-	public class GameplayManager : GameSystemBase
-	{
-		private IRoomBase _currentRoom;
+    public class GameplayManager : GameSystemBase
+    {
+        private IRoomBase _currentRoom;
 
-		private PlayerData _playerData;
-		private PoolManager _poolManager;
-		private GameAssetsManager _assetDatabase;
+        private PlayerData _playerData;
+        private PoolManager _poolManager;
+        private GameAssetsManager _assetDatabase;
 
-		[SerializeField] private TowerMapController _towerMapController;
-		[SerializeField] private Camera _mainCamera;
-		[SerializeField] private Canvas _canvasRoom;
+        [SerializeField] private TowerMapController _towerMapController;
+        [SerializeField] private RunActivityResultUIControl _runUIControl;
 
-		private RoomsControllersContainer _roomsContainer;
-		private ClientMsgSender _clientSender;
+        [SerializeField] private Camera _mainCamera;
+        [SerializeField] private Canvas _canvasRoom;
 
-		private void Awake()
-		{
-			_assetDatabase = new GameAssetsManager();
+        private RoomsControllersContainer _roomsContainer;
+        private ClientMsgSender _clientSender;
+        private ScreenManager _screenManager;
 
-			_poolManager = new PoolManager(_assetDatabase);
+        private void Awake()
+        {
+            _assetDatabase = new GameAssetsManager();
 
-			_towerMapController.OnLoadRoom = OnLoadRoom;
-		}
+            _poolManager = new PoolManager(_assetDatabase);
 
-		public override void OnInit(ClientMsgSender clientSender)
-		{
-			_clientSender = clientSender;
+            _towerMapController.OnLoadRoom = OnLoadRoom;
+        }
 
-			_roomsContainer = new RoomsControllersContainer(_clientSender, _mainCamera);
+        public override void OnInit(ClientMsgSender clientSender, ScreenManager screen)
+        {
+            _clientSender = clientSender;
+            _screenManager = screen;
 
-			_playerData = new PlayerData()
-			{
-				RunData = new PlayerRunData() { Coins = 12, Life = 10, Intuition = 0, Equipment = new PlayerEquipment() }
-			};
+            _roomsContainer = new RoomsControllersContainer(_clientSender, _mainCamera);
 
-			_clientSender.ReqTower(S2C_ReqTower);
-		}
-		
-		private void OnLoadRoom(RoomType roomData)
-		{
-			_playerData.RunData.Life = 10;
+            // this should come from playfab/azure
+            _playerData = new PlayerData()
+            {
+                RunData = new PlayerRunData() { Coins = 12, Life = 10, Intuition = 0, Equipment = new PlayerEquipment() }
+            };
 
-			_clientSender.ReqGeneratedRoom(roomData, S2C_ReqGeneratedRoom);
-		}
+            _clientSender.ReqTower(S2C_ReqTower);
+        }
 
-		private void S2C_ReqTower(S2C_ResponseBase msg)
-		{
-			var res = msg as S2C_ReqTower;
+        private void OnLoadRoom(RoomType roomData)
+        {
+            _playerData.RunData.Life = 10;
 
-			_towerMapController.BuildTower(res);
+            _clientSender.ReqGeneratedRoom(roomData, S2C_ReqGeneratedRoom);
+        }
 
-		}
+        private void S2C_ReqTower(S2C_ResponseBase msg)
+        {
+            var res = msg as S2C_ReqTower;
 
-		private void S2C_ReqGeneratedRoom(S2C_ResponseBase msg)
-		{
-			var res = msg as S2C_ReqGeneratedRoom;
-			
-			_currentRoom = _roomsContainer.GetRoom(res.Room.GetType());
+            _towerMapController.BuildTower(res);
+        }
 
-			if(_currentRoom != null)
-			{
-				_towerMapController.HideMap();
-				_currentRoom.OnInitialized(_playerData.RunData, res.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
-			}
-			else
-			{
-				Debug.Log("The room for this game doesn't exist");
-			}
-		}
-		
-		private void OnRoomActivityFinished(RoomResultInfo result)
-		{
-			// TODO: Remove all this, this should has a tunelling to decide what to do depending the result type.
+        private void S2C_ReqGeneratedRoom(S2C_ResponseBase msg)
+        {
+            var response = msg as S2C_ReqGeneratedRoom;
 
-			_currentRoom.UI.ResultControl.ShowResult(result, () => OnContinue(result));
-		}
+            _currentRoom = _roomsContainer.GetRoom(response.Room.GetType());
 
-		private void OnContinue(RoomResultInfo result)
-		{
-			var test_REMOVE = result as CombatRoomResultInfo;
+            if (_currentRoom != null)
+            {
+                _towerMapController.HideMap();
+                _currentRoom.OnInitialized(_playerData.RunData, response.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
+            }
+            else
+            {
+                Debug.Log("The room for this game doesn't exist");
+            }
+        }
 
-			if (test_REMOVE.IsPlayerWin)
-			{
-				Debug.Log("Player wins");
-				_clientSender.ReqTowerNextFloor((msg) =>
-				{
-					var res = msg as S2C_ReqTowerNextFloor;
+        private void OnRoomActivityFinished(ActivityResultInfo result)
+        {
+            if (result.IsPlayerWin)
+            {
+                _currentRoom.UI.ResultControl.ShowResult(result, () => OnWinResult(result));
+            }
+            else
+            {
+                _clientSender.ReqRunLost((msg) =>
+                {
+                    Debug.Log("Player loses");
 
-					if (res.Success == ErrorCode.Success)
-					{
-						_towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
-					}
-					else if (res.Success == ErrorCode.NoMoreFloorsToLoad)
-					{
-						_clientSender.ReqTower(S2C_ReqTower);
-					}
+                    ShowRunEndUI(result);
+                    //--_towerMapController.ShowMap();
+                });
+            }
+        }
 
-					_currentRoom?.OnClosed();
-					_towerMapController.ShowMap();
-				});
-				// Bet system.
-				// TODO: Give player the coins he won
-			}
-			else
-			{
-				Debug.Log("Player loses");
+        // After the result is shown and the user clicks continue.
+        private void OnWinResult(ActivityResultInfo result)
+        {
+            //if (result.IsPlayerWin)
+            {
+                Debug.Log("Player wins");
+                _clientSender.ReqTowerNextFloor((msg) =>
+                {
+                    var res = msg as S2C_ReqTowerNextFloor;
 
-				_currentRoom?.OnClosed();
-				_towerMapController.ShowMap();
-			}
-		}
-		
-		public void OnContinueTreasure()
-		{
-			Debug.Log("Gameplay Treasure Llamado");
-			_clientSender.ReqTowerNextFloor((msg) =>
-				{
-					var res = msg as S2C_ReqTowerNextFloor;
-					if (res.Success == ErrorCode.Success)
-					{
-						_towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
-					}
-					else if (res.Success == ErrorCode.NoMoreFloorsToLoad)
-					{
-						_clientSender.ReqTower(S2C_ReqTower);
-					}
+                    if (res.Success == ErrorCode.Success)
+                    {
+                        if (!res.IsTowerComplete)
+                        {
+                            _towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
+                            //else if (res.Success == ErrorCode.NoMoreFloorsToLoad)
+                            //{
+                            //    _clientSender.ReqTower(S2C_ReqTower);
+                            //}
 
-					_currentRoom?.OnClosed();
-					_towerMapController.ShowMap();
-				});
-		}
+                            _currentRoom?.OnClosed();
+                            _towerMapController.ShowMap();
+                        }
+                        else
+                        {
+                            // Do something if the tower is completed
+                            Debug.Log("Tower completed");
 
-		public override void OnExit()
-		{
+                            ShowRunEndUI(result);
 
-		}
+                            return;
+                        }
+                    }
+                    else
+                    {
+                        Debug.LogError("Cannot have next floor, terminal error");
+                    }
 
-		public void Update()
-		{
-			if(_currentRoom != null)
-			{
-				_currentRoom.Update();
-			}
-		}
-	}
+                });
+                // Bet system.
+                // TODO: Give player the coins he won
+            }
+            //else
+            //{
+            //    _clientSender.ReqRunLost((msg) =>
+            //    {
+            //        Debug.Log("Player loses");
+
+            //        ShowRunEndUI(result);
+            //        //--_towerMapController.ShowMap();
+            //    });
+            //}
+        }
+
+        private void ShowRunEndUI(ActivityResultInfo currentActivityResult)
+        {
+            var runResult = new RunActivityResultInfo() 
+            {
+                // since the last activity will determine when the run ends, is fine to use its player win status
+                IsPlayerWin = currentActivityResult.IsPlayerWin, 
+                
+            };
+
+            _runUIControl.ShowResult(runResult, () =>
+            {
+                _currentRoom?.OnClosed();
+                _screenManager.GoTo(ScreenCategory.Home);
+            });
+        }
+
+        public override void OnExit()
+        {
+
+        }
+
+        public void Update()
+        {
+            if (_currentRoom != null)
+            {
+                _currentRoom.Update();
+            }
+        }
+    }
 }

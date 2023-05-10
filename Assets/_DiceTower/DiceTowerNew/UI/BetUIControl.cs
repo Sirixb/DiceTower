@@ -9,23 +9,22 @@ namespace DiceTowerNew
     {
         [SerializeField] private BetUI _betUI;
 
-        public void Show(string titleText = null, string descriptionText = null, bool isOnlyAcceptingTheBet = false, float delay = 2)
+        public void Show(MonoBehaviour caller, string titleText = null, string descriptionText = null, bool isOnlyAcceptingTheBet = false, float delay = 2)
         {
             _betUI.IsOnlyAccepting(isOnlyAcceptingTheBet);
             _betUI.SetTitleText(titleText);
             _betUI.SetDescriptionText(descriptionText);
 
-            // StartCoroutine(WaitToShow(delay));
+            _betUI.gameObject.SetActive(false);
 
-            // remove
-            _betUI.gameObject.SetActive(true);
-
+            caller.StartCoroutine(WaitToShow(delay));
         }
 
         private IEnumerator WaitToShow(float delay)
         {
             yield return new WaitForSeconds(delay);
 
+            Debug.Log("Show bet");
             _betUI.gameObject.SetActive(true);
         }
 

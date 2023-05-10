@@ -8,8 +8,7 @@ namespace DiceTowerNew
     public enum ErrorCode
     {
         Fail,
-        Success,
-        NoMoreFloorsToLoad
+        Success
     }
 
     // S2C = "Server to client"
@@ -73,6 +72,6 @@ namespace DiceTowerNew
     {
         public int FloorIndex { get; set; }
 
-        public bool Is { get; set; }
+        public bool IsTowerComplete { get; set; }
     }
 }

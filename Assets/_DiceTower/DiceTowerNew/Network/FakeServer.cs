@@ -17,7 +17,8 @@ namespace DiceTowerNew
                 { typeof(C2S_ReqTower),    x => ServerFunctions.SendTowerLayout(x as C2S_ReqTower) },
                 { typeof(C2S_ReqPairsComparison),    x => ServerFunctions.SendComparePair(x as C2S_ReqPairsComparison) },
                 { typeof(C2S_ReqGeneratedRoom),    x => ServerFunctions.SendGeneratedRoom(x as C2S_ReqGeneratedRoom) },
-                { typeof(C2S_ReqTowerNextFloor),    x => ServerFunctions.SendUpdateTower(x as C2S_ReqTowerNextFloor) },
+                { typeof(C2S_ReqTowerNextFloor),    x => ServerFunctions.SendRoomCompleteSuccess(x as C2S_ReqTowerNextFloor) },
+                { typeof(C2S_ReqRunLost),    x => ServerFunctions.SendRunLost(x as C2S_ReqRunLost) },
             };
         }
 
