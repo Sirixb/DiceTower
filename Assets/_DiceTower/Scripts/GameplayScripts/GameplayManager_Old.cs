@@ -9,7 +9,7 @@ using Random = System.Random;
 
 namespace DiceTower
 {
-    public class GameplayManager : MonoBehaviour
+    public class GameplayManager_Old : MonoBehaviour
     {
         private Dictionary<RoomType, RoomBase> rooms;
         private List<MinigameController> minigames;

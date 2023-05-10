@@ -91,7 +91,7 @@ namespace DiceTower
         protected override void SetBet()
         {
             _uiHandler.ShowView("Bet");
-            _betController.Show(descriptionText: $"Double your bet?");
+            //_betController.Show(descriptionText: $"Double your bet?");
             _betController.UnBindOnAcceptAction(AcceptBet);
             _betController.BindOnAcceptAction(AcceptBet);
         }

@@ -8,12 +8,12 @@ namespace DiceTowerNew
 {
     public abstract class RoomActivityResultHandlerBase 
     {
-        public abstract void OnActivityFinish(RoomResultInfo result);
+        public abstract void OnActivityFinish(ActivityResultInfo result);
     }
 
     public class CombatRoomActivityHandler : RoomActivityResultHandlerBase
     {
-        public override void OnActivityFinish(RoomResultInfo result)
+        public override void OnActivityFinish(ActivityResultInfo result)
         {
 
         }

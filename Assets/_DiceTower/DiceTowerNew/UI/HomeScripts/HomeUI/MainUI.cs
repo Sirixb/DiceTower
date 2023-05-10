@@ -1,18 +1,16 @@
 using System;
 using System.Collections.Generic;
-using DiceTower;
-using DiceTower;
 using UnityEngine;
 using UnityEngine.UI.Extensions;
 
-namespace DiceTower
+namespace DiceTowerNew
 {
     public class MainUI : MonoBehaviour
     {
-        [SerializeField] private TowerHomeUI towerUIPrefab;
+        //[SerializeField] private TowerHomeUI towerUIPrefab;
         [SerializeField] private Transform towerContainer;
         [SerializeField] private HorizontalScrollSnap scrollSnap;
-        public List<TowerHomeUI> _towerHomeUI = new List<TowerHomeUI>();
+        //public List<TowerHomeUI> _towerHomeUI = new List<TowerHomeUI>();
 
         public event Action<int> SelectTower;
 
@@ -23,21 +21,21 @@ namespace DiceTower
         /// </summary>
         /// <param name="towerData">Data of towers.</param>
         /// <param name="index">Index of the scroll snap.</param>
-        public void SetLevels(TowersData towerData, int index)
+        public void SetLevels(TowerFloorData[] towerData, int index)
         {
-            for (int j = 0; j < towerData.MainRoadTowers.Count || j < _towerHomeUI.Count; j++)
-            {
-                if (j <= _towerHomeUI.Count)
-                {
-                    _towerHomeUI.Add(Instantiate(towerUIPrefab, towerContainer));
-                    _towerHomeUI[j].gameObject.SetActive(true);
-                }
+            //for (int j = 0; j < towerData.Length|| j < _towerHomeUI.Count; j++)
+            //{
+            //    if (j <= _towerHomeUI.Count)
+            //    {
+            //        _towerHomeUI.Add(Instantiate(towerUIPrefab, towerContainer));
+            //        _towerHomeUI[j].gameObject.SetActive(true);
+            //    }
 
-                if (j >= towerData.MainRoadTowers.Count)
-                {
-                    _towerHomeUI[j].gameObject.SetActive(false);
-                }
-            }
+            //    if (j >= towerData.MainRoadTowers.Count)
+            //    {
+            //        _towerHomeUI[j].gameObject.SetActive(false);
+            //    }
+            //}
 
             scrollSnap.UpdateLayout();
             scrollSnap.GoToScreen(0, true);

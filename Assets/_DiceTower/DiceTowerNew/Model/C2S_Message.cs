@@ -41,4 +41,12 @@ namespace DiceTowerNew
     {
         public int UnlockFloorIndex { get; set; }
     }
+
+
+    [Serializable]
+    public class C2S_ReqRunLost : C2S_MessageBase
+    {
+
+    }
+
 }
