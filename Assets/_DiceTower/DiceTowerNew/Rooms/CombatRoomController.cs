@@ -322,10 +322,8 @@ namespace DiceTowerNew
             }
         }
 
-        public override void OnClosed()
+        protected override void OnClosed()
         {
-            base.OnClosed();
-
             // TODO: Don't destroy reuse
             for (int i = 0; i < _enemiesInRoom.Count; i++)
             {

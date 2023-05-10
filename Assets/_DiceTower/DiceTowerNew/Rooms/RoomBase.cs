@@ -58,14 +58,16 @@ namespace DiceTowerNew
         protected abstract void OnInitialized(PlayerRunData playerRunData, T data);
         
         /// <summary>Clean and close room's resources.</summary>
-        public virtual void OnClosed()
+        void IRoomBase.OnClosed()
         {
             // TODO: don't destroy, reuse
             GameObject.Destroy(_roomUI.gameObject);
             _roomUI = default;
 
-
             // Clear resources.
+            OnClosed();
         }
+
+        protected abstract void OnClosed();
     }
 }

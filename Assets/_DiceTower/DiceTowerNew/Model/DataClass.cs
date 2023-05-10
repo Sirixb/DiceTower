@@ -70,7 +70,7 @@ namespace DiceTowerNew
 
     public class RunActivityResultInfo : ActivityResultInfo
     {
-
+        // Data about this entire run.
     }
 
     public class BossRoomActivityResult : CombatRoomResultInfo
@@ -271,7 +271,7 @@ namespace DiceTowerNew
         public PlayerRunData RunData { get; set; }
     }
 
-    public class PlayerRunData
+    public class PlayerRunData : ActivityResultInfo
     {
         public int Coins { get; set; }
         public int Life { get; set; }
