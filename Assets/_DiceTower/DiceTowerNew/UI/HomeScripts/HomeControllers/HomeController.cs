@@ -1,10 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using DiceTower;
-using PlayFab;
-using UnityEditor.PackageManager.Requests;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace DiceTowerNew
 {
