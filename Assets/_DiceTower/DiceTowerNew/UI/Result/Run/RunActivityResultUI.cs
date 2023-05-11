@@ -16,9 +16,29 @@ namespace DiceTowerNew
 
         public Action OnContinue { get; set; }
 
+        public void Init()
+        {
+            _scroll.gameObject.SetActive(false);
+        }
+
         public void _OnContinue()
         {
             OnContinue.Invoke();
+        }
+
+        public void SetTotalCoinsObtained(int totalCoinsCollected)
+        {
+            _totalCoinsCountText.text = totalCoinsCollected.ToString();
+        }
+
+        public void SetTotalEnemiesBeaten(int totalEnemiesBeaten)
+        {
+            _enemiesBeatenCountText.text = totalEnemiesBeaten.ToString();
+        }
+
+        public void SetTotalEquipmentFound(object data)
+        {
+            _scroll.gameObject.SetActive(data != null);
         }
     }
 }

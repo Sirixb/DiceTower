@@ -37,6 +37,11 @@ namespace DiceTowerNew
         public void Init(ClientMsgSender sender)
         {
             _sender = sender;
+
+            for (int i = 0; i < _screenList.Count; i++)
+            {
+                _screenList[i].Obj.gameObject.SetActive(false);
+            }
         }
 
         public void GoTo(ScreenCategory screen)

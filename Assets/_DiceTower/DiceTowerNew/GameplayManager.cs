@@ -50,20 +50,21 @@ namespace DiceTowerNew
                 Life = Consts.StartingPlayerLife,
             };
 
-
+            // this should come from playfab/azure
             _runData = new PlayerRunData()
             {
-                Coins = _playerData.Coins,
+                TotalCoinsObtained = _playerData.Coins,
                 Life = _playerData.Life + 0, // this must change in case the player increases the starting life
                 Equipment = new PlayerEquipment()
             };
-          
+
             _clientSender.ReqTower(S2C_ReqTower);
         }
 
         private void OnLoadRoom(RoomType roomData)
         {
-            _runData.Life = 10;
+            // remove this--------------
+            _runData.Life = Consts.MaxPlayerLife;
 
             _clientSender.ReqGeneratedRoom(roomData, S2C_ReqGeneratedRoom);
         }
@@ -104,7 +105,7 @@ namespace DiceTowerNew
                 {
                     Debug.Log("Player loses");
 
-                    ShowRunEndUI(result);
+                    ShowRunSummaryUI(result);
                     //--_towerMapController.ShowMap();
                 });
             }
@@ -138,7 +139,7 @@ namespace DiceTowerNew
                             // Do something if the tower is completed
                             Debug.Log("Tower completed");
 
-                            ShowRunEndUI(result);
+                            ShowRunSummaryUI(result);
 
                             return;
                         }
@@ -164,14 +165,15 @@ namespace DiceTowerNew
             //}
         }
 
-        private void ShowRunEndUI(ActivityResultInfo currentActivityResult)
+        private void ShowRunSummaryUI(ActivityResultInfo currentActivityResult)
         {
-            var runResult = new RunActivityResultInfo() 
+            _currentRoom.UI.ResultControl.HideResults();
+            var runResult = new RunActivityResultInfo()
             {
                 // since the last activity will determine when the run ends, is fine to use its player win status
-                IsPlayerWin = currentActivityResult.IsPlayerWin, 
-                TotalCoinsCollected = _runData.CoinsObtained,
-                TotalEnemiesBeaten = _runData.EnemiesBeaten,
+                IsPlayerWin = currentActivityResult.IsPlayerWin,
+                TotalCoinsCollected = _runData.TotalCoinsObtained,
+                TotalEnemiesBeaten = _runData.TotalEnemiesBeaten,
                 Rewards = null,
                 Resources = null
             };

@@ -64,7 +64,7 @@ namespace DiceTowerNew
         public int TotalCoins { get; set; }
         public int LostCoins { get; set; }
         public int TotalLife { get; set; }
-
+        public int EnemiesBeaten { get; set; }
         public int PlayerMaxLife { get; set; } = -1;
     }
 
@@ -280,9 +280,8 @@ namespace DiceTowerNew
 
     public class PlayerRunData 
     {
-        public int Coins { get; set; }
-        public int CoinsObtained { get; set; }
-        public int EnemiesBeaten { get; set; }
+        public int TotalCoinsObtained { get; set; }
+        public int TotalEnemiesBeaten { get; set; }
         public int Life { get; set; }
 
         public PlayerEquipment Equipment { get; set; }
@@ -404,6 +403,11 @@ namespace DiceTowerNew
         public Equipment GetEquipment(int index)
         {
             return _bodyEquipment.Values.ElementAt(index);
+        }
+
+        public Equipment[] GetAllEquipment()
+        {
+            return _bodyEquipment.Values.ToArray();
         }
     }
 
