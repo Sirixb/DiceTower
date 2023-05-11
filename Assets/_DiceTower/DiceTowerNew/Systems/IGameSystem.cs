@@ -14,12 +14,12 @@ namespace DiceTowerNew
 
     public abstract class GameSystemBase : MonoBehaviour, IGameSystemBase
     {
-        private ClientMsgSender _clientSender;
+        private ClientMsgSender _netSender;
         private ScreenManager _screenManager;
         private GameAssetsManager _assetManager;
         private PoolManager _poolManager;
 
-        public ClientMsgSender ClientSender => _clientSender;
+        public ClientMsgSender NetSender => _netSender;
         public ScreenManager ScreenManager => _screenManager;
         public GameAssetsManager AssetManager => _assetManager;
         public PoolManager PoolManager => _poolManager;
@@ -29,7 +29,7 @@ namespace DiceTowerNew
                                               GameAssetsManager assetManager,
                                               PoolManager poolManager)
         {
-            _clientSender = clientSender;
+            _netSender = clientSender;
             _screenManager = screenManager;
             _assetManager = assetManager;
             _poolManager = poolManager;

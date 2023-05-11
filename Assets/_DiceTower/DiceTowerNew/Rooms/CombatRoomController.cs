@@ -37,7 +37,7 @@ namespace DiceTowerNew
 
             InstanceEnemies(roomData);
 
-            UpdateStats(runData.Life, runData.TotalCoins - _enemiesInRoom.Count);
+            UpdateStats(runData.Life, runData.TotalCoins);
 
             // Dice UI
             RoomUI.DiceUI.Init(roomData.Enemies.Count, PoolManager, OnPlayerDieClick);

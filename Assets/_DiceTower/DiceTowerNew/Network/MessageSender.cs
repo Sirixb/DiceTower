@@ -1,5 +1,4 @@
 ﻿using DiceTower.Shared;
-using PlayFab;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -9,12 +8,25 @@ namespace DiceTowerNew
 {
     public interface IRequestHandler
     {
-        void SendRequest<T>(T msg, S2cCallback onResult) where T : C2S_MessageBase, new();
+        void ReqPlayerRunData(Action<S2C_PlayerRunData> onResult);
+        void ReqDiceRoll(C2S_ReqDiceRoll msg, Action<S2C_ReqDiceRoll> onResult);
+        void ReqTower(C2S_ReqTower msg, Action<S2C_ReqTower> onResult);
+        void ReqTowersInfo(Action<S2C_ResponseBase> onResult);
+        void ReqRunLost(Action<S2C_ResponseBase> onResult);
+        void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult);
+        void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult);
+        void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult);
+
+
+
+
+
+
+
 
         void GetPlayerCurrency(Action<S2C_ReqCurrency> s2c_ReqCurrency);
-    }
 
-    public delegate void S2cCallback(S2C_ResponseBase response);
+    }
 
     public class ClientMsgSender
     {
@@ -25,109 +37,92 @@ namespace DiceTowerNew
             _server = server;
         }
 
-        public void ReqDiceRoll(int diceCount, S2cCallback onResult)
+        public void ReqDiceRoll(int diceCount, Action<S2C_ReqDiceRoll> onResult)
         {
-            var req = new C2S_ReqDiceRoll()
+            var msg = new C2S_ReqDiceRoll()
             {
                 DiceCount = diceCount,
             };
 
-            Send(req, onResult);
+            _server.ReqDiceRoll(msg, onResult);
         }
 
-        public void ReqTower(S2cCallback onResult)
+        public void ReqTower(int index, Action<S2C_ReqTower> onResult)
         {
-            var req = new C2S_ReqTower();
+            var msg = new C2S_ReqTower()
+            {
+                TowerIndex = index,
+            };
 
-            Send(req, onResult);
+            _server.ReqTower(msg, onResult);
         }
 
-        public void ReqRunLost(S2cCallback onResult)
+        public void ReqRunLost(Action<S2C_ResponseBase> onResult)
         {
-            var req = new C2S_ReqRunLost();
-
-            Send(req, onResult);
+            _server.ReqRunLost(onResult);
         }
 
         // TODO: This is for the home menu
-        public void ReqTowersInfo(S2cCallback onResult) { }
-
-        public void ReqReward(S2cCallback onResult, params RewardInfo[] rewards)
+        public void ReqTowersInfo(Action<S2C_ResponseBase> onResult)
         {
-            var req = new C2S_ReqRewards()
-            {
-                RewardsInfo = rewards
-            };
-
-            Send(req, onResult);
+            _server.ReqTowersInfo(onResult);
         }
 
-        public void ReqComparePairs(S2cCallback onResult, params PairCompare[] comparisons)
+        public void ReqComparePairs(Action<S2C_ReqPairsComparison> onResult, params PairCompare[] comparisons)
         {
-            var req = new C2S_ReqPairsComparison()
+            var msg = new C2S_ReqPairsComparison()
             {
                 Pairs = comparisons
             };
 
-            Send(req, onResult);
+            _server.ReqComparePairs(msg, onResult);
         }
 
-        public void ReqGeneratedRoom(RoomType roomData, S2cCallback onResult)
+        public void ReqGeneratedRoom(int floorIndex, int roomIndex, Action<S2C_ReqGeneratedRoom> onResult)
         {
-            var req = new C2S_ReqGeneratedRoom()
+            var msg = new C2S_ReqGeneratedRoom()
             {
-                RoomType = roomData
+                FloorIndex = floorIndex,
+                IndexIndex = roomIndex,
             };
 
-            Send(req, onResult);
+            _server.ReqGeneratedRoom(msg, onResult);
         }
 
-        public void ReqTowerNextFloor(S2cCallback onResult)
+        public void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult)
         {
-            var req = new C2S_ReqTowerNextFloor();
-
-            Send(req, onResult);
+            _server.ReqTowerNextFloor(onResult);
         }
+
+        public void ReqPlayerRunData(Action<S2C_PlayerRunData> onResult)
+        {
+            _server?.ReqPlayerRunData(onResult);
+        }
+
+        /// <summary>'Amount's' negative values means substract.</summary>
+        public void ReqAddCurrency(CurrencyType type, int amount, Action<S2C_ResponseBase> onResult)
+        {
+            throw new Exception("TODO");
+        }
+
+        public void ReqDecreasePlayerHealth(int lifeLost, Action<S2C_ResponseBase> onResult)
+        {
+            throw new Exception("TODO");
+        }
+
+        public void ReqIncreaseRunEnemyBeaten(int enemiesBeaten, Action<S2C_ResponseBase> onResult)
+        {
+            throw new Exception("TODO");
+        }
+
+        public void ReqCombatRoomActivityInfo(Action<S2C_ResponseBase> callback)
+        {
+            var req = new C2S_ReqCombatRoomActivityInfo();
+        }
+
 
         /// <summary>Get the currency of the player according the <see cref="IRequestHandler"/> source</summary>
         /// <param name="onResult">Callback invoked when the request has a result</param>
         public void ReqGetCurrency(Action<S2C_ReqCurrency> onResult) => _server?.GetPlayerCurrency(onResult);
-
-
-        public void ReqPlayerRunData(S2cCallback onResult)
-        {
-            throw new Exception("TODO");
-        }
-
-        /// <summary>'Amount's' negative values means substract.</summary>
-        public void ReqAddCurrency(CurrencyType type, int amount, S2cCallback onResult)
-        {
-            throw new Exception("TODO");
-        }
-
-        public void ReqDecreasePlayerHealth(int lifeLost, S2cCallback onResult)
-        {
-            throw new Exception("TODO");
-        }
-
-        public void ReqIncreaseRunEnemyBeaten(int enemiesBeaten, S2cCallback onResult)
-        {
-            throw new Exception("TODO");
-        }
-
-        public void ReqCombatRoomActivityInfo(S2cCallback callback)
-        {
-            var req = new C2S_ReqCombatRoomActivityInfo();
-            throw new Exception("TODO");
-
-            Send(req, callback);
-        }
-
-        private void Send(C2S_MessageBase msg, S2cCallback onResult)
-        {
-            _server.SendRequest(msg, onResult);
-        }
-
-
     }
 }

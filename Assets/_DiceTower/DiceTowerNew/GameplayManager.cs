@@ -28,16 +28,16 @@ namespace DiceTowerNew
 
         public override void OnInit()
         {
-            _roomsContainer = new RoomsControllersContainer(ClientSender, _mainCamera);
+            _roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera);
 
-            ClientSender.ReqTower(S2C_ReqTower);
+            NetSender.ReqTower(0, S2C_ReqTower);
 
-            _topUIManager?.Configure(ClientSender);
+            _topUIManager?.Configure(NetSender);
         }
 
-        private void OnLoadRoom(RoomType roomData)
+        private void OnLoadRoom(int floorIndex, int roomIndex)
         {
-            ClientSender.ReqGeneratedRoom(roomData, S2C_ReqGeneratedRoom);
+            NetSender.ReqGeneratedRoom(floorIndex, roomIndex, S2C_ReqGeneratedRoom);
         }
 
         private void S2C_ReqTower(S2C_ResponseBase msg)
@@ -55,12 +55,11 @@ namespace DiceTowerNew
 
             if (_currentRoom != null)
             {
-                ClientSender.ReqPlayerRunData((msg) =>
+                NetSender.ReqPlayerRunData((msg) =>
                 {
                     _towerMapController.HideMap();
                     _currentRoom.OnInitialized((msg as S2C_PlayerRunData).RunData, response.Room, PoolManager, _canvasRoom, OnRoomActivityFinished);
                 });
-              
             }
             else
             {
@@ -76,13 +75,13 @@ namespace DiceTowerNew
             }
             else
             {
-                ClientSender.ReqRunLost((msg) =>
+                NetSender.ReqRunLost((msg) =>
                 {
                     Debug.Log("Player loses");
 
-                    ClientSender.ReqPlayerRunData((msg) =>
+                    NetSender.ReqPlayerRunData((msg) =>
                     {
-                        var run = new RunActityResultInfo() { RunData = (msg as S2C_PlayerRunData).RunData };
+                        var run = new RunActityResultInfo() { RunData = (msg).RunData };
 
                         ShowRunSummaryUI(run);
                     });
@@ -97,7 +96,7 @@ namespace DiceTowerNew
             //if (result.IsPlayerWin)
             {
                 Debug.Log("Player wins");
-                ClientSender.ReqTowerNextFloor((msg) =>
+                NetSender.ReqTowerNextFloor((msg) =>
                 {
                     var res = msg as S2C_ReqTowerNextFloor;
 
@@ -106,7 +105,7 @@ namespace DiceTowerNew
                         if (!res.IsTowerComplete)
                         {
                             _towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
-                        
+
                             _currentRoom?.OnClosed();
                             _towerMapController.ShowMap();
                         }
@@ -115,7 +114,7 @@ namespace DiceTowerNew
                             // Do something if the tower is completed
                             Debug.Log("Tower completed");
 
-                            ClientSender.ReqPlayerRunData((msg) =>
+                            NetSender.ReqPlayerRunData((msg) =>
                             {
                                 var run = new RunActityResultInfo() { RunData = (msg as S2C_PlayerRunData).RunData };
 

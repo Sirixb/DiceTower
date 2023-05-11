@@ -17,7 +17,7 @@ namespace DiceTower.Remote.PlayerData {
         /// <param name="_functionName">Name of the Azure Function</param>
         /// <param name="_functionParameter">The data to be passed into the function</param>
         /// <param name="_callback">The callback containing the result of the function</param>
-        public static void SendRequestToAzure<C2S_MessageBaseType>(string _functionName, Dictionary<string, object> _functionParameter, S2cCallback _callback) 
+        public static void SendRequestToAzure<C2S_MessageBaseType>(string _functionName, Dictionary<string, object> _functionParameter, Action<S2C_ResponseBase> _callback) 
             where C2S_MessageBaseType : C2S_MessageBase, new() 
         { 
             // Call unity cloudscript with a function name to link with Azure function with the same one
