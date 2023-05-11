@@ -1,32 +1,24 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using UnityEngine;
+﻿using CBS.Models;
 
 namespace CBS.UI
 {
     public class FriendsBadge : BaseBadge
     {
         private IFriends Friends { get; set; }
-        private ICBSChat CBSChat { get; set; }
 
         private int FriendsCount { get; set; }
-        private int MessageCount { get; set; }
 
         private void Awake()
         {
-            CBSChat = CBSModule.Get<CBSChat>();
-            Friends = CBSModule.Get<CBSFriends>();
+            Friends = CBSModule.Get<CBSFriendsModule>();
             Back.SetActive(false);
         }
 
         protected virtual void OnEnable()
         {
-            Friends.GetRequestedFriends(OnFriendsGetted);
-            CBSChat.GetUserDialogList(OnUserDialogGet);
+            Friends.GetFriendsBadge(OnGetBadge);
 
             // add listeners
-            CBSChat.OnUnreadMessageClear += OnMessageClear;
             Friends.OnFriendAccepted += OnFriendAccepted;
             Friends.OnFriendDeclined += OnFriendDeclined;
             StartUpdateInterval();
@@ -35,50 +27,33 @@ namespace CBS.UI
         protected virtual void OnDisable()
         {
             // remove listeners
-            CBSChat.OnUnreadMessageClear -= OnMessageClear;
             Friends.OnFriendAccepted -= OnFriendAccepted;
             Friends.OnFriendDeclined -= OnFriendDeclined;
             StopUpdateInterval();
         }
 
-        private void OnFriendsGetted(GetFriendsResult result)
+        private void OnGetBadge(CBSBadgeResult result)
         {
-            var requestedFriends = result.Friends;
-            if (requestedFriends != null)
+            if (result.IsSuccess)
             {
-                FriendsCount = requestedFriends.Count;
-                UpdateCount(FriendsCount + MessageCount);
+                UpdateCount(result.Count);
             }
         }
 
         // events
-        private void OnFriendAccepted(AcceptFriendResult obj)
+        private void OnFriendAccepted(string profileID)
         {
-            Friends.GetRequestedFriends(OnFriendsGetted);
+            Friends.GetFriendsBadge(OnGetBadge);
         }
 
-        private void OnFriendDeclined(RemoveFriendResult obj)
+        private void OnFriendDeclined(string profileID)
         {
-            Friends.GetRequestedFriends(OnFriendsGetted);
+            Friends.GetFriendsBadge(OnGetBadge);
         }
 
         protected override void OnUpdateInterval()
         {
-            Friends.GetRequestedFriends(OnFriendsGetted);
-        }
-
-        private void OnUserDialogGet(GetDialogListResult result)
-        {
-            var list = result.Dialogs;
-            if (list == null)
-                return;
-            MessageCount = list.Select(x => int.Parse(x.UnreadCount)).Sum();
-            UpdateCount(MessageCount + FriendsCount);
-        }
-
-        private void OnMessageClear(string userID)
-        {
-            CBSChat.GetUserDialogList(OnUserDialogGet);
+            Friends.GetFriendsBadge(OnGetBadge);
         }
     }
 }

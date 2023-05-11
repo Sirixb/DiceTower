@@ -1,116 +1,110 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
 using UnityEngine;
 
 namespace CBS.UI
 {
     public class ClanBadge : BaseBadge
     {
+        [SerializeField]
+        private ClanBadgeMode DisplayMode;
+
         private IClan CBSClan { get; set; }
         private IProfile CBSProfile { get; set; }
 
         private void Awake()
         {
-            CBSProfile = CBSModule.Get<CBSProfile>();
-            CBSClan = CBSModule.Get<CBSClan>();
+            CBSProfile = CBSModule.Get<CBSProfileModule>();
+            CBSClan = CBSModule.Get<CBSClanModule>();
 
             Back.SetActive(false);
 
             // add listeners
-            CBSClan.OnCreateClan += OnUserCreateClan;
-            CBSClan.OnLeaveClan += OnUserLeaveClan;
-            CBSClan.OnJoinClan += OnUserJoinClan;
-            CBSClan.OnRemoveClan += OnUserRemoveClan;
-            CBSClan.OnUserAccepted += OnUserAccepted;
-            CBSClan.OnUserDeclined += OnUserDeclined;
-            CBSClan.OnUserDeclineClanInvation += OnUserDeclineClanInvation;
+            CBSClan.OnCreateClan += OnCreateClan;
+            CBSClan.OnLeaveClan += OnLeaveClan;
+            CBSClan.OnJoinClan += OnProfileJoinClan;
+            CBSClan.OnDisbandClan += OnKickMember;
+            CBSClan.OnProfileAccepted += OnAcceptRequest;
+            CBSClan.OnProfileDeclined += OnDeclineRequest;
+            CBSClan.OnDeclineInvation += OnDeclineInvation;
+            CBSClan.OnProfileAcceptInvation += OnAcceptInvation;
         }
 
         private void OnDestroy()
         {
             // remove listeners
-            CBSClan.OnCreateClan -= OnUserCreateClan;
-            CBSClan.OnLeaveClan -= OnUserLeaveClan;
-            CBSClan.OnJoinClan -= OnUserJoinClan;
-            CBSClan.OnRemoveClan -= OnUserRemoveClan;
-            CBSClan.OnUserAccepted -= OnUserAccepted;
-            CBSClan.OnUserDeclined -= OnUserDeclined;
-            CBSClan.OnUserDeclineClanInvation -= OnUserDeclineClanInvation;
+            CBSClan.OnCreateClan -= OnCreateClan;
+            CBSClan.OnLeaveClan -= OnLeaveClan;
+            CBSClan.OnJoinClan -= OnProfileJoinClan;
+            CBSClan.OnDisbandClan -= OnKickMember;
+            CBSClan.OnProfileAccepted -= OnAcceptRequest;
+            CBSClan.OnProfileDeclined -= OnDeclineRequest;
+            CBSClan.OnDeclineInvation -= OnDeclineInvation;
+            CBSClan.OnProfileAcceptInvation -= OnAcceptInvation;
         }
 
         private void OnEnable()
         {
+            UpdateCount(0);
             CheckState();
         }
 
         private void CheckState()
         {
-            UpdateCount(0);
-            CBSClan.ExistInClan(onCheck => {
-                if (onCheck.IsSuccess)
-                {
-                    if (onCheck.ExistInClan)
-                        GetClanUserRequests(onCheck.ClanID);
-                    else
-                        GetClanInvitationBadge();
-                }
-            });
+            CBSClan.GetClanBadge(OnGetBadge);
         }
 
-        private void GetClanInvitationBadge()
+        private void OnGetBadge(CBSGetClanBadgeResult result)
         {
-            CBSClan.GetUserInvitations(onGet => {
-                if (onGet.IsSuccess)
-                {
-                    int invitesCount = onGet.Invites.Count;
-                    UpdateCount(invitesCount);
-                }
-            });
-        }
-
-        private void GetClanUserRequests(string clanID)
-        {
-            CBSClan.GetClanUsersJoinRequests(clanID, onGet => {
-                if (onGet.IsSuccess)
-                {
-                    int requestsCount = onGet.Profiles.Length;
-                    UpdateCount(requestsCount);
-                }
-            });
+            if (result.IsSuccess)
+            {
+                var count = 0;
+                if (DisplayMode == ClanBadgeMode.ALL)
+                    count = result.InvationsCount + result.RequestsCount;
+                else if (DisplayMode == ClanBadgeMode.INVATIONS)
+                    count = result.InvationsCount;
+                else if (DisplayMode == ClanBadgeMode.REQUESTS)
+                    count = result.RequestsCount;
+                UpdateCount(count);
+            }
         }
 
         // events
-        private void OnUserJoinClan(AcceptClanInviteResult result)
+        private void OnProfileJoinClan(CBSJoinToClanResult result)
         {
             CheckState();
         }
 
-        private void OnUserLeaveClan(LeaveClanResult result)
+        private void OnLeaveClan()
         {
             CheckState();
         }
 
-        private void OnUserCreateClan(CreateClanResult result)
+        private void OnCreateClan(CBSCreateClanResult result)
         {
             CheckState();
         }
 
-        private void OnUserRemoveClan(RemoveClanResult result)
+        private void OnKickMember()
         {
             CheckState();
         }
 
-        private void OnUserAccepted(AcceptDeclineUserRequestResult result)
+        private void OnAcceptRequest(CBSAcceptDeclineClanRequestResult result)
         {
             CheckState();
         }
 
-        private void OnUserDeclined(AcceptDeclineUserRequestResult result)
+        private void OnDeclineRequest(CBSAcceptDeclineClanRequestResult result)
         {
             CheckState();
         }
 
-        private void OnUserDeclineClanInvation(DeclineInviteResult obj)
+        private void OnDeclineInvation(CBSDeclineInviteResult result)
+        {
+            CheckState();
+        }
+
+        private void OnAcceptInvation(CBSJoinToClanResult result)
         {
             CheckState();
         }

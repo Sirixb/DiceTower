@@ -1,7 +1,6 @@
-﻿using System;
-using System.Collections;
+﻿using CBS.Models;
+using System;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS
 {
@@ -10,18 +9,25 @@ namespace CBS
         /// <summary>
         /// Notifies when the state of the game currency has been updated.
         /// </summary>
-        event Action<CBSUpdateCurrencyResult> OnCurrencyUpdated;
+        event Action<CBSCurrency> OnCurrencyUpdated;
 
         /// <summary>
         /// Get last cached currency data.
         /// </summary>
-        Dictionary<string, int> CacheCurrencies { get; }
+        Dictionary<string, CBSCurrency> CacheCurrencies { get; }
 
         /// <summary>
-        /// Get data for all currencies.
+        /// Get currencies of current profile
         /// </summary>
         /// <param name="result"></param>
-        void GetCurrencies(Action<CBSGetCurrenciesResult> result = null);
+        void GetProfileCurrencies(Action<CBSGetCurrenciesResult> result = null);
+
+        /// <summary>
+        /// Get currencies by profile id
+        /// </summary>
+        /// <param name="profileID"></param>
+        /// <param name="result"></param>
+        void GetProfileCurrencies(string profileID, Action<CBSGetCurrenciesResult> result);
 
         /// <summary>
         /// Add currency to the current user.
@@ -29,34 +35,57 @@ namespace CBS
         /// <param name="amount"></param>
         /// <param name="currencyCode"></param>
         /// <param name="result"></param>
-        void AddUserCurrency(int amount, string currencyCode, Action<CBSUpdateCurrencyResult> result = null);
+        void AddCurrencyToProfile(string code, int amount, Action<CBSUpdateCurrencyResult> result = null);
 
         /// <summary>
-        /// Reduce the game currency of the current user.
+        /// Subtract game currency by profile ID
         /// </summary>
         /// <param name="amount"></param>
         /// <param name="currency"></param>
         /// <param name="result"></param>
-        void DecreaseUserCurrency(int amount, string currency, Action<CBSUpdateCurrencyResult> result = null);
+        void SubtractCurrencyFromProfile(string profileID, string code, int amount, Action<CBSUpdateCurrencyResult> result = null);
+
+        /// <summary>
+        /// Add currency to user by profile ID.
+        /// </summary>
+        /// <param name="amount"></param>
+        /// <param name="currencyCode"></param>
+        /// <param name="result"></param>
+        void AddCurrencyToProfile(string profileID, string code, int amount, Action<CBSUpdateCurrencyResult> result = null);
+
+        /// <summary>
+        /// Subtract game currency from current user.
+        /// </summary>
+        /// <param name="amount"></param>
+        /// <param name="currency"></param>
+        /// <param name="result"></param>
+        void SubtractCurrencyFromProfile(string code, int amount, Action<CBSUpdateCurrencyResult> result = null);
 
         /// <summary>
         /// Get all currency packs.
         /// </summary>
         /// <param name="result"></param>
-        void GetPacks(Action<CBSGetPacksResult> result);
+        void GetCurrenciesPacks(Action<CBSGetCurrenciesPacksResult> result);
 
         /// <summary>
         /// Get all currency packs by specific tag
         /// </summary>
         /// <param name="tag"></param>
         /// <param name="result"></param>
-        void GetPacksByTag(string tag, Action<CBSGetPacksResult> result);
+        void GetPacksByTag(string tag, Action<CBSGetCurrenciesPacksResult> result);
 
         /// <summary>
         /// Grant currency pack to current user.
         /// </summary>
         /// <param name="pack"></param>
         /// <param name="result"></param>
-        void GrantPack(string packID, Action<CBSGrandPackResult> result);
+        void GrantCurrencyPack(string packID, Action<CBSGrandPackResult> result);
+
+        /// <summary>
+        /// Purchase pack with real money using Unity IAP
+        /// </summary>
+        /// <param name="packID"></param>
+        /// <param name="result"></param>
+        void PurchasePackWithRealMoney(string packID, Action<CBSPurchasePackWithRealMoneyResult> result);
     }
 }

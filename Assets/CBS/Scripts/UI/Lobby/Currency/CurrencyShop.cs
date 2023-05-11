@@ -1,6 +1,5 @@
-﻿using CBS;
+﻿using CBS.Models;
 using CBS.Scriptable;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -17,15 +16,15 @@ namespace CBS.UI
         private void Start()
         {
             Prefabs = CBSScriptable.Get<CurrencyPrefabs>();
-            Currencies = CBSModule.Get<CBSCurrency>();
+            Currencies = CBSModule.Get<CBSCurrencyModule>();
 
-            Currencies.GetPacks(OnPackGetted);
+            Currencies.GetCurrenciesPacks(OnPackGetted);
         }
 
-        private void SpawnPacks(List<CurrencyPack> packs)
+        private void SpawnPacks(List<CBSCurrencyPack> packs)
         {
             int count = packs.Count;
-            for (int i=0; i< count; i++)
+            for (int i = 0; i < count; i++)
             {
                 var pack = packs[i];
                 var packPrefab = Prefabs.CurrencyPackItem;
@@ -40,7 +39,7 @@ namespace CBS.UI
         }
 
         // events
-        public void OnPackGetted(CBSGetPacksResult result)
+        public void OnPackGetted(CBSGetCurrenciesPacksResult result)
         {
             if (result.IsSuccess)
             {

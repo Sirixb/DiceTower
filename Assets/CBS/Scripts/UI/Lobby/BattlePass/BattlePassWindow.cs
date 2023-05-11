@@ -1,124 +1,116 @@
-using CBS.Scriptable;
-using CBS.Utils;
-using System.Collections;
-using System.Collections.Generic;
+using CBS.Models;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace CBS.UI
 {
     public class BattlePassWindow : MonoBehaviour
     {
         [SerializeField]
-        private Text DisplayName;
+        private BattlePassTabListener TabListener;
         [SerializeField]
-        private Text Timer;
+        private BattlePassLevelTreeDrawer LevelDrawer;
         [SerializeField]
-        private Text Level;
+        private BattlePassBankDrawer BankDrawer;
         [SerializeField]
-        private Text Description;
+        private BattlePassTaskDrawer TasksDrawer;
         [SerializeField]
-        private BattlePassScroller Scroller;
-        [SerializeField]
-        private GameObject PremiumButton;
+        private BattlePassTicketsDrawer TicketsDrawer;
 
         private string BattlePassID { get; set; }
-
         private IBattlePass BattlePass { get; set; }
-        private bool IsActive { get; set; }
-
-        private BattlePassPrefabs PassPrefabs { get; set; }
+        private bool IsLoaded { get; set; }
+        private BattlePassInstance PassInstance { get; set; }
 
         private void Awake()
         {
-            BattlePass = CBSModule.Get<CBSBattlePass>();
-            PassPrefabs = CBSScriptable.Get<BattlePassPrefabs>();
+            BattlePass = CBSModule.Get<CBSBattlePassModule>();
+            TabListener.OnTabSelected += OnChangeTab;
+            LevelDrawer.ReloadRequest += OnReload;
+            TicketsDrawer.ReloadRequest += OnReload;
+        }
+
+        private void OnDestroy()
+        {
+            TabListener.OnTabSelected -= OnChangeTab;
+            LevelDrawer.ReloadRequest -= OnReload;
+            TicketsDrawer.ReloadRequest -= OnReload;
+        }
+
+        private void OnDisable()
+        {
+            IsLoaded = false;
+            EnableTitle(BattlePassTitle.NONE);
+            PassInstance = null;
         }
 
         public void Load(string battlePassID)
         {
-            CleanUI();
             BattlePassID = battlePassID;
             BattlePass.GetBattlePassFullInformation(BattlePassID, OnGetBattlePassInfo);
+            if (!IsLoaded)
+            {
+                TabListener.HideAll();
+                EnableTitle(BattlePassTitle.NONE);
+            }
         }
 
-        private void DrawLevels(List<BattlePassLevelInfo> levels)
+        private void EnableAllTitle()
         {
-            var levelPrefab = PassPrefabs.LevelDrawer;
-            Scroller.Spawn(levelPrefab, levels);
+            EnableTitle(BattlePassTitle.BANK);
+            EnableTitle(BattlePassTitle.TICKETS);
+            EnableTitle(BattlePassTitle.TASKS);
+            EnableTitle(BattlePassTitle.LEVELS);
         }
 
-        private void CleanUI()
+        private void EnableTitle(BattlePassTitle title)
         {
-            DisplayName.text = string.Empty;
-            Timer.text = string.Empty;
-            Level.text = string.Empty;
-            Description.text = string.Empty;
-            Scroller.HideAll();
-            PremiumButton.SetActive(false);
+            LevelDrawer.gameObject.SetActive(title == BattlePassTitle.LEVELS);
+            BankDrawer.gameObject.SetActive(title == BattlePassTitle.BANK && PassInstance != null && PassInstance.BankEnabled);
+            TasksDrawer.gameObject.SetActive(title == BattlePassTitle.TASKS && PassInstance != null && PassInstance.TasksEnabled);
+            TicketsDrawer.gameObject.SetActive(title == BattlePassTitle.TICKETS);
         }
 
         // button click
-
         public void CloseWindow()
         {
             gameObject.SetActive(false);
         }
 
-        public void Add10Exp()
-        {
-            if (!IsActive)
-                return;
-            BattlePass.AddExpirienceToInstance(BattlePassID, 10, OnAddExpirience);
-        }
-
-        public void Add150Exp()
-        {
-            if (!IsActive)
-                return;
-            BattlePass.AddExpirienceToInstance(BattlePassID, 150, OnAddExpirience);
-        }
-
-        public void UnclockPremiumLine()
-        {
-            BattlePass.GrantPremiumAccessToPlayer(BattlePassID, OnPemiumAccessGranted);
-        }
-
         // events
-
-        private void OnGetBattlePassInfo(GetBattlePassFullInformationResult result)
+        private void OnGetBattlePassInfo(CBSGetBattlePassFullInformationResult result)
         {
             if (result.IsSuccess)
             {
-                var instance = result.Instance;
-                var playerState = result.PlayerState;
-                IsActive = playerState.IsActive;
-                // draw info
-                DisplayName.text = instance.DisplayName;
-                Timer.text = BattlePassUtils.GetFrameTimeLabel(playerState);
-                Level.text = playerState.PlayerLevel.ToString();
-                Description.text = instance.Description;
-                PremiumButton.SetActive(!playerState.PremiumRewardAvailable && playerState.IsActive);
+                IsLoaded = true;
+                PassInstance = result.Instance;
+                var playerState = result.ProfileState;
+                TabListener.SetActiveTitles(PassInstance);
                 // draw levels
+                EnableAllTitle();
                 var levels = result.GetLevelTreeDetailList();
-                DrawLevels(levels);
+                var bankLevels = result.GetBankLevelTree();
+                LevelDrawer.Draw(PassInstance, levels, playerState);
+                BankDrawer.Draw(bankLevels);
+                TasksDrawer.Draw(PassInstance);
+                TicketsDrawer.Draw(PassInstance, playerState);
+                EnableTitle(BattlePassTitle.NONE);
+
+                OnChangeTab(TabListener.ActiveTab);
             }
         }
 
-        private void OnAddExpirience(AddExpirienceToInstanceResult result)
+        private void OnChangeTab(BattlePassTab tab)
         {
-            if (result.IsSuccess)
+            if (IsLoaded)
             {
-                BattlePass.GetBattlePassFullInformation(BattlePassID, OnGetBattlePassInfo);
+                var title = tab.TabType;
+                EnableTitle(title);
             }
         }
 
-        private void OnPemiumAccessGranted(GrantPremiumAccessResult result)
+        private void OnReload()
         {
-            if (result.IsSuccess)
-            {
-                BattlePass.GetBattlePassFullInformation(BattlePassID, OnGetBattlePassInfo);
-            }
+            Load(BattlePassID);
         }
     }
 }

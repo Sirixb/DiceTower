@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
 using UnityEngine;
 
 namespace CBS.UI.Matchmaking
@@ -9,7 +8,7 @@ namespace CBS.UI.Matchmaking
         [SerializeField]
         private MatchmakingPreviewPlayer[] PlayersPreview;
 
-        public void Draw(StartMatchResult result)
+        public void Draw(CBSStartMatchResult result)
         {
             var firstPlayer = result.Players[0];
             var secondPlayer = result.Players[1];

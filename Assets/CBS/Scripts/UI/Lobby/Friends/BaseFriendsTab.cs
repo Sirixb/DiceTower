@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CBS.UI
 {
@@ -12,6 +10,11 @@ namespace CBS.UI
         private void Start()
         {
             TabObject = TabTitle.ToString();
+        }
+
+        public FriendsTabTitle GetTitle()
+        {
+            return TabTitle;
         }
     }
 }

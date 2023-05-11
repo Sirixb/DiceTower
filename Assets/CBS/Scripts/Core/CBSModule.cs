@@ -1,44 +1,56 @@
-﻿using CBS.Core;
-using System.Collections;
+﻿using CBS.Context;
+using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace CBS
 {
     public abstract class CBSModule
     {
-        private static List<CBSModule> Modules { get; set; } = new List<CBSModule>();
+        private readonly string CoroutineRunnerTitle = "[CBSCorotineRunner]";
+        private static Dictionary<Type, CBSModule> Modules { get; set; } = new Dictionary<Type, CBSModule>();
 
-        public CBSModule()
+        private ICoroutineRunner CoroutineRunnerInstance;
+        public ICoroutineRunner CoroutineRunner
         {
-            Init();
+            get
+            {
+                if (CoroutineRunnerInstance == null)
+                {
+                    var monoContainer = new GameObject(CoroutineRunnerTitle);
+                    UnityEngine.Object.DontDestroyOnLoad(monoContainer);
+                    CoroutineRunnerInstance = monoContainer.AddComponent<CoroutineRunner>();
+                }
+                return CoroutineRunnerInstance;
+            }
         }
+
+        public CBSModule() => Init();
 
         protected virtual void Init() { }
 
-        public void Bind() { }
+        public virtual void Bind() { }
 
         public static T Get<T>() where T : CBSModule, new()
         {
-            bool containModule = Modules.Any(x => x.GetType() == typeof(T));
+            var moduleType = typeof(T);
+            bool containModule = Modules.ContainsKey(moduleType);
             if (containModule)
             {
-                var module = Modules.FirstOrDefault(x => x.GetType() == typeof(T));
-                return (T)module;
+                return (T)Modules[moduleType];
             }
             else
             {
                 var newModule = new T();
-                Modules.Add(newModule);
+                Modules[moduleType] = newModule;
                 return newModule;
             }
         }
 
-        internal void LogoutPrecces()
+        internal void LogoutProcces()
         {
             foreach (var module in Modules)
-                module?.OnLogout();
+                module.Value?.OnLogout();
         }
 
         protected virtual void OnLogout() { }

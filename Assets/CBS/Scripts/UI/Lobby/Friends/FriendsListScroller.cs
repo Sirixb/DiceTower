@@ -1,12 +1,9 @@
 ﻿using CBS.Core;
-using PlayFab.ClientModels;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using CBS.Models;
 
 namespace CBS.UI
 {
-    public class FriendsListScroller : PreloadScroller<CBSFriendInfo>
+    public class FriendsListScroller : PreloadScroller<ProfileEntity>
     {
         protected override float DeltaToPreload => 0.7f;
     }

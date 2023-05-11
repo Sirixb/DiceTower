@@ -1,8 +1,5 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
 using CBS.Editor.Window;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Editor
 {
@@ -10,11 +7,11 @@ namespace CBS.Editor
     {
         protected override string Title => "Achievements";
 
-        protected override string TASK_TITLE_ID => CBSConstants.AchievementsTitleKey;
+        protected override string TASK_TITLE_ID => TitleKeys.AchievementsTitleKey;
 
         protected override string[] Titles => new string[] { "Achievements", "Additional configs" };
 
-        protected override string ItemKey => "achievement";
+        protected override string ItemKey => "task";
     }
 }
 #endif

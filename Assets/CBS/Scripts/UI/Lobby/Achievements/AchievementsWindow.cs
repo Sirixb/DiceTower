@@ -1,6 +1,5 @@
-﻿using CBS.Scriptable;
-using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using UnityEngine;
 
 namespace CBS.UI
@@ -8,7 +7,7 @@ namespace CBS.UI
     public class AchievementsWindow : MonoBehaviour
     {
         [SerializeField]
-        private TasksScroller Scroller;
+        private AchievementScroller Scroller;
         [SerializeField]
         private AchievementsTabListener TabListener;
 
@@ -17,7 +16,7 @@ namespace CBS.UI
 
         private void Awake()
         {
-            Achievements = CBSModule.Get<CBSAchievements>();
+            Achievements = CBSModule.Get<CBSAchievementsModule>();
             Prefabs = CBSScriptable.Get<AchievementsPrefabs>();
             TabListener.OnTabSelected += OnTabSelected;
         }
@@ -33,28 +32,28 @@ namespace CBS.UI
             GetAchievements(activeTab);
         }
 
-        private void OnTabSelected(AchievementsTabType tab)
+        private void OnTabSelected(TasksState tab)
         {
             GetAchievements(tab);
         }
 
-        private void GetAchievements(AchievementsTabType tab)
+        private void GetAchievements(TasksState tab)
         {
             Scroller.HideAll();
-            if (tab == AchievementsTabType.ALL)
+            if (tab == TasksState.ALL)
                 Achievements.GetAchievementsTable(OnGetAchievements);
-            else if (tab == AchievementsTabType.ACTIVE)
+            else if (tab == TasksState.ACTIVE)
                 Achievements.GetActiveAchievementsTable(OnGetAchievements);
-            else if (tab == AchievementsTabType.COMPLETED)
+            else if (tab == TasksState.COMPLETED)
                 Achievements.GetCompletedAchievementsTable(OnGetAchievements);
         }
 
-        private void OnGetAchievements(GetAchievementsTableResult result)
+        private void OnGetAchievements(CBSGetAchievementsTableResult result)
         {
             if (result.IsSuccess)
             {
                 var achievements = result.AchievementsData;
-                var achievementsList = achievements.Achievements;
+                var achievementsList = achievements.Tasks;
                 var achievementPrefab = Prefabs.AchievementsSlot;
 
                 Scroller.Spawn(achievementPrefab, achievementsList);

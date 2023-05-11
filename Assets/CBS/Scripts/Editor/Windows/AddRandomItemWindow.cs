@@ -1,9 +1,8 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
-using CBS.Core;
+using CBS.Models;
 using CBS.Scriptable;
 using PlayFab.AdminModels;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -185,7 +184,6 @@ namespace CBS.Editor.Window
                 int selectedCategory = EditorGUILayout.Popup(SelectedItemCatagoryID == -1 ? 0 : SelectedItemCatagoryID, ItemCategories.List.ToArray());
                 if (selectedCategory != SelectedItemCatagoryID)
                 {
-                    Debug.Log("On category selected");
                     string category = ItemCategories.List[selectedCategory];
                     AllItemsIDs = ItemsConfigurator.Items.Where(i => i.Tags[0] == category).Select(x => x.ItemId).ToArray();
                 }
@@ -204,7 +202,8 @@ namespace CBS.Editor.Window
                         SelectedItemID = AllItemsIDs[SelectedItemIndex];
                         if (!string.IsNullOrEmpty(SelectedItemID))
                         {
-                            Nodes.Add(new ResultTableNode {
+                            Nodes.Add(new ResultTableNode
+                            {
                                 ResultItem = SelectedItemID,
                                 ResultItemType = ResultTableNodeType.ItemId,
                                 Weight = 1
@@ -237,7 +236,7 @@ namespace CBS.Editor.Window
                 }
                 GUILayout.EndHorizontal();
 
-                
+
             }
         }
     }

@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using CBS.Models;
 
 namespace CBS.UI
 {
@@ -9,13 +7,22 @@ namespace CBS.UI
         public void AcceptFriend()
         {
             string userID = CurrentFriend.ProfileID;
-            Friends.AcceptFriend(userID, onAccept => { });
+            Friends.AcceptFriend(userID, OnActionWithFriend);
         }
 
         public void DeclineFriend()
         {
             string userID = CurrentFriend.ProfileID;
-            Friends.DeclineFriendRequest(userID, onAccept => { });
+            Friends.DeclineFriendRequest(userID, OnActionWithFriend);
+        }
+
+        // event
+        private void OnActionWithFriend(CBSActionWithFriendResult result)
+        {
+            if (!result.IsSuccess)
+            {
+                new PopupViewer().ShowFabError(result.Error);
+            }
         }
     }
 }

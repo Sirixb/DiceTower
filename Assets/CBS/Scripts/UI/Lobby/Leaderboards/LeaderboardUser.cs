@@ -1,12 +1,11 @@
 ﻿using CBS.Core;
-using System.Collections;
-using System.Collections.Generic;
+using CBS.Models;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace CBS.UI
 {
-    public class LeaderboardUser : MonoBehaviour, IScrollableItem<PlayerLeaderboardEntry>
+    public class LeaderboardUser : MonoBehaviour, IScrollableItem<ProfileLeaderboardEntry>
     {
         [SerializeField]
         private Image Background;
@@ -24,20 +23,24 @@ namespace CBS.UI
         [SerializeField]
         private Color ActiveColor;
 
-        public void Display(PlayerLeaderboardEntry data)
+        public void Display(ProfileLeaderboardEntry data)
         {
             DisplayName.text = data.DisplayName;
-            Place.Draw(data.Position);
-            Value.text = data.StatValue.ToString();
-            var cbsProfile = CBSModule.Get<CBSProfile>();
-            string profileID = cbsProfile.PlayerID;
-            bool isMine = data.PlayFabId == profileID;
+            Place.Draw(data.StatisticPosition);
+            Value.text = data.StatisticValue.ToString();
+            var cbsProfile = CBSModule.Get<CBSProfileModule>();
+            string profileID = cbsProfile.ProfileID;
+            bool isMine = data.ProfileID == profileID;
             DisplayName.fontStyle = isMine ? FontStyle.Bold : FontStyle.Normal;
             Value.fontStyle = isMine ? FontStyle.Bold : FontStyle.Normal;
             Background.color = isMine ? ActiveColor : DefaultColor;
 
-            Avatar.LoadProfileAvatar(data.PlayFabId);
-            Avatar.SetClickable(data.PlayFabId);
+            var avatarInfo = data.Avatar;
+            var onlineInfo = data.OnlineStatus;
+
+            Avatar.LoadProfileAvatar(data.ProfileID, avatarInfo);
+            Avatar.DrawOnlineStatus(onlineInfo);
+            Avatar.SetClickable(data.ProfileID);
         }
     }
 }

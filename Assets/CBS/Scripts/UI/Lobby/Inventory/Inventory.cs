@@ -1,7 +1,7 @@
 ﻿using CBS.Core;
+using CBS.Models;
 using CBS.Scriptable;
 using CBS.Utils;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -24,16 +24,18 @@ namespace CBS.UI
 
         private ICBSItems Items { get; set; }
         private ICBSInventory CBSInventory { get; set; }
+        private ICrafting Crafting { get; set; }
 
         private InventoryPrefabs InventoryPrefabs { get; set; }
-        private ShopPrefabs ShopPrefabs { get; set; }
+        private Dictionary<string, InventorySlot> SlotCache;
 
         private void Awake()
         {
-            CBSInventory = CBSModule.Get<CBSInventory>();
-            Items = CBSModule.Get<CBSItems>();
+            CBSInventory = CBSModule.Get<CBSInventoryModule>();
+            Items = CBSModule.Get<CBSItemsModule>();
+            Crafting = CBSModule.Get<CBSCraftingModule>();
             InventoryPrefabs = CBSScriptable.Get<InventoryPrefabs>();
-            ShopPrefabs = CBSScriptable.Get<ShopPrefabs>();
+            SlotCache = new Dictionary<string, InventorySlot>();
             // add listeners
             CategoryScroller.OnSpawn += OnCategorySpawned;
             ItemsScroller.OnSpawn += OnItemSpawn;
@@ -47,19 +49,39 @@ namespace CBS.UI
 
         private void OnEnable()
         {
-            CBSInventory.OnItemUnEquiped += OnItemUnequiped;
+            CBSInventory.OnItemUnEquiped += OnItemEquipmentChange;
+            CBSInventory.OnItemEquiped += OnItemEquipmentChange;
+            CBSInventory.OnItemUsageCountChange += OnItemConsumed;
+            CBSInventory.OnItemRemoved += OnItemRemoved;
+            Crafting.OnItemUpgraded += OnItemUpgraded;
+
+
             DisplayCategories();
         }
 
         private void OnDisable()
         {
-            CBSInventory.OnItemUnEquiped -= OnItemUnequiped;
+            CBSInventory.OnItemUnEquiped -= OnItemEquipmentChange;
+            CBSInventory.OnItemEquiped -= OnItemEquipmentChange;
+            CBSInventory.OnItemUsageCountChange -= OnItemConsumed;
+            CBSInventory.OnItemRemoved -= OnItemRemoved;
+            Crafting.OnItemUpgraded -= OnItemUpgraded;
         }
 
         // category
         private void DisplayCategories()
         {
-            Items.GetCategories(ItemType.ITEMS, OnCategoriesGetted);
+            CategoryGroup.SetAllTogglesOff();
+            CurrentCategories = Items.ItemCategories;
+
+            // add ALL tab
+            var categoriesList = CurrentCategories.ToList();
+            categoriesList.Insert(0, UIUtils.ALL_MENU_TITLE);
+            CurrentCategories = categoriesList.ToArray();
+
+            int count = CurrentCategories.Length;
+            var categoryPrefab = InventoryPrefabs.CategoryTab;
+            CategoryScroller.SpawnItems(categoryPrefab, count);
         }
 
         // draw items
@@ -68,21 +90,6 @@ namespace CBS.UI
             int count = CurrentItems == null ? 0 : CurrentItems.Count;
             var slotPrefab = InventoryPrefabs.InventorySlot;
             ItemsScroller.SpawnItems(slotPrefab, count);
-        }
-
-        private void OnCategoriesGetted(GetCategoriesResult result)
-        {
-            CategoryGroup.SetAllTogglesOff();
-            CurrentCategories = result.Categories;
-
-            // add ALL tab
-            var categoriesList = CurrentCategories.ToList();
-            categoriesList.Insert(0, UIUtils.ALL_MENU_TITLE);
-            CurrentCategories = categoriesList.ToArray();
-
-            int count = CurrentCategories.Length;
-            var categoryPrefab = ShopPrefabs.CategoryTab;
-            CategoryScroller.SpawnItems(categoryPrefab, count);
         }
 
         private void OnCategorySpawned(GameObject uiItem, int index)
@@ -117,7 +124,7 @@ namespace CBS.UI
                 CBSInventory.GetInventoryByCategory(category, OnGetInventory);
         }
 
-        private void OnGetInventory(GetInventoryResult result)
+        private void OnGetInventory(CBSGetInventoryResult result)
         {
             if (result.IsSuccess)
             {
@@ -126,7 +133,25 @@ namespace CBS.UI
             }
         }
 
-        private void OnItemUnequiped(EquipInventoryItemResult result)
+        private void OnItemSpawn(GameObject uiItem, int index)
+        {
+            var item = CurrentItems[index];
+            var inventoryID = item.InstanceID;
+            var uiComponent = uiItem.GetComponent<InventorySlot>();
+            SlotCache[inventoryID] = uiComponent;
+            uiComponent.Init(item, OnItemClicked);
+        }
+
+        // events
+        private void OnItemClicked(CBSInventoryItem item)
+        {
+            var uiPrefab = InventoryPrefabs.ItemInfo;
+            var uiObject = UIView.ShowWindow(uiPrefab);
+            var itemInfo = uiObject.GetComponent<InventoryItemInfo>();
+            itemInfo.Draw(item);
+        }
+
+        private void OnItemEquipmentChange(CBSInventoryItem item)
         {
             if (CurrentCategory == UIUtils.ALL_MENU_TITLE)
                 CBSInventory.GetInventory(OnGetInventory);
@@ -134,11 +159,40 @@ namespace CBS.UI
                 CBSInventory.GetInventoryByCategory(CurrentCategory, OnGetInventory);
         }
 
-        private void OnItemSpawn(GameObject uiItem, int index)
+        private void OnItemConsumed(ItemUsesCountChange changeResult)
         {
-            var item = CurrentItems[index];
-            var uiComponent = uiItem.GetComponent<InventorySlot>();
-            uiComponent.Init(item);
+            var inventoryItemID = changeResult.ItemInventoryID;
+            var countLeft = changeResult.UsesLeft;
+            if (SlotCache.ContainsKey(inventoryItemID))
+            {
+                if (countLeft == 0)
+                {
+                    SlotCache[inventoryItemID].gameObject.SetActive(false);
+                }
+                else
+                {
+                    var cbsItem = changeResult.ChangedItem;
+                    if (cbsItem != null)
+                    {
+                        SlotCache[inventoryItemID].UpdateItem(cbsItem);
+                    }
+                    SlotCache[inventoryItemID].UpdateCount((int)countLeft);
+                }
+            }
+        }
+
+        private void OnItemRemoved(string inventoryItemID)
+        {
+            if (SlotCache.ContainsKey(inventoryItemID))
+            {
+                SlotCache[inventoryItemID].gameObject.SetActive(false);
+            }
+        }
+
+        private void OnItemUpgraded(CBSInventoryItem item)
+        {
+            var inventoryItemID = item.InstanceID;
+            SlotCache[inventoryItemID].UpdateItem(item);
         }
     }
 }

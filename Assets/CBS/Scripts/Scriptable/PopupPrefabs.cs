@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CBS.Scriptable
 {
@@ -11,10 +9,16 @@ namespace CBS.Scriptable
 
         public GameObject SimplePopup;
         public GameObject YesNoPopup;
+        public GameObject EditTextPopup;
+        public GameObject ChangeRolePopup;
         public GameObject UserInfoForm;
         public GameObject ClanInfoForm;
         public GameObject LoadingPopup;
         public GameObject RewardPopup;
+        public GameObject ItemPopup;
+        public GameObject MessagePopup;
+        public GameObject StickersPopup;
+        public GameObject ItemsPopup;
     }
 
 }

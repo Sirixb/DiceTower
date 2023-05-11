@@ -1,6 +1,5 @@
-﻿using CBS.Scriptable;
-using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using UnityEngine;
 
 namespace CBS.UI
@@ -9,7 +8,7 @@ namespace CBS.UI
     {
         private MatchmakingPrefabs Prefabs { get; set; }
 
-        public MatchmakingFactory ()
+        public MatchmakingFactory()
         {
             Prefabs = CBSScriptable.Get<MatchmakingPrefabs>();
         }

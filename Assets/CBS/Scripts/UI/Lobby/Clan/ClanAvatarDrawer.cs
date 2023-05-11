@@ -1,49 +1,84 @@
-﻿using CBS.Utils;
-using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace CBS.UI
 {
-    public class ClanAvatarDrawer : AvatarDrawer
+    public class ClanAvatarDrawer : MonoBehaviour
     {
-        public override void ClickAvatar()
+        [SerializeField]
+        private Image AvatarImage;
+        [SerializeField]
+        private Image BackgroundImage;
+        [SerializeField]
+        private Image ForegroundImage;
+        [SerializeField]
+        private Image EmblemImage;
+
+        private ClanAvatarInfo ClanAvatar { get; set; }
+        private string ClanID { get; set; }
+        private ClanIcons ClanIcons { get; set; }
+        private ClanAvatarViewMode DisplayMode { get; set; }
+
+        private void Awake()
         {
-            if (!string.IsNullOrEmpty(ProfileID))
+            ClanIcons = CBSScriptable.Get<ClanIcons>();
+            DisplayMode = ClanIcons.DisplayMode;
+
+            AvatarImage.gameObject.SetActive(DisplayMode == ClanAvatarViewMode.SIMPLE);
+            BackgroundImage.gameObject.SetActive(DisplayMode == ClanAvatarViewMode.COMPLEX);
+            ForegroundImage.gameObject.SetActive(DisplayMode == ClanAvatarViewMode.COMPLEX);
+            EmblemImage.gameObject.SetActive(DisplayMode == ClanAvatarViewMode.COMPLEX);
+        }
+
+        public void ClickAvatar()
+        {
+            if (!string.IsNullOrEmpty(ClanID))
             {
-                new PopupViewer().ShowClanInfo(ProfileID);
+                new PopupViewer().ShowClanInfo(ClanID);
             }
         }
 
-        protected override void DisplayDefaultAvatar()
+        public void DisplayDefaultAvatar()
         {
-            AvatarImage.sprite = Config.DefaultClanAvatar;
+            AvatarImage.sprite = ClanIcons.DefaultAvatar;
         }
 
-        public void LoadFromClanProfile(string clanId)
+        public void Load(string clanID, ClanAvatarInfo clanAvatar)
         {
-            if (DisplayOption == AvatarDisplayOptions.ONLY_DEFAULT)
-                return;
+            ClanID = clanID;
+            ClanAvatar = clanAvatar;
+            if (DisplayMode == ClanAvatarViewMode.SIMPLE)
+                DisplaySimpleIcon(clanAvatar);
+            else
+                DisplayComplexIcon(clanAvatar);
+        }
 
-            if (UseCache && CacheUtils.IsInCache(clanId))
-            {
-                var tex = CacheUtils.GetTexture(clanId);
-                var avatarSprite = Sprite.Create(tex, new Rect(0.0f, 0.0f, tex.width, tex.height), new Vector2(0.5f, 0.5f), 100.0f);
-                AvatarImage.sprite = avatarSprite;
-            }
+        private void DisplaySimpleIcon(ClanAvatarInfo clanAvatar)
+        {
+            var avatarID = clanAvatar.SimpleIconID;
+            if (string.IsNullOrEmpty(avatarID))
+                DisplayDefaultAvatar();
+            else
+                AvatarImage.sprite = ClanIcons.GetSimpeIcon(avatarID);
+        }
 
-            CBSModule.Get<CBSClan>().GetClanInfo(clanId, onGet => {
-                if (onGet.IsSuccess)
-                {
-                    var imageUrl = onGet.Info.ImageURL;
-                    if (gameObject.activeInHierarchy)
-                        StartCoroutine(DisplayFromUrl(imageUrl, clanId));
-                }
-                else
-                {
-                    DisplayDefaultAvatar();
-                }
-            });
+        private void DisplayComplexIcon(ClanAvatarInfo clanAvatar)
+        {
+            clanAvatar = clanAvatar ?? new ClanAvatarInfo();
+            var backgroundInfo = clanAvatar.ComplexBackground ?? new ColorAvatar();
+            var foregroundInfo = clanAvatar.ComplexForeground ?? new ColorAvatar();
+            var emblemInfo = clanAvatar.ComplexEmblem ?? new ColorAvatar();
+
+            BackgroundImage.sprite = ClanIcons.GetBackgroundIcon(backgroundInfo.AvatarID);
+            BackgroundImage.color = ClanIcons.GetColorByIndex(backgroundInfo.ColorID);
+
+            ForegroundImage.sprite = ClanIcons.GetForegroundIcon(foregroundInfo.AvatarID);
+            ForegroundImage.color = ClanIcons.GetColorByIndex(foregroundInfo.ColorID);
+
+            EmblemImage.sprite = ClanIcons.GetEmblemIcon(emblemInfo.AvatarID);
+            EmblemImage.color = ClanIcons.GetColorByIndex(emblemInfo.ColorID);
         }
     }
 }

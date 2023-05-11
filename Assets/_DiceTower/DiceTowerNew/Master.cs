@@ -9,6 +9,7 @@ namespace DiceTowerNew
     public class Master : MonoBehaviour
     {
         [SerializeField] private GameplayManager _gameplayManager;
+        [SerializeField] private bool _isUsingRemoteRequests;
         [SerializeField] private HomeController _homeControl;
 
         [SerializeField] private ScreenManager _screen;
@@ -25,7 +26,7 @@ namespace DiceTowerNew
             //// Maybe this is not necessary since this object will be load always in scene
             //DontDestroyOnLoad(this);
 
-            _clientSender = new ClientMsgSender(new LocalRequestHandler());
+            _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() :  new LocalRequestHandler());
             _screen.Init(_clientSender);
 
             // maybe remove this

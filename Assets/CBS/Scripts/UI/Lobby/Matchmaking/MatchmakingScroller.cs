@@ -1,7 +1,5 @@
 ﻿using CBS.Core;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using CBS.Models;
 
 namespace CBS.UI
 {
