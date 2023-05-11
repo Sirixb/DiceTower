@@ -25,6 +25,8 @@ namespace DiceTowerNew
         private ClientMsgSender _clientSender;
         private ScreenManager _screenManager;
 
+        private PlayerRunData _runData;
+
         private void Awake()
         {
             _assetDatabase = new GameAssetsManager();
@@ -44,15 +46,24 @@ namespace DiceTowerNew
             // this should come from playfab/azure
             _playerData = new PlayerData()
             {
-                RunData = new PlayerRunData() { Coins = 12, Life = 10, Intuition = 0, Equipment = new PlayerEquipment() }
+                Coins = Consts.StartingPlayerCoins,
+                Life = Consts.StartingPlayerLife,
             };
 
+
+            _runData = new PlayerRunData()
+            {
+                Coins = _playerData.Coins,
+                Life = _playerData.Life + 0, // this must change in case the player increases the starting life
+                Equipment = new PlayerEquipment()
+            };
+          
             _clientSender.ReqTower(S2C_ReqTower);
         }
 
         private void OnLoadRoom(RoomType roomData)
         {
-            _playerData.RunData.Life = 10;
+            _runData.Life = 10;
 
             _clientSender.ReqGeneratedRoom(roomData, S2C_ReqGeneratedRoom);
         }
@@ -73,7 +84,7 @@ namespace DiceTowerNew
             if (_currentRoom != null)
             {
                 _towerMapController.HideMap();
-                _currentRoom.OnInitialized(_playerData.RunData, response.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
+                _currentRoom.OnInitialized(_runData, response.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
             }
             else
             {
@@ -159,7 +170,8 @@ namespace DiceTowerNew
             {
                 // since the last activity will determine when the run ends, is fine to use its player win status
                 IsPlayerWin = currentActivityResult.IsPlayerWin, 
-                TotalCoinsCollected = -1,
+                TotalCoinsCollected = _runData.CoinsObtained,
+                TotalEnemiesBeaten = _runData.EnemiesBeaten,
                 Rewards = null,
                 Resources = null
             };

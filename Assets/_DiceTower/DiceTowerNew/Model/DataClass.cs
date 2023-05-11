@@ -72,6 +72,7 @@ namespace DiceTowerNew
     {
         // Data about this entire run.
         public int TotalCoinsCollected { get; set; }
+        public int TotalEnemiesBeaten { get; set; }
         public List<EquipmentType> Rewards { get; set; }
         public List<PlayerResources> Resources { get; set; }
     }
@@ -271,19 +272,21 @@ namespace DiceTowerNew
     [Serializable]
     public class PlayerData
     {
-        public PlayerRunData RunData { get; set; }
-    }
-
-    public class PlayerRunData : ActivityResultInfo
-    {
         public int Coins { get; set; }
         public int Life { get; set; }
         public int Intuition { get; set; }
-        /// <summary>Row by room indexes</summary>
+        public PlayerEquipment Equipment { get; set; }
+    }
 
+    public class PlayerRunData 
+    {
+        public int Coins { get; set; }
+        public int CoinsObtained { get; set; }
+        public int EnemiesBeaten { get; set; }
+        public int Life { get; set; }
 
         public PlayerEquipment Equipment { get; set; }
-
+        public List<EquipmentType> EquipmentObtained { get; set; }
     }
 
     // this enum should be splited between body parts instead.

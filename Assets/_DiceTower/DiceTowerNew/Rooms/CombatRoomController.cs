@@ -83,7 +83,8 @@ namespace DiceTowerNew
 
             for (int i = 0; i < RoomData.Enemies.Count; i++)
             {
-                var enemy = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, "GoblinNew", pos[i], null);
+                // At the momment the only enemy being spawn in the goblin.
+                var enemy = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, Consts.IDs.GoblinEnemyAssetBundleID, pos[i], null);
 
                 ((IEnemyBase)enemy).Init(new GoblinEnemyData() { Life = 1, EnemyIndex = i }, OnEnemyCliked, _camera);
 
