@@ -38,6 +38,11 @@ namespace DiceTowerNew
 
         public void SetTotalEquipmentFound(object data)
         {
+            if (data != null)
+            {
+                Debug.Log("Rewards amount: " + (int)data);
+            }
+
             _scroll.gameObject.SetActive(data != null);
         }
     }

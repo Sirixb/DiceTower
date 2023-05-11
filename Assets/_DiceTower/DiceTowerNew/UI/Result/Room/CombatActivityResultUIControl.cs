@@ -7,11 +7,11 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class CombatActivityResultUIControl : ActivityResultUIControlBase<CombatRoomResultInfo>
+    public class CombatActivityResultUIControl : ActivityResultUIControlBase<CombatRoomResult>
     {
         [SerializeField] private CombatRoomResultUI _resultUI;
 
-        public override void ShowResult(CombatRoomResultInfo info, Action onContinue)
+        public override void ShowResult(CombatRoomResult info, Action onContinue)
         {
             gameObject.SetActive(true);
 
@@ -20,6 +20,8 @@ namespace DiceTowerNew
             _resultUI.SetHealthValue(info.TotalLife, info.PlayerMaxLife);
             _resultUI.SetLostCoins(info.LostCoins);
 
+            // TODO: rewards
+            //info.Rewards
 
             _resultUI.OnContinue = () =>
             {

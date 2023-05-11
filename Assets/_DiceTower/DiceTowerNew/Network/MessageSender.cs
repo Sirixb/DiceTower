@@ -1,4 +1,5 @@
-﻿using PlayFab;
+﻿using DiceTower.Shared;
+using PlayFab;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,12 +25,11 @@ namespace DiceTowerNew
             _server = server;
         }
 
-        public void ReqDiceRoll(int diceCount, PlayerEquipment equipment, S2cCallback onResult)
+        public void ReqDiceRoll(int diceCount, S2cCallback onResult)
         {
             var req = new C2S_ReqDiceRoll()
             {
                 DiceCount = diceCount,
-                Equipment = equipment
             };
 
             Send(req, onResult);
@@ -89,20 +89,45 @@ namespace DiceTowerNew
             Send(req, onResult);
         }
 
-        public void ReqPlayer(S2cCallback s2cCallback)
-        {
-
-        }
-
         /// <summary>Get the currency of the player according the <see cref="IRequestHandler"/> source</summary>
         /// <param name="onResult">Callback invoked when the request has a result</param>
         public void ReqGetCurrency(Action<S2C_ReqCurrency> onResult) => _server?.GetPlayerCurrency(onResult);
+
+
+        public void ReqPlayerRunData(S2cCallback onResult)
+        {
+            throw new Exception("TODO");
+        }
+
+        /// <summary>'Amount's' negative values means substract.</summary>
+        public void ReqAddCurrency(CurrencyType type, int amount, S2cCallback onResult)
+        {
+            throw new Exception("TODO");
+        }
+
+        public void ReqDecreasePlayerHealth(int lifeLost, S2cCallback onResult)
+        {
+            throw new Exception("TODO");
+        }
+
+        public void ReqIncreaseRunEnemyBeaten(int enemiesBeaten, S2cCallback onResult)
+        {
+            throw new Exception("TODO");
+        }
+
+        public void ReqCombatRoomActivityInfo(S2cCallback callback)
+        {
+            var req = new C2S_ReqCombatRoomActivityInfo();
+            throw new Exception("TODO");
+
+            Send(req, callback);
+        }
 
         private void Send(C2S_MessageBase msg, S2cCallback onResult)
         {
             _server.SendRequest(msg, onResult);
         }
 
-       
+
     }
 }

@@ -27,14 +27,12 @@ namespace DiceTowerNew
             public ScreenCategory Screen;
         }
 
-        [SerializeField] private int _startFromIndex;
-
         [SerializeField] private GameSystemBase _currentScreen;
         [SerializeField] private List<ScreenInfo> _screenList;
 
         private Action<ScreenCategory> _onBeforeChange;
 
-        public void Init(Action<ScreenCategory> onBeforeScreenChanged)
+        public void Init(Action<ScreenCategory> onBeforeScreenChanged = null)
         {
             _onBeforeChange = onBeforeScreenChanged;
 

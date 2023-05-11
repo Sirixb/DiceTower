@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using DiceTower.Shared;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -49,53 +50,62 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class ActivityResultInfo // this contains valuable info about the outcome of the room (winning/losing, etc.. :)
+    public class ActivityResult // this contains valuable info about the outcome of the room (winning/losing, etc.. :)
     {
         public bool IsPlayerWin { get; set; }
     }
 
-    public class TreasureRoomActivityResult : ActivityResultInfo
+    public class TreasureRoomActivityResult : ActivityResult
     {
         public EquipmentType EquipmentWon { get; set; }
     }
 
-    public class CombatRoomResultInfo : ActivityResultInfo
+    public class RunActityResultInfo : ActivityResult
+    {
+        public PlayerRunData RunData { get; set; }
+    }
+
+    public class CombatRoomResult : ActivityResult
     {
         public int TotalCoins { get; set; }
-        public int LostCoins { get; set; }
         public int TotalLife { get; set; }
+        public int LostCoins { get; set; }
+        public int CoinsObtained { get; set; }
         public int EnemiesBeaten { get; set; }
         public int PlayerMaxLife { get; set; } = -1;
     }
 
-    public class RunActivityResultInfo : ActivityResultInfo
+    public class BossRoomResult : CombatRoomResult
     {
-        // Data about this entire run.
-        public int TotalCoinsCollected { get; set; }
-        public int TotalEnemiesBeaten { get; set; }
-        public List<EquipmentType> Rewards { get; set; }
-        public List<PlayerResources> Resources { get; set; }
+
     }
 
-    public class BossRoomActivityResult : CombatRoomResultInfo
+    public class RoomActivityInfo
     {
 
+    }
+
+    public class CombatRoomActivityInfo : RoomActivityInfo
+    {
+        public int EnemiesCount { get; set; }
     }
 
     public enum RewardType
     {
         None,
         Equipment,
+        Currency
     }
 
     public struct RewardInfo
     {
         public RewardType Type { get; set; }
-        public int EnumValueIndex { get; set; } // will be use to query enums.
+        public int EnumValue { get; set; } // will be use to query enums.
     }
 
     public class Reward
     {
+        public int ID { get; set; }
         public RewardType Type { get; set; }
     }
 
@@ -293,23 +303,50 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class PlayerData
+    public class PlayerData : ICloneable
     {
         public HeroData Hero { get; set; }
         public int Coins { get; set; }
         public int Life { get; set; }
         public int Intuition { get; set; }
-        public PlayerEquipment Equipment { get; set; }     
+        public PlayerEquipment Equipment { get; set; }
+        public List<EquipmentType> EquipmentList { get; set; }
+
+        public PlayerData()
+        {
+            EquipmentList = new List<EquipmentType>();
+        }
+
+        public object Clone()
+        {
+            return MemberwiseClone();
+        }
     }
 
-    public class PlayerRunData 
+    public class PlayerRunData : ICloneable
     {
-        public int TotalCoinsObtained { get; set; }
-        public int TotalEnemiesBeaten { get; set; }
-        public int Life { get; set; }
+        public bool IsRunWin { get; set; }
 
+        public int TotalCoins { get; set; }
+        public int LostCoins { get; set; }
+        public int TotalEnemiesBeaten { get; set; }
+        public bool BossBeaten { get; set; }
+        public int Life { get; set; }
         public PlayerEquipment Equipment { get; set; }
-        public List<EquipmentType> EquipmentObtained { get; set; }
+        public List<RewardInfo> RewardsObtained { get; set; }
+        public List<PlayerResources> Resources { get; set; }
+
+
+        public PlayerRunData()
+        {
+            RewardsObtained = new List<RewardInfo>();
+            Resources = new List<PlayerResources>();
+        }
+
+        public object Clone()
+        {
+            return MemberwiseClone();
+        }
     }
 
     // this enum should be splited between body parts instead.
@@ -380,7 +417,7 @@ namespace DiceTowerNew
     //}
 
     [Serializable]
-    public class PlayerEquipment
+    public class PlayerEquipment : ICloneable
     {
         private Dictionary<BodyPart, Equipment> _bodyEquipment;
 
@@ -414,6 +451,11 @@ namespace DiceTowerNew
         public Equipment[] GetAllEquipment()
         {
             return _bodyEquipment.Values.ToArray();
+        }
+
+        public object Clone()
+        {
+            return MemberwiseClone();
         }
     }
 

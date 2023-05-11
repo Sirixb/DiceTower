@@ -93,4 +93,22 @@ namespace DiceTowerNew
             Rewards = new List<RewardInfo>();
         }
     }
+
+    [Serializable]
+    public class S2C_PlayerData : S2C_ResponseBase
+    {
+        public PlayerData Data { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_PlayerRunData : S2C_ResponseBase
+    {
+        public PlayerRunData RunData { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqRoomResultInfo : S2C_ResponseBase
+    {
+        public ActivityResult ResultInfo { get; set; }
+    }
 }

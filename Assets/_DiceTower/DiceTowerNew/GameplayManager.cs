@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using UnityEditor;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -56,8 +55,12 @@ namespace DiceTowerNew
 
             if (_currentRoom != null)
             {
-                _towerMapController.HideMap();
-                _currentRoom.OnInitialized(Player, response.Room, PoolManager, _canvasRoom, OnRoomActivityFinished);
+                ClientSender.ReqPlayerRunData((msg) =>
+                {
+                    _towerMapController.HideMap();
+                    _currentRoom.OnInitialized((msg as S2C_PlayerRunData).RunData, response.Room, PoolManager, _canvasRoom, OnRoomActivityFinished);
+                });
+              
             }
             else
             {
@@ -65,7 +68,7 @@ namespace DiceTowerNew
             }
         }
 
-        private void OnRoomActivityFinished(ActivityResultInfo result)
+        private void OnRoomActivityFinished(ActivityResult result)
         {
             if (result.IsPlayerWin)
             {
@@ -77,14 +80,19 @@ namespace DiceTowerNew
                 {
                     Debug.Log("Player loses");
 
-                    ShowRunSummaryUI(result);
+                    ClientSender.ReqPlayerRunData((msg) =>
+                    {
+                        var run = new RunActityResultInfo() { RunData = (msg as S2C_PlayerRunData).RunData };
+
+                        ShowRunSummaryUI(run);
+                    });
                     //--_towerMapController.ShowMap();
                 });
             }
         }
 
         // After the result is shown and the user clicks continue.
-        private void OnWinResult(ActivityResultInfo result)
+        private void OnWinResult(ActivityResult result)
         {
             //if (result.IsPlayerWin)
             {
@@ -98,11 +106,7 @@ namespace DiceTowerNew
                         if (!res.IsTowerComplete)
                         {
                             _towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
-                            //else if (res.Success == ErrorCode.NoMoreFloorsToLoad)
-                            //{
-                            //    _clientSender.ReqTower(S2C_ReqTower);
-                            //}
-
+                        
                             _currentRoom?.OnClosed();
                             _towerMapController.ShowMap();
                         }
@@ -111,9 +115,12 @@ namespace DiceTowerNew
                             // Do something if the tower is completed
                             Debug.Log("Tower completed");
 
-                            ShowRunSummaryUI(result);
+                            ClientSender.ReqPlayerRunData((msg) =>
+                            {
+                                var run = new RunActityResultInfo() { RunData = (msg as S2C_PlayerRunData).RunData };
 
-                            return;
+                                ShowRunSummaryUI(run);
+                            });
                         }
                     }
                     else
@@ -137,19 +144,9 @@ namespace DiceTowerNew
             //}
         }
 
-        private void ShowRunSummaryUI(ActivityResultInfo currentActivityResult)
+        private void ShowRunSummaryUI(RunActityResultInfo result)
         {
-            var runResult = new RunActivityResultInfo()
-            {
-                // since the last activity will determine when the run ends, is fine to use its player win status
-                IsPlayerWin = currentActivityResult.IsPlayerWin,
-                TotalCoinsCollected = Player.RunData.TotalCoinsObtained,
-                TotalEnemiesBeaten = Player.RunData.TotalEnemiesBeaten,
-                Rewards = null, 
-                Resources = null
-            };
-
-            _runUIControl.ShowResult(runResult, () =>
+            _runUIControl.ShowResult(result, () =>
             {
                 _currentRoom?.OnClosed();
                 ScreenManager.GoTo(ScreenCategory.Home);

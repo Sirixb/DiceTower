@@ -1,7 +1,9 @@
 ﻿using DiceTower;
+using DiceTower.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.WebSockets;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -23,18 +25,19 @@ namespace DiceTowerNew
             _camera = camera;
 
             _enemiesInRoom = new List<EnemyBase>();
+            _pairing = new Stack<PairCompare>();
         }
 
         protected override void OnInitialized(PlayerRunData runData, CombatRoomData roomData)
         {
-            _pairing = new Stack<PairCompare>();
             _currentComparison = new PairCompare();
 
+            _pairing.Clear();
             _enemiesInRoom.Clear();
 
+            InstanceEnemies(roomData);
 
-
-            InstanceEnemies();
+            UpdateStats(runData.Life, runData.TotalCoins - _enemiesInRoom.Count);
 
             // Dice UI
             RoomUI.DiceUI.Init(roomData.Enemies.Count, PoolManager, OnPlayerDieClick);
@@ -46,6 +49,7 @@ namespace DiceTowerNew
             RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
 
             RoomUI.BetUIControl.Show(RoomUI, "Double your bet?", "Enemies will get stronger", false, Consts.WaitToShowBetDoubleScreen);
+
         }
 
 
@@ -64,7 +68,7 @@ namespace DiceTowerNew
 
         }
 
-        private void InstanceEnemies()
+        private void InstanceEnemies(CombatRoomData roomData)
         {
             // TODO: the positions should be determined by the layout of the level.
             var pos = new Vector3[]
@@ -75,7 +79,7 @@ namespace DiceTowerNew
                 new Vector3(0, 100, 0),
             };
 
-            for (int i = 0; i < RoomData.Enemies.Count; i++)
+            for (int i = 0; i < roomData.Enemies.Count; i++)
             {
                 // At the momment the only enemy being spawn in the goblin.
                 var enemy = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, Consts.IDs.GoblinEnemyAssetBundleID, pos[i], null);
@@ -87,22 +91,18 @@ namespace DiceTowerNew
 
                 _enemiesInRoom.Add(enemy);
             }
-
-            Player.Data.Coins -= _enemiesInRoom.Count;
-
-            UpdateStats();
         }
 
-        private void UpdateStats()
+        private void UpdateStats(int playerLife, int totalCoins)
         {
-            RoomUI.StatsUI.SetCoinsValue(Player.Data.Coins);
-            RoomUI.StatsUI.SetLifeValue(Player.RunData.Life);
+            RoomUI.StatsUI.SetCoinsValue(totalCoins);
+            RoomUI.StatsUI.SetLifeValue(playerLife);
         }
 
         private void OnRollDice()
         {
             // req server to roll the dices
-            _netSender.ReqDiceRoll(_enemiesInRoom.Count(x => x.Data.IsAlive), Player.RunData.Equipment, S2C_ReqDiceRollReceive);
+            _netSender.ReqDiceRoll(_enemiesInRoom.Count(x => x.Data.IsAlive), S2C_ReqDiceRollReceive);
         }
 
         private void OnPlayerDieClick(DiePairInfo dieInfo)
@@ -229,6 +229,11 @@ namespace DiceTowerNew
 
             if (res.Success == ErrorCode.Success)
             {
+
+                var runData = default(PlayerRunData);
+                var enemiesBeaten = 0;
+                var lifeLost = 0;
+
                 for (int i = 0; i < res.Results.Length; i++)
                 {
                     var comparisonResult = res.Results[i];
@@ -242,7 +247,8 @@ namespace DiceTowerNew
                         enemy.gameObject.SetActive(false);
                         enemy.Data.IsAlive = false;
 
-                        Player.RunData.TotalEnemiesBeaten += 1;
+                        enemiesBeaten++;
+
 
                         Debug.Log("Win: " + diff);
                     }
@@ -250,15 +256,24 @@ namespace DiceTowerNew
                     {
                         enemy.InteractionEnabled(true);
 
-                        Player.RunData.Life = Mathf.Clamp(Player.RunData.Life - diff, 0, Consts.MaxPlayerLife);
+                        lifeLost += diff;
 
-                        UpdateStats();
 
                         Debug.Log("Loss: " + diff);
                     }
                 }
 
-                CheckRoomActivityStatus();
+                _netSender.ReqIncreaseRunEnemyBeaten(enemiesBeaten, (msg) =>
+                {
+                    _netSender.ReqDecreasePlayerHealth(lifeLost, (msg) =>
+                    {
+                        var runData = (msg as S2C_PlayerRunData).RunData;
+
+                        UpdateStats(runData.Life, runData.TotalCoins);
+
+                        CheckRoomActivityStatus(runData);
+                    });
+                });
             }
             else
             {
@@ -266,28 +281,22 @@ namespace DiceTowerNew
             }
         }
 
-        private void CheckRoomActivityStatus()
+        private void CheckRoomActivityStatus(PlayerRunData runData)
         {
-            if (Player.RunData.Life > 0)
+            if (runData.Life > 0)
             {
                 // RPH: This checks if the room is clear (no enemies left)
-                if (_enemiesInRoom.All(x => !x.Data.IsAlive))
+                var allEnemiesBeaten = _enemiesInRoom.All(x => !x.Data.IsAlive);
+
+                if (allEnemiesBeaten)
                 {
                     RoomUI.DiceUI.Restart(false);
 
-                    var coinsWon = _enemiesInRoom.Count * 2;
-
-                    Player.Data.Coins += coinsWon;
-                    Player.RunData.TotalCoinsObtained += coinsWon;
-
-                    OnRoomActivityFinished.Invoke(new CombatRoomResultInfo()
+                    _netSender.ReqCombatRoomActivityInfo((msg) =>
                     {
-                        IsPlayerWin = true,
-                        TotalCoins = Player.RunData.TotalCoinsObtained,
-                        TotalLife = Player.RunData.Life,
-                        LostCoins = 0,
-                        EnemiesBeaten = _enemiesInRoom.Count
+                        var res = msg as S2C_ReqRoomResultInfo;
 
+                        OnRoomActivityFinished.Invoke(res.ResultInfo);
                     });
 
                     Debug.Log("Room is clear, player wins!");
@@ -306,18 +315,14 @@ namespace DiceTowerNew
                 SetEnemiesInteraction(false);
                 RoomUI.DiceUI.Restart(false);
 
-                OnRoomActivityFinished.Invoke(new CombatRoomResultInfo()
+                _netSender.ReqCombatRoomActivityInfo((msg) =>
                 {
-                    IsPlayerWin = false,
-                    TotalCoins = Player.RunData.TotalCoinsObtained,
-                    TotalLife = Player.RunData.Life,
-                    LostCoins = _enemiesInRoom.Count, // change this to accomodate to the bet system.
-                    EnemiesBeaten = _enemiesInRoom.Count(x => !x.Data.IsAlive)
+                    var res = msg as S2C_ReqRoomResultInfo;
+
+                    OnRoomActivityFinished.Invoke(res.ResultInfo);
                 });
             }
         }
-
-        
 
         private void SetEnemiesInteraction(bool enabled)
         {

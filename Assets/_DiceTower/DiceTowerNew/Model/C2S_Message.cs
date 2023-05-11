@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 
 namespace DiceTowerNew
 {
@@ -10,9 +9,6 @@ namespace DiceTowerNew
     {
         // How much dice in total (is the same as enemies alive)
         public int DiceCount { get; set; }
-
-        // The current equipment the player is using.
-        public PlayerEquipment Equipment { get; set; }
     }
 
     [Serializable]
@@ -43,12 +39,32 @@ namespace DiceTowerNew
         public int UnlockFloorIndex { get; set; }
     }
 
+    [Serializable]
+    public class C2S_ReqCombatRoomActivityInfo : C2S_MessageBase
+    {
+    }
+
 
     [Serializable]
     public class C2S_ReqRunLost : C2S_MessageBase
     {
 
     }
+
+
+    [Serializable]
+    public class C2S_ReqPlayerData : C2S_MessageBase
+    {
+
+    }
+
+
+    [Serializable]
+    public class C2S_ReqPlayerRunData : C2S_MessageBase
+    {
+
+    }
+
 
     [Serializable]
     public class C2S_ReqRewards : C2S_MessageBase

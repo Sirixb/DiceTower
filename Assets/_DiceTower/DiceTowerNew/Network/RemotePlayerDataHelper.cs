@@ -23,7 +23,8 @@ namespace DiceTower.Remote.PlayerData {
             // Call unity cloudscript with a function name to link with Azure function with the same one
             PlayFabCloudScriptAPI.ExecuteFunction(
                 // Request parameters
-                new ExecuteFunctionRequest() {
+                new ExecuteFunctionRequest() 
+                {
                     //This should be the name of your Azure Function that you created.
                     FunctionName = _functionName, 
                     

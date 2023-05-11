@@ -5,6 +5,12 @@ namespace DiceTowerNew
 {
     public class ServerFunctions
     {
+
+        // save this data in Playfab?
+        private static int _currentFloor;
+        private static TowerFloorData[] _data;
+        private static PlayerRunData _runData;
+
         public static S2C_ResponseBase SendRollDices(C2S_ReqDiceRoll msg)
         {
             var diceResponse = new S2C_ReqDiceRoll();
@@ -13,7 +19,7 @@ namespace DiceTowerNew
 
             for (int i = 0; i < msg.DiceCount; i++)
             {
-                var equipment = msg.Equipment.GetEquipment(i);
+                var equipment = _runData.Equipment.GetEquipment(i);
 
                 var die = equipment.Dices[random.Next(0, 6)];
 
@@ -24,10 +30,7 @@ namespace DiceTowerNew
 
             return diceResponse;
         }
-
-        // save this data in Playfab?
-        private static int _currentFloor;
-        private static TowerFloorData[] _data;
+ 
 
         public static S2C_ResponseBase SendTowerLayout(C2S_ReqTower msg)
         {
@@ -217,6 +220,81 @@ namespace DiceTowerNew
                 // fix this.
                 response.Rewards.Add(msg.RewardsInfo[i]);
             }
+
+
+            response.Success = ErrorCode.Success;
+
+            return response;
+        }
+
+        public static S2C_PlayerRunData SendPlayerRunData(C2S_ReqPlayerRunData msg)
+        {
+            var response = new S2C_PlayerRunData();
+
+            if(_runData == null)
+            {
+                _runData = new PlayerRunData() { Life = 10, TotalCoins = 12, Equipment = null,  };
+            }
+
+            response.RunData = _runData;
+
+            response.Success = ErrorCode.Success;
+
+            return response;
+        }
+
+        public static S2C_PlayerData SendPlayerData(C2S_ReqPlayerData msg)
+        {
+            var response = new S2C_PlayerData();
+
+            var equipment = new PlayerEquipment();
+
+
+            //equipment.SetEquipment(BodyPart.Feets, _equipmentDataManager.GetEquipment(EquipmentType.PoisonusHelmet, 0));
+            //equipment.SetEquipment(BodyPart.Hands, _equipmentDataManager.GetEquipment(EquipmentType.Default, 0));
+            //equipment.SetEquipment(BodyPart.Head, _equipmentDataManager.GetEquipment(EquipmentType.Default, 0));
+            //equipment.SetEquipment(BodyPart.Hips, _equipmentDataManager.GetEquipment(EquipmentType.Default, 0));
+            //equipment.SetEquipment(BodyPart.Legs, _equipmentDataManager.GetEquipment(EquipmentType.Default, 0));
+            //equipment.SetEquipment(BodyPart.Shoulders, _equipmentDataManager.GetEquipment(EquipmentType.Default, 0));
+
+
+            response.Data = new PlayerData()
+            {
+                Coins = 12,
+                Life = 10,
+                Equipment = equipment,
+                EquipmentList =
+                {
+                    EquipmentType.PoisonusHelmet,
+                    EquipmentType.Default,
+                    EquipmentType.Default,
+                    EquipmentType.Default,
+                    EquipmentType.Default,
+                    EquipmentType.Default,
+                },
+                Hero = new HeroData() { Hero = HeroType.Warrior },
+                Intuition = 0
+            };
+
+            response.Success = ErrorCode.Success;
+
+            return response;
+        }
+
+        public static S2C_ReqRoomResultInfo SendCombatRoomInfo(C2S_ReqCombatRoomActivityInfo msg)
+        {
+            var response = new S2C_ReqRoomResultInfo();
+
+
+            response.ResultInfo = new CombatRoomResult()
+            {
+                IsPlayerWin = true,
+                TotalCoins = _runData.TotalCoins,
+                EnemiesBeaten = 0,
+                CoinsObtained = 0,
+                LostCoins = 0,
+                TotalLife = 0,
+            };
 
 
             response.Success = ErrorCode.Success;
