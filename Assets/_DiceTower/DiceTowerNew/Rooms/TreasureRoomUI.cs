@@ -1,17 +1,20 @@
+using UnityEngine;
+
 namespace DiceTowerNew
 {
 	public class TreasureRoomUI : RoomUIBase
 	{
-        public override RoomResultUIControlBase ResultControl => throw new System.NotImplementedException();
+		[SerializeField] private RouletteController rouletteController;
 
-        public override void OnInitialize()
-        {
-            // throw new System.NotImplementedException();
-        }
+		public RouletteController RouletteController => rouletteController;
+		
+		
+		public override IActivityResultUIControlBase ResultControl => throw new System.NotImplementedException();
 
-        public void OnInitialized()
+		public override void OnInitialize()
 		{
 			
+		
 		}
 	}
 }

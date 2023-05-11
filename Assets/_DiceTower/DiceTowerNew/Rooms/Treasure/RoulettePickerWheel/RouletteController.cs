@@ -1,46 +1,53 @@
 ﻿using UnityEngine;
 using EasyUI.PickerWheelUI;
 using UnityEngine.UI;
+using UnityEngine.Events;
 
 namespace DiceTowerNew
 {
-	 public class RouletteController : MonoBehaviour
-	 {
-		  [SerializeField] private Button uiSpinButton;
-		  [SerializeField] private Text uiSpinButtonText;
+	public class RouletteController : MonoBehaviour
+	{
+		[SerializeField] private Button uiSpinButton;
+		[SerializeField] private Text uiSpinButtonText;
 
-		  [SerializeField] private PickerWheel pickerWheel;
-		  
-		  private GameplayManager gameplayManager;
+		[SerializeField] private PickerWheel pickerWheel;
 
+		private GameplayManager gameplayManager;
 
-		  private void Start()
-		  {
-				uiSpinButton.onClick.AddListener(() =>
-				{
+		public UnityAction<WheelPiece> onSpinEndEventResult;
+		private WheelPiece wheelPieceResult;
 
-					 uiSpinButton.interactable = false;
-					 uiSpinButtonText.text = "Spinning";
+		
+		private void Start()
+		{
+			uiSpinButton.onClick.AddListener(() =>
+			{
 
-					 pickerWheel.OnSpinEnd(wheelPiece =>
-						  {
-							Debug.Log(
-										 @" <b>Index:</b> " + wheelPiece.Index + "           <b>Label:</b> " + wheelPiece.Label
-										 + "\n <b>Amount:</b> " + wheelPiece.Amount + "      <b>Chance:</b> " + wheelPiece.Chance + "%"
-								 );
+				uiSpinButton.interactable = false;
+				uiSpinButtonText.text = "Spinning";
 
-							// gameplayManager= GameObject.Find("Gameplay").GetComponent<GameplayManager>();
-							// gameplayManager.OnContinueTreasure();
+				pickerWheel.OnSpinEnd(wheelPiece =>
+						 {
+							 
+							 Debug.Log(
+											  @" <b>Index:</b> " + wheelPiece.Index + "           <b>Label:</b> " + wheelPiece.Label
+											  + "\n <b>Amount:</b> " + wheelPiece.Amount + "      <b>Chance:</b> " + wheelPiece.Chance + "%"
+									  );
+							
 
-							uiSpinButton.interactable = true;
-							uiSpinButtonText.text = "Spin";
-					  });
+							//  gameplayManager= GameObject.Find("Gameplay").GetComponent<GameplayManager>();
+							//  gameplayManager.OnContinueTreasure();
 
-					 pickerWheel.Spin();
+							 uiSpinButton.interactable = true;
+							 uiSpinButtonText.text = "Spin";
+							
+							 if(onSpinEndEventResult!=null)
+							 onSpinEndEventResult.Invoke(wheelPiece);
+						 });
 
-				});
+				pickerWheel.Spin();
 
-		  }
-
-	 }
+			});
+		}
+	}
 }
