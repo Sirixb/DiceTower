@@ -52,6 +52,16 @@ namespace DiceTowerNew
         // TODO: This is for the home menu
         public void ReqTowersInfo(S2cCallback onResult) { }
 
+        public void ReqReward(S2cCallback onResult, params RewardInfo[] rewards)
+        {
+            var req = new C2S_ReqRewards()
+            {
+                RewardsInfo = rewards
+            };
+
+            Send(req, onResult);
+        }
+
         public void ReqComparePairs(S2cCallback onResult, params PairCompare[] comparisons)
         {
             var req = new C2S_ReqPairsComparison()
@@ -79,6 +89,11 @@ namespace DiceTowerNew
             Send(req, onResult);
         }
 
+        public void ReqPlayer(S2cCallback s2cCallback)
+        {
+
+        }
+
         /// <summary>Get the currency of the player according the <see cref="IRequestHandler"/> source</summary>
         /// <param name="onResult">Callback invoked when the request has a result</param>
         public void ReqGetCurrency(Action<S2C_ReqCurrency> onResult) => _server?.GetPlayerCurrency(onResult);
@@ -87,5 +102,7 @@ namespace DiceTowerNew
         {
             _server.SendRequest(msg, onResult);
         }
+
+       
     }
 }

@@ -10,7 +10,7 @@ namespace DiceTowerNew
     {
         RoomUIBase UI { get; }
         void OnClosed();
-        public void OnInitialized(PlayerRunData playerRunData, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<ActivityResultInfo> onRoomActivityFinish);
+        public void OnInitialized(Player player, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<ActivityResultInfo> onRoomActivityFinish);
         void Update();
     }
 
@@ -23,10 +23,12 @@ namespace DiceTowerNew
         private Canvas _canvasRoom;
         private UI _roomUI;
         private T _data;
+        private Player _player;
 
         protected PoolManager PoolManager => _poolManager;
         RoomUIBase IRoomBase.UI => _roomUI;
         protected T RoomData => _data;
+        protected Player Player => _player;
 
         public UI RoomUI 
         {
@@ -44,16 +46,19 @@ namespace DiceTowerNew
 
         public virtual void Update() { }
 
-        void IRoomBase.OnInitialized(PlayerRunData playerRunData, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<ActivityResultInfo> onRoomActivityFinish)
+        void IRoomBase.OnInitialized(Player player, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<ActivityResultInfo> onRoomActivityFinish)
         {
             OnRoomActivityFinished = onRoomActivityFinish;
 
             _canvasRoom = canvasRoom;
             _poolManager = poolManager;
             _data = (T)data;
+            _player = player;
+
             RoomUI.OnInitialize();
 
-            OnInitialized(playerRunData, _data);
+
+            OnInitialized(player.RunData, _data);
         }
 
         protected abstract void OnInitialized(PlayerRunData playerRunData, T data);

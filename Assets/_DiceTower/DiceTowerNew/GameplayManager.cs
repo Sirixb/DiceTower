@@ -11,7 +11,6 @@ namespace DiceTowerNew
     {
         private IRoomBase _currentRoom;
 
-        private PlayerData _playerData;
         private PoolManager _poolManager;
         private GameAssetsManager _assetDatabase;
 
@@ -22,54 +21,29 @@ namespace DiceTowerNew
         [SerializeField] private Camera _mainCamera;
         [SerializeField] private Canvas _canvasRoom;
 
+        private EquipmentDataManager _equipmentDataManager;
         private RoomsControllersContainer _roomsContainer;
-        private ClientMsgSender _clientSender;
-        private ScreenManager _screenManager;
 
-        private PlayerRunData _runData;
 
         private void Awake()
         {
-            _assetDatabase = new GameAssetsManager();
-
-            _poolManager = new PoolManager(_assetDatabase);
+            _poolManager = new PoolManager(AssetManager);
 
             _towerMapController.OnLoadRoom = OnLoadRoom;
         }
 
-        public override void OnInit(ClientMsgSender clientSender, ScreenManager screen)
+        public override void OnInit()
         {
-            _clientSender = clientSender;
-            _screenManager = screen;
+            _roomsContainer = new RoomsControllersContainer(ClientSender, _mainCamera);
 
-            _roomsContainer = new RoomsControllersContainer(_clientSender, _mainCamera);
+            ClientSender.ReqTower(S2C_ReqTower);
 
-            // this should come from playfab/azure
-            _playerData = new PlayerData()
-            {
-                Coins = Consts.StartingPlayerCoins,
-                Life = Consts.StartingPlayerLife,
-            };
-
-            // this should come from playfab/azure
-            _runData = new PlayerRunData()
-            {
-                TotalCoinsObtained = _playerData.Coins,
-                Life = _playerData.Life + 0, // this must change in case the player increases the starting life
-                Equipment = new PlayerEquipment()
-            };
-
-            _clientSender.ReqTower(S2C_ReqTower);
-
-            _topUIManager?.Configure(clientSender);
+            _topUIManager?.Configure(ClientSender);
         }
 
         private void OnLoadRoom(RoomType roomData)
         {
-            // remove this--------------
-            _runData.Life = Consts.MaxPlayerLife;
-
-            _clientSender.ReqGeneratedRoom(roomData, S2C_ReqGeneratedRoom);
+            ClientSender.ReqGeneratedRoom(roomData, S2C_ReqGeneratedRoom);
         }
 
         private void S2C_ReqTower(S2C_ResponseBase msg)
@@ -88,7 +62,7 @@ namespace DiceTowerNew
             if (_currentRoom != null)
             {
                 _towerMapController.HideMap();
-                _currentRoom.OnInitialized(_runData, response.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
+                _currentRoom.OnInitialized(Player, response.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
             }
             else
             {
@@ -104,7 +78,7 @@ namespace DiceTowerNew
             }
             else
             {
-                _clientSender.ReqRunLost((msg) =>
+                ClientSender.ReqRunLost((msg) =>
                 {
                     Debug.Log("Player loses");
 
@@ -120,7 +94,7 @@ namespace DiceTowerNew
             //if (result.IsPlayerWin)
             {
                 Debug.Log("Player wins");
-                _clientSender.ReqTowerNextFloor((msg) =>
+                ClientSender.ReqTowerNextFloor((msg) =>
                 {
                     var res = msg as S2C_ReqTowerNextFloor;
 
@@ -170,21 +144,20 @@ namespace DiceTowerNew
 
         private void ShowRunSummaryUI(ActivityResultInfo currentActivityResult)
         {
-            _currentRoom.UI.ResultControl.HideResults();
             var runResult = new RunActivityResultInfo()
             {
                 // since the last activity will determine when the run ends, is fine to use its player win status
                 IsPlayerWin = currentActivityResult.IsPlayerWin,
-                TotalCoinsCollected = _runData.TotalCoinsObtained,
-                TotalEnemiesBeaten = _runData.TotalEnemiesBeaten,
-                Rewards = null,
+                TotalCoinsCollected = Player.RunData.TotalCoinsObtained,
+                TotalEnemiesBeaten = Player.RunData.TotalEnemiesBeaten,
+                Rewards = null, 
                 Resources = null
             };
 
             _runUIControl.ShowResult(runResult, () =>
             {
                 _currentRoom?.OnClosed();
-                _screenManager.GoTo(ScreenCategory.Home);
+                ScreenManager.GoTo(ScreenCategory.Home);
             });
         }
 

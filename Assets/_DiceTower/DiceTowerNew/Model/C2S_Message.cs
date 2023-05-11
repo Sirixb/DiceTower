@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace DiceTowerNew
 {
@@ -25,7 +26,7 @@ namespace DiceTowerNew
     {
         public PairCompare[] Pairs { get; set; }
     }
-
+    
     [Serializable]
     public class C2S_ReqGeneratedRoom : C2S_MessageBase
     {
@@ -49,4 +50,9 @@ namespace DiceTowerNew
 
     }
 
+    [Serializable]
+    public class C2S_ReqRewards : C2S_MessageBase
+    {
+        public RewardInfo[] RewardsInfo { get; set; }
+    }
 }

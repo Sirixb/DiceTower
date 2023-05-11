@@ -21,7 +21,11 @@ namespace DiceTowerNew
             _resultUI.SetLostCoins(info.LostCoins);
 
 
-            _resultUI.OnContinue = onContinue;
+            _resultUI.OnContinue = () =>
+            {
+                HideResults();
+                onContinue();
+            };
         }
     }
 }

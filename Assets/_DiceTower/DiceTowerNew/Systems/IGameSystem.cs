@@ -6,9 +6,37 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public abstract class GameSystemBase : MonoBehaviour
+    public interface IGameSystemBase
     {
-        public abstract void OnInit(ClientMsgSender clientSender, ScreenManager screenManager);
+        void InitDependencies(ClientMsgSender clientSender, ScreenManager screenManager, Player player, GameAssetsManager assetManager);
+    }
+
+    public abstract class GameSystemBase : MonoBehaviour, IGameSystemBase
+    {
+        private ClientMsgSender _clientSender;
+        private ScreenManager _screenManager;
+        private Player _player;
+        private GameAssetsManager _assetManager;
+
+        public ClientMsgSender ClientSender => _clientSender;
+        public ScreenManager ScreenManager => _screenManager;
+        public Player Player => _player;
+        public GameAssetsManager AssetManager => _assetManager;
+
+        void IGameSystemBase.InitDependencies(ClientMsgSender clientSender,
+                                              ScreenManager screenManager,
+                                              Player player,
+                                              GameAssetsManager assetManager)
+        {
+            _clientSender = clientSender;
+            _screenManager = screenManager;
+            _player = player;
+            _assetManager = assetManager;
+        }
+
+        public abstract void OnInit();
         public abstract void OnExit();
+
+
     }
 }

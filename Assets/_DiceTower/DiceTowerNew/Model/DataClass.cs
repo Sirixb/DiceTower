@@ -82,6 +82,29 @@ namespace DiceTowerNew
 
     }
 
+    public enum RewardType
+    {
+        None,
+        Equipment,
+    }
+
+    public struct RewardInfo
+    {
+        public RewardType Type { get; set; }
+        public int EnumValueIndex { get; set; } // will be use to query enums.
+    }
+
+    public class Reward
+    {
+        public RewardType Type { get; set; }
+    }
+
+
+    public class EquipmentReward : Reward
+    {
+        public Equipment Equipment { get; set; }
+    }
+
     [Serializable]
     public struct Die
     {
@@ -265,17 +288,18 @@ namespace DiceTowerNew
 
     public class HeroData
     {
+        public HeroType Hero { get; set; }
 
     }
-
 
     [Serializable]
     public class PlayerData
     {
+        public HeroData Hero { get; set; }
         public int Coins { get; set; }
         public int Life { get; set; }
         public int Intuition { get; set; }
-        public PlayerEquipment Equipment { get; set; }
+        public PlayerEquipment Equipment { get; set; }     
     }
 
     public class PlayerRunData 
@@ -328,31 +352,32 @@ namespace DiceTowerNew
         Feets
     }
 
-    public struct Equipment
+    [Serializable]
+    public class Equipment
     {
-        public EquipmentType EquipmentType { get; }
-        public int Level { get; }
+        public EquipmentType EquipmentType { get; set; }
+        public int Level { get; set; }
+        public List<Die> Dices { get; set; }
+        public Status Status { get; set; }
 
-        public Equipment(EquipmentType type, int level)
+        public Equipment()
         {
-            EquipmentType = type;
-            Level = level;
+            Dices = new List<Die>();
         }
     }
 
-    public class EquipmentEnhancements
-    {
-        public int Life { get; set; }
-        public int Intuition { get; set; }
-        public List<int> DieValues { get; }
-        public Status Status { get; set; } // The effect that contains this equipment
+    //public class EquipmentEnhancements
+    //{
+    //    public int Life { get; set; }
+    //    public int Intuition { get; set; }
+    //    public List<int> DieValues { get; }
+    //    public Status Status { get; set; } // The effect that contains this equipment
 
-        public EquipmentEnhancements()
-        {
-            DieValues = new List<int>();
-        }
-
-    }
+    //    public EquipmentEnhancements()
+    //    {
+    //        DieValues = new List<int>();
+    //    }
+    //}
 
     [Serializable]
     public class PlayerEquipment
@@ -361,23 +386,11 @@ namespace DiceTowerNew
 
         public PlayerEquipment()
         {
-            var defaultEquipment = new Equipment(type: EquipmentType.Default, level: 1);
-
-            _bodyEquipment = new Dictionary<BodyPart, Equipment>()
-            {
-                { BodyPart.Head, defaultEquipment},
-                { BodyPart.Shoulders, defaultEquipment },
-                { BodyPart.Hips, defaultEquipment },
-                { BodyPart.Hands, defaultEquipment },
-                { BodyPart.Legs, defaultEquipment },
-                { BodyPart.Feets, defaultEquipment},
-            };
+            _bodyEquipment = new Dictionary<BodyPart, Equipment>();
         }
 
-        public void SetEquipment(BodyPart bodyPart, EquipmentType type, int level)
+        public void SetEquipment(BodyPart bodyPart, Equipment equipment)
         {
-            var equipment = new Equipment(type, level);
-
             if (!_bodyEquipment.ContainsKey(bodyPart))
             {
                 _bodyEquipment.Add(bodyPart, equipment);
@@ -386,13 +399,6 @@ namespace DiceTowerNew
             {
                 _bodyEquipment[bodyPart] = equipment;
             }
-        }
-
-        public void UpgradeEquipment(BodyPart bodyPart, int amount)
-        {
-            var equipment = _bodyEquipment[bodyPart];
-
-            _bodyEquipment[bodyPart] = new Equipment(equipment.EquipmentType, equipment.Level + amount);
         }
 
         public Equipment GetEquipment(BodyPart bodyPart)

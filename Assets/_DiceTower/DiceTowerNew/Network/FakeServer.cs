@@ -5,11 +5,11 @@ using System.Text;
 
 namespace DiceTowerNew
 {
-    public class FakeServer
+    public class RequestFunctionSolver
     {
         private Dictionary<Type, Func<C2S_MessageBase, S2C_ResponseBase>> _functions;
 
-        public FakeServer()
+        public RequestFunctionSolver()
         {
             _functions = new Dictionary<Type, Func<C2S_MessageBase, S2C_ResponseBase>>()
             {
@@ -19,6 +19,7 @@ namespace DiceTowerNew
                 { typeof(C2S_ReqGeneratedRoom),    x => ServerFunctions.SendGeneratedRoom(x as C2S_ReqGeneratedRoom) },
                 { typeof(C2S_ReqTowerNextFloor),    x => ServerFunctions.SendRoomCompleteSuccess(x as C2S_ReqTowerNextFloor) },
                 { typeof(C2S_ReqRunLost),    x => ServerFunctions.SendRunLost(x as C2S_ReqRunLost) },
+                { typeof(C2S_ReqRewards),    x => ServerFunctions.SendRewards(x as C2S_ReqRewards) },
             };
         }
 

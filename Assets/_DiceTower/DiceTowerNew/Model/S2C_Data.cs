@@ -76,10 +76,21 @@ namespace DiceTowerNew
 
         public bool IsTowerComplete { get; set; }
     }
-    
+
     [Serializable]
-    public class S2C_ReqCurrency: S2C_ResponseBase
+    public class S2C_ReqCurrency : S2C_ResponseBase
     {
         public Dictionary<CurrencyType, int> Currencies { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqRewards : S2C_ResponseBase
+    {
+        public List<RewardInfo> Rewards { get; set; }
+
+        public S2C_ReqRewards()
+        {
+            Rewards = new List<RewardInfo>();
+        }
     }
 }

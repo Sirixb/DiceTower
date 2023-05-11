@@ -26,7 +26,7 @@ namespace DiceTowerNew
 
             _ui.OnContinue = () =>
             {
-                gameObject.SetActive(false);
+                HideResults();
                 onContinue();
             };
         }

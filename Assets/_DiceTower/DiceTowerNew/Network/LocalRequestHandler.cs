@@ -7,11 +7,11 @@ namespace DiceTowerNew
 {
     public class LocalRequestHandler : IRequestHandler
     {
-        private readonly FakeServer _server;
+        private readonly RequestFunctionSolver _server;
 
         public LocalRequestHandler()
         {
-            _server = new FakeServer();
+            _server = new RequestFunctionSolver();
         }
 
         /// <summary>

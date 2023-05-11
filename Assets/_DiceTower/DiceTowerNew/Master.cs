@@ -8,34 +8,75 @@ namespace DiceTowerNew
 {
     public class Master : MonoBehaviour
     {
-        [SerializeField] private GameplayManager _gameplayManager;
+        [SerializeField] private List<GameSystemBase> _gameSystems;
         [SerializeField] private bool _isUsingRemoteRequests;
-        [SerializeField] private HomeController _homeControl;
-
         [SerializeField] private ScreenManager _screen;
 
-        private List<GameSystemBase> _gameSystems;
-
-        private ClientMsgSender _clientSender;
-
         private GameAssetsManager _assetDatabase;
+        private ClientMsgSender _clientSender;
+        private EquipmentDataManager _equipmentDataManager;
+
         [SerializeField] private ScreenCategory _startScreen;
+
+        private Player _player;
 
         private void Awake()
         {
-            //// Maybe this is not necessary since this object will be load always in scene
-            //DontDestroyOnLoad(this);
+            _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler());
 
-            _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() :  new LocalRequestHandler());
-            _screen.Init(_clientSender);
+            _assetDatabase = new GameAssetsManager();
+            _equipmentDataManager = new EquipmentDataManager(null/*Set json from network*/);
+
+            _player = GetPlayer();
+            InitScreens();
 
             // maybe remove this
-            _assetDatabase = new GameAssetsManager();
+        }
 
-            _gameSystems = new List<GameSystemBase>()
+        private Player GetPlayer()
+        {
+            // Should be from network
+
+            _clientSender.ReqPlayer((x) =>
             {
-                _gameplayManager,
+                // Player got
+            });
+
+            // this should come from playfab/azure------------
+            var equipment = new PlayerEquipment();
+
+            equipment.SetEquipment(BodyPart.Feets, _equipmentDataManager.GetEquipment(EquipmentType.PoisonusHelmet, 0));
+            equipment.SetEquipment(BodyPart.Hands, _equipmentDataManager.GetEquipment(EquipmentType.Default, 0));
+            equipment.SetEquipment(BodyPart.Head, _equipmentDataManager.GetEquipment(EquipmentType.Default, 0));
+            equipment.SetEquipment(BodyPart.Hips, _equipmentDataManager.GetEquipment(EquipmentType.Default, 0));
+            equipment.SetEquipment(BodyPart.Legs, _equipmentDataManager.GetEquipment(EquipmentType.Default, 0));
+            equipment.SetEquipment(BodyPart.Shoulders, _equipmentDataManager.GetEquipment(EquipmentType.Default, 0));
+
+            return new Player()
+            {
+
+                Data = new PlayerData()
+                {
+                    Coins = Consts.StartingPlayerCoins,
+                    Life = Consts.StartingPlayerLife,
+                    Equipment = equipment,
+                    Hero = new HeroData() { Hero = HeroType.Warrior },
+                    Intuition = 0
+                },
+                RunData = null
             };
+
+            //-----------
+        }
+
+        private void InitScreens()
+        {
+            for (int i = 0; i < _gameSystems.Count; i++)
+            {
+                (_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _player, _assetDatabase);
+            }
+
+            _screen.Init(OnBeforeScreenChanged);
         }
 
         private void Start()
@@ -43,13 +84,29 @@ namespace DiceTowerNew
             _screen.GoTo(_startScreen);
         }
 
-        public void InitGameplay()
+        private void OnBeforeScreenChanged(ScreenCategory screen)
         {
+            if (screen == ScreenCategory.Gameplay)
+            {
+                PrepareDataForRun();
+            }
+        }
+
+        private void PrepareDataForRun()
+        {
+            _player.RunData = new PlayerRunData()
+            {
+                Equipment = _player.Data.Equipment,
+                Life = _player.Data.Life,
+            };
+
+            // remove this--------------
+            _player.RunData.Life = Consts.MaxPlayerLife;
         }
 
         private void Update()
         {
-            
+
         }
     }
 }

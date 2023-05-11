@@ -12,8 +12,6 @@ namespace DiceTowerNew
         private readonly ClientMsgSender _netSender;
         private readonly Camera _camera;
 
-        private PlayerRunData _playerRunData;
-
         private Stack<PairCompare> _pairing;
 
         private PairCompare _currentComparison;
@@ -29,8 +27,6 @@ namespace DiceTowerNew
 
         protected override void OnInitialized(PlayerRunData runData, CombatRoomData roomData)
         {
-            _playerRunData = runData;
-
             _pairing = new Stack<PairCompare>();
             _currentComparison = new PairCompare();
 
@@ -92,18 +88,21 @@ namespace DiceTowerNew
                 _enemiesInRoom.Add(enemy);
             }
 
-            _playerRunData.TotalCoinsObtained -= _enemiesInRoom.Count;
+            Player.Data.Coins -= _enemiesInRoom.Count;
 
             UpdateStats();
         }
 
+        private void UpdateStats()
+        {
+            RoomUI.StatsUI.SetCoinsValue(Player.Data.Coins);
+            RoomUI.StatsUI.SetLifeValue(Player.RunData.Life);
+        }
+
         private void OnRollDice()
         {
-            // :Testing delete-----------------------
-            _playerRunData.Equipment.SetEquipment(BodyPart.Head, EquipmentType.PoisonusHelmet, 0);
-
             // req server to roll the dices
-            _netSender.ReqDiceRoll(_enemiesInRoom.Count(x => x.Data.IsAlive), _playerRunData.Equipment, S2C_ReqDiceRollReceive);
+            _netSender.ReqDiceRoll(_enemiesInRoom.Count(x => x.Data.IsAlive), Player.RunData.Equipment, S2C_ReqDiceRollReceive);
         }
 
         private void OnPlayerDieClick(DiePairInfo dieInfo)
@@ -243,7 +242,7 @@ namespace DiceTowerNew
                         enemy.gameObject.SetActive(false);
                         enemy.Data.IsAlive = false;
 
-                        _playerRunData.TotalEnemiesBeaten += 1;
+                        Player.RunData.TotalEnemiesBeaten += 1;
 
                         Debug.Log("Win: " + diff);
                     }
@@ -251,7 +250,7 @@ namespace DiceTowerNew
                     {
                         enemy.InteractionEnabled(true);
 
-                        _playerRunData.Life = Mathf.Clamp(_playerRunData.Life - diff, 0, Consts.MaxPlayerLife);
+                        Player.RunData.Life = Mathf.Clamp(Player.RunData.Life - diff, 0, Consts.MaxPlayerLife);
 
                         UpdateStats();
 
@@ -269,20 +268,23 @@ namespace DiceTowerNew
 
         private void CheckRoomActivityStatus()
         {
-            if (_playerRunData.Life > 0)
+            if (Player.RunData.Life > 0)
             {
                 // RPH: This checks if the room is clear (no enemies left)
                 if (_enemiesInRoom.All(x => !x.Data.IsAlive))
                 {
                     RoomUI.DiceUI.Restart(false);
 
-                    _playerRunData.TotalCoinsObtained += _enemiesInRoom.Count * 2;
+                    var coinsWon = _enemiesInRoom.Count * 2;
+
+                    Player.Data.Coins += coinsWon;
+                    Player.RunData.TotalCoinsObtained += coinsWon;
 
                     OnRoomActivityFinished.Invoke(new CombatRoomResultInfo()
                     {
                         IsPlayerWin = true,
-                        TotalCoins = _playerRunData.TotalCoinsObtained,
-                        TotalLife = _playerRunData.Life,
+                        TotalCoins = Player.RunData.TotalCoinsObtained,
+                        TotalLife = Player.RunData.Life,
                         LostCoins = 0,
                         EnemiesBeaten = _enemiesInRoom.Count
 
@@ -307,19 +309,15 @@ namespace DiceTowerNew
                 OnRoomActivityFinished.Invoke(new CombatRoomResultInfo()
                 {
                     IsPlayerWin = false,
-                    TotalCoins = _playerRunData.TotalCoinsObtained,
-                    TotalLife = _playerRunData.Life,
+                    TotalCoins = Player.RunData.TotalCoinsObtained,
+                    TotalLife = Player.RunData.Life,
                     LostCoins = _enemiesInRoom.Count, // change this to accomodate to the bet system.
                     EnemiesBeaten = _enemiesInRoom.Count(x => !x.Data.IsAlive)
                 });
             }
         }
 
-        private void UpdateStats()
-        {
-            RoomUI.StatsUI.SetCoinsValue(_playerRunData.TotalCoinsObtained);
-            RoomUI.StatsUI.SetLifeValue(_playerRunData.Life);
-        }
+        
 
         private void SetEnemiesInteraction(bool enabled)
         {
