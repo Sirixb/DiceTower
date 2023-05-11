@@ -1,11 +1,9 @@
 ﻿using CBS.Core;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using CBS.Models;
 
 namespace CBS.UI
 {
-    public class TasksScroller : PreloadScroller<CBSTask>
+    public class TasksScroller : PreloadScroller<CBSProfileTask>
     {
         protected override float DeltaToPreload => 0.7f;
     }

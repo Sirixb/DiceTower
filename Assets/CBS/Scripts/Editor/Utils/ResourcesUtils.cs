@@ -1,13 +1,17 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEditor;
+﻿using UnityEditor;
 using UnityEngine;
 
 namespace CBS.Editor
 {
-    public class ResourcesUtils
+    public static class ResourcesUtils
     {
         private static readonly string TexturePath = "Assets/CBS/Content/Editor/";
+        private static readonly string AvatarsPath = "Assets/CBS/Content/Sprites/Avatars/";
+        private static readonly string SimpleClanIconsPath = "Assets/CBS/Content/Sprites/Clan/";
+        private static readonly string ComplexClanBackgroundsPath = "Assets/CBS/Content/Sprites/Clan/Backgrounds/";
+        private static readonly string ComplexClanForegroundsPath = "Assets/CBS/Content/Sprites/Clan/Foregrounds/";
+        private static readonly string ComplexClanEmblemsPath = "Assets/CBS/Content/Sprites/Clan/Emblems/";
+        private static readonly string StickersPath = "Assets/CBS/Content/Sprites/Stickers/";
 
         public static Texture GetMenuTexture(MenuTitles title, ButtonState state)
         {
@@ -38,17 +42,14 @@ namespace CBS.Editor
                 case MenuTitles.Tournaments:
                     imagePath = state == ButtonState.Default ? "tournament_default.png" : "tournament_active.png";
                     return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
-                case MenuTitles.DailyBonus:
-                    imagePath = state == ButtonState.Default ? "dailybonus_default.png" : "dailybonus_active.png";
+                case MenuTitles.Calendar:
+                    imagePath = state == ButtonState.Default ? "calendar_default.png" : "calendar_active.png";
                     return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
                 case MenuTitles.Roulette:
                     imagePath = state == ButtonState.Default ? "roulette_default.png" : "roulette_active.png";
                     return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
                 case MenuTitles.PlayFab:
                     imagePath = state == ButtonState.Default ? "playfab_default.png" : "playfab_active.png";
-                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
-                case MenuTitles.Examples:
-                    imagePath = state == ButtonState.Default ? "example_default.png" : "example_active.png";
                     return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
                 case MenuTitles.Matchmaking:
                     imagePath = state == ButtonState.Default ? "matchmaking_default.png" : "matchmaking_active.png";
@@ -64,6 +65,27 @@ namespace CBS.Editor
                     return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
                 case MenuTitles.BattlePass:
                     imagePath = state == ButtonState.Default ? "battle_pass_default.png" : "battle_pass_active.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.IAP:
+                    imagePath = state == ButtonState.Default ? "iap_default.png" : "iap_active.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.Friends:
+                    imagePath = state == ButtonState.Default ? "friends_default.png" : "friends_active.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.TitleData:
+                    imagePath = state == ButtonState.Default ? "title_default.png" : "title_active.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.Events:
+                    imagePath = state == ButtonState.Default ? "events_default.png" : "events_active.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.Store:
+                    imagePath = state == ButtonState.Default ? "store_default.png" : "store_active.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.Story:
+                    imagePath = state == ButtonState.Default ? "story_default.png" : "story_active.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.Notification:
+                    imagePath = state == ButtonState.Default ? "notification_default.png" : "notification_active.png";
                     return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
                 default:
                     return null;
@@ -99,17 +121,14 @@ namespace CBS.Editor
                 case MenuTitles.Tournaments:
                     imagePath = "Titles/tournament_title.png";
                     return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
-                case MenuTitles.DailyBonus:
-                    imagePath = "Titles/dailybonus_title.png";
+                case MenuTitles.Calendar:
+                    imagePath = "Titles/calendar_title.png";
                     return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
                 case MenuTitles.Roulette:
                     imagePath = "Titles/roulette_title.png";
                     return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
                 case MenuTitles.PlayFab:
                     imagePath = "Titles/playfab_title.png";
-                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
-                case MenuTitles.Examples:
-                    imagePath = "Titles/exampe_title.png";
                     return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
                 case MenuTitles.Matchmaking:
                     imagePath = "Titles/matchmaking_title.png";
@@ -126,9 +145,66 @@ namespace CBS.Editor
                 case MenuTitles.BattlePass:
                     imagePath = "Titles/battle_pass_title.png";
                     return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.IAP:
+                    imagePath = "Titles/iap_title.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.Friends:
+                    imagePath = "Titles/friends_title.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.TitleData:
+                    imagePath = "Titles/title_title.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.Events:
+                    imagePath = "Titles/events_title.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.Store:
+                    imagePath = "Titles/store_title.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.Story:
+                    imagePath = "Titles/story_title.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
+                case MenuTitles.Notification:
+                    imagePath = "Titles/notification_title.png";
+                    return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + imagePath, typeof(Texture));
                 default:
                     return null;
             }
+        }
+
+        public static Sprite GetAvatar(string avatarID)
+        {
+            var avatarPath = avatarID + ".png";
+            return (Sprite)AssetDatabase.LoadAssetAtPath(AvatarsPath + avatarPath, typeof(Sprite));
+        }
+
+        public static Sprite GetSticker(string stickerID)
+        {
+            var avatarPath = stickerID + ".png";
+            return (Sprite)AssetDatabase.LoadAssetAtPath(StickersPath + avatarPath, typeof(Sprite));
+        }
+
+        public static Sprite GetSimpleClanIcon(string iconID)
+        {
+            var iconPath = iconID + ".png";
+            return (Sprite)AssetDatabase.LoadAssetAtPath(SimpleClanIconsPath + iconPath, typeof(Sprite));
+        }
+
+        public static Sprite GetBackgroundClanIcon(string iconID)
+        {
+            var iconPath = iconID + ".png";
+            return (Sprite)AssetDatabase.LoadAssetAtPath(ComplexClanBackgroundsPath + iconPath, typeof(Sprite));
+        }
+
+        public static Sprite GetForegroundClanIcon(string iconID)
+        {
+            var iconPath = iconID + ".png";
+            return (Sprite)AssetDatabase.LoadAssetAtPath(ComplexClanForegroundsPath + iconPath, typeof(Sprite));
+        }
+
+        public static Sprite GetEmblemsClanIcon(string iconID)
+        {
+            var iconPath = iconID + ".png";
+            return (Sprite)AssetDatabase.LoadAssetAtPath(ComplexClanEmblemsPath + iconPath, typeof(Sprite));
         }
 
         public static Texture GetBackgroundImage()
@@ -146,9 +222,64 @@ namespace CBS.Editor
             return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + "Leaderboards/LeaderboardIcon.png", typeof(Texture));
         }
 
+        public static Texture GetProfileImage()
+        {
+            return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + "Profile/profileIcon.png", typeof(Texture));
+        }
+
+        public static Texture GetRewardImage()
+        {
+            return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + "General/reward.png", typeof(Texture));
+        }
+
+        public static Texture GetRedDotImage()
+        {
+            return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + "General/redDot.png", typeof(Texture));
+        }
+
+        public static Texture GetGreyDotImage()
+        {
+            return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + "General/greyDot.png", typeof(Texture));
+        }
+
         public static Texture GetTextureByPath(string path)
         {
             return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + path, typeof(Texture));
+        }
+
+        public static Texture GetRealMoneyImage()
+        {
+            return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + "Currency/money.png", typeof(Texture));
+        }
+
+        public static Texture GetBankImage()
+        {
+            return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + "BattlePass/Bank.png", typeof(Texture));
+        }
+
+        public static Texture GetMessageImage()
+        {
+            return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + "Notification/Message.png", typeof(Texture));
+        }
+
+        public static Texture GetLightningImage()
+        {
+            return (Texture)AssetDatabase.LoadAssetAtPath(TexturePath + "Events/lightning.png", typeof(Texture));
+        }
+
+        public static Texture2D GetEventNormalImage()
+        {
+            return (Texture2D)AssetDatabase.LoadAssetAtPath(TexturePath + "Events/event_default.png", typeof(Texture2D));
+        }
+
+        public static Texture2D GetEventActiveImage()
+        {
+            return (Texture2D)AssetDatabase.LoadAssetAtPath(TexturePath + "Events/event_running.png", typeof(Texture2D));
+        }
+
+        public static Texture2D GetEventWaitingImage()
+        {
+            return (Texture2D)AssetDatabase.LoadAssetAtPath(TexturePath + "Events/event_waiting.png", typeof(Texture2D));
         }
     }
 

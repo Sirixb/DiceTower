@@ -1,6 +1,6 @@
-﻿using CBS.Scriptable;
-using System.Collections;
-using System.Collections.Generic;
+﻿#if ENABLE_PLAYFABADMIN_API
+using CBS.Models;
+using CBS.Scriptable;
 using UnityEditor;
 using UnityEngine;
 
@@ -43,7 +43,7 @@ namespace CBS.Editor
             GUILayout.Space(10);
             bool autoLogin = EditorGUILayout.Toggle("Auto Login", AuthData.AutoLogin);
             GUILayout.Space(10);
-            EditorGUILayout.HelpBox("Enable this option for the system to save the last successful authorization on the device. Allows you to use the CBSAuth.AutoLogin method to log into the game.", MessageType.Info);
+            EditorGUILayout.HelpBox("Enable this option for the system to save the last successful authorization on the device. Allows you to use the CBSAuthModule.AutoLogin method to log into the game.", MessageType.Info);
 
             GUILayout.Space(10);
             var deviceIdProvider = (DeviceIdDataProvider)EditorGUILayout.EnumPopup("Device ID Data Provider", AuthData.DeviceIdProvider);
@@ -59,17 +59,37 @@ namespace CBS.Editor
 
             bool preloadAccount = EditorGUILayout.Toggle("Preload Account Data", AuthData.PreloadAccountInfo);
             GUILayout.Space(10);
-            EditorGUILayout.HelpBox("Enable this option to get your account details right after login. For example after login you will have access to the property CBSProfile.DisplayName, CBSProfile.AvatarURL.", MessageType.Info);
+            EditorGUILayout.HelpBox("Enable this option to get your account details right after login. For example after login you will have access to the property CBSProfileModule.DisplayName, CBSProfileModule.Avatar.", MessageType.Info);
             GUILayout.Space(10);
 
             bool preloadLevelData = EditorGUILayout.Toggle("Preload Level Data", AuthData.PreloadLevelData);
             GUILayout.Space(10);
-            EditorGUILayout.HelpBox("Enable this option to get data about the current level and experience of the player immediately after login. For example, after login, the CBSProfile.CacheLevelInfo property will be available to you.", MessageType.Info);
+            EditorGUILayout.HelpBox("Enable this option to get data about the current level and experience of the player immediately after login. For example, after login, the CBSProfileБщвгду.CachedLevelInfo property will be available to you.", MessageType.Info);
             GUILayout.Space(10);
 
             bool preloadCurrencies = EditorGUILayout.Toggle("Preload Currencies", AuthData.PreloadCurrency);
             GUILayout.Space(10);
-            EditorGUILayout.HelpBox("Enable this option to get all player Currencies immediately after login. For example, after login, the CBSCurrency.CacheCurrencies property will be available to you.", MessageType.Info);
+            EditorGUILayout.HelpBox("Enable this option to get all player Currencies immediately after login. For example, after login, the CBSCurrencyModule.CacheCurrencies property will be available to you.", MessageType.Info);
+            GUILayout.Space(10);
+
+            bool preloadInventory = EditorGUILayout.Toggle("Preload Inventory", AuthData.PreloadInventory);
+            GUILayout.Space(10);
+            EditorGUILayout.HelpBox("Enable this option to get player Inventory immediately after login. For example, after login, the CBSInventoryModule.InventoryCache property will be available to you.", MessageType.Info);
+            GUILayout.Space(10);
+
+            bool preloadUserData = EditorGUILayout.Toggle("Preload Profile Data", AuthData.PreloadUserData);
+            GUILayout.Space(10);
+            EditorGUILayout.HelpBox("Enable this option to get player Data immediately after login. For example, after login, the CBSProfileModule.CachedProfileData property will be available to you.", MessageType.Info);
+            GUILayout.Space(10);
+
+            bool preloadTitleData = EditorGUILayout.Toggle("Preload Title Data", AuthData.PreloadTitleData);
+            GUILayout.Space(10);
+            EditorGUILayout.HelpBox("Enable this option to get Title Data immediately after login. For example, after login, the CBSTitleDataModule.GetFromCache method will be available to you.", MessageType.Info);
+            GUILayout.Space(10);
+
+            bool preloadClan = EditorGUILayout.Toggle("Preload Clan Data", AuthData.PreloadClan);
+            GUILayout.Space(10);
+            EditorGUILayout.HelpBox("Enable this option to get Clan Entity immediately after login if profile exist. For example, after login, the CBSProfile.ClanEntity method will be available to you.", MessageType.Info);
             GUILayout.Space(10);
 
             AuthData.PreloadLevelData = preloadLevelData;
@@ -79,8 +99,13 @@ namespace CBS.Editor
             AuthData.PreloadCurrency = preloadCurrencies;
             AuthData.AutoLogin = autoLogin;
             AuthData.DeviceIdProvider = deviceIdProvider;
+            AuthData.PreloadInventory = preloadInventory;
+            AuthData.PreloadUserData = preloadUserData;
+            AuthData.PreloadTitleData = preloadTitleData;
+            AuthData.PreloadClan = preloadClan;
 
             AuthData.Save();
         }
     }
 }
+#endif

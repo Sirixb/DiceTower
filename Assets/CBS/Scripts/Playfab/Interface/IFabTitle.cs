@@ -1,16 +1,13 @@
 ﻿using PlayFab;
-using PlayFab.ClientModels;
+using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Playfab
 {
     public interface IFabTitle
     {
-        void GetTitleData(string[] keys, Action<GetTitleDataResult> onGet, Action<PlayFabError> onFailed);
+        void GetAllTitleData(Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void GetTitleData(string key, Action<GetTitleDataResult> onGet, Action<PlayFabError> onFailed);
+        void GetTitleDataByKey(string key, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
     }
 }

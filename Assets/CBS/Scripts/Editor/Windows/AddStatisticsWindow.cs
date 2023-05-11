@@ -1,12 +1,6 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
-using CBS.Core;
-using CBS.Scriptable;
 using PlayFab.AdminModels;
-using PlayFab.MultiplayerModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -125,7 +119,7 @@ namespace CBS.Editor.Window
                     case StatisticAggregationMethod.Sum:
                         EditorGUILayout.HelpBox("Add the reported value to the current value, as a running total. An example here would be experience points for a player, where each gameplay session provides some experience which is to be added to the total.", MessageType.Info);
                         break;
-                }       
+                }
                 GUILayout.Space(15);
 
                 GUILayout.Space(15);

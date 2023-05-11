@@ -1,6 +1,4 @@
 ﻿using CBS.Scriptable;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace CBS.UI
@@ -11,10 +9,12 @@ namespace CBS.UI
         private ChatView ChatView;
 
         private ICBSChat cbsChat;
-        private ICBSChat CBSChat {
-            get {
+        private ICBSChat CBSChat
+        {
+            get
+            {
                 if (cbsChat == null)
-                    cbsChat = CBSModule.Get<CBSChat>();
+                    cbsChat = CBSModule.Get<CBSChatModule>();
                 return cbsChat;
             }
         }
@@ -34,17 +34,17 @@ namespace CBS.UI
         {
             if (!string.IsNullOrEmpty(UserID))
             {
-                CBSChat.ClearUnreadMessageWithUser(UserID, result => { });
+                CBSChat.ClearDialogBadgeWithProfile(UserID, result => { });
             }
         }
 
         public void Setup(string userID)
         {
             UserID = userID;
-            var activeChat = CBSChat.GetOrCreateChatWithUser(userID);
-            ChatView.SetMessagePrefab(Prefabs.BubbleChatMessage);
+            var activeChat = CBSChat.GetOrCreatePrivateChatWithProfile(userID);
+            //ChatView.SetMessagePrefab(Prefabs.BubbleChatMessage);
             ChatView.Init(activeChat);
-            CBSChat.ClearUnreadMessageWithUser(userID, result => {});
+            CBSChat.ClearDialogBadgeWithProfile(userID, result => { });
         }
     }
 }

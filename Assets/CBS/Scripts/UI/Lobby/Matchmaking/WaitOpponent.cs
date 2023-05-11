@@ -1,6 +1,5 @@
-﻿using CBS.Scriptable;
-using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using UnityEngine;
 
 namespace CBS.UI
@@ -16,7 +15,7 @@ namespace CBS.UI
 
         private void Awake()
         {
-            Matchmaking = CBSModule.Get<CBSMatchmaking>();
+            Matchmaking = CBSModule.Get<CBSMatchmakingModule>();
             Prefabs = CBSScriptable.Get<MatchmakingPrefabs>();
             MatchmakingFactory = new MatchmakingFactory();
 
@@ -40,7 +39,7 @@ namespace CBS.UI
             }
         }
 
-        private void OnMatchStart(StartMatchResult result)
+        private void OnMatchStart(CBSStartMatchResult result)
         {
             var previewPrefab = MatchmakingFactory.SpawnMatchmakingResult(Queue);
             previewPrefab.GetComponent<IMatchmakingPreview>().Draw(result);
@@ -58,7 +57,8 @@ namespace CBS.UI
             var queueName = Queue.QueueName;
             if (string.IsNullOrEmpty(queueName))
                 return;
-            Matchmaking.CancelMatch(queueName, onCancel => {
+            Matchmaking.CancelMatch(queueName, onCancel =>
+            {
                 gameObject.SetActive(false);
             });
         }

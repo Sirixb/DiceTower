@@ -1,74 +1,154 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using CBS.Models;
 using PlayFab;
-using PlayFab.ClientModels;
+using PlayFab.CloudScriptModels;
 using System;
 
 namespace CBS.Playfab
 {
     public class FabInventory : FabExecuter, IFabInventory
     {
-        public void GetInventory(Action<GetUserInventoryResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetInventory(string profileID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
-            var request = new GetUserInventoryRequest();
-            PlayFabClientAPI.GetUserInventory(request, OnGet, OnFailed);
-        }
-
-        public void RemoveInventoryItem(string inventoryID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnRemove, Action<PlayFabError> OnFailed)
-        {
-            var request = new PlayFab.CloudScriptModels.ExecuteFunctionRequest
+            var request = new ExecuteFunctionRequest
             {
-                FunctionName = AzureFunctions.RemoveInventoryItemMethod,
-                FunctionParameter = new
+                FunctionName = AzureFunctions.GetProfileInventoryMethod,
+                FunctionParameter = new FunctionBaseRequest
                 {
-                    item = inventoryID
+                    ProfileID = profileID
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnRemove, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void ConsumeItem(string instanceID, int count, Action<ConsumeItemResult> OnConsume, Action<PlayFabError> OnFailed)
+        public void GetItemByInventoryID(string profileID, string inventoryItemID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
-            var request = new ConsumeItemRequest
+            var request = new ExecuteFunctionRequest
             {
-                ItemInstanceId = instanceID,
-                ConsumeCount = count
-            };
-            PlayFabClientAPI.ConsumeItem(request, OnConsume, OnFailed);
-        }
-
-        public void SetItemCustomData(UpdateInventoryCustomDataRequest requestData, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed)
-        {
-            var request = new PlayFab.CloudScriptModels.ExecuteFunctionRequest
-            {
-                FunctionName = AzureFunctions.UpdateInventoryItemData,
-                FunctionParameter = new
+                FunctionName = AzureFunctions.GetItemByInventoryIDMethod,
+                FunctionParameter = new FunctionKeyRequest
                 {
-                    item = requestData.InventoryItemID,
-                    characterID = requestData.CharacterID,
-                    dataKey = requestData.DataKey,
-                    dataValue = requestData.DataValue
+                    ProfileID = profileID,
+                    Key = inventoryItemID
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnUpdate, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void UnlockContainer(string instanceID, Action<UnlockContainerItemResult> OnUnlock, Action<PlayFabError> OnFailed)
+        public void GetLootBoxes(string profileID, string lootboxesIDsRaw, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
-            var request = new UnlockContainerInstanceRequest
+            var request = new ExecuteFunctionRequest
             {
-                ContainerItemInstanceId = instanceID
+                FunctionName = AzureFunctions.GetProfileLootboxesMethod,
+                FunctionParameter = new FunctionGetLootboxesRequest
+                {
+                    ProfileID = profileID,
+                    LootBoxesIDsRaw = lootboxesIDsRaw
+                }
             };
-            PlayFabClientAPI.UnlockContainerInstance(request, OnUnlock, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
-    }
 
-    public struct UpdateInventoryCustomDataRequest
-    {
-        public string InventoryItemID;
-        public string CharacterID;
-        public string DataKey;
-        public string DataValue;
+        public void GetLootBoxesBadge(string profileID, string lootboxesIDsRaw, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.GetLootboxesBadgeMethod,
+                FunctionParameter = new FunctionGetLootboxesRequest
+                {
+                    ProfileID = profileID,
+                    LootBoxesIDsRaw = lootboxesIDsRaw
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
+        }
+
+        public void SetItemEquipState(string profileID, string inventoryItemID, bool state, Action<ExecuteFunctionResult> onRemove, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.SetItemEquipStateMethod,
+                FunctionParameter = new FunctionEquipStateRequest
+                {
+                    ProfileID = profileID,
+                    State = state,
+                    InventoryItemID = inventoryItemID
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onRemove, onFailed);
+        }
+
+        public void RemokeInventoryItemsFromProfile(string profileID, string[] inventoryIDs, Action<ExecuteFunctionResult> onRemove, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.RemoveInventoryItemsFromProfileMethod,
+                FunctionParameter = new FunctionRevokeItemsRequest
+                {
+                    ProfileID = profileID,
+                    InstanceIDs = inventoryIDs
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onRemove, onFailed);
+        }
+
+        public void ConsumeItem(string profileID, string instanceID, int count, Action<ExecuteFunctionResult> onConsume, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.ConsumeItemMethod,
+                FunctionParameter = new FunctionModifyUsesRequest
+                {
+                    ProfileID = profileID,
+                    ItemInstanceID = instanceID,
+                    ModifyCount = count
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onConsume, onFailed);
+        }
+
+        public void ModifyItemUsesCount(string profileID, string instanceID, int count, Action<ExecuteFunctionResult> onModify, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.ModifyItemUsesMethod,
+                FunctionParameter = new FunctionModifyUsesRequest
+                {
+                    ProfileID = profileID,
+                    ItemInstanceID = instanceID,
+                    ModifyCount = count
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onModify, onFailed);
+        }
+
+        public void UpdateItemDataByKey(string profileID, string inventoryItemID, string dataKey, string dataValue, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.UpdateInventoryItemDataMethod,
+                FunctionParameter = new FunctionUpdateItemDataRequest
+                {
+                    ProfileID = profileID,
+                    DataKey = dataKey,
+                    DataValue = dataValue,
+                    InventoryItemID = inventoryItemID
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onUpdate, onFailed);
+        }
+
+        public void UnlockContainer(string profileID, string inventoryItemID, Action<ExecuteFunctionResult> onUnlock, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.UnlockContainerMethod,
+                FunctionParameter = new FunctionKeyRequest
+                {
+                    ProfileID = profileID,
+                    Key = inventoryItemID,
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onUnlock, onFailed);
+        }
     }
 }

@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
 using UnityEngine;
 
 namespace CBS.UI
@@ -7,7 +6,7 @@ namespace CBS.UI
     public class FriendsView : FriendsSection
     {
         [SerializeField]
-        private FriendsListScroller Scroller;
+        protected FriendsListScroller Scroller;
 
         public override FriendsTabTitle TabTitle => FriendsTabTitle.FRIENDS;
 
@@ -28,19 +27,22 @@ namespace CBS.UI
 
         public override void Display()
         {
-            Friends.GetFriends(OnFriendsGet);
+            Friends.GetFriends(null, OnFriendsGet);
         }
 
         // events
 
-        private void OnFriendsGet(GetFriendsResult result)
+        protected virtual void OnFriendsGet(CBSGetFriendsResult result)
         {
-            var uiPrefab = Prefabs.FriendUI;
-            var list = result.Friends;
-            Scroller.Spawn(uiPrefab, list);
+            if (result.IsSuccess)
+            {
+                var uiPrefab = Prefabs.FriendUI;
+                var list = result.Friends;
+                Scroller.Spawn(uiPrefab, list);
+            }
         }
 
-        private void OnFriendRemoved(RemoveFriendResult obj)
+        private void OnFriendRemoved(string profileID)
         {
             Display();
         }

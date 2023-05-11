@@ -1,7 +1,5 @@
 ﻿using CBS.Scriptable;
 using CBS.Utils;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,39 +19,42 @@ namespace CBS.UI
         [SerializeField]
         private Transform CurrencySlots;
 
-        private CurrencyPack Pack { get; set; }
+        private CBSCurrencyPack Pack { get; set; }
         private CurrencyPrefabs Prefabs { get; set; }
         private ICurrency Currency { get; set; }
+        private ICBSInAppPurchase CBSPurchase { get; set; }
 
         private void Awake()
         {
             Prefabs = CBSScriptable.Get<CurrencyPrefabs>();
-            Currency = CBSModule.Get<CBSCurrency>();
+            Currency = CBSModule.Get<CBSCurrencyModule>();
+            CBSPurchase = CBSModule.Get<CBSInAppPurchaseModule>();
         }
 
-        public void Display(CurrencyPack pack)
+        public void Display(CBSCurrencyPack pack)
         {
             Pack = pack;
             Title.text = Pack.DisplayName;
             Description.text = Pack.Description;
-            Icon.sprite = Pack.IconSprite;
+            Icon.sprite = Pack.GetSprite();
             Price.text = Pack.PriceTitle;
 
             foreach (var currency in Pack.Currencies)
             {
                 var slotPrefab = Prefabs.CurrencySlot;
                 var slot = Instantiate(slotPrefab, CurrencySlots);
-                slot.GetComponent<CurrencyItem>().Display(currency.Key, (int)currency.Value);
+                slot.GetComponent<CurrencySlot>().Display(currency.Value);
             }
         }
 
         // button events
         public void PurchasePack()
         {
-            Currency.GrantPack(Pack.PackID, result => {
+            Currency.PurchasePackWithRealMoney(Pack.ID, result =>
+            {
                 if (!result.IsSuccess)
                 {
-                    Debug.Log("Failed to grand pack");
+                    new PopupViewer().ShowFabError(result.Error);
                 }
                 else
                 {

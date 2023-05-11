@@ -1,30 +1,32 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using System.Text;
 
 namespace CBS.Utils
 {
     public static class BattlePassUtils
     {
-        public static string GetFrameTimeLabel(BattlePassUserInfo info)
+        public static string GetFrameTimeLabel(DateTime endDate)
         {
-            if (info.IsActive)
-            {
-                var timeToEnd = info.MilisecondsToEnd;
-                var timeSpan = TimeSpan.FromMilliseconds(timeToEnd);
-                return "End in " + timeSpan.ToReadableString();
-            }
-            else
-            {
-                if (info.MilisecondsToStart > 0)
-                {
-                    var timeToStart = info.MilisecondsToStart;
-                    var timeSpan = TimeSpan.FromMilliseconds(timeToStart);
-                    return "Start in " + timeSpan.ToReadableString();
-                }
-            }
-            return string.Empty;
+            var resetSpan = endDate.Subtract(DateTime.UtcNow);
+            var totalDays = (int)resetSpan.TotalDays;
+            var timeString = resetSpan.ToString(DateUtils.StoreTimerFormat);
+            var sBuilder = new StringBuilder();
+            sBuilder.Append("End in ");
+            sBuilder.Append(totalDays > 0 ? totalDays + " Days " : string.Empty);
+            sBuilder.Append(timeString);
+            return sBuilder.ToString();
+        }
+
+        public static string GetRewardLimitLabel(DateTime endDate)
+        {
+            var resetSpan = endDate.Subtract(DateTime.Now);
+            var totalDays = (int)resetSpan.TotalDays;
+            var timeString = resetSpan.ToString(DateUtils.StoreTimerFormat);
+            var sBuilder = new StringBuilder();
+            sBuilder.Append("Available in ");
+            sBuilder.Append(totalDays > 0 ? totalDays + " Days " : string.Empty);
+            sBuilder.Append(timeString);
+            return sBuilder.ToString();
         }
     }
 }

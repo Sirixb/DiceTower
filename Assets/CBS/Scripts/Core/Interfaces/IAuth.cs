@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using CBS.Models;
+using System;
 
 namespace CBS
 {
@@ -15,7 +13,7 @@ namespace CBS
         /// <summary>
         /// An event that reports when the user logged out
         /// </summary>
-        event Action<CBSLogoutResult> OnLogoutEvent;
+        event Action<BaseAuthResult> OnLogoutEvent;
 
         /// <summary>
         /// Authorization using login and password. No automatic registration. Before login, you need to register
@@ -28,7 +26,7 @@ namespace CBS
         /// Authorization that binds the account with the current ID of the device on which the application was launched. Auto-register user if there is no such user in the database.
         /// </summary>
         /// <param name="result"></param>
-        void LoginWithDeviceID(Action<CBSLoginResult> result);
+        void LoginWithDevice(Action<CBSLoginResult> result);
 
         /// <summary>
         /// Authorization using your own custom identifier. Auto-register user if there is no such user in the database.
@@ -59,6 +57,14 @@ namespace CBS
         void LoginWithFacebook(string accessToken, Action<CBSLoginResult> result);
 
         /// <summary>
+        /// Login with open id connection. Required connection id and id token
+        /// </summary>
+        /// <param name="connectionID"></param>
+        /// <param name="IDToken"></param>
+        /// <param name="result"></param>
+        void LoginWithOpenID(string connectionID, string IDToken, Action<CBSLoginResult> result);
+
+        /// <summary>
         /// Authorization based on the last successful login. Enable this setting in CBS Configurator-> Configurator-> Auth-> Enable AutoLogin
         /// </summary>
         /// <param name="result"></param>
@@ -69,14 +75,14 @@ namespace CBS
         /// </summary>
         /// <param name="request"></param>
         /// <param name="result"></param>
-        void RegisterWithMailAndPassword(CBSMailRegistrationRequest request, Action<CBSMailRegistrationResult> result);
+        void RegisterWithMailAndPassword(CBSMailRegistrationRequest request, Action<BaseAuthResult> result);
 
         /// <summary>
         /// Recovering a player's password using mail. Works only for users who have registered using mail and password.
         /// </summary>
         /// <param name="mail"></param>
         /// <param name="result"></param>
-        void SendPasswordRecovery(string mail, Action<CBSSendRecoveryResult> result);
+        void SendPasswordRecovery(string mail, Action<CBSBaseResult> result);
 
         /// <summary>
         /// Authorization with Apple account. Required apple identity Token.
@@ -86,9 +92,66 @@ namespace CBS
         void LoginWithApple(string identityToken, Action<CBSLoginResult> result);
 
         /// <summary>
+        /// Link existing account with Facebook
+        /// </summary>
+        /// <param name="accessToken"></param>
+        /// <param name="result"></param>
+        void LinkFacebookAccount(string accessToken, Action<CBSBaseResult> result);
+
+        /// <summary>
+        /// Unlink existing account from Facebook
+        /// </summary>
+        /// <param name="result"></param>
+        void UnlinkFacebookAccount(Action<CBSBaseResult> result);
+
+        /// <summary>
+        /// Link existing account with Google
+        /// </summary>
+        /// <param name="accessToken"></param>
+        /// <param name="result"></param>
+        void LinkGoogleAccount(string serverAuthCode, Action<CBSBaseResult> result);
+
+        /// <summary>
+        /// Unlink existing account from Google
+        /// </summary>
+        /// <param name="result"></param>
+        void UnlinkGoogleAccount(Action<CBSBaseResult> result);
+
+        /// <summary>
+        /// Link existing account with Apple
+        /// </summary>
+        /// <param name="accessToken"></param>
+        /// <param name="result"></param>
+        void LinkAppleAccount(string identityToken, Action<CBSBaseResult> result);
+
+        /// <summary>
+        /// Unlink existing account from Apple
+        /// </summary>
+        /// <param name="result"></param>
+        void UnlinkAppleAccount(Action<CBSBaseResult> result);
+
+        /// <summary>
+        /// Link existing account with Steam
+        /// </summary>
+        /// <param name="accessToken"></param>
+        /// <param name="result"></param>
+        void LinkSteamAccount(string steamTicket, Action<CBSBaseResult> result);
+
+        /// <summary>
+        /// Unlink existing account from Steam
+        /// </summary>
+        /// <param name="result"></param>
+        void UnlinkSteamAccount(Action<CBSBaseResult> result);
+
+        /// <summary>
         /// Sign Out. Stops running and executing CBS scripts. Clears all cached information.
         /// </summary>
         /// <param name="result"></param>
-        void Logout(Action<CBSLogoutResult> result = null);
+        void Logout(Action<BaseAuthResult> result = null);
+
+        /// <summary>
+        /// Check if user is logged in
+        /// </summary>
+        bool IsLogiledIn { get; }
     }
 }

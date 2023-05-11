@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CBS.Scriptable
 {
@@ -11,6 +9,7 @@ namespace CBS.Scriptable
 
         public GameObject FriendsWindow;
         public GameObject FriendUI;
+        public GameObject SharedFriendUI;
         public GameObject RequestedFriendUI;
         public GameObject DialogUI;
     }

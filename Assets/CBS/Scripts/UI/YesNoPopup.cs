@@ -1,6 +1,4 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +15,7 @@ namespace CBS.UI
         private Action NoAction { get; set; }
 
         // setup popup information
-        public void Setup(YesNoPopupRequest request)
+        public void Setup(YesOrNoPopupRequest request)
         {
             Clear();
             Title.text = request.Title;
@@ -48,7 +46,7 @@ namespace CBS.UI
         }
     }
 
-    public struct YesNoPopupRequest
+    public struct YesOrNoPopupRequest
     {
         public string Title;
         public string Body;

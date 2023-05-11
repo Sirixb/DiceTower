@@ -1,8 +1,9 @@
-﻿using CBS.Scriptable;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 using System.Linq;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace CBS.UI
@@ -31,7 +32,7 @@ namespace CBS.UI
 
         private void Awake()
         {
-            Roulette = CBSModule.Get<CBSRoulette>();
+            Roulette = CBSModule.Get<CBSRouletteModule>();
             Prefabs = CBSScriptable.Get<RoulettePrefabs>();
         }
 
@@ -55,10 +56,10 @@ namespace CBS.UI
 
         private void GetRouletteData()
         {
-            Roulette.GetRouletteTable(OnRouletteGettted);
+            Roulette.GetRouletteTable(OnGetRouletteResult);
         }
 
-        private void OnRouletteGettted(GetRouletteTableResult result)
+        private void OnGetRouletteResult(CBSGetRouletteTableResult result)
         {
             SpinButton.interactable = result.IsSuccess;
             if (result.IsSuccess)
@@ -71,6 +72,10 @@ namespace CBS.UI
                 CachePositions = AsignCircleCount(list);
                 CacheSlots = Scroller.Spawn(prefab, CachePositions);
             }
+            else
+            {
+                new PopupViewer().ShowFabError(result.Error);
+            }
         }
 
         private List<RoulettePosition> GetPoolList(List<RoulettePosition> current)
@@ -81,7 +86,7 @@ namespace CBS.UI
             if (delta > 1f)
             {
                 int poolCount = Mathf.CeilToInt(delta);
-                for (int i =0;i<poolCount;i++)
+                for (int i = 0; i < poolCount; i++)
                 {
                     tempList = tempList.Concat(current).ToList();
                 }
@@ -104,7 +109,8 @@ namespace CBS.UI
         public void OnSpinClick()
         {
             SpinButton.interactable = false;
-            Roulette.Spin(onSpin => {
+            Roulette.Spin(onSpin =>
+            {
                 SpinButton.interactable = !onSpin.IsSuccess;
 
                 if (onSpin.IsSuccess)
@@ -143,7 +149,7 @@ namespace CBS.UI
             }
             yield return null;
             var itemIndex = ItemsCount * AnimationCircleCount + firstIndex;
-            while(ItemsCount + Scroller.GetPoolIndex() < ItemsCount * AnimationCircleCount + firstIndex)
+            while (ItemsCount + Scroller.GetPoolIndex() < ItemsCount * AnimationCircleCount + firstIndex)
             {
                 yield return null;
                 Scroller.SetPosition(Scroller.GetPositionX() - Time.deltaTime * AnimationSpeed);
@@ -154,13 +160,13 @@ namespace CBS.UI
             var scroll = Scroller.GetScroll();
             var scrollPosition = scroll.content.anchoredPosition;
 
-            var delay = Mathf.Abs(lastRect.anchoredPosition.x + scrollPosition.x)/2f + Scroller.GetContentSpace()*2;
+            var delay = Mathf.Abs(lastRect.anchoredPosition.x + scrollPosition.x) / 2f + Scroller.GetContentSpace() * 2;
             Scroller.PushForward(4);
             var finalPosition = Scroller.GetPositionX() - delay;
             Scroller.PrepareFinishAnimation();
             var actualPosition = Scroller.GetPositionX();
             var currentPosition = actualPosition;
-            
+
             while (Mathf.Abs(currentPosition - finalPosition) > 10)
             {
                 yield return null;

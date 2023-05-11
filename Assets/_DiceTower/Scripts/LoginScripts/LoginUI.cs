@@ -1,5 +1,6 @@
 using System;
 using CBS;
+using CBS.Models;
 using CBS.UI;
 using CBS.Utils;
 using UnityEngine;
@@ -29,7 +30,7 @@ namespace DiceTower.LoginScripts
         /// </summary>
         public void Initialize()
         {
-            Auth = CBSModule.Get<CBSAuth>();
+            Auth = CBSModule.Get<CBSAuthModule>();
         }
         /// <summary>
         /// Logs in with provided mail and password credentials.
@@ -85,7 +86,7 @@ namespace DiceTower.LoginScripts
         public void OnLoginWithdeviceID()
         {
             new PopupViewer().ShowLoadingPopup();
-            Auth.LoginWithDeviceID(OnUserLogined);
+            Auth.LoginWithDevice(OnUserLogined);
         }
         /// <summary>
         /// Logs in with custom ID.

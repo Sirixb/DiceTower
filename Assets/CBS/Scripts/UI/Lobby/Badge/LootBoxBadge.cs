@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using CBS.Models;
 
 namespace CBS.UI
 {
@@ -10,17 +8,17 @@ namespace CBS.UI
 
         private void Awake()
         {
-            CBSInventory = CBSModule.Get<CBSInventory>();
+            CBSInventory = CBSModule.Get<CBSInventoryModule>();
             // try get from cache
-            var lootBoxes = CBSInventory.GetLootboxesFromCache().Lootboxes;
-            UpdateCount(lootBoxes == null ? 0 : lootBoxes.Count);
+            var badgeCount = CBSInventory.GetLootboxesBadgeFromCache().Count;
+            UpdateCount(badgeCount);
         }
 
         private void OnEnable()
         {
             CBSInventory.OnLootboxAdded += OnLootBoxAdded;
             CBSInventory.OnLootboxOpen += OnLootBoxOpen;
-            GetLootboxes();
+            GetLootboxesBadge();
         }
 
         private void OnDisable()
@@ -29,26 +27,33 @@ namespace CBS.UI
             CBSInventory.OnLootboxOpen -= OnLootBoxOpen;
         }
 
-        private void GetLootboxes()
+        private void GetLootboxesBadge()
         {
-            CBSInventory.GetLootboxes(OnLootBoxGetted);
+            CBSInventory.GetLootboxesBadge(OnGetBadge);
         }
 
-        private void OnLootBoxGetted(GetInventoryLootboxesResult result)
+        private void OnGetBadge(CBSBadgeResult result)
         {
-            var lootBoxes = result.Lootboxes;
-            UpdateCount(lootBoxes == null ? 0 : lootBoxes.Count);
+            if (result.IsSuccess)
+            {
+                var badgeCount = result.Count;
+                UpdateCount(badgeCount);
+            }
+            else
+            {
+                UpdateCount(0);
+            }
         }
 
-        private void OnLootBoxAdded(InventoryLootboxGrandResult obj)
+        private void OnLootBoxAdded(CBSInventoryItem lootbox)
         {
             var lootBoxes = CBSInventory.GetLootboxesFromCache().Lootboxes;
             UpdateCount(lootBoxes == null ? 0 : lootBoxes.Count);
         }
 
-        private void OnLootBoxOpen(OpenLootboxResult result)
+        private void OnLootBoxOpen(LootboxBundle result)
         {
-            GetLootboxes();
+            GetLootboxesBadge();
         }
     }
 }

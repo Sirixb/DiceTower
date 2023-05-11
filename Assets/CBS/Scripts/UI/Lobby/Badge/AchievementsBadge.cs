@@ -1,7 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using System.Linq;
+﻿using CBS.Models;
 
 namespace CBS.UI
 {
@@ -11,10 +8,11 @@ namespace CBS.UI
 
         private void Awake()
         {
-            CBSAchievements = CBSModule.Get<CBSAchievements>();
+            CBSAchievements = CBSModule.Get<CBSAchievementsModule>();
 
             CBSAchievements.OnCompleteAchievement += OnCompleteAchievement;
-            CBSAchievements.OnPlayerRewarded += OnPlayerRewarded;
+            CBSAchievements.OnProfileRewarded += OnPlayerRewarded;
+            CBSAchievements.OnCompleteAchievementTier += OnCompleteTier;
 
             UpdateCount(0);
         }
@@ -22,37 +20,42 @@ namespace CBS.UI
         private void OnDestroy()
         {
             CBSAchievements.OnCompleteAchievement -= OnCompleteAchievement;
-            CBSAchievements.OnPlayerRewarded -= OnPlayerRewarded;
+            CBSAchievements.OnProfileRewarded -= OnPlayerRewarded;
+            CBSAchievements.OnCompleteAchievementTier -= OnCompleteTier;
         }
 
         private void OnEnable()
         {
-            GetCompleteAchievements();
+            GetAchievementsBadge();
         }
 
-        private void GetCompleteAchievements()
+        private void GetAchievementsBadge()
         {
-            CBSAchievements.GetCompletedAchievementsTable(OnGetAchievements);
+            CBSAchievements.GetAchievementsBadge(OnGetBadge);
         }
 
-        private void OnGetAchievements(GetAchievementsTableResult result)
+        private void OnGetBadge(CBSBadgeResult result)
         {
             if (result.IsSuccess)
             {
-                var achievements = result.AchievementsData.Achievements;
-                var notRewardedAchievements = achievements.Where(x => x.Reward != null && x.Rewarded == false).Count();
+                var notRewardedAchievements = result.Count;
                 UpdateCount(notRewardedAchievements);
             }
         }
 
-        private void OnPlayerRewarded(PrizeObject obj)
+        private void OnPlayerRewarded(GrantRewardResult reward)
         {
-            GetCompleteAchievements();
+            GetAchievementsBadge();
         }
 
-        private void OnCompleteAchievement(CompleteAchievementResult obj)
+        private void OnCompleteAchievement(CBSTask task)
         {
-            GetCompleteAchievements();
+            GetAchievementsBadge();
+        }
+
+        private void OnCompleteTier(CBSTask task)
+        {
+            GetAchievementsBadge();
         }
     }
 }

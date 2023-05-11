@@ -1,7 +1,6 @@
-﻿using CBS.Scriptable;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using CBS.Utils;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -23,7 +22,7 @@ namespace CBS.UI
 
         private void Start()
         {
-            Auth = CBSModule.Get<CBSAuth>();
+            Auth = CBSModule.Get<CBSAuthModule>();
             AuthUIData = CBSScriptable.Get<AuthPrefabs>();
         }
 
@@ -71,7 +70,7 @@ namespace CBS.UI
             }
         }
 
-        private void OnRegistrationComplete(CBSMailRegistrationResult result)
+        private void OnRegistrationComplete(BaseAuthResult result)
         {
             new PopupViewer().HideLoadingPopup();
             if (result.IsSuccess)

@@ -1,20 +1,19 @@
+using CBS.Models;
 using System;
-using System.Collections;
-using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Linq;
 
 namespace CBS.UI
 {
     public class AchievementsTabListener : MonoBehaviour
     {
-        public event Action<AchievementsTabType> OnTabSelected;
+        public event Action<TasksState> OnTabSelected;
 
         [SerializeField]
         private GameObject[] AllTabs;
 
-        public AchievementsTabType ActiveTab { get; private set; }
+        public TasksState ActiveTab { get; private set; }
 
         private void Awake()
         {

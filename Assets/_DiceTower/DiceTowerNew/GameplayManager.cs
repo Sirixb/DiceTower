@@ -15,6 +15,7 @@ namespace DiceTowerNew
         private PoolManager _poolManager;
         private GameAssetsManager _assetDatabase;
 
+        [SerializeField] private TopUIManager _topUIManager;
         [SerializeField] private TowerMapController _towerMapController;
         [SerializeField] private RunActivityResultUIControl _runUIControl;
 
@@ -48,6 +49,8 @@ namespace DiceTowerNew
             };
 
             _clientSender.ReqTower(S2C_ReqTower);
+
+            _topUIManager?.Configure(clientSender);
         }
 
         private void OnLoadRoom(RoomType roomData)

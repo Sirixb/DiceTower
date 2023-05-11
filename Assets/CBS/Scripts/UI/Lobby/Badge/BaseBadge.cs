@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using System.Threading.Tasks;
+﻿using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -33,7 +31,7 @@ namespace CBS.UI
             if (UpdateLogic != BadgeUpdateType.UPDATE_WITH_INTERVAL)
                 return;
             ActiveUpdate = true;
-            while(ActiveUpdate && gameObject != null)
+            while (ActiveUpdate && gameObject != null)
             {
                 await Task.Delay(IntervalMiliseconds);
                 OnUpdateInterval();

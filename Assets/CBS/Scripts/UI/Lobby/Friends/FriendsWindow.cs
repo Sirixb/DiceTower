@@ -1,43 +1,42 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
+﻿using CBS.Scriptable;
+using System;
 using System.Linq;
+using UnityEngine;
 
 namespace CBS.UI
 {
     public class FriendsWindow : MonoBehaviour
     {
         [SerializeField]
-        private BaseFriendsTab [] AllTabes;
+        private BaseFriendsTab[] AllTabes;
         [SerializeField]
         private FriendsSection[] AllView;
-        [SerializeField]
-        private GameObject PrivateChat;
 
         private FriendsTabTitle CurrentTab { get; set; }
+        private ProfileConfigData ProfileConfig { get; set; }
 
         private void Awake()
         {
+            ProfileConfig = CBSScriptable.Get<ProfileConfigData>();
+            var onlineTab = AllTabes.FirstOrDefault(x => x.GetTitle() == FriendsTabTitle.ONLINE);
+            onlineTab?.gameObject.SetActive(ProfileConfig.EnableOnlineStatus);
             foreach (var tab in AllTabes)
                 tab.SetSelectAction(OnTabSelected);
         }
 
         private void OnEnable()
         {
-            DisaplyView(CurrentTab);
+            DisplayView(CurrentTab);
         }
 
         private void OnTabSelected(string title)
         {
             CurrentTab = (FriendsTabTitle)Enum.Parse(typeof(FriendsTabTitle), title, true);
-            DisaplyView(CurrentTab);
+            DisplayView(CurrentTab);
         }
 
-        private void DisaplyView(FriendsTabTitle title)
+        private void DisplayView(FriendsTabTitle title)
         {
-            PrivateChat.SetActive(false);
             foreach (var view in AllView)
             {
                 view.Clean();
@@ -59,8 +58,6 @@ namespace CBS.UI
                 view.Clean();
                 view.Hide();
             }
-            PrivateChat.SetActive(true);
-            PrivateChat.GetComponent<PrivateMessageView>().Setup(userID);
         }
     }
 
@@ -68,6 +65,6 @@ namespace CBS.UI
     {
         FRIENDS,
         REQUESTED,
-        MESSAGES
+        ONLINE
     }
 }
