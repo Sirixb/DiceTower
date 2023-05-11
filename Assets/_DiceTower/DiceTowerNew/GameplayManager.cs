@@ -11,9 +11,6 @@ namespace DiceTowerNew
     {
         private IRoomBase _currentRoom;
 
-        private PoolManager _poolManager;
-        private GameAssetsManager _assetDatabase;
-
         [SerializeField] private TopUIManager _topUIManager;
         [SerializeField] private TowerMapController _towerMapController;
         [SerializeField] private RunActivityResultUIControl _runUIControl;
@@ -27,8 +24,6 @@ namespace DiceTowerNew
 
         private void Awake()
         {
-            _poolManager = new PoolManager(AssetManager);
-
             _towerMapController.OnLoadRoom = OnLoadRoom;
         }
 
@@ -62,7 +57,7 @@ namespace DiceTowerNew
             if (_currentRoom != null)
             {
                 _towerMapController.HideMap();
-                _currentRoom.OnInitialized(Player, response.Room, _poolManager, _canvasRoom, OnRoomActivityFinished);
+                _currentRoom.OnInitialized(Player, response.Room, PoolManager, _canvasRoom, OnRoomActivityFinished);
             }
             else
             {

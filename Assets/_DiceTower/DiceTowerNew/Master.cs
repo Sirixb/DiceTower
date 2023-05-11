@@ -12,9 +12,10 @@ namespace DiceTowerNew
         [SerializeField] private bool _isUsingRemoteRequests;
         [SerializeField] private ScreenManager _screen;
 
+        private EquipmentDataManager _equipmentDataManager;
         private GameAssetsManager _assetDatabase;
         private ClientMsgSender _clientSender;
-        private EquipmentDataManager _equipmentDataManager;
+        private PoolManager _poolManager;
 
         [SerializeField] private ScreenCategory _startScreen;
 
@@ -25,6 +26,8 @@ namespace DiceTowerNew
             _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler());
 
             _assetDatabase = new GameAssetsManager();
+            _poolManager = new PoolManager(_assetDatabase);
+
             _equipmentDataManager = new EquipmentDataManager(null/*Set json from network*/);
 
             _player = GetPlayer();
@@ -73,7 +76,7 @@ namespace DiceTowerNew
         {
             for (int i = 0; i < _gameSystems.Count; i++)
             {
-                (_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _player, _assetDatabase);
+                (_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _player, _assetDatabase, _poolManager);
             }
 
             _screen.Init(OnBeforeScreenChanged);
