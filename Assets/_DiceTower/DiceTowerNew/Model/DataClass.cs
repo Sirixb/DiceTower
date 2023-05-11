@@ -10,7 +10,7 @@ namespace DiceTowerNew
     [Serializable]
     public class NPCRoomData : IRoomBaseData
     {
-        
+
     }
 
     [Serializable]
@@ -28,7 +28,7 @@ namespace DiceTowerNew
     [Serializable]
     public class TrapRoomData : IRoomBaseData
     {
-        
+
     }
 
     [Serializable]
@@ -71,6 +71,9 @@ namespace DiceTowerNew
     public class RunActivityResultInfo : ActivityResultInfo
     {
         // Data about this entire run.
+        public int TotalCoinsCollected { get; set; }
+        public List<EquipmentType> Rewards { get; set; }
+        public List<PlayerResources> Resources { get; set; }
     }
 
     public class BossRoomActivityResult : CombatRoomResultInfo
@@ -229,17 +232,17 @@ namespace DiceTowerNew
         public override Status Weaknesses { get; protected set; } = Status.Poison;
 
 
-        public static GoblinEnemyData operator+(GoblinEnemyData a, GoblinEnemyData b)
-        {
-            // TODO
-            return new GoblinEnemyData()
-            {
-                MinThreshold = a.MinThreshold + b.MinThreshold, 
-                MaxThreshold = a.MaxThreshold + b.MaxThreshold,
-                
-                
-            };
-        }
+        //public static GoblinEnemyData operator+(GoblinEnemyData a, GoblinEnemyData b)
+        //{
+        //    // TODO
+        //    return new GoblinEnemyData()
+        //    {
+        //        MinThreshold = a.MinThreshold + b.MinThreshold, 
+        //        MaxThreshold = a.MaxThreshold + b.MaxThreshold,
+
+
+        //    };
+        //}
     }
 
 
@@ -277,7 +280,7 @@ namespace DiceTowerNew
         public int Life { get; set; }
         public int Intuition { get; set; }
         /// <summary>Row by room indexes</summary>
-   
+
 
         public PlayerEquipment Equipment { get; set; }
 
@@ -295,6 +298,12 @@ namespace DiceTowerNew
         // Head
         PoisonusHelmet
         // 
+    }
+
+    public enum PlayerResources
+    {
+        Default,
+
     }
 
     public enum HeadEquipment

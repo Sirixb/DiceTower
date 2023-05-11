@@ -159,7 +159,9 @@ namespace DiceTowerNew
             {
                 // since the last activity will determine when the run ends, is fine to use its player win status
                 IsPlayerWin = currentActivityResult.IsPlayerWin, 
-                
+                TotalCoinsCollected = -1,
+                Rewards = null,
+                Resources = null
             };
 
             _runUIControl.ShowResult(runResult, () =>
