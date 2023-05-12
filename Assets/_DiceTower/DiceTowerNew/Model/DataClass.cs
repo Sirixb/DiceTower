@@ -70,7 +70,9 @@ namespace DiceTowerNew
 	
 	public class TreasureRoomResultInfo : ActivityResultInfo
     {
-		public int TotalCoins { get; set; }
+		public string icon { get; set; }
+		public string label { get; set; }
+		public int amount { get; set; }
 		public EquipmentType EquipmentWon { get; set; }
     }
 

@@ -9,19 +9,21 @@ namespace DiceTowerNew
 {
     public class TreasureActivityResultUIControl : ActivityResultUIControlBase<TreasureRoomResultInfo>
     {
-        [SerializeField] private TreasureRoomResultUI resultUI;
+        [SerializeField] private TreasureRoomResultUI _resultUI;
 
         public override void ShowResult(TreasureRoomResultInfo info, Action onContinue)
         {
             gameObject.SetActive(true);
 
-            // _resultUI.SetWin(info.IsPlayerWin);
+            // _resultUI.SetIcon(info.icon);
+            _resultUI.SetLabel(info.label);
+            _resultUI.SetAmount(info.amount);
             // _resultUI.SetCoinPurseTotal(info.TotalCoins);
             // _resultUI.SetHealthValue(info.TotalLife, info.PlayerMaxLife);
             // _resultUI.SetLostCoins(info.LostCoins);
 
 
-            // _resultUI.OnContinue = onContinue;
+            _resultUI.OnContinue = onContinue;
         }
     }
 }

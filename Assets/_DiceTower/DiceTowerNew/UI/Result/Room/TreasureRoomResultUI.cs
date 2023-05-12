@@ -10,44 +10,29 @@ namespace DiceTowerNew
 {
     public class TreasureRoomResultUI : MonoBehaviour
     {
-        [SerializeField] private TextMeshProUGUI _totalCoinsBagText;
-        [SerializeField] private TextMeshProUGUI _healthCountText;
-        [SerializeField] private TextMeshProUGUI _totalCoinsText;
-        [SerializeField] private TextMeshProUGUI _lostCoinsText;
-        [SerializeField] private TextMeshProUGUI _titleText;
-        [SerializeField] private TextMeshProUGUI _continueButtonText;
+      
+        
+        [SerializeField] private Image _icon;
+        [SerializeField] private TextMeshProUGUI _label;
+        [SerializeField] private TextMeshProUGUI _amount;
 
-        [SerializeField] private Image _backgroundImage;
         [SerializeField] private Button _onContinueButton;
-
-        [SerializeField] private Color _winColor = Color.blue;
-        [SerializeField] private Color _loseColor = Color.red;
 
         public Action OnContinue { get; set; }
 
-        public void SetHealthValue(int current, int max)
-        {
-            _healthCountText.text = $"{current}/{max}";
-        }
-
-        public void SetCoinPurseTotal(int value)
-        {
-            var txt = value.ToString();
-            _totalCoinsText.text = txt;
-            _totalCoinsBagText.text = txt;
-        }
         
-        public void SetLostCoins(int value)
+
+        public void SetIcon(Image icon)
         {
-            _lostCoinsText.text = $"You have lost {value} gold coins.";
+          _icon = icon;
         }
-
-        public void SetWin(bool isPlayerWin)
+        public void SetLabel(string label)
         {
-            _continueButtonText.text = isPlayerWin ? "Continue" : "Back Home";
-            _titleText.text = isPlayerWin ? "Congratulations" : "Defeat";
-
-            _backgroundImage.color = isPlayerWin ? _winColor : _loseColor;
+          _label.text = label;
+        }
+        public void SetAmount(int amount)
+        {
+          _amount.text = amount.ToString();
         }
 
         public void _OnContinue()

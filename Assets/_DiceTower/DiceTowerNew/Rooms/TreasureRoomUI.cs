@@ -4,17 +4,17 @@ namespace DiceTowerNew
 {
 	public class TreasureRoomUI : RoomUIBase
 	{
-		[SerializeField] private RouletteController rouletteController;
+		[SerializeField] private RouletteController _rouletteController;
+		[SerializeField] private TreasureActivityResultUIControl _treasureResult;
 
-		public RouletteController RouletteController => rouletteController;
+		public RouletteController RouletteController => _rouletteController;
 		
 		
-		public override IActivityResultUIControlBase ResultControl => throw new System.NotImplementedException();
+		public override IActivityResultUIControlBase ResultControl => _treasureResult;
 
 		public override void OnInitialize()
 		{
-			
-		
+			 _treasureResult.gameObject.SetActive(false);
 		}
 	}
 }

@@ -91,7 +91,7 @@ namespace DiceTowerNew
             }
 
             // Map Configuration
-            _data = response.Floors = new TowerFloorData[]{ new TowerFloorData(){ RoomTypes = new RoomType[]{ RoomType.Combat}}};//floors;
+            _data = response.Floors = new TowerFloorData[]{ new TowerFloorData(){ RoomTypes = new RoomType[]{ RoomType.Treasure}}};//floors;
 
             response.CurrentFloor = _currentFloor;
 
