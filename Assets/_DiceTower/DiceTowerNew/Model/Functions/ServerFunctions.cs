@@ -180,9 +180,9 @@ namespace DiceTowerNew
             var floorIndex = msg.FloorInfo.FloorIndex;
             var roomIndex = msg.FloorInfo.RoomIndex;
 
-            IRoomBaseData room = null;
+            var room = rooms[floorIndex][roomIndex];
 
-            if (rooms[floorIndex][roomIndex] == null)
+            if (room == null)
             {
                 var towerInfo = await _db.GetCurrentTowerInfo();
                 var roomType = towerInfo.Floors[floorIndex].RoomTypes[roomIndex];
@@ -371,11 +371,16 @@ namespace DiceTowerNew
             // TODO: has to take into account if the bet was increased, and which types of enemies change the amount of coins bet
             var coinsBet = data.Enemies.Length;
 
-            var randomReward = GetRandeomReward();
+            var randomReward = GetRandomReward();
 
-            if(randomReward.Type == RewardType.Currency)
+            if (randomReward.Type == RewardType.Currency)
             {
+                playerRunData.TotalCoins += coinsBet * 2;
                 randomReward.Amount = coinsBet;
+            }
+            else
+            {
+                playerRunData.TotalCoins += coinsBet;
             }
 
             response.ResultInfo = new CombatRoomResult()
@@ -392,10 +397,12 @@ namespace DiceTowerNew
 
             response.Success = ErrorCode.Success;
 
+            await _db.WritePlayerRunData(playerRunData);
+
             return response;
         }
 
-        private static RewardInfo GetRandeomReward()
+        private static RewardInfo GetRandomReward()
         {
             var random = new Random();
 

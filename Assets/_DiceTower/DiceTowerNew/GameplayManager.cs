@@ -40,18 +40,14 @@ namespace DiceTowerNew
             NetSender.ReqGeneratedRoom(floorIndex, roomIndex, S2C_ReqGeneratedRoom);
         }
 
-        private void S2C_ReqTower(S2C_ResponseBase msg)
+        private void S2C_ReqTower(S2C_ReqTower msg)
         {
-            var res = msg as S2C_ReqTower;
-
-            _towerMapController.BuildTower(res);
+            _towerMapController.BuildTower(msg);
         }
 
-        private void S2C_ReqGeneratedRoom(S2C_ResponseBase msg)
+        private void S2C_ReqGeneratedRoom(S2C_ReqGeneratedRoom response)
         {
-            var response = msg as S2C_ReqGeneratedRoom;
-
-            if(response.Room != null)
+           // if(response.Room != null)
             {
                 _currentRoom = _roomsContainer.GetRoom(response.Room.GetType());
             }
