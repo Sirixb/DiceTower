@@ -23,9 +23,7 @@ namespace DiceTowerNew
         Task WriteFloorInfo(int floor, int roomIndex);
         Task WriteRoomsData(IRoomBaseData[][] rooms);
 
-        Task ClearRoomData();
-        Task ClearTowerInfo();
-        Task ClearRunData();
+        Task RestartRunData();
         Task<IRoomBaseData> GetCurrentRoomData();
     }
 }

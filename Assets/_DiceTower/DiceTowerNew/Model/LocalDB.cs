@@ -147,23 +147,17 @@ namespace DiceTowerNew
             return _equipmentDatabase;
         }
 
-        public async Task ClearRoomData()
+        public async Task RestartRunData()
         {
             _currentRoomsData = null;
-        }
 
-        public async Task ClearTowerInfo()
-        {
             _towerData = null;
-        }
 
-        public async Task ClearRunData()
-        {
             _playerRunData = new PlayerRunData()
             {
-                 Life = _playerData.Life,
-                 TotalCoins = _playerData.Coins,
-                 Equipment = _playerData.Equipment,
+                Life = _playerData.Life,
+                TotalCoins = _playerData.Coins,
+                Equipment = _playerData.Equipment,
             };
         }
 

@@ -3,7 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using UnityEditor.Android;
 
 namespace DiceTowerNew
 {
@@ -162,9 +161,7 @@ namespace DiceTowerNew
             await _db.WritePlayerData(playerData);
 
             // restart
-            await _db.ClearRoomData();
-            await _db.ClearTowerInfo();
-            await _db.ClearRunData();
+            await _db.RestartRunData();
 
             return response;
         }
