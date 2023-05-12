@@ -98,6 +98,7 @@ namespace DiceTowerNew
     {
         public RewardType Type { get; set; }
         public int EnumValue { get; set; } // will be use to query enums.
+        public int Amount { get; set; }
     }
 
     public class Reward

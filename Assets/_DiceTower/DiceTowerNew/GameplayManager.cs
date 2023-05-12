@@ -51,7 +51,10 @@ namespace DiceTowerNew
         {
             var response = msg as S2C_ReqGeneratedRoom;
 
-            _currentRoom = _roomsContainer.GetRoom(response.Room.GetType());
+            if(response.Room != null)
+            {
+                _currentRoom = _roomsContainer.GetRoom(response.Room.GetType());
+            }
 
             if (_currentRoom != null)
             {

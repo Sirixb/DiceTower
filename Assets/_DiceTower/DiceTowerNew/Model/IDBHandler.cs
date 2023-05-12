@@ -26,5 +26,6 @@ namespace DiceTowerNew
         Task ClearRoomData();
         Task ClearTowerInfo();
         Task ClearRunData();
+        Task<IRoomBaseData> GetCurrentRoomData();
     }
 }

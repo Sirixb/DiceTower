@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DiceTower.Shared;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -157,7 +158,7 @@ namespace DiceTowerNew
 
             var playerData = await _db.GetPlayerData();
             playerData.Equipment = runData.Equipment;
-            
+
             await _db.WritePlayerData(playerData);
 
             // restart
@@ -245,6 +246,7 @@ namespace DiceTowerNew
             rundata.Life = 20;
             //-------------------------
 
+            await _db.WriteFloorInfo(floorIndex, roomIndex);
             await _db.WritePlayerRunData(rundata);
 
             response.Room = room;
@@ -364,21 +366,61 @@ namespace DiceTowerNew
 
             var playerRunData = await _db.GetPlayerRunData();
 
+            var data = await _db.GetCurrentRoomData() as CombatRoomData;
+
+            // TODO: has to take into account if the bet was increased, and which types of enemies change the amount of coins bet
+            var coinsBet = data.Enemies.Length;
+
+            var randomReward = GetRandeomReward();
+
+            if(randomReward.Type == RewardType.Currency)
+            {
+                randomReward.Amount = coinsBet;
+            }
+
             response.ResultInfo = new CombatRoomResult()
             {
-                IsPlayerWin = playerRunData.Life > 0, // verify if player indeed won
+                IsPlayerWin = playerRunData.Life > 0,
                 TotalCoins = playerRunData.TotalCoins,
-                EnemiesBeaten = 0,
-                CoinsObtained = 0,
-                LostCoins = 0,
-                TotalLife = 0,
-                Rewards = { new RewardInfo() { Type = RewardType.Equipment, EnumValue = 0 } }
+                EnemiesBeaten = data.Enemies.Length,
+                CoinsObtained = coinsBet,
+                LostCoins = playerRunData.Life > 0 ? 0 : coinsBet,
+                TotalLife = playerRunData.Life,
+                Rewards = { randomReward }
             };
 
 
             response.Success = ErrorCode.Success;
 
             return response;
+        }
+
+        private static RewardInfo GetRandeomReward()
+        {
+            var random = new Random();
+
+
+            var types = Enum.GetValues(typeof(RewardType));
+
+            
+            var type = (RewardType)types.GetValue(random.Next(1, types.Length));
+            var enumValue = 0;
+
+            if (type == RewardType.Equipment)
+            {
+                var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
+
+                enumValue = random.Next(1, equipmentLength);
+            }
+            else if (type == RewardType.Currency)
+            {
+                var equipmentLength = Enum.GetValues(typeof(CurrencyType)).Length;
+
+                // for now let it be, coins
+                enumValue = 1;//random.Next(1, equipmentLength);
+            }
+
+            return new RewardInfo { Type = type, EnumValue = enumValue, Amount = 1 };
         }
 
         public async Task<S2C_ResponseBase> SendTowerInfo()

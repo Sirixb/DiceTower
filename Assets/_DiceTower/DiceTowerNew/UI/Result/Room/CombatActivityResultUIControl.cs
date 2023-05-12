@@ -20,6 +20,9 @@ namespace DiceTowerNew
             _resultUI.SetHealthValue(info.TotalLife, info.PlayerMaxLife);
             _resultUI.SetLostCoins(info.LostCoins);
 
+
+            var reward = info.Rewards.ElementAt(0);
+            Debug.Log("Reward: " + reward.Type + ", EnumValue: " + reward.EnumValue + ", Amount: " + reward.Amount);
             // TODO: rewards
             //info.Rewards
 

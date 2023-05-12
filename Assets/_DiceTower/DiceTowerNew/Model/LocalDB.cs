@@ -17,7 +17,7 @@ namespace DiceTowerNew
         private IRoomBaseData[][] _currentRoomsData;
         private Dictionary<EquipmentType, List<Equipment>> _equipmentDatabase;
 
-
+        
         public LocalDB()
         {
             InitEquipmentDatabase();
@@ -165,6 +165,11 @@ namespace DiceTowerNew
                  TotalCoins = _playerData.Coins,
                  Equipment = _playerData.Equipment,
             };
+        }
+
+        public async Task<IRoomBaseData> GetCurrentRoomData()
+        {
+            return _currentRoomsData[_currentFloorInfo.FloorIndex][_currentFloorInfo.RoomIndex];
         }
     }
 }
