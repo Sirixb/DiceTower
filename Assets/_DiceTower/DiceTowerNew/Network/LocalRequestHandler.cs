@@ -8,6 +8,13 @@ namespace DiceTowerNew
 {
     public class LocalRequestHandler : IRequestHandler
     {
+        private ServerFunctions ServerFunctions { get; }
+
+        public LocalRequestHandler()
+        {
+            ServerFunctions = new ServerFunctions(new LocalDB());
+        }
+
         /// <summary>
         /// TODO: Get the info from some file using SaveDataManager or somenthing like that
         /// </summary>
