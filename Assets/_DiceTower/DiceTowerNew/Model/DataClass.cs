@@ -483,6 +483,13 @@ namespace DiceTowerNew
     }
 
     [Serializable]
+    public struct FloorInfo
+    {
+        public int FloorIndex { get; set; }
+        public int RoomIndex { get; set; }
+    }
+
+    [Serializable]
     public class TowerFloorData
     {
         public RoomType[] RoomTypes { get; set; }

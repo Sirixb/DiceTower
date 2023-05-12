@@ -10,8 +10,11 @@ namespace DiceTowerNew
     {
         PlayerData GetPlayerData();
         PlayerRunData GetPlayerRunData();
+        FloorInfo GetCurrentFloorInfo();
+        IRoomBaseData[] GetCurrentRooms();
 
         void WritePlayerData(PlayerData data);
         void WritePlayerRunData(PlayerRunData runData);
+        void WriteFloorInfo(int floor, int roomIndex);
     }
 }
