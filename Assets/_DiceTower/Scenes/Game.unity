@@ -27830,7 +27830,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a76f79b1ffa6e6b43b7b2fa77e5ce6d3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _startFromIndex: 0
   _currentScreen: {fileID: 0}
   _screenList:
   - Obj: {fileID: 1369768270}
@@ -38452,7 +38451,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1745642789}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 628.44745, y: 130.11487, z: 65.87872}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -38476,13 +38475,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e2ee9f4d175cb2429f3275f6b2fe672, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _gameplayManager: {fileID: 299313492}
-  _isUsingRemoteRequests: 0
-  _homeControl: {fileID: 1369768270}
-  _screen: {fileID: 1145787701}
   _gameSystems:
   - {fileID: 299313492}
   - {fileID: 1369768270}
+  _isUsingRemoteRequests: 0
+  _screen: {fileID: 1145787701}
   _startScreen: 0
 --- !u!1 &1746011441
 GameObject:
