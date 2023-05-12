@@ -9,7 +9,43 @@ namespace DiceTowerNew
 
         // save this data in Playfab?
         #region This will be on playfab
-        
+        private  int _currentFloor_TEST;
+        private  TowerFloorData[] _data_TEST;
+        private  PlayerRunData _runData_TEST = new PlayerRunData();
+        private  PlayerData _playerData_TEST = new PlayerData();
+        private  (IRoomBaseData, RoomType)[][] _roomsData_TEST;
+        private  Dictionary<EquipmentType, List<Equipment>> _equipmentDataBase_Test = new Dictionary<EquipmentType, List<Equipment>>()
+        {
+            { EquipmentType.Default, new List<Equipment>() { new Equipment()
+             {
+                EquipmentType = EquipmentType.Default,
+                Status = Status.None,
+                Dices =
+                {
+                    new Die() { DieValue = 1, IsCritic = false  },
+                    new Die() { DieValue = 2, IsCritic = false  },
+                    new Die() { DieValue = 3, IsCritic = false  },
+                    new Die() { DieValue = 4, IsCritic = false  },
+                    new Die() { DieValue = 5, IsCritic = false  },
+                    new Die() { DieValue = 6, IsCritic = false  },
+                },
+            } } },
+            { EquipmentType.PoisonusHelmet, new List<Equipment>() { new Equipment()
+             {
+                EquipmentType = EquipmentType.PoisonusHelmet,
+                Status = Status.None,
+                Dices =
+                {
+                    new Die() { DieValue = -1, IsCritic = false },
+                    new Die() { DieValue = 2,  IsCritic = false },
+                    new Die() { DieValue = 0,  IsCritic = false },
+                    new Die() { DieValue = 4,  IsCritic = false },
+                    new Die() { DieValue = -5, IsCritic = false },
+                    new Die() { DieValue = 8,  IsCritic = false },
+                },
+            } } },
+        };
+
         #endregion
 
         private readonly IDBHandler _db;
