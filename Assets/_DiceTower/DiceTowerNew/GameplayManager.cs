@@ -75,16 +75,9 @@ namespace DiceTowerNew
             }
             else
             {
-                NetSender.ReqRunLost((msg) =>
+                NetSender.ReqEndRun((msg) =>
                 {
-                    Debug.Log("Player loses");
-
-                    NetSender.ReqPlayerRunData((msg) =>
-                    {
-                        var run = new RunActityResultInfo() { RunData = (msg).RunData };
-
-                        ShowRunSummaryUI(run);
-                    });
+                    ShowRunSummaryUI(msg.Result);
                     //--_towerMapController.ShowMap();
                 });
             }
@@ -98,13 +91,11 @@ namespace DiceTowerNew
                 Debug.Log("Player wins");
                 NetSender.ReqTowerNextFloor((msg) =>
                 {
-                    var res = msg as S2C_ReqTowerNextFloor;
-
-                    if (res.Success == ErrorCode.Success)
+                    if (msg.Success == ErrorCode.Success)
                     {
-                        if (!res.IsTowerComplete)
+                        if (!msg.IsTowerComplete)
                         {
-                            _towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
+                            _towerMapController.UpdateRoomTowerNodes(msg.FloorIndex);
 
                             _currentRoom?.OnClosed();
                             _towerMapController.ShowMap();
@@ -114,11 +105,9 @@ namespace DiceTowerNew
                             // Do something if the tower is completed
                             Debug.Log("Tower completed");
 
-                            NetSender.ReqPlayerRunData((msg) =>
+                            NetSender.ReqEndRun((msg) =>
                             {
-                                var run = new RunActityResultInfo() { RunData = (msg as S2C_PlayerRunData).RunData };
-
-                                ShowRunSummaryUI(run);
+                                ShowRunSummaryUI(msg.Result);
                             });
                         }
                     }
@@ -143,7 +132,7 @@ namespace DiceTowerNew
             //}
         }
 
-        private void ShowRunSummaryUI(RunActityResultInfo result)
+        private void ShowRunSummaryUI(RunResult result)
         {
             _runUIControl.ShowResult(result, () =>
             {

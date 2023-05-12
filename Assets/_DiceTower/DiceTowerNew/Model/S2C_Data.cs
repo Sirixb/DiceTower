@@ -104,6 +104,12 @@ namespace DiceTowerNew
     }
 
     [Serializable]
+    public class S2C_RunSummary : S2C_ResponseBase
+    {
+        public RunResult Result { get; set; }
+    }
+
+    [Serializable]
     public class S2C_ReqRoomResult : S2C_ResponseBase
     {
         public ActivityResult ResultInfo { get; set; }

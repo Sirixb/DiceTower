@@ -34,7 +34,7 @@ namespace DiceTowerNew {
             throw new NotImplementedException();
         }
 
-        public void ReqRunLost(Action<S2C_ResponseBase> onResult)
+        public void ReqEndRun(Action<S2C_RunSummary> onResult)
         {
             throw new NotImplementedException();
         }

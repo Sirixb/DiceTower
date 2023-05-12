@@ -12,7 +12,7 @@ namespace DiceTowerNew
         void ReqDiceRoll(C2S_ReqDiceRoll msg, Action<S2C_ReqDiceRoll> onResult);
         void ReqTower(C2S_ReqTower msg, Action<S2C_ReqTower> onResult);
         void ReqTowersInfo(Action<S2C_ResponseBase> onResult);
-        void ReqRunLost(Action<S2C_ResponseBase> onResult);
+        void ReqEndRun(Action<S2C_RunSummary> onResult);
         void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult);
         void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult);
         void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult);
@@ -57,9 +57,9 @@ namespace DiceTowerNew
             _server.ReqTower(msg, onResult);
         }
 
-        public void ReqRunLost(Action<S2C_ResponseBase> onResult)
+        public void ReqEndRun(Action<S2C_RunSummary> onResult)
         {
-            _server.ReqRunLost(onResult);
+            _server.ReqEndRun(onResult);
         }
 
         // TODO: This is for the home menu
@@ -98,6 +98,7 @@ namespace DiceTowerNew
             _server?.ReqPlayerRunData(onResult);
         }
 
+        
         /// <summary>'Amount's' negative values means substract.</summary>
         public void ReqAddCurrency(CurrencyType type, int amount, Action<S2C_ResponseBase> onResult)
         {

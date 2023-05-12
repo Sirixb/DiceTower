@@ -2,48 +2,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using UnityEditor.Android;
 
 namespace DiceTowerNew
 {
     public class ServerFunctions
     {
-
-        // save this data in Playfab?
-        #region This will be on playfab
-        private Dictionary<EquipmentType, List<Equipment>> _equipmentDataBase_Test = new Dictionary<EquipmentType, List<Equipment>>()
-        {
-            { EquipmentType.Default, new List<Equipment>() { new Equipment()
-             {
-                EquipmentType = EquipmentType.Default,
-                Status = Status.None,
-                Dices =
-                {
-                    new Die() { DieValue = 1, IsCritic = false  },
-                    new Die() { DieValue = 2, IsCritic = false  },
-                    new Die() { DieValue = 3, IsCritic = false  },
-                    new Die() { DieValue = 4, IsCritic = false  },
-                    new Die() { DieValue = 5, IsCritic = false  },
-                    new Die() { DieValue = 6, IsCritic = false  },
-                },
-            } } },
-            { EquipmentType.PoisonusHelmet, new List<Equipment>() { new Equipment()
-             {
-                EquipmentType = EquipmentType.PoisonusHelmet,
-                Status = Status.None,
-                Dices =
-                {
-                    new Die() { DieValue = -1, IsCritic = false },
-                    new Die() { DieValue = 2,  IsCritic = false },
-                    new Die() { DieValue = 0,  IsCritic = false },
-                    new Die() { DieValue = 4,  IsCritic = false },
-                    new Die() { DieValue = -5, IsCritic = false },
-                    new Die() { DieValue = 8,  IsCritic = false },
-                },
-            } } },
-        };
-
-        #endregion
-
         private readonly IDBHandler _db;
 
         public ServerFunctions(IDBHandler db)
@@ -60,14 +24,16 @@ namespace DiceTowerNew
             // Randomizes the quipment order
             var runData = await _db.GetPlayerRunData();
 
-            var equiments = runData.Equipment.GetAllEquipment().OrderBy(x => random.Next());
+            var runEquipment = runData.Equipment.GetAllEquipment().OrderBy(x => random.Next());
             var equipmentLevel = 0;
+
+            var equipments = await _db.GetEquipmentsData();
 
             for (int i = 0; i < msg.DiceCount; i++)
             {
-                var item = equiments.ElementAt(i);
+                var item = runEquipment.ElementAt(i);
 
-                var die = _equipmentDataBase_Test[item][equipmentLevel].Dices[random.Next(0, 6)];
+                var die = equipments[item][equipmentLevel].Dices[random.Next(0, 6)];
 
                 diceResponse.Dice.Add(die);
             }
@@ -101,6 +67,7 @@ namespace DiceTowerNew
                 towerInfo = new TowerInfo();
 
                 towerInfo.Floors = new TowerFloorInfo[floorsCount];
+                var roomData = new IRoomBaseData[floorsCount][];
 
                 for (int i = 0; i < towerInfo.Floors.Length; i++)
                 {
@@ -111,7 +78,7 @@ namespace DiceTowerNew
                     var count = roomsCount + 1;
 
                     var roomsTypes = new RoomType[count];
-
+                    roomData[i] = new IRoomBaseData[count];
 
                     for (int j = 0; j < roomsCount; j++)
                     {
@@ -123,12 +90,15 @@ namespace DiceTowerNew
 
                     towerInfo.Floors[i] = new TowerFloorInfo() { RoomTypes = roomsTypes };
                 }
+
+                await _db.WriteRoomsData(roomData);
             }
 
             // Map Configuration
             response.TowerInfo = towerInfo;
 
             await _db.WriteCurrentTowerInfo(towerInfo);
+
             var floorInfo = await _db.GetCurrentFloorInfo();
 
             response.FloorInfo = floorInfo;
@@ -164,11 +134,38 @@ namespace DiceTowerNew
             return res;
         }
 
-        public async Task<S2C_ResponseBase> SendRunLost()
+        public async Task<S2C_RunSummary> SendEndRun()
         {
             await _db.WriteFloorInfo(0, 0);
 
-            return new S2C_ResponseBase() { Success = ErrorCode.Success };
+            var runData = await _db.GetPlayerRunData();
+
+            var runResult = new RunResult()
+            {
+                IsPlayerWin = runData.IsRunWin,
+                TotalEnemiesBeaten = runData.TotalEnemiesBeaten,
+                Rewards = runData.RewardsObtained.ToArray(),
+                TotalCoins = runData.TotalCoins,
+            };
+
+            var response = new S2C_RunSummary()
+            {
+                Result = runResult,
+
+                Success = ErrorCode.Success,
+            };
+
+            var playerData = await _db.GetPlayerData();
+            playerData.Equipment = runData.Equipment;
+            
+            await _db.WritePlayerData(playerData);
+
+            // restart
+            await _db.ClearRoomData();
+            await _db.ClearTowerInfo();
+            await _db.ClearRunData();
+
+            return response;
         }
 
         public async Task<S2C_ReqGeneratedRoom> SendGeneratedRoom(C2S_ReqGeneratedRoom msg)
@@ -184,35 +181,28 @@ namespace DiceTowerNew
 
             IRoomBaseData room = null;
 
-            if (rooms == null || rooms[msg.FloorInfo.FloorIndex][msg.FloorInfo.RoomIndex] != null) // Error
+            if (rooms[floorIndex][roomIndex] == null)
             {
                 var towerInfo = await _db.GetCurrentTowerInfo();
-                var roomType = towerInfo.Floors[msg.FloorInfo.FloorIndex].RoomTypes[msg.FloorInfo.RoomIndex];
-
-                if (rooms == null)
-                {
-                    rooms = new IRoomBaseData[towerInfo.Floors.Length][];
-                }
-
-                rooms[floorIndex] = new IRoomBaseData[towerInfo.Floors[roomIndex].RoomTypes.Length];
+                var roomType = towerInfo.Floors[floorIndex].RoomTypes[roomIndex];
 
                 switch (roomType)
                 {
                     case RoomType.Combat:
 
                         var randomRooms = UnityEngine.Random.Range(1, 5);
-                        var enemyNumber = new List<EnemyRaceType>();
+                        var enemies = new EnemyRaceType[randomRooms];
 
                         for (int i = 0; i < randomRooms; i++)
                         {
-                            enemyNumber.Add(EnemyRaceType.Goblin);
+                            enemies[i] = EnemyRaceType.Goblin;
                         }
 
-                        rundata.TotalCoins -= enemyNumber.Count;
+                        rundata.TotalCoins -= enemies.Length;
 
                         room = new CombatRoomData()
                         {
-                            Enemies = enemyNumber
+                            Enemies = enemies
                             //{
                             //    EnemyRaceType.Goblin,
                             //    EnemyRaceType.Goblin,
@@ -246,10 +236,16 @@ namespace DiceTowerNew
                 }
 
                 rooms[floorIndex][roomIndex] = room;
+
+                await _db.WriteRoomsData(rooms);
             }
 
+
+            //TODO: ---- Remove this, life should not be restarted!---------------
+            rundata.Life = 20;
+            //-------------------------
+
             await _db.WritePlayerRunData(rundata);
-            await _db.WriteRoomsData(rooms);
 
             response.Room = room;
             response.Success = ErrorCode.Success;
@@ -280,7 +276,7 @@ namespace DiceTowerNew
                     }
                     else
                     {
-                        runData.Life = Math.Clamp(runData.Life - compare.Difference, 0, 10);
+                        runData.Life = Math.Clamp(runData.Life - compare.Difference, 0, 30);
                         // decrease player health with diff
                     }
                 }

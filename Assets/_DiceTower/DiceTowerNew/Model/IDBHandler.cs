@@ -14,6 +14,7 @@ namespace DiceTowerNew
         Task<FloorInfo> GetCurrentFloorInfo();
         Task<IRoomBaseData[][]> GetCurrentRooms();
         Task<TowerInfo> GetCurrentTowerInfo();
+        Task<Dictionary<EquipmentType, List<Equipment>>> GetEquipmentsData();
 
         //void DecreaseCurrency(CurrencyType currency, int amount);
         Task WritePlayerData(PlayerData data);
@@ -21,5 +22,9 @@ namespace DiceTowerNew
         Task WritePlayerRunData(PlayerRunData runData);
         Task WriteFloorInfo(int floor, int roomIndex);
         Task WriteRoomsData(IRoomBaseData[][] rooms);
+
+        Task ClearRoomData();
+        Task ClearTowerInfo();
+        Task ClearRunData();
     }
 }

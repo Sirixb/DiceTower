@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace DiceTowerNew
 {
@@ -34,15 +34,14 @@ namespace DiceTowerNew
 
             _playerData = new PlayerData() 
             { 
-                Coins = 12, Life = 10, 
+                Coins = 12, 
+                Life = 10, 
                 Equipment = equipment,
-                Hero = new HeroData(),
+                Hero = new HeroData() { Hero = HeroType.Warrior },
                 Intuition = 0
             };
 
-
-            _playerRunData = new PlayerRunData() { TotalCoins = _playerData.Coins, Life = _playerData.Coins, Equipment = equipment };
-
+            _playerRunData = new PlayerRunData() { TotalCoins = _playerData.Coins, Life = _playerData.Life, Equipment = equipment };
         }
 
         private void InitEquipmentDatabase()
@@ -141,6 +140,31 @@ namespace DiceTowerNew
         public async Task WriteRoomsData(IRoomBaseData[][] rooms)
         {
             _currentRoomsData = rooms;
+        }
+
+        public async Task<Dictionary<EquipmentType, List<Equipment>>> GetEquipmentsData()
+        {
+            return _equipmentDatabase;
+        }
+
+        public async Task ClearRoomData()
+        {
+            _currentRoomsData = null;
+        }
+
+        public async Task ClearTowerInfo()
+        {
+            _towerData = null;
+        }
+
+        public async Task ClearRunData()
+        {
+            _playerRunData = new PlayerRunData()
+            {
+                 Life = _playerData.Life,
+                 TotalCoins = _playerData.Coins,
+                 Equipment = _playerData.Equipment,
+            };
         }
     }
 }

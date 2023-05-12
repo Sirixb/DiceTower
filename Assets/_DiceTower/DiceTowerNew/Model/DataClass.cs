@@ -35,18 +35,7 @@ namespace DiceTowerNew
     [Serializable]
     public class CombatRoomData : IRoomBaseData
     {
-        private List<EnemyRaceType> _enemiesRaceType;
-        public List<EnemyRaceType> Enemies { get; set; } //=> _enemiesRaceType;
-
-        public CombatRoomData(List<EnemyRaceType> enemyData)
-        {
-            _enemiesRaceType = enemyData;
-        }
-
-        public CombatRoomData()
-        {
-            _enemiesRaceType = new List<EnemyRaceType>();
-        }
+        public EnemyRaceType[] Enemies { get; set; } //=> _enemiesRaceType;
     }
 
     [Serializable]
@@ -60,9 +49,11 @@ namespace DiceTowerNew
         public EquipmentType EquipmentWon { get; set; }
     }
 
-    public class RunActityResultInfo : ActivityResult
+    public class RunResult : ActivityResult
     {
-        public PlayerRunData RunData { get; set; }
+        public int TotalCoins { get; set; }
+        public int TotalEnemiesBeaten { get; set; }
+        public RewardInfo[] Rewards { get; set; }
     }
 
     public class CombatRoomResult : ActivityResult
