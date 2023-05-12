@@ -1,22 +1,23 @@
-﻿using PlayFab;
+﻿using CBS.Models;
+using PlayFab;
 using PlayFab.ClientModels;
+using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Playfab
 {
     public interface IFabItems
     {
-        void GetCatalogItems(string catalog, Action<GetCatalogItemsResult> OnGet, Action<PlayFabError> OnFailed);
+        void FetchItems(Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void PurchaseItem(CBSPurchaseRequest requestData, Action<PurchaseItemResult> OnPurchase, Action<PlayFabError> OnFailed);
+        void GetItems(ItemType type, string category, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void GrandItems(string[] itemsIDs, string catalogVersion, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed);
+        void GetItemByID(string itemID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void GrandBundle(string itemsID, string catalogVersion, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed);
+        void GetCategories(Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void GrandRegistrationPrize(string playerId, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed);
+        void PurchaseItem(FabPurchaseRequest purchaseRequest, Action<PurchaseItemResult, FunctionPostPurchaseResult, CBSError> onPurchase, Action<PlayFabError> onFailed);
+
+        void GrantItems(string profileID, string[] itemsIDs, bool containPack, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed);
     }
 }

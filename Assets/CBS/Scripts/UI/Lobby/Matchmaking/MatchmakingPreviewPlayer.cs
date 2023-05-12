@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -16,27 +15,29 @@ namespace CBS.UI.Matchmaking
 
         private void Awake()
         {
-            Profile = CBSModule.Get<CBSProfile>();
+            Profile = CBSModule.Get<CBSProfileModule>();
         }
 
         public void DrawUser(CBSMatchmakingPlayer player)
         {
-            Debug.LogFormat("Player profile {0}", player.ProfileID);
-
-            Profile.GetPlayerProfile(new CBSGetProfileRequest
+            Profile.GetProfileDetail(new CBSGetProfileRequest
             {
-                ProfileID = player.ProfileID
-            }, 
-            OnPlayerInfoGet);
+                ProfileID = player.ProfileID,
+                Constraints = new CBSProfileConstraints
+                {
+                    LoadAvatar = true
+                }
+            },
+            OnGetProfileInfo);
         }
 
-        private void OnPlayerInfoGet(CBSGetProfileResult result)
+        private void OnGetProfileInfo(CBSGetProfileResult result)
         {
             if (result.IsSuccess)
             {
-                var avatarUrl = result.AvatarURL;
+                var avatarInfo = result.Avatar;
                 var profileID = result.ProfileID;
-                Avatar.LoadAvatarFromUrl(avatarUrl, profileID);
+                Avatar.LoadProfileAvatar(profileID, avatarInfo);
                 DisplayName.text = result.DisplayName;
             }
         }

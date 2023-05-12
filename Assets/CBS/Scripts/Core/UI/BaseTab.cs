@@ -1,21 +1,21 @@
 ﻿using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace CBS.UI
 {
-    [RequireComponent(typeof (Toggle))]
+    [RequireComponent(typeof(Toggle))]
     public class BaseTab<T> : MonoBehaviour where T : class
     {
         [SerializeField]
         private Text Title;
 
         private T tabObject;
-        public T TabObject {
+        public T TabObject
+        {
             get => tabObject;
-            set {
+            set
+            {
                 tabObject = value;
                 Title.text = tabObject.ToString();
             }

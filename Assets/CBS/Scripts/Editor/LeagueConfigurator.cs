@@ -1,16 +1,15 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
-using PlayFab;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using PlayFab.AdminModels;
-using UnityEditor;
-using System.Linq;
-using System;
-using CBS.Playfab;
 using CBS.Editor.Window;
-using CBS.Utils;
+using CBS.Models;
 using CBS.Scriptable;
+using CBS.Utils;
+using PlayFab;
+using PlayFab.AdminModels;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
 
 namespace CBS.Editor
 {
@@ -424,16 +423,17 @@ namespace CBS.Editor
             }
         }
 
-        private void ShowPrizeDialog(PrizeObject prize, bool includeCurrencies, Action<PrizeObject> modifyCallback)
+        private void ShowPrizeDialog(RewardObject prize, bool includeCurrencies, Action<RewardObject> modifyCallback)
         {
             if (CachedItemCategories == null || CachedItems == null || CacheCurrencies == null || CachedLootBoxCategories == null)
             {
                 ShowProgress();
                 var itemConfig = new ItemsConfigurator();
-                itemConfig.GetCategories(categoriesResult => {
-                    if (categoriesResult.Data.ContainsKey(CBSConstants.CategoriesKey))
+                itemConfig.GetTitleData(categoriesResult =>
+                {
+                    if (categoriesResult.Data.ContainsKey(TitleKeys.ItemsCategoriesKey))
                     {
-                        var rawData = categoriesResult.Data[CBSConstants.CategoriesKey];
+                        var rawData = categoriesResult.Data[TitleKeys.ItemsCategoriesKey];
                         CachedItemCategories = JsonUtility.FromJson<Categories>(rawData);
                     }
                     else
@@ -441,9 +441,9 @@ namespace CBS.Editor
                         CachedItemCategories = new Categories();
                     }
 
-                    if (categoriesResult.Data.ContainsKey(CBSConstants.LootboxesCategoriesKey))
+                    if (categoriesResult.Data.ContainsKey(TitleKeys.LootboxesCategoriesKey))
                     {
-                        var rawData = categoriesResult.Data[CBSConstants.LootboxesCategoriesKey];
+                        var rawData = categoriesResult.Data[TitleKeys.LootboxesCategoriesKey];
                         CachedLootBoxCategories = JsonUtility.FromJson<Categories>(rawData);
                     }
                     else
@@ -452,13 +452,15 @@ namespace CBS.Editor
                     }
 
                     // get item catalog
-                    itemConfig.GetItemsCatalog(itemsResult => {
+                    itemConfig.GetItemsCatalog(itemsResult =>
+                    {
                         HideProgress();
                         CachedItems = itemsResult.Catalog;
-                        itemConfig.GetAllCurrencies(curResult => {
+                        itemConfig.GetAllCurrencies(curResult =>
+                        {
                             CacheCurrencies = curResult.VirtualCurrencies.Select(x => x.CurrencyCode).ToList();
                             // show prize windows
-                            AddPrizeWindow.Show(new PrizeWindowRequest
+                            AddRewardWindow.Show(new RewardWindowRequest
                             {
                                 currencies = CacheCurrencies,
                                 includeCurencies = includeCurrencies,
@@ -466,7 +468,7 @@ namespace CBS.Editor
                                 lootboxCategories = CachedLootBoxCategories,
                                 items = CachedItems,
                                 modifyCallback = modifyCallback,
-                                prize = prize
+                                reward = prize
                             });
                             //GUIUtility.ExitGUI();
                         });
@@ -476,7 +478,7 @@ namespace CBS.Editor
             else
             {
                 // show prize windows
-                AddPrizeWindow.Show(new PrizeWindowRequest
+                AddRewardWindow.Show(new RewardWindowRequest
                 {
                     currencies = CacheCurrencies,
                     includeCurencies = includeCurrencies,
@@ -484,7 +486,7 @@ namespace CBS.Editor
                     lootboxCategories = CachedLootBoxCategories,
                     items = CachedItems,
                     modifyCallback = modifyCallback,
-                    prize = prize
+                    reward = prize
                 });
                 GUIUtility.ExitGUI();
             }

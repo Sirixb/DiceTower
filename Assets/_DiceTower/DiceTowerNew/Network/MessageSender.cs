@@ -8,7 +8,9 @@ namespace DiceTowerNew
 {
     public interface IRequestHandler
     {
-        void Send(C2S_MessageBase msg, S2cCallback onResult);
+        void SendRequest<T>(T msg, S2cCallback onResult) where T : C2S_MessageBase, new();
+
+        void GetPlayerCurrency(Action<S2C_ReqCurrency> s2c_ReqCurrency);
     }
 
     public delegate void S2cCallback(S2C_ResponseBase response);
@@ -77,23 +79,13 @@ namespace DiceTowerNew
             Send(req, onResult);
         }
 
+        /// <summary>Get the currency of the player according the <see cref="IRequestHandler"/> source</summary>
+        /// <param name="onResult">Callback invoked when the request has a result</param>
+        public void ReqGetCurrency(Action<S2C_ReqCurrency> onResult) => _server?.GetPlayerCurrency(onResult);
+
         private void Send(C2S_MessageBase msg, S2cCallback onResult)
         {
-            _server.Send(msg, onResult);
-
-            //PlayFabCloudScriptAPI.ExecuteFunction(new PlayFab.CloudScriptModels.ExecuteFunctionRequest()
-            //{
-            //    Entity = new PlayFab.CloudScriptModels.EntityKey()
-            //    {
-            //        Id = PlayFabSettings.staticPlayer.EntityId,
-            //        Type = PlayFabSettings.staticPlayer.EntityType,
-            //    },
-            //    FunctionName = "FuncName",
-            //    FunctionParameter = ,
-
-            //});
+            _server.SendRequest(msg, onResult);
         }
-
-
     }
 }

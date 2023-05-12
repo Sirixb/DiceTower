@@ -118,7 +118,7 @@ namespace CBS.Editor
             // Make sure our popup is always inside parent window, and never offscreen
             // So get caller's window size
             //var maxPos = GUIUtility.GUIToScreenPoint(new Vector2(Screen.width, Screen.height));
-            var maxPos = new Vector2(Screen.width/2, Screen.height/2);
+            var maxPos = new Vector2(Screen.width / 2, Screen.height / 2);
 
             string ret = null;
             //var window = EditorWindow.GetWindow<InputDialog>();

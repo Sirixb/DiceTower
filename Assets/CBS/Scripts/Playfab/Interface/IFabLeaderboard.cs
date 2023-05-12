@@ -1,30 +1,30 @@
-﻿using PlayFab;
-using PlayFab.ClientModels;
+﻿using CBS.Models;
+using PlayFab;
+using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Playfab
 {
     public interface IFabLeaderboard
     {
-        void GetLeaderboard(GetLeaderboardRequest leaderboardRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void GetLeaderboard(string profileID, CBSGetLeaderboardRequest leaderboardRequest, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void GetLeaderboardAroundPlayer(GetLeaderboardRequest leaderboardRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void GetLeaderboardAroundProfile(string profileID, CBSGetLeaderboardRequest leaderboardRequest, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void GetFriendsLeaderboard(GetLeaderboardRequest leaderboardRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void GetFriendsLeaderboard(string profileID, CBSGetLeaderboardRequest leaderboardRequest, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void UpdateStatisticPoint(UpdateStatisticRequest updateRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void UpdateStatisticPoint(string profileID, string staticticName, int statisticValue, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed);
 
-        void AddStatisticPoint(UpdateStatisticRequest updateRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void AddStatisticPoint(string profileID, string staticticName, int statisticValue, Action<ExecuteFunctionResult> onAdd, Action<PlayFabError> onFailed);
 
-        void AddClanStatisticPoint(UpdateClanStatisticRequest updateRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void ResetProfileLeaderboards(string profileID, Action<ExecuteFunctionResult> onReset, Action<PlayFabError> onFailed);
 
-        void UpdateClanStatisticPoint(UpdateClanStatisticRequest updateRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void AddClanStatisticPoint(string profileID, string clanID, string staticticName, int statisticValue, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void GetLeaderboardOfClanAdmins(GetClanLeaderboardRequest leaderboardRequest, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void UpdateClanStatisticPoint(string profileID, string clanID, string staticticName, int statisticValue, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void ResetPlayerLeaderboards(string profileID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnReset, Action<PlayFabError> OnFailed);
+        void GetClanLeaderboard(string clanID, CBSGetClanLeaderboardRequest leaderboardRequest, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
+
+        void GetLeaderboardAroundClan(string clanID, CBSGetClanLeaderboardRequest leaderboardRequest, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
     }
 }

@@ -1,13 +1,12 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
-using System.Collections;
-using System.Collections.Generic;
-using UnityEditor;
-using UnityEngine;
+using CBS.Editor.Window;
+using CBS.Scriptable;
 using PlayFab;
 using PlayFab.AdminModels;
-using CBS.Scriptable;
+using System.Collections.Generic;
 using System.Linq;
-using CBS.Editor.Window;
+using UnityEditor;
+using UnityEngine;
 
 namespace CBS.Editor
 {
@@ -48,12 +47,14 @@ namespace CBS.Editor
         private Vector2 PackScroll { get; set; }
 
         private EditorData EditorData { get; set; }
+        private CurrencyConfigData CurrencyConfigData { get; set; }
 
         public override void Init(MenuTitles title)
         {
             base.Init(title);
             EditorData = CBSScriptable.Get<EditorData>();
             Icons = CBSScriptable.Get<CurrencyIcons>();
+            CurrencyConfigData = CBSScriptable.Get<CurrencyConfigData>();
         }
 
         protected override void OnDrawInside()
@@ -85,10 +86,18 @@ namespace CBS.Editor
 
         private void DrawCurrencyConfigs()
         {
+            if (VirtualCurrencies != null)
+                CurrencyScroll = EditorGUILayout.BeginScrollView(CurrencyScroll);
+
+            GUILayout.Space(10);
+            EditorGUILayout.LabelField("Real Money Currency Icon");
+            CurrencyConfigData.RMCurrencyIcon = (Sprite)EditorGUILayout.ObjectField((CurrencyConfigData.RMCurrencyIcon as UnityEngine.Object), typeof(Sprite), false, new GUILayoutOption[] { GUILayout.MaxWidth(150) });
+            var defaultAvatar = CurrencyConfigData.RMCurrencyIcon == null ? null : CurrencyConfigData.RMCurrencyIcon.texture;
+            GUILayout.Button(defaultAvatar, GUILayout.Width(70), GUILayout.Height(70));
+            GUILayout.Space(10);
+
             if (VirtualCurrencies == null)
                 return;
-
-            CurrencyScroll = EditorGUILayout.BeginScrollView(CurrencyScroll);
 
             if (VirtualCurrencies.Count == 0)
             {
@@ -133,7 +142,8 @@ namespace CBS.Editor
                 GUILayout.BeginVertical();
                 if (EditorUtils.DrawButton("Edit", EditorData.EditColor, 12))
                 {
-                    AddCurrencyWindow.Show(currency, newCurrency => {
+                    AddCurrencyWindow.Show(currency, newCurrency =>
+                    {
                         AddOrChangeCurrency(newCurrency);
                     }, CurrencyAction.EDIT);
                     GUIUtility.ExitGUI();
@@ -165,11 +175,14 @@ namespace CBS.Editor
             // add new currency
             if (EditorUtils.DrawButton("Add new currency", EditorData.AddColor, 12, AddButtonOptions))
             {
-                AddCurrencyWindow.Show(new VirtualCurrencyData(), newCurrency => {
+                AddCurrencyWindow.Show(new VirtualCurrencyData(), newCurrency =>
+                {
                     AddOrChangeCurrency(newCurrency);
                 }, CurrencyAction.ADD);
                 GUIUtility.ExitGUI();
             }
+
+            CurrencyConfigData.Save();
 
             EditorGUILayout.EndScrollView();
         }
@@ -190,10 +203,10 @@ namespace CBS.Editor
             var levelIDStyle = new GUIStyle(GUI.skin.label);
             levelIDStyle.alignment = TextAnchor.MiddleCenter;
 
-            for (int i=0;i< Packs.Count;i++)
+            for (int i = 0; i < Packs.Count; i++)
             {
                 var item = Packs[i];
-                GUILayout.Space(15);   
+                GUILayout.Space(15);
                 // draw display name
                 EditorGUILayout.LabelField(item.DisplayName, levelTitleStyle, GUILayout.Height(25));
                 // draw id
@@ -205,7 +218,7 @@ namespace CBS.Editor
                 //GUILayout.Button(iconTexture, iconStyle, GUILayout.Width(300), GUILayout.Height(300));
                 GUIContent btnTxt = new GUIContent(iconTexture);
                 var rt = GUILayoutUtility.GetRect(btnTxt, GUI.skin.button, GUILayout.Width(300), GUILayout.Height(300));
-                rt.center = new Vector2(ConfiguratorWindow.ContentRect.width/2, rt.center.y);
+                rt.center = new Vector2(ConfiguratorWindow.ContentRect.width / 2, rt.center.y);
                 GUI.Button(rt, btnTxt, GUI.skin.button);
                 // draw currencies
                 var curList = item.Bundle.BundledVirtualCurrencies;
@@ -215,7 +228,7 @@ namespace CBS.Editor
                     curStyle.alignment = TextAnchor.MiddleCenter;
 
                     GUILayout.BeginHorizontal();
-                    foreach(var cur in curList)
+                    foreach (var cur in curList)
                     {
                         GUILayout.BeginVertical();
                         EditorGUILayout.LabelField(cur.Key, curStyle, GUILayout.Width(100));
@@ -300,11 +313,10 @@ namespace CBS.Editor
         private void OverrideCatalog()
         {
             ShowProgress();
-            Debug.Log(Packs);
             var dataRequest = new UpdateCatalogItemsRequest
             {
                 Catalog = Packs,
-                CatalogVersion = CBSConstants.CurrencyCatalogID,
+                CatalogVersion = CatalogKeys.CurrencyCatalogID,
                 SetAsDefaultCatalog = false
             };
             PlayFabAdminAPI.SetCatalogItems(dataRequest, OnCatalogUpdated, OnCatalogUpdatedFailed);
@@ -315,9 +327,10 @@ namespace CBS.Editor
         {
             ShowProgress();
 
-            var dataRequest = new UpdateCatalogItemsRequest {
+            var dataRequest = new UpdateCatalogItemsRequest
+            {
                 Catalog = Packs,
-                CatalogVersion = CBSConstants.CurrencyCatalogID,
+                CatalogVersion = CatalogKeys.CurrencyCatalogID,
                 SetAsDefaultCatalog = false
             };
 
@@ -326,7 +339,6 @@ namespace CBS.Editor
 
         private void OnCatalogUpdated(UpdateCatalogItemsResult result)
         {
-            Debug.Log("OnCatalogUpdated");
             HideProgress();
 
             GetCurrencyCatalog();
@@ -335,7 +347,6 @@ namespace CBS.Editor
         private void OnCatalogUpdatedFailed(PlayFabError error)
         {
             HideProgress();
-            Debug.Log(error.GenerateErrorReport());
             AddErrorLog(error);
         }
 
@@ -345,7 +356,7 @@ namespace CBS.Editor
             ShowProgress();
             var dataRequest = new GetCatalogItemsRequest
             {
-                CatalogVersion = CBSConstants.CurrencyCatalogID
+                CatalogVersion = CatalogKeys.CurrencyCatalogID
             };
 
             PlayFabAdminAPI.GetCatalogItems(dataRequest, OnCurrencyCatalogGetted, OnGetCatalogFailed);
@@ -354,14 +365,12 @@ namespace CBS.Editor
         private void OnCurrencyCatalogGetted(GetCatalogItemsResult result)
         {
             HideProgress();
-            Debug.Log("OnCurrencyCatalogGetted");
             Packs = result.Catalog.Where(x => x.Bundle != null).ToList();
         }
 
         private void OnGetCatalogFailed(PlayFabError error)
         {
             HideProgress();
-            Debug.Log(error.Error);
             AddErrorLog(error);
         }
 
@@ -396,7 +405,8 @@ namespace CBS.Editor
             var newCurrencyList = new List<VirtualCurrencyData>();
             newCurrencyList.Add(newCurrencyData);
 
-            var dataRequest = new AddVirtualCurrencyTypesRequest {
+            var dataRequest = new AddVirtualCurrencyTypesRequest
+            {
                 VirtualCurrencies = newCurrencyList
             };
 
@@ -466,7 +476,8 @@ namespace CBS.Editor
         {
             var newCurrenices = new List<VirtualCurrencyData>();
             // add gold
-            newCurrenices.Add(new VirtualCurrencyData {
+            newCurrenices.Add(new VirtualCurrencyData
+            {
                 CurrencyCode = "GD",
                 DisplayName = "Gold",
                 InitialDeposit = 1500

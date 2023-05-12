@@ -1,11 +1,9 @@
 ﻿using CBS.Core;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using CBS.Models;
 
 namespace CBS.UI
 {
-    public class PlayerLeaderboardScroller : PreloadScroller<PlayerLeaderboardEntry>
+    public class PlayerLeaderboardScroller : PreloadScroller<ProfileLeaderboardEntry>
     {
         protected override float DeltaToPreload => 0.75f;
     }

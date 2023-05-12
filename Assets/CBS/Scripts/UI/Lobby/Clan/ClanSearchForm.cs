@@ -1,41 +1,29 @@
-﻿using CBS.Core;
-using CBS.Scriptable;
-using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
-using System.Linq;
 
 namespace CBS.UI
 {
-    public class ClanSearchForm : MonoBehaviour
+    public class ClanSearchForm : MonoBehaviour, IClanScreen
     {
         [SerializeField]
         private InputField SearchInput;
         [SerializeField]
-        private BaseScroller Scroller;
+        private ClanInfoForm ClanInfo;
 
         private IClan CBSClan { get; set; }
-        private ClanPrefabs Prefabs { get; set; }
-
-        private Dictionary<string, string> CurrentList = new Dictionary<string, string>();
+        public Action OnBack { get; set; }
 
         private void Awake()
         {
-            CBSClan = CBSModule.Get<CBSClan>();
-            Prefabs = CBSScriptable.Get<ClanPrefabs>();
-            Scroller.OnSpawn += OnClanSpawn;
+            CBSClan = CBSModule.Get<CBSClanModule>();
+            ClanInfo.OnJoin += OnJoinClan;
         }
 
         private void OnDestroy()
         {
-            Scroller.OnSpawn -= OnClanSpawn;
-        }
-
-        private void OnEnable()
-        {
-            Scroller.Clear();
-            CBSClan.GetClanList(OnClanListGetted);
+            ClanInfo.OnJoin -= OnJoinClan;
         }
 
         private void OnDisable()
@@ -43,37 +31,49 @@ namespace CBS.UI
             SearchInput.text = string.Empty;
         }
 
-        private void OnClanListGetted(GetClanListResult result)
+        private void OnGetClan(CBSGetClanEntityResult result)
         {
             if (result.IsSuccess)
             {
-                CurrentList = result.Clans;
-                int listCount = CurrentList.Count;
-                var clanPrefab = Prefabs.ClanSearchResult;
-                Scroller.SpawnItems(clanPrefab, listCount);
+                var clanEntity = result.ClanEntity;
+                ClanInfo.gameObject.SetActive(true);
+                ClanInfo.Display(clanEntity);
+            }
+            else
+            {
+                new PopupViewer().ShowFabError(result.Error);
             }
         }
 
-        private void OnClanSpawn(GameObject uiItem, int index)
+        private void OnJoinClan()
         {
-            var clan = CurrentList.ElementAt(index);
-            var resultObject = uiItem.GetComponent<ClanSearchResult>();
-            resultObject.Display(clan.Key, clan.Value);
+            BackHandler();
         }
 
         // button events
         public void OnSearch()
         {
-            Scroller.Clear();
             string searchValue = SearchInput.text;
-            if (string.IsNullOrEmpty(searchValue))
+            if (!string.IsNullOrEmpty(searchValue))
             {
-                CBSClan.GetClanList(OnClanListGetted);
+                CBSClan.SearchClanByName(searchValue, OnGetClan);
             }
-            else
-            {
-                CBSClan.SearchClanByName(searchValue, OnClanListGetted);
-            }
+        }
+
+        public void BackHandler()
+        {
+            OnBack?.Invoke();
+        }
+
+        public void Show()
+        {
+            gameObject.SetActive(true);
+            ClanInfo.gameObject.SetActive(false);
+        }
+
+        public void Hide()
+        {
+            gameObject.SetActive(false);
         }
     }
 }

@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -60,7 +59,7 @@ namespace CBS.Core
                 item.SetActive(false);
         }
 
-        protected virtual void OnItemSpawn(GameObject item, int index) 
+        protected virtual void OnItemSpawn(GameObject item, int index)
         {
             OnSpawn?.Invoke(item, index);
         }

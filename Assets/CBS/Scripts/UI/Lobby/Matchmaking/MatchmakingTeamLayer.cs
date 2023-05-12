@@ -1,5 +1,5 @@
-﻿using CBS.Scriptable;
-using System.Collections;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;

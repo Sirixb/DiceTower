@@ -1,17 +1,13 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
-using PlayFab;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using PlayFab.AdminModels;
-using UnityEditor;
-using System.Linq;
-using System;
-using CBS.Playfab;
-using CBS.Scriptable;
-using PlayFab.MultiplayerModels;
-using PlayFab.ClientModels;
 using CBS.Editor.Window;
+using CBS.Scriptable;
+using PlayFab;
+using PlayFab.AdminModels;
+using PlayFab.MultiplayerModels;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
 
 namespace CBS.Editor
 {
@@ -33,9 +29,9 @@ namespace CBS.Editor
             }
         }
 
-        private string[] LockedStatistics = new string[] { 
-            CBSConstants.ClanStatisticKey,
-            CBSConstants.StaticsticExpKey
+        private string[] LockedStatistics = new string[] {
+            StatisticKeys.ClanExpirienceStatistic,
+            StatisticKeys.PlayerExpirienceStatistic
         };
 
         public override void Init(MenuTitles title)
@@ -71,7 +67,8 @@ namespace CBS.Editor
             GUILayout.FlexibleSpace();
             if (EditorUtils.DrawButton("Add new leaderboard", EditorData.AddColor, 12, AddButtonOptions))
             {
-                AddStatisticsWindow.Show(updatedStatistics => {
+                AddStatisticsWindow.Show(updatedStatistics =>
+                {
                     AddNewStatistics(updatedStatistics);
                 }, new PlayerStatisticDefinition(), ItemAction.ADD);
                 GUIUtility.ExitGUI();
@@ -115,7 +112,8 @@ namespace CBS.Editor
                     GUILayout.Space(50);
                     if (EditorUtils.DrawButton("Configurate", EditorData.AddPrizeColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(150), GUILayout.Height(50) }))
                     {
-                        AddStatisticsWindow.Show(updatedStatistics => {
+                        AddStatisticsWindow.Show(updatedStatistics =>
+                        {
                             SaveStatistics(updatedStatistics);
                         }, leaderboard, ItemAction.EDIT);
                         GUIUtility.ExitGUI();
@@ -154,10 +152,12 @@ namespace CBS.Editor
 
             var request = new GetPlayerStatisticDefinitionsRequest { };
 
-            PlayFabAdminAPI.GetPlayerStatisticDefinitions(request, onGet => {
+            PlayFabAdminAPI.GetPlayerStatisticDefinitions(request, onGet =>
+            {
                 var statistics = onGet.Statistics;
                 OnGetLeaderboardsList(statistics);
-            }, onFailed => {
+            }, onFailed =>
+            {
                 OnGetLeaderboardsListFailed(onFailed);
             });
         }
@@ -179,15 +179,18 @@ namespace CBS.Editor
         private void AddNewStatistics(PlayerStatisticDefinition statisticDefinition)
         {
             ShowProgress();
-            var request = new CreatePlayerStatisticDefinitionRequest {
+            var request = new CreatePlayerStatisticDefinitionRequest
+            {
                 StatisticName = statisticDefinition.StatisticName,
                 AggregationMethod = statisticDefinition.AggregationMethod,
                 VersionChangeInterval = statisticDefinition.VersionChangeInterval
             };
-            PlayFabAdminAPI.CreatePlayerStatisticDefinition(request, onCreate => {
+            PlayFabAdminAPI.CreatePlayerStatisticDefinition(request, onCreate =>
+            {
                 HideProgress();
                 GetLeaderboardsList();
-            }, onFailed => {
+            }, onFailed =>
+            {
                 AddErrorLog(onFailed);
                 HideProgress();
             });
@@ -196,16 +199,19 @@ namespace CBS.Editor
         private void SaveStatistics(PlayerStatisticDefinition statisticDefinition)
         {
             ShowProgress();
-            var request = new UpdatePlayerStatisticDefinitionRequest { 
+            var request = new UpdatePlayerStatisticDefinitionRequest
+            {
                 StatisticName = statisticDefinition.StatisticName,
                 AggregationMethod = statisticDefinition.AggregationMethod,
                 VersionChangeInterval = statisticDefinition.VersionChangeInterval
             };
 
-            PlayFabAdminAPI.UpdatePlayerStatisticDefinition(request, onUpdate=> {
+            PlayFabAdminAPI.UpdatePlayerStatisticDefinition(request, onUpdate =>
+            {
                 HideProgress();
                 GetLeaderboardsList();
-            }, onFailed=>{
+            }, onFailed =>
+            {
                 AddErrorLog(onFailed);
                 HideProgress();
             });
@@ -213,7 +219,6 @@ namespace CBS.Editor
 
         private void OnUpdateQueue(SetMatchmakingQueueResult result)
         {
-            Debug.Log("OnUpdateQueue " + result.ToJson());
             HideProgress();
             GetLeaderboardsList();
         }
@@ -230,14 +235,17 @@ namespace CBS.Editor
             ShowProgress();
 
             string statisticName = statistic.StatisticName;
-            var request = new IncrementPlayerStatisticVersionRequest { 
+            var request = new IncrementPlayerStatisticVersionRequest
+            {
                 StatisticName = statisticName
             };
 
-            PlayFabAdminAPI.IncrementPlayerStatisticVersion(request, onReset => {
+            PlayFabAdminAPI.IncrementPlayerStatisticVersion(request, onReset =>
+            {
                 HideProgress();
                 GetLeaderboardsList();
-            }, onFailed => {
+            }, onFailed =>
+            {
                 HideProgress();
                 AddErrorLog(onFailed);
             });

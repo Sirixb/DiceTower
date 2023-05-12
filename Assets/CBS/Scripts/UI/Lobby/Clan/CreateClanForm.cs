@@ -1,36 +1,45 @@
-﻿using CBS.Scriptable;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using CBS.Utils;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace CBS.UI
 {
-    public class CreateClanForm : MonoBehaviour
+    public class CreateClanForm : MonoBehaviour, IClanScreen
     {
         [SerializeField]
         private InputField NameInput;
         [SerializeField]
         private InputField DescriptionInput;
         [SerializeField]
-        private InputField URLInput;
-
-        private Action BackAction { get; set; }
+        private ClanAvatarSelector AvatarSelector;
+        [SerializeField]
+        private Toggle VisibilityToggle;
+        [SerializeField]
+        private Button CreateButton;
 
         private IClan CBSClan { get; set; }
         private ClanPrefabs Prefabs { get; set; }
+        public Action OnBack { get; set; }
 
         private void Awake()
         {
-            CBSClan = CBSModule.Get<CBSClan>();
+            CBSClan = CBSModule.Get<CBSClanModule>();
             Prefabs = CBSScriptable.Get<ClanPrefabs>();
         }
 
-        public void SetBackAction(Action back)
+        public void Show()
         {
-            BackAction = back;
+            gameObject.SetActive(true);
+            CreateButton.interactable = true;
+            AvatarSelector.Load(new ClanAvatarInfo());
+        }
+
+        public void Hide()
+        {
+            gameObject.SetActive(false);
         }
 
         private bool ValidInputs()
@@ -56,17 +65,24 @@ namespace CBS.UI
         {
             if (!ValidInputs())
                 return;
-            string clanName = NameInput.text;
-            string clanDescription = DescriptionInput.text;
-            string clanImageURL = URLInput.text;
+            var clanName = NameInput.text;
+            var clanDescription = DescriptionInput.text;
+            var avatarInfo = AvatarSelector.GetAvatarInfo();
+            var visibility = VisibilityToggle.isOn ? ClanVisibility.OPEN : ClanVisibility.BY_REQUEST;
 
-            var createResult = new CreateClanRequest { 
-                ClanName = clanName,
-                ClanDescription = clanDescription,
-                ClanImageURL = clanImageURL
+            var createResult = new CBSCreateClanRequest
+            {
+                DisplayName = clanName,
+                Description = clanDescription,
+                Visibility = visibility,
+                AvatarInfo = avatarInfo
             };
 
-            CBSClan.CreateClan(createResult, onCreate => { 
+            CreateButton.interactable = false;
+
+            CBSClan.CreateClan(createResult, onCreate =>
+            {
+                CreateButton.interactable = true;
                 if (onCreate.IsSuccess)
                 {
                     string clanID = onCreate.ClanID;
@@ -74,47 +90,31 @@ namespace CBS.UI
                     {
                         Title = ClanTXTHandler.SuccessTitle,
                         Body = ClanTXTHandler.ClanCreated,
-                        OnOkAction = () => {
+                        OnOkAction = () =>
+                        {
                             OnClanCreated(clanID);
                         }
                     });
                 }
                 else
                 {
-                    if (onCreate.Error.ErrorCode == PlayFab.PlayFabErrorCode.CloudScriptAPIRequestError)
+                    new PopupViewer().ShowSimplePopup(new PopupRequest
                     {
-                        new PopupViewer().ShowSimplePopup(new PopupRequest
-                        {
-                            Title = ClanTXTHandler.ErrorTitle,
-                            Body = ClanTXTHandler.InvalidInput
-                        });
-                    }
-                    else
-                    {
-                        new PopupViewer().ShowSimplePopup(new PopupRequest
-                        {
-                            Title = ClanTXTHandler.ErrorTitle,
-                            Body = onCreate.Error.Message
-                        });
-                    }
+                        Title = ClanTXTHandler.ErrorTitle,
+                        Body = onCreate.Error.Message
+                    });
                 }
             });
         }
 
         private void OnClanCreated(string clanID)
         {
-            var noClanPrefab = Prefabs.NoClanWindow;
-            var clanPrefab = Prefabs.ClanWindow;
-
-            var clanWindow = UIView.ShowWindow(clanPrefab);
-            clanWindow.GetComponent<ClanWindow>().DisplayClan(clanID);
-
-            UIView.HideWindow(noClanPrefab);
+            OnBack?.Invoke();
         }
 
         public void ReturnBack()
         {
-            BackAction?.Invoke();
+            OnBack?.Invoke();
         }
     }
 }

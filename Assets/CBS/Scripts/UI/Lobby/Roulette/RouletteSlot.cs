@@ -1,7 +1,5 @@
 ﻿using CBS.Core;
-using CBS.Scriptable;
-using System.Collections;
-using System.Collections.Generic;
+using CBS.Models;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,22 +12,15 @@ namespace CBS.UI
         [SerializeField]
         private Image Background;
 
-        private ItemsIcons Icons { get; set; }
-
         private RoulettePosition Position { get; set; }
 
         public string ID => Position.ID;
-
-        private void Awake()
-        {
-            Icons = CBSScriptable.Get<ItemsIcons>();
-        }
 
         public void Display(RoulettePosition data)
         {
             Position = data;
             var id = Position.ID;
-            Icon.sprite = Icons.GetSprite(id);
+            Icon.sprite = data.GetSprite();
             ToDefault();
         }
 

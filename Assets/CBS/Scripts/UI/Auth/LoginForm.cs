@@ -1,8 +1,7 @@
-﻿using CBS.Scriptable;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using CBS.Utils;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,7 +23,7 @@ namespace CBS.UI
 
         private void Start()
         {
-            Auth = CBSModule.Get<CBSAuth>();
+            Auth = CBSModule.Get<CBSAuthModule>();
             AuthUIData = CBSScriptable.Get<AuthPrefabs>();
         }
 
@@ -42,7 +41,7 @@ namespace CBS.UI
                 string mail = MailInput.text;
                 string password = PasswordInput.text;
                 // start login
-                var loginRequest = new CBSMailLoginRequest 
+                var loginRequest = new CBSMailLoginRequest
                 {
                     Mail = mail,
                     Password = password
@@ -65,7 +64,7 @@ namespace CBS.UI
         public void OnLoginWithdeviceID()
         {
             new PopupViewer().ShowLoadingPopup();
-            Auth.LoginWithDeviceID(OnUserLogined);
+            Auth.LoginWithDevice(OnUserLogined);
         }
 
         public void OnLoginWithCustomID()

@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using CBS.Models;
+using UnityEngine;
 
 namespace CBS.Scriptable
 {
@@ -14,6 +15,8 @@ namespace CBS.Scriptable
         public bool PreloadStatistics;
         public bool PreloadInventory;
         public bool PreloadUserData;
+        public bool PreloadTitleData;
+        public bool PreloadClan;
         [Header("Display name")]
         public bool AutoGenerateRandomNickname;
         public string RandomNamePrefix;

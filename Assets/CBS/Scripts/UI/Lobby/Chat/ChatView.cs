@@ -1,9 +1,8 @@
 ﻿using CBS.Core;
+using CBS.Models;
 using CBS.Scriptable;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -14,25 +13,32 @@ namespace CBS.UI
         [SerializeField]
         private InputField MessageInput;
         [SerializeField]
+        private ChatTagDrawer TagDrawer;
+        [SerializeField]
         private ChatScroller Scroller;
+        [SerializeField]
+        private int MaxMessagesToLoad = 100;
+        [SerializeField]
+        private float UpateIntervalMiliseconds = 500f;
+        [SerializeField]
+        private ChatDisplayMode DisplayMode;
+        [SerializeField]
+        private float TextModeSpacing;
+        [SerializeField]
+        private float BubbleModeSpacing;
 
         private IChat Chat { get; set; }
-        private bool IsInited { get; set; }
-
         private IProfile Profile { get; set; }
+        private bool IsInited { get; set; }
         private ChatPrefabs Prefabs { get; set; }
         private GameObject MessagePrefab { get; set; }
 
         private void Awake()
         {
             Prefabs = CBSScriptable.Get<ChatPrefabs>();
-            Profile = CBSModule.Get<CBSProfile>();
-            MessagePrefab = MessagePrefab ?? Prefabs.SimpleChatMessage;
-        }
-
-        private void OnDestroy()
-        {
-            Dispose();
+            Profile = CBSModule.Get<CBSProfileModule>();
+            MessagePrefab = DisplayMode == ChatDisplayMode.TEXT_MODE ? Prefabs.SimpleChatMessage : Prefabs.BubbleChatMessage;
+            ApplySpacing();
         }
 
         private void OnDisable()
@@ -42,13 +48,23 @@ namespace CBS.UI
 
         public void Init(IChat chat)
         {
-            // remove last chat if exist
-            Dispose();
+            if (IsInited)
+                return;
             // init new chat
             IsInited = true;
             Chat = chat;
-            Chat.AddOnNewMessageListener(OnNewMessageAdded);
-            Chat.GetMessages(OnGetMessage);
+            Chat.OnNewMessage += OnNewMessageAdded;
+            Chat.OnGetHistory += OnGetMessages;
+            Chat.SetUpdateIntervalMiliseconds(UpateIntervalMiliseconds);
+            Chat.SetMaxMessagesCount(MaxMessagesToLoad);
+            Chat.Load();
+            RemoveTag();
+        }
+
+        private void ApplySpacing()
+        {
+            var layoutComponent = Scroller.GetContentRoot().GetComponent<HorizontalOrVerticalLayoutGroup>();
+            layoutComponent.spacing = DisplayMode == ChatDisplayMode.TEXT_MODE ? TextModeSpacing : BubbleModeSpacing;
         }
 
         public void SendMessage()
@@ -60,67 +76,90 @@ namespace CBS.UI
                 return;
             // clear message
             MessageInput.text = string.Empty;
-            var message = GenerateMessage(messageBody);
-            Chat.SendMessage(message, onSent => {
-                
+
+            var messageRequest = new CBSSendTextMessageRequest
+            {
+                MessageBody = messageBody,
+                TaggedProfileID = TagDrawer.TagProfileID
+            };
+            RemoveTag();
+            Chat.SendMessage(messageRequest, onSent =>
+            {
+                if (!onSent.IsSuccess)
+                {
+                    new PopupViewer().ShowFabError(onSent.Error);
+                }
             });
         }
 
-        // internal
-        private MessageBody GenerateMessage(string message)
+        public void OpenItemUI()
         {
-            return new MessageBody {
-                ID = System.Guid.NewGuid().ToString(),
-                Body = message,
-                SenderID = Profile.PlayerID,
-                SenderName = Profile.DisplayName
-            };
+            new PopupViewer().ShowItemsPopup(item =>
+            {
+                var itemInventoryID = item.InstanceID;
+                Chat.SendItem(new CBSSendItemMessageRequest
+                {
+                    InstanceID = itemInventoryID,
+                    TaggedProfileID = TagDrawer.TagProfileID
+                });
+            });
+        }
+
+        public void OpenStickerUI()
+        {
+            new PopupViewer().ShowStickersPopup(sticker =>
+            {
+                var sticerID = sticker.ID;
+                Chat.SendSticker(new CBSSendStickerMessageRequest
+                {
+                    StickerID = sticerID,
+                    TaggedProfileID = TagDrawer.TagProfileID
+                });
+            });
+        }
+
+        public void RemoveTag()
+        {
+            TagDrawer.gameObject.SetActive(false);
+        }
+
+        public void TagProfile(ChatMember member)
+        {
+            var memberProfileID = member.ProfileID;
+            if (Profile.ProfileID == memberProfileID)
+                return;
+            TagDrawer.gameObject.SetActive(true);
+            TagDrawer.DrawTag(member);
         }
 
         // events
-        public void OnNewMessageAdded(MessageBody message)
+        public void OnNewMessageAdded(ChatMessage message)
         {
             Scroller.PushNewMessage(message);
         }
 
-        public void SetMessagePrefab(GameObject prefab)
+        public void OnGetMessages(List<ChatMessage> messages)
         {
-            MessagePrefab = prefab;
-        }
-
-        public void OnGetMessage(GetMessagesResult result)
-        {
-            if (result.IsSuccess)
+            if (Chat == null)
+                return;
+            var uiList = Scroller.Spawn(MessagePrefab, messages);
+            foreach (var ui in uiList)
             {
-                if (Chat == null)
-                    return;
-                Scroller.SetPoolCount(Chat.LoadMessagedAtStart);
-                Scroller.Spawn(MessagePrefab, result.List);
-                Scroller.SetScrollPosition(0);
+                ui.gameObject.GetComponent<ITagAction>().TagAction = TagProfile;
             }
-        }
-
-        private async void TestMessageLoop()
-        {
-            int counter = 0;
-            while(true)
-            {
-                await Task.Delay(1000);
-                var messageText = "Message " + counter.ToString();
-                var message = GenerateMessage(messageText);
-                Chat.SendMessage(message, onSent => {
-
-                });
-                counter++;
-            }
+            Scroller.SetScrollPosition(0);
         }
 
         public void Dispose()
         {
             Scroller.HideAll();
             IsInited = false;
-            Chat?.RemoveOnNewMessageListener(OnNewMessageAdded);
-            (Chat as IDisposable)?.Dispose();
+            if (Chat != null)
+            {
+                Chat.OnNewMessage -= OnNewMessageAdded;
+                Chat.OnGetHistory -= OnGetMessages;
+            }
+            Chat?.Dispose();
             Chat = null;
         }
     }

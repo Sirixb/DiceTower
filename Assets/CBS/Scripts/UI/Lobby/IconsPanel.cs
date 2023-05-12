@@ -1,6 +1,4 @@
 ﻿using CBS.Scriptable;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -11,11 +9,11 @@ namespace CBS.UI
         [SerializeField]
         private string GameScene;
 
-        public void ShowItemsShop()
+        public void ShowStore()
         {
-            var prefabs = CBSScriptable.Get<ShopPrefabs>();
-            var shopPrefab = prefabs.ItemsShop;
-            UIView.ShowWindow(shopPrefab);
+            var prefabs = CBSScriptable.Get<StorePrefabs>();
+            var storePrefab = prefabs.StoreWindows;
+            UIView.ShowWindow(storePrefab);
         }
 
         public void ShowInvertory()
@@ -49,22 +47,8 @@ namespace CBS.UI
         public void ShowClan()
         {
             var prefabs = CBSScriptable.Get<ClanPrefabs>();
-            var cbsClan = CBSModule.Get<CBSClan>();
-            cbsClan.ExistInClan(onGet => {
-                if (onGet.IsSuccess)
-                {
-                    string clanID = onGet.ClanID;
-                    bool existInClan = onGet.ExistInClan;
-                    var prefab = existInClan ? prefabs.ClanWindow : prefabs.NoClanWindow;
-                    var window = UIView.ShowWindow(prefab);
-                    if (existInClan)
-                        window.GetComponent<ClanWindow>().DisplayClan(clanID);
-                }
-                else
-                {
-                    Debug.Log(onGet.Error.Message);
-                }
-            });
+            var windowPrefab = prefabs.WindowLoader;
+            UIView.ShowWindow(windowPrefab);
         }
 
         public void ShowLeaderboards()
@@ -76,15 +60,13 @@ namespace CBS.UI
 
         public void ShowTournament()
         {
-            var prefabs = CBSScriptable.Get<TournamentPrefabs>();
-            var tournamentPrefab = prefabs.TournamentWindow;
-            UIView.ShowWindow(tournamentPrefab);
+
         }
 
         public void ShowDailyBonus()
         {
-            var prefabs = CBSScriptable.Get<DailyBonusPrefabs>();
-            var dailyBonusPrefab = prefabs.DailyBonusWindow;
+            var prefabs = CBSScriptable.Get<CalendarPrefabs>();
+            var dailyBonusPrefab = prefabs.CalendarWindow;
             UIView.ShowWindow(dailyBonusPrefab);
         }
 
@@ -111,9 +93,30 @@ namespace CBS.UI
 
         public void ShowDailyTasks()
         {
-            var prefabs = CBSScriptable.Get<DailyTasksPrefabs>();
-            var tasksWindow = prefabs.DailyTasksWindow;
+            var prefabs = CBSScriptable.Get<ProfileTasksPrefabs>();
+            var tasksWindow = prefabs.ProfileTasksWindow;
             UIView.ShowWindow(tasksWindow);
+        }
+
+        public void ShowForge()
+        {
+            var prefabs = CBSScriptable.Get<CraftPrefabs>();
+            var craftWindow = prefabs.CraftWindow;
+            UIView.ShowWindow(craftWindow);
+        }
+
+        public void ShowNotification()
+        {
+            var prefabs = CBSScriptable.Get<NotificationPrefabs>();
+            var notificationWindow = prefabs.NotificationWindow;
+            UIView.ShowWindow(notificationWindow);
+        }
+
+        public void ShowEvents()
+        {
+            var prefabs = CBSScriptable.Get<EventsPrefabs>();
+            var eventsWindow = prefabs.EventWindow;
+            UIView.ShowWindow(eventsWindow);
         }
 
         public void LoadGame()

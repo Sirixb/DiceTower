@@ -1,6 +1,5 @@
 ﻿using Ionic.Zip;
-using System.Collections;
-using System.Collections.Generic;
+using System.IO;
 using UnityEngine;
 
 namespace CBS.Editor
@@ -13,6 +12,17 @@ namespace CBS.Editor
 
         public static void ZipAzureProject()
         {
+            var buildsPath = Application.dataPath + "/" + Path.Combine(AzureProjectPath, "bin");
+            if (Directory.Exists(buildsPath))
+            {
+                Directory.Delete(buildsPath, true);
+            }
+            var objPath = Application.dataPath + "/" + Path.Combine(AzureProjectPath, "obj");
+  
+            if (Directory.Exists(objPath))
+            {
+                Directory.Delete(objPath, true);
+            }
             var fullPath = Application.dataPath + AzureProjectPath;
 
             using (ZipFile zip = new ZipFile())

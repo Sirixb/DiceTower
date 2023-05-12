@@ -1,12 +1,9 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
+using CBS.Models;
 using CBS.Scriptable;
-using PlayFab;
-using PlayFab.AdminModels;
+using CBS.Utils;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using UnityEditor;
 using UnityEngine;
 
@@ -17,6 +14,7 @@ namespace CBS.Editor.Window
         private static Action<TTask> AddCallback { get; set; }
         protected static TTask CurrentData { get; set; }
         private static ItemAction Action { get; set; }
+        private static string PoolID { get; set; }
 
         protected static List<string> Currencies { get; set; }
 
@@ -34,6 +32,7 @@ namespace CBS.Editor.Window
         private int Steps { get; set; }
         private bool LockedByLevel { get; set; }
         private int LockedLevel { get; set; }
+        private bool Tiered { get; set; }
 
         private Vector2 ScrollPos { get; set; }
 
@@ -43,11 +42,17 @@ namespace CBS.Editor.Window
 
         private TasksIcons Icons { get; set; }
 
-        public static void Show<T>(TTask current, ItemAction action, Action<TTask> addCallback) where T : EditorWindow
+        private Texture2D TierTex { get; set; }
+        private EditorData EditorData { get; set; }
+        private ObjectCustomDataDrawer<CBSTaskCustomData> CustomDataDrawer { get; set; }
+
+
+        public static void Show<T>(TTask current, string poolID, ItemAction action, Action<TTask> addCallback) where T : EditorWindow
         {
             AddCallback = addCallback;
             CurrentData = current;
             Action = action;
+            PoolID = poolID;
 
             var window = ScriptableObject.CreateInstance<T>();
             window.maxSize = new Vector2(400, 700);
@@ -63,6 +68,9 @@ namespace CBS.Editor.Window
         protected virtual void Init()
         {
             Icons = CBSScriptable.Get<TasksIcons>();
+            EditorData = CBSScriptable.Get<EditorData>();
+            TierTex = EditorUtils.MakeColorTexture(EditorData.UpgradeTitle);
+            CustomDataDrawer = new ObjectCustomDataDrawer<CBSTaskCustomData>(PlayfabUtils.DEFAULT_CUSTOM_DATA_SIZE, 380f);
 
             ID = CurrentData.ID;
             Title = CurrentData.Title;
@@ -70,7 +78,7 @@ namespace CBS.Editor.Window
             ExternalUrl = CurrentData.ExternalUrl;
             ItemTag = CurrentData.Tag;
             TaskType = CurrentData.Type;
-            IconSprite = Icons.GetSprite(ID);
+            IconSprite = CurrentData.GetSprite();
             Steps = CurrentData.Steps;
             LockedByLevel = CurrentData.IsLockedByLevel;
             LockedLevel = CurrentData.LockLevel;
@@ -91,11 +99,12 @@ namespace CBS.Editor.Window
             CurrentData.Steps = TaskType == TaskType.ONE_SHOT ? 0 : Steps;
             CurrentData.IsLockedByLevel = LockedByLevel;
             CurrentData.LockLevel = LockedLevel;
+            CurrentData.PoolID = PoolID;
         }
 
         void OnGUI()
         {
-            using (var areaScope = new GUILayout.AreaScope(new Rect(0,0, 400, 700)))
+            using (var areaScope = new GUILayout.AreaScope(new Rect(0, 0, 400, 700)))
             {
                 ScrollPos = EditorGUILayout.BeginScrollView(ScrollPos);
 
@@ -131,11 +140,13 @@ namespace CBS.Editor.Window
                     {
                         if (IconSprite == null)
                         {
-                            Icons.RemoveSprite(ID);
+                            var avatarID = PoolID + ID;
+                            Icons.RemoveSprite(avatarID);
                         }
                         else
                         {
-                            Icons.SaveSprite(ID, IconSprite);
+                            var avatarID = PoolID + ID;
+                            Icons.SaveSprite(avatarID, IconSprite);
                         }
                         CheckInputs();
                         AddCallback?.Invoke(CurrentData);
@@ -198,10 +209,18 @@ namespace CBS.Editor.Window
             ItemTag = EditorGUILayout.TextField("Tag", ItemTag);
             EditorGUILayout.HelpBox("Task tag", MessageType.Info);
 
+            // draw custom data
+            GUILayout.Space(15);
+            CustomDataDrawer.Draw(CurrentData);
         }
 
         protected virtual void DrawConfigs()
         {
+            var descriptionTitle = new GUIStyle(GUI.skin.textField);
+            var style = new GUIStyle(GUI.skin.label);
+            style.fontStyle = FontStyle.Bold;
+            style.fontSize = 12;
+            GUIStyle recipeBoxStyle = new GUIStyle("HelpBox");
             // draw type
             GUILayout.Space(15);
             TaskType = (TaskType)EditorGUILayout.EnumPopup("Task Type", TaskType);
@@ -213,6 +232,48 @@ namespace CBS.Editor.Window
                 EditorGUILayout.HelpBox("Number of steps to complete the task", MessageType.Info);
                 if (Steps <= 0)
                     Steps = 1;
+            }
+            else if (TaskType == TaskType.TIERED)
+            {
+                GUILayout.Space(10);
+
+                // draw tieres
+                var tieres = CurrentData.TierList;
+                if (tieres != null)
+                {
+                    for (int i = 0; i < tieres.Count; i++)
+                    {
+                        recipeBoxStyle.normal.background = TierTex;
+                        using (var horizontalScope = new GUILayout.VerticalScope(recipeBoxStyle))
+                        {
+                            EditorGUILayout.LabelField("Tier " + i.ToString(), style);
+                            tieres[i].StepsToComplete = EditorGUILayout.IntField("Steps", tieres[i].StepsToComplete);
+                            if (tieres[i].CurrentSteps <= 0)
+                                tieres[i].CurrentSteps = 1;
+                            tieres[i].OverrideDescription = EditorGUILayout.Toggle("Override Description?", tieres[i].OverrideDescription);
+                            if (tieres[i].OverrideDescription)
+                            {
+                                EditorGUILayout.LabelField("Description");
+                                tieres[i].Description = EditorGUILayout.TextArea(tieres[i].Description, descriptionTitle, new GUILayoutOption[] { GUILayout.Height(50) });
+                            }
+                        }
+                        GUILayout.Space(2);
+                    }
+
+                    GUILayout.Space(3);
+                    if (GUILayout.Button("Remove last"))
+                    {
+                        CurrentData.RemoveLastTier();
+                    }
+                }
+                CurrentData.TierList = tieres;
+
+                GUILayout.Space(10);
+                var nextIndex = CurrentData.GetNextTierIndex();
+                if (GUILayout.Button("Add new tier"))
+                {
+                    CurrentData.AddNewTier(new TaskTier { Index = nextIndex });
+                }
             }
 
             // draw level
@@ -226,6 +287,10 @@ namespace CBS.Editor.Window
                 EditorGUILayout.HelpBox("Level to lock task", MessageType.Info);
                 if (LockedLevel < 0)
                     LockedLevel = 0;
+                GUILayout.Space(15);
+                EditorGUILayout.LabelField("Availability filter", GUILayout.Width(100));
+                CurrentData.LevelFilter = (IntFilter)EditorGUILayout.EnumPopup(CurrentData.LevelFilter, new GUILayoutOption[] { GUILayout.Width(150) });
+                EditorGUILayout.HelpBox("Parameter for defining accessibility by level", MessageType.Info);
             }
 
         }

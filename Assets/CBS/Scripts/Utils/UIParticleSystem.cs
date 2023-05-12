@@ -1,12 +1,7 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-namespace CBS.UI
+﻿namespace CBS.UI
 {
     using UnityEngine;
     using UnityEngine.UI;
-    using System.Collections.Generic;
 
     [ExecuteInEditMode]
     [RequireComponent(typeof(CanvasRenderer))]

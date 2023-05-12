@@ -1,42 +1,40 @@
 ﻿using CBS.Core;
-using CBS.Scriptable;
+using CBS.Models;
 using CBS.Utils;
-using System.Collections;
-using System.Collections.Generic;
+using System;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace CBS.UI
 {
-    public class ClanInvationResult : MonoBehaviour, IScrollableItem<InvitationInfo>
+    public class ClanInvationResult : MonoBehaviour, IScrollableItem<ClanInvitationInfo>
     {
         [SerializeField]
         private Text Name;
         [SerializeField]
         private Text Expires;
-
         [SerializeField]
         private ClanAvatarDrawer Avatar;
 
         private string ClanID { get; set; }
+        public Action AcceptAction { get; set; }
 
-        public void Display(InvitationInfo invitation)
+        public void Display(ClanInvitationInfo invitation)
         {
             ClanID = invitation.ClanID;
+            var clanEntity = invitation.ClanEntity;
+            var avatarInfo = clanEntity.Avatar;
+            var displayName = clanEntity.DisplayName;
+            Name.text = displayName;
             Expires.text = invitation.Expires.ToLocalTime().ToString("MM/dd/yyyy H:mm");
-            Avatar.LoadFromClanProfile(ClanID);
-            Avatar.SetClickable(ClanID);
-
-            CBSModule.Get<CBSClan>().GetClanInfo(ClanID, onGetInfo => {
-                Name.text = onGetInfo.Info.GroupName;
-            });
+            Avatar.Load(ClanID, avatarInfo);
         }
 
         // button events
         public void OnAccept()
         {
-            Debug.Log(ClanID);
-            CBSModule.Get<CBSClan>().AcceptClanInvitatiion(ClanID, onAccept => {
+            CBSModule.Get<CBSClanModule>().AcceptInvite(ClanID, onAccept =>
+            {
                 if (onAccept.IsSuccess)
                 {
                     gameObject.SetActive(false);
@@ -52,7 +50,7 @@ namespace CBS.UI
                     new PopupViewer().ShowSimplePopup(new PopupRequest
                     {
                         Title = ClanTXTHandler.ErrorTitle,
-                        Body = onAccept.Error.Stack
+                        Body = onAccept.Error.Message
                     });
                 }
             });
@@ -60,10 +58,15 @@ namespace CBS.UI
 
         public void OnDecline()
         {
-            CBSModule.Get<CBSClan>().DeclineClanInvite(ClanID, onDecline => { 
+            CBSModule.Get<CBSClanModule>().DeclineInvite(ClanID, onDecline =>
+            {
                 if (onDecline.IsSuccess)
                 {
                     gameObject.SetActive(false);
+                }
+                else
+                {
+                    new PopupViewer().ShowFabError(onDecline.Error);
                 }
             });
         }
@@ -71,15 +74,7 @@ namespace CBS.UI
         // events
         private void OnJoinClan()
         {
-            var lobbyPrefabs = CBSScriptable.Get<ClanPrefabs>();
-
-            var noClanPrefab = lobbyPrefabs.NoClanWindow;
-            var clanPrefab = lobbyPrefabs.ClanWindow;
-
-            var clanWindow = UIView.ShowWindow(clanPrefab);
-            clanWindow.GetComponent<ClanWindow>().DisplayClan(ClanID);
-
-            UIView.HideWindow(noClanPrefab);
+            AcceptAction?.Invoke();
         }
     }
 }

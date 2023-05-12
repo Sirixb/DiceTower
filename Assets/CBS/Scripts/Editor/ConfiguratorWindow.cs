@@ -1,5 +1,4 @@
-﻿using PlayFab;
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,6 +11,12 @@ namespace CBS.Editor
     {
         private Rect SideMenuRect = new Rect(2, 15, 160, 700);
         public static Rect ContentRect = new Rect(180, 15, 1085, 700);
+
+        public static ConfiguratorWindow Active { get; private set; }
+
+        public List<string> TempStringList;
+        public List<int> TempIntList;
+        public List<float> TempFloatList;
 
         private GUILayoutOption[] SideButtonOptions
         {
@@ -37,6 +42,7 @@ namespace CBS.Editor
 
         private void Awake()
         {
+            Active = this;
             // load default configurator
             OnMenuSelected(MenuTitles.Auth);
         }
@@ -50,7 +56,7 @@ namespace CBS.Editor
             DrawMenuToolBar();
             // draw content
             CurrentConfigurator?.Draw(ContentRect);
-            
+
         }
 
         private void DrawMenuToolBar()
@@ -74,6 +80,9 @@ namespace CBS.Editor
                 for (int i = 0; i < SideMenuItems.Count; i++)
                 {
                     var title = SideMenuItems[i];
+
+                    if (title == MenuTitles.Tournaments || title == MenuTitles.Story)
+                        continue;
 
                     if (title == MenuTitles.Azure)
                     {
@@ -127,17 +136,14 @@ namespace CBS.Editor
                 case MenuTitles.Tournaments:
                     CurrentConfigurator = new LeagueConfigurator();
                     break;
-                case MenuTitles.DailyBonus:
-                    CurrentConfigurator = new DailyBonusConfigurator();
+                case MenuTitles.Calendar:
+                    CurrentConfigurator = new CalendarConfigurator();
                     break;
                 case MenuTitles.Roulette:
                     CurrentConfigurator = new RouletteConfigurator();
                     break;
                 case MenuTitles.PlayFab:
                     CurrentConfigurator = new PlayfabConfigurator();
-                    break;
-                case MenuTitles.Examples:
-                    CurrentConfigurator = new ExampleConfigurator();
                     break;
                 case MenuTitles.Matchmaking:
                     CurrentConfigurator = new MatchmakingConfigurator();
@@ -146,7 +152,7 @@ namespace CBS.Editor
                     CurrentConfigurator = new AchievementsConfigurator();
                     break;
                 case MenuTitles.DailyTasks:
-                    CurrentConfigurator = new DailyTasksConfigurator();
+                    CurrentConfigurator = new ProfileTasksConfigurator();
                     break;
                 case MenuTitles.Leaderboards:
                     CurrentConfigurator = new LeaderboardsConfigurator();
@@ -154,8 +160,25 @@ namespace CBS.Editor
                 case MenuTitles.BattlePass:
                     CurrentConfigurator = new BattlePassConfigurator();
                     break;
+                case MenuTitles.IAP:
+                    CurrentConfigurator = new IAPConfigurator();
+                    break;
+                case MenuTitles.Friends:
+                    CurrentConfigurator = new FriendsConfigurator();
+                    break;
+                case MenuTitles.TitleData:
+                    CurrentConfigurator = new TitleDataConfigurator();
+                    break;
+                case MenuTitles.Events:
+                    CurrentConfigurator = new EventsConfigurator();
+                    break;
+                case MenuTitles.Store:
+                    CurrentConfigurator = new StoreConfigurator();
+                    break;
+                case MenuTitles.Notification:
+                    CurrentConfigurator = new NotificationConfigurator();
+                    break;
                 default:
-                    Debug.Log("NOTHING");
                     CurrentConfigurator = null;
                     break;
             }
@@ -168,6 +191,30 @@ namespace CBS.Editor
             // This will only get called 10 times per second.
             Repaint();
         }
+
+        public dynamic GetTempList(object target, out IList targetlist)
+        {
+            if (target is List<string>)
+            {
+                TempStringList = target as List<string>;
+                targetlist = TempStringList;
+                return TempStringList;
+            }
+            if (target is List<int>)
+            {
+                TempIntList = target as List<int>;
+                targetlist = TempIntList;
+                return TempIntList;
+            }
+            if (target is List<float>)
+            {
+                TempFloatList = target as List<float>;
+                targetlist = TempFloatList;
+                return TempFloatList;
+            }
+            targetlist = null;
+            return null;
+        }
     }
 
     public enum MenuTitles
@@ -176,18 +223,24 @@ namespace CBS.Editor
         Profile,
         Currency,
         Items,
+        Store,
+        TitleData,
+        Friends,
         Chat,
         Clans,
         Tournaments,
-        DailyBonus,
+        Calendar,
         Roulette,
         Matchmaking,
         Achievements,
         DailyTasks,
         Leaderboards,
         BattlePass,
+        Story,
+        Notification,
+        Events,
         Azure,
         PlayFab,
-        Examples
+        IAP
     }
 }

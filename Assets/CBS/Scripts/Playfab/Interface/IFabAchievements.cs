@@ -1,20 +1,20 @@
-﻿using PlayFab;
-using PlayFab.ClientModels;
+﻿using CBS.Models;
+using PlayFab;
+using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Playfab
 {
     public interface IFabAchievements
     {
-        void GetAchievementsTable(string profileID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void GetProfileAchievements(string profileID, TasksState state, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void ModifyAchievementPoint(string profileID, string achievementID, int points, ModifyMethod method, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void ModifyAchievementPoint(string profileID, string achievementID, int points, ModifyMethod method, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void PickupReward(string profileID, string achievementID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void PickupReward(string profileID, string achievementID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void ResetAchievement(string profileID, string achievementID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void ResetAchievement(string profileID, string achievementID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
+
+        void GetAchievementsBadge(string profileID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
     }
 }
