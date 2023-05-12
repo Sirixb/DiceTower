@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -82,14 +83,14 @@ namespace DiceTowerNew
             SafeInvoke(ServerFunctions.SendTowerInfo, onResult);
         }
 
-        private void SafeInvoke<T1, T2>(Func<T1, T2> serverFunc, Action<T2> onResult, T1 msg) where T1: C2S_MessageBase where T2 : S2C_ResponseBase
+        private async void SafeInvoke<T1, T2>(Func<T1, Task<T2>> serverFunc, Action<T2> onResult, T1 msg) where T1: C2S_MessageBase where T2 : S2C_ResponseBase
         {
-            Invoke(serverFunc(msg), onResult);
+            Invoke(await serverFunc(msg), onResult);
         }
 
-        private void SafeInvoke<T2>(Func<T2> serverFunc, Action<T2> onResult)where T2 : S2C_ResponseBase
+        private async void SafeInvoke<T2>(Func<Task<T2>> serverFunc, Action<T2> onResult)where T2 : S2C_ResponseBase
         {
-            Invoke(serverFunc(), onResult);
+            Invoke(await serverFunc(), onResult);
         }
 
         private void Invoke<T2>(T2 result, Action<T2> onResult) where T2 : S2C_ResponseBase

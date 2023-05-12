@@ -309,13 +309,6 @@ namespace DiceTowerNew
         public int Life { get; set; }
         public int Intuition { get; set; }
         public PlayerEquipment Equipment { get; set; }
-        public List<EquipmentType> EquipmentList { get; set; }
-
-        public PlayerData()
-        {
-            EquipmentList = new List<EquipmentType>();
-        }
-
         public object Clone()
         {
             return MemberwiseClone();
@@ -490,7 +483,15 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class TowerFloorData
+    public class TowerInfo
+    {
+        public int CurrentFloor { get; set; }
+        public int TowerID { get; set; }
+        public TowerFloorInfo[] Floors { get; set; }
+    }
+
+    [Serializable]
+    public class TowerFloorInfo
     {
         public RoomType[] RoomTypes { get; set; }
     }

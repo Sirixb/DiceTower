@@ -21,7 +21,7 @@ namespace DiceTowerNew
         /// </summary>
         /// <param name="towerData">Data of towers.</param>
         /// <param name="index">Index of the scroll snap.</param>
-        public void SetLevels(TowerFloorData[] towerData, int index)
+        public void SetLevels(TowerFloorInfo[] towerData, int index)
         {
             //for (int j = 0; j < towerData.Length|| j < _towerHomeUI.Count; j++)
             //{

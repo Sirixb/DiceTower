@@ -2,16 +2,19 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace DiceTowerNew
 {
     public class LocalDB : IDBHandler
     {
-        private FloorInfo _currentFloorInfo;
-        private TowerFloorData[] _towerData;
         private PlayerRunData _playerRunData;
+        private TowerInfo _towerData;
         private PlayerData _playerData;
-        private (IRoomBaseData, RoomType)[][] _currentRoomsData;
+
+        private FloorInfo _currentFloorInfo;
+
+        private IRoomBaseData[][] _currentRoomsData;
         private Dictionary<EquipmentType, List<Equipment>> _equipmentDatabase;
 
 
@@ -19,6 +22,26 @@ namespace DiceTowerNew
         {
             InitEquipmentDatabase();
 
+            var equipment = new PlayerEquipment();
+            // Testing, this should have the playerData equipment
+            equipment.SetEquipment(BodyPart.Feets, EquipmentType.PoisonusHelmet, 0);
+            equipment.SetEquipment(BodyPart.Hands, EquipmentType.Default, 0);
+            equipment.SetEquipment(BodyPart.Head, EquipmentType.Default, 0);
+            equipment.SetEquipment(BodyPart.Hips, EquipmentType.Default, 0);
+            equipment.SetEquipment(BodyPart.Legs, EquipmentType.Default, 0);
+            equipment.SetEquipment(BodyPart.Shoulders, EquipmentType.Default, 0);
+
+
+            _playerData = new PlayerData() 
+            { 
+                Coins = 12, Life = 10, 
+                Equipment = equipment,
+                Hero = new HeroData(),
+                Intuition = 0
+            };
+
+
+            _playerRunData = new PlayerRunData() { TotalCoins = _playerData.Coins, Life = _playerData.Coins, Equipment = equipment };
 
         }
 
@@ -68,41 +91,56 @@ namespace DiceTowerNew
         }
 
         // This will act like playfab
-        public PlayerData GetPlayerData()
+        public async Task<PlayerData> GetPlayerData()
         {
-            throw new NotImplementedException();
+            return _playerData;
         }
 
-        // Rewards, equipment screen
-        public PlayerRunData GetPlayerRunData()
+        public async Task<PlayerRunData> GetPlayerRunData()
         {
-            throw new NotImplementedException();
+            return _playerRunData;
         }
 
-        public IRoomBaseData[] GetCurrentRooms()
-        {
-            return null;
-        }
-
-        public FloorInfo GetCurrentFloorInfo()
+        public async Task<FloorInfo> GetCurrentFloorInfo()
         {
             return _currentFloorInfo;
         }
-
-        public void WriteFloorInfo(int floor, int roomIndex)
+        
+        public async Task WriteFloorInfo(int floor, int roomIndex)
         {
             _currentFloorInfo.FloorIndex = floor;
             _currentFloorInfo.RoomIndex = roomIndex;
         }
 
-        public void WritePlayerData(PlayerData data)
+        public async Task WritePlayerData(PlayerData data)
         {
-            throw new NotImplementedException();
+            _playerData = data;
         }
 
-        public void WritePlayerRunData(PlayerRunData runData)
+        public async Task WritePlayerRunData(PlayerRunData runData)
         {
-            throw new NotImplementedException();
+            _playerRunData = runData;
+        }
+
+        public async Task<TowerInfo> GetCurrentTowerInfo()
+        {
+            return _towerData;
+        }
+
+        public async Task WriteCurrentTowerInfo(TowerInfo data)
+        {
+            _towerData = data;
+        }
+
+        public async Task<IRoomBaseData[][]> GetCurrentRooms()
+        {
+            return _currentRoomsData;
+        }
+
+
+        public async Task WriteRoomsData(IRoomBaseData[][] rooms)
+        {
+            _currentRoomsData = rooms;
         }
     }
 }

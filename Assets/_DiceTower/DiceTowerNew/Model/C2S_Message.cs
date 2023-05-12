@@ -26,8 +26,7 @@ namespace DiceTowerNew
     [Serializable]
     public class C2S_ReqGeneratedRoom : C2S_MessageBase
     {
-        public int FloorIndex { get; set; }
-        public int IndexIndex { get; set; }
+        public FloorInfo FloorInfo { get; set; }
     }
 
 

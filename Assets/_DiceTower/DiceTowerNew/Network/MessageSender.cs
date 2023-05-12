@@ -82,8 +82,7 @@ namespace DiceTowerNew
         {
             var msg = new C2S_ReqGeneratedRoom()
             {
-                FloorIndex = floorIndex,
-                IndexIndex = roomIndex,
+                FloorInfo = new FloorInfo { FloorIndex = floorIndex, RoomIndex = roomIndex }
             };
 
             _server.ReqGeneratedRoom(msg, onResult);
