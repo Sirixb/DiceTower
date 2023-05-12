@@ -152,6 +152,8 @@ namespace DiceTowerNew
             _currentRoomsData = null;
 
             _towerData = null;
+            
+            _currentFloorInfo = default;
 
             _playerRunData = new PlayerRunData()
             {

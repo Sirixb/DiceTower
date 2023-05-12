@@ -136,8 +136,6 @@ namespace DiceTowerNew
 
         public async Task<S2C_RunSummary> SendEndRun()
         {
-            await _db.WriteFloorInfo(0, 0);
-
             var runData = await _db.GetPlayerRunData();
 
             var runResult = new RunResult()
