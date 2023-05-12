@@ -55,10 +55,10 @@ namespace DiceTowerNew
 
             if (_currentRoom != null)
             {
-                NetSender.ReqPlayerRunData((msg) =>
+                NetSender.ReqPlayerRunData(msg =>
                 {
                     _towerMapController.HideMap();
-                    _currentRoom.OnInitialized((msg as S2C_PlayerRunData).RunData, response.Room, PoolManager, _canvasRoom, OnRoomActivityFinished);
+                    _currentRoom.OnInitialized(msg.RunData, response.Room, PoolManager, _canvasRoom, OnRoomActivityFinished);
                 });
             }
             else

@@ -9,6 +9,11 @@ namespace DiceTowerNew {
         /// <param name="s2c_ReqCurrency">Callback invoked when the request made process the data</param>
         public void GetPlayerCurrency(Action<S2C_ReqCurrency> s2c_ReqCurrency) => RemotePlayerDataHelper.GetPlayerCurrencyData(s2c_ReqCurrency);
 
+        public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
         public void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult)
         {
             throw new NotImplementedException();

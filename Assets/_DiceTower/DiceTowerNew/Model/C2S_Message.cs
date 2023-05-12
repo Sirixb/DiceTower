@@ -30,11 +30,6 @@ namespace DiceTowerNew
         public int IndexIndex { get; set; }
     }
 
-    [Serializable]
-    public class C2S_ReqCombatRoomActivityInfo : C2S_MessageBase
-    {
-    }
-
 
     [Serializable]
     public class C2S_ReqPlayerData : C2S_MessageBase

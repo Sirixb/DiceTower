@@ -42,7 +42,7 @@ namespace DiceTowerNew
 
                 for (int i = 0; i < allEquipment.Length; i++)
                 {
-                    var icon = GetIcon(allEquipment[i].EquipmentType);
+                    //--var icon = GetIcon(allEquipment[i].EquipmentType);
 
                     //allEquipment
                 }

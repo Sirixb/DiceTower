@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -12,51 +13,93 @@ namespace DiceTowerNew
         /// </summary>
         /// <param name="s2c_ReqCurrency"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public void GetPlayerCurrency(Action<S2C_ReqCurrency> s2c_ReqCurrency) 
+        public void GetPlayerCurrency(Action<S2C_ReqCurrency> s2c_ReqCurrency)
         {
             throw new NotImplementedException();
         }
 
         public void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult)
         {
-            onResult(ServerFunctions.SendComparePair(msg));
+            //onResult(ServerFunctions.SendComparePair(msg));
+
+            SafeInvoke(ServerFunctions.SendComparePair, onResult, msg);
         }
 
         public void ReqDiceRoll(C2S_ReqDiceRoll msg, Action<S2C_ReqDiceRoll> onResult)
         {
-            onResult(ServerFunctions.SendRollDices(msg));
+            //onResult(ServerFunctions.SendRollDices(msg));
+
+            SafeInvoke(ServerFunctions.SendRollDices, onResult, msg);
         }
 
         public void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult)
         {
-            onResult(ServerFunctions.SendGeneratedRoom(msg));
+            //onResult(ServerFunctions.SendGeneratedRoom(msg));
+
+            SafeInvoke(ServerFunctions.SendGeneratedRoom, onResult, msg);
         }
 
         public void ReqPlayerRunData(Action<S2C_PlayerRunData> onResult)
         {
-            onResult(ServerFunctions.SendPlayerRunData());
+            //onResult(ServerFunctions.SendPlayerRunData());
+
+            SafeInvoke(ServerFunctions.SendPlayerRunData, onResult);
+
         }
 
         public void ReqRunLost(Action<S2C_ResponseBase> onResult)
         {
-            onResult(ServerFunctions.SendRunLost());
-
+            //onResult(ServerFunctions.SendRunLost());
+            SafeInvoke(ServerFunctions.SendRunLost, onResult);
         }
 
         public void ReqTower(C2S_ReqTower msg, Action<S2C_ReqTower> onResult)
         {
-            onResult(ServerFunctions.SendTower(msg));
+            //onResult(ServerFunctions.SendTower(msg));
+
+            SafeInvoke(ServerFunctions.SendTower, onResult, msg);
+
         }
 
         public void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult)
         {
-            onResult(ServerFunctions.SendTowerNextFloor());
+            //onResult(ServerFunctions.SendTowerNextFloor());
+
+            SafeInvoke(ServerFunctions.SendTowerNextFloor, onResult);
         }
 
         public void ReqTowersInfo(Action<S2C_ResponseBase> onResult)
         {
-            onResult(ServerFunctions.SendTowerInfo());
+            //onResult(ServerFunctions.SendTowerInfo());
 
+            SafeInvoke(ServerFunctions.SendTowerInfo, onResult);
+        }
+
+        private void SafeInvoke<T1, T2>(Func<T1, T2> serverFunc, Action<T2> onResult, T1 msg) where T1: C2S_MessageBase where T2 : S2C_ResponseBase
+        {
+            Invoke(serverFunc(msg), onResult);
+        }
+
+        private void SafeInvoke<T2>(Func<T2> serverFunc, Action<T2> onResult)where T2 : S2C_ResponseBase
+        {
+            Invoke(serverFunc(), onResult);
+        }
+
+        private void Invoke<T2>(T2 result, Action<T2> onResult) where T2 : S2C_ResponseBase
+        {
+            if (result.Success == ErrorCode.Success)
+            {
+                onResult(result);
+            }
+            else
+            {
+                Debug.LogError($"Result Error: '{result.GetType().Name}' ({result.ErrorMessage})");
+            }
+        }
+
+        public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendCombatRoomResult, onResult);
         }
     }
 }

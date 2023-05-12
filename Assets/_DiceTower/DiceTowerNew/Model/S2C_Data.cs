@@ -23,7 +23,7 @@ namespace DiceTowerNew
     public class S2C_ReqDiceRoll : S2C_ResponseBase
     {
         public List<Die> Dice { get; private set; }
-
+        public SetType Set { get; set; }
         public S2C_ReqDiceRoll()
         {
             Dice = new List<Die>();
@@ -107,7 +107,7 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class S2C_ReqRoomResultInfo : S2C_ResponseBase
+    public class S2C_ReqRoomResult : S2C_ResponseBase
     {
         public ActivityResult ResultInfo { get; set; }
     }

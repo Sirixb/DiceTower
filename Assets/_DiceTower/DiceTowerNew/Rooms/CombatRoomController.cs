@@ -1,9 +1,6 @@
-﻿using DiceTower;
-using DiceTower.Shared;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Net.WebSockets;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -44,12 +41,10 @@ namespace DiceTowerNew
             RoomUI.DiceUI.OnRollDice = OnRollDice;
             RoomUI.DiceUI.InteractableRollDiceButton(false);
 
-
             RoomUI.BetUIControl.UnBindOnAcceptAction(OnBetAccept);
             RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
 
             RoomUI.BetUIControl.Show(RoomUI, "Double your bet?", "Enemies will get stronger", false, Consts.WaitToShowBetDoubleScreen);
-
         }
 
 
@@ -64,8 +59,8 @@ namespace DiceTowerNew
                     _enemiesInRoom[i].OnBetIncreased();
                 }
             }
-            RoomUI.DiceUI.InteractableRollDiceButton(true);
 
+            RoomUI.DiceUI.InteractableRollDiceButton(true);
         }
 
         private void InstanceEnemies(CombatRoomData roomData)
@@ -130,22 +125,6 @@ namespace DiceTowerNew
 
         private void CheckPairsComparison()
         {
-            //if (_currentComparison.IsValid)
-            //{
-            //    // When a comparison is finished move the stack.
-            //    Debug.Log("P: " + _currentComparison.PlayerValue + " vs, E:" + _currentComparison.EnemyValue);
-            //   // _pairing.Push(_currentComparison);
-
-            //    // Block Enemy Button
-            //    _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(false);
-            //    RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
-
-            //    _netSender.ReqComparePairs(S2C_ReqPairComparisonReceive, _currentComparison);
-
-            //    _currentComparison = new PairCompare();
-            //}
-
-
             if (_currentComparison.IsValid)
             {
                 // When a comparison is finished move the stack.
@@ -182,103 +161,37 @@ namespace DiceTowerNew
             }
         }
 
-        //private void S2C_ReqPairComparisonReceive(S2C_ResponseBase msg)
-        //{
-        //    var res = msg as S2C_ReqPairsComparison;
-
-        //    if (res.Success == ErrorCode.Success)
-        //    {
-        //        for (int i = 0; i < res.Results.Length; i++)
-        //        {
-        //            var comparisonResult = res.Results[i];
-
-        //            var diff = comparisonResult.Difference;
-
-        //            var enemy = _enemiesInRoom[comparisonResult.EnemyIndex];
-
-        //            if (comparisonResult.IsWin)
-        //            {
-        //                enemy.gameObject.SetActive(false);
-        //                enemy.Data.IsAlive = false;
-
-        //                Debug.Log("Win: " + diff);
-        //            }
-        //            else
-        //            {
-        //                //--enemy.InteractionEnabled(true);
-
-        //                _playerRunData.Life = Mathf.Clamp(_playerRunData.Life - diff, 0, Consts.MaxPlayerLife);
-
-        //                UpdateStats();
-
-        //                Debug.Log("Loss: " + diff);
-        //            }
-        //        }
-
-        //        CheckRoomActivityStatus();
-        //    }
-        //    else
-        //    {
-        //        Debug.LogError("Pair comparison error");
-        //    }
-        //}
-
-        private void S2C_ReqPairsComparisonReceive(S2C_ResponseBase msg)
+        private void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res)
         {
-            var res = msg as S2C_ReqPairsComparison;
-
-            if (res.Success == ErrorCode.Success)
+            for (int i = 0; i < res.Results.Length; i++)
             {
+                var comparisonResult = res.Results[i];
 
-                var runData = default(PlayerRunData);
-                var enemiesBeaten = 0;
-                var lifeLost = 0;
+                var diff = comparisonResult.Difference;
 
-                for (int i = 0; i < res.Results.Length; i++)
+                var enemy = _enemiesInRoom[comparisonResult.EnemyIndex];
+
+                if (comparisonResult.IsWin)
                 {
-                    var comparisonResult = res.Results[i];
+                    enemy.gameObject.SetActive(false);
+                    enemy.Data.IsAlive = false;
 
-                    var diff = comparisonResult.Difference;
-
-                    var enemy = _enemiesInRoom[comparisonResult.EnemyIndex];
-
-                    if (comparisonResult.IsWin)
-                    {
-                        enemy.gameObject.SetActive(false);
-                        enemy.Data.IsAlive = false;
-
-                        enemiesBeaten++;
-
-
-                        Debug.Log("Win: " + diff);
-                    }
-                    else
-                    {
-                        enemy.InteractionEnabled(true);
-
-                        lifeLost += diff;
-
-
-                        Debug.Log("Loss: " + diff);
-                    }
+                    Debug.Log("Win: " + diff);
                 }
-
-                _netSender.ReqIncreaseRunEnemyBeaten(enemiesBeaten, (msg) =>
+                else
                 {
-                    _netSender.ReqDecreasePlayerHealth(lifeLost, (msg) =>
-                    {
-                        var runData = (msg as S2C_PlayerRunData).RunData;
+                    enemy.InteractionEnabled(true);
 
-                        UpdateStats(runData.Life, runData.TotalCoins);
-
-                        CheckRoomActivityStatus(runData);
-                    });
-                });
+                    Debug.Log("Loss: " + diff);
+                }
             }
-            else
+
+            _netSender.ReqPlayerRunData(msg =>
             {
-                Debug.LogError("Pair comparison error");
-            }
+                UpdateStats(msg.RunData.Life, msg.RunData.TotalCoins);
+
+                CheckRoomActivityStatus(msg.RunData);
+            });
         }
 
         private void CheckRoomActivityStatus(PlayerRunData runData)
@@ -292,11 +205,9 @@ namespace DiceTowerNew
                 {
                     RoomUI.DiceUI.Restart(false);
 
-                    _netSender.ReqCombatRoomActivityInfo((msg) =>
+                    _netSender.ReqCombatRoomActivityResult(msg =>
                     {
-                        var res = msg as S2C_ReqRoomResultInfo;
-
-                        OnRoomActivityFinished.Invoke(res.ResultInfo);
+                        OnRoomActivityFinished.Invoke(msg.ResultInfo);
                     });
 
                     Debug.Log("Room is clear, player wins!");
@@ -315,11 +226,9 @@ namespace DiceTowerNew
                 SetEnemiesInteraction(false);
                 RoomUI.DiceUI.Restart(false);
 
-                _netSender.ReqCombatRoomActivityInfo((msg) =>
+                _netSender.ReqCombatRoomActivityResult(msg =>
                 {
-                    var res = msg as S2C_ReqRoomResultInfo;
-
-                    OnRoomActivityFinished.Invoke(res.ResultInfo);
+                    OnRoomActivityFinished.Invoke(msg.ResultInfo);
                 });
             }
         }

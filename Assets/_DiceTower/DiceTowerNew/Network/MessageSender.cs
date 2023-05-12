@@ -16,7 +16,7 @@ namespace DiceTowerNew
         void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult);
         void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult);
         void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult);
-
+        void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
 
 
 
@@ -110,14 +110,9 @@ namespace DiceTowerNew
             throw new Exception("TODO");
         }
 
-        public void ReqIncreaseRunEnemyBeaten(int enemiesBeaten, Action<S2C_ResponseBase> onResult)
+        public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> callback)
         {
-            throw new Exception("TODO");
-        }
-
-        public void ReqCombatRoomActivityInfo(Action<S2C_ResponseBase> callback)
-        {
-            var req = new C2S_ReqCombatRoomActivityInfo();
+            _server.ReqCombatRoomActivityResult(callback);
         }
 
 

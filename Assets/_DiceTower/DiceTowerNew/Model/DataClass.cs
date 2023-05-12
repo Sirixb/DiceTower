@@ -73,6 +73,12 @@ namespace DiceTowerNew
         public int CoinsObtained { get; set; }
         public int EnemiesBeaten { get; set; }
         public int PlayerMaxLife { get; set; } = -1;
+        public List<RewardInfo> Rewards { get; set; }
+
+        public CombatRoomResult()
+        {
+            Rewards = new List<RewardInfo>();
+        }
     }
 
     public class BossRoomResult : CombatRoomResult
@@ -109,17 +115,10 @@ namespace DiceTowerNew
         public RewardType Type { get; set; }
     }
 
-
-    public class EquipmentReward : Reward
-    {
-        public Equipment Equipment { get; set; }
-    }
-
     [Serializable]
     public struct Die
     {
         public int DieValue { get; set; }
-        public Status Status { get; set; }
         public bool IsCritic { get; set; }
     }
 
@@ -341,12 +340,27 @@ namespace DiceTowerNew
         {
             RewardsObtained = new List<RewardInfo>();
             Resources = new List<PlayerResources>();
+            Equipment = new PlayerEquipment();
         }
 
         public object Clone()
         {
             return MemberwiseClone();
         }
+    }
+
+    public enum SetType
+    {
+        None,
+        OnePair,
+        TwoPairs,
+        ThreeOfAKind,
+        FourOfAKind,
+        FullHouse,
+        SmallStraight,
+        LargeStraight,
+        Yahtzee,
+        Chance
     }
 
     // this enum should be splited between body parts instead.
@@ -419,14 +433,14 @@ namespace DiceTowerNew
     [Serializable]
     public class PlayerEquipment : ICloneable
     {
-        private Dictionary<BodyPart, Equipment> _bodyEquipment;
+        private Dictionary<BodyPart, EquipmentType> _bodyEquipment;
 
         public PlayerEquipment()
         {
-            _bodyEquipment = new Dictionary<BodyPart, Equipment>();
+            _bodyEquipment = new Dictionary<BodyPart, EquipmentType>();
         }
 
-        public void SetEquipment(BodyPart bodyPart, Equipment equipment)
+        public void SetEquipment(BodyPart bodyPart, EquipmentType equipment, int level = 0)
         {
             if (!_bodyEquipment.ContainsKey(bodyPart))
             {
@@ -438,17 +452,17 @@ namespace DiceTowerNew
             }
         }
 
-        public Equipment GetEquipment(BodyPart bodyPart)
+        public EquipmentType GetEquipment(BodyPart bodyPart)
         {
             return _bodyEquipment[bodyPart];
         }
 
-        public Equipment GetEquipment(int index)
+        public EquipmentType GetEquipment(int index)
         {
             return _bodyEquipment.Values.ElementAt(index);
         }
 
-        public Equipment[] GetAllEquipment()
+        public EquipmentType[] GetAllEquipment()
         {
             return _bodyEquipment.Values.ToArray();
         }

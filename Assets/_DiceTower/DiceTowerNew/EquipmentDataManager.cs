@@ -20,27 +20,27 @@ namespace DiceTowerNew
                 Status = Status.None,
                 Dices =
                 {
-                    new Die() { DieValue = 1, IsCritic = false, Status = Status.None },
-                    new Die() { DieValue = 2, IsCritic = false, Status = Status.None },
-                    new Die() { DieValue = 3, IsCritic = false, Status = Status.None },
-                    new Die() { DieValue = 4, IsCritic = false, Status = Status.None },
-                    new Die() { DieValue = 5, IsCritic = false, Status = Status.None },
-                    new Die() { DieValue = 6, IsCritic = false, Status = Status.None },
+                    new Die() { DieValue = 1, IsCritic = false  },
+                    new Die() { DieValue = 2, IsCritic = false  },
+                    new Die() { DieValue = 3, IsCritic = false  },
+                    new Die() { DieValue = 4, IsCritic = false  },
+                    new Die() { DieValue = 5, IsCritic = false  },
+                    new Die() { DieValue = 6, IsCritic = false  },
                 },
             };
 
             var poisonusHelmet = new Equipment()
             {
-                EquipmentType = EquipmentType.Default,
+                EquipmentType = EquipmentType.PoisonusHelmet,
                 Status = Status.None,
                 Dices =
                 {
-                    new Die() { DieValue = -1, IsCritic = false, Status = Status.None },
-                    new Die() { DieValue = 2,  IsCritic = false, Status = Status.None },
-                    new Die() { DieValue = 0,  IsCritic = false, Status = Status.None },
-                    new Die() { DieValue = 4,  IsCritic = false, Status = Status.None },
-                    new Die() { DieValue = -5, IsCritic = false, Status = Status.None },
-                    new Die() { DieValue = 8,  IsCritic = false, Status = Status.None },
+                    new Die() { DieValue = -1, IsCritic = false },
+                    new Die() { DieValue = 2,  IsCritic = false },
+                    new Die() { DieValue = 0,  IsCritic = false },
+                    new Die() { DieValue = 4,  IsCritic = false },
+                    new Die() { DieValue = -5, IsCritic = false },
+                    new Die() { DieValue = 8,  IsCritic = false },
                 },
             };
 
