@@ -21,14 +21,11 @@ namespace DiceTowerNew
         private RoomsControllersContainer _roomsContainer;
 
 
-        private void Awake()
-        {
-            _towerMapController.OnLoadRoom = OnLoadRoom;
-        }
-
         public override void OnInit()
         {
             _roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera);
+
+            _towerMapController.OnLoadRoom = OnLoadRoom;
 
             NetSender.ReqTower(0, S2C_ReqTower);
 
@@ -47,10 +44,7 @@ namespace DiceTowerNew
 
         private void S2C_ReqGeneratedRoom(S2C_ReqGeneratedRoom response)
         {
-           // if(response.Room != null)
-            {
-                _currentRoom = _roomsContainer.GetRoom(response.Room.GetType());
-            }
+            _currentRoom = _roomsContainer.GetRoom(response.Room.GetType());
 
             if (_currentRoom != null)
             {
@@ -77,7 +71,6 @@ namespace DiceTowerNew
                 NetSender.ReqEndRun((msg) =>
                 {
                     ShowRunSummaryUI(msg.Result);
-                    //--_towerMapController.ShowMap();
                 });
             }
         }
@@ -101,7 +94,6 @@ namespace DiceTowerNew
                         }
                         else
                         {
-                            // Do something if the tower is completed
                             Debug.Log("Tower completed");
 
                             NetSender.ReqEndRun((msg) =>
@@ -116,8 +108,6 @@ namespace DiceTowerNew
                     }
 
                 });
-                // Bet system.
-                // TODO: Give player the coins he won
             }
             //else
             //{
@@ -147,10 +137,7 @@ namespace DiceTowerNew
 
         public void Update()
         {
-            if (_currentRoom != null)
-            {
-                _currentRoom.Update();
-            }
+            _currentRoom?.Update();
         }
     }
 }
