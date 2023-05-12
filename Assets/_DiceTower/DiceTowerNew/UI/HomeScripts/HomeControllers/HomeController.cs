@@ -8,12 +8,6 @@ namespace DiceTowerNew
     {
         [SerializeField] private MainUI mainUI;
 
-        private IRequestHandler _requestHandler;
-        //private DataBaseManager _dataBase;
-        private ScreenManager _screenManager;
-        //private UserManager _userManager;
-        private ClientMsgSender _netSender;
-
         private void Start()
         {
             //_requestHandler = ServiceLocator.Instance.GetService<IRequestHandler>();
@@ -23,10 +17,8 @@ namespace DiceTowerNew
             StartCoroutine(InitializeAsync());
         }
 
-        public override void OnInit(ClientMsgSender clientSender, ScreenManager screen)
+        public override void OnInit()
         {
-            _netSender = clientSender;
-            _screenManager = screen;
         }
 
         /// <summary>
@@ -102,7 +94,7 @@ namespace DiceTowerNew
         /// </summary>
         private void GoToGameplay()
         {
-            _screenManager.GoTo(ScreenCategory.Gameplay);
+            ScreenManager.GoTo(ScreenCategory.Gameplay);
 
            // SceneManager.LoadScene("Gameplay2");
         }

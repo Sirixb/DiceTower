@@ -8,34 +8,39 @@ namespace DiceTowerNew
 {
     public class Master : MonoBehaviour
     {
-        [SerializeField] private GameplayManager _gameplayManager;
+        [SerializeField] private List<GameSystemBase> _gameSystems;
         [SerializeField] private bool _isUsingRemoteRequests;
-        [SerializeField] private HomeController _homeControl;
-
         [SerializeField] private ScreenManager _screen;
 
-        private List<GameSystemBase> _gameSystems;
-
-        private ClientMsgSender _clientSender;
-
+        private EquipmentDataManager _equipmentDataManager;
         private GameAssetsManager _assetDatabase;
+        private ClientMsgSender _clientSender;
+        private PoolManager _poolManager;
+
         [SerializeField] private ScreenCategory _startScreen;
 
         private void Awake()
         {
-            //// Maybe this is not necessary since this object will be load always in scene
-            //DontDestroyOnLoad(this);
+            _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler());
 
-            _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() :  new LocalRequestHandler());
-            _screen.Init(_clientSender);
+            _assetDatabase = new GameAssetsManager();
+            _poolManager = new PoolManager(_assetDatabase);
+
+            _equipmentDataManager = new EquipmentDataManager(null/*Set json from network*/);
+
+            InitScreens();
 
             // maybe remove this
-            _assetDatabase = new GameAssetsManager();
+        }
 
-            _gameSystems = new List<GameSystemBase>()
+        private void InitScreens()
+        {
+            for (int i = 0; i < _gameSystems.Count; i++)
             {
-                _gameplayManager,
-            };
+                (_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _assetDatabase, _poolManager);
+            }
+
+            _screen.Init();
         }
 
         private void Start()
@@ -43,13 +48,9 @@ namespace DiceTowerNew
             _screen.GoTo(_startScreen);
         }
 
-        public void InitGameplay()
-        {
-        }
-
         private void Update()
         {
-            
+
         }
     }
 }

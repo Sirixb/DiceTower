@@ -23,7 +23,7 @@ namespace DiceTowerNew
     public class S2C_ReqDiceRoll : S2C_ResponseBase
     {
         public List<Die> Dice { get; private set; }
-
+        public SetType Set { get; set; }
         public S2C_ReqDiceRoll()
         {
             Dice = new List<Die>();
@@ -76,10 +76,39 @@ namespace DiceTowerNew
 
         public bool IsTowerComplete { get; set; }
     }
-    
+
     [Serializable]
-    public class S2C_ReqCurrency: S2C_ResponseBase
+    public class S2C_ReqCurrency : S2C_ResponseBase
     {
         public Dictionary<CurrencyType, int> Currencies { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqRewards : S2C_ResponseBase
+    {
+        public List<RewardInfo> Rewards { get; set; }
+
+        public S2C_ReqRewards()
+        {
+            Rewards = new List<RewardInfo>();
+        }
+    }
+
+    [Serializable]
+    public class S2C_PlayerData : S2C_ResponseBase
+    {
+        public PlayerData Data { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_PlayerRunData : S2C_ResponseBase
+    {
+        public PlayerRunData RunData { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqRoomResult : S2C_ResponseBase
+    {
+        public ActivityResult ResultInfo { get; set; }
     }
 }

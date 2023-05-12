@@ -27,16 +27,19 @@ namespace DiceTowerNew
             public ScreenCategory Screen;
         }
 
-        [SerializeField] private int _startFromIndex;
-
         [SerializeField] private GameSystemBase _currentScreen;
         [SerializeField] private List<ScreenInfo> _screenList;
 
-        private ClientMsgSender _sender;
+        private Action<ScreenCategory> _onBeforeChange;
 
-        public void Init(ClientMsgSender sender)
+        public void Init(Action<ScreenCategory> onBeforeScreenChanged = null)
         {
-            _sender = sender;
+            _onBeforeChange = onBeforeScreenChanged;
+
+            for (int i = 0; i < _screenList.Count; i++)
+            {
+                _screenList[i].Obj.gameObject.SetActive(false);
+            }
         }
 
         public void GoTo(ScreenCategory screen)
@@ -46,10 +49,12 @@ namespace DiceTowerNew
             if(_screenList.Count > 0 && _screenList.Exists(x => x.Screen == screen))
             {
                 var target = _screenList.First(x => x.Screen == screen);
-
+                _onBeforeChange?.Invoke(target.Screen);
+                
                 target.Obj.gameObject.SetActive(true);
-                target.Obj.OnInit(_sender, this);
+                target.Obj.OnInit();
                 _currentScreen = target.Obj;
+
             }
             else 
             {

@@ -9,14 +9,49 @@ namespace DiceTowerNew {
         /// <param name="s2c_ReqCurrency">Callback invoked when the request made process the data</param>
         public void GetPlayerCurrency(Action<S2C_ReqCurrency> s2c_ReqCurrency) => RemotePlayerDataHelper.GetPlayerCurrencyData(s2c_ReqCurrency);
 
-        /// <summary>Make a request using a helper that will communicate with the registered azure functions</summary>
-        /// <typeparam name="T">Type of the sub-class that inheritd from <see cref="C2S_MessageBase"/></typeparam>
-        /// <param name="msg">Sub-class type of the class <see cref="C2S_MessageBase"/> that will being serialize and register in playfab</param>
-        /// <param name="onResult">Callback invoked when the request made process the data</param>
-        public void SendRequest<T>(T msg, S2cCallback onResult) where T : C2S_MessageBase, new() =>
-            RemotePlayerDataHelper.SendRequestToAzure<T>(
-                msg.GetType().Name,
-                new Dictionary<string, object>() { { msg.GetType().Name, msg } },
-                c2s_MessageType => onResult?.Invoke(c2s_MessageType));
+        public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqDiceRoll(C2S_ReqDiceRoll msg, Action<S2C_ReqDiceRoll> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqPlayerRunData(Action<S2C_PlayerRunData> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqRunLost(Action<S2C_ResponseBase> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqTower(C2S_ReqTower msg, Action<S2C_ReqTower> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqTowersInfo(Action<S2C_ResponseBase> onResult)
+        {
+            throw new NotImplementedException();
+        }
     }
 }
