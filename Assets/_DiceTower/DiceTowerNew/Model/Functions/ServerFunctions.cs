@@ -370,10 +370,12 @@ namespace DiceTowerNew
 
             var randomReward = GetRandomReward();
 
-            if (randomReward.Type == RewardType.Currency)
+            if (randomReward is CurrencyReward)
             {
+                var currency = (randomReward as CurrencyReward);
+
                 playerRunData.TotalCoins += coinsBet * 2;
-                randomReward.Amount = coinsBet;
+                currency.Amount = coinsBet;
             }
             else
             {
@@ -407,26 +409,32 @@ namespace DiceTowerNew
             var types = Enum.GetValues(typeof(RewardType));
 
 
-            var type = (RewardType)types.GetValue(random.Next(1, types.Length));
-            var enumValue = 0;
+            var rewardType = (RewardType)types.GetValue(random.Next(1, types.Length));
+            var reward = default(RewardInfo);
 
-            if (type == RewardType.Equipment)
+            if (rewardType == RewardType.Equipment)
             {
                 //var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
 
                 //enumValue = random.Next(1, equipmentLength);
-                enumValue = -1;
-
+                reward = new EquipmentReward()
+                {
+                    Type = EquipmentType.Helmet,
+                    Value = HelmetEquipment.PoisonusHelmet,
+                };
             }
-            else if (type == RewardType.Currency)
+            else if (rewardType == RewardType.Currency)
             {
-                var equipmentLength = Enum.GetValues(typeof(CurrencyType)).Length;
+                var length = Enum.GetValues(typeof(CurrencyType)).Length;
 
                 // for now let it be, coins
-                enumValue = 1;//random.Next(1, equipmentLength);
+                var type = CurrencyType.CO; //(CurrencyType)random.Next(1, length);
+
+                reward = new CurrencyReward() { Type = type };
+                
             }
 
-            return new RewardInfo { Type = type, EnumValue = enumValue, Amount = 1 };
+            return reward;
         }
 
         public S2C_ResponseBase SendTowerInfo()

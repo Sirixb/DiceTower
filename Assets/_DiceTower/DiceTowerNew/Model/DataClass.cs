@@ -85,23 +85,17 @@ namespace DiceTowerNew
         Currency
     }
 
-    public struct RewardInfo
-    {
-        public RewardType Type { get; set; }
-        public int EnumValue { get; set; } // will be use to query enums.
-        public int Amount { get; set; }
-    }
-
-    public class Reward
+    public class RewardInfo
     {
     }
 
-    public class EquipmentReward : Reward
+    public class EquipmentReward : RewardInfo
     {
-        public EquipmentType MyProperty { get; set; }
+        public EquipmentType Type { get; set; }
+        public AbstractEnum Value { get; set; }
     }
 
-    public class CurrencyReward : Reward
+    public class CurrencyReward : RewardInfo
     {
         public CurrencyType Type { get; set; }
         public int Amount { get; set; }
@@ -402,7 +396,7 @@ namespace DiceTowerNew
     public class Equipment
     {
         public EquipmentType EquipmentType { get; set; }
-        public EnumWrapper EquipValue { get; set; }
+        public AbstractEnum EquipValue { get; set; }
         public int Level { get; set; }
         public List<Die> Dices { get; set; }
         public Effect Effect { get; set; }
@@ -411,21 +405,34 @@ namespace DiceTowerNew
         {
             Dices = new List<Die>();
         }
-
     }
 
-    public struct EnumWrapper
+    [Serializable]
+    public struct AbstractEnum
     {
-        public object Value { get; set; }
-        public string Name { get; set; }
+        // This can be any kind of number value (int, shot, etc..)
+        [JsonProperty] public object EnumValue { get; set; }
 
-        public static implicit operator EnumWrapper(Enum enumValue)
+        // The name of the enum selected
+        [JsonProperty] public string Name { get; set; }
+
+        public static implicit operator AbstractEnum(Enum enumValue)
         {
-            return new EnumWrapper()
+            return new AbstractEnum()
             {
                 Name = Enum.GetName(enumValue.GetType(), enumValue),
-                Value = Convert.ChangeType(enumValue, enumValue.GetTypeCode())
+                EnumValue = Convert.ChangeType(enumValue, enumValue.GetTypeCode())
             };
+        }
+
+        public static implicit operator int(AbstractEnum enumValue)
+        {
+            return (int)enumValue.EnumValue;
+        }
+
+        public static implicit operator string(AbstractEnum enumValue)
+        {
+            return enumValue.Name;
         }
     }
 

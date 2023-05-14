@@ -22,7 +22,19 @@ namespace DiceTowerNew
 
 
             var reward = info.Rewards.ElementAt(0);
-            Debug.Log("Reward: " + reward.Type + ", EnumValue: " + reward.EnumValue + ", Amount: " + reward.Amount);
+
+            if(reward is CurrencyReward)
+            {
+                var currency = (reward as CurrencyReward);
+                Debug.Log("Reward: (Currency)" + currency.Type + ", Amount: " + currency.Amount);
+
+            }
+            else if(reward is EquipmentReward)
+            {
+                var equip = (reward as EquipmentReward);
+                Debug.Log("Reward: (Equipment)" + equip.Type + ", EnumValue: " + equip.Value + ", Index: " + equip.Value.EnumValue);
+
+            }
             // TODO: rewards
             //info.Rewards
 
