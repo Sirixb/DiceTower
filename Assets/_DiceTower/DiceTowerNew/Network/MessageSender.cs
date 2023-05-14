@@ -17,7 +17,7 @@ namespace DiceTowerNew
         void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult);
         void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult);
         void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
-
+        void ReqSetEquipment(Action<S2C_ResponseBase> value);
 
 
 
@@ -110,14 +110,19 @@ namespace DiceTowerNew
             throw new Exception("TODO");
         }
 
-        public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> callback)
+        public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
         {
-            _server.ReqCombatRoomActivityResult(callback);
+            _server.ReqCombatRoomActivityResult(onResult);
         }
 
 
         /// <summary>Get the currency of the player according the <see cref="IRequestHandler"/> source</summary>
         /// <param name="onResult">Callback invoked when the request has a result</param>
         public void ReqGetCurrency(Action<S2C_ReqCurrency> onResult) => _server?.GetPlayerCurrency(onResult);
+
+        public void ReqSetEquipment(EquipmentType type, int level, Action<S2C_ResponseBase> onResult)
+        {
+            
+        }
     }
 }

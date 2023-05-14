@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using DiceTower.Shared;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -93,8 +94,18 @@ namespace DiceTowerNew
 
     public class Reward
     {
-        public int ID { get; set; }
-        public RewardType Type { get; set; }
+    }
+
+    public class EquipmentReward : Reward
+    {
+        public EquipmentType MyProperty { get; set; }
+    }
+
+    public class CurrencyReward : Reward
+    {
+        public CurrencyType Type { get; set; }
+        public int Amount { get; set; }
+
     }
 
     [Serializable]
@@ -109,7 +120,7 @@ namespace DiceTowerNew
         public int Bet { get; set; }
     }
 
-    public enum Status
+    public enum Effect
     {
         None,
         Poison,
@@ -182,7 +193,7 @@ namespace DiceTowerNew
     {
         public bool IsCompanion { get; set; }
         public abstract EnemyRaceType Race { get; }
-        public abstract Status Weaknesses { get; protected set; }
+        public abstract Effect Weaknesses { get; protected set; }
         //public EnemyFightingStyle FightingStyle { get; set; }
         public virtual int Power { get; set; } = 0;
         public virtual int Life { get; set; } = 1;
@@ -244,7 +255,7 @@ namespace DiceTowerNew
         [JsonIgnore] public int CurrentThreshold { get; set; } = 0;
 
         public override EnemyRaceType Race => EnemyRaceType.Goblin;
-        public override Status Weaknesses { get; protected set; } = Status.Poison;
+        public override Effect Weaknesses { get; protected set; } = Effect.Poison;
 
 
         //public static GoblinEnemyData operator+(GoblinEnemyData a, GoblinEnemyData b)
@@ -341,16 +352,45 @@ namespace DiceTowerNew
     // this enum should be splited between body parts instead.
     public enum EquipmentType
     {
-        Default,
-
-        // Armor
-
-        // Boots
-
-        // Head
-        PoisonusHelmet
-        // 
+        Sword,
+        Helmet,
+        Armor,
+        Gloves,
+        Belt,
+        Boots
     }
+
+    public enum SwordEquipment
+    {
+        Default,
+    }
+
+    public enum HelmetEquipment
+    {
+        Default,
+        PoisonusHelmet
+    }
+
+    public enum ArmorEquipment
+    {
+        Default,
+    }
+
+    public enum GlovesEquipment
+    {
+        Default,
+    }
+
+    public enum BeltEquipment
+    {
+        Default,
+    }
+
+    public enum BootsEquipment
+    {
+        Default,
+    }
+
 
     public enum PlayerResources
     {
@@ -358,37 +398,34 @@ namespace DiceTowerNew
 
     }
 
-    public enum HeadEquipment
-    {
-
-    }
-    public enum FeetEquipment
-    {
-
-    }
-
-
-    public enum BodyPart
-    {
-        Head,
-        Shoulders,
-        Hips,
-        Hands,
-        Legs,
-        Feets
-    }
-
     [Serializable]
     public class Equipment
     {
         public EquipmentType EquipmentType { get; set; }
+        public EnumWrapper EquipValue { get; set; }
         public int Level { get; set; }
         public List<Die> Dices { get; set; }
-        public Status Status { get; set; }
+        public Effect Effect { get; set; }
 
         public Equipment()
         {
             Dices = new List<Die>();
+        }
+
+    }
+
+    public struct EnumWrapper
+    {
+        public object Value { get; set; }
+        public string Name { get; set; }
+
+        public static implicit operator EnumWrapper(Enum enumValue)
+        {
+            return new EnumWrapper()
+            {
+                Name = Enum.GetName(enumValue.GetType(), enumValue),
+                Value = Convert.ChangeType(enumValue, enumValue.GetTypeCode())
+            };
         }
     }
 
@@ -408,38 +445,38 @@ namespace DiceTowerNew
     [Serializable]
     public class PlayerEquipment : ICloneable
     {
-        private Dictionary<BodyPart, EquipmentType> _bodyEquipment;
+        [JsonProperty]private Dictionary<EquipmentType, int> _bodyEquipment;
 
         public PlayerEquipment()
         {
-            _bodyEquipment = new Dictionary<BodyPart, EquipmentType>();
+            _bodyEquipment = new Dictionary<EquipmentType, int>();           
         }
 
-        public void SetEquipment(BodyPart bodyPart, EquipmentType equipment, int level = 0)
+        public void SetEquipment(EquipmentType type, int equipment, int level = 0)
         {
-            if (!_bodyEquipment.ContainsKey(bodyPart))
+            if (!_bodyEquipment.ContainsKey(type))
             {
-                _bodyEquipment.Add(bodyPart, equipment);
+                _bodyEquipment.Add(type, equipment);
             }
             else
             {
-                _bodyEquipment[bodyPart] = equipment;
+                _bodyEquipment[type] = equipment;
             }
         }
 
-        public EquipmentType GetEquipment(BodyPart bodyPart)
+        public int GetEquipment(EquipmentType type)
         {
-            return _bodyEquipment[bodyPart];
+            return _bodyEquipment[type];
         }
 
-        public EquipmentType GetEquipment(int index)
+        public int GetEquipment(int index)
         {
             return _bodyEquipment.Values.ElementAt(index);
         }
 
-        public EquipmentType[] GetAllEquipment()
+        public KeyValuePair<EquipmentType, int>[] GetAllEquipment()
         {
-            return _bodyEquipment.Values.ToArray();
+            return _bodyEquipment.ToArray();
         }
 
         public object Clone()

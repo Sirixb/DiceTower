@@ -17,59 +17,70 @@ namespace DiceTowerNew
         private IRoomBaseData[][] _currentRoomsData;
         private Dictionary<EquipmentType, List<Equipment>> _equipmentDatabase;
 
-        
+
         public LocalDB()
         {
             InitEquipmentDatabase();
-
             var equipment = new PlayerEquipment();
-            // Testing, this should have the playerData equipment
-            equipment.SetEquipment(BodyPart.Feets, EquipmentType.PoisonusHelmet, 0);
-            equipment.SetEquipment(BodyPart.Hands, EquipmentType.Default, 0);
-            equipment.SetEquipment(BodyPart.Head, EquipmentType.Default, 0);
-            equipment.SetEquipment(BodyPart.Hips, EquipmentType.Default, 0);
-            equipment.SetEquipment(BodyPart.Legs, EquipmentType.Default, 0);
-            equipment.SetEquipment(BodyPart.Shoulders, EquipmentType.Default, 0);
 
-
-            _playerData = new PlayerData() 
-            { 
-                Coins = 12, 
-                Life = 10, 
+            equipment.SetEquipment(EquipmentType.Sword, (int)SwordEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Helmet, (int)HelmetEquipment.PoisonusHelmet);
+            equipment.SetEquipment(EquipmentType.Armor, (int)ArmorEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Gloves, (int)GlovesEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Belt, (int)BeltEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Boots, (int)BootsEquipment.Default);
+            
+             
+            _playerData = new PlayerData()
+            {
+                Coins = 12,
+                Life = 10,
                 Equipment = equipment,
                 Hero = new HeroData() { Hero = HeroType.Warrior },
                 Intuition = 0
             };
 
-            _playerRunData = new PlayerRunData() { TotalCoins = _playerData.Coins, Life = _playerData.Life, Equipment = equipment };
+            _playerRunData = new PlayerRunData() { TotalCoins = _playerData.Coins, Life = _playerData.Life, Equipment = _playerData.Equipment };
         }
 
         private void InitEquipmentDatabase()
         {
-            var defaultEquip = new List<Equipment>()
+            var defaultDices = new List<Die>()
             {
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Default,
-                   Status = Status.None,
-                   Dices =
-                   {
-                       new Die() { DieValue = 1, IsCritic = false  },
-                       new Die() { DieValue = 2, IsCritic = false  },
-                       new Die() { DieValue = 3, IsCritic = false  },
-                       new Die() { DieValue = 4, IsCritic = false  },
-                       new Die() { DieValue = 5, IsCritic = false  },
-                       new Die() { DieValue = 6, IsCritic = false  },
-                   },
-                }
+               new Die() { DieValue = 1, IsCritic = false  },
+               new Die() { DieValue = 2, IsCritic = false  },
+               new Die() { DieValue = 3, IsCritic = false  },
+               new Die() { DieValue = 4, IsCritic = false  },
+               new Die() { DieValue = 5, IsCritic = false  },
+               new Die() { DieValue = 6, IsCritic = false  },
             };
 
-            var poisonusHelmet = new List<Equipment>()
+            var swords = new List<Equipment>()
             {
                 new Equipment()
                 {
-                   EquipmentType = EquipmentType.PoisonusHelmet,
-                   Status = Status.None,
+                   EquipmentType = EquipmentType.Sword,
+                   EquipValue = SwordEquipment.Default,
+                   Effect = Effect.None,
+                   Dices = defaultDices,
+                },
+            };
+
+
+            var helmets = new List<Equipment>()
+            {
+                new Equipment()
+                {
+                   EquipmentType = EquipmentType.Helmet,
+                   EquipValue = HelmetEquipment.Default,
+                   Effect = Effect.None,
+                   Dices = defaultDices,
+                },
+                new Equipment()
+                {
+                   EquipmentType = EquipmentType.Helmet,
+                   EquipValue = HelmetEquipment.PoisonusHelmet,
+                   Effect = Effect.None,
                    Dices =
                    {
                        new Die() { DieValue = -1, IsCritic = false  },
@@ -82,77 +93,134 @@ namespace DiceTowerNew
                 }
             };
 
+         
+            var Armor = new List<Equipment>()
+            {
+                new Equipment()
+                {
+                   EquipmentType = EquipmentType.Armor,
+                   EquipValue = ArmorEquipment.Default,
+                   Effect = Effect.None,
+                   Dices = defaultDices,
+                },
+            };
+
+            var gloves = new List<Equipment>()
+            {
+                new Equipment()
+                {
+                   EquipmentType = EquipmentType.Gloves,
+                   EquipValue = GlovesEquipment.Default,
+                   Effect = Effect.None,
+                   Dices = defaultDices,
+                },
+            };
+
+            var belts = new List<Equipment>()
+            {
+                new Equipment()
+                {
+                   EquipmentType = EquipmentType.Belt,
+                   EquipValue = BeltEquipment.Default,
+                   Effect = Effect.None,
+                   Dices = defaultDices,
+                },
+            };
+
+            var boots = new List<Equipment>()
+            {
+                new Equipment()
+                {
+                   EquipmentType = EquipmentType.Boots,
+                   EquipValue = BootsEquipment.Default,
+                   Effect = Effect.None,
+                   Dices = defaultDices,
+                },
+            };
+
             _equipmentDatabase = new Dictionary<EquipmentType, List<Equipment>>()
             {
-                { EquipmentType.Default, defaultEquip },
-                { EquipmentType.PoisonusHelmet, poisonusHelmet },
+                { EquipmentType.Sword, swords },
+                { EquipmentType.Helmet, helmets },
+                { EquipmentType.Armor, Armor },
+                { EquipmentType.Gloves, gloves },
+                { EquipmentType.Belt, belts },
+                { EquipmentType.Boots, boots },
             };
+
+            /*
+              Sword,
+        Helmet,
+        Armor,
+        Gloves,
+        Belt,
+        Boots*/
         }
 
         // This will act like playfab
-        public async Task<PlayerData> GetPlayerData()
+        public PlayerData GetPlayerData()
         {
             return _playerData;
         }
 
-        public async Task<PlayerRunData> GetPlayerRunData()
+        public PlayerRunData GetPlayerRunData()
         {
             return _playerRunData;
         }
 
-        public async Task<FloorInfo> GetCurrentFloorInfo()
+        public FloorInfo GetCurrentFloorInfo()
         {
             return _currentFloorInfo;
         }
-        
-        public async Task WriteFloorInfo(int floor, int roomIndex)
+
+        public void WriteFloorInfo(int floor, int roomIndex)
         {
             _currentFloorInfo.FloorIndex = floor;
             _currentFloorInfo.RoomIndex = roomIndex;
         }
 
-        public async Task WritePlayerData(PlayerData data)
+        public void WritePlayerData(PlayerData data)
         {
             _playerData = data;
         }
 
-        public async Task WritePlayerRunData(PlayerRunData runData)
+        public void WritePlayerRunData(PlayerRunData runData)
         {
             _playerRunData = runData;
         }
 
-        public async Task<TowerInfo> GetCurrentTowerInfo()
+        public TowerInfo GetCurrentTowerInfo()
         {
             return _towerData;
         }
 
-        public async Task WriteCurrentTowerInfo(TowerInfo data)
+        public void WriteCurrentTowerInfo(TowerInfo data)
         {
             _towerData = data;
         }
 
-        public async Task<IRoomBaseData[][]> GetCurrentRooms()
+        public IRoomBaseData[][] GetCurrentRooms()
         {
             return _currentRoomsData;
         }
 
 
-        public async Task WriteRoomsData(IRoomBaseData[][] rooms)
+        public void WriteRoomsData(IRoomBaseData[][] rooms)
         {
             _currentRoomsData = rooms;
         }
 
-        public async Task<Dictionary<EquipmentType, List<Equipment>>> GetEquipmentsData()
+        public Dictionary<EquipmentType, List<Equipment>> GetEquipmentsData()
         {
             return _equipmentDatabase;
         }
 
-        public async Task RestartRunData()
+        public void RestartRunData()
         {
             _currentRoomsData = null;
 
             _towerData = null;
-            
+
             _currentFloorInfo = default;
 
             _playerRunData = new PlayerRunData()
@@ -163,7 +231,7 @@ namespace DiceTowerNew
             };
         }
 
-        public async Task<IRoomBaseData> GetCurrentRoomData()
+        public IRoomBaseData GetCurrentRoomData()
         {
             return _currentRoomsData[_currentFloorInfo.FloorIndex][_currentFloorInfo.RoomIndex];
         }

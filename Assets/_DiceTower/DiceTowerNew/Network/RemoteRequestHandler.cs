@@ -53,5 +53,10 @@ namespace DiceTowerNew {
         {
             throw new NotImplementedException();
         }
+
+        public void ReqSetEquipment(Action<S2C_ResponseBase> value)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

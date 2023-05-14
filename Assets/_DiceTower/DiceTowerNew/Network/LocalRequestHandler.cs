@@ -65,14 +65,24 @@ namespace DiceTowerNew
             SafeInvoke(ServerFunctions.SendTowerInfo, onResult);
         }
 
-        private async void SafeInvoke<T1, T2>(Func<T1, Task<T2>> serverFunc, Action<T2> onResult, T1 msg) where T1: C2S_MessageBase where T2 : S2C_ResponseBase
+        public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
         {
-            Invoke(await serverFunc(msg), onResult);
+            SafeInvoke(ServerFunctions.SendCombatRoomResult, onResult);
         }
 
-        private async void SafeInvoke<T2>(Func<Task<T2>> serverFunc, Action<T2> onResult)where T2 : S2C_ResponseBase
+        public void ReqSetEquipment(Action<S2C_ResponseBase> value)
         {
-            Invoke(await serverFunc(), onResult);
+            throw new Exception("TODO");
+        }
+
+        private void SafeInvoke<T1, T2>(Func<T1, T2> serverFunc, Action<T2> onResult, T1 msg) where T1: C2S_MessageBase where T2 : S2C_ResponseBase
+        {
+            Invoke(serverFunc(msg), onResult);
+        }
+
+        private void SafeInvoke<T2>(Func<T2> serverFunc, Action<T2> onResult)where T2 : S2C_ResponseBase
+        {
+            Invoke(serverFunc(), onResult);
         }
 
         private void Invoke<T2>(T2 result, Action<T2> onResult) where T2 : S2C_ResponseBase
@@ -86,12 +96,5 @@ namespace DiceTowerNew
                 UnityEngine.Debug.LogError($"Result Error: '{result.GetType().Name}' ({result.ErrorMessage})");
             }
         }
-
-        public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
-        {
-            SafeInvoke(ServerFunctions.SendCombatRoomResult, onResult);
-        }
-
-       
     }
 }

@@ -1,29 +1,27 @@
-﻿using DiceTower.Shared;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace DiceTowerNew
 {
     public interface IDBHandler
     {
-        Task<PlayerData> GetPlayerData();
-        Task<PlayerRunData> GetPlayerRunData();
-        Task<FloorInfo> GetCurrentFloorInfo();
-        Task<IRoomBaseData[][]> GetCurrentRooms();
-        Task<TowerInfo> GetCurrentTowerInfo();
-        Task<Dictionary<EquipmentType, List<Equipment>>> GetEquipmentsData();
+        PlayerData GetPlayerData();
+        PlayerRunData GetPlayerRunData();
+        FloorInfo GetCurrentFloorInfo();
+        IRoomBaseData[][] GetCurrentRooms();
+        TowerInfo GetCurrentTowerInfo();
+        Dictionary<EquipmentType, List<Equipment>> GetEquipmentsData();
 
         //void DecreaseCurrency(CurrencyType currency, int amount);
-        Task WritePlayerData(PlayerData data);
-        Task WriteCurrentTowerInfo(TowerInfo data);
-        Task WritePlayerRunData(PlayerRunData runData);
-        Task WriteFloorInfo(int floor, int roomIndex);
-        Task WriteRoomsData(IRoomBaseData[][] rooms);
+        void WritePlayerData(PlayerData data);
+        void WriteCurrentTowerInfo(TowerInfo data);
+        void WritePlayerRunData(PlayerRunData runData);
+        void WriteFloorInfo(int floor, int roomIndex);
+        void WriteRoomsData(IRoomBaseData[][] rooms);
 
-        Task RestartRunData();
-        Task<IRoomBaseData> GetCurrentRoomData();
+        void RestartRunData();
+        IRoomBaseData GetCurrentRoomData();
     }
 }

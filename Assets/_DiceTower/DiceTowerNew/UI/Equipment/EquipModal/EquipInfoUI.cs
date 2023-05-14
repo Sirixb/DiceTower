@@ -15,6 +15,7 @@ namespace DiceTowerNew
         [SerializeField] private TextMeshProUGUI _equipNameText;
         [SerializeField] private TextMeshProUGUI _levelText;
         [SerializeField] private TextMeshProUGUI _equipEffectDescriptionText;
+        [SerializeField] private TextMeshProUGUI _equipmentTypeText;
 
         public void SetDiceText(int[] dices)
         {
@@ -32,6 +33,11 @@ namespace DiceTowerNew
         public void SetName(string name)
         {
             _equipNameText.text = name;
+        }
+
+        public void SetEquipmentType(string type)
+        {
+            _equipmentTypeText.text = type;
         }
 
         public void SetDescription(string description)
