@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -84,7 +83,7 @@ namespace DiceTowerNew
             }
             else
             {
-                Debug.LogError($"Result Error: '{result.GetType().Name}' ({result.ErrorMessage})");
+                UnityEngine.Debug.LogError($"Result Error: '{result.GetType().Name}' ({result.ErrorMessage})");
             }
         }
 

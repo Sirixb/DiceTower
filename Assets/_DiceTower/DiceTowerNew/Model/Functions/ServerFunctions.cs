@@ -386,7 +386,7 @@ namespace DiceTowerNew
                 CoinsObtained = coinsBet,
                 LostCoins = playerRunData.Life > 0 ? 0 : coinsBet,
                 TotalLife = playerRunData.Life,
-                Rewards = { randomReward }
+                Rewards = new RewardInfo[] { randomReward }
             };
 
 

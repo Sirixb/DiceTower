@@ -1,5 +1,4 @@
-﻿using DiceTower.Shared;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -42,6 +41,7 @@ namespace DiceTowerNew
     public class ActivityResult // this contains valuable info about the outcome of the room (winning/losing, etc.. :)
     {
         public bool IsPlayerWin { get; set; }
+        public RewardInfo[] Rewards { get; set; }
     }
 
     public class TreasureRoomActivityResult : ActivityResult
@@ -49,13 +49,14 @@ namespace DiceTowerNew
         public EquipmentType EquipmentWon { get; set; }
     }
 
+    [Serializable]
     public class RunResult : ActivityResult
     {
         public int TotalCoins { get; set; }
         public int TotalEnemiesBeaten { get; set; }
-        public RewardInfo[] Rewards { get; set; }
     }
 
+    [Serializable]
     public class CombatRoomResult : ActivityResult
     {
         public int TotalCoins { get; set; }
@@ -64,27 +65,16 @@ namespace DiceTowerNew
         public int CoinsObtained { get; set; }
         public int EnemiesBeaten { get; set; }
         public int PlayerMaxLife { get; set; } = -1;
-        public List<RewardInfo> Rewards { get; set; }
 
         public CombatRoomResult()
         {
-            Rewards = new List<RewardInfo>();
         }
     }
 
+    [Serializable]
     public class BossRoomResult : CombatRoomResult
     {
 
-    }
-
-    public class RoomActivityInfo
-    {
-
-    }
-
-    public class CombatRoomActivityInfo : RoomActivityInfo
-    {
-        public int EnemiesCount { get; set; }
     }
 
     public enum RewardType

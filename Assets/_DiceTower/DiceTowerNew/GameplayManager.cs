@@ -20,6 +20,7 @@ namespace DiceTowerNew
         private EquipmentDataManager _equipmentDataManager;
         private RoomsControllersContainer _roomsContainer;
 
+        [SerializeField] private EquipModalUIControl _equipModalUIControl;
 
         public override void OnInit()
         {
@@ -64,7 +65,7 @@ namespace DiceTowerNew
         {
             if (result.IsPlayerWin)
             {
-                _currentRoom.UI.ResultControl.ShowResult(result, () => OnWinResult(result));
+                _currentRoom.UI.ResultControl.ShowResult(result, () => CheckRewards(result));
             }
             else
             {
@@ -73,6 +74,15 @@ namespace DiceTowerNew
                     ShowRunSummaryUI(msg.Result);
                 });
             }
+        }
+
+        private void CheckRewards(ActivityResult result)
+        {
+
+
+            OnWinResult(result);
+
+
         }
 
         // After the result is shown and the user clicks continue.
