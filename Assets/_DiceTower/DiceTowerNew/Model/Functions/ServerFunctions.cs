@@ -393,8 +393,10 @@ namespace DiceTowerNew
                 if (randomReward is CurrencyReward)
                 {
                     var currency = (randomReward as CurrencyReward);
+                    var amount = coinsBet * 2;
 
-                    _db.WriteCurrency(currency.Type, currencyData[currency.Type] + coinsBet * 2);
+                    currency.Amount = amount;
+                    //_db.WriteCurrency(currency.Type, currencyData[currency.Type] + amount);-
                 }
                 else
                 {
