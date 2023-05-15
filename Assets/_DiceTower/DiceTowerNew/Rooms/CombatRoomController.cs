@@ -37,7 +37,7 @@ namespace DiceTowerNew
             UpdateStats(runData.Life, runData.TotalCoins);
 
             // Dice UI
-            RoomUI.DiceUI.Init(roomData.Enemies.Count, PoolManager, OnPlayerDieClick);
+            RoomUI.DiceUI.Init(roomData.Enemies.Length, PoolManager, OnPlayerDieClick);
             RoomUI.DiceUI.OnRollDice = OnRollDice;
             RoomUI.DiceUI.InteractableRollDiceButton(false);
 
@@ -74,7 +74,7 @@ namespace DiceTowerNew
                 new Vector3(0, 100, 0),
             };
 
-            for (int i = 0; i < roomData.Enemies.Count; i++)
+            for (int i = 0; i < roomData.Enemies.Length; i++)
             {
                 // At the momment the only enemy being spawn in the goblin.
                 var enemy = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, Consts.IDs.GoblinEnemyAssetBundleID, pos[i], null);

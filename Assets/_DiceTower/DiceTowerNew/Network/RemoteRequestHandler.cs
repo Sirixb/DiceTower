@@ -34,7 +34,7 @@ namespace DiceTowerNew {
             throw new NotImplementedException();
         }
 
-        public void ReqRunLost(Action<S2C_ResponseBase> onResult)
+        public void ReqEndRun(Action<S2C_RunSummary> onResult)
         {
             throw new NotImplementedException();
         }
@@ -50,6 +50,11 @@ namespace DiceTowerNew {
         }
 
         public void ReqTowersInfo(Action<S2C_ResponseBase> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqReplaceEquipment(C2S_ReqReplaceEquipment msg, Action<S2C_ResponseBase> value)
         {
             throw new NotImplementedException();
         }

@@ -20,15 +20,13 @@ namespace DiceTowerNew
         private EquipmentDataManager _equipmentDataManager;
         private RoomsControllersContainer _roomsContainer;
 
-
-        private void Awake()
-        {
-            _towerMapController.OnLoadRoom = OnLoadRoom;
-        }
+        [SerializeField] private EquipModalUIControl _equipModalUIControl;
 
         public override void OnInit()
         {
             _roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera);
+
+            _towerMapController.OnLoadRoom = OnLoadRoom;
 
             NetSender.ReqTower(0, S2C_ReqTower);
 
@@ -40,17 +38,13 @@ namespace DiceTowerNew
             NetSender.ReqGeneratedRoom(floorIndex, roomIndex, S2C_ReqGeneratedRoom);
         }
 
-        private void S2C_ReqTower(S2C_ResponseBase msg)
+        private void S2C_ReqTower(S2C_ReqTower msg)
         {
-            var res = msg as S2C_ReqTower;
-
-            _towerMapController.BuildTower(res);
+            _towerMapController.BuildTower(msg);
         }
 
-        private void S2C_ReqGeneratedRoom(S2C_ResponseBase msg)
+        private void S2C_ReqGeneratedRoom(S2C_ReqGeneratedRoom response)
         {
-            var response = msg as S2C_ReqGeneratedRoom;
-
             _currentRoom = _roomsContainer.GetRoom(response.Room.GetType());
 
             if (_currentRoom != null)
@@ -69,23 +63,51 @@ namespace DiceTowerNew
 
         private void OnRoomActivityFinished(ActivityResult result)
         {
+            _currentRoom.UI.ResultControl.ShowResult(result, () => CheckRewards(result));
+
+            //if (result.IsPlayerWin)
+            //{
+            //    _currentRoom.UI.ResultControl.ShowResult(result, () => CheckRewards(result));
+            //}
+            //else
+            //{
+            //    NetSender.ReqEndRun((msg) =>
+            //    {
+            //        ShowRunSummaryUI(msg.Result);
+            //    });
+            //}
+        }
+
+        // Test method
+        private void CheckRewards(ActivityResult result)
+        {
             if (result.IsPlayerWin)
             {
-                _currentRoom.UI.ResultControl.ShowResult(result, () => OnWinResult(result));
+                if (result.Rewards != null)
+                {
+                    var index = Array.FindIndex(result.Rewards, x => x is EquipmentReward);
+
+                    if (index >= 0)
+                    {
+                        var reward = (EquipmentReward)result.Rewards[index];
+
+                        NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
+                        {
+                            Debug.Log("replace equipment: " + reward.Value.Name);
+                            OnWinResult(result);
+                        });
+
+                        return;
+                    }
+                }
+
+                OnWinResult(result);
             }
             else
             {
-                NetSender.ReqRunLost((msg) =>
+                NetSender.ReqEndRun((msg) =>
                 {
-                    Debug.Log("Player loses");
-
-                    NetSender.ReqPlayerRunData((msg) =>
-                    {
-                        var run = new RunActityResultInfo() { RunData = (msg).RunData };
-
-                        ShowRunSummaryUI(run);
-                    });
-                    //--_towerMapController.ShowMap();
+                    ShowRunSummaryUI(msg.Result);
                 });
             }
         }
@@ -98,27 +120,22 @@ namespace DiceTowerNew
                 Debug.Log("Player wins");
                 NetSender.ReqTowerNextFloor((msg) =>
                 {
-                    var res = msg as S2C_ReqTowerNextFloor;
-
-                    if (res.Success == ErrorCode.Success)
+                    if (msg.Success == ErrorCode.Success)
                     {
-                        if (!res.IsTowerComplete)
+                        if (!msg.IsTowerComplete)
                         {
-                            _towerMapController.UpdateRoomTowerNodes(res.FloorIndex);
+                            _towerMapController.UpdateRoomTowerNodes(msg.FloorIndex);
 
                             _currentRoom?.OnClosed();
                             _towerMapController.ShowMap();
                         }
                         else
                         {
-                            // Do something if the tower is completed
                             Debug.Log("Tower completed");
 
-                            NetSender.ReqPlayerRunData((msg) =>
+                            NetSender.ReqEndRun((msg) =>
                             {
-                                var run = new RunActityResultInfo() { RunData = (msg as S2C_PlayerRunData).RunData };
-
-                                ShowRunSummaryUI(run);
+                                ShowRunSummaryUI(msg.Result);
                             });
                         }
                     }
@@ -128,8 +145,6 @@ namespace DiceTowerNew
                     }
 
                 });
-                // Bet system.
-                // TODO: Give player the coins he won
             }
             //else
             //{
@@ -143,7 +158,7 @@ namespace DiceTowerNew
             //}
         }
 
-        private void ShowRunSummaryUI(RunActityResultInfo result)
+        private void ShowRunSummaryUI(RunResult result)
         {
             _runUIControl.ShowResult(result, () =>
             {
@@ -159,10 +174,7 @@ namespace DiceTowerNew
 
         public void Update()
         {
-            if (_currentRoom != null)
-            {
-                _currentRoom.Update();
-            }
+            _currentRoom?.Update();
         }
     }
 }

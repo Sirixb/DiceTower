@@ -10,16 +10,16 @@ namespace DiceTowerNew
     public class TowerMapController : MonoBehaviour
     {
         [SerializeField] private TowerMapUI _mapUI;
-        private TowerFloorData[] _roomsData;
+        private TowerFloorInfo[] _roomsData;
 
         public Action<int, int> OnLoadRoom { get; set; }
 
         public void BuildTower(S2C_ReqTower towerData)
         {
-            _roomsData = towerData.Floors;
+            _roomsData = towerData.TowerInfo.Floors;
             _mapUI.Init(_roomsData, OnRoomNodeClick);
 
-            UpdateRoomTowerNodes(towerData.CurrentFloor);
+            UpdateRoomTowerNodes(towerData.TowerInfo.CurrentFloor);
         }
 
         public void UpdateRoomTowerNodes(int currentFloor)

@@ -31,7 +31,7 @@ namespace DiceTowerNew
             //InitializeDB();
 
             //yield return new WaitUntil(() => _dataBase.IsReady());
-            mainUI.SetLevels(new TowerFloorData[] { }, 0);
+            mainUI.SetLevels(new TowerFloorInfo[] { }, 0);
             mainUI.SelectTower -= SelectTower;
             mainUI.SelectTower += SelectTower;
 

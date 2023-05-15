@@ -34,11 +34,8 @@ namespace DiceTowerNew
     public class S2C_ReqTower : S2C_ResponseBase
     {
         /// <summary>Rooms per row, sequential, index 0 is the first row</summary>
-        public TowerFloorData[] Floors { get; set; }
-        [JsonIgnore] public int TotalRoomCount => Floors.Sum(x => x.RoomTypes.Length);
-        public int CurrentFloor { get; set; }
-
-        public string TowerNameID { get; set; } // localization
+        public TowerInfo TowerInfo { get; set; }
+        public FloorInfo FloorInfo { get; set; }
 
         public S2C_ReqTower()
         {
@@ -104,6 +101,12 @@ namespace DiceTowerNew
     public class S2C_PlayerRunData : S2C_ResponseBase
     {
         public PlayerRunData RunData { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_RunSummary : S2C_ResponseBase
+    {
+        public RunResult Result { get; set; }
     }
 
     [Serializable]

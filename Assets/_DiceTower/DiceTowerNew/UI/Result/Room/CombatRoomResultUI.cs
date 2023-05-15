@@ -44,7 +44,7 @@ namespace DiceTowerNew
 
         public void SetWin(bool isPlayerWin)
         {
-            _continueButtonText.text = isPlayerWin ? "Continue" : "Back Home";
+            _continueButtonText.text = isPlayerWin ? "Continue" : "Run Summary";
             _titleText.text = isPlayerWin ? "Congratulations" : "Defeat";
 
             _backgroundImage.color = isPlayerWin ? _winColor : _loseColor;

@@ -20,6 +20,24 @@ namespace DiceTowerNew
             _resultUI.SetHealthValue(info.TotalLife, info.PlayerMaxLife);
             _resultUI.SetLostCoins(info.LostCoins);
 
+            // test
+            if (info.Rewards != null)
+            {
+                var reward = info.Rewards.ElementAt(0);
+
+                if (reward is CurrencyReward)
+                {
+                    var currency = (reward as CurrencyReward);
+                    Debug.Log("Reward: (Currency)" + currency.Type + ", Amount: " + currency.Amount);
+
+                }
+                else if (reward is EquipmentReward)
+                {
+                    var equip = (reward as EquipmentReward);
+                    Debug.Log("Reward: (Equipment)" + equip.Type + ", EnumValue: " + equip.Value + ", Index: " + equip.Value.EnumValue);
+                }
+            }
+
             // TODO: rewards
             //info.Rewards
 

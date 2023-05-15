@@ -31,7 +31,7 @@ namespace DiceTowerNew
             _floors.Clear();
         }
 
-        public void Init(TowerFloorData[] floorsData, Action<int, int> onRoomNodeClickCallback)
+        public void Init(TowerFloorInfo[] floorsData, Action<int, int> onRoomNodeClickCallback)
         {
             if (_floors == null)
             {
@@ -97,7 +97,7 @@ namespace DiceTowerNew
             _contentSizeFitter.gameObject.SetActive(true);
         }
 
-        public void UpdateNodeLockState(TowerFloorData[] floorsData, int currentFloorIndex)
+        public void UpdateNodeLockState(TowerFloorInfo[] floorsData, int currentFloorIndex)
         {
             for (int i = 0; i < floorsData.Length; i++)
             {

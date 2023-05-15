@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using System.Threading.Tasks;
 
 namespace DiceTowerNew
 {
@@ -11,10 +10,18 @@ namespace DiceTowerNew
         PlayerData GetPlayerData();
         PlayerRunData GetPlayerRunData();
         FloorInfo GetCurrentFloorInfo();
-        IRoomBaseData[] GetCurrentRooms();
+        IRoomBaseData[][] GetCurrentRooms();
+        TowerInfo GetCurrentTowerInfo();
+        Dictionary<EquipmentType, List<Equipment>> GetEquipmentsData();
 
+        //void DecreaseCurrency(CurrencyType currency, int amount);
         void WritePlayerData(PlayerData data);
+        void WriteCurrentTowerInfo(TowerInfo data);
         void WritePlayerRunData(PlayerRunData runData);
         void WriteFloorInfo(int floor, int roomIndex);
+        void WriteRoomsData(IRoomBaseData[][] rooms);
+
+        void RestartRunData();
+        IRoomBaseData GetCurrentRoomData();
     }
 }

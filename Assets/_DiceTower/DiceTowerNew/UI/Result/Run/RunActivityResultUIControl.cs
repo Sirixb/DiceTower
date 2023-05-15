@@ -1,5 +1,4 @@
-﻿using DiceTower;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,7 +6,7 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class RunActivityResultUIControl : ActivityResultUIControlBase<RunActityResultInfo>
+    public class RunActivityResultUIControl : ActivityResultUIControlBase<RunResult>
     {
         [SerializeField] private RunActivityResultUI _ui;
 
@@ -16,14 +15,14 @@ namespace DiceTowerNew
             _ui.Init();
         }
 
-        public override void ShowResult(RunActityResultInfo result, Action onContinue)
+        public override void ShowResult(RunResult result, Action onContinue)
         {
             gameObject.SetActive(true);
 
-            _ui.SetTotalCoinsObtained(result.RunData.TotalCoins);
-            _ui.SetTotalEnemiesBeaten(result.RunData.TotalEnemiesBeaten);
+            _ui.SetTotalCoinsObtained(result.TotalCoins);
+            _ui.SetTotalEnemiesBeaten(result.TotalEnemiesBeaten);
 
-            object a = result.RunData.RewardsObtained.Count > 0 ? result.RunData.RewardsObtained.Count : null;
+            object a = result.Rewards != null && result.Rewards.Length > 0 ? result.Rewards.Length : null;
 
             _ui.SetTotalEquipmentFound(a /*TODO*/);
 

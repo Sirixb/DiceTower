@@ -12,12 +12,12 @@ namespace DiceTowerNew
         void ReqDiceRoll(C2S_ReqDiceRoll msg, Action<S2C_ReqDiceRoll> onResult);
         void ReqTower(C2S_ReqTower msg, Action<S2C_ReqTower> onResult);
         void ReqTowersInfo(Action<S2C_ResponseBase> onResult);
-        void ReqRunLost(Action<S2C_ResponseBase> onResult);
+        void ReqEndRun(Action<S2C_RunSummary> onResult);
         void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult);
         void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult);
         void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult);
         void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
-
+        void ReqReplaceEquipment(C2S_ReqReplaceEquipment msg, Action<S2C_ResponseBase> value);
 
 
 
@@ -57,9 +57,9 @@ namespace DiceTowerNew
             _server.ReqTower(msg, onResult);
         }
 
-        public void ReqRunLost(Action<S2C_ResponseBase> onResult)
+        public void ReqEndRun(Action<S2C_RunSummary> onResult)
         {
-            _server.ReqRunLost(onResult);
+            _server.ReqEndRun(onResult);
         }
 
         // TODO: This is for the home menu
@@ -82,8 +82,7 @@ namespace DiceTowerNew
         {
             var msg = new C2S_ReqGeneratedRoom()
             {
-                FloorIndex = floorIndex,
-                IndexIndex = roomIndex,
+                FloorInfo = new FloorInfo { FloorIndex = floorIndex, RoomIndex = roomIndex }
             };
 
             _server.ReqGeneratedRoom(msg, onResult);
@@ -99,25 +98,37 @@ namespace DiceTowerNew
             _server?.ReqPlayerRunData(onResult);
         }
 
+
         /// <summary>'Amount's' negative values means substract.</summary>
         public void ReqAddCurrency(CurrencyType type, int amount, Action<S2C_ResponseBase> onResult)
         {
             throw new Exception("TODO");
         }
 
-        public void ReqDecreasePlayerHealth(int lifeLost, Action<S2C_ResponseBase> onResult)
+        public void ReqReplaceEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ResponseBase> onResult)
         {
-            throw new Exception("TODO");
+            var msg = new C2S_ReqReplaceEquipment()
+            {
+                Type = type,
+                EquipValue = equipValue,
+            };
+
+            _server.ReqReplaceEquipment(msg, onResult);
         }
 
-        public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> callback)
+        public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
         {
-            _server.ReqCombatRoomActivityResult(callback);
+            _server.ReqCombatRoomActivityResult(onResult);
         }
 
 
         /// <summary>Get the currency of the player according the <see cref="IRequestHandler"/> source</summary>
         /// <param name="onResult">Callback invoked when the request has a result</param>
         public void ReqGetCurrency(Action<S2C_ReqCurrency> onResult) => _server?.GetPlayerCurrency(onResult);
+
+        public void ReqSetEquipment(EquipmentType type, int level, Action<S2C_ResponseBase> onResult)
+        {
+
+        }
     }
 }
