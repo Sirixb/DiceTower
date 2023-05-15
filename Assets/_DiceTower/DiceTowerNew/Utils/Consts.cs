@@ -11,11 +11,12 @@ namespace DiceTowerNew
     {
         public const int MaxPlayerLife = 20; public const int WaitToShowBetDoubleScreen = 3;
 
-        public const int StartingPlayerLife = 10;
-        public const int StartingPlayerCoins = 12;
-
         public static class IDs
         {
+
+            public const int StartingPlayerLife = 10;
+            public const int StartingPlayerCoins = 12;
+
             public const string GameName = "Dice Tower"; public const string GoblinEnemyAssetBundleID = "GoblinNew";
 
 
@@ -25,6 +26,10 @@ namespace DiceTowerNew
                 {
                     return "CombatRoomUIPrefab";
                 }
+                if (typeof(T) == typeof(TreasureRoomUI))
+                {
+                    return "TreasureRoomUI";
+                }
 
                 Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
 
@@ -32,6 +37,6 @@ namespace DiceTowerNew
             }
         }
 
-        
+
     }
 }
