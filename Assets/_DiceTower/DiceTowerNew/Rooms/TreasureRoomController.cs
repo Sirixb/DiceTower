@@ -39,8 +39,7 @@ namespace DiceTowerNew
 			{
 				IsPlayerWin = true,
 				label = prize.Label,
-				amount = prize.Amount,
-				// EquipmentWon
+				RewardWon =  new RewardInfo{ Amount = prize.Amount, Type = prize.rewardType, EnumValue = prize.rewardIndex} 
 			});
 
 		}

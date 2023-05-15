@@ -3,6 +3,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -62,11 +63,10 @@ namespace DiceTowerNew
 	
 	public class TreasureRoomResultInfo : ActivityResult
 	{
-
+		public Sprite sprite;
 		public string icon { get; set; }
 		public string label { get; set; }
-		public int amount { get; set; }
-		public EquipmentType EquipmentWon { get; set; }
+		public RewardInfo RewardWon { get; set; }
 	}
 	
 	public class RunActityResultInfo : ActivityResult
@@ -116,6 +116,7 @@ namespace DiceTowerNew
 	{
 		public RewardType Type { get; set; }
 		public int EnumValue { get; set; } // will be use to query enums.
+		public int Amount { get; set; }
 	}
 
 	public class Reward
@@ -382,8 +383,9 @@ namespace DiceTowerNew
 		// Boots
 
 		// Head
-		PoisonusHelmet
+		PoisonusHelmet,
 		// 
+		Sword
 	}
 
 	public enum PlayerResources

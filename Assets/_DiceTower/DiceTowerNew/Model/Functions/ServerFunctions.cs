@@ -109,37 +109,37 @@ namespace DiceTowerNew
 
 			var random = new Random();
 
-			var floorsCount = 1;//random.Next(3, 7);
+			var floorsCount = random.Next(3, 7);//1;
 			var floors = new TowerFloorData[floorsCount];
-			floors[0] = new TowerFloorData{ RoomTypes = new RoomType[]{RoomType.Treasure}};
+			floors[0] = new TowerFloorData{ RoomTypes = new RoomType[]{RoomType.Treasure}};//Testing Rooms eliminar
 			
 			_roomsData_TEST = new (IRoomBaseData, RoomType)[floors.Length][];
-			_roomsData_TEST[0] = new (IRoomBaseData, RoomType)[] { (null, RoomType.Treasure) };
+			_roomsData_TEST[0] = new (IRoomBaseData, RoomType)[] { (null, RoomType.Treasure) };//Testing Rooms
 
-			// for (int i = 0; i < floors.Length; i++)
-			// {
-			//     // fix, from 1 to 3
-			//     var roomsCount = random.Next(0, 3);
+			for (int i = 0; i < floors.Length; i++)
+			{
+			    // fix, from 1 to 3
+			    var roomsCount = random.Next(0, 3);
 
-			//     // remove the "+1"
-			//     var count = roomsCount + 1;
+			    // remove the "+1"
+			    var count = roomsCount + 1;
 
-			//     var roomsTypes = new RoomType[count];
+			    var roomsTypes = new RoomType[count];
 
-			//     _roomsData_TEST[i] = new (IRoomBaseData, RoomType)[count];
+			    _roomsData_TEST[i] = new (IRoomBaseData, RoomType)[count];
 
-			//     for (int j = 0; j < roomsCount; j++)
-			//     {
-			//         roomsTypes[j] = (RoomType)random.Next(0, 4);
+			    for (int j = 0; j < roomsCount; j++)
+			    {
+			        roomsTypes[j] = (RoomType)random.Next(0, 4);
 
-			//         _roomsData_TEST[i][j] = (null, roomsTypes[j]);
-			//     }
+			        _roomsData_TEST[i][j] = (null, roomsTypes[j]);
+			    }
 
-			//     // remove
-			//     roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
+			    // remove
+			    roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
 
-			//     floors[i] = new TowerFloorData() { RoomTypes = roomsTypes };
-			// }
+			    floors[i] = new TowerFloorData() { RoomTypes = roomsTypes };
+			}
 
 			// Map Configuration
 			_data_TEST = response.Floors = floors;
@@ -185,7 +185,7 @@ namespace DiceTowerNew
 
 			var room = _roomsData_TEST[msg.FloorIndex][msg.IndexIndex];
 
-			if (room.Item1 == default)
+			if (room.Item1 == default)//.Item1 Test
 			{
 				switch (room.Item2)
 				{

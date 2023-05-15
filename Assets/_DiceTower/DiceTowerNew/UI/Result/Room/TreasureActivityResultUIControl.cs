@@ -17,7 +17,7 @@ namespace DiceTowerNew
 
             // _resultUI.SetIcon(info.icon);
             _resultUI.SetLabel(info.label);
-            _resultUI.SetAmount(info.amount);
+            // _resultUI.SetAmount(info.amount);
             // _resultUI.SetCoinPurseTotal(info.TotalCoins);
             // _resultUI.SetHealthValue(info.TotalLife, info.PlayerMaxLife);
             // _resultUI.SetLostCoins(info.LostCoins);
