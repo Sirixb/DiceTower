@@ -240,7 +240,7 @@ namespace DiceTowerNew
 
 
             //TODO: ---- Remove this, life should not be restarted!---------------
-            rundata.Life = 20;
+            rundata.Life = 1;
             //-------------------------
 
             _db.WriteFloorInfo(floorIndex, roomIndex);
@@ -367,31 +367,43 @@ namespace DiceTowerNew
             var data = _db.GetCurrentRoomData() as CombatRoomData;
 
             // TODO: has to take into account if the bet was increased, and which types of enemies change the amount of coins bet
-            var coinsBet = data.Enemies.Length;
+            var coinsBet = 0;
 
-            var randomReward = GetRandomReward();
+            var rewards = default(RewardInfo[]);
 
-            if (randomReward is CurrencyReward)
+            bool isPlayerAlive = playerRunData.Life > 0;
+
+            if (isPlayerAlive)
             {
-                var currency = (randomReward as CurrencyReward);
+                var randomReward = GetRandomReward();
 
-                playerRunData.TotalCoins += coinsBet * 2;
-                currency.Amount = coinsBet;
+                rewards = new RewardInfo[] { randomReward };
+
+                coinsBet = data.Enemies.Length;
+
+                if (randomReward is CurrencyReward)
+                {
+                    var currency = (randomReward as CurrencyReward);
+
+                    playerRunData.TotalCoins += coinsBet * 2;
+                    currency.Amount = coinsBet;
+                }
+                else
+                {
+                    playerRunData.TotalCoins += coinsBet;
+                }
             }
-            else
-            {
-                playerRunData.TotalCoins += coinsBet;
-            }
+            
 
             response.ResultInfo = new CombatRoomResult()
             {
-                IsPlayerWin = playerRunData.Life > 0,
+                IsPlayerWin = isPlayerAlive,
                 TotalCoins = playerRunData.TotalCoins,
                 EnemiesBeaten = data.Enemies.Length,
                 CoinsObtained = coinsBet,
-                LostCoins = playerRunData.Life > 0 ? 0 : coinsBet,
+                LostCoins = -1,//playerRunData.Life > 0 ? 0 : coinsBet,
                 TotalLife = playerRunData.Life,
-                Rewards = new RewardInfo[] { randomReward }
+                Rewards = rewards
             };
 
 

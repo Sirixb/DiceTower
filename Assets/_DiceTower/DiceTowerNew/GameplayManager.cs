@@ -63,9 +63,45 @@ namespace DiceTowerNew
 
         private void OnRoomActivityFinished(ActivityResult result)
         {
+            _currentRoom.UI.ResultControl.ShowResult(result, () => CheckRewards(result));
+
+            //if (result.IsPlayerWin)
+            //{
+            //    _currentRoom.UI.ResultControl.ShowResult(result, () => CheckRewards(result));
+            //}
+            //else
+            //{
+            //    NetSender.ReqEndRun((msg) =>
+            //    {
+            //        ShowRunSummaryUI(msg.Result);
+            //    });
+            //}
+        }
+
+        // Test method
+        private void CheckRewards(ActivityResult result)
+        {
             if (result.IsPlayerWin)
             {
-                _currentRoom.UI.ResultControl.ShowResult(result, () => CheckRewards(result));
+                if (result.Rewards != null)
+                {
+                    var index = Array.FindIndex(result.Rewards, x => x is EquipmentReward);
+
+                    if (index >= 0)
+                    {
+                        var reward = (EquipmentReward)result.Rewards[index];
+
+                        NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
+                        {
+                            Debug.Log("replace equipment: " + reward.Value.Name);
+                            OnWinResult(result);
+                        });
+
+                        return;
+                    }
+                }
+
+                OnWinResult(result);
             }
             else
             {
@@ -74,30 +110,6 @@ namespace DiceTowerNew
                     ShowRunSummaryUI(msg.Result);
                 });
             }
-        }
-
-        // Test method
-        private void CheckRewards(ActivityResult result)
-        {
-            if (result.Rewards != null)
-            {
-                var index = Array.FindIndex(result.Rewards, x => x is EquipmentReward);
-
-                if (index >= 0)
-                {
-                    var reward = (EquipmentReward)result.Rewards[index];
-
-                    NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
-                    {
-                        Debug.Log("replace equipment: " + reward.Value.Name);
-                        OnWinResult(result);
-                    });
-
-                    return;
-                }
-            }
-            
-            OnWinResult(result);
         }
 
         // After the result is shown and the user clicks continue.
