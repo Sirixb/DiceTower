@@ -61,12 +61,12 @@ namespace DiceTowerNew
         /// <summary>Clean and close room's resources.</summary>
         void IRoomBase.OnClosed()
         {
+            OnClosed();
+
             // TODO: don't destroy, reuse
             GameObject.Destroy(_roomUI.gameObject);
             _roomUI = default;
-
             // Clear resources.
-            OnClosed();
         }
 
         protected abstract void OnClosed();

@@ -240,7 +240,7 @@ namespace DiceTowerNew
 
 
             //TODO: ---- Remove this, life should not be restarted!---------------
-            rundata.Life = 1;
+            rundata.Life = 20;
             //-------------------------
 
             _db.WriteFloorInfo(floorIndex, roomIndex);
