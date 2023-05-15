@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using DiceTower.Shared;
+using Newtonsoft.Json;
 using System;
 
 namespace DiceTowerNew
@@ -30,13 +31,6 @@ namespace DiceTowerNew
         public FloorInfo FloorInfo { get; set; }
     }
 
-
-    [Serializable]
-    public class C2S_ReqPlayerData : C2S_MessageBase
-    {
-
-    }
-
     [Serializable]
     public class C2S_ReqReplaceEquipment : C2S_MessageBase
     {
@@ -47,6 +41,14 @@ namespace DiceTowerNew
     [Serializable]
     public class C2S_ReqRewards : C2S_MessageBase
     {
-        public RewardInfo[] RewardsInfo { get; set; }
+        [JsonProperty] public RewardInfo[] RewardsInfo { get; set; }
+    }
+
+    [Serializable]
+    public class C2S_ReqAddCurrency : C2S_MessageBase
+    {
+        [JsonProperty] public CurrencyType Type { get; set; }
+        [JsonProperty] public int Amount { get; set; }
+
     }
 }

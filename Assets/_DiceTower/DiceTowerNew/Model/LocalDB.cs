@@ -1,8 +1,8 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Threading.Tasks;
 using System.Linq;
 using System.Text;
+using DiceTower.Shared;
 
 namespace DiceTowerNew
 {
@@ -16,7 +16,7 @@ namespace DiceTowerNew
 
         private IRoomBaseData[][] _currentRoomsData;
         private Dictionary<EquipmentType, List<Equipment>> _equipmentDatabase;
-
+        private Dictionary<CurrencyType, int> _currencies;
 
         public LocalDB()
         {
@@ -30,17 +30,26 @@ namespace DiceTowerNew
             equipment.SetEquipment(EquipmentType.Belt, BeltEquipment.Default);
             equipment.SetEquipment(EquipmentType.Boots, BootsEquipment.Default);
 
+            _currencies = new Dictionary<CurrencyType, int>()
+            {
+                { CurrencyType.CO, 12 },
+                { CurrencyType.DM, 0 },
+                { CurrencyType.HC, 0 },
+                { CurrencyType.IR, 0 },
+                { CurrencyType.KY, 0 },
+                { CurrencyType.LT, 0 },
+
+            };
 
             _playerData = new PlayerData()
             {
-                Coins = 12,
                 Life = 10,
                 Equipment = equipment,
                 Hero = new HeroData() { Hero = HeroType.Warrior },
                 Intuition = 0
             };
 
-            _playerRunData = new PlayerRunData() { TotalCoins = _playerData.Coins, Life = _playerData.Life, Equipment = _playerData.Equipment };
+            _playerRunData = new PlayerRunData() { Life = _playerData.Life, Equipment = _playerData.Equipment };
         }
 
         private void InitEquipmentDatabase()
@@ -241,7 +250,7 @@ namespace DiceTowerNew
             _playerRunData = new PlayerRunData()
             {
                 Life = _playerData.Life,
-                TotalCoins = _playerData.Coins,
+                TotalCoins = _currencies[CurrencyType.CO],
                 Equipment = _playerData.Equipment,
             };
         }
@@ -249,6 +258,16 @@ namespace DiceTowerNew
         public IRoomBaseData GetCurrentRoomData()
         {
             return _currentRoomsData[_currentFloorInfo.FloorIndex][_currentFloorInfo.RoomIndex];
+        }
+
+        public void WriteCurrency(CurrencyType type, int amount)
+        {
+            _currencies[type] = amount;
+        }
+
+        public Dictionary<CurrencyType, int> GetCurrency()
+        {
+            return _currencies;
         }
     }
 }

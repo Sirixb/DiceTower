@@ -20,9 +20,9 @@ namespace DiceTowerNew
         /// </summary>
         /// <param name="s2c_ReqCurrency"></param>
         /// <exception cref="NotImplementedException"></exception>
-        public void GetPlayerCurrency(Action<S2C_ReqCurrency> s2c_ReqCurrency)
+        public void GetPlayerCurrency(Action<S2C_ReqCurrency> onResult)
         {
-            throw new NotImplementedException();
+            SafeInvoke(ServerFunctions.SendReqPlayerCurrency, onResult);
         }
 
         public void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult)
@@ -76,6 +76,13 @@ namespace DiceTowerNew
 
         }
 
+
+        public void ReqAddCurrency(C2S_ReqAddCurrency msg, Action<S2C_ResponseBase> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendAddCurrency, onResult, msg);
+
+        }
+
         private void SafeInvoke<T1, T2>(Func<T1, T2> serverFunc, Action<T2> onResult, T1 msg) where T1: C2S_MessageBase where T2 : S2C_ResponseBase
         {
             Invoke(serverFunc(msg), onResult);
@@ -97,5 +104,6 @@ namespace DiceTowerNew
                 UnityEngine.Debug.LogError($"Result Error: '{result.GetType().Name}' ({result.ErrorMessage})");
             }
         }
+
     }
 }

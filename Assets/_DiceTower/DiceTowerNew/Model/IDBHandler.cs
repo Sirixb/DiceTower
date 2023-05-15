@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DiceTower.Shared;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -20,6 +21,8 @@ namespace DiceTowerNew
         void WritePlayerRunData(PlayerRunData runData);
         void WriteFloorInfo(int floor, int roomIndex);
         void WriteRoomsData(IRoomBaseData[][] rooms);
+        void WriteCurrency(CurrencyType type, int amount);
+        Dictionary<CurrencyType, int> GetCurrency();
 
         void RestartRunData();
         IRoomBaseData GetCurrentRoomData();

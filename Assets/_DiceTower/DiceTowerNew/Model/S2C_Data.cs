@@ -77,7 +77,7 @@ namespace DiceTowerNew
     [Serializable]
     public class S2C_ReqCurrency : S2C_ResponseBase
     {
-        public Dictionary<CurrencyType, int> Currencies { get; set; }
+        public Dictionary<CurrencyType, int> Currency { get; set; }
     }
 
     [Serializable]

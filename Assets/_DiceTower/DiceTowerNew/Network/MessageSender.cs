@@ -18,6 +18,7 @@ namespace DiceTowerNew
         void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult);
         void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
         void ReqReplaceEquipment(C2S_ReqReplaceEquipment msg, Action<S2C_ResponseBase> value);
+        void ReqAddCurrency(C2S_ReqAddCurrency msg, Action<S2C_ResponseBase> onResult);
 
 
 
@@ -25,7 +26,6 @@ namespace DiceTowerNew
 
 
         void GetPlayerCurrency(Action<S2C_ReqCurrency> s2c_ReqCurrency);
-
     }
 
     public class ClientMsgSender
@@ -102,7 +102,13 @@ namespace DiceTowerNew
         /// <summary>'Amount's' negative values means substract.</summary>
         public void ReqAddCurrency(CurrencyType type, int amount, Action<S2C_ResponseBase> onResult)
         {
-            throw new Exception("TODO");
+            var msg = new C2S_ReqAddCurrency()
+            {
+                Type = type,
+                Amount = amount,
+            };
+
+            _server.ReqAddCurrency(msg, onResult);
         }
 
         public void ReqReplaceEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ResponseBase> onResult)
@@ -115,6 +121,8 @@ namespace DiceTowerNew
 
             _server.ReqReplaceEquipment(msg, onResult);
         }
+
+
 
         public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
         {

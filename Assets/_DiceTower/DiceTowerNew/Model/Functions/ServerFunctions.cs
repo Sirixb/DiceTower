@@ -1,4 +1,5 @@
-﻿using DiceTower.Shared;
+﻿using Codice.Client.BaseCommands;
+using DiceTower.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -140,12 +141,14 @@ namespace DiceTowerNew
         {
             var runData = _db.GetPlayerRunData();
 
+            var currency = _db.GetCurrency();
+
             var runResult = new RunResult()
             {
                 IsPlayerWin = runData.IsRunWin,
                 TotalEnemiesBeaten = runData.TotalEnemiesBeaten,
                 Rewards = runData.RewardsObtained.ToArray(),
-                TotalCoins = runData.TotalCoins,
+                TotalCoins = currency[CurrencyType.CO],
             };
 
             var response = new S2C_RunSummary()
@@ -196,7 +199,12 @@ namespace DiceTowerNew
                             enemies[i] = EnemyRaceType.Goblin;
                         }
 
-                        rundata.TotalCoins -= enemies.Length;
+                        var currency = _db.GetCurrency();
+                        var coinsAmount = currency[CurrencyType.CO] - enemies.Length;
+
+                        _db.WriteCurrency(CurrencyType.CO, coinsAmount);
+                        
+                        rundata.TotalCoins = coinsAmount;
 
                         room = new CombatRoomData()
                         {
@@ -346,7 +354,7 @@ namespace DiceTowerNew
             return response;
         }
 
-        public S2C_PlayerData SendPlayerData(C2S_ReqPlayerData msg)
+        public S2C_PlayerData SendPlayerData()
         {
             var response = new S2C_PlayerData()
             {
@@ -365,6 +373,7 @@ namespace DiceTowerNew
             var playerRunData = _db.GetPlayerRunData();
 
             var data = _db.GetCurrentRoomData() as CombatRoomData;
+            var currencyData = _db.GetCurrency();
 
             // TODO: has to take into account if the bet was increased, and which types of enemies change the amount of coins bet
             var coinsBet = 0;
@@ -385,20 +394,19 @@ namespace DiceTowerNew
                 {
                     var currency = (randomReward as CurrencyReward);
 
-                    playerRunData.TotalCoins += coinsBet * 2;
-                    currency.Amount = coinsBet;
+                    _db.WriteCurrency(currency.Type, currencyData[currency.Type] + coinsBet * 2);
                 }
                 else
                 {
-                    playerRunData.TotalCoins += coinsBet;
+                    _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO] + coinsBet);
                 }
             }
-            
+
 
             response.ResultInfo = new CombatRoomResult()
             {
                 IsPlayerWin = isPlayerAlive,
-                TotalCoins = playerRunData.TotalCoins,
+                TotalCoins = currencyData[CurrencyType.CO],
                 EnemiesBeaten = data.Enemies.Length,
                 CoinsObtained = coinsBet,
                 LostCoins = -1,//playerRunData.Life > 0 ? 0 : coinsBet,
@@ -412,6 +420,15 @@ namespace DiceTowerNew
             _db.WritePlayerRunData(playerRunData);
 
             return response;
+        }
+
+        public S2C_ResponseBase SendAddCurrency(C2S_ReqAddCurrency msg)
+        {
+            var currencies = _db.GetCurrency();
+
+            _db.WriteCurrency(msg.Type, currencies[msg.Type] + msg.Amount);
+
+            return new S2C_ResponseBase() { Success = ErrorCode.Success };
         }
 
         private RewardInfo GetRandomReward()
@@ -444,7 +461,7 @@ namespace DiceTowerNew
                 var type = CurrencyType.CO; //(CurrencyType)random.Next(1, length);
 
                 reward = new CurrencyReward() { Type = type };
-                
+
             }
 
             return reward;
@@ -465,6 +482,16 @@ namespace DiceTowerNew
             _db.WritePlayerData(playerData);
 
             return new S2C_ResponseBase() { Success = ErrorCode.Success };
+        }
+
+        public S2C_ReqCurrency SendReqPlayerCurrency()
+        {
+            var response = new S2C_ReqCurrency()
+            {
+                Currency = _db.GetCurrency()
+            };
+
+            return response;
         }
     }
 }

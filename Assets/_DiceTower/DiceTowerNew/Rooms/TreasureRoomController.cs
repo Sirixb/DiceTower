@@ -51,7 +51,7 @@ namespace DiceTowerNew
             {
                 IsPlayerWin = true,
                 Label = prize.Label,
-                RewardWon = reward
+                Rewards = new RewardInfo[] { reward }
             });
 
         }

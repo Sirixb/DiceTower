@@ -48,7 +48,6 @@ namespace DiceTowerNew
 	public class TreasureRoomActivityResult : ActivityResult
 	{
 		public string Label { get; set; }
-		public RewardInfo RewardWon{ get; set; }
 	}
 
 	[Serializable]
@@ -293,7 +292,6 @@ namespace DiceTowerNew
 	public class PlayerData : ICloneable
 	{
 		public HeroData Hero { get; set; }
-		public int Coins { get; set; }
 		public int Life { get; set; }
 		public int Intuition { get; set; }
 		public PlayerEquipment Equipment { get; set; }
@@ -413,7 +411,7 @@ namespace DiceTowerNew
 	public struct AbstractEnum
 	{
 		// This can be any kind of number value (int, shot, etc..)
-		[JsonProperty] public object EnumValue { get; set; }
+		[JsonProperty] public int EnumValue { get; set; }
 
 		// The name of the enum selected
 		[JsonProperty] public string Name { get; set; }
@@ -423,13 +421,13 @@ namespace DiceTowerNew
 			return new AbstractEnum()
 			{
 				Name = Enum.GetName(enumValue.GetType(), enumValue),
-				EnumValue = Convert.ChangeType(enumValue, enumValue.GetTypeCode())
+				EnumValue = (int)Convert.ChangeType(enumValue, enumValue.GetTypeCode())
 			};
 		}
 
 		public static implicit operator int(AbstractEnum enumValue)
 		{
-			return (int)enumValue.EnumValue;
+			return enumValue.EnumValue;
 		}
 
 		public static implicit operator string(AbstractEnum enumValue)

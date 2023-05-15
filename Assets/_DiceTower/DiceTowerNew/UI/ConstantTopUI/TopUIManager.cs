@@ -43,8 +43,8 @@ namespace DiceTowerNew {
                         var firstContainerQuantity = 0;
 
                         // If the currency result is not null and have the currencies searched, used them to update the top ui
-                        if (_response is not null and { Currencies: not null } && _response.Currencies.TryGetValue(CurrencyType.CO, out int _coins) &&
-                            (_firstContainer._isUsingCurrency ? _response.Currencies.TryGetValue(_firstContainer._currencyType ?? CurrencyType.None, out firstContainerQuantity) : true)) 
+                        if (_response is not null and { Currency: not null } && _response.Currency.TryGetValue(CurrencyType.CO, out int _coins) &&
+                            (_firstContainer._isUsingCurrency ? _response.Currency.TryGetValue(_firstContainer._currencyType ?? CurrencyType.None, out firstContainerQuantity) : true)) 
                         {
                             if (!_firstContainer._isUsingCurrency) {
                                 //TODO: call request to get playerdata helth and set firstContainerQuantity with this value

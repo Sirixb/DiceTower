@@ -77,7 +77,7 @@ namespace DiceTower.Remote.PlayerData {
                         ?.ToDictionary(x => x.Key, x => x.Value);
 
                     _callback?.Invoke(currencies is not null
-                        ? new S2C_ReqCurrency() { Success = ErrorCode.Success, Currencies = currencies }
+                        ? new S2C_ReqCurrency() { Success = ErrorCode.Success, Currency = currencies }
                         : new S2C_ReqCurrency() { Success = ErrorCode.Fail, ErrorMessage = result.Error?.Message ?? "There aren't currencies registered to this player" });
                 });
         }

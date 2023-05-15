@@ -58,5 +58,10 @@ namespace DiceTowerNew {
         {
             throw new NotImplementedException();
         }
+
+        public void ReqAddCurrency(C2S_ReqAddCurrency msg, Action<S2C_ResponseBase> onResult)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

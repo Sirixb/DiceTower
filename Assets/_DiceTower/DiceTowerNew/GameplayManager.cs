@@ -85,11 +85,9 @@ namespace DiceTowerNew
             {
                 if (result.Rewards != null)
                 {
-                    var index = Array.FindIndex(result.Rewards, x => x is EquipmentReward);
-
-                    if (index >= 0)
+                    if (result.Rewards[0] is EquipmentReward)
                     {
-                        var reward = (EquipmentReward)result.Rewards[index];
+                        var reward = (EquipmentReward)result.Rewards[0];
 
                         NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
                         {
@@ -99,7 +97,22 @@ namespace DiceTowerNew
 
                         return;
                     }
+                    else if (result.Rewards[0] is CurrencyReward)
+                    {
+                        var reward = (CurrencyReward)result.Rewards[0];
+
+                        NetSender.ReqAddCurrency(reward.Type, reward.Amount, (msg) =>
+                        {
+                            Debug.Log($"Adds currency: {reward.Type}, " + reward.Amount);
+                            OnWinResult(result);
+                        });
+
+                        return;
+                    }
+
+                    Debug.Log("Reward of type: " + result.Rewards[0].GetType().Name);
                 }
+
 
                 OnWinResult(result);
             }
