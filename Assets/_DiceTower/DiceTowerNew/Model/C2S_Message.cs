@@ -1,5 +1,4 @@
-﻿using DiceTower.Shared;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System;
 
 namespace DiceTowerNew
