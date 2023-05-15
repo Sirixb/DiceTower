@@ -70,9 +70,10 @@ namespace DiceTowerNew
             SafeInvoke(ServerFunctions.SendCombatRoomResult, onResult);
         }
 
-        public void ReqSetEquipment(Action<S2C_ResponseBase> value)
+        public void ReqReplaceEquipment(C2S_ReqReplaceEquipment msg, Action<S2C_ResponseBase> onResult)
         {
-            throw new Exception("TODO");
+            SafeInvoke(ServerFunctions.SendReplaceEquipment, onResult, msg);
+
         }
 
         private void SafeInvoke<T1, T2>(Func<T1, T2> serverFunc, Action<T2> onResult, T1 msg) where T1: C2S_MessageBase where T2 : S2C_ResponseBase

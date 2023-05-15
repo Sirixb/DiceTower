@@ -357,6 +357,7 @@ namespace DiceTowerNew
     public enum SwordEquipment
     {
         Default,
+        MasterSword,
     }
 
     public enum HelmetEquipment
@@ -434,6 +435,11 @@ namespace DiceTowerNew
         {
             return enumValue.Name;
         }
+
+        public override string ToString()
+        {
+            return $"[{Name}: {EnumValue}]";
+        }
     }
 
     //public class EquipmentEnhancements
@@ -452,14 +458,14 @@ namespace DiceTowerNew
     [Serializable]
     public class PlayerEquipment : ICloneable
     {
-        [JsonProperty]private Dictionary<EquipmentType, int> _bodyEquipment;
+        [JsonProperty]private Dictionary<EquipmentType, AbstractEnum> _bodyEquipment;
 
         public PlayerEquipment()
         {
-            _bodyEquipment = new Dictionary<EquipmentType, int>();           
+            _bodyEquipment = new Dictionary<EquipmentType, AbstractEnum>();           
         }
 
-        public void SetEquipment(EquipmentType type, int equipment, int level = 0)
+        public void SetEquipment(EquipmentType type, AbstractEnum equipment, int level = 0)
         {
             if (!_bodyEquipment.ContainsKey(type))
             {
@@ -481,7 +487,7 @@ namespace DiceTowerNew
             return _bodyEquipment.Values.ElementAt(index);
         }
 
-        public KeyValuePair<EquipmentType, int>[] GetAllEquipment()
+        public KeyValuePair<EquipmentType, AbstractEnum>[] GetAllEquipment()
         {
             return _bodyEquipment.ToArray();
         }

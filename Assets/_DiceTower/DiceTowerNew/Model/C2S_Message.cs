@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Newtonsoft.Json;
+using System;
 
 namespace DiceTowerNew
 {
@@ -22,7 +23,7 @@ namespace DiceTowerNew
     {
         public PairCompare[] Pairs { get; set; }
     }
-    
+
     [Serializable]
     public class C2S_ReqGeneratedRoom : C2S_MessageBase
     {
@@ -36,13 +37,12 @@ namespace DiceTowerNew
 
     }
 
-
     [Serializable]
-    public class C2S_ReqPlayerRunData : C2S_MessageBase
+    public class C2S_ReqReplaceEquipment : C2S_MessageBase
     {
-
+        [JsonProperty] public EquipmentType Type { get; set; }
+        [JsonProperty] public AbstractEnum EquipValue { get; set; }
     }
-
 
     [Serializable]
     public class C2S_ReqRewards : C2S_MessageBase

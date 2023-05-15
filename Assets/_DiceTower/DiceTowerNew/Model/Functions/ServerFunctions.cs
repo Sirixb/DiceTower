@@ -22,9 +22,9 @@ namespace DiceTowerNew
             var random = new Random();
 
             // Randomizes the quipment order
-            var runData = _db.GetPlayerRunData();
+            var playerData = _db.GetPlayerData();
 
-            var runEquipment = runData.Equipment.GetAllEquipment().OrderBy(x => random.Next()).ToList();
+            var runEquipment = playerData.Equipment.GetAllEquipment().OrderBy(x => random.Next()).ToList();
 
             var equipments = _db.GetEquipmentsData();
 
@@ -357,6 +357,7 @@ namespace DiceTowerNew
             return response;
         }
 
+        // TODO: this should be called "SendRoom Result, and let the server figure out which room the player is playing"
         public S2C_ReqRoomResult SendCombatRoomResult()
         {
             var response = new S2C_ReqRoomResult();
@@ -401,7 +402,7 @@ namespace DiceTowerNew
             return response;
         }
 
-        private static RewardInfo GetRandomReward()
+        private RewardInfo GetRandomReward()
         {
             var random = new Random();
 
@@ -419,8 +420,8 @@ namespace DiceTowerNew
                 //enumValue = random.Next(1, equipmentLength);
                 reward = new EquipmentReward()
                 {
-                    Type = EquipmentType.Helmet,
-                    Value = HelmetEquipment.PoisonusHelmet,
+                    Type = EquipmentType.Sword,
+                    Value = SwordEquipment.MasterSword,
                 };
             }
             else if (rewardType == RewardType.Currency)
@@ -440,6 +441,18 @@ namespace DiceTowerNew
         public S2C_ResponseBase SendTowerInfo()
         {
             return null;
+        }
+
+        // TODO: the player run data needs to be notified of this change.
+        public S2C_ResponseBase SendReplaceEquipment(C2S_ReqReplaceEquipment msg)
+        {
+            var playerData = _db.GetPlayerData();
+
+            playerData.Equipment.SetEquipment(msg.Type, msg.EquipValue);
+
+            _db.WritePlayerData(playerData);
+
+            return new S2C_ResponseBase() { Success = ErrorCode.Success };
         }
     }
 }

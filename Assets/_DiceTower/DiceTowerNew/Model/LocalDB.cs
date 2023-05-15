@@ -23,14 +23,14 @@ namespace DiceTowerNew
             InitEquipmentDatabase();
             var equipment = new PlayerEquipment();
 
-            equipment.SetEquipment(EquipmentType.Sword, (int)SwordEquipment.Default);
-            equipment.SetEquipment(EquipmentType.Helmet, (int)HelmetEquipment.PoisonusHelmet);
-            equipment.SetEquipment(EquipmentType.Armor, (int)ArmorEquipment.Default);
-            equipment.SetEquipment(EquipmentType.Gloves, (int)GlovesEquipment.Default);
-            equipment.SetEquipment(EquipmentType.Belt, (int)BeltEquipment.Default);
-            equipment.SetEquipment(EquipmentType.Boots, (int)BootsEquipment.Default);
-            
-             
+            equipment.SetEquipment(EquipmentType.Sword, SwordEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Helmet, HelmetEquipment.PoisonusHelmet);
+            equipment.SetEquipment(EquipmentType.Armor, ArmorEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Gloves, GlovesEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Belt, BeltEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Boots, BootsEquipment.Default);
+
+
             _playerData = new PlayerData()
             {
                 Coins = 12,
@@ -64,6 +64,21 @@ namespace DiceTowerNew
                    Effect = Effect.None,
                    Dices = defaultDices,
                 },
+                new Equipment()
+                {
+                   EquipmentType = EquipmentType.Sword,
+                   EquipValue = SwordEquipment.MasterSword,
+                   Effect = Effect.None,
+                   Dices = new List<Die>() 
+                   {
+                      new Die() { DieValue = 7, IsCritic = false  },
+                      new Die() { DieValue = 9, IsCritic = false  },
+                      new Die() { DieValue = 12, IsCritic = false  },
+                      new Die() { DieValue = -8, IsCritic = false  },
+                      new Die() { DieValue = 26, IsCritic = false  },
+                      new Die() { DieValue = 61, IsCritic = false  },
+                   },
+                },
             };
 
 
@@ -93,7 +108,7 @@ namespace DiceTowerNew
                 }
             };
 
-         
+
             var Armor = new List<Equipment>()
             {
                 new Equipment()

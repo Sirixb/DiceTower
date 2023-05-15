@@ -76,13 +76,28 @@ namespace DiceTowerNew
             }
         }
 
+        // Test method
         private void CheckRewards(ActivityResult result)
         {
+            if (result.Rewards != null)
+            {
+                var index = Array.FindIndex(result.Rewards, x => x is EquipmentReward);
 
+                if (index >= 0)
+                {
+                    var reward = (EquipmentReward)result.Rewards[index];
 
+                    NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
+                    {
+                        Debug.Log("replace equipment: " + reward.Value.Name);
+                        OnWinResult(result);
+                    });
+
+                    return;
+                }
+            }
+            
             OnWinResult(result);
-
-
         }
 
         // After the result is shown and the user clicks continue.
