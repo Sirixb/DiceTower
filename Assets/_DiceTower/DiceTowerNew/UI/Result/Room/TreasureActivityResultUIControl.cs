@@ -7,16 +7,16 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class TreasureActivityResultUIControl : ActivityResultUIControlBase<TreasureRoomResultInfo>
+    public class TreasureActivityResultUIControl : ActivityResultUIControlBase<TreasureRoomActivityResult>
     {
         [SerializeField] private TreasureRoomResultUI _resultUI;
 
-        public override void ShowResult(TreasureRoomResultInfo info, Action onContinue)
+        public override void ShowResult(TreasureRoomActivityResult info, Action onContinue)
         {
             gameObject.SetActive(true);
 
             // _resultUI.SetIcon(info.icon);
-            _resultUI.SetLabel(info.label);
+            _resultUI.SetLabel(info.Label);
             // _resultUI.SetAmount(info.amount);
             // _resultUI.SetCoinPurseTotal(info.TotalCoins);
             // _resultUI.SetHealthValue(info.TotalLife, info.PlayerMaxLife);
