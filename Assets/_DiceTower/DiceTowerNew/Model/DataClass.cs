@@ -23,7 +23,8 @@ namespace DiceTowerNew
 	[Serializable]
 	public class TreasureRoomData : IRoomBaseData
 	{
-
+		// TODO
+		public List<object> Prizes { get; set; }
 	}
 
 	[Serializable]
@@ -397,11 +398,11 @@ namespace DiceTowerNew
 	public class Equipment
 	{
 		public EquipmentType EquipmentType { get; set; }
-		public AbstractEnum EquipValue { get; set; }
+		public AbstractEnum EquipValue { get; set; } // Set the actual equioment enum (sword, helmet, boots etc..)
 		public int Level { get; set; }
 		public List<Die> Dices { get; set; }
 		public Effect Effect { get; set; }
-
+		
 		public Equipment()
 		{
 			Dices = new List<Die>();
@@ -411,7 +412,6 @@ namespace DiceTowerNew
 	[Serializable]
 	public struct AbstractEnum
 	{
-		// This can be any kind of number value (int, shot, etc..)
 		[JsonProperty] public int EnumValue { get; set; }
 
 		// The name of the enum selected

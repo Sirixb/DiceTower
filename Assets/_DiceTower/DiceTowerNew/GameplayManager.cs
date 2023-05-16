@@ -78,7 +78,7 @@ namespace DiceTowerNew
             //}
         }
 
-        // Test method
+        // Test method, remove
         private void CheckRewards(ActivityResult result)
         {
             if (result.IsPlayerWin)

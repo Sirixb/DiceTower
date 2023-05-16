@@ -17,6 +17,7 @@ namespace DiceTowerNew
         private IRoomBaseData[][] _currentRoomsData;
         private Dictionary<EquipmentType, List<Equipment>> _equipmentDatabase;
         private Dictionary<CurrencyType, int> _currencies;
+        private List<Equipment> _unlockedEquipment;
 
         public LocalDB()
         {
@@ -50,6 +51,8 @@ namespace DiceTowerNew
             };
 
             _playerRunData = new PlayerRunData() { Life = _playerData.Life, Equipment = _playerData.Equipment };
+
+            _unlockedEquipment = new List<Equipment>();
         }
 
         private void InitEquipmentDatabase()
@@ -78,7 +81,7 @@ namespace DiceTowerNew
                    EquipmentType = EquipmentType.Sword,
                    EquipValue = SwordEquipment.MasterSword,
                    Effect = Effect.None,
-                   Dices = new List<Die>() 
+                   Dices = new List<Die>()
                    {
                       new Die() { DieValue = 7, IsCritic = false  },
                       new Die() { DieValue = 9, IsCritic = false  },
@@ -268,6 +271,21 @@ namespace DiceTowerNew
         public Dictionary<CurrencyType, int> GetCurrency()
         {
             return _currencies;
+        }
+
+        public List<Equipment> GetUnlockedEquipment()
+        {
+            return _unlockedEquipment;
+        }
+
+        public void WriteUnlockedEquipment(EquipmentType type, AbstractEnum value)
+        {
+            var equipment = _equipmentDatabase[type][value.EnumValue];
+
+            if (!_unlockedEquipment.Contains(equipment))
+            {
+                _unlockedEquipment.Add(equipment);
+            }
         }
     }
 }

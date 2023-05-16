@@ -54,12 +54,17 @@ namespace DiceTowerNew {
             throw new NotImplementedException();
         }
 
-        public void ReqReplaceEquipment(C2S_ReqReplaceEquipment msg, Action<S2C_ResponseBase> value)
+        public void ReqReplaceEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> value)
         {
             throw new NotImplementedException();
         }
 
         public void ReqAddCurrency(C2S_ReqAddCurrency msg, Action<S2C_ResponseBase> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqUnlockedEquipments(Action<S2C_ReqUnlockedEquipments> onResult)
         {
             throw new NotImplementedException();
         }

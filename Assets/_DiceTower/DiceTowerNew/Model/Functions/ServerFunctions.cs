@@ -401,6 +401,13 @@ namespace DiceTowerNew
                 }
                 else
                 {
+                    if (randomReward is EquipmentReward)
+                    {
+                        var equipment = randomReward as EquipmentReward;
+
+                        _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
+                    }
+
                     _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO] + coinsBet);
                 }
 
@@ -479,13 +486,22 @@ namespace DiceTowerNew
             return reward;
         }
 
+        public S2C_ReqUnlockedEquipments SendUnlockedEquipments()
+        {
+            return new S2C_ReqUnlockedEquipments()
+            {
+                Equipment = _db.GetUnlockedEquipment(),
+                Success = ErrorCode.Success
+            };
+        }                                                                                                                                                                                                                                          
+
         public S2C_ResponseBase SendTowerInfo()
         {
             return null;
         }
 
         // TODO: the player run data needs to be notified of this change.
-        public S2C_ResponseBase SendReplaceEquipment(C2S_ReqReplaceEquipment msg)
+        public S2C_ResponseBase SendReplaceEquipment(C2S_EquipmentValue msg)
         {
             var playerData = _db.GetPlayerData();
 
