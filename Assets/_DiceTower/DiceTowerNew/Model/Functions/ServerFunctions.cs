@@ -61,7 +61,7 @@ namespace DiceTowerNew
 
             var random = new Random();
 
-            var floorsCount = random.Next(3, 7);
+            var floorsCount = 1;//random.Next(3, 7);
 
             var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -149,6 +149,7 @@ namespace DiceTowerNew
                 TotalEnemiesBeaten = runData.TotalEnemiesBeaten,
                 Rewards = runData.RewardsObtained.ToArray(),
                 TotalCoins = currency[CurrencyType.CO],
+
             };
 
             var response = new S2C_RunSummary()
@@ -203,7 +204,7 @@ namespace DiceTowerNew
                         var coinsAmount = currency[CurrencyType.CO] - enemies.Length;
 
                         _db.WriteCurrency(CurrencyType.CO, coinsAmount);
-                        
+
                         rundata.TotalCoins = coinsAmount;
 
                         room = new CombatRoomData()
@@ -377,6 +378,7 @@ namespace DiceTowerNew
 
             // TODO: has to take into account if the bet was increased, and which types of enemies change the amount of coins bet
             var coinsBet = 0;
+            var coinsLost = 0;
 
             var rewards = default(RewardInfo[]);
 
@@ -387,7 +389,6 @@ namespace DiceTowerNew
                 var randomReward = GetRandomReward();
 
                 rewards = new RewardInfo[] { randomReward };
-
                 coinsBet = data.Enemies.Length;
 
                 if (randomReward is CurrencyReward)
@@ -402,6 +403,15 @@ namespace DiceTowerNew
                 {
                     _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO] + coinsBet);
                 }
+
+                playerRunData.RewardsObtained.Add(randomReward);
+                playerRunData.TotalEnemiesBeaten += data.Enemies.Length;
+
+                _db.WritePlayerRunData(playerRunData);
+            }
+            else
+            {
+                coinsLost = data.Enemies.Length;
             }
 
 
@@ -411,7 +421,7 @@ namespace DiceTowerNew
                 TotalCoins = currencyData[CurrencyType.CO],
                 EnemiesBeaten = data.Enemies.Length,
                 CoinsObtained = coinsBet,
-                LostCoins = -1,//playerRunData.Life > 0 ? 0 : coinsBet,
+                LostCoins = playerRunData.Life > 0 ? 0 : coinsLost,
                 TotalLife = playerRunData.Life,
                 Rewards = rewards
             };

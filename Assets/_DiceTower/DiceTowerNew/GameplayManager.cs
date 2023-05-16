@@ -101,12 +101,14 @@ namespace DiceTowerNew
                     {
                         var reward = (CurrencyReward)result.Rewards[0];
 
+                        // TODO: Remove. This operation has to be done in the server.
+                        // Here due the treasure room data is calculated in client side.
                         NetSender.ReqAddCurrency(reward.Type, reward.Amount, (msg) =>
                         {
                             Debug.Log($"Adds currency: {reward.Type}, " + reward.Amount);
                             OnWinResult(result);
                         });
-
+                        //---------------
                         return;
                     }
 

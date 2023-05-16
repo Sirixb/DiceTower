@@ -93,6 +93,7 @@ namespace DiceTowerNew
 	{
 		public EquipmentType Type { get; set; }
 		public AbstractEnum Value { get; set; }
+		public int Level { get; set; }
 	}
 
 	public class CurrencyReward : RewardInfo

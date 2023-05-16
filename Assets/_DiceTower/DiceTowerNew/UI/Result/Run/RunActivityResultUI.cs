@@ -13,6 +13,7 @@ namespace DiceTowerNew
         [SerializeField] private ScrollRect _scroll;
         [SerializeField] TextMeshProUGUI _totalCoinsCountText;
         [SerializeField] TextMeshProUGUI _enemiesBeatenCountText;
+        [SerializeField] private RunItemCollectedListUI _rewardsListUI;
 
         public Action OnContinue { get; set; }
 
@@ -36,12 +37,20 @@ namespace DiceTowerNew
             _enemiesBeatenCountText.text = totalEnemiesBeaten.ToString();
         }
 
-        public void SetTotalEquipmentFound(object data)
+        public void SetTotalEquipmentFound(RewardInfo[] data)
         {
             if (data != null)
             {
-                Debug.Log("Rewards amount: " + (int)data);
+                //Debug.Log("Rewards amount: " + (int)data);
             }
+            var itemInfo = new ItemInfo[data.Length];
+
+            for (int i = 0; i < itemInfo.Length; i++)
+            {
+                itemInfo[i] = new ItemInfo() { Sprite = null, Amount = 1 };
+            }
+            
+            _rewardsListUI.SetItems(itemInfo);
 
             _scroll.gameObject.SetActive(data != null);
         }
