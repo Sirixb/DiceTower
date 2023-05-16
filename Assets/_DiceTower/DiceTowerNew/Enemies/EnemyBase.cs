@@ -26,7 +26,9 @@ namespace DiceTowerNew
 
 
         [SerializeField] private EnemyUIControl _enemyUIControl;
+
         public EnemyRaceType Type { get; protected set; }
+        [field: SerializeField] public StateMachineController StateMachineController { get; private set; }
 
         public virtual void OnGameStarted() { }
         public abstract void OnBetIncreased();

@@ -3,7 +3,8 @@ using System;
 using System.Linq;
 using UnityEngine;
 
-namespace DiceTowerNew {
+namespace DiceTowerNew 
+{
     /// <summary>Database that contains every possible animation model used in <see cref="StateMachineController"/> to set a new state for any character</summary>
     [CreateAssetMenu(fileName = nameof(StateMachineDatabase), menuName = "DiceTowerScriptables/" + nameof(StateMachineDatabase))]
     public class StateMachineDatabase : ScriptableObject 

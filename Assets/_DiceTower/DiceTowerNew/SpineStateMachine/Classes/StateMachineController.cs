@@ -1,9 +1,11 @@
 using Spine;
 using Spine.Unity;
+using System;
 using UnityEngine;
 using AnimationState = Spine.AnimationState;
 
-namespace DiceTowerNew {
+namespace DiceTowerNew 
+{
     /// <summary>Manager that manages the animations of the character using Spine as tool</summary>
     public class StateMachineController : MonoBehaviour
     {
@@ -13,15 +15,18 @@ namespace DiceTowerNew {
         private AnimationState m_currentState;
 
         /// <summary>The Skeleton get property. When this property is set, modify automatically the <see cref="m_currentState"/> field</summary>
-        public SkeletonAnimation SkeletonAnimation { 
+        public SkeletonAnimation SkeletonAnimation 
+        { 
             get => skeletonAnimation; 
-            set { 
+            set 
+            { 
                 skeletonAnimation = value;
                 m_currentState = skeletonAnimation?.AnimationState;
             }
         }
 
-        private void Start() { 
+        private void Start() 
+        { 
             m_currentState = SkeletonAnimation?.AnimationState;
             skeletonAnimation.OnAnimationRebuild += skeletonAnimation => m_currentState = SkeletonAnimation?.AnimationState;
         }
@@ -34,32 +39,37 @@ namespace DiceTowerNew {
         /// </summary>
         /// <param name="stateMachineAnimationType">Animation state to reproduce</param>
         /// <param name="chainedStateAdditions">[Optional] States array used to play in index chain once the first state (<paramref name="stateMachineAnimationType"/>) is complete its first loop)</param>
-        public void SetAnimation(StateMachineAnimationType stateMachineAnimationType, StateMachineAnimationType[] chainedStateAdditions = null) {
+        public void SetAndPlayAnimation(StateMachineAnimationType stateMachineAnimationType, StateMachineAnimationType[] chainedStateAdditions = null, Action onCompleteAnimations = null) 
+        {
+            TrackEntry entryState = null;
+
             // If the state has value, use it to get the animation from database
-            if (stateMachineAnimationType is not StateMachineAnimationType.None) { 
+            if (stateMachineAnimationType is not StateMachineAnimationType.None) 
+            { 
                 var stateAnimationModel = m_stateMachineDatabase?.GetStateAnimationModel(SkeletonAnimation.skeletonDataAsset, stateMachineAnimationType);
-                TrackEntry entryState = null;
-                if (stateAnimationModel is not null) {
-                        entryState = m_currentState?.SetAnimation(
-                            stateAnimationModel.StateTrack,
-                            stateAnimationModel.GetRandom(),
-                            stateAnimationModel.IsLoop);
-
-                
-
-                    // Check if the chained arg is not null and have value. If so,Subscribe to Complete event a function that call the Add function and then unsubscribe the event
-                    if (entryState is not null && chainedStateAdditions is not null and { Length: > 0 })
-                        entryState.Complete += OnCompleteFirstLoop;
-                }
-                // Nested function that invoke Add function and unsubscribe this reference to Complete event to avoid call this more than once
-                void OnCompleteFirstLoop(TrackEntry trackEntry) {
-                    AddAnimation(StateMachineAnimationType.None, chainedStateAdditions);
-                    entryState.Complete -= OnCompleteFirstLoop;
-                }
+                if (stateAnimationModel is not null) 
+                    entryState = m_currentState?.SetAnimation(
+                        stateAnimationModel.StateTrack,
+                        stateAnimationModel.GetRandom(),
+                        stateAnimationModel.IsLoop);
             }
 
             // If not, stop every track and set to default one
              else m_currentState.SetEmptyAnimations(0);
+
+            // Subscribe an event tha is invoked when the first loop is finished
+            entryState.Complete += OnCompleteFirstLoop;
+
+            // Nested function that invoke Add function and unsubscribe this reference to Complete event to avoid call this more than once
+            void OnCompleteFirstLoop(TrackEntry trackEntry) 
+            {
+                if (chainedStateAdditions is not null and { Length: > 0 })
+                    AddAndPlayAnimation(StateMachineAnimationType.None, chainedStateAdditions, onCompleteAnimations);
+                else
+                    onCompleteAnimations?.Invoke();
+
+                entryState.Complete -= OnCompleteFirstLoop;
+            }
         }
 
         /// <summary>
@@ -69,34 +79,45 @@ namespace DiceTowerNew {
         /// </summary>
         /// <param name="stateMachineAnimationType">Animation state to reproduce once the current state ends</param>
         /// <param name="chainedStateAdditions">[Optional] States array used to play in index chain</param>
-        public void AddAnimation(StateMachineAnimationType stateMachineAnimationType, StateMachineAnimationType[] chainedStateAdditions = null) {
-            var stateAnimationModel = m_stateMachineDatabase.GetStateAnimationModel(SkeletonAnimation.skeletonDataAsset, stateMachineAnimationType);
-            if (stateAnimationModel is not null) 
-                m_currentState?.AddAnimation(
-                    stateAnimationModel.StateTrack, 
-                    stateAnimationModel.GetRandom(),
-                    stateAnimationModel.IsLoop,
-                    stateAnimationModel.StateDelay);
+        public void AddAndPlayAnimation(StateMachineAnimationType stateMachineAnimationType, StateMachineAnimationType[] chainedStateAdditions = null, Action onEndAnimations = null) 
+        {
+            TrackEntry entryState = null;
+
+            SpineAddAnimation(stateMachineAnimationType);
 
             // Check if the chained arg is not null and have value. If so, add animation to queue forach type in animation state array
             if (chainedStateAdditions is not null and { Length: > 0 }) 
-                for (int i = 0; i < chainedStateAdditions.Length; i++) {
-                    var animationStateType = chainedStateAdditions[i];
-                    AddAnimation(animationStateType);
-                }
+                for (int i = 0; i < chainedStateAdditions.Length; i++) 
+                    SpineAddAnimation(chainedStateAdditions[i]);
+
+            if (entryState is not null)
+                entryState.Complete += OnCompleteFirstLoop;
+
+            // Function use to add an animation using spine tools. It exist because it's call twice in this function
+            void SpineAddAnimation(StateMachineAnimationType spineStateMachineAnimationType) 
+            {
+                var stateAnimationModel = m_stateMachineDatabase.GetStateAnimationModel(SkeletonAnimation.skeletonDataAsset, spineStateMachineAnimationType);
+                if (stateAnimationModel is not null) 
+                    entryState = m_currentState?.AddAnimation(
+                        stateAnimationModel.StateTrack,
+                        stateAnimationModel.GetRandom(),
+                        stateAnimationModel.IsLoop,
+                        stateAnimationModel.StateDelay);
+            }
+
+            // Nested function that invoke Add function and unsubscribe this reference to Complete event to avoid call this more than once
+            void OnCompleteFirstLoop(TrackEntry trackEntry) 
+            {
+                onEndAnimations?.Invoke();
+                entryState.Complete -= OnCompleteFirstLoop;
+            }
         }
 
-
-        //Dummy
+        #region Testing
         public StateMachineAnimationType stateMachineAnimationType;
-        public StateMachineAnimationType[] secuence;
-        public void SetAnimation() {
-            SetAnimation(stateMachineAnimationType, secuence);
-        }
-        
-        public void AddAnimation() {
-            AddAnimation(stateMachineAnimationType, secuence);
-        }
-        //Dummy
+        public StateMachineAnimationType[] sequence;
+        public void SetAnimation() => SetAndPlayAnimation(stateMachineAnimationType, sequence);
+        public void AddAnimation() => AddAndPlayAnimation(stateMachineAnimationType, sequence);
+        #endregion Testing
     }
 }

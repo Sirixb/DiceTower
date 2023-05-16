@@ -7264,6 +7264,7 @@ RectTransform:
   - {fileID: 2919198640625636356}
   - {fileID: 2033976562}
   - {fileID: 1675419041}
+  - {fileID: 9040541956837715980}
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7288,6 +7289,7 @@ MonoBehaviour:
   _diceUI: {fileID: 2919198639571240325}
   _betController: {fileID: 2033976569}
   _combatResult: {fileID: 386661900}
+  <HeroContainer>k__BackingField: {fileID: 9040541956837715980}
 --- !u!1 &2919198639513003884
 GameObject:
   m_ObjectHideFlags: 0
@@ -8419,3 +8421,34 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!1 &8962249402084804965
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 9040541956837715980}
+  m_Layer: 0
+  m_Name: HeroInstancePoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &9040541956837715980
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8962249402084804965}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: -600, z: 0}
+  m_LocalScale: {x: 24, y: 24, z: 4.8}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2919198639204134327}
+  m_RootOrder: 5
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}

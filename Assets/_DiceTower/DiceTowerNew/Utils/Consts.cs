@@ -17,7 +17,9 @@ namespace DiceTowerNew
             public const int StartingPlayerLife = 10;
             public const int StartingPlayerCoins = 12;
 
-            public const string GameName = "Dice Tower"; public const string GoblinEnemyAssetBundleID = "GoblinNew";
+            public const string GameName = "Dice Tower"; 
+            public const string GoblinEnemyAssetBundleID = "GoblinNew";
+            public const string WarriorAssetBundleID = "Warrior";
 
 
             public static string GetUIObjectID<T>() where T : RoomUIBase
