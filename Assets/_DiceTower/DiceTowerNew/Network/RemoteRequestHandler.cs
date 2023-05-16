@@ -68,5 +68,10 @@ namespace DiceTowerNew {
         {
             throw new NotImplementedException();
         }
+
+        public void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> onResult)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

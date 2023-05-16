@@ -11,6 +11,8 @@ namespace DiceTowerNew
     {
         private readonly IDBHandler _db;
 
+        public Func<C2S_EquipmentValue, S2C_ResponseBase> SendUpgradeEquipment { get; set; }
+
         public ServerFunctions(IDBHandler db)
         {
             _db = db;
