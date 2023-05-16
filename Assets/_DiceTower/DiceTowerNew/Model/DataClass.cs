@@ -3,6 +3,7 @@ using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -48,6 +49,9 @@ namespace DiceTowerNew
 	public class TreasureRoomActivityResult : ActivityResult
 	{
 		public string Label { get; set; }
+		public int Amount  { get; set; }
+		public Sprite Icon { get; set; }
+		public RewardInfo RewardWon {get;set;}
 	}
 
 	[Serializable]
@@ -93,13 +97,13 @@ namespace DiceTowerNew
 	{
 		public EquipmentType Type { get; set; }
 		public AbstractEnum Value { get; set; }
+		public int Amount { get; set; }
 	}
 
 	public class CurrencyReward : RewardInfo
 	{
 		public CurrencyType Type { get; set; }
 		public int Amount { get; set; }
-
 	}
 
 	[Serializable]

@@ -15,13 +15,10 @@ namespace DiceTowerNew
         {
             gameObject.SetActive(true);
 
-            // _resultUI.SetIcon(info.icon);
-            _resultUI.SetLabel(info.Label);
-            // _resultUI.SetAmount(info.amount);
-            // _resultUI.SetCoinPurseTotal(info.TotalCoins);
-            // _resultUI.SetHealthValue(info.TotalLife, info.PlayerMaxLife);
-            // _resultUI.SetLostCoins(info.LostCoins);
 
+            _resultUI.SetLabel("You won a " + info.Label);
+            _resultUI.SetAmount(info.Amount);
+            _resultUI.SetIcon(info.Icon);
 
             _resultUI.OnContinue = onContinue;
         }
