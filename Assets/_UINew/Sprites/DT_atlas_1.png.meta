@@ -276,10 +276,10 @@ TextureImporter:
       name: Button_Small_Grn
       rect:
         serializedVersion: 2
-        x: 3531
-        y: 3921
-        width: 136
-        height: 136
+        x: 3533
+        y: 3924
+        width: 132
+        height: 132
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -297,10 +297,10 @@ TextureImporter:
       name: Button_Small_Org
       rect:
         serializedVersion: 2
-        x: 3671
-        y: 3921
-        width: 136
-        height: 136
+        x: 3674
+        y: 3924
+        width: 132
+        height: 132
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -318,10 +318,10 @@ TextureImporter:
       name: Button_Small_Red
       rect:
         serializedVersion: 2
-        x: 3811
-        y: 3921
-        width: 136
-        height: 136
+        x: 3813
+        y: 3923
+        width: 132
+        height: 132
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -339,10 +339,10 @@ TextureImporter:
       name: Button_Small_Ppl
       rect:
         serializedVersion: 2
-        x: 3951
-        y: 3921
-        width: 136
-        height: 136
+        x: 3953
+        y: 3923
+        width: 132
+        height: 132
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -513,7 +513,7 @@ TextureImporter:
         height: 75
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 288, y: 0, z: 288, w: 0}
+      border: {x: 64, y: 0, z: 63, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -570,13 +570,13 @@ TextureImporter:
       name: ProgressBar_Player
       rect:
         serializedVersion: 2
-        x: 2542
+        x: 2592
         y: 3574
-        width: 579
+        width: 476
         height: 44
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 288, y: 0, z: 288, w: 0}
+      border: {x: 207, y: 0, z: 207, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -828,7 +828,7 @@ TextureImporter:
         height: 337
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 168, z: 0, w: 168}
+      border: {x: 0, y: 166, z: 0, w: 168}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1343,6 +1343,48 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: Border_Dice_player
+      rect:
+        serializedVersion: 2
+        x: 61
+        y: 1444
+        width: 434
+        height: 434
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f6baea69217877b49bd397454b0f97c2
+      internalID: -1658496064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BG_Dice_player
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 1459
+        width: 405
+        height: 403
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 290eda4f562d0b242b40db50c9aa3b62
+      internalID: -248490463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -1383,6 +1425,7 @@ TextureImporter:
       Container_info_1: 670598863
       DT_atlas_1_38: -1134733114
       DT_atlas_1_41: -1846872082
+      BG_Dice_player: -248490463
       Icon_Arrow_back: 2009070075
       Button_Big_Ppl: 714683181
       Container_text_metal: 973366869
@@ -1392,6 +1435,7 @@ TextureImporter:
       Button_Small_Red: -2048814595
       DT_atlas_1_42: 1539121761
       Container_Threshold: 380444779
+      Border_Dice_player: -1658496064
       DT_atlas_1_30: -405606835
       Button_Small_Grn: -2057570495
       ScrollBar_Thumb: -275019753

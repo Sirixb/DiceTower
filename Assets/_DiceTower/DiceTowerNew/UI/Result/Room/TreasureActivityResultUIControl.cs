@@ -11,17 +11,28 @@ namespace DiceTowerNew
     {
         [SerializeField] private TreasureRoomResultUI _resultUI;
 
+        private int amount;
         public override void ShowResult(TreasureRoomActivityResult info, Action onContinue)
         {
             gameObject.SetActive(true);
 
-            // _resultUI.SetIcon(info.icon);
-            _resultUI.SetLabel(info.Label);
-            // _resultUI.SetAmount(info.amount);
-            // _resultUI.SetCoinPurseTotal(info.TotalCoins);
-            // _resultUI.SetHealthValue(info.TotalLife, info.PlayerMaxLife);
-            // _resultUI.SetLostCoins(info.LostCoins);
+            RewardInfo rewardInfo = info.Rewards[0];
+            if (rewardInfo is CurrencyReward currencyReward)
+            {
+                amount = currencyReward.Amount;
+            }
+            else if (rewardInfo is EquipmentReward equipmentReward)
+            {
+                amount = 1;
+            }
+            else
+            {
+                Debug.LogError("Unknown reward type!");
+            }
 
+            _resultUI.SetLabel("You won a " + info.Label);
+            _resultUI.SetAmount(amount);
+            _resultUI.SetIcon(info.Icon);
 
             _resultUI.OnContinue = onContinue;
         }
