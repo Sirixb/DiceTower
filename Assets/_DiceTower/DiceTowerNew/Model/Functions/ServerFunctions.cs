@@ -2,6 +2,7 @@
 using DiceTower.Shared;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Threading.Tasks;
 
@@ -407,6 +408,7 @@ namespace DiceTowerNew
                     {
                         var equipment = randomReward as EquipmentReward;
 
+                        UnityEngine.Debug.Log("Unlocks equipment!");
                         _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
                     }
 

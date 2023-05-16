@@ -1,17 +1,12 @@
-﻿using System;
+using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+using DiceTowerNew;
 using UnityEngine;
-using UnityEngine.UI;
 
-namespace DiceTowerNew
+namespace DiceTower
 {
-    public class EquipmentUpgradeUI : GameSystemBase
+    public class EquipScreenManager : GameSystemBase
     {
-        [SerializeField] private List<Image> _ea;
-
-
         public override void OnInit()
         {
             NetSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
@@ -30,9 +25,15 @@ namespace DiceTowerNew
             });
         }
 
+        private void OnCloseScreen()
+        {
+            ScreenManager.GoTo(ScreenCategory.Home);
+        }
+
         public override void OnExit()
         {
 
         }
     }
+
 }

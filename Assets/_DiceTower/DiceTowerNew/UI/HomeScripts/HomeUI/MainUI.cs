@@ -37,10 +37,10 @@ namespace DiceTowerNew
             //    }
             //}
 
-            scrollSnap.UpdateLayout();
-            scrollSnap.GoToScreen(0, true);
+            //scrollSnap.UpdateLayout();
+            //scrollSnap.GoToScreen(0, true);
             //scrollSnap.OnSelectionChangeEndEvent.AddListener(OnSelectTower);
-            scrollSnap.OnSelectionPageChangedEvent.AddListener(OnSelectTower);
+            //scrollSnap.OnSelectionPageChangedEvent.AddListener(OnSelectTower);
         }
         /// <summary>
         /// OnSelectTower is an event handler for the HorizontalScrollSnap component which invokes the SelectTower event.

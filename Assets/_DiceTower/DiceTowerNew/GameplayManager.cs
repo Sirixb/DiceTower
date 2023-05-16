@@ -17,7 +17,6 @@ namespace DiceTowerNew
         [SerializeField] private Camera _mainCamera;
         [SerializeField] private Canvas _canvasRoom;
 
-        private EquipmentDataManager _equipmentDataManager;
         private RoomsControllersContainer _roomsContainer;
 
         [SerializeField] private EquipModalUIControl _equipModalUIControl;
