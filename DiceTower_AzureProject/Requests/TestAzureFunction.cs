@@ -10,7 +10,6 @@ using Newtonsoft.Json;
 using Timba.DiceTower.AzureFunctions.PlayerData;
 using PlayFab.Samples;
 using DiceTowerNew;
-using DiceTower.Shared;
 using System.Collections.Generic;
 
 namespace Timba.DiceTower.AzureFunctions;

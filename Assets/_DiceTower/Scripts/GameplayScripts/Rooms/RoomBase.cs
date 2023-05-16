@@ -2,6 +2,7 @@ using DiceTowerNew;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using CharacterController = DiceTowerNew.CharacterController;
 
 namespace DiceTower
 {

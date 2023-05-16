@@ -1,11 +1,9 @@
-﻿using DiceTower.Shared;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DiceTowerNew
-{
+namespace DiceTowerNew {
     public enum ErrorCode
     {
         Fail,

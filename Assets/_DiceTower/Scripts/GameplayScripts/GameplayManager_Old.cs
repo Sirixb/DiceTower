@@ -6,6 +6,7 @@ using DiceTower.Minigames;
 using DiceTowerNew;
 using UnityEngine;
 using Random = System.Random;
+using CharacterController = DiceTowerNew.CharacterController;
 
 namespace DiceTower
 {

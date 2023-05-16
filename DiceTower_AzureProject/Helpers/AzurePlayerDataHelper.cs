@@ -1,5 +1,5 @@
 ﻿using CBS;
-using DiceTower.Shared;
+using DiceTowerNew;
 using Microsoft.Extensions.Logging;
 using Newtonsoft.Json;
 using PlayFab;

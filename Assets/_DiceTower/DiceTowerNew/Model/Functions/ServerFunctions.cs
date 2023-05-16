@@ -1,5 +1,4 @@
 ﻿using Codice.Client.BaseCommands;
-using DiceTower.Shared;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
