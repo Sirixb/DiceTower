@@ -130,6 +130,21 @@ namespace DiceTowerNew
                    Effect = Effect.None,
                    Dices = defaultDices,
                 },
+                new Equipment()
+                {
+                   EquipmentType = EquipmentType.Armor,
+                   EquipValue = ArmorEquipment.DiamondArmor,
+                   Effect = Effect.None,
+                   Dices =
+                   {
+                       new Die() { DieValue = 7, IsCritic = false  },
+                       new Die() { DieValue = 7,  IsCritic = false  },
+                       new Die() { DieValue = 7,  IsCritic = false  },
+                       new Die() { DieValue = 7,  IsCritic = false  },
+                       new Die() { DieValue = 7, IsCritic = false  },
+                       new Die() { DieValue = 7,  IsCritic = false  },
+                   },
+                },
             };
 
             var gloves = new List<Equipment>()
@@ -140,6 +155,21 @@ namespace DiceTowerNew
                    EquipValue = GlovesEquipment.Default,
                    Effect = Effect.None,
                    Dices = defaultDices,
+                },
+                new Equipment()
+                {
+                   EquipmentType = EquipmentType.Gloves,
+                   EquipValue = GlovesEquipment.WoodGloves,
+                   Effect = Effect.None,
+                   Dices =
+                   {
+                       new Die() { DieValue = 4, IsCritic = false  },
+                       new Die() { DieValue = 7,  IsCritic = false  },
+                       new Die() { DieValue = 8,  IsCritic = false  },
+                       new Die() { DieValue = -2,  IsCritic = false  },
+                       new Die() { DieValue = -3, IsCritic = false  },
+                       new Die() { DieValue = 7,  IsCritic = false  },
+                   },
                 },
             };
 
@@ -152,6 +182,21 @@ namespace DiceTowerNew
                    Effect = Effect.None,
                    Dices = defaultDices,
                 },
+                new Equipment()
+                {
+                   EquipmentType = EquipmentType.Belt,
+                   EquipValue = BeltEquipment.IronBelt,
+                   Effect = Effect.None,
+                   Dices =
+                   {
+                       new Die() { DieValue = 6, IsCritic = false  },
+                       new Die() { DieValue = 7,  IsCritic = false  },
+                       new Die() { DieValue = 9,  IsCritic = false  },
+                       new Die() { DieValue = 1,  IsCritic = false  },
+                       new Die() { DieValue = 2, IsCritic = false  },
+                       new Die() { DieValue = 2,  IsCritic = false  },
+                   },
+                },
             };
 
             var boots = new List<Equipment>()
@@ -162,6 +207,21 @@ namespace DiceTowerNew
                    EquipValue = BootsEquipment.Default,
                    Effect = Effect.None,
                    Dices = defaultDices,
+                },
+                new Equipment()
+                {
+                   EquipmentType = EquipmentType.Boots,
+                   EquipValue = BootsEquipment.FlyingBoots,
+                   Effect = Effect.None,
+                   Dices =
+                   {
+                       new Die() { DieValue = 9, IsCritic = false  },
+                       new Die() { DieValue = 12,  IsCritic = false  },
+                       new Die() { DieValue = 9,  IsCritic = false  },
+                       new Die() { DieValue = 3,  IsCritic = false  },
+                       new Die() { DieValue = 6, IsCritic = false  },
+                       new Die() { DieValue = 5,  IsCritic = false  },
+                   },
                 },
             };
 

@@ -372,21 +372,25 @@ namespace DiceTowerNew
 	public enum ArmorEquipment
 	{
 		Default,
+		DiamondArmor,
 	}
 
 	public enum GlovesEquipment
 	{
 		Default,
+		WoodGloves,
 	}
 
 	public enum BeltEquipment
 	{
 		Default,
+		IronBelt,
 	}
 
 	public enum BootsEquipment
 	{
 		Default,
+		FlyingBoots,
 	}
 
 
@@ -428,7 +432,16 @@ namespace DiceTowerNew
 			};
 		}
 
-		public static implicit operator int(AbstractEnum enumValue)
+        public static implicit operator AbstractEnum(int value)
+        {
+            return new AbstractEnum()
+            {
+				Name = String.Empty,
+                EnumValue = value
+            };
+        }
+
+        public static implicit operator int(AbstractEnum enumValue)
 		{
 			return enumValue.EnumValue;
 		}

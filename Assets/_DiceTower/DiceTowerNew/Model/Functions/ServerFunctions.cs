@@ -64,7 +64,7 @@ namespace DiceTowerNew
 
             var random = new Random();
 
-            var floorsCount = 1;//random.Next(3, 7);
+            var floorsCount = random.Next(3, 7);
 
             var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -88,7 +88,7 @@ namespace DiceTowerNew
 
                     for (int j = 0; j < roomsCount; j++)
                     {
-                        roomsTypes[j] = (RoomType)random.Next(0, 4);
+                        roomsTypes[j] = (RoomType)random.Next(0, 2); // put this be the number of rooms (4)
                     }
 
                     // remove
@@ -413,9 +413,10 @@ namespace DiceTowerNew
                     }
 
                     _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO] + coinsBet);
+
+                    playerRunData.RewardsObtained.Add(randomReward);
                 }
 
-                playerRunData.RewardsObtained.Add(randomReward);
                 playerRunData.TotalEnemiesBeaten += data.Enemies.Length;
 
                 _db.WritePlayerRunData(playerRunData);
@@ -467,13 +468,12 @@ namespace DiceTowerNew
 
             if (rewardType == RewardType.Equipment)
             {
-                //var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
+                var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
 
-                //enumValue = random.Next(1, equipmentLength);
                 reward = new EquipmentReward()
                 {
-                    Type = EquipmentType.Sword,
-                    Value = SwordEquipment.MasterSword,
+                    Type = (EquipmentType)random.Next(0, equipmentLength),
+                    Value = 1,
                 };
             }
             else if (rewardType == RewardType.Currency)
