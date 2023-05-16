@@ -2,9 +2,6 @@
 using CBS.Scriptable;
 using PlayFab.AdminModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Editor
 {

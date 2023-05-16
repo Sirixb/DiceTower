@@ -1,4 +1,5 @@
 using CBS;
+using CBS.Models;
 using PlayFab;
 using UnityEngine;
 
@@ -13,7 +14,7 @@ namespace DiceTower.Testing
 
         void Start()
         {
-            Auth = CBSModule.Get<CBSAuth>();
+            Auth = CBSModule.Get<CBSAuthModule>();
             if (!PlayFabSettings.staticPlayer.IsClientLoggedIn())
             {
                 Login(mail, password);

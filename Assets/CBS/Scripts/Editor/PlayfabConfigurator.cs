@@ -1,17 +1,14 @@
 ﻿
 #if ENABLE_PLAYFABADMIN_API
-using PlayFab;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using PlayFab.AdminModels;
-using UnityEditor;
-using System.Linq;
-using System;
-using CBS.Playfab;
 using CBS.Scriptable;
-using System.IO;
+using PlayFab;
+using PlayFab.AdminModels;
 using PlayFab.CloudScriptModels;
+using System;
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEngine;
 
 namespace CBS.Editor
 {
@@ -26,14 +23,13 @@ namespace CBS.Editor
         protected override bool DrawScrollView => true;
 
         private EditorData EditorData { get; set; }
-
         private PlayfabData PlayfabData { get; set; }
+        private PlayFabConfigData PlayFabConfigData { get; set; }
 
         private string TitleEntityToken;
-
         private string FunctionMasterKey { get; set; }
-
         private string FunctionURL { get; set; }
+        private string StorageConnectionString { get; set; }
 
         private string ProgressTitle { get; set; }
         private float ProgressValue { get; set; }
@@ -44,6 +40,7 @@ namespace CBS.Editor
             base.Init(title);
             EditorData = CBSScriptable.Get<EditorData>();
             PlayfabData = CBSScriptable.Get<PlayfabData>();
+            PlayFabConfigData = CBSScriptable.Get<PlayFabConfigData>();
         }
 
         protected override void OnDrawInside()
@@ -76,6 +73,12 @@ namespace CBS.Editor
             {
                 EditorUtility.ClearProgressBar();
             }
+
+            GUILayout.Space(10);
+
+            EditorGUILayout.LabelField("External class to register azure functions", levelTitleStyle);
+            PlayFabConfigData.ExternalClassToRegisterAzureFunction = EditorGUILayout.TextField(PlayFabConfigData.ExternalClassToRegisterAzureFunction, GUILayout.Width(300));
+            PlayFabConfigData.Save();
         }
 
         private void ImportAzureFunctionsProject()
@@ -84,10 +87,9 @@ namespace CBS.Editor
             try
             {
                 ZipUtils.UnzipAzureProject();
-                //EditorApplication.ExecuteMenuItem("Assets/Open C# Project");
                 EditorUtility.DisplayDialog("Success", "Importing Azure Functions Project finished!", "Ok");
             }
-            catch 
+            catch
             {
                 EditorUtility.DisplayDialog("Failed", "Failed to import Azure Functions project!", "Ok");
             }
@@ -100,48 +102,87 @@ namespace CBS.Editor
 
             ShowFunctionProgress("Playfab login", 0);
 
-            GetEntityToken(() => {
+            GetEntityToken(() =>
+            {
                 // get azure data
                 var keys = new List<string>();
-                keys.Add(CBSConstants.FunctionMasterKey);
-                keys.Add(CBSConstants.FunctionURLKey);
+                keys.Add(TitleKeys.FunctionMasterKey);
+                keys.Add(TitleKeys.FunctionURLKey);
+                keys.Add(TitleKeys.FunctionStorageConnectionStringKey);
                 var request = new GetTitleDataRequest
                 {
                     Keys = keys
                 };
-                PlayFabAdminAPI.GetTitleInternalData(request, OnInternalDataGetted=> {
+                PlayFabAdminAPI.GetTitleInternalData(request, OnInternalDataGetted =>
+                {
                     var dictionary = OnInternalDataGetted.Data;
-                    bool masterKeyExist = dictionary.ContainsKey(CBSConstants.FunctionMasterKey);
-                    FunctionMasterKey = masterKeyExist ? dictionary[CBSConstants.FunctionMasterKey] : string.Empty;
-                    bool functionsURLKeyExist = dictionary.ContainsKey(CBSConstants.FunctionURLKey);
-                    FunctionURL = functionsURLKeyExist ? dictionary[CBSConstants.FunctionURLKey] : string.Empty;
+                    bool masterKeyExist = dictionary.ContainsKey(TitleKeys.FunctionMasterKey);
+                    FunctionMasterKey = masterKeyExist ? dictionary[TitleKeys.FunctionMasterKey] : string.Empty;
+                    bool functionsURLKeyExist = dictionary.ContainsKey(TitleKeys.FunctionURLKey);
+                    FunctionURL = functionsURLKeyExist ? dictionary[TitleKeys.FunctionURLKey] : string.Empty;
+                    bool storageConnectionExist = dictionary.ContainsKey(TitleKeys.FunctionStorageConnectionStringKey);
+                    StorageConnectionString = storageConnectionExist ? dictionary[TitleKeys.FunctionStorageConnectionStringKey] : string.Empty;
 
                     if (!masterKeyExist || !functionsURLKeyExist)
                     {
-                        HideFunctionsPreogress();
+                        HideFunctionsProgress();
                         EditorUtility.DisplayDialog("Falied", "There is something wrong with your Azure configurations", "OK");
                     }
                     else
                     {
                         RegisterFunctionLoop(0);
                     }
-                    
-                }, OnGetDataFailed=> {
+
+                }, OnGetDataFailed =>
+                {
                     AddErrorLog(OnGetDataFailed);
-                    HideFunctionsPreogress();
+                    HideFunctionsProgress();
                 });
             });
         }
 
         private void RegisterFunctionLoop(int index)
         {
+            var allQueues = AzureQueues.AllQueues;
             var allMethods = AzureFunctions.AllMethods;
             var titleID = PlayFabSettings.TitleId;
+            var allCount = allQueues.Count + allMethods.Count;
 
-            if (index >= allMethods.Count)
+            if (index >= allCount)
             {
-                HideFunctionsPreogress();
+                HideFunctionsProgress();
                 EditorUtility.DisplayDialog("Success", "Register Azure Function finished!", "Ok");
+            }
+            else if (index >= allMethods.Count)
+            {
+                var functionName = allQueues[index - allMethods.Count];
+                var queueContainer = AzureQueues.GetQueueContainerName(functionName);
+
+                var registerRequest = new RegisterQueuedFunctionRequest
+                {
+                    FunctionName = functionName,
+                    QueueName = queueContainer,
+                    ConnectionString = StorageConnectionString,
+                    AuthenticationContext = new PlayFabAuthenticationContext
+                    {
+                        EntityToken = TitleEntityToken,
+                        PlayFabId = PlayFabSettings.TitleId
+                    }
+                };
+
+                var progressValue = (float)index / (float)allCount;
+                ShowFunctionProgress("Register Queue = " + functionName, progressValue);
+
+                PlayFabCloudScriptAPI.RegisterQueuedFunction(registerRequest, onRegister =>
+                {
+                    index++;
+                    RegisterFunctionLoop(index);
+                }, onFailed =>
+                {
+                    HideFunctionsProgress();
+                    Debug.LogError(onFailed.ErrorMessage);
+                    OnCloudScriptFailed(onFailed);
+                });
             }
             else
             {
@@ -158,15 +199,16 @@ namespace CBS.Editor
                     }
                 };
 
-                var progressValue = (float)index / (float)allMethods.Count;
-                ShowFunctionProgress("Register " + functionName, progressValue);
+                var progressValue = (float)index / (float)allCount;
+                ShowFunctionProgress("Register Function = " + functionName, progressValue);
 
-                PlayFabCloudScriptAPI.RegisterHttpFunction(registerRequest, onRegister => {
-                    Debug.Log("onRegister = "+ functionName);
+                PlayFabCloudScriptAPI.RegisterHttpFunction(registerRequest, onRegister =>
+                {
                     index++;
                     RegisterFunctionLoop(index);
-                }, onFailed => {
-                    HideFunctionsPreogress();
+                }, onFailed =>
+                {
+                    HideFunctionsProgress();
                     Debug.LogError(onFailed.ErrorMessage);
                     OnCloudScriptFailed(onFailed);
                 });
@@ -175,7 +217,7 @@ namespace CBS.Editor
 
         private void GetEntityToken(Action onGet)
         {
-            var request = new PlayFab.AuthenticationModels.GetEntityTokenRequest {};
+            var request = new PlayFab.AuthenticationModels.GetEntityTokenRequest { };
             PlayFabAuthenticationAPI.ForgetAllCredentials();
 
             TitleEntityToken = null;
@@ -184,14 +226,13 @@ namespace CBS.Editor
                 request,
                 result =>
                 {
-                    Debug.Log("On Get Entity Token " + result.EntityToken);
                     TitleEntityToken = result.EntityToken;
                     onGet?.Invoke();
                 },
                 error =>
                 {
                     AddErrorLog(error);
-                    HideFunctionsPreogress();
+                    HideFunctionsProgress();
                 }
             );
         }
@@ -212,7 +253,8 @@ namespace CBS.Editor
         {
             var scriptText = GetCloudScriptText();
 
-            var cloudFile = new CloudScriptFile {
+            var cloudFile = new CloudScriptFile
+            {
                 FileContents = scriptText,
                 Filename = "PlayfabServer"
             };
@@ -232,12 +274,13 @@ namespace CBS.Editor
                 fileList.Add(customCloudFile);
             }
 
-            var request = new UpdateCloudScriptRequest {
+            var request = new UpdateCloudScriptRequest
+            {
                 Files = fileList,
                 Publish = true
             };
             PlayFabAdminAPI.UpdateCloudScript(request, OnCloudScriptUpdated, OnCloudScriptFailed);
-            
+
             ShowProgress();
         }
 
@@ -245,14 +288,12 @@ namespace CBS.Editor
         {
             HideProgress();
             EditorUtility.DisplayDialog("Success", "Upload cloud script finished!", "Ok");
-            Debug.Log("OnCloudScriptUpdated ");
         }
 
         private void OnCloudScriptFailed(PlayFabError error)
         {
             HideProgress();
-            EditorUtility.DisplayDialog("PlayFab Error", "Failed to upload cloud script. "+ error.ErrorMessage, "Ok");
-            Debug.Log("OnCloudScriptFailed " + error.ErrorMessage);
+            EditorUtility.DisplayDialog("PlayFab Error", "Failed to upload cloud script. " + error.ErrorMessage, "Ok");
         }
 
         private void CreateCustomScriptIfNotExist()
@@ -285,7 +326,7 @@ namespace CBS.Editor
             IsShowFunctionProgress = true;
         }
 
-        private void HideFunctionsPreogress()
+        private void HideFunctionsProgress()
         {
             IsShowFunctionProgress = false;
             HideProgress();

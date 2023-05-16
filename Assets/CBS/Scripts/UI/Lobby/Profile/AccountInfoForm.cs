@@ -1,4 +1,5 @@
-﻿using CBS.Utils;
+﻿using CBS.Models;
+using CBS.Utils;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -26,8 +27,8 @@ namespace CBS.UI
 
         private void Awake()
         {
-            CBSProfile = CBSModule.Get<CBSProfile>();
-            Auth = CBSModule.Get<CBSAuth>();
+            CBSProfile = CBSModule.Get<CBSProfileModule>();
+            Auth = CBSModule.Get<CBSAuthModule>();
         }
 
         private void OnEnable()
@@ -46,7 +47,7 @@ namespace CBS.UI
         {
             ShowNickname();
             NicknameLabel.text = CBSProfile.DisplayName;
-            PlayfabIDLabel.text = CBSProfile.PlayerID;
+            PlayfabIDLabel.text = CBSProfile.ProfileID;
             RegistrationLabel.text = CBSProfile.RegistrationDate;
             EntityIDLabel.text = CBSProfile.EntityID;
             EditInput.text = string.Empty;
@@ -74,7 +75,8 @@ namespace CBS.UI
         {
             string newName = EditInput.text;
             // check with empty filed
-            if (string.IsNullOrEmpty(newName)){
+            if (string.IsNullOrEmpty(newName))
+            {
                 new PopupViewer().ShowSimplePopup(new PopupRequest
                 {
                     Title = AuthTXTHandler.ErrorTitle,
@@ -82,17 +84,13 @@ namespace CBS.UI
                 });
                 return;
             }
-            CBSProfile.UpdateUserName(newName, onComplete => {
+            CBSProfile.UpdateDisplayName(newName, onComplete =>
+            {
                 if (!onComplete.IsSuccess)
                 {
                     new PopupViewer().ShowFabError(onComplete.Error);
                 }
             });
-        }
-
-        public void CloseWindow()
-        {
-            gameObject.SetActive(false);
         }
 
         private void OnUserNameUpdated(CBSUpdateDisplayNameResult result)

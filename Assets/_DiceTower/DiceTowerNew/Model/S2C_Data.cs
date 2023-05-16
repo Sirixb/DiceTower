@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using DiceTower.Shared;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,21 +9,21 @@ namespace DiceTowerNew
     public enum ErrorCode
     {
         Fail,
-        Success,
-        NoMoreFloorsToLoad
+        Success
     }
 
     // S2C = "Server to client"
     public class S2C_ResponseBase
     {
         public ErrorCode Success { get; set; }
+        public string ErrorMessage { get; set; } = null;
     }
 
     [Serializable]
     public class S2C_ReqDiceRoll : S2C_ResponseBase
     {
         public List<Die> Dice { get; private set; }
-
+        public SetType Set { get; set; }
         public S2C_ReqDiceRoll()
         {
             Dice = new List<Die>();
@@ -33,11 +34,8 @@ namespace DiceTowerNew
     public class S2C_ReqTower : S2C_ResponseBase
     {
         /// <summary>Rooms per row, sequential, index 0 is the first row</summary>
-        public TowerFloorData[] Floors { get; set; }
-        [JsonIgnore] public int TotalRoomCount => Floors.Sum(x => x.RoomTypes.Length);
-        public int CurrentFloor { get; set; }
-
-        public string TowerNameID { get; set; } // localization
+        public TowerInfo TowerInfo { get; set; }
+        public FloorInfo FloorInfo { get; set; }
 
         public S2C_ReqTower()
         {
@@ -65,7 +63,7 @@ namespace DiceTowerNew
     [Serializable]
     public class S2C_ReqGeneratedRoom : S2C_ResponseBase
     {
-        public RoomBaseData Room { get; set; }
+        public IRoomBaseData Room { get; set; }
     }
 
     [Serializable]
@@ -73,6 +71,47 @@ namespace DiceTowerNew
     {
         public int FloorIndex { get; set; }
 
-        public bool Is { get; set; }
+        public bool IsTowerComplete { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqCurrency : S2C_ResponseBase
+    {
+        public Dictionary<CurrencyType, int> Currency { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqRewards : S2C_ResponseBase
+    {
+        public List<RewardInfo> Rewards { get; set; }
+
+        public S2C_ReqRewards()
+        {
+            Rewards = new List<RewardInfo>();
+        }
+    }
+
+    [Serializable]
+    public class S2C_PlayerData : S2C_ResponseBase
+    {
+        public PlayerData Data { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_PlayerRunData : S2C_ResponseBase
+    {
+        public PlayerRunData RunData { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_RunSummary : S2C_ResponseBase
+    {
+        public RunResult Result { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqRoomResult : S2C_ResponseBase
+    {
+        public ActivityResult ResultInfo { get; set; }
     }
 }

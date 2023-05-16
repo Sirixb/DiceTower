@@ -1,5 +1,5 @@
-﻿using CBS.Scriptable;
-using System.Collections;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -9,7 +9,7 @@ namespace CBS.UI
     public class CurrencyPanel : MonoBehaviour
     {
         [SerializeField]
-        private DisplayOptions DisplayOption;
+        private CurrencyDisplayOptions DisplayOption;
         [SerializeField]
         private string[] SelectedCurrencies;
 
@@ -23,7 +23,7 @@ namespace CBS.UI
         {
             Prefabs = CBSScriptable.Get<CurrencyPrefabs>();
             AuthData = CBSScriptable.Get<AuthData>();
-            Currencies = CBSModule.Get<CBSCurrency>();
+            Currencies = CBSModule.Get<CBSCurrencyModule>();
 
             Currencies.OnCurrencyUpdated += OnCurrencyUpdated;
 
@@ -35,7 +35,7 @@ namespace CBS.UI
             }
             else
             {
-                Currencies.GetCurrencies(OnCurrenciesGet);
+                Currencies.GetProfileCurrencies(OnCurrenciesGet);
             }
         }
 
@@ -44,17 +44,16 @@ namespace CBS.UI
             Currencies.OnCurrencyUpdated -= OnCurrencyUpdated;
         }
 
-        private void SpawnItems(Dictionary<string, int> currencies)
+        private void SpawnItems(Dictionary<string, CBSCurrency> currencies)
         {
             var itemPrefab = Prefabs.CurrencyItem;
 
-            foreach (var items in currencies)
+            foreach (var currencyPair in currencies)
             {
-                string code = items.Key;
-                int value = items.Value;
+                var currency = currencyPair.Value;
                 var item = Instantiate(itemPrefab, transform);
                 var itemUI = item.GetComponent<CurrencyItem>();
-                itemUI.Display(code, value);
+                itemUI.Display(currency);
                 CurrenciesUI.Add(itemUI);
             }
         }
@@ -69,27 +68,21 @@ namespace CBS.UI
             }
         }
 
-        private void OnCurrencyUpdated(CBSUpdateCurrencyResult result)
+        private void OnCurrencyUpdated(CBSCurrency currency)
         {
-            foreach(var ui in CurrenciesUI)
+            foreach (var ui in CurrenciesUI)
             {
-                ui.UpdateCurrency(result.CurrencyCode, result.CurrentValue);
+                ui.UpdateCurrency(currency);
             }
         }
 
-        private Dictionary<string, int> GetSelectedCurrencies(Dictionary<string, int> inputCurrencies)
+        private Dictionary<string, CBSCurrency> GetSelectedCurrencies(Dictionary<string, CBSCurrency> inputCurrencies)
         {
-            if (DisplayOption == DisplayOptions.SELECTED)
+            if (DisplayOption == CurrencyDisplayOptions.SELECTED)
             {
-                return inputCurrencies.Where(x => SelectedCurrencies.Contains(x.Key)).ToDictionary(x=>x.Key, x=>x.Value);
+                return inputCurrencies.Where(x => SelectedCurrencies.Contains(x.Key)).ToDictionary(x => x.Key, x => x.Value);
             }
             return inputCurrencies;
         }
-    }
-
-    public enum DisplayOptions
-    {
-        ALL,
-        SELECTED
     }
 }

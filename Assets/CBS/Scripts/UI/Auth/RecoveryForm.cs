@@ -1,7 +1,6 @@
-﻿using CBS.Scriptable;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using CBS.Utils;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -17,7 +16,7 @@ namespace CBS.UI
 
         private void Start()
         {
-            Auth = CBSModule.Get<CBSAuth>();
+            Auth = CBSModule.Get<CBSAuthModule>();
             AuthUIData = CBSScriptable.Get<AuthPrefabs>();
         }
 
@@ -56,7 +55,7 @@ namespace CBS.UI
         }
 
         // events
-        private void OnRecoverySent(CBSSendRecoveryResult result)
+        private void OnRecoverySent(CBSBaseResult result)
         {
             if (result.IsSuccess)
             {

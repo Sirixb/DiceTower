@@ -1,0 +1,30 @@
+﻿using DiceTower.Shared;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+
+namespace DiceTowerNew
+{
+    public interface IDBHandler
+    {
+        PlayerData GetPlayerData();
+        PlayerRunData GetPlayerRunData();
+        FloorInfo GetCurrentFloorInfo();
+        IRoomBaseData[][] GetCurrentRooms();
+        TowerInfo GetCurrentTowerInfo();
+        Dictionary<EquipmentType, List<Equipment>> GetEquipmentsData();
+
+        //void DecreaseCurrency(CurrencyType currency, int amount);
+        void WritePlayerData(PlayerData data);
+        void WriteCurrentTowerInfo(TowerInfo data);
+        void WritePlayerRunData(PlayerRunData runData);
+        void WriteFloorInfo(int floor, int roomIndex);
+        void WriteRoomsData(IRoomBaseData[][] rooms);
+        void WriteCurrency(CurrencyType type, int amount);
+        Dictionary<CurrencyType, int> GetCurrency();
+
+        void RestartRunData();
+        IRoomBaseData GetCurrentRoomData();
+    }
+}

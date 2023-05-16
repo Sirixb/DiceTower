@@ -1,8 +1,6 @@
-﻿using CBS.Core;
+﻿using CBS.Models;
 using CBS.Scriptable;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -27,7 +25,7 @@ namespace CBS.UI
 
         private void Awake()
         {
-            CBSChat = CBSModule.Get<CBSChat>();
+            CBSChat = CBSModule.Get<CBSChatModule>();
             Prefabs = CBSScriptable.Get<CommonPrefabs>();
             DisplayChatTitles();
         }
@@ -44,7 +42,7 @@ namespace CBS.UI
         {
             var titles = CBSChat.GetChatTitles();
             // add listeners
-            for (int i=0;i< titles.Count;i++)
+            for (int i = 0; i < titles.Count; i++)
             {
                 var title = titles[i];
                 var tabPrefab = Prefabs.BaseTab;
@@ -63,6 +61,8 @@ namespace CBS.UI
         private void OnTitleSelected(string title)
         {
             SelectedChat = (ChatTitle)Enum.Parse(typeof(ChatTitle), title, true);
+            ChatUI?.Dispose();
+            ActiveChat?.Dispose();
             ActiveChat = CBSChat.GetOrCreateChat(SelectedChat);
             ChatUI.Init(ActiveChat);
         }

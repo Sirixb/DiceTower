@@ -10,16 +10,16 @@ namespace DiceTowerNew
     public class TowerMapController : MonoBehaviour
     {
         [SerializeField] private TowerMapUI _mapUI;
-        private TowerFloorData[] _roomsData;
+        private TowerFloorInfo[] _roomsData;
 
-        public Action<RoomType> OnLoadRoom { get; set; }
+        public Action<int, int> OnLoadRoom { get; set; }
 
         public void BuildTower(S2C_ReqTower towerData)
         {
-            _roomsData = towerData.Floors;
+            _roomsData = towerData.TowerInfo.Floors;
             _mapUI.Init(_roomsData, OnRoomNodeClick);
 
-            UpdateRoomTowerNodes(towerData.CurrentFloor);
+            UpdateRoomTowerNodes(towerData.TowerInfo.CurrentFloor);
         }
 
         public void UpdateRoomTowerNodes(int currentFloor)
@@ -27,10 +27,10 @@ namespace DiceTowerNew
             _mapUI.UpdateNodeLockState(_roomsData, currentFloor);
         }
 
-        private void OnRoomNodeClick(int rowIndex, int roomIndex)
+        private void OnRoomNodeClick(int floorIndex, int roomIndex)
         {
-            OnLoadRoom?.Invoke(_roomsData[rowIndex].RoomTypes[roomIndex]);
-            Debug.Log("Floor: " + rowIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[rowIndex].RoomTypes[roomIndex]);
+            OnLoadRoom?.Invoke(floorIndex, roomIndex);
+            Debug.Log("Floor: " + floorIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[floorIndex].RoomTypes[roomIndex]);
         }
 
         public void HideMap()

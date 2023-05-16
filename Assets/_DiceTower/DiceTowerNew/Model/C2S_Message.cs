@@ -1,4 +1,6 @@
-﻿using System;
+﻿using DiceTower.Shared;
+using Newtonsoft.Json;
+using System;
 
 namespace DiceTowerNew
 {
@@ -9,9 +11,6 @@ namespace DiceTowerNew
     {
         // How much dice in total (is the same as enemies alive)
         public int DiceCount { get; set; }
-
-        // The current equipment the player is using.
-        public PlayerEquipment Equipment { get; set; }
     }
 
     [Serializable]
@@ -29,16 +28,27 @@ namespace DiceTowerNew
     [Serializable]
     public class C2S_ReqGeneratedRoom : C2S_MessageBase
     {
-        public RoomType RoomType { get; set; }
-
-        // TODO 'RoomParameterInfo': contains the parameters to generate the room ex:
-        //       -"combat room" with 5 enemies, with only rats, and goblins, around 'x' level .etc..
-        //       -Bet amount
+        public FloorInfo FloorInfo { get; set; }
     }
 
     [Serializable]
-    public class C2S_ReqTowerNextFloor : C2S_MessageBase
+    public class C2S_ReqReplaceEquipment : C2S_MessageBase
     {
-        public int UnlockFloorIndex { get; set; }
+        [JsonProperty] public EquipmentType Type { get; set; }
+        [JsonProperty] public AbstractEnum EquipValue { get; set; }
+    }
+
+    [Serializable]
+    public class C2S_ReqRewards : C2S_MessageBase
+    {
+        [JsonProperty] public RewardInfo[] RewardsInfo { get; set; }
+    }
+
+    [Serializable]
+    public class C2S_ReqAddCurrency : C2S_MessageBase
+    {
+        [JsonProperty] public CurrencyType Type { get; set; }
+        [JsonProperty] public int Amount { get; set; }
+
     }
 }

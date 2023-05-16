@@ -6,8 +6,9 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class RoomUIBase : PoolManagedBehavior
+    public abstract class RoomUIBase : PoolManagedBehavior
     {
-
+        public abstract IActivityResultUIControlBase ResultControl { get; }
+        public abstract void OnInitialize();
     }
 }

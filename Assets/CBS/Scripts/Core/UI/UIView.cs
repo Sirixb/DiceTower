@@ -1,5 +1,4 @@
 ﻿using CBS.Scriptable;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -8,7 +7,6 @@ namespace CBS.UI
     public class UIView : MonoBehaviour
     {
         private static readonly string InstanceName = "UIView(Object)";
-        public static readonly string CanvasTag = "CanvasMain";
         private static readonly string CanvasPath = "UI/CanvasMain";
 
         private static UIView instance;
@@ -58,7 +56,7 @@ namespace CBS.UI
             {
                 if (rootWindow == null)
                 {
-                    GameObject canvas = GameObject.FindGameObjectWithTag(CanvasTag);
+                    CanvasRoot canvas = FindObjectOfType<CanvasRoot>();
                     if (canvas == null)
                     {
                         var canvasPrefab = Resources.Load<GameObject>(CanvasPath);
@@ -106,7 +104,7 @@ namespace CBS.UI
 
         public void HideAllWindows()
         {
-            foreach(var keyPair in WindowsDictionary)
+            foreach (var keyPair in WindowsDictionary)
             {
                 HideWindow(keyPair.Key);
             }

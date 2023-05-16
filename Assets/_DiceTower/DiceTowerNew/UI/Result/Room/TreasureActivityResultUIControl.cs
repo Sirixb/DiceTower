@@ -1,0 +1,40 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using UnityEngine;
+
+namespace DiceTowerNew
+{
+    public class TreasureActivityResultUIControl : ActivityResultUIControlBase<TreasureRoomActivityResult>
+    {
+        [SerializeField] private TreasureRoomResultUI _resultUI;
+
+        private int amount;
+        public override void ShowResult(TreasureRoomActivityResult info, Action onContinue)
+        {
+            gameObject.SetActive(true);
+
+            RewardInfo rewardInfo = info.Rewards[0];
+            if (rewardInfo is CurrencyReward currencyReward)
+            {
+                amount = currencyReward.Amount;
+            }
+            else if (rewardInfo is EquipmentReward equipmentReward)
+            {
+                amount = 1;
+            }
+            else
+            {
+                Debug.LogError("Unknown reward type!");
+            }
+
+            _resultUI.SetLabel("You won a " + info.Label);
+            _resultUI.SetAmount(amount);
+            _resultUI.SetIcon(info.Icon);
+
+            _resultUI.OnContinue = onContinue;
+        }
+    }
+}

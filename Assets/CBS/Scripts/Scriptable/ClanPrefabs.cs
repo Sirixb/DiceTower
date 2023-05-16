@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CBS.Scriptable
 {
@@ -9,11 +7,11 @@ namespace CBS.Scriptable
     {
         public override string ResourcePath => "Scriptable/ClanPrefabs";
 
-        public GameObject ClanWindow;
-        public GameObject NoClanWindow;
-        public GameObject ClanSearchResult;
+        public GameObject WindowLoader;
         public GameObject ClanInviteResult;
         public GameObject ClanRequestedUser;
-        public GameObject ClanUser;
+        public GameObject ClanMember;
+        public GameObject ClanTask;
+        public GameObject ColorButton;
     }
 }

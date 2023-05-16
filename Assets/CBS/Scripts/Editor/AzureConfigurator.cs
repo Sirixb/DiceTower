@@ -1,15 +1,12 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
-using PlayFab;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using PlayFab.AdminModels;
-using UnityEditor;
-using System.Linq;
-using System;
-using CBS.Playfab;
-using UnityEngine.Networking;
 using CBS.Scriptable;
+using CBS.Utils;
+using PlayFab;
+using PlayFab.AdminModels;
+using System;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
 
 namespace CBS.Editor
 {
@@ -19,10 +16,11 @@ namespace CBS.Editor
 
         protected override bool DrawScrollView => true;
 
-        private string AzureAPIKey { get; set; }
-        private string AzureStorage { get; set; }
+        private string StorageConnectionString { get; set; }
         private string FunctionMasterKey { get; set; }
         private string FunctionURL { get; set; }
+
+        private string TitleEntityToken;
 
         private EditorData EditorData { get; set; }
 
@@ -38,24 +36,14 @@ namespace CBS.Editor
             var levelTitleStyle = new GUIStyle(GUI.skin.label);
             levelTitleStyle.fontStyle = FontStyle.Bold;
             levelTitleStyle.fontSize = 12;
-            // draw apa key
-            EditorGUILayout.LabelField("Azure SAS Token", levelTitleStyle);
-            GUILayout.BeginHorizontal();
-            AzureAPIKey = EditorGUILayout.TextField(AzureAPIKey, new GUILayoutOption[] { GUILayout.Width(900) });
-            GUILayout.FlexibleSpace();
-            if (EditorUtils.DrawButton("Save", EditorData.SaveColor, 12))
-            {
-                SaveAzureKey(AzureAPIKey);
-            }
-            GUILayout.EndHorizontal();
             // draw storage
-            EditorGUILayout.LabelField("Azure Storage", levelTitleStyle);
+            EditorGUILayout.LabelField("Storage Connection String", levelTitleStyle);
             GUILayout.BeginHorizontal();
-            AzureStorage = EditorGUILayout.TextField(AzureStorage, new GUILayoutOption[] { GUILayout.Width(900) });
+            StorageConnectionString = EditorGUILayout.TextField(StorageConnectionString, new GUILayoutOption[] { GUILayout.Width(900) });
             GUILayout.FlexibleSpace();
             if (EditorUtils.DrawButton("Save", EditorData.SaveColor, 12))
             {
-                SaveAzureStorage(AzureStorage);
+                SaveStorageConnectionString(StorageConnectionString);
             }
             GUILayout.EndHorizontal();
             // draw master key
@@ -81,36 +69,66 @@ namespace CBS.Editor
 
             GUILayout.Space(20);
 
-            if (EditorUtils.DrawButton("Check", EditorData.AddColor, 12, new GUILayoutOption[] { GUILayout.Width(100) }))
+            if (EditorUtils.DrawButton("Check health", EditorData.AddColor, 12, new GUILayoutOption[] { GUILayout.Width(120) }))
             {
-                string fullUrl = "https://" + AzureStorage + ".table.core.windows.net/Tables/" + AzureAPIKey;
-                var request = UnityWebRequest.Get(fullUrl);
-                request.SetRequestHeader("content-Type", "application/json;odata=nometadata");
-                var operation = request.SendWebRequest();
-                operation.completed += (result) => {
-                    string rawData = request.downloadHandler.text;
-                    if (request.isHttpError || request.isNetworkError || string.IsNullOrEmpty(rawData))
+                ShowProgress();
+                GetEntityToken(() =>
+                {
+                    var request = new PlayFab.CloudScriptModels.ExecuteFunctionRequest
                     {
-                        EditorUtility.DisplayDialog("Falied", "There is something wrong with your configurations", "OK");
-                    }
-                    else
+                        FunctionName = AzureFunctions.CheckHealthMethod
+                    };
+                    PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet =>
                     {
-                        EditorUtility.DisplayDialog("Success", "Azure is configured correctly!", "OK");
-                    }
-                };
-                
+                        var cbsError = OnGet.GetCBSError();
+                        if (cbsError != null)
+                        {
+                            AddErrorLog(cbsError);
+                            EditorUtility.DisplayDialog("Falied", cbsError.Message, "OK");
+                            HideProgress();
+                        }
+                        else
+                        {
+                            EditorUtility.DisplayDialog("Success", "Everything is set up correctly", "OK");
+                            HideProgress();
+                        }
+                    }, OnFailed =>
+                    {
+                        if (OnFailed.ErrorMessage == "No function named CheckHealth was found to execute")
+                        {
+                            EditorUtility.DisplayDialog("Falied", "You playfab functions is not registered. To fix this - navigate to 'PlayFab' tab and click 'Register Azure Functions'", "OK");
+                        }
+                        else if (OnFailed.Error == PlayFabErrorCode.CloudScriptAzureFunctionsHTTPRequestError)
+                        {
+                            EditorUtility.DisplayDialog("Falied", "Your functions is not deployed. To fix it - deploy functions from VSCode", "OK");
+                        }
+                        else
+                        {
+                            EditorUtility.DisplayDialog("Falied", OnFailed.ErrorMessage, "OK");
+                        }
+                        AddErrorLog(OnFailed);
+                        HideProgress();
+                    });
+                });
             }
         }
 
-        private void GetApiKey()
+        private void GetApiKey(List<string> keyToLoad = null)
         {
             ShowProgress();
             var keys = new List<string>();
-            keys.Add(CBSConstants.AzureKey);
-            keys.Add(CBSConstants.AzureStorageKey);
-            keys.Add(CBSConstants.FunctionMasterKey);
-            keys.Add(CBSConstants.FunctionURLKey);
-            var request = new GetTitleDataRequest {
+            if (keyToLoad == null)
+            {
+                keys.Add(TitleKeys.FunctionStorageConnectionStringKey);
+                keys.Add(TitleKeys.FunctionMasterKey);
+                keys.Add(TitleKeys.FunctionURLKey);
+            }
+            else
+            {
+                keys = keyToLoad;
+            }
+            var request = new GetTitleDataRequest
+            {
                 Keys = keys
             };
             PlayFabAdminAPI.GetTitleInternalData(request, OnInternalDataGetted, OnGetDataFailed);
@@ -120,14 +138,12 @@ namespace CBS.Editor
         {
             HideProgress();
             var dictionary = result.Data;
-            bool keyExist = dictionary.ContainsKey(CBSConstants.AzureKey);
-            AzureAPIKey = keyExist ? dictionary[CBSConstants.AzureKey] : string.Empty;
-            bool storageExist = dictionary.ContainsKey(CBSConstants.AzureStorageKey);
-            AzureStorage = storageExist ? dictionary[CBSConstants.AzureStorageKey] : string.Empty;
-            bool masterKeyExist = dictionary.ContainsKey(CBSConstants.FunctionMasterKey);
-            FunctionMasterKey = masterKeyExist ? dictionary[CBSConstants.FunctionMasterKey] : string.Empty;
-            bool functionsURLKeyExist = dictionary.ContainsKey(CBSConstants.FunctionURLKey);
-            FunctionURL = functionsURLKeyExist ? dictionary[CBSConstants.FunctionURLKey] : string.Empty;
+            bool storageExist = dictionary.ContainsKey(TitleKeys.FunctionStorageConnectionStringKey);
+            StorageConnectionString = storageExist ? dictionary[TitleKeys.FunctionStorageConnectionStringKey] : StorageConnectionString;
+            bool masterKeyExist = dictionary.ContainsKey(TitleKeys.FunctionMasterKey);
+            FunctionMasterKey = masterKeyExist ? dictionary[TitleKeys.FunctionMasterKey] : FunctionMasterKey;
+            bool functionsURLKeyExist = dictionary.ContainsKey(TitleKeys.FunctionURLKey);
+            FunctionURL = functionsURLKeyExist ? dictionary[TitleKeys.FunctionURLKey] : FunctionURL;
         }
 
         private void OnGetDataFailed(PlayFabError error)
@@ -136,15 +152,15 @@ namespace CBS.Editor
             HideProgress();
         }
 
-        private void SaveAzureStorage(string storage)
+        private void SaveStorageConnectionString(string storage)
         {
             ShowProgress();
             var request = new SetTitleDataRequest
             {
-                Key = CBSConstants.AzureStorageKey,
+                Key = TitleKeys.FunctionStorageConnectionStringKey,
                 Value = storage
             };
-            PlayFabAdminAPI.SetTitleInternalData(request, OnSetAzureData, OnSetDataFailed);
+            PlayFabAdminAPI.SetTitleInternalData(request, OnSaveConnectionString, OnSetDataFailed);
         }
 
         private void SaveMasterKey(string masterKey)
@@ -152,10 +168,10 @@ namespace CBS.Editor
             ShowProgress();
             var request = new SetTitleDataRequest
             {
-                Key = CBSConstants.FunctionMasterKey,
+                Key = TitleKeys.FunctionMasterKey,
                 Value = masterKey
             };
-            PlayFabAdminAPI.SetTitleInternalData(request, OnSetAzureData, OnSetDataFailed);
+            PlayFabAdminAPI.SetTitleInternalData(request, OnSaveMasterKey, OnSetDataFailed);
         }
 
         private void SaveFunctionURL(string functionURL)
@@ -163,34 +179,55 @@ namespace CBS.Editor
             ShowProgress();
             var request = new SetTitleDataRequest
             {
-                Key = CBSConstants.FunctionURLKey,
+                Key = TitleKeys.FunctionURLKey,
                 Value = functionURL
             };
-            PlayFabAdminAPI.SetTitleInternalData(request, OnSetAzureData, OnSetDataFailed);
+            PlayFabAdminAPI.SetTitleInternalData(request, OnSaveFunctionURL, OnSetDataFailed);
         }
 
-        private void SaveAzureKey(string key)
+        private void OnSaveFunctionURL(SetTitleDataResult result)
         {
-            ShowProgress();
-            var request = new SetTitleDataRequest
-            {
-                Key = CBSConstants.AzureKey,
-                Value = key
-            };
-            PlayFabAdminAPI.SetTitleInternalData(request, OnSetAzureData, OnSetDataFailed);
-        }
-
-        private void OnSetAzureData(SetTitleDataResult result)
-        {
-            Debug.Log("OnSetAzureData "+result.Request.ToJson());
             HideProgress();
-            GetApiKey();
+            GetApiKey(new List<string> { TitleKeys.FunctionURLKey });
+        }
+
+        private void OnSaveMasterKey(SetTitleDataResult result)
+        {
+            HideProgress();
+            GetApiKey(new List<string> { TitleKeys.FunctionMasterKey });
+        }
+
+        private void OnSaveConnectionString(SetTitleDataResult result)
+        {
+            HideProgress();
+            GetApiKey(new List<string> { TitleKeys.FunctionStorageConnectionStringKey });
         }
 
         private void OnSetDataFailed(PlayFabError error)
         {
             AddErrorLog(error);
             HideProgress();
+        }
+
+        private void GetEntityToken(Action onGet)
+        {
+            var request = new PlayFab.AuthenticationModels.GetEntityTokenRequest();
+
+            TitleEntityToken = null;
+
+            PlayFabAuthenticationAPI.GetEntityToken(
+                request,
+                result =>
+                {
+                    TitleEntityToken = result.EntityToken;
+                    onGet?.Invoke();
+                },
+                error =>
+                {
+                    AddErrorLog(error);
+                    HideProgress();
+                }
+            );
         }
     }
 }

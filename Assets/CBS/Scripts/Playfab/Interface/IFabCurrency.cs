@@ -1,18 +1,19 @@
 ﻿using PlayFab;
-using PlayFab.ClientModels;
+using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Playfab
 {
     public interface IFabCurrency
     {
-        void AddPlayerCurrerncy(string currency, int amount, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed);
+        void AddProfileCurrerncy(string profileID, string code, int amount, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed);
 
-        void DecreasePlayerCurrerncy(string currency, int amount, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed);
+        void SubtractProfileCurrerncy(string profileID, string code, int amount, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed);
 
-        void GetUserCurrencies(Action<GetUserInventoryResult> OnGet, Action<PlayFabError> OnFailed);
+        void GetProfileCurrencies(string profileID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
+
+        void GetCurrenciesPacks(string tag, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
+
+        void GrantCurrencyPack(string profileID, string packID, Action<ExecuteFunctionResult> onGrant, Action<PlayFabError> onFailed);
     }
 }

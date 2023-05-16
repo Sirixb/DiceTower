@@ -1,13 +1,13 @@
 ﻿using CBS.Core;
+using CBS.Models;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace CBS.UI
 {
-    public class DialogUI : MonoBehaviour, IScrollableItem<MessageDialogObject>
+    [RequireComponent(typeof(Toggle))]
+    public class DialogUI : MonoBehaviour, IScrollableItem<DialogSlotRequest>
     {
         [SerializeField]
         private Text DisplayName;
@@ -20,44 +20,60 @@ namespace CBS.UI
         [SerializeField]
         private AvatarDrawer Avatar;
 
-        private MessageDialogObject Dialog { get; set; }
+        private Toggle Toggle { get; set; }
+        private ChatDialogEntry Dialog { get; set; }
         private Action<string> ClickAction { get; set; }
+        private Action<ChatDialogEntry> SelectAction { get; set; }
 
         private ICBSChat CBSChat { get; set; }
 
         private void Awake()
         {
-            CBSChat = CBSModule.Get<CBSChat>();
+            Toggle = GetComponent<Toggle>();
+            CBSChat = CBSModule.Get<CBSChatModule>();
             CBSChat.OnUnreadMessageClear += OnUnreadMessageClear;
+            Toggle.onValueChanged.AddListener(OnToggleChange);
+        }
+
+        private void OnDisable()
+        {
+            Toggle.isOn = false;
         }
 
         private void OnDestroy()
         {
             CBSChat.OnUnreadMessageClear -= OnUnreadMessageClear;
+            Toggle.onValueChanged.RemoveListener(OnToggleChange);
         }
 
-        public void Display(MessageDialogObject data)
+        public void Display(DialogSlotRequest data)
         {
-            Dialog = data;
+            Toggle.group = data.Group;
+            var entry = data.DialogEntry;
+            Dialog = entry;
+            SelectAction = data.SelectAction;
             // draw ui
-            DisplayName.text = Dialog.UserName;
-            Message.text = Dialog.LastMessage;
-            Avatar.LoadProfileAvatar(Dialog.UserID);
-            Avatar.SetClickable(Dialog.UserID);
+            var profile = Dialog.InterlocutorProfile;
+            var profileID = profile.ProfileID;
+            DisplayName.text = profile.DisplayName;
+            Message.text = Dialog.LastMessage.GetMessageBody();
+            var avatarInfo = profile.Avatar;
+            Avatar.LoadProfileAvatar(profileID, avatarInfo);
+            Avatar.SetClickable(profileID);
 
             DrawBadge();
         }
 
         private void DrawBadge()
         {
-            int unreadCount = int.Parse(Dialog.UnreadCount);
+            int unreadCount = Dialog.BadgeCount;
             BadgeBody.SetActive(unreadCount > 0);
-            BadgeCount.text = Dialog.UnreadCount;
+            BadgeCount.text = unreadCount.ToString();
         }
 
         public void OnClickDialog()
         {
-            ClickAction?.Invoke(Dialog.UserID);
+            ClickAction?.Invoke(Dialog.InterlocutorProfile.ProfileID);
         }
 
         public void SetClickAction(Action<string> action)
@@ -66,14 +82,22 @@ namespace CBS.UI
         }
 
         // events
-        private void OnUnreadMessageClear(string userID)
+        private void OnUnreadMessageClear(ChatDialogEntry dialogEntry)
         {
             if (Dialog == null)
                 return;
-            if (Dialog.UserID == userID)
+            if (Dialog.InterlocutorProfile.ProfileID == dialogEntry.InterlocutorProfile.ProfileID)
             {
-                Dialog.UnreadCount = "0";
+                Dialog = dialogEntry;
                 DrawBadge();
+            }
+        }
+
+        private void OnToggleChange(bool val)
+        {
+            if (val)
+            {
+                SelectAction?.Invoke(Dialog);
             }
         }
     }

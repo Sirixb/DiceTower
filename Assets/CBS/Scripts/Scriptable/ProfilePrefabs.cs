@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CBS.Scriptable
 {
@@ -11,5 +9,6 @@ namespace CBS.Scriptable
 
         public GameObject ProfileIcon;
         public GameObject AccountForm;
+        public GameObject AvatarState;
     }
 }

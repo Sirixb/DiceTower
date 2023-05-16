@@ -1,19 +1,23 @@
-﻿using System.Collections;
+﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 namespace CBS.Scriptable
 {
     public abstract class CBSScriptable : ScriptableObject
     {
-        private static List<CBSScriptable> Scribtables { get; set; } = new List<CBSScriptable>();
+        private static Dictionary<Type, CBSScriptable> Scribtables { get; set; } = new Dictionary<Type, CBSScriptable>();
 
         public abstract string ResourcePath { get; }
 
         internal virtual T Load<T>() where T : CBSScriptable
         {
             return Resources.Load<T>(ResourcePath);
+        }
+
+        internal virtual void Initialize()
+        {
+
         }
 
         public void Save()
@@ -23,18 +27,19 @@ namespace CBS.Scriptable
 #endif
         }
 
-        public static T Get<T>() where T : CBSScriptable, new()
+        public static T Get<T>() where T : CBSScriptable
         {
-            bool containData = Scribtables.Any(x => x.GetType() == typeof(T));
+            var dataType = typeof(T);
+            bool containData = Scribtables.ContainsKey(dataType);
             if (containData)
             {
-                var data = Scribtables.FirstOrDefault(x => x.GetType() == typeof(T));
-                return (T)data;
+                return (T)Scribtables[dataType];
             }
             else
             {
                 var newData = CreateInstance<T>().Load<T>();
-                Scribtables.Add(newData);
+                newData.Initialize();
+                Scribtables[dataType] = newData;
                 return newData;
             }
         }

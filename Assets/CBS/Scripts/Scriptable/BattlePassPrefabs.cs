@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CBS.Scriptable
 {
@@ -13,5 +11,8 @@ namespace CBS.Scriptable
         public GameObject BattlePassWindow;
         public GameObject RewardDrawer;
         public GameObject LevelDrawer;
+        public GameObject TicketSlot;
+        public GameObject TaskSlot;
+        public GameObject BankSlot;
     }
 }

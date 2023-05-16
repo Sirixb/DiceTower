@@ -1,101 +1,213 @@
+using CBS.Models;
+using CBS.Utils;
 using PlayFab;
+using PlayFab.ClientModels;
 using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Playfab
 {
     public class FabBattlePass : FabExecuter, IFabBattlePass
     {
-        public void GetPlayerBattlePassStates(string profileID, string battlePassID, bool includeNotStarted, bool includeOutdated, Action<ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetProfileBattlePassStates(string profileID, string battlePassID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
             var request = new ExecuteFunctionRequest
             {
-                FunctionName = AzureFunctions.GetPlayerBattlePassStatesMethod,
-                FunctionParameter = new
+                FunctionName = AzureFunctions.GetProfileBattlePassStatesMethod,
+                FunctionParameter = new FunctionBattlePassRequest
                 {
                     ProfileID = profileID,
                     BattlePassID = battlePassID,
-                    IncludeNotStarted = includeNotStarted,
-                    IncludeOutdated = includeOutdated
+                    TimeZone = DateUtils.GetZoneOffset()
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void GetBattlePassFullInformation(string profileID, string battlePassID, Action<ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetBattlePassFullInformation(string profileID, string battlePassID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
             var request = new ExecuteFunctionRequest
             {
                 FunctionName = AzureFunctions.GetBattlePassFullInformationMethod,
-                FunctionParameter = new
+                FunctionParameter = new FunctionBattlePassRequest
                 {
                     ProfileID = profileID,
-                    BattlePassID = battlePassID
+                    BattlePassID = battlePassID,
+                    TimeZone = DateUtils.GetZoneOffset()
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void AddExpirienceToInstance(string profileID, int exp, string battlePassID, Action<ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void AddExpirienceToInstance(string profileID, int exp, string battlePassID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
             var request = new ExecuteFunctionRequest
             {
                 FunctionName = AzureFunctions.AddBattlePassExpirienceMethod,
-                FunctionParameter = new
+                FunctionParameter = new FunctionAddPassExpRequest
                 {
                     ProfileID = profileID,
                     BattlePassID = battlePassID,
-                    Exp = exp
+                    ExpToAdd = exp,
+                    TimeZone = DateUtils.GetZoneOffset()
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void GetRewardFromInstance(string profileID, string battlePassID, int level, bool IsPremiun, Action<ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetRewardFromInstance(string profileID, string battlePassID, int level, bool IsPremium, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
             var request = new ExecuteFunctionRequest
             {
                 FunctionName = AzureFunctions.GetRewardFromBattlePassInstanceMethod,
-                FunctionParameter = new
+                FunctionParameter = new FunctionGetPassRewardRequest
                 {
                     ProfileID = profileID,
                     BattlePassID = battlePassID,
-                    Level = level,
-                    IsPremium = IsPremiun
+                    LevelIndex = level,
+                    IsPremium = IsPremium,
+                    TimeZone = DateUtils.GetZoneOffset()
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void GetPremiumAccess(string profileID, string battlePassID, Action<ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetPremiumAccess(string profileID, string battlePassID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
             var request = new ExecuteFunctionRequest
             {
                 FunctionName = AzureFunctions.GrantPremiumAccessToBattlePassMethod,
-                FunctionParameter = new
+                FunctionParameter = new FunctionBattlePassRequest
                 {
                     ProfileID = profileID,
-                    BattlePassID = battlePassID
+                    BattlePassID = battlePassID,
+                    TimeZone = DateUtils.GetZoneOffset()
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void ResetInstanceForPlayer(string profileID, string battlePassID, Action<ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed)
+        public void ResetInstanceForProfile(string profileID, string battlePassID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
             var request = new ExecuteFunctionRequest
             {
                 FunctionName = AzureFunctions.ResetPlayerStateForBattlePassMethod,
-                FunctionParameter = new
+                FunctionParameter = new FunctionBattlePassRequest
                 {
                     ProfileID = profileID,
-                    BattlePassID = battlePassID
+                    BattlePassID = battlePassID,
+                    TimeZone = DateUtils.GetZoneOffset()
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnGet, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
+        }
+
+        public void PrePurchaseValidation(string profileID, string battlePassID, string ticketID, Action<ExecuteFunctionResult> onValidate, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.PreTicketPurchaseProccessMethod,
+                FunctionParameter = new FunctionTicketRequest
+                {
+                    ProfileID = profileID,
+                    TicketID = ticketID,
+                    BattlePassID = battlePassID,
+                    TimeZone = DateUtils.GetZoneOffset()
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onValidate, onFailed);
+        }
+
+        public void PostPurchaseValidation(string profileID, string battlePassID, string ticketID, Action<ExecuteFunctionResult> onValidate, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.PostTicketPurchaseProccessMethod,
+                FunctionParameter = new FunctionTicketRequest
+                {
+                    ProfileID = profileID,
+                    TicketID = ticketID,
+                    BattlePassID = battlePassID,
+                    TimeZone = DateUtils.GetZoneOffset()
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onValidate, onFailed);
+        }
+
+        public void PurchaseTicket(string ticketCatalogID, string currencyCode, int currencyValue, Action<PurchaseItemResult> onPurchase, Action<PlayFabError> onFailed)
+        {
+            var request = new PurchaseItemRequest
+            {
+                ItemId = ticketCatalogID,
+                VirtualCurrency = currencyCode,
+                Price = currencyValue,
+                CatalogVersion = CatalogKeys.BattlePassCatalogID,
+            };
+            PlayFabClientAPI.PurchaseItem(request, onPurchase, onFailed);
+        }
+
+        public void GrantTicket(string profileID, string battlePassID, string ticketID, Action<ExecuteFunctionResult> onGrant, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.GrantTicketMethod,
+                FunctionParameter = new FunctionTicketRequest
+                {
+                    ProfileID = profileID,
+                    TicketID = ticketID,
+                    BattlePassID = battlePassID,
+                    TimeZone = DateUtils.GetZoneOffset()
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGrant, onFailed);
+        }
+
+        public void GetBattlePassTasks(string profileID, string battlePassID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.GetBattlePassTasksMethod,
+                FunctionParameter = new FunctionBattlePassTasksRequest
+                {
+                    ProfileID = profileID,
+                    BattlePassID = battlePassID,
+                    TimeZone = DateUtils.GetZoneOffset()
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
+        }
+
+        public void AddBattlePassTaskPoints(string profileID, string battlePassID, string taskID, int points, Action<ExecuteFunctionResult> onAdd, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.AddBattlePassTaskPointsMethod,
+                FunctionParameter = new FunctionBattlePassAddTaskPointsRequest
+                {
+                    ProfileID = profileID,
+                    TaskID = taskID,
+                    BattlePassID = battlePassID,
+                    Points = points,
+                    TimeZone = DateUtils.GetZoneOffset()
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onAdd, onFailed);
+        }
+
+        public void PickupBattlePassTaskReward(string profileID, string battlePassID, string taskID, Action<ExecuteFunctionResult> onPick, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.PickupBattlePassTaskRewardMethod,
+                FunctionParameter = new FunctionBattlePassTasksRequest
+                {
+                    ProfileID = profileID,
+                    BattlePassID = battlePassID,
+                    TaskID = taskID,
+                    TimeZone = DateUtils.GetZoneOffset()
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onPick, onFailed);
         }
     }
 }

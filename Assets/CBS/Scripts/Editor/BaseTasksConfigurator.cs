@@ -1,34 +1,34 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
-using PlayFab;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using PlayFab.AdminModels;
-using UnityEditor;
-using System.Linq;
-using System;
-using CBS.Scriptable;
 using CBS.Editor.Window;
-using CBS.Core;
+using CBS.Models;
+using CBS.Scriptable;
+using PlayFab;
+using PlayFab.AdminModels;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
 
 namespace CBS.Editor
 {
     public class BaseTasksConfigurator<TTask, TTaskData, TWindow> : BaseConfigurator where TTask : CBSTask, new() where TTaskData : CBSTasksData<TTask>, new() where TWindow : AddTaskWindow<TTask>
     {
-        protected virtual string TASK_TITLE_ID => CBSConstants.AchievementsTitleKey;
+        protected virtual string TASK_TITLE_ID { get; set; }
 
         protected override string Title => "Tasks";
 
         protected override bool DrawScrollView => true;
 
-        protected virtual string[] Titles => new string[] { "Tasks", "Additional configs"};
+        protected virtual string[] Titles => new string[] { "Tasks", "Additional configs" };
 
         protected virtual string ItemKey => "task";
 
-        private EditorData EditorData { get; set; }
+        protected EditorData EditorData { get; set; }
 
-        private List<PlayFab.AdminModels.CatalogItem> CachedItems { get; set; }
+        private List<CatalogItem> CachedItems { get; set; }
         private Categories CachedItemCategories { get; set; }
+        private Categories CachedPacksCategories { get; set; }
         private Categories CachedLootBoxCategories { get; set; }
         private List<string> CacheCurrencies { get; set; }
 
@@ -36,11 +36,11 @@ namespace CBS.Editor
 
         private int SelectedToolBar { get; set; }
 
-        private GUILayoutOption[] AddButtonOptions
+        protected GUILayoutOption[] AddButtonOptions
         {
             get
             {
-                return new GUILayoutOption[] { GUILayout.Height(30), GUILayout.Width(150) };
+                return new GUILayoutOption[] { GUILayout.Height(30), GUILayout.Width(100) };
             }
         }
 
@@ -51,33 +51,54 @@ namespace CBS.Editor
             base.Init(title);
             EditorData = CBSScriptable.Get<EditorData>();
             Icons = CBSScriptable.Get<TasksIcons>();
-            GetTaskTable();
+            if (!string.IsNullOrEmpty(TASK_TITLE_ID))
+            {
+                GetTaskTable(TASK_TITLE_ID);
+            }
         }
 
         protected override void OnDrawInside()
         {
-            SelectedToolBar = GUILayout.Toolbar(SelectedToolBar, Titles);
-
-            switch (SelectedToolBar)
+            if (Titles.Length == 0)
             {
-                case 0:
-                    DrawTasks();
-                    break;
-                case 1:
-                    DrawConfigs();
-                    break;
-                default:
-                    break;
+                DrawTasks();
+            }
+            else
+            {
+                SelectedToolBar = GUILayout.Toolbar(SelectedToolBar, Titles, GUILayout.MaxWidth(1200));
+
+                switch (SelectedToolBar)
+                {
+                    case 0:
+                        DrawTasks();
+                        break;
+                    case 1:
+                        DrawConfigs();
+                        break;
+                    default:
+                        break;
+                }
             }
         }
 
-        private void DrawTasks()
+        protected virtual void DrawInteractionButtons()
         {
+            ShowTaskWindow(new TTask(), TASK_TITLE_ID, ItemAction.ADD);
+        }
+
+        protected virtual void DrawTasks()
+        {
+            GUILayout.BeginVertical(GUILayout.MaxWidth(1200));
+
             GUILayout.Space(20);
 
             var titleStyle = new GUIStyle(GUI.skin.label);
             titleStyle.fontStyle = FontStyle.Bold;
             titleStyle.fontSize = 14;
+
+            var tierStyle = new GUIStyle(GUI.skin.label);
+            tierStyle.fontStyle = FontStyle.Bold;
+            tierStyle.fontSize = 12;
 
             var middleStyle = new GUIStyle(GUI.skin.label);
             middleStyle.fontStyle = FontStyle.Bold;
@@ -89,24 +110,18 @@ namespace CBS.Editor
 
             // draw name
             GUILayout.Space(27);
-            EditorGUILayout.LabelField("Name", titleStyle, new GUILayoutOption[] { GUILayout.MaxWidth(200) });
+            EditorGUILayout.LabelField("Name", titleStyle, new GUILayoutOption[] { GUILayout.MaxWidth(150) });
 
             // draw count
             GUILayout.Space(155);
-            EditorGUILayout.LabelField("Steps", titleStyle, new GUILayoutOption[] { GUILayout.MaxWidth(200) });
+            EditorGUILayout.LabelField("Steps", titleStyle, new GUILayoutOption[] { GUILayout.MaxWidth(150) });
 
             // draw mode
             GUILayout.Space(40);
             EditorGUILayout.LabelField("Level", titleStyle, new GUILayoutOption[] { GUILayout.MaxWidth(100) });
 
             GUILayout.FlexibleSpace();
-            if (EditorUtils.DrawButton("Add new "+ ItemKey, EditorData.AddColor, 12, AddButtonOptions))
-            {
-                AddTaskWindow<TTask>.Show<TWindow>(new TTask(), ItemAction.ADD, onAdd => {
-                    AddNewTask(onAdd);
-                });
-                GUIUtility.ExitGUI();
-            }
+            DrawInteractionButtons();
             GUILayout.EndHorizontal();
 
             EditorUtils.DrawUILine(Color.black, 2, 20);
@@ -114,7 +129,10 @@ namespace CBS.Editor
             GUILayout.Space(20);
 
             if (TasksData == null)
+            {
+                GUILayout.EndVertical();
                 return;
+            }           
 
             var taskList = TasksData.GetTasks();
 
@@ -127,44 +145,36 @@ namespace CBS.Editor
 
                 EditorGUILayout.LabelField(positionString, titleStyle, new GUILayoutOption[] { GUILayout.MaxWidth(20), GUILayout.Height(50) });
 
-                var actvieSprite = Icons.GetSprite(task.ID);
+                var actvieSprite = task.GetSprite();
                 var iconTexture = actvieSprite == null ? null : actvieSprite.texture;
                 GUILayout.Button(iconTexture, GUILayout.Width(50), GUILayout.Height(50));
 
                 // draw title
-                EditorGUILayout.LabelField(task.Title, titleStyle, new GUILayoutOption[] { GUILayout.MaxWidth(200), GUILayout.Height(50) });
+                EditorGUILayout.LabelField(task.Title, titleStyle, new GUILayoutOption[] { GUILayout.MaxWidth(150), GUILayout.Height(50) });
 
                 // draw steps
                 var stepsLabel = task.Type == TaskType.ONE_SHOT ? "One shot" : task.Steps.ToString();
+                if (task.Type == TaskType.TIERED)
+                    stepsLabel = string.Empty;
                 GUILayout.Space(90);
                 EditorGUILayout.LabelField(stepsLabel.ToString(), middleStyle, new GUILayoutOption[] { GUILayout.MaxWidth(70), GUILayout.Height(50) });
 
                 // draw level
                 var levelLabel = task.IsLockedByLevel ? task.LockLevel.ToString() : "--";
-                GUILayout.Space(188);
+                GUILayout.Space(148);
                 EditorGUILayout.LabelField(levelLabel.ToString(), titleStyle, new GUILayoutOption[] { GUILayout.MaxWidth(50), GUILayout.Height(50) });
 
                 GUILayout.FlexibleSpace();
 
                 GUILayout.Space(50);
-                // draw edit button
-                if (EditorUtils.DrawButton("Edit", EditorData.EditColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(80), GUILayout.Height(50) }))
+
+                if (task.Type != TaskType.TIERED)
                 {
-                    AddTaskWindow<TTask>.Show<TWindow>(task, ItemAction.EDIT, onEdit => {
-                        SaveSaveTasksTable(TasksData);
-                    });
-                    GUIUtility.ExitGUI();
+                    DrawTaskRewardsButtons(task);
                 }
 
-                // draw prize button
-                if (EditorUtils.DrawButton("Prize", EditorData.AddPrizeColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(80), GUILayout.Height(50) }))
-                {
-                    var prize = task.Reward ?? new PrizeObject();
-                    ShowPrizeDialog(prize, true, result => {
-                        task.Reward = prize;
-                        SaveSaveTasksTable(TasksData);
-                    });
-                }
+                // draw edit button
+                ShowTaskWindow(task, TASK_TITLE_ID, ItemAction.EDIT);
 
                 // draw remove button
                 if (EditorUtils.DrawButton("Remove", EditorData.RemoveColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(60), GUILayout.Height(50) }))
@@ -186,14 +196,67 @@ namespace CBS.Editor
 
                 GUILayout.EndHorizontal();
 
+                GUILayout.BeginVertical();
+                // draw tieres
+                if (task.Type == TaskType.TIERED)
+                {
+                    var tieres = task.TierList;
+                    if (tieres != null)
+                    {
+                        for (int j = 0; j < tieres.Count; j++)
+                        {
+                            GUILayout.Space(3);
+                            GUILayout.BeginHorizontal();
+
+                            var tier = tieres[j];
+
+                            GUILayout.Space(25);
+                            GUILayout.Label("Tier " + j.ToString(), tierStyle, GUILayout.Width(50));
+
+                            GUILayout.Space(270);
+                            GUILayout.Label(tier.StepsToComplete.ToString(), tierStyle, GUILayout.Width(100));
+
+                            GUILayout.FlexibleSpace();
+                            DrawTierTaskRewardsButtons(tier);
+                            GUILayout.EndHorizontal();
+                        }
+                    }
+                }
+                GUILayout.EndVertical();
+
                 EditorUtils.DrawUILine(Color.grey, 1, 20);
 
                 GUILayout.Space(10);
+            }
+
+            GUILayout.EndVertical();
+        }
+
+        protected virtual void ShowTaskWindow(TTask task, string titleID, ItemAction action)
+        {
+            var buttonTitle = action == ItemAction.ADD ? "Add new " + this.ItemKey : "Edit";
+            var buttonColor = action == ItemAction.ADD ? EditorData.AddColor : EditorData.EditColor;
+            var buttonOption = action == ItemAction.ADD ? AddButtonOptions : new GUILayoutOption[] { GUILayout.MaxWidth(80), GUILayout.Height(50) };
+            if (EditorUtils.DrawButton(buttonTitle, buttonColor, 12, buttonOption))
+            {
+                AddTaskWindow<TTask>.Show<TWindow>(task, titleID, action, onModify =>
+                {
+                    if (action == ItemAction.ADD)
+                    {
+                        AddNewTask(onModify);
+                    }
+                    else
+                    {
+                        SaveTasksTable(TasksData);
+                    }
+                });
+                GUIUtility.ExitGUI();
             }
         }
 
         protected virtual void DrawConfigs()
         {
+            GUILayout.BeginVertical(GUILayout.MaxWidth(1200));
             GUILayout.Space(5);
             EditorUtils.DrawUILine(Color.black, 2, 20);
             GUILayout.Space(20);
@@ -201,32 +264,100 @@ namespace CBS.Editor
             GUILayout.BeginHorizontal();
 
             TasksData.AutomaticReward = EditorGUILayout.Toggle("Automatic reward", TasksData.AutomaticReward);
-            
+
             GUILayout.FlexibleSpace();
 
             if (EditorUtils.DrawButton("Save", EditorData.SaveColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(80), GUILayout.Height(30) }))
             {
-                SaveSaveTasksTable(TasksData);
+                SaveTasksTable(TasksData);
             }
 
             GUILayout.EndHorizontal();
 
+
             GUILayout.Space(5);
             var autoRewardHelpText = string.Format("Enable this option to automatically reward the player after completing {0}. If this option is disabled, you will need to call additional API methods to receive reward", ItemKey);
             EditorGUILayout.HelpBox(autoRewardHelpText, MessageType.Info);
+
+            if (TasksData.AutomaticReward)
+            {
+                TasksData.RewardDelivery = EditorUtils.DrawRewardDelivery(TasksData.RewardDelivery);
+            }
+
+            GUILayout.EndVertical();
+        }
+
+        protected virtual void DrawTaskRewardsButtons(TTask task)
+        {
+            // draw events
+            if (EditorUtils.DrawButton("Events", EditorData.EventColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(80), GUILayout.Height(50) }))
+            {
+                EditorUtils.ShowProfileEventWindow(task.Events, onAdd =>
+                {
+                    task.Events = onAdd;
+                    SaveTasksTable(TasksData);
+                });
+            }
+
+            // draw reward button
+            if (EditorUtils.DrawButton("Reward", EditorData.AddPrizeColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(80), GUILayout.Height(50) }))
+            {
+                var prize = task.Reward ?? new RewardObject();
+                ShowRewardDialog(prize, true, result =>
+                {
+                    task.Reward = prize;
+                    SaveTasksTable(TasksData);
+                });
+            }
+        }
+
+        protected virtual void DrawTierTaskRewardsButtons(TaskTier tier)
+        {
+            // draw events
+            if (EditorUtils.DrawButton("Events", EditorData.EventColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(60), GUILayout.Height(20) }))
+            {
+                EditorUtils.ShowProfileEventWindow(tier.Events, onAdd =>
+                {
+                    tier.Events = onAdd;
+                    SaveTasksTable(TasksData);
+                });
+            }
+
+            // draw prize button
+            if (EditorUtils.DrawButton("Reward", EditorData.AddPrizeColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(80), GUILayout.Height(20) }))
+            {
+                var prize = tier.Reward ?? new RewardObject();
+                ShowRewardDialog(prize, true, result =>
+                {
+                    tier.Reward = prize;
+                    SaveTasksTable(TasksData);
+                });
+            }
         }
 
         // get level table
-        private void GetTaskTable()
+        protected void GetTaskTable(string tasksTitleID)
         {
             var keyList = new List<string>();
-            keyList.Add(TASK_TITLE_ID);
+            keyList.Add(tasksTitleID);
             var dataRequest = new GetTitleDataRequest
             {
                 Keys = keyList
             };
 
-            PlayFabAdminAPI.GetTitleData(dataRequest, OnTasksTableGetted, OnTaskTableError);
+            PlayFabAdminAPI.GetTitleInternalData(dataRequest, OnTasksTableGetted, OnTaskTableError);
+        }
+
+        private TTaskData FromJson(string rawData)
+        {
+            try
+            {
+                return JsonPlugin.FromJsonDecompress<TTaskData>(rawData);
+            }
+            catch
+            {
+                return JsonPlugin.FromJson<TTaskData>(rawData);
+            }
         }
 
         private void OnTasksTableGetted(GetTitleDataResult result)
@@ -236,9 +367,7 @@ namespace CBS.Editor
             {
                 string tableRaw = result.Data[TASK_TITLE_ID];
 
-                Debug.Log(tableRaw);
-                var jsonPlugin = PluginManager.GetPlugin<ISerializerPlugin>(PluginContract.PlayFab_Serializer);
-                var table = jsonPlugin.DeserializeObject<TTaskData>(tableRaw);
+                var table = FromJson(tableRaw);
                 if (table.GetTasks() == null)
                 {
                     table.NewInstance();
@@ -264,15 +393,13 @@ namespace CBS.Editor
         private void AddNewTask(TTask task)
         {
             TasksData.Add(task);
-            SaveSaveTasksTable(TasksData);
+            SaveTasksTable(TasksData);
         }
 
-        private void SaveSaveTasksTable(TTaskData data)
+        protected void SaveTasksTable(TTaskData data)
         {
             ShowProgress();
-            var jsonPlugin = PluginManager.GetPlugin<ISerializerPlugin>(PluginContract.PlayFab_Serializer);
-            string listRaw = jsonPlugin.SerializeObject(data);
-            Debug.Log("list raw = "+ listRaw);
+            string listRaw = JsonPlugin.ToJsonCompress(data);
 
             var dataRequest = new SetTitleDataRequest
             {
@@ -280,7 +407,7 @@ namespace CBS.Editor
                 Value = listRaw
             };
 
-            PlayFabAdminAPI.SetTitleData(dataRequest, OnTasksTableSaved, OnSaveAchievementsFailed);
+            PlayFabAdminAPI.SetTitleInternalData(dataRequest, OnTasksTableSaved, OnSaveTasksFailed);
         }
 
         private void RemoveTask(TTask achievement)
@@ -288,31 +415,32 @@ namespace CBS.Editor
             TasksData.Remove(achievement);
             ShowProgress();
 
-            SaveSaveTasksTable(TasksData);
+            SaveTasksTable(TasksData);
         }
 
         private void OnTasksTableSaved(SetTitleDataResult result)
         {
             HideProgress();
-            GetTaskTable();
+            GetTaskTable(TASK_TITLE_ID);
         }
 
-        private void OnSaveAchievementsFailed(PlayFabError error)
+        private void OnSaveTasksFailed(PlayFabError error)
         {
             HideProgress();
             AddErrorLog(error);
         }
 
-        private void ShowPrizeDialog(PrizeObject prize, bool includeCurrencies, Action<PrizeObject> modifyCallback)
+        public void ShowRewardDialog(RewardObject prize, bool includeCurrencies, Action<RewardObject> modifyCallback)
         {
             if (CachedItemCategories == null || CachedItems == null || CacheCurrencies == null || CachedLootBoxCategories == null)
             {
                 ShowProgress();
                 var itemConfig = new ItemsConfigurator();
-                itemConfig.GetCategories(categoriesResult => {
-                    if (categoriesResult.Data.ContainsKey(CBSConstants.CategoriesKey))
+                itemConfig.GetTitleData(categoriesResult =>
+                {
+                    if (categoriesResult.Data.ContainsKey(TitleKeys.ItemsCategoriesKey))
                     {
-                        var rawData = categoriesResult.Data[CBSConstants.CategoriesKey];
+                        var rawData = categoriesResult.Data[TitleKeys.ItemsCategoriesKey];
                         CachedItemCategories = JsonUtility.FromJson<Categories>(rawData);
                     }
                     else
@@ -320,9 +448,9 @@ namespace CBS.Editor
                         CachedItemCategories = new Categories();
                     }
 
-                    if (categoriesResult.Data.ContainsKey(CBSConstants.LootboxesCategoriesKey))
+                    if (categoriesResult.Data.ContainsKey(TitleKeys.LootboxesCategoriesKey))
                     {
-                        var rawData = categoriesResult.Data[CBSConstants.LootboxesCategoriesKey];
+                        var rawData = categoriesResult.Data[TitleKeys.LootboxesCategoriesKey];
                         CachedLootBoxCategories = JsonUtility.FromJson<Categories>(rawData);
                     }
                     else
@@ -331,13 +459,15 @@ namespace CBS.Editor
                     }
 
                     // get item catalog
-                    itemConfig.GetItemsCatalog(itemsResult => {
+                    itemConfig.GetItemsCatalog(itemsResult =>
+                    {
                         HideProgress();
                         CachedItems = itemsResult.Catalog;
-                        itemConfig.GetAllCurrencies(curResult => {
+                        itemConfig.GetAllCurrencies(curResult =>
+                        {
                             CacheCurrencies = curResult.VirtualCurrencies.Select(x => x.CurrencyCode).ToList();
                             // show prize windows
-                            AddPrizeWindow.Show(new PrizeWindowRequest
+                            AddRewardWindow.Show(new RewardWindowRequest
                             {
                                 currencies = CacheCurrencies,
                                 includeCurencies = includeCurrencies,
@@ -345,7 +475,7 @@ namespace CBS.Editor
                                 lootboxCategories = CachedLootBoxCategories,
                                 items = CachedItems,
                                 modifyCallback = modifyCallback,
-                                prize = prize
+                                reward = prize
                             });
                             //GUIUtility.ExitGUI();
                         });
@@ -355,7 +485,7 @@ namespace CBS.Editor
             else
             {
                 // show prize windows
-                AddPrizeWindow.Show(new PrizeWindowRequest
+                AddRewardWindow.Show(new RewardWindowRequest
                 {
                     currencies = CacheCurrencies,
                     includeCurencies = includeCurrencies,
@@ -363,7 +493,7 @@ namespace CBS.Editor
                     lootboxCategories = CachedLootBoxCategories,
                     items = CachedItems,
                     modifyCallback = modifyCallback,
-                    prize = prize
+                    reward = prize
                 });
                 GUIUtility.ExitGUI();
             }

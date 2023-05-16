@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DiceTowerNew;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,7 +9,7 @@ namespace DiceTower
 {
     public class GameplayDependencies : MonoBehaviour
     {
-        [SerializeField] private BetController _controller;
+        [SerializeField] private BetUIControl _controller;
         [SerializeField] private DataBaseManager _databaseManager;
         [SerializeField] private AssetsManager _assetManager;
         [SerializeField] private UserManager _userManager;
@@ -18,7 +19,7 @@ namespace DiceTower
 
         public IRequestHandler RequestHandler => _localRequestTest;
 
-        public BetController BetController => _controller;
+        public BetUIControl BetController => _controller;
         public DataBaseManager DatabaseManager => _databaseManager;
         public AssetsManager AssetManager => _assetManager;
     }

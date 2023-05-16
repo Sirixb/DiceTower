@@ -1,7 +1,6 @@
-﻿using CBS.Scriptable;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using CBS.Utils;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 namespace CBS.UI.Matchmaking
@@ -18,7 +17,7 @@ namespace CBS.UI.Matchmaking
             Prefabs = CBSScriptable.Get<MatchmakingPrefabs>();
         }
 
-        public void Draw(StartMatchResult result)
+        public void Draw(CBSStartMatchResult result)
         {
             var players = result.Players;
             var playerPrefab = Prefabs.SinglePlayer;

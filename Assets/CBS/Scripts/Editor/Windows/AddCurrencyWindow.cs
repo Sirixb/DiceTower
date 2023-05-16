@@ -2,8 +2,6 @@
 using CBS.Scriptable;
 using PlayFab.AdminModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
@@ -112,7 +110,7 @@ namespace CBS.Editor
             GUILayout.Space(15);
             GUILayout.BeginVertical();
             // draw icon
-            
+
             EditorGUILayout.LabelField("Sprite", new GUILayoutOption[] { GUILayout.MaxWidth(150) });
             IconSprite = (Sprite)EditorGUILayout.ObjectField((IconSprite as UnityEngine.Object), typeof(Sprite), false, new GUILayoutOption[] { GUILayout.MaxWidth(150) });
             EditorGUILayout.HelpBox("Sprite for game currency. ATTENTION! The sprite is not saved on the server, it will be included in the build", MessageType.Info);

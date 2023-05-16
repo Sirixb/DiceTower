@@ -1,4 +1,4 @@
-﻿using PlayFab;
+﻿using DiceTower.Shared;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -8,10 +8,25 @@ namespace DiceTowerNew
 {
     public interface IRequestHandler
     {
-        void Send(C2S_MessageBase msg, S2cCallback onResult);
-    }
+        void ReqPlayerRunData(Action<S2C_PlayerRunData> onResult);
+        void ReqDiceRoll(C2S_ReqDiceRoll msg, Action<S2C_ReqDiceRoll> onResult);
+        void ReqTower(C2S_ReqTower msg, Action<S2C_ReqTower> onResult);
+        void ReqTowersInfo(Action<S2C_ResponseBase> onResult);
+        void ReqEndRun(Action<S2C_RunSummary> onResult);
+        void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult);
+        void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult);
+        void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult);
+        void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
+        void ReqReplaceEquipment(C2S_ReqReplaceEquipment msg, Action<S2C_ResponseBase> value);
+        void ReqAddCurrency(C2S_ReqAddCurrency msg, Action<S2C_ResponseBase> onResult);
 
-    public delegate void S2cCallback(S2C_ResponseBase response);
+
+
+
+
+
+        void GetPlayerCurrency(Action<S2C_ReqCurrency> s2c_ReqCurrency);
+    }
 
     public class ClientMsgSender
     {
@@ -22,71 +37,106 @@ namespace DiceTowerNew
             _server = server;
         }
 
-        public void ReqDiceRoll(int diceCount, PlayerEquipment equipment, S2cCallback onResult)
+        public void ReqDiceRoll(int diceCount, Action<S2C_ReqDiceRoll> onResult)
         {
-            var req = new C2S_ReqDiceRoll()
+            var msg = new C2S_ReqDiceRoll()
             {
                 DiceCount = diceCount,
-                Equipment = equipment
             };
 
-            Send(req, onResult);
+            _server.ReqDiceRoll(msg, onResult);
         }
 
-        public void ReqTower(S2cCallback onResult)
+        public void ReqTower(int index, Action<S2C_ReqTower> onResult)
         {
-            var req = new C2S_ReqTower();
+            var msg = new C2S_ReqTower()
+            {
+                TowerIndex = index,
+            };
 
-            Send(req, onResult);
+            _server.ReqTower(msg, onResult);
+        }
+
+        public void ReqEndRun(Action<S2C_RunSummary> onResult)
+        {
+            _server.ReqEndRun(onResult);
         }
 
         // TODO: This is for the home menu
-        public void ReqTowersInfo(S2cCallback onResult) { }
-
-        public void ReqComparePairs(PairCompare[] comparisons, S2cCallback onResult)
+        public void ReqTowersInfo(Action<S2C_ResponseBase> onResult)
         {
-            var req = new C2S_ReqPairsComparison()
+            _server.ReqTowersInfo(onResult);
+        }
+
+        public void ReqComparePairs(Action<S2C_ReqPairsComparison> onResult, params PairCompare[] comparisons)
+        {
+            var msg = new C2S_ReqPairsComparison()
             {
                 Pairs = comparisons
             };
 
-            Send(req, onResult);
+            _server.ReqComparePairs(msg, onResult);
         }
 
-        public void ReqGeneratedRoom(RoomType roomData, S2cCallback onResult)
+        public void ReqGeneratedRoom(int floorIndex, int roomIndex, Action<S2C_ReqGeneratedRoom> onResult)
         {
-            var req = new C2S_ReqGeneratedRoom()
+            var msg = new C2S_ReqGeneratedRoom()
             {
-                RoomType = roomData
+                FloorInfo = new FloorInfo { FloorIndex = floorIndex, RoomIndex = roomIndex }
             };
 
-            Send(req, onResult);
+            _server.ReqGeneratedRoom(msg, onResult);
         }
 
-        public void ReqTowerNextFloor(S2cCallback onResult)
+        public void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult)
         {
-            var req = new C2S_ReqTowerNextFloor();
-
-            Send(req, onResult);
+            _server.ReqTowerNextFloor(onResult);
         }
 
-        private void Send(C2S_MessageBase msg, S2cCallback onResult)
+        public void ReqPlayerRunData(Action<S2C_PlayerRunData> onResult)
         {
-            _server.Send(msg, onResult);
-
-            //PlayFabCloudScriptAPI.ExecuteFunction(new PlayFab.CloudScriptModels.ExecuteFunctionRequest()
-            //{
-            //    Entity = new PlayFab.CloudScriptModels.EntityKey()
-            //    {
-            //        Id = PlayFabSettings.staticPlayer.EntityId,
-            //        Type = PlayFabSettings.staticPlayer.EntityType,
-            //    },
-            //    FunctionName = "FuncName",
-            //    FunctionParameter = ,
-
-            //});
+            _server?.ReqPlayerRunData(onResult);
         }
 
 
+        /// <summary>'Amount's' negative values means substract.</summary>
+        public void ReqAddCurrency(CurrencyType type, int amount, Action<S2C_ResponseBase> onResult)
+        {
+            var msg = new C2S_ReqAddCurrency()
+            {
+                Type = type,
+                Amount = amount,
+            };
+
+            _server.ReqAddCurrency(msg, onResult);
+        }
+
+        public void ReqReplaceEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ResponseBase> onResult)
+        {
+            var msg = new C2S_ReqReplaceEquipment()
+            {
+                Type = type,
+                EquipValue = equipValue,
+            };
+
+            _server.ReqReplaceEquipment(msg, onResult);
+        }
+
+
+
+        public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            _server.ReqCombatRoomActivityResult(onResult);
+        }
+
+
+        /// <summary>Get the currency of the player according the <see cref="IRequestHandler"/> source</summary>
+        /// <param name="onResult">Callback invoked when the request has a result</param>
+        public void ReqGetCurrency(Action<S2C_ReqCurrency> onResult) => _server?.GetPlayerCurrency(onResult);
+
+        public void ReqSetEquipment(EquipmentType type, int level, Action<S2C_ResponseBase> onResult)
+        {
+
+        }
     }
 }

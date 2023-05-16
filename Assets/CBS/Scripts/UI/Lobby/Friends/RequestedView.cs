@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
 using UnityEngine;
 
 namespace CBS.UI
@@ -30,23 +29,23 @@ namespace CBS.UI
 
         public override void Display()
         {
-            Friends.GetRequestedFriends(OnFriendsGet);
+            Friends.GetRequestedFriends(null, OnFriendsGet);
         }
 
         // events
-        private void OnFriendsGet(GetFriendsResult result)
+        private void OnFriendsGet(CBSGetFriendsResult result)
         {
             var uiPrefab = Prefabs.RequestedFriendUI;
             var list = result.Friends;
             Scroller.Spawn(uiPrefab, list);
         }
 
-        private void OnFriendDeclined(RemoveFriendResult obj)
+        private void OnFriendDeclined(string profileID)
         {
             Display();
         }
 
-        private void OnFriendAccepted(AcceptFriendResult obj)
+        private void OnFriendAccepted(string profileID)
         {
             Display();
         }

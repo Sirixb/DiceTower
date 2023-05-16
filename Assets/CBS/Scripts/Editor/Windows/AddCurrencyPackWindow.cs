@@ -1,8 +1,8 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
 using CBS.Scriptable;
+using CBS.Utils;
 using PlayFab.AdminModels;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -16,7 +16,7 @@ namespace CBS.Editor.Window
         private static CatalogItem CurrentData { get; set; }
         private static CurrencyAction Action { get; set; }
         private static List<string> CurrenciesKeys;
-        
+
         private string ID { get; set; }
         private string DisplayName { get; set; }
         private string Description { get; set; }
@@ -30,11 +30,12 @@ namespace CBS.Editor.Window
 
         private bool IsInited { get; set; } = false;
 
-        private bool ShowMore { get; set; } = false;
-
         private int SelectedCurrencyIndex { get; set; }
 
         private CurrencyIcons Icons { get; set; }
+
+        private ObjectCustomDataDrawer<CBSCurrencyPackCustomData> CustomDataDrawer { get; set; }
+        private ItemCustomDataAdapter<CBSCurrencyPackCustomData> DataAdapter { get; set; }
 
         public static void Show(CatalogItem current, Action<CatalogItem> addCallback, CurrencyAction action, List<string> codes)
         {
@@ -56,8 +57,9 @@ namespace CBS.Editor.Window
 
         private void Init()
         {
+            DataAdapter = new ItemCustomDataAdapter<CBSCurrencyPackCustomData>(CurrentData);
+            CustomDataDrawer = new ObjectCustomDataDrawer<CBSCurrencyPackCustomData>(PlayfabUtils.ITEM_CUSTOM_DATA_SIZE, 400f);
             Icons = CBSScriptable.Get<CurrencyIcons>();
-            Debug.Log(CurrentData);
             ID = CurrentData.ItemId;
             DisplayName = CurrentData.DisplayName;
             Description = CurrentData.Description;
@@ -75,17 +77,16 @@ namespace CBS.Editor.Window
             IsInited = true;
         }
 
-        private void CheckInputs()
+        private void ApplyInputs()
         {
             CurrentData.ItemId = ID;
             CurrentData.DisplayName = DisplayName;
             CurrentData.Description = Description;
             CurrentData.ItemImageUrl = ExternalUrl;
-            CurrentData.CustomData = PriceTitle;
 
             if (!string.IsNullOrEmpty(ItemTag))
             {
-                if (CurrentData.Tags == null )
+                if (CurrentData.Tags == null)
                 {
                     CurrentData.Tags = new List<string>();
                 }
@@ -98,17 +99,21 @@ namespace CBS.Editor.Window
                     CurrentData.Tags[0] = ItemTag;
                 }
             }
-            
+
             CurrentData.Bundle = new CatalogItemBundleInfo();
             CurrentData.Bundle.BundledVirtualCurrencies = Currencies;
         }
 
+        public bool IsValidInputs()
+        {
+            return CustomDataDrawer.IsInputValid();
+        }
+
         void OnGUI()
         {
-            using (var areaScope = new GUILayout.AreaScope(new Rect(0,0, 400, 700)))
+            using (var areaScope = new GUILayout.AreaScope(new Rect(0, 0, 400, 700)))
             {
                 ScrollPos = EditorGUILayout.BeginScrollView(ScrollPos);
-
                 // init start values
                 if (!IsInited)
                 {
@@ -136,9 +141,8 @@ namespace CBS.Editor.Window
 
                 // draw currencies list
                 GUILayout.Space(30);
-                var contentTitle = new GUIStyle(GUI.skin.label);
-                contentTitle.fontStyle = FontStyle.Bold;
-                EditorGUILayout.LabelField("Pack content", contentTitle);
+
+                EditorGUILayout.LabelField("Pack content");
 
                 if (Currencies != null && CurrenciesKeys.Count != 0)
                 {
@@ -175,44 +179,42 @@ namespace CBS.Editor.Window
                 GUILayout.EndHorizontal();
                 EditorGUILayout.HelpBox("List of virtual currencies", MessageType.Info);
 
-                // show more
-                GUILayout.Space(30);
-                string moreBtnTitle = ShowMore ? "Hide" : "Show more";
-                if (GUILayout.Button(moreBtnTitle))
-                {
-                    ShowMore = !ShowMore;
-                }
+                // description
+                GUILayout.Space(15);
+                var descriptionTitle = new GUIStyle(GUI.skin.textField);
+                descriptionTitle.wordWrap = true;
+                EditorGUILayout.LabelField("Description");
+                Description = EditorGUILayout.TextArea(Description, descriptionTitle, new GUILayoutOption[] { GUILayout.Height(150) });
 
-                if (ShowMore)
-                {
-                    // description
-                    GUILayout.Space(15);
-                    var descriptionTitle = new GUIStyle(GUI.skin.textField);
-                    descriptionTitle.wordWrap = true;
-                    EditorGUILayout.LabelField("Description");
-                    Description = EditorGUILayout.TextArea(Description, descriptionTitle, new GUILayoutOption[] { GUILayout.Height(150) });
+                // draw customs properties
+                GUILayout.Space(15);
+                EditorGUILayout.LabelField("Custom Data");
+                var rawData = CustomDataDrawer.Draw<CBSCurrencyPackCustomData>(DataAdapter);
+                EditorGUILayout.HelpBox("You can create your own Custom Data. Check tutorial", MessageType.Info);
 
-                    // external url
-                    GUILayout.Space(15);
-                    ExternalUrl = EditorGUILayout.TextField("External URL", ExternalUrl);
-                    EditorGUILayout.HelpBox("You can use it for example for remote texture url", MessageType.Info);
+                // external url
+                GUILayout.Space(15);
+                ExternalUrl = EditorGUILayout.TextField("External URL", ExternalUrl);
+                EditorGUILayout.HelpBox("You can use it for example for remote texture url", MessageType.Info);
 
-                    //item tag
-                    GUILayout.Space(15);
-                    ItemTag = EditorGUILayout.TextField("Tag", ItemTag);
-                    EditorGUILayout.HelpBox("Use this tag for sorting pack", MessageType.Info);
+                //item tag
+                GUILayout.Space(15);
+                ItemTag = EditorGUILayout.TextField("Tag", ItemTag);
+                EditorGUILayout.HelpBox("Use this tag for sorting pack", MessageType.Info);
 
-                    //price
-                    GUILayout.Space(15);
-                    PriceTitle = EditorGUILayout.TextField("Price title", PriceTitle);
-                    EditorGUILayout.HelpBox("Use this title to describe price. For example 4.99 USD", MessageType.Info);
-                }
+                // real money price
+                GUILayout.Space(15);
+                EditorGUILayout.LabelField("Real Money price");
+                EditorUtils.DrawRealMoneyPrice(CurrentData);
+                EditorGUILayout.HelpBox("Real money price in USD", MessageType.Info);
 
                 // apply button
                 GUILayout.Space(30);
                 string buttonTitle = Action == CurrencyAction.ADD ? "Add" : "Save";
                 if (GUILayout.Button(buttonTitle))
                 {
+                    if (!IsValidInputs())
+                        return;
                     if (IconSprite == null)
                     {
                         Icons.RemoveSprite(ID);
@@ -221,7 +223,7 @@ namespace CBS.Editor.Window
                     {
                         Icons.SaveSprite(ID, IconSprite);
                     }
-                    CheckInputs();
+                    ApplyInputs();
                     AddCallback?.Invoke(CurrentData);
                     Hide();
                 }

@@ -1,10 +1,7 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
-using CBS.Core;
-using CBS.Scriptable;
-using PlayFab.AdminModels;
+using CBS.Models;
 using PlayFab.MultiplayerModels;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -157,7 +154,7 @@ namespace CBS.Editor.Window
                     PlayersCount = Mathf.Clamp(PlayersCount, 2, 32);
                     EditorGUILayout.HelpBox("Players count for this queue. Min value is 2. Max for team mode is 32", MessageType.Info);
                 }
-                
+
                 GUILayout.Space(15);
 
                 GUILayout.Space(15);
@@ -189,7 +186,7 @@ namespace CBS.Editor.Window
                     if (queueList != null)
                     {
                         GUILayout.Space(5);
-                        for (int i=0;i< queueList.Count;i++)
+                        for (int i = 0; i < queueList.Count; i++)
                         {
                             EditorUtils.DrawUILine(Color.grey, 2, 20);
 
@@ -249,9 +246,11 @@ namespace CBS.Editor.Window
                     if (levelEquality)
                     {
                         // add rule
-                        Queue.StringEqualityRules.Add(new StringEqualityRule {
+                        Queue.StringEqualityRules.Add(new StringEqualityRule
+                        {
                             Name = CBSConstants.LevelEqualityRuleName,
-                            Attribute = new QueueRuleAttribute { 
+                            Attribute = new QueueRuleAttribute
+                            {
                                 Source = AttributeSource.User,
                                 Path = CBSConstants.MatchmakingLevelEqualityAttribute,
                             },

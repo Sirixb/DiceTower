@@ -1,5 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
@@ -7,7 +6,7 @@ using UnityEngine.UI;
 
 namespace CBS.Core
 {
-    [RequireComponent(typeof (ScrollRect))]
+    [RequireComponent(typeof(ScrollRect))]
     public abstract class PreloadScroller<T> : MonoBehaviour, IBeginDragHandler, IEndDragHandler where T : class
     {
         [SerializeField]
@@ -27,15 +26,27 @@ namespace CBS.Core
 
         private GameObject UIPrefab { get; set; }
 
-        private bool NeedToExtend => List.Count > PoolCount;
+        protected bool NeedToExtend => List.Count > PoolCount;
 
         private bool IsInited { get; set; }
 
         private bool IsDragging { get; set; }
 
-        protected ScrollRect Scroll { get; set; }
-
         protected HorizontalOrVerticalLayoutGroup Layout { get; set; }
+
+        private ScrollRect scroll;
+        protected ScrollRect Scroll
+        {
+            get
+            {
+                if (scroll == null)
+                {
+                    scroll = GetComponent<ScrollRect>();
+                }
+                return scroll;
+            }
+        }
+
 
         protected int PoolIndex { get; set; }
 
@@ -106,11 +117,10 @@ namespace CBS.Core
         {
             if (!IsInited)
             {
-                Scroll = GetComponent<ScrollRect>();
                 Scroll.onValueChanged.AddListener(OnScrollMove);
                 Layout = Scroll.content.GetComponent<HorizontalOrVerticalLayoutGroup>();
                 IsInited = true;
-                for (int i = 0;i < PoolCount; i++)
+                for (int i = 0; i < PoolCount; i++)
                 {
                     var item = Instantiate(UIPrefab, Root);
                     PoolItems.Add(item);
@@ -143,7 +153,7 @@ namespace CBS.Core
                     else if (hPos <= 1 - DeltaToPreload)
                         MovePrev();
                 }
-                
+
             }
         }
 
@@ -165,7 +175,7 @@ namespace CBS.Core
                 var contentRect = Scroll.content.anchoredPosition;
                 if (Direction == ScrollerSide.VERTICAL)
                     contentRect.y += (moveRectAmount);
-                else if(Direction == ScrollerSide.HORISONTAL)
+                else if (Direction == ScrollerSide.HORISONTAL)
                     contentRect.x -= (moveRectAmount);
                 Scroll.content.anchoredPosition = contentRect;
 
@@ -179,7 +189,7 @@ namespace CBS.Core
         protected void MoveNext()
         {
             int nextPool = PoolCount + PoolIndex;
-            if (nextPool <= List.Count && NeedToExtend)
+            if (nextPool < List.Count && NeedToExtend)
             {
                 PoolIndex++;
                 var topItem = PoolItems.First();
@@ -198,7 +208,7 @@ namespace CBS.Core
 
                 Scroll.content.anchoredPosition = contentRect;
 
-                var listObject = List[PoolIndex];
+                var listObject = List[nextPool++];
                 var scrollable = topItem.GetComponent<IScrollableItem<T>>();
                 if (scrollable != null)
                     scrollable.Display(listObject);

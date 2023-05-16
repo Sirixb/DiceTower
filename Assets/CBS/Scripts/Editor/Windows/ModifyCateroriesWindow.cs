@@ -1,8 +1,6 @@
-﻿using CBS.Core;
+﻿using CBS.Models;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEditor;
 using UnityEngine;
 
@@ -18,7 +16,7 @@ namespace CBS.Editor.Window
         public static void Show(Action<Categories> modifyCallback, Categories categories)
         {
             ModifyCallback = modifyCallback;
-            Categories = categories;
+            Categories = categories ?? new Categories();
 
             ModifyCateroriesWindow window = ScriptableObject.CreateInstance<ModifyCateroriesWindow>();
             window.maxSize = new Vector2(400, 700);
@@ -50,9 +48,11 @@ namespace CBS.Editor.Window
 
                 GUILayout.Space(30);
 
-                for (int i = 0; i < Categories.List.Count; i++)
+                var categoryList = Categories.List ?? new List<string>();
+
+                for (int i = 0; i < categoryList.Count; i++)
                 {
-                    string key = Categories.List[i];
+                    string key = categoryList[i];
 
                     if (key == CBSConstants.UndefinedCategory)
                         continue;
@@ -67,8 +67,8 @@ namespace CBS.Editor.Window
 
                     if (GUILayout.Button("X", GUILayout.Width(20)))
                     {
-                        Categories.List.Remove(key);
-                        Categories.List.TrimExcess();
+                        categoryList.Remove(key);
+                        categoryList.TrimExcess();
                     }
 
                     GUILayout.EndHorizontal();
@@ -83,9 +83,9 @@ namespace CBS.Editor.Window
 
                 if (GUILayout.Button("Add"))
                 {
-                    if (!string.IsNullOrEmpty(EnteredName) && !Categories.List.Contains(EnteredName))
+                    if (!string.IsNullOrEmpty(EnteredName) && !categoryList.Contains(EnteredName))
                     {
-                        Categories.List.Add(EnteredName);
+                        categoryList.Add(EnteredName);
                     }
                     EnteredName = string.Empty;
                 }
@@ -95,6 +95,7 @@ namespace CBS.Editor.Window
                 GUILayout.Space(30);
 
                 GUILayout.BeginHorizontal();
+                Categories.List = categoryList;
 
                 if (GUILayout.Button("Save"))
                 {

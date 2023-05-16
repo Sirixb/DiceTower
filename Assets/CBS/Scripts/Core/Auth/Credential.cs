@@ -1,8 +1,5 @@
 ﻿using CBS.Utils;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Core.Auth
 {
@@ -33,14 +30,15 @@ namespace CBS.Core.Auth
 
     public enum CredentialType
     {
-        NONE,
-        DEVICE_ID,
-        CUSTOM_ID,
-        PASSWORD,
-        GOOGLE,
-        FACEBOOK,
-        STEAM,
-        APPLE
+        NONE = 0,
+        DEVICE_ID = 1,
+        CUSTOM_ID = 2,
+        PASSWORD = 3,
+        GOOGLE = 4,
+        FACEBOOK = 5,
+        STEAM = 6,
+        APPLE = 7,
+        OPEN_ID = 8
     }
 
     [Serializable]
@@ -125,5 +123,17 @@ namespace CBS.Core.Auth
         }
 
         public string IdentityToken;
+    }
+
+    [Serializable]
+    public class OpenIDCredential : BaseCredential
+    {
+        public OpenIDCredential()
+        {
+            Type = CredentialType.OPEN_ID;
+        }
+
+        public string ConnectionID;
+        public string IDToken;
     }
 }

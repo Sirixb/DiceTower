@@ -2,21 +2,108 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 
 namespace DiceTowerNew
 {
     public class LocalRequestHandler : IRequestHandler
     {
-        private readonly FakeServer _server;
+        private ServerFunctions ServerFunctions { get; }
 
         public LocalRequestHandler()
         {
-            _server = new FakeServer();
+            ServerFunctions = new ServerFunctions(new LocalDB());
         }
 
-        public void Send(C2S_MessageBase msg, S2cCallback onResult)
+        /// <summary>
+        /// TODO: Get the info from some file using SaveDataManager or somenthing like that
+        /// </summary>
+        /// <param name="s2c_ReqCurrency"></param>
+        /// <exception cref="NotImplementedException"></exception>
+        public void GetPlayerCurrency(Action<S2C_ReqCurrency> onResult)
         {
-            _server.CallFunction(msg, onResult);
+            SafeInvoke(ServerFunctions.SendReqPlayerCurrency, onResult);
         }
+
+        public void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendComparePair, onResult, msg);
+        }
+
+        public void ReqDiceRoll(C2S_ReqDiceRoll msg, Action<S2C_ReqDiceRoll> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendRollDices, onResult, msg);
+        }
+
+        public void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendGeneratedRoom, onResult, msg);
+        }
+
+        public void ReqPlayerRunData(Action<S2C_PlayerRunData> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendPlayerRunData, onResult);
+        }
+
+        public void ReqEndRun(Action<S2C_RunSummary> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendEndRun, onResult);
+        }
+
+        public void ReqTower(C2S_ReqTower msg, Action<S2C_ReqTower> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendTower, onResult, msg);
+        }
+
+        public void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendTowerNextFloor, onResult);
+        }
+
+        public void ReqTowersInfo(Action<S2C_ResponseBase> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendTowerInfo, onResult);
+        }
+
+        public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendCombatRoomResult, onResult);
+        }
+
+        public void ReqReplaceEquipment(C2S_ReqReplaceEquipment msg, Action<S2C_ResponseBase> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendReplaceEquipment, onResult, msg);
+
+        }
+
+
+        public void ReqAddCurrency(C2S_ReqAddCurrency msg, Action<S2C_ResponseBase> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendAddCurrency, onResult, msg);
+
+        }
+
+        private void SafeInvoke<T1, T2>(Func<T1, T2> serverFunc, Action<T2> onResult, T1 msg) where T1: C2S_MessageBase where T2 : S2C_ResponseBase
+        {
+            Invoke(serverFunc(msg), onResult);
+        }
+
+        private void SafeInvoke<T2>(Func<T2> serverFunc, Action<T2> onResult)where T2 : S2C_ResponseBase
+        {
+            Invoke(serverFunc(), onResult);
+        }
+
+        private void Invoke<T2>(T2 result, Action<T2> onResult) where T2 : S2C_ResponseBase
+        {
+            if (result.Success == ErrorCode.Success)
+            {
+                onResult(result);
+            }
+            else
+            {
+                UnityEngine.Debug.LogError($"Result Error: '{result.GetType().Name}' ({result.ErrorMessage})");
+            }
+        }
+
     }
 }

@@ -1,5 +1,6 @@
 using CBS;
 using CBS.Core.Auth;
+using CBS.Models;
 using CBS.Scriptable;
 using CBS.UI;
 using UnityEngine;

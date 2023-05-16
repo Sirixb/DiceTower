@@ -1,10 +1,6 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-namespace CBS.Example
+﻿namespace CBS.Example
 {
-    public class ShieldData : CBSItemData
+    public class ShieldData : CBSItemCustomData
     {
         public int Block;
         public int Armor;

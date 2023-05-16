@@ -1,5 +1,4 @@
 ﻿using CBS.Scriptable;
-using CBS.UI;
 using PlayFab;
 using System;
 using UnityEditor;
@@ -29,8 +28,6 @@ namespace CBS.Editor
                         var activePlatform = EditorUserBuildSettings.selectedBuildTargetGroup;
                         AddCompileDefine(SERVER_DEFINE_KEY, new BuildTargetGroup[] { activePlatform });
                         AddCompileDefine(ADMIN_DEFINE_KEY, new BuildTargetGroup[] { activePlatform });
-                        //TagHelper.AddTag(UIView.CanvasTag);
-                        TagHelper.CreateTag(UIView.CanvasTag);
                         break;
                 }
             }
@@ -118,10 +115,10 @@ namespace CBS.Editor
             Selection.activeObject = asset;
         }
 
-        [MenuItem("CBS/Prefabs/DailyBonus")]
-        static void OpenDailyBonusPrefab()
+        [MenuItem("CBS/Prefabs/Calendar")]
+        static void OpenCalendarPrefab()
         {
-            var asset = CBSScriptable.Get<DailyBonusPrefabs>();
+            var asset = CBSScriptable.Get<CalendarPrefabs>();
             Selection.activeObject = asset;
         }
 
@@ -174,13 +171,6 @@ namespace CBS.Editor
             Selection.activeObject = asset;
         }
 
-        [MenuItem("CBS/Prefabs/Shop")]
-        static void OpenShopPrefab()
-        {
-            var asset = CBSScriptable.Get<ShopPrefabs>();
-            Selection.activeObject = asset;
-        }
-
         [MenuItem("CBS/Prefabs/Tournament")]
         static void OpenTournamentPrefab()
         {
@@ -202,10 +192,10 @@ namespace CBS.Editor
             Selection.activeObject = asset;
         }
 
-        [MenuItem("CBS/Prefabs/DailyTasks")]
-        static void OpenDailyTasksPrefab()
+        [MenuItem("CBS/Prefabs/ProfileTasks")]
+        static void OpenProfileTasksPrefab()
         {
-            var asset = CBSScriptable.Get<DailyTasksPrefabs>();
+            var asset = CBSScriptable.Get<ProfileTasksPrefabs>();
             Selection.activeObject = asset;
         }
 
@@ -213,6 +203,34 @@ namespace CBS.Editor
         static void OpenBattlePassPrefab()
         {
             var asset = CBSScriptable.Get<BattlePassPrefabs>();
+            Selection.activeObject = asset;
+        }
+
+        [MenuItem("CBS/Prefabs/Craft")]
+        static void OpenCraftPrefab()
+        {
+            var asset = CBSScriptable.Get<CraftPrefabs>();
+            Selection.activeObject = asset;
+        }
+
+        [MenuItem("CBS/Prefabs/Store")]
+        static void OpenStorePrefab()
+        {
+            var asset = CBSScriptable.Get<StorePrefabs>();
+            Selection.activeObject = asset;
+        }
+
+        [MenuItem("CBS/Prefabs/Notification")]
+        static void OpenNotificationPrefab()
+        {
+            var asset = CBSScriptable.Get<NotificationPrefabs>();
+            Selection.activeObject = asset;
+        }
+
+        [MenuItem("CBS/Prefabs/Events")]
+        static void OpenEventsPrefab()
+        {
+            var asset = CBSScriptable.Get<EventsPrefabs>();
             Selection.activeObject = asset;
         }
     }

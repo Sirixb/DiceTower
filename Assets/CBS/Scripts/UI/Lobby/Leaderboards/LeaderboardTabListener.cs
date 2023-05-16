@@ -1,45 +1,46 @@
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using UnityEngine.UI;
 using System.Linq;
+using UnityEngine;
 
 namespace CBS.UI
 {
     public class LeaderboardTabListener : MonoBehaviour
     {
-        public event Action<LeaderboardTabType> OnTabSelected;
+        public event Action<LeaderboardTab> OnTabSelected;
 
-        [SerializeField]
-        private GameObject[] AllTabs;
+        private LeaderboardTab[] AllTabs { get; set; }
 
-        public LeaderboardTabType ActiveTab { get; private set; }
+        public LeaderboardTab ActiveTab
+        {
+            get
+            {
+                if (AllTabs == null)
+                    AllTabs = GetComponentsInChildren<LeaderboardTab>();
+                return AllTabs.FirstOrDefault(x => x.IsActive) ?? AllTabs.FirstOrDefault();
+            }
+        }
+
 
         private void Awake()
         {
+            AllTabs = GetComponentsInChildren<LeaderboardTab>();
+        }
+
+        private void Start()
+        {
             foreach (var tab in AllTabs)
-            {
-                tab.GetComponent<Toggle>().onValueChanged.AddListener(OnToggleSelected);
-            }
+                tab.OnTabSelected += OnToggleSelected;
         }
 
         private void OnDestroy()
         {
             foreach (var tab in AllTabs)
-            {
-                tab.GetComponent<Toggle>().onValueChanged.RemoveListener(OnToggleSelected);
-            }
+                tab.OnTabSelected -= OnToggleSelected;
         }
 
-        private void OnToggleSelected(bool val)
+        private void OnToggleSelected(LeaderboardTab tab)
         {
-            if (val)
-            {
-                var activeTab = AllTabs.FirstOrDefault(x => x.GetComponent<Toggle>().isOn);
-                ActiveTab = activeTab.GetComponent<LeaderboardTab>().GetTabType();
-                OnTabSelected?.Invoke(ActiveTab);
-            }
+            OnTabSelected?.Invoke(tab);
         }
     }
 }

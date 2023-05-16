@@ -1,9 +1,7 @@
-﻿using CBS.Scriptable;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using CBS.Utils;
-using PlayFab;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using System;
 
 namespace CBS.UI
 {
@@ -17,7 +15,7 @@ namespace CBS.UI
             popupObject.GetComponent<SimplePopup>().Setup(request);
         }
 
-        public void ShowYesNoPopup(YesNoPopupRequest request)
+        public void ShowYesNoPopup(YesOrNoPopupRequest request)
         {
             var uiData = CBSScriptable.Get<PopupPrefabs>();
             var popupPrefab = uiData.YesNoPopup;
@@ -25,21 +23,23 @@ namespace CBS.UI
             popupObject.GetComponent<YesNoPopup>().Setup(request);
         }
 
-        public void ShowFabError(SimpleError error)
+        public void ShowEditTextPopup(EditTextPopupRequest request)
         {
             var uiData = CBSScriptable.Get<PopupPrefabs>();
-            var popupPrefab = uiData.SimplePopup;
+            var popupPrefab = uiData.EditTextPopup;
             var popupObject = UIView.ShowWindow(popupPrefab);
-
-            var request = new PopupRequest {
-                Title = AuthTXTHandler.ErrorTitle,
-                Body = error.Message
-            };
-
-            popupObject.GetComponent<SimplePopup>().Setup(request);
+            popupObject.GetComponent<EditTextPopup>().Setup(request);
         }
 
-        public void ShowStackError(SimpleError error)
+        public void ShowChangeRolePopup(ChangeRolePopupRequest request)
+        {
+            var uiData = CBSScriptable.Get<PopupPrefabs>();
+            var popupPrefab = uiData.ChangeRolePopup;
+            var popupObject = UIView.ShowWindow(popupPrefab);
+            popupObject.GetComponent<ChangeRolePopup>().Setup(request);
+        }
+
+        public void ShowFabError(CBSError error)
         {
             var uiData = CBSScriptable.Get<PopupPrefabs>();
             var popupPrefab = uiData.SimplePopup;
@@ -48,29 +48,48 @@ namespace CBS.UI
             var request = new PopupRequest
             {
                 Title = AuthTXTHandler.ErrorTitle,
-                Body = error.Stack
+                Body = error.Message
             };
 
             popupObject.GetComponent<SimplePopup>().Setup(request);
-
-            Debug.LogError(error.Stack);
         }
 
-        public void ShowUserInfo(string userID)
+        public void ShowStackError(CBSError error)
         {
-            if (string.IsNullOrEmpty(userID))
+            var uiData = CBSScriptable.Get<PopupPrefabs>();
+            var popupPrefab = uiData.SimplePopup;
+            var popupObject = UIView.ShowWindow(popupPrefab);
+
+            var request = new PopupRequest
+            {
+                Title = AuthTXTHandler.ErrorTitle,
+                Body = error.Message
+            };
+
+            popupObject.GetComponent<SimplePopup>().Setup(request);
+        }
+
+        public void ShowUserInfo(string profileIDToShow)
+        {
+            if (string.IsNullOrEmpty(profileIDToShow))
                 return;
-            var profile = CBSModule.Get<CBSProfile>();
-            string profileID = profile.PlayerID;
-            if (profileID == userID)
+            var profile = CBSModule.Get<CBSProfileModule>();
+            string profileID = profile.ProfileID;
+            if (profileID == profileIDToShow)
                 return;
 
-            profile.GetPlayerProfile(new CBSGetProfileRequest {
-                ProfileID = userID,
-                LoadClan = true,
-                LoadLevel = true,
-                LoadEntityId = true
-            }, onGet => {
+            profile.GetProfileDetail(new CBSGetProfileRequest
+            {
+                ProfileID = profileIDToShow,
+                Constraints = new CBSProfileConstraints
+                {
+                    LoadClan = true,
+                    LoadLevel = true,
+                    LoadAvatar = true,
+                    LoadOnlineStatus = true
+                }
+            }, onGet =>
+            {
                 if (onGet.IsSuccess)
                 {
                     var uiData = CBSScriptable.Get<PopupPrefabs>();
@@ -81,7 +100,7 @@ namespace CBS.UI
                 }
                 else
                 {
-                    Debug.Log(onGet.Error.Message);
+                    new PopupViewer().ShowFabError(onGet.Error);
                 }
             });
         }
@@ -90,16 +109,17 @@ namespace CBS.UI
         {
             if (string.IsNullOrEmpty(clanID))
                 return;
-            var clan = CBSModule.Get<CBSClan>();
+            var clan = CBSModule.Get<CBSClanModule>();
 
-            clan.GetClanInfo(clanID, onGet => {
+            clan.GetClanEntity(clanID, CBSClanConstraints.Full(), onGet =>
+            {
                 if (onGet.IsSuccess)
                 {
                     var uiData = CBSScriptable.Get<PopupPrefabs>();
                     var formPrefab = uiData.ClanInfoForm;
                     var formObject = UIView.ShowWindow(formPrefab);
                     var formUI = formObject.GetComponent<ClanInfoForm>();
-                    formUI.Display(onGet);
+                    formUI.Display(onGet.ClanEntity);
                 }
             });
         }
@@ -118,12 +138,44 @@ namespace CBS.UI
             UIView.HideWindow(loadingPrefab);
         }
 
-        public void ShowRewardPopup(PrizeObject prize)
+        public void ShowRewardPopup(RewardObject prize)
         {
             var uiData = CBSScriptable.Get<PopupPrefabs>();
             var rewardPrefab = uiData.RewardPopup;
             var popupObject = UIView.ShowWindow(rewardPrefab);
-            popupObject.GetComponent<PrizeDrawer>().Display(prize);
+            popupObject.GetComponent<RewardDrawer>().Display(prize);
+        }
+
+        public void ShowItemPopup(string itemID, string title, Action onOk = null)
+        {
+            var uiData = CBSScriptable.Get<PopupPrefabs>();
+            var rewardPrefab = uiData.ItemPopup;
+            var popupObject = UIView.ShowWindow(rewardPrefab);
+            popupObject.GetComponent<ItemPopup>().Setup(itemID, title, onOk);
+        }
+
+        public void ShowMessagePopup(ChatMessage message, Action<ChatMessage> onModify = null)
+        {
+            var uiData = CBSScriptable.Get<PopupPrefabs>();
+            var messagePrefab = uiData.MessagePopup;
+            var popupObject = UIView.ShowWindow(messagePrefab);
+            popupObject.GetComponent<MessagePopup>().Show(message, onModify);
+        }
+
+        public void ShowStickersPopup(Action<ChatSticker> onSelect)
+        {
+            var uiData = CBSScriptable.Get<PopupPrefabs>();
+            var stickersPrefab = uiData.StickersPopup;
+            var popupObject = UIView.ShowWindow(stickersPrefab);
+            popupObject.GetComponent<SelectStickerPopup>().Show(onSelect);
+        }
+
+        public void ShowItemsPopup(Action<CBSInventoryItem> onSelect)
+        {
+            var uiData = CBSScriptable.Get<PopupPrefabs>();
+            var stickersPrefab = uiData.ItemsPopup;
+            var popupObject = UIView.ShowWindow(stickersPrefab);
+            popupObject.GetComponent<SelectItemPopup>().Show(onSelect);
         }
     }
 }

@@ -1,6 +1,8 @@
-﻿using System;
+﻿using Doozy.Runtime.Mody.Actions;
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -22,14 +24,14 @@ namespace DiceTowerNew
     /// <param name="_assetsManager">AssetsManager instance</param>
     public class PoolManager
     {
-        private Dictionary<PoolType, IObjectPool<MonoBehaviour>> _poolDictionary;
+        private Dictionary<PoolType, Dictionary<Type, IObjectPool<MonoBehaviour>>> _poolDictionary;
 
         private readonly GameAssetsManager _assetsManager;
 
         public PoolManager(GameAssetsManager assetDatabase)
         {
             _assetsManager = assetDatabase;
-            _poolDictionary = new Dictionary<PoolType, IObjectPool<MonoBehaviour>>();
+            _poolDictionary = new Dictionary<PoolType, Dictionary<Type, IObjectPool<MonoBehaviour>>>();
         }
 
 
@@ -46,7 +48,7 @@ namespace DiceTowerNew
                 CreatePool<T>(id, objectID, null);
             }
 
-            return (T)_poolDictionary[id].Get();
+            return (T)_poolDictionary[id][typeof(T)].Get();
         }
 
         /// <summary>
@@ -58,15 +60,29 @@ namespace DiceTowerNew
         {
             if (!_poolDictionary.ContainsKey(id))
             {
-                _poolDictionary.Add(id, new ObjectPool<MonoBehaviour>(
-                    () => IntializePool<T>(id, objectID, parent),
-                    TakeFromPool,
-                    RemoveFromPool,
-                    OnDestroyObject)
-                );
+                _poolDictionary.Add(id, new Dictionary<Type, IObjectPool<MonoBehaviour>> { { typeof(T), CreatePooledObject<T>(id, objectID, parent) } });
+            }
+            else
+            {
+                if (!_poolDictionary[id].ContainsKey(typeof(T)))
+                {
+                    _poolDictionary[id].Add(typeof(T), CreatePooledObject<T>(id, objectID, parent));
+                }
+                else
+                {
+                    _poolDictionary[id][typeof(T)] = CreatePooledObject<T>(id, objectID, parent);
+                }
             }
         }
 
+        private ObjectPool<MonoBehaviour> CreatePooledObject<T>(PoolType id, string objectID, Transform parent) where T : MonoBehaviour
+        {
+            return new ObjectPool<MonoBehaviour>(
+                     () => IntializePool<T>(id, objectID, parent),
+                     TakeFromPool,
+                     RemoveFromPool,
+                     OnDestroyObject);
+        }
 
         /// <summary>
         /// Spawns an object from the pool with a given position and parent transform.
@@ -78,12 +94,14 @@ namespace DiceTowerNew
         /// <returns>A MonoBehaviour object</returns>
         public T Spawn<T>(PoolType id, string objectID, Vector3 position, Transform parent) where T : MonoBehaviour
         {
-            if (!_poolDictionary.ContainsKey(id))
+            if (!_poolDictionary.ContainsKey(id) || !_poolDictionary[id].ContainsKey(typeof(T)))
             {
                 CreatePool<T>(id, objectID, parent);
             }
 
-            _poolDictionary[id].Get(out MonoBehaviour spawnedObject);
+            //_poolDictionary[id].Get(out MonoBehaviour spawnedObject);
+            var spawnedObject = GetPooledPobject<T>(id).Get();
+
             spawnedObject.transform.position = position;
             spawnedObject.transform.parent = parent;
 
@@ -103,7 +121,7 @@ namespace DiceTowerNew
 
             if (objectBase.GetComponent<IPoolObject>() != null)
             {
-                objectBase.GetComponent<IPoolObject>().SetPool(_poolDictionary[id]);
+                objectBase.GetComponent<IPoolObject>().SetPool(GetPooledPobject<T>(id));
             }
             else
             {
@@ -111,6 +129,11 @@ namespace DiceTowerNew
             }
 
             return objectBase;
+        }
+
+        private IObjectPool<MonoBehaviour> GetPooledPobject<T>(PoolType id) where T : MonoBehaviour
+        {
+            return _poolDictionary[id][typeof(T)];
         }
 
         /// <summary>

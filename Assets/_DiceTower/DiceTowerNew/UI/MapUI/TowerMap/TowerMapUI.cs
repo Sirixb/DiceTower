@@ -21,16 +21,6 @@ namespace DiceTowerNew
 
         private List<TowerMapFloorUI> _floors;
 
-        private void Awake()
-        {
-            _floors = new List<TowerMapFloorUI>();
-        }
-
-        private void OnEnable()
-        {
-            _contentSizeFitter.enabled = true;
-        }
-
         private void DestroyNodes()
         {
             for (int i = 0; i < _floors.Count; i++)
@@ -41,10 +31,16 @@ namespace DiceTowerNew
             _floors.Clear();
         }
 
-        public void Init(TowerFloorData[] floorsData, Action<int, int> onRoomNodeClickCallback)
+        public void Init(TowerFloorInfo[] floorsData, Action<int, int> onRoomNodeClickCallback)
         {
+            if (_floors == null)
+            {
+                _floors = new List<TowerMapFloorUI>();
+            }
+
             DestroyNodes();
 
+            gameObject.SetActive(true);
             for (int i = 0; i < floorsData.Length; i++)
             {
                 var row = Instantiate(_rowPrefab_TEST, _rowsParent).GetComponent<TowerMapFloorUI>();
@@ -89,10 +85,19 @@ namespace DiceTowerNew
                 }
             }
 
-            _contentSizeFitter.enabled = false;
+            _contentSizeFitter.gameObject.SetActive(false);
+
+
+            StartCoroutine(UpdateFitter());
         }
 
-        public void UpdateNodeLockState(TowerFloorData[] floorsData, int currentFloorIndex)
+        private IEnumerator UpdateFitter()
+        {
+            yield return null;
+            _contentSizeFitter.gameObject.SetActive(true);
+        }
+
+        public void UpdateNodeLockState(TowerFloorInfo[] floorsData, int currentFloorIndex)
         {
             for (int i = 0; i < floorsData.Length; i++)
             {

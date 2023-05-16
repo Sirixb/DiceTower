@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using CBS.Models;
+using System;
 
 namespace CBS
 {
@@ -10,62 +8,90 @@ namespace CBS
         /// <summary>
         /// Notifies when a friend request has been approved.
         /// </summary>
-        event Action<AcceptFriendResult> OnFriendAccepted;
+        event Action<string> OnFriendAccepted;
         /// <summary>
         /// Notifies when a friend request has been rejected.
         /// </summary>
-        event Action<RemoveFriendResult> OnFriendDeclined;
+        event Action<string> OnFriendDeclined;
         /// <summary>
         /// Notifies when a new user has been added to your friends list.
         /// </summary>
-        event Action<AddFriendResult> OnFriendAdded;
+        event Action<string> OnFriendAdded;
 
         /// <summary>
-        /// Get a list of your friends.
+        /// Get friends list of current profile
         /// </summary>
         /// <param name="result"></param>
-        void GetFriends(Action<GetFriendsResult> result);
+        void GetFriends(CBSProfileConstraints profileConstraints, Action<CBSGetFriendsResult> result);
+
+        /// <summary>
+        /// Get friends list of profile
+        /// </summary>
+        /// <param name="profileID"></param>
+        /// <param name="profileConstraints"></param>
+        /// <param name="result"></param>
+        void GetProfileFriends(string profileID, CBSProfileConstraints profileConstraints, Action<CBSGetFriendsResult> result);
 
         /// <summary>
         /// Get a list of users who want to be friends with you.
         /// </summary>
         /// <param name="result"></param>
-        void GetRequestedFriends(Action<GetFriendsResult> result);
+        void GetRequestedFriends(CBSProfileConstraints profileConstraints, Action<CBSGetFriendsResult> result);
+
         /// <summary>
         /// Checks if a user is on your friends list.
         /// </summary>
-        /// <param name="userID"></param>
+        /// <param name="profileID"></param>
         /// <param name="result"></param>
-        void IsInFriends(string userID, Action<IsInFriendsResult> result);
+        void CheckFriendship(string profileID, Action<CBSCheckFriendshipResult> result);
+
         /// <summary>
         /// Send user a friend request.
         /// </summary>
-        /// <param name="userID"></param>
+        /// <param name="profileID"></param>
         /// <param name="result"></param>
-        void SendFriendsRequest(string userID, Action<SendFriendsRequestResult> result);
+        void SendFriendsRequest(string profileID, Action<CBSSendFriendsRequestResult> result);
+
         /// <summary>
         /// Remove user from friends.
         /// </summary>
-        /// <param name="userID"></param>
+        /// <param name="profileID"></param>
         /// <param name="result"></param>
-        void RemoveFriend(string userID, Action<RemoveFriendResult> result);
+        void RemoveFriend(string profileID, Action<CBSActionWithFriendResult> result);
+
         /// <summary>
         /// Reject a user's friend request.
         /// </summary>
-        /// <param name="userID"></param>
+        /// <param name="profileID"></param>
         /// <param name="result"></param>
-        void DeclineFriendRequest(string userID, Action<RemoveFriendResult> result);
+        void DeclineFriendRequest(string profileID, Action<CBSActionWithFriendResult> result);
+
         /// <summary>
         /// Approve the user's friend request.
         /// </summary>
-        /// <param name="userID"></param>
+        /// <param name="profileID"></param>
         /// <param name="result"></param>
-        void AcceptFriend(string userID, Action<AcceptFriendResult> result);
+        void AcceptFriend(string profileID, Action<CBSActionWithFriendResult> result);
+
         /// <summary>
         /// Add user to friends without confirmation.
         /// </summary>
-        /// <param name="userID"></param>
+        /// <param name="profileID"></param>
         /// <param name="result"></param>
-        void ForceAddFriend(string userID, Action<AddFriendResult> result);
+        void ForceAddFriend(string profileID, Action<CBSActionWithFriendResult> result);
+
+        /// <summary>
+        /// Get friends badge information. Return requested friends count.
+        /// </summary>
+        /// <param name="result"></param>
+        void GetFriendsBadge(Action<CBSBadgeResult> result);
+
+        /// <summary>
+        /// Get shared friends list with profile
+        /// </summary>
+        /// <param name="withProfileID"></param>
+        /// <param name="profileConstraints"></param>
+        /// <param name="result"></param>
+        void GetSharedFriendsWithProfile(string withProfileID, CBSProfileConstraints profileConstraints, Action<CBSGetFriendsResult> result);
     }
 }
