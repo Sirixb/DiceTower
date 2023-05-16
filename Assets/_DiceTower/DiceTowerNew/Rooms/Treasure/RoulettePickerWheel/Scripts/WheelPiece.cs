@@ -5,7 +5,7 @@ namespace EasyUI.PickerWheelUI {
 	[System.Serializable]
 	public class WheelPiece {
 		public UnityEngine.Sprite Icon ;
-		public string Label ;
+		public string Label;
 
 		public RewardType rewardType;
 		

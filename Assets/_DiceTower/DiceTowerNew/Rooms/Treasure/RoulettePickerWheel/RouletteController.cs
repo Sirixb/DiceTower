@@ -8,9 +8,11 @@ namespace DiceTowerNew
 	public class RouletteController : MonoBehaviour
 	{
 		[SerializeField] private Button uiSpinButton;
-		[SerializeField] private Text uiSpinButtonText;
-
+		// [SerializeField] private Text uiSpinButtonText;
 		[SerializeField] private PickerWheel pickerWheel;
+		[SerializeField] private GameObject tittleRoulette;
+		[SerializeField] private GameObject Roulette;
+
 
 		private GameplayManager gameplayManager;
 
@@ -24,7 +26,9 @@ namespace DiceTowerNew
 			{
 
 				uiSpinButton.interactable = false;
-				uiSpinButtonText.text = "Spinning";
+				uiSpinButton.gameObject.SetActive(false);
+				tittleRoulette.SetActive(false);
+				// uiSpinButtonText.text = "Spinning";
 
 				pickerWheel.OnSpinEnd(wheelPiece =>
 						 {
@@ -38,11 +42,12 @@ namespace DiceTowerNew
 							//  gameplayManager= GameObject.Find("Gameplay").GetComponent<GameplayManager>();
 							//  gameplayManager.OnContinueTreasure();
 
-							 uiSpinButton.interactable = true;
-							 uiSpinButtonText.text = "Spin";
+							//  uiSpinButton.interactable = true;
+							//  uiSpinButtonText.text = "Spin";
 							
 							 if(onSpinEndEventResult!=null)
 							 onSpinEndEventResult.Invoke(wheelPiece);
+							Roulette.SetActive(false);
 						 });
 
 				pickerWheel.Spin();
