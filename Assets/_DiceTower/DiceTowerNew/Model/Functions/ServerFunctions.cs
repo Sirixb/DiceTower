@@ -61,7 +61,7 @@ namespace DiceTowerNew
 
 			var random = new Random();
 
-			var floorsCount = 2;//random.Next(3, 7);
+			var floorsCount = random.Next(3, 7);
 
 			var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -75,23 +75,21 @@ namespace DiceTowerNew
 				for (int i = 0; i < towerInfo.Floors.Length; i++)
 				{
 					// fix, from 1 to 3
-					var roomsCount = 1;//random.Next(0, 3);
+					var roomsCount = random.Next(0, 3);
 
 					// remove the "+1"
 					var count = roomsCount + 1;
 
 					var roomsTypes = new RoomType[count];
 					roomData[i] = new IRoomBaseData[count];
-					roomsTypes[0]= RoomType.Combat;
-					roomsTypes[1]= RoomType.Treasure;
 					
-					// for (int j = 0; j < roomsCount; j++)
-					// {
-					// 	roomsTypes[j] = (RoomType)random.Next(0, 4);
-					// }
+					for (int j = 0; j < roomsCount; j++)
+					{
+						roomsTypes[j] = (RoomType)random.Next(0, 4);
+					}
 
 					// remove
-					// roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
+					roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
 
 					towerInfo.Floors[i] = new TowerFloorInfo() { RoomTypes = roomsTypes };
 				}

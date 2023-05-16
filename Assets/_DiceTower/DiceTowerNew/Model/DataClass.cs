@@ -49,7 +49,6 @@ namespace DiceTowerNew
 	public class TreasureRoomActivityResult : ActivityResult
 	{
 		public string Label { get; set; }
-		public int Amount  { get; set; }
 		public Sprite Icon { get; set; }
 		public RewardInfo RewardWon {get;set;}
 	}
@@ -97,7 +96,6 @@ namespace DiceTowerNew
 	{
 		public EquipmentType Type { get; set; }
 		public AbstractEnum Value { get; set; }
-		public int Amount { get; set; }
 	}
 
 	public class CurrencyReward : RewardInfo
