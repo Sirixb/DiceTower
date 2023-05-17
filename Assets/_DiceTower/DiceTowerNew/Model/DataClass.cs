@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -47,6 +48,8 @@ namespace DiceTowerNew
 	public class TreasureRoomActivityResult : ActivityResult
 	{
 		public string Label { get; set; }
+		public Sprite Icon { get; set; }
+		public RewardInfo RewardWon {get;set;}
 	}
 
 	[Serializable]
@@ -98,7 +101,6 @@ namespace DiceTowerNew
 	{
 		public CurrencyType Type { get; set; }
 		public int Amount { get; set; }
-
 	}
 
 	[Serializable]

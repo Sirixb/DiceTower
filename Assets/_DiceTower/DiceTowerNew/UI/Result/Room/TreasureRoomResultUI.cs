@@ -22,9 +22,9 @@ namespace DiceTowerNew
 
         
 
-        public void SetIcon(Image icon)
+        public void SetIcon(Sprite icon)
         {
-          _icon = icon;
+          _icon.sprite = icon;
         }
         public void SetLabel(string label)
         {
