@@ -22,7 +22,7 @@ namespace DiceTowerNew
 
         public override void OnScreenEnter()
         {
-            _testIcon.sprite = _assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIcons, "Test");
+            _testIcon.sprite = _assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, "Test");
 
             _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
 
@@ -42,7 +42,7 @@ namespace DiceTowerNew
         {
             _netSender.ReqUpgradeEquipment(type, value, (msg) =>
             {
-
+                // Event showing
             });
         }
 

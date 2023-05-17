@@ -15,7 +15,7 @@ namespace DiceTowerNew
         {
             public class Sprite
             {
-                public const string UpgradeIcons = "UpgradeIcons";
+                public const string UpgradeIconsContainer = "UpgradeIcons";
             }
 
             public const int StartingPlayerLife = 10;
