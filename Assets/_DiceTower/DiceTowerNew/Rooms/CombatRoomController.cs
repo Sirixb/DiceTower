@@ -14,7 +14,7 @@ namespace DiceTowerNew {
         private Stack<PairCompare> _pairing;
 
         private PairCompare _currentComparison;
-        private CharacterController _heroController;
+        private UICharacterController _heroController;
 
         // If another room needs any of these please abstract.
         public CombatRoomController(ClientMsgSender clientSender, Camera camera)
@@ -33,8 +33,8 @@ namespace DiceTowerNew {
             _pairing.Clear();
             _enemiesInRoom.Clear();
 
-            _heroController = PoolManager.Spawn<CharacterController>(PoolType.HeroPool, Consts.IDs.WarriorAssetBundleID, RoomUI.HeroContainer.position, RoomUI.HeroContainer);
-            _heroController.transform.localScale = Vector3.one;
+            _heroController = PoolManager.Spawn<UICharacterController>(PoolType.HeroPool, Consts.IDs.WarriorFrontUIAssetBundleID);
+            RoomUI.SetHeroPosition(_heroController);
             InstanceEnemies(roomData);
 
             UpdateStats(runData.Life, runData.TotalCoins);
@@ -47,7 +47,12 @@ namespace DiceTowerNew {
             RoomUI.BetUIControl.UnBindOnAcceptAction(OnBetAccept);
             RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
 
-            RoomUI.BetUIControl.Show(RoomUI, "Double your bet?", "Enemies will get stronger", false, Consts.WaitToShowBetDoubleScreen);
+            RoomUI.BetUIControl.Show(
+                RoomUI, 
+                $"Your bet is {_enemiesInRoom.Count} gold coins, do you want to double your bet?", $"Coin purse {runData.TotalCoins}<sprite={Consts.IDs.CoinAssetBundleID}>" , 
+                ("Yes", "No"),
+                false, 
+                Consts.WaitToShowBetDoubleScreen);
         }
 
 
@@ -89,6 +94,8 @@ namespace DiceTowerNew {
 
                 _enemiesInRoom.Add(enemy);
             }
+
+            RoomUI.SetEnemiesPosition(_enemiesInRoom);
         }
 
         private void UpdateStats(int playerLife, int totalCoins)

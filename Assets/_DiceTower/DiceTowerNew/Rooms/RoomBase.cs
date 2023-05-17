@@ -35,7 +35,7 @@ namespace DiceTowerNew
             {
                 if (_roomUI == null)
                 {
-                    _roomUI = _poolManager.Spawn<UI>(PoolType.RoomUIPool, Consts.IDs.GetUIObjectID<UI>(), default, _canvasRoom.transform);
+                    _roomUI = _poolManager.Spawn<UI>(PoolType.RoomUIPool, Consts.IDs.GetUIObjectID<UI>(), _canvasRoom.transform.position, _canvasRoom.transform);
                 }
 
                 return _roomUI;

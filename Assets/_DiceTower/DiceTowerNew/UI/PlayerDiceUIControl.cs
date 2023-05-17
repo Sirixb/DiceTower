@@ -1,4 +1,5 @@
 ﻿using DiceTower;
+using Doozy.Runtime.UIManager.Components;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,7 +28,7 @@ namespace DiceTowerNew
 
         private Action<DiePairInfo> _onDieClicked;
 
-        [SerializeField] private Button _rollDiceButton;
+        [SerializeField] private UIButton _rollDiceButton;
 
         private PoolManager _pool;
         private List<DieUI> _dices;
@@ -35,7 +36,7 @@ namespace DiceTowerNew
 
         private void Awake()
         {
-            _rollDiceButton.onClick.AddListener(_OnRollDice);
+            _rollDiceButton.onClickEvent.AddListener(_OnRollDice);
 
             _dices = new List<DieUI>();
         }
@@ -58,7 +59,7 @@ namespace DiceTowerNew
             {
                 for (int i = 0; i < totalDiceToSpawn; i++)
                 {
-                    var die = _pool.Spawn<DieUI>(PoolType.PlayerDicePool, "DieNew", default, _parent);
+                    var die = _pool.Spawn<DieUI>(PoolType.PlayerDicePool, Consts.IDs.PlayerDieAssetBundleID, default, _parent);
                     die.transform.localScale = Vector3.one;
 
                     _dices.Add(die);

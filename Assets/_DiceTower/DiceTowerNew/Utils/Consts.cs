@@ -17,10 +17,18 @@ namespace DiceTowerNew
             public const int StartingPlayerLife = 10;
             public const int StartingPlayerCoins = 12;
 
-            public const string GameName = "Dice Tower"; 
-            public const string GoblinEnemyAssetBundleID = "GoblinNew";
-            public const string WarriorAssetBundleID = "Warrior";
+            public const string GameName = "Dice Tower";
+            public const string PlayerDieAssetBundleID = "Dice_Player";
+            public const string
+                GoblinEnemyAssetBundleID = "Goblin_2D",
+                WarriorFront2DAssetBundleID = "WarriorFront_2D",
+                WarriorFrontUIAssetBundleID = "WarriorFront_UI",
+                WarriorBack2DAssetBundleID = "WarriorBack_2D",
+                WarriorBackUIAssetBundleID = "WarriorBack_UI";
 
+            // TODO: use scriptable to link sprites instead constants
+            public const string
+                CoinAssetBundleID = "8";
 
             public static string GetUIObjectID<T>() where T : RoomUIBase
             {

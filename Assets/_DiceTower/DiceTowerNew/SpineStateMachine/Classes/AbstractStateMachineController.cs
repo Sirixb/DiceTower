@@ -6,16 +6,20 @@ using AnimationState = Spine.AnimationState;
 
 namespace DiceTowerNew 
 {
-    /// <summary>Manager that manages the animations of the character using Spine as tool</summary>
-    public class StateMachineController : MonoBehaviour
+    /// <summary>
+    /// Abstract Manager that manages the animations of the character using Spine as tool.
+    /// Its sublclasses could being the UI class <see cref="SkeletonGraphic"/> or 2D class <see cref="Spine.Unity.SkeletonAnimation"/>
+    /// </summary>
+    public abstract class AbstractStateMachineController<T> : MonoBehaviour, IStateMachine 
+        where T: ISkeletonComponent, ISkeletonAnimation, IAnimationStateComponent 
     {
-        [SerializeField] private SkeletonAnimation skeletonAnimation;
-        [SerializeField] private StateMachineDatabase m_stateMachineDatabase;
+        [SerializeField] protected T skeletonAnimation;
+        [SerializeField] protected StateMachineDatabase m_stateMachineDatabase;
 
-        private AnimationState m_currentState;
+        protected AnimationState m_currentState;
 
         /// <summary>The Skeleton get property. When this property is set, modify automatically the <see cref="m_currentState"/> field</summary>
-        public SkeletonAnimation SkeletonAnimation 
+        public T SkeletonAnimation 
         { 
             get => skeletonAnimation; 
             set 
@@ -25,8 +29,8 @@ namespace DiceTowerNew
             }
         }
 
-        private void Start() 
-        { 
+        protected virtual void Start() 
+        {
             m_currentState = SkeletonAnimation?.AnimationState;
             skeletonAnimation.OnAnimationRebuild += skeletonAnimation => m_currentState = SkeletonAnimation?.AnimationState;
         }
@@ -46,7 +50,7 @@ namespace DiceTowerNew
             // If the state has value, use it to get the animation from database
             if (stateMachineAnimationType is not StateMachineAnimationType.None) 
             { 
-                var stateAnimationModel = m_stateMachineDatabase?.GetStateAnimationModel(SkeletonAnimation.skeletonDataAsset, stateMachineAnimationType);
+                var stateAnimationModel = m_stateMachineDatabase?.GetStateAnimationModel(SkeletonAnimation.SkeletonDataAsset, stateMachineAnimationType);
                 if (stateAnimationModel is not null) 
                     entryState = m_currentState?.SetAnimation(
                         stateAnimationModel.StateTrack,
@@ -96,7 +100,7 @@ namespace DiceTowerNew
             // Function use to add an animation using spine tools. It exist because it's call twice in this function
             void SpineAddAnimation(StateMachineAnimationType spineStateMachineAnimationType) 
             {
-                var stateAnimationModel = m_stateMachineDatabase.GetStateAnimationModel(SkeletonAnimation.skeletonDataAsset, spineStateMachineAnimationType);
+                var stateAnimationModel = m_stateMachineDatabase.GetStateAnimationModel(SkeletonAnimation.SkeletonDataAsset, spineStateMachineAnimationType);
                 if (stateAnimationModel is not null) 
                     entryState = m_currentState?.AddAnimation(
                         stateAnimationModel.StateTrack,

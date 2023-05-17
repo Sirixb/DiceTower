@@ -8,6 +8,7 @@ namespace DiceTowerNew
     public class BetUI : MonoBehaviour
     {
         [SerializeField] private TMP_Text titleText, descriptionText;
+        [SerializeField] private TMP_Text acceptButtonText, rejectButtonText;
         [SerializeField] private UIButton acceptButton, rejectButton;
         public event Action<bool> OnDetermineBet;
 
@@ -29,6 +30,12 @@ namespace DiceTowerNew
         {
             descriptionText.gameObject.SetActive(!string.IsNullOrEmpty(_description));
             descriptionText.text = _description ?? default;
+        }
+        
+        public void SetButtonText(string acceptText, string rejectText)
+        {
+            acceptButtonText.text = acceptText ?? default;
+            rejectButtonText.text = rejectText ?? default;
         }
 
         private void Accept()

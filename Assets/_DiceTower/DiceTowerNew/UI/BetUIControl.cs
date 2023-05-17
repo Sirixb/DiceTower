@@ -9,11 +9,12 @@ namespace DiceTowerNew
     {
         [SerializeField] private BetUI _betUI;
 
-        public void Show(MonoBehaviour caller, string titleText = null, string descriptionText = null, bool isOnlyAcceptingTheBet = false, float delay = 2)
+        public void Show(MonoBehaviour caller, string titleText = null, string descriptionText = null, (string confirm, string reject)? buttonsText = null, bool isOnlyAcceptingTheBet = false, float delay = 2)
         {
             _betUI.IsOnlyAccepting(isOnlyAcceptingTheBet);
             _betUI.SetTitleText(titleText);
             _betUI.SetDescriptionText(descriptionText);
+            _betUI.SetButtonText((buttonsText ?? default).confirm, (buttonsText ?? default).reject);
 
             _betUI.gameObject.SetActive(false);
 

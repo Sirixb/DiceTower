@@ -16,6 +16,11 @@ namespace DiceTowerNew
         [SerializeField] private UIButton _button;
 
         public Action OnPairingAction;
+
+        private void Start() 
+        {
+            _button.onClickEvent.AddListener(OnPairing);
+        }
         public void OnPairing()
         {
             OnPairingAction?.Invoke();
