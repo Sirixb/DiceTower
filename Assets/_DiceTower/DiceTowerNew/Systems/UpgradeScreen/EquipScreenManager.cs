@@ -1,9 +1,8 @@
 using System.Collections;
 using System.Collections.Generic;
-using DiceTowerNew;
 using UnityEngine;
 
-namespace DiceTower
+namespace DiceTowerNew
 {
     public class EquipScreenManager : GameSystemBase
     {

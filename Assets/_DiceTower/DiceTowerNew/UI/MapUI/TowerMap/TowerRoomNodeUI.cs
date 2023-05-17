@@ -17,8 +17,11 @@ namespace DiceTowerNew
     {
         [SerializeField] private Image _image;
         [SerializeField] private UIButton _button;
+        [SerializeField] private Image _background_Off;
+        [SerializeField] private RectTransform _roomSelectedContainer;
 
         public Action OnClick { get; set; }
+        private bool _selected = false;
 
         private void Awake()
         {
@@ -42,14 +45,27 @@ namespace DiceTowerNew
             }
         }
 
+        public void Show(bool isSelected)
+        {
+            _roomSelectedContainer.gameObject.SetActive(isSelected);
+        }
+
         public void _OnRoomSelected()
         {
+            _selected = true;
             OnClick?.Invoke();
+
+            _roomSelectedContainer.gameObject.SetActive(true);
         }
 
         public void SetUnlockState(bool unlocked)
         {
             _button.interactable = unlocked;
+
+            if (!_selected)
+            {
+                _background_Off.gameObject.SetActive(!unlocked);
+            }
         }
     }
 }
