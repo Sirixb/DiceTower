@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 
@@ -52,6 +53,7 @@ namespace DiceTowerNew
             _playerRunData = new PlayerRunData() { Life = _playerData.Life, Equipment = _playerData.Equipment };
 
             _unlockedEquipment = new List<Equipment>();
+            UnityEngine.Debug.Log("Init db");
         }
 
         private void InitEquipmentDatabase()

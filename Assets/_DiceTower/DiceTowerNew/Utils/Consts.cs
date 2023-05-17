@@ -13,6 +13,10 @@ namespace DiceTowerNew
 
         public static class IDs
         {
+            public class Sprite
+            {
+                public const string UpgradeIcons = "UpgradeIcons";
+            }
 
             public const int StartingPlayerLife = 10;
             public const int StartingPlayerCoins = 12;
