@@ -1,13 +1,9 @@
-﻿using Codice.Client.BaseCommands;
-using DiceTower.Shared;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 
-namespace DiceTowerNew
-{
-	public class ServerFunctions
+namespace DiceTowerNew {
+    public class ServerFunctions
 	{
 		private readonly IDBHandler _db;
 
@@ -177,7 +173,7 @@ namespace DiceTowerNew
 
 			var rundata = _db.GetPlayerRunData();
 
-			var floorIndex = msg.FloorInfo.FloorIndex;
+            var floorIndex = msg.FloorInfo.FloorIndex;
 			var roomIndex = msg.FloorInfo.RoomIndex;
 
 			var room = rooms[floorIndex][roomIndex];
@@ -194,15 +190,18 @@ namespace DiceTowerNew
 						var randomRooms = UnityEngine.Random.Range(1, 5);
 						var enemies = new EnemyRaceType[randomRooms];
 
-						for (int i = 0; i < randomRooms; i++)
+                        for (int i = 0; i < randomRooms; i++)
 						{
 							enemies[i] = EnemyRaceType.Goblin;
 						}
 
 						var currency = _db.GetCurrency();
-						var coinsAmount = currency[CurrencyType.CO] - enemies.Length;
+                        rundata.RoomStartingCoins = currency[CurrencyType.CO];
 
-						_db.WriteCurrency(CurrencyType.CO, coinsAmount);
+                        var coinsAmount = currency[CurrencyType.CO] - enemies.Length;
+
+
+                        _db.WriteCurrency(CurrencyType.CO, coinsAmount);
 						
 						rundata.TotalCoins = coinsAmount;
 
@@ -249,9 +248,10 @@ namespace DiceTowerNew
 
 			//TODO: ---- Remove this, life should not be restarted!---------------
 			rundata.Life = 20;
-			//-------------------------
+            //-------------------------
+            rundata.RoomStartingLife = rundata.Life;
 
-			_db.WriteFloorInfo(floorIndex, roomIndex);
+            _db.WriteFloorInfo(floorIndex, roomIndex);
 			_db.WritePlayerRunData(rundata);
 
 			response.Room = room;
@@ -345,7 +345,7 @@ namespace DiceTowerNew
 
 		public S2C_PlayerRunData SendPlayerRunData()
 		{
-			var response = new S2C_PlayerRunData()
+            var response = new S2C_PlayerRunData()
 			{
 				RunData = _db.GetPlayerRunData(),
 				Success = ErrorCode.Success
@@ -411,8 +411,10 @@ namespace DiceTowerNew
 				TotalCoins = currencyData[CurrencyType.CO],
 				EnemiesBeaten = data.Enemies.Length,
 				CoinsObtained = coinsBet,
-				LostCoins = -1,//playerRunData.Life > 0 ? 0 : coinsBet,
+				LostCoins = playerRunData.RoomStartingCoins - currencyData[CurrencyType.CO],
 				TotalLife = playerRunData.Life,
+				RoomStartingLife = playerRunData.RoomStartingLife,
+				RoomStartingCoins = playerRunData.RoomStartingCoins,
 				Rewards = rewards
 			};
 

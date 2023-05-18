@@ -1,58 +1,61 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using Doozy.Runtime.UIManager.Components;
+using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace DiceTowerNew
-{
+namespace DiceTowerNew {
     public class CombatRoomResultUI : MonoBehaviour
     {
-        [SerializeField] private TextMeshProUGUI _totalCoinsBagText;
-        [SerializeField] private TextMeshProUGUI _healthCountText;
-        [SerializeField] private TextMeshProUGUI _totalCoinsText;
-        [SerializeField] private TextMeshProUGUI _lostCoinsText;
-        [SerializeField] private TextMeshProUGUI _titleText;
-        [SerializeField] private TextMeshProUGUI _continueButtonText;
+        [SerializeField]
+        private TMP_Text
+            _titleText,
+            _descriptionText,
+            _continueButtonText,
+            _coinPurseText,
+            _totalCoinsBagText,
+            _healthCountText;
 
         [SerializeField] private Image _backgroundImage;
-        [SerializeField] private Button _onContinueButton;
-
-        [SerializeField] private Color _winColor = Color.blue;
-        [SerializeField] private Color _loseColor = Color.red;
+        [SerializeField] private Sprite _backgroundImage_win, _backgroundImage_lose;
+        [SerializeField] private UIButton _onContinueButton;
 
         public Action OnContinue { get; set; }
+
+        private void Start() 
+        {
+            _onContinueButton?.onClickEvent.AddListener(() => {
+                _onContinueButton.interactable = false;
+                OnContinue?.Invoke();
+            });
+        }
 
         public void SetHealthValue(int current, int max)
         {
             _healthCountText.text = $"{current}/{max}";
         }
 
-        public void SetCoinPurseTotal(int value)
+        public void SetCoinPurse(int value)
         {
-            var txt = value.ToString();
-            _totalCoinsText.text = txt;
-            _totalCoinsBagText.text = txt;
+            _coinPurseText.text = $"Coin Purse <sprite={Consts.IDs.CoinAssetBundleID}>{value}";
         }
         
-        public void SetLostCoins(int value)
+        public void SetCoinPurseTotal(int value)
         {
-            _lostCoinsText.text = $"You have lost {value} gold coins.";
+            _totalCoinsBagText.text = value.ToString();
+        }
+        
+        public void SetCoinResult(int value)
+        {
+            _descriptionText.text = $"You have {(value > 0 ? $"won {value}" : value < 0 ? $"lost {Math.Abs(value)} " : "no granted ")} gold coins.";
         }
 
         public void SetWin(bool isPlayerWin)
         {
+            _backgroundImage.sprite = isPlayerWin ? _backgroundImage_win : _backgroundImage_lose;
+
             _continueButtonText.text = isPlayerWin ? "Continue" : "Run Summary";
             _titleText.text = isPlayerWin ? "Congratulations" : "Defeat";
-
-            _backgroundImage.color = isPlayerWin ? _winColor : _loseColor;
-        }
-
-        public void _OnContinue()
-        {
-            OnContinue?.Invoke();
         }
     }
 }

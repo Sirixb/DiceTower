@@ -14,7 +14,7 @@ namespace DiceTowerNew
         private int amount;
         public override void ShowResult(TreasureRoomActivityResult info, Action onContinue)
         {
-            gameObject.SetActive(true);
+            base.ShowResult(info, onContinue);
 
             RewardInfo rewardInfo = info.Rewards[0];
             if (rewardInfo is CurrencyReward currencyReward)

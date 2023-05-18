@@ -1,5 +1,4 @@
-﻿using DiceTower.Shared;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -68,7 +67,8 @@ namespace DiceTowerNew
 		public int LostCoins { get; set; }
 		public int CoinsObtained { get; set; }
 		public int EnemiesBeaten { get; set; }
-		public int PlayerMaxLife { get; set; } = -1;
+		public int RoomStartingLife { get; set; }
+		public int RoomStartingCoins { get; set; }
 
 		public CombatRoomResult()
 		{
@@ -311,6 +311,8 @@ namespace DiceTowerNew
 		public int LostCoins { get; set; }
 		public int TotalEnemiesBeaten { get; set; }
 		public bool BossBeaten { get; set; }
+		public int RoomStartingLife { get; set; }
+		public int RoomStartingCoins { get; set; }
 		public int Life { get; set; }
 		public PlayerEquipment Equipment { get; set; }
 		public List<RewardInfo> RewardsObtained { get; set; }

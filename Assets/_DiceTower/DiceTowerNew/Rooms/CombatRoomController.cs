@@ -1,10 +1,10 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace DiceTowerNew
-{
+namespace DiceTowerNew {
     public class CombatRoomController : RoomBase<CombatRoomData, CombatRoomUI>
     {
         private readonly List<EnemyBase> _enemiesInRoom;
@@ -14,6 +14,7 @@ namespace DiceTowerNew
         private Stack<PairCompare> _pairing;
 
         private PairCompare _currentComparison;
+        private UICharacterController _heroController;
 
         // If another room needs any of these please abstract.
         public CombatRoomController(ClientMsgSender clientSender, Camera camera)
@@ -32,9 +33,11 @@ namespace DiceTowerNew
             _pairing.Clear();
             _enemiesInRoom.Clear();
 
+            _heroController = PoolManager.Spawn<UICharacterController>(PoolType.HeroPool, Consts.IDs.WarriorFrontUIAssetBundleID);
+            RoomUI.SetHeroPosition(_heroController);
             InstanceEnemies(roomData);
 
-            UpdateStats(runData.Life, runData.TotalCoins);
+            UpdateStats(runData.Life, runData.TotalCoins, runData.RoomStartingLife);
 
             // Dice UI
             RoomUI.DiceUI.Init(roomData.Enemies.Length, PoolManager, OnPlayerDieClick);
@@ -44,7 +47,12 @@ namespace DiceTowerNew
             RoomUI.BetUIControl.UnBindOnAcceptAction(OnBetAccept);
             RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
 
-            RoomUI.BetUIControl.Show(RoomUI, "Double your bet?", "Enemies will get stronger", false, Consts.WaitToShowBetDoubleScreen);
+            RoomUI.BetUIControl.Show(
+                RoomUI, 
+                $"Your bet is {_enemiesInRoom.Count} gold coins, do you want to double your bet?", $"Coin purse {runData.TotalCoins}<sprite={Consts.IDs.CoinAssetBundleID}>" , 
+                ("Yes", "No"),
+                false, 
+                Consts.WaitToShowBetDoubleScreen);
         }
 
 
@@ -65,19 +73,10 @@ namespace DiceTowerNew
 
         private void InstanceEnemies(CombatRoomData roomData)
         {
-            // TODO: the positions should be determined by the layout of the level.
-            var pos = new Vector3[]
-            {
-                default,
-                new Vector3(-53, 0, 0),
-                new Vector3(53, 0, 0),
-                new Vector3(0, 100, 0),
-            };
-
             for (int i = 0; i < roomData.Enemies.Length; i++)
             {
                 // At the momment the only enemy being spawn in the goblin.
-                var enemy = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, Consts.IDs.GoblinEnemyAssetBundleID, pos[i], null);
+                var enemy = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, Consts.IDs.GoblinEnemyAssetBundleID);
 
                 ((IEnemyBase)enemy).Init(new GoblinEnemyData() { Life = 1, EnemyIndex = i }, OnEnemyCliked, _camera);
 
@@ -86,12 +85,14 @@ namespace DiceTowerNew
 
                 _enemiesInRoom.Add(enemy);
             }
+
+            RoomUI.SetEnemiesPosition(_enemiesInRoom);
         }
 
-        private void UpdateStats(int playerLife, int totalCoins)
+        private void UpdateStats(int playerLife, int totalCoins, int? initialLife = null)
         {
             RoomUI.StatsUI.SetCoinsValue(totalCoins);
-            RoomUI.StatsUI.SetLifeValue(playerLife);
+            RoomUI.StatsUI.SetLifeValue(playerLife, initialLife);
         }
 
         private void OnRollDice()
@@ -163,35 +164,48 @@ namespace DiceTowerNew
 
         private void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res)
         {
-            for (int i = 0; i < res.Results.Length; i++)
-            {
-                var comparisonResult = res.Results[i];
+            RoomUI.StartCoroutine(ShowResult());
 
-                var diff = comparisonResult.Difference;
+            IEnumerator ShowResult() {
+                for (int i = 0; i < res.Results.Length; i++) {
+                    var isAbleToNextIteration = false;
+                    var comparisonResult = res.Results[i];
 
-                var enemy = _enemiesInRoom[comparisonResult.EnemyIndex];
+                    var diff = comparisonResult.Difference;
+                    var enemy = _enemiesInRoom[comparisonResult.EnemyIndex];
 
-                if (comparisonResult.IsWin)
-                {
-                    enemy.gameObject.SetActive(false);
-                    enemy.Data.IsAlive = false;
+                    if (comparisonResult.IsWin) 
+                        enemy.Data.IsAlive = false;
+                     
+                    Debug.Log((comparisonResult.IsWin ? "Win: " : "Lose: ") + diff);
 
-                    Debug.Log("Win: " + diff);
+                    // Set and Play the Hero animation according if he won or not
+                    _heroController.StateMachineController.SetAndPlayAnimation(
+                        comparisonResult.IsWin ? StateMachineAnimationType.Attack : StateMachineAnimationType.GetHit,
+                        new[] { StateMachineAnimationType.Idle }, 
+                        () => isAbleToNextIteration = true);
+
+                    // Set and Play the Hero animation according if he won or not
+                    enemy.StateMachineController.SetAndPlayAnimation(
+                        comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack,
+                        comparisonResult.IsWin 
+                            ? enemy.Data.IsAlive ? new[] { StateMachineAnimationType.Idle } : new[] { StateMachineAnimationType.Death }
+                            : new[] { StateMachineAnimationType.Idle },
+                        () => isAbleToNextIteration = true);
+
+                    yield return new WaitUntil(() => isAbleToNextIteration);
                 }
-                else
-                {
-                    enemy.InteractionEnabled(true);
 
-                    Debug.Log("Loss: " + diff);
-                }
+                _enemiesInRoom ?.ForEach(x => (x.Data.IsAlive ? (Action<bool>)x.InteractionEnabled : x.gameObject.SetActive)?.Invoke(x.Data.IsAlive));
+
+                _netSender.ReqPlayerRunData(msg =>
+                {
+                    UpdateStats(msg.RunData.Life, msg.RunData.TotalCoins);
+
+                    CheckRoomActivityStatus(msg.RunData);
+                });
             }
 
-            _netSender.ReqPlayerRunData(msg =>
-            {
-                UpdateStats(msg.RunData.Life, msg.RunData.TotalCoins);
-
-                CheckRoomActivityStatus(msg.RunData);
-            });
         }
 
         private void CheckRoomActivityStatus(PlayerRunData runData)
@@ -222,14 +236,17 @@ namespace DiceTowerNew
             else
             {
                 Debug.Log("Player died, run lost");
-
                 SetEnemiesInteraction(false);
                 RoomUI.DiceUI.Restart(false);
 
-                _netSender.ReqCombatRoomActivityResult(msg =>
-                {
-                    OnRoomActivityFinished.Invoke(msg.ResultInfo);
-                });
+                _heroController.StateMachineController.SetAndPlayAnimation(
+                    StateMachineAnimationType.Death,
+                    onCompleteAnimations: () => {
+                        _netSender.ReqCombatRoomActivityResult(msg =>
+                        {
+                            OnRoomActivityFinished.Invoke(msg.ResultInfo);
+                        });
+                    });
             }
         }
 

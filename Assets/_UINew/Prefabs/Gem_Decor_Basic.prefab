@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3633541303465223828}
   - component: {fileID: 8748426389982125793}
+  - component: {fileID: 5761624901320769581}
   m_Layer: 5
   m_Name: Gem_Decor_Basic
   m_TagString: Untagged
@@ -36,7 +37,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -8.5, y: -1.5}
-  m_SizeDelta: {x: 175, y: 177}
+  m_SizeDelta: {x: 75, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8748426389982125793
 CanvasRenderer:
@@ -46,6 +47,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3512314646616549838}
   m_CullTransparentMesh: 1
+--- !u!114 &5761624901320769581
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3512314646616549838}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 86710e43de46f6f4bac7c8e50813a599, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_AspectMode: 1
+  m_AspectRatio: 1
 --- !u!1 &3699031184298272647
 GameObject:
   m_ObjectHideFlags: 0

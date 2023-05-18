@@ -35,15 +35,15 @@ namespace DiceTowerNew
 
 			Debug.Log("Check Result" + prize.Label + prize.Amount);
 
-			RewardInfo reward = null;
-			if (prize.rewardType == RewardType.Currency)
-			{
-				reward = new CurrencyReward() { Amount= prize.Amount, Type = DiceTower.Shared.CurrencyType.CO };
-			}
-			else
-			{
-				reward = new EquipmentReward() { Type = EquipmentType.Sword, Value = SwordEquipment.MasterSword };
-			}
+            RewardInfo reward = null;
+            if (prize.rewardType == RewardType.Currency)
+            {
+                reward = new CurrencyReward() { Amount = prize.Amount, Type = CurrencyType.CO };
+            }
+            else
+            {
+                reward = new EquipmentReward() { Type = EquipmentType.Sword, Value = SwordEquipment.MasterSword };
+            }
 
 
 
