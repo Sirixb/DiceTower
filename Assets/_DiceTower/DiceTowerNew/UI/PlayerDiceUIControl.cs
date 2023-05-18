@@ -24,15 +24,16 @@ namespace DiceTowerNew
     public class PlayerDiceUIControl : MonoBehaviour
     {
         [SerializeField] private RectTransform _parent;
-        public Action OnRollDice;
-
-        private Action<DiePairInfo> _onDieClicked;
-
+        [SerializeField] private LayoutGroup _layoutGroup;
         [SerializeField] private UIButton _rollDiceButton;
 
+        public Action OnRollDice;
+
+        private int _maxDices;
+        private Canvas _canvas;
         private PoolManager _pool;
         private List<DieUI> _dices;
-        private int _maxDices;
+        private Action<DieUI, DiePairInfo> _onDieClicked;
 
         private void Awake()
         {
@@ -41,10 +42,11 @@ namespace DiceTowerNew
             _dices = new List<DieUI>();
         }
 
-        public void Init(int maxDices, PoolManager pool, Action<DiePairInfo> onDieClicked)
+        public void Init(int maxDices, PoolManager pool, Canvas canvas, Action<DieUI, DiePairInfo> onDieClicked)
         {
             _maxDices = maxDices;
             _pool = pool;
+            _canvas = canvas;
 
             _onDieClicked = onDieClicked;
 
@@ -60,6 +62,7 @@ namespace DiceTowerNew
                 for (int i = 0; i < totalDiceToSpawn; i++)
                 {
                     var die = _pool.Spawn<DieUI>(PoolType.PlayerDicePool, Consts.IDs.PlayerDieAssetBundleID, default, _parent);
+                    die.Configure(_canvas);
                     die.transform.localScale = Vector3.one;
 
                     _dices.Add(die);
@@ -73,6 +76,7 @@ namespace DiceTowerNew
         {
             _rollDiceButton.gameObject.SetActive(false);
             _rollDiceButton.interactable = false;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
 
             OnRollDice?.Invoke();
         }
@@ -121,21 +125,17 @@ namespace DiceTowerNew
 
                 die.OnDieCliked = () =>
                 {
-                    OnDieCliked(index, value);
+                    _onDieClicked?.Invoke(die, new(index, value));
                 };
             }
+
+            LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
+            _layoutGroup.enabled = false;
         }
 
         public void DieInteraction(int index, bool enabled)
         {
             _dices[index].EnabledButton(enabled);
         }
-
-        private void OnDieCliked(int index, int value)
-        {
-            _onDieClicked?.Invoke(new DiePairInfo(index, value));
-        }
-
-        
     }
 }
