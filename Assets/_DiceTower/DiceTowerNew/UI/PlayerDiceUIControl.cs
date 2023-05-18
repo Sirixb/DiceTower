@@ -71,6 +71,7 @@ namespace DiceTowerNew
 
         public void _OnRollDice()
         {
+            _rollDiceButton.gameObject.SetActive(false);
             _rollDiceButton.interactable = false;
 
             OnRollDice?.Invoke();
@@ -84,6 +85,7 @@ namespace DiceTowerNew
 
         public void Restart(bool interactableRollButton = true)
         {
+            _rollDiceButton.gameObject.SetActive(interactableRollButton);
             _rollDiceButton.interactable = interactableRollButton;
 
             for (int i = 0; i < _dices.Count; i++)

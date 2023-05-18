@@ -18,6 +18,12 @@ namespace DiceTowerNew
             rejectButton.onClickEvent.AddListener(Reject);
         }
 
+        public void Configure(Action<bool> onDetermineBet) 
+        {
+            OnDetermineBet += onDetermineBet;
+            acceptButton.interactable = rejectButton.interactable = true;
+        }
+
         public void IsOnlyAccepting(bool onlyAccepting) => rejectButton.gameObject.SetActive(!onlyAccepting);
 
         public void SetTitleText(string _title)

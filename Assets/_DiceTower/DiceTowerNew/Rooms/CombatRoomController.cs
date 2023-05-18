@@ -37,7 +37,7 @@ namespace DiceTowerNew {
             RoomUI.SetHeroPosition(_heroController);
             InstanceEnemies(roomData);
 
-            UpdateStats(runData.Life, runData.TotalCoins);
+            UpdateStats(runData.Life, runData.TotalCoins, runData.RoomStartingLife);
 
             // Dice UI
             RoomUI.DiceUI.Init(roomData.Enemies.Length, PoolManager, OnPlayerDieClick);
@@ -73,19 +73,10 @@ namespace DiceTowerNew {
 
         private void InstanceEnemies(CombatRoomData roomData)
         {
-            // TODO: the positions should be determined by the layout of the level.
-            var pos = new Vector3[]
-            {
-                default,
-                new Vector3(-53, 0, 0),
-                new Vector3(53, 0, 0),
-                new Vector3(0, 100, 0),
-            };
-
             for (int i = 0; i < roomData.Enemies.Length; i++)
             {
                 // At the momment the only enemy being spawn in the goblin.
-                var enemy = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, Consts.IDs.GoblinEnemyAssetBundleID, pos[i], null);
+                var enemy = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, Consts.IDs.GoblinEnemyAssetBundleID);
 
                 ((IEnemyBase)enemy).Init(new GoblinEnemyData() { Life = 1, EnemyIndex = i }, OnEnemyCliked, _camera);
 
@@ -98,10 +89,10 @@ namespace DiceTowerNew {
             RoomUI.SetEnemiesPosition(_enemiesInRoom);
         }
 
-        private void UpdateStats(int playerLife, int totalCoins)
+        private void UpdateStats(int playerLife, int totalCoins, int? initialLife = null)
         {
             RoomUI.StatsUI.SetCoinsValue(totalCoins);
-            RoomUI.StatsUI.SetLifeValue(playerLife);
+            RoomUI.StatsUI.SetLifeValue(playerLife, initialLife);
         }
 
         private void OnRollDice()

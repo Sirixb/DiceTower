@@ -18,10 +18,7 @@ namespace DiceTowerNew {
         public BetUIControl BetUIControl => _betController;
         public override IActivityResultUIControlBase ResultControl => _combatResult;
 
-        public override void OnInitialize()
-        {
-            _combatResult.gameObject.SetActive(false);
-        }
+        public override void OnInitialize() { }
 
         public void SetHeroPosition(UICharacterController characterController) 
         {

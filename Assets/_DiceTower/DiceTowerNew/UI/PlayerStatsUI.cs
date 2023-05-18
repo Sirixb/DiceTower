@@ -1,26 +1,30 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
-namespace DiceTowerNew
-{
+namespace DiceTowerNew {
     public class PlayerStatsUI : MonoBehaviour
     {
         [SerializeField] private TextMeshProUGUI _coinsText;
         [SerializeField] private TextMeshProUGUI _lifeText;
-
+        [SerializeField] private Image _progressBarImage;
+        private int? _initialLife;
 
         public void SetCoinsValue(int value)
         {
             _coinsText.text = value.ToString();
         }
 
-        public void SetLifeValue(int value)
+        public void SetLifeValue(int value, int? initialLife = null)
         {
-            _lifeText.text = value.ToString();
+            if (initialLife.HasValue)
+                _initialLife = value;
+
+            if (_progressBarImage is not null)
+                _progressBarImage.DOFillAmount(value is not 0 && (_initialLife ?? value) is not 0 ? (float)value / (float)(_initialLife ?? value) : 0, 0.25f);
+
+            _lifeText.text = $"{value} / {_initialLife ?? value}";
         }
     }
 }

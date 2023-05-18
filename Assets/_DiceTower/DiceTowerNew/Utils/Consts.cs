@@ -9,7 +9,9 @@ namespace DiceTowerNew
     /// <summary>Contains all the constants used in Dice Tower.</summary>
     public static class Consts
     {
-        public const int MaxPlayerLife = 20; public const int WaitToShowBetDoubleScreen = 3;
+        public const int MaxPlayerLife = 20; 
+        public const float WaitToShowBetDoubleScreen = 1f;
+        public const float WaitToHideIncreaseBetScreen = 2f;
 
         public static class IDs
         {

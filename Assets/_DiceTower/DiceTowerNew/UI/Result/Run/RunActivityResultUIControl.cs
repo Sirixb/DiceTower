@@ -17,7 +17,7 @@ namespace DiceTowerNew
 
         public override void ShowResult(RunResult result, Action onContinue)
         {
-            gameObject.SetActive(true);
+            (this as IPopUp)?.Show();
 
             _ui.SetTotalCoinsObtained(result.TotalCoins);
             _ui.SetTotalEnemiesBeaten(result.TotalEnemiesBeaten);
@@ -28,7 +28,8 @@ namespace DiceTowerNew
 
             _ui.OnContinue = () =>
             {
-                HideResults();
+                //HideResults();
+                (this as IPopUp)?.Hide(_isInstant: true);
                 onContinue();
             };
         }
