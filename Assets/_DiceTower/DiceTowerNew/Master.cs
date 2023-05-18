@@ -30,6 +30,7 @@ namespace DiceTowerNew
 
             InitScreens();
 
+            Application.targetFrameRate = 60;
             // maybe remove this
         }
 
