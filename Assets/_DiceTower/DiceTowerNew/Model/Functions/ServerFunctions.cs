@@ -80,7 +80,7 @@ namespace DiceTowerNew
                     var roomsCount = random.Next(0, 3);
 
                     // remove the "+1"
-                    var count = roomsCount + 1;
+                    var count = roomsCount + 2;
 
                     var roomsTypes = new RoomType[count];
                     roomData[i] = new IRoomBaseData[count];
@@ -92,6 +92,7 @@ namespace DiceTowerNew
 
                     // remove
                     roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
+                    roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
 
                     towerInfo.Floors[i] = new TowerFloorInfo() { RoomTypes = roomsTypes };
                 }
@@ -203,6 +204,8 @@ namespace DiceTowerNew
                         }
 
                         var currency = _db.GetCurrency();
+                        rundata.RoomStartingCoins = currency[CurrencyType.CO];
+
                         var coinsAmount = currency[CurrencyType.CO] - enemies.Length;
 
                         _db.WriteCurrency(CurrencyType.CO, coinsAmount);
@@ -253,6 +256,7 @@ namespace DiceTowerNew
             //TODO: ---- Remove this, life should not be restarted!---------------
             rundata.Life = 20;
             //-------------------------
+            rundata.RoomStartingLife = rundata.Life;
 
             _db.WriteFloorInfo(floorIndex, roomIndex);
             _db.WritePlayerRunData(rundata);
@@ -432,11 +436,12 @@ namespace DiceTowerNew
                 TotalCoins = currencyData[CurrencyType.CO],
                 EnemiesBeaten = data.Enemies.Length,
                 CoinsObtained = coinsBet,
-                LostCoins = playerRunData.Life > 0 ? 0 : coinsLost,
+                LostCoins = playerRunData.RoomStartingCoins - currencyData[CurrencyType.CO],
                 TotalLife = playerRunData.Life,
+                RoomStartingLife = playerRunData.RoomStartingLife,
+                RoomStartingCoins = playerRunData.RoomStartingCoins,
                 Rewards = rewards
             };
-
 
             response.Success = ErrorCode.Success;
 

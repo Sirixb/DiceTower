@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Doozy.Runtime.UIManager.Components;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,8 +12,8 @@ namespace DiceTowerNew
     public class EquipmentUpgradePopupUI : MonoBehaviour
     {
         [SerializeField] private Image _icon;
-        [SerializeField] private Button _closeButton;
-        [SerializeField] private Button _onUpgrade;
+        [SerializeField] private UIButton _closeButton;
+        [SerializeField] private UIButton _onUpgrade;
 
         [SerializeField] private TextMeshProUGUI[] _dicesText;
         [SerializeField] private TextMeshProUGUI _levelText;
@@ -27,8 +28,8 @@ namespace DiceTowerNew
         private void Awake()
         {
             gameObject.SetActive(false);
-            _onUpgrade.onClick.AddListener(_OnUpgradeClick);
-            _closeButton.onClick.AddListener(_OnClose);
+            _onUpgrade.onClickEvent.AddListener(_OnUpgradeClick);
+            _closeButton.onClickEvent.AddListener(_OnClose);
         }
         public void Show(Sprite icon, Equipment equipment)
         {

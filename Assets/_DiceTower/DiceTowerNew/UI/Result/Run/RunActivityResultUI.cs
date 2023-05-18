@@ -55,9 +55,10 @@ namespace DiceTowerNew
                 itemInfo[i] = new ItemInfo() { Sprite = null, Amount = 1 };
             }
             
-            _rewardsListUI.SetItems(itemInfo);
+            // Fix this
+            //--_rewardsListUI.SetItems(itemInfo);
 
-            _scroll.gameObject.SetActive(data != null);
+            //--_scroll.gameObject.SetActive(data != null);
         }
     }
 }

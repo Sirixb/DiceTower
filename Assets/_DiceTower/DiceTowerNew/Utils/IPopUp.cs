@@ -1,5 +1,6 @@
 using Doozy.Runtime.UIManager.Containers;
 using System;
+using UnityEngine;
 using UnityEngine.UI;
 
 namespace DiceTowerNew {
@@ -7,9 +8,11 @@ namespace DiceTowerNew {
     {
         public Image BlackPanel { get; }
         public UIContainer UIContainer { get; }
-
+        public GameObject gameObject { get; }
         public void Show(Action onShow = null) 
         {
+            gameObject.SetActive(true);
+
             BlackPanel?.gameObject.SetActive(true);
             UIContainer?.Show();
         }

@@ -26,7 +26,11 @@ namespace DiceTowerNew
         public void Init(GameAssetsManager assetManager)
         {
             _assetManager = assetManager;
-            _upgradeitemsUIInstanced = new List<UpgradeItemUI>();
+
+            if(_upgradeitemsUIInstanced == null)
+            {
+                _upgradeitemsUIInstanced = new List<UpgradeItemUI>();
+            }
         }
 
         public void ShowUnlockedEquipments(List<Equipment> equipments, Action<EquipmentType, AbstractEnum> onUnlockCallback)
@@ -36,7 +40,7 @@ namespace DiceTowerNew
             _equipment = equipments;
             _popup.OnReqUpgrade = onUnlockCallback;
 
-            for (int i = 0; i < equipments.Count; i++)
+            for (int i = 0; i < 6/*equipments.Count*/; i++)
             {
                 var upgradeUiItem = Instantiate(_upgradeitemUIprefab, _equipmentParent);// _upgradeitemsUIInstanced[i];
 
