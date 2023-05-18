@@ -2,6 +2,7 @@ using DiceTowerNew;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using AbstractCharacterController = DiceTowerNew.AbstractCharacterController;
 
 namespace DiceTower
 {
@@ -15,7 +16,7 @@ namespace DiceTower
         protected UIHandler _uiHandler;
         protected BetUIControl _betController;
         protected IRequestHandler _requestHandler;
-        protected CharacterController _characterController;
+        protected AbstractCharacterController _characterController;
         public event Action<int, int> OnVictory;
         public event Action OnDefeated;
         public event Action OnResetRoom;
@@ -59,7 +60,7 @@ namespace DiceTower
             _playerData = playerData;
         }
 
-        public virtual void SetCharacter(CharacterController characterController)
+        public virtual void SetCharacter(AbstractCharacterController characterController)
         {
             _characterController = characterController;
         }

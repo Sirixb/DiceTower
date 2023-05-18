@@ -6,6 +6,7 @@ using DiceTower.Minigames;
 using DiceTowerNew;
 using UnityEngine;
 using Random = System.Random;
+using AbstractCharacterController = DiceTowerNew.AbstractCharacterController;
 
 namespace DiceTower
 {
@@ -26,7 +27,7 @@ namespace DiceTower
         [SerializeField] private PoolManager _poolManager;
 
         private AssetsManager _assetManager;
-        private CharacterController _characterController;
+        private AbstractCharacterController _characterController;
         private IRequestHandler _requestHandler;
 
         private void Start()
@@ -73,7 +74,7 @@ namespace DiceTower
             SetBindings();
             if (_characterController == null)
             {
-                _characterController = Instantiate(_assetManager.LoadPrefab<CharacterController>("Character1"));
+                _characterController = Instantiate(_assetManager.LoadPrefab<AbstractCharacterController>("Character1"));
             }
         }
 

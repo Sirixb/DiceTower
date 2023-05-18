@@ -1,4 +1,3 @@
-using DiceTower.Shared;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;

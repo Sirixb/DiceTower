@@ -1,5 +1,4 @@
-﻿using DiceTower.Shared;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -24,7 +23,8 @@ namespace DiceTowerNew
 	[Serializable]
 	public class TreasureRoomData : IRoomBaseData
 	{
-
+		// TODO
+		public List<object> Prizes { get; set; }
 	}
 
 	[Serializable]
@@ -68,7 +68,8 @@ namespace DiceTowerNew
 		public int LostCoins { get; set; }
 		public int CoinsObtained { get; set; }
 		public int EnemiesBeaten { get; set; }
-		public int PlayerMaxLife { get; set; } = -1;
+		public int RoomStartingLife { get; set; }
+		public int RoomStartingCoins { get; set; }
 
 		public CombatRoomResult()
 		{
@@ -96,6 +97,7 @@ namespace DiceTowerNew
 	{
 		public EquipmentType Type { get; set; }
 		public AbstractEnum Value { get; set; }
+		public int Level { get; set; }
 	}
 
 	public class CurrencyReward : RewardInfo
@@ -311,6 +313,8 @@ namespace DiceTowerNew
 		public int LostCoins { get; set; }
 		public int TotalEnemiesBeaten { get; set; }
 		public bool BossBeaten { get; set; }
+		public int RoomStartingLife { get; set; }
+		public int RoomStartingCoins { get; set; }
 		public int Life { get; set; }
 		public PlayerEquipment Equipment { get; set; }
 		public List<RewardInfo> RewardsObtained { get; set; }
@@ -370,21 +374,25 @@ namespace DiceTowerNew
 	public enum ArmorEquipment
 	{
 		Default,
+		DiamondArmor,
 	}
 
 	public enum GlovesEquipment
 	{
 		Default,
+		WoodGloves,
 	}
 
 	public enum BeltEquipment
 	{
 		Default,
+		IronBelt,
 	}
 
 	public enum BootsEquipment
 	{
 		Default,
+		FlyingBoots,
 	}
 
 
@@ -398,11 +406,11 @@ namespace DiceTowerNew
 	public class Equipment
 	{
 		public EquipmentType EquipmentType { get; set; }
-		public AbstractEnum EquipValue { get; set; }
-		public int Level { get; set; }
+		public AbstractEnum EquipValue { get; set; } // Set the actual equioment enum (sword, helmet, boots etc..)
+		public int Level { get; set; } = 1;
 		public List<Die> Dices { get; set; }
 		public Effect Effect { get; set; }
-
+		
 		public Equipment()
 		{
 			Dices = new List<Die>();
@@ -412,7 +420,6 @@ namespace DiceTowerNew
 	[Serializable]
 	public struct AbstractEnum
 	{
-		// This can be any kind of number value (int, shot, etc..)
 		[JsonProperty] public int EnumValue { get; set; }
 
 		// The name of the enum selected
@@ -427,7 +434,16 @@ namespace DiceTowerNew
 			};
 		}
 
-		public static implicit operator int(AbstractEnum enumValue)
+        public static implicit operator AbstractEnum(int value)
+        {
+            return new AbstractEnum()
+            {
+				Name = String.Empty,
+                EnumValue = value
+            };
+        }
+
+        public static implicit operator int(AbstractEnum enumValue)
 		{
 			return enumValue.EnumValue;
 		}

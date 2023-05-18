@@ -1,0 +1,140 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8367371217205877590
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8853320135130149530}
+  - component: {fileID: 818684229738552878}
+  m_Layer: 0
+  m_Name: Warrior
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8853320135130149530
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8367371217205877590}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 7668722671463049636}
+  m_Father: {fileID: 0}
+  m_RootOrder: 0
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &818684229738552878
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8367371217205877590}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6beaff3d5e789bb47a39b63697da82ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  <StateMachineController>k__BackingField: {fileID: 5385739707815625476}
+--- !u!1001 &8805687186743568291
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 8853320135130149530}
+    m_Modifications:
+    - target: {fileID: 1177923798138424839, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1177923798138424839, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1177923798138424839, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1177923798138424839, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1177923798138424839, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1177923798138424839, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1177923798138424839, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1177923798138424839, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1177923798138424839, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1177923798138424839, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1177923798138424839, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2035614871741319494, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 4181529722650407113, guid: c0c8567b722ac1a448cfa8024f79c864,
+        type: 3}
+      propertyPath: m_Name
+      value: WarriorBack
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c0c8567b722ac1a448cfa8024f79c864, type: 3}
+--- !u!114 &5385739707815625476 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3497582141420479655, guid: c0c8567b722ac1a448cfa8024f79c864,
+    type: 3}
+  m_PrefabInstance: {fileID: 8805687186743568291}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0fbc9f68424db0e459cd08ac722c02fe, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!4 &7668722671463049636 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1177923798138424839, guid: c0c8567b722ac1a448cfa8024f79c864,
+    type: 3}
+  m_PrefabInstance: {fileID: 8805687186743568291}
+  m_PrefabAsset: {fileID: 0}

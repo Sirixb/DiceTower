@@ -17,42 +17,22 @@ namespace DiceTowerNew
 
         public override void ShowResult(RunResult result, Action onContinue)
         {
-            gameObject.SetActive(true);
+            (this as IPopUp)?.Show();
 
             _ui.SetTotalCoinsObtained(result.TotalCoins);
             _ui.SetTotalEnemiesBeaten(result.TotalEnemiesBeaten);
 
-            object a = result.Rewards != null && result.Rewards.Length > 0 ? result.Rewards.Length : null;
-
-            _ui.SetTotalEquipmentFound(a /*TODO*/);
+            if(result.Rewards != null)
+            {
+                _ui.SetTotalEquipmentFound(result.Rewards);
+            }
 
             _ui.OnContinue = () =>
             {
-                HideResults();
+                //HideResults();
+                (this as IPopUp)?.Hide(_isInstant: true);
                 onContinue();
             };
-        }
-
-        private Sprite[] GetAllEquipmentFoundSprite(PlayerEquipment equipment)
-        {
-            if (equipment != null)
-            {
-                var allEquipment = equipment.GetAllEquipment();
-
-                for (int i = 0; i < allEquipment.Length; i++)
-                {
-                    //--var icon = GetIcon(allEquipment[i].EquipmentType);
-
-                    //allEquipment
-                }
-            }
-
-            return null;
-        }
-
-        private Sprite GetIcon(EquipmentType equipType)
-        {
-            return null;
         }
     }
 }

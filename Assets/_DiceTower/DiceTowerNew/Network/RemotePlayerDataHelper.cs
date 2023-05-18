@@ -1,6 +1,4 @@
 using CBS;
-using DiceTower.Shared;
-using DiceTowerNew;
 using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.ClientModels;
@@ -9,7 +7,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DiceTower.Remote.PlayerData {
+namespace DiceTowerNew 
+{
     /// <summary>Helper class that contains common PlayerData functions used in remote features</summary>
     public class RemotePlayerDataHelper {
         /// <summary>Sends a request to the PlayFab Cloud Script Server (Azure) to get processed data</summary>
@@ -30,17 +29,17 @@ namespace DiceTower.Remote.PlayerData {
                     
                     //This is the data that you would want to pass into your function. -> new Dictionary<string, object>() { { "ID", "Value" } }
                     FunctionParameter = new { Keys = _functionParameter },
-                }, 
-                
+                },
+
                 // On Success, 
                 result => {
-                    var s2cMessage = result.FunctionResultTooLarge ?? false 
+                    var s2cMessage = result.FunctionResultTooLarge ?? false
                         ? new S2C_ResponseBase() { ErrorMessage = $"The function result is to large for its interpretation {result.Error.Message}" }
                         : JsonConvert.DeserializeObject<S2C_ResponseBase>(result.FunctionResult.ToString());
 
                     _callback?.Invoke(s2cMessage);
-                }, 
-            
+                },
+
                 // On error, show error message 
                 _onError => _callback?.Invoke(new S2C_ResponseBase() { ErrorMessage = _onError.ErrorMessage }));
         }
@@ -56,7 +55,7 @@ namespace DiceTower.Remote.PlayerData {
                 // On Success, return the requested PlayerData
                 result => {
                     // Try to deserialize the data into the sub-class expected and invoked the call with this information
-                    try { _callback?.Invoke(JsonConvert.DeserializeObject<S2C_ResponseBase>(result.Data[_key].ToString()));  }
+                    try { _callback?.Invoke(JsonConvert.DeserializeObject<S2C_ResponseBase>(result.Data[_key].ToString())); }
 
                     // If the deserialization doesn't has the correct type, invoke the callback sending the error
                     catch (Exception _error) { _callback?.Invoke(new S2C_ResponseBase { ErrorMessage = _error.Message }); }

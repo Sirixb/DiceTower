@@ -1,5 +1,4 @@
-﻿using DiceTower.Shared;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,16 +14,20 @@ namespace DiceTowerNew
         TowerInfo GetCurrentTowerInfo();
         Dictionary<EquipmentType, List<Equipment>> GetEquipmentsData();
 
-        //void DecreaseCurrency(CurrencyType currency, int amount);
         void WritePlayerData(PlayerData data);
         void WriteCurrentTowerInfo(TowerInfo data);
         void WritePlayerRunData(PlayerRunData runData);
         void WriteFloorInfo(int floor, int roomIndex);
         void WriteRoomsData(IRoomBaseData[][] rooms);
         void WriteCurrency(CurrencyType type, int amount);
+        void WriteUnlockedEquipment(EquipmentType type, AbstractEnum value);
+
         Dictionary<CurrencyType, int> GetCurrency();
+        List<Equipment> GetUnlockedEquipment();
+
 
         void RestartRunData();
         IRoomBaseData GetCurrentRoomData();
+        void WriteUpgradeEquipment(EquipmentType type, AbstractEnum equipValue);
     }
 }

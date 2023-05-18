@@ -70,12 +70,11 @@ namespace DiceTowerNew
             SafeInvoke(ServerFunctions.SendCombatRoomResult, onResult);
         }
 
-        public void ReqReplaceEquipment(C2S_ReqReplaceEquipment msg, Action<S2C_ResponseBase> onResult)
+        public void ReqReplaceEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> onResult)
         {
             SafeInvoke(ServerFunctions.SendReplaceEquipment, onResult, msg);
 
         }
-
 
         public void ReqAddCurrency(C2S_ReqAddCurrency msg, Action<S2C_ResponseBase> onResult)
         {
@@ -83,15 +82,26 @@ namespace DiceTowerNew
 
         }
 
-        private void SafeInvoke<T1, T2>(Func<T1, T2> serverFunc, Action<T2> onResult, T1 msg) where T1: C2S_MessageBase where T2 : S2C_ResponseBase
+        public void ReqUnlockedEquipments(Action<S2C_ReqUnlockedEquipments> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendUnlockedEquipments, onResult);
+        }
+
+        public void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendUpgradeEquipment, onResult, msg);
+        }
+
+        private void SafeInvoke<T1, T2>(Func<T1, T2> serverFunc, Action<T2> onResult, T1 msg) where T1 : C2S_MessageBase where T2 : S2C_ResponseBase
         {
             Invoke(serverFunc(msg), onResult);
         }
 
-        private void SafeInvoke<T2>(Func<T2> serverFunc, Action<T2> onResult)where T2 : S2C_ResponseBase
+        private void SafeInvoke<T2>(Func<T2> serverFunc, Action<T2> onResult) where T2 : S2C_ResponseBase
         {
             Invoke(serverFunc(), onResult);
         }
+
 
         private void Invoke<T2>(T2 result, Action<T2> onResult) where T2 : S2C_ResponseBase
         {

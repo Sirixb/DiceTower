@@ -13,12 +13,13 @@ namespace DiceTowerNew
 
         public override void ShowResult(CombatRoomResult info, Action onContinue)
         {
-            gameObject.SetActive(true);
+            base.ShowResult(info, onContinue);
 
             _resultUI.SetWin(info.IsPlayerWin);
+            _resultUI.SetCoinPurse(info.IsPlayerWin ? info.TotalCoins - info.CoinsObtained : info.TotalCoins + info.LostCoins);
             _resultUI.SetCoinPurseTotal(info.TotalCoins);
-            _resultUI.SetHealthValue(info.TotalLife, info.PlayerMaxLife);
-            _resultUI.SetLostCoins(info.LostCoins);
+            _resultUI.SetHealthValue(info.TotalLife, info.RoomStartingLife);
+            _resultUI.SetCoinResult(info.IsPlayerWin ? info.CoinsObtained : info.LostCoins);
 
             // test
             if (info.Rewards != null)
@@ -43,7 +44,7 @@ namespace DiceTowerNew
 
             _resultUI.OnContinue = () =>
             {
-                HideResults();
+                //HideResults();
                 onContinue();
             };
         }

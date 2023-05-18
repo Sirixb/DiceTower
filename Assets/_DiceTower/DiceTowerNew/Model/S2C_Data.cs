@@ -1,11 +1,9 @@
-﻿using DiceTower.Shared;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace DiceTowerNew
-{
+namespace DiceTowerNew {
     public enum ErrorCode
     {
         Fail,
@@ -113,5 +111,16 @@ namespace DiceTowerNew
     public class S2C_ReqRoomResult : S2C_ResponseBase
     {
         public ActivityResult ResultInfo { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqUnlockedEquipments : S2C_ResponseBase
+    {
+        public List<Equipment> Equipment { get; set; }
+
+        public S2C_ReqUnlockedEquipments()
+        {
+            Equipment = new List<Equipment>();
+        }
     }
 }

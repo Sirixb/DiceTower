@@ -1,5 +1,4 @@
-﻿using DiceTower.Shared;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -17,10 +16,10 @@ namespace DiceTowerNew
         void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult);
         void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult);
         void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
-        void ReqReplaceEquipment(C2S_ReqReplaceEquipment msg, Action<S2C_ResponseBase> value);
+        void ReqReplaceEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> value);
         void ReqAddCurrency(C2S_ReqAddCurrency msg, Action<S2C_ResponseBase> onResult);
-
-
+        void ReqUnlockedEquipments(Action<S2C_ReqUnlockedEquipments> onResult);
+        void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> onResult);
 
 
 
@@ -113,7 +112,7 @@ namespace DiceTowerNew
 
         public void ReqReplaceEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ResponseBase> onResult)
         {
-            var msg = new C2S_ReqReplaceEquipment()
+            var msg = new C2S_EquipmentValue()
             {
                 Type = type,
                 EquipValue = equipValue,
@@ -122,21 +121,29 @@ namespace DiceTowerNew
             _server.ReqReplaceEquipment(msg, onResult);
         }
 
+        public void ReqUnlockedEquipments(Action<S2C_ReqUnlockedEquipments> onResult)
+        {
+            _server.ReqUnlockedEquipments(onResult);
+        }
 
+        public void ReqUpgradeEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ResponseBase> onResult)
+        {
+            var msg = new C2S_EquipmentValue()
+            {
+                Type = type,
+                EquipValue = equipValue
+            };
+
+            _server.ReqUpgradeEquipment(msg, onResult);
+        }
 
         public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
         {
             _server.ReqCombatRoomActivityResult(onResult);
         }
 
-
         /// <summary>Get the currency of the player according the <see cref="IRequestHandler"/> source</summary>
         /// <param name="onResult">Callback invoked when the request has a result</param>
         public void ReqGetCurrency(Action<S2C_ReqCurrency> onResult) => _server?.GetPlayerCurrency(onResult);
-
-        public void ReqSetEquipment(EquipmentType type, int level, Action<S2C_ResponseBase> onResult)
-        {
-
-        }
     }
 }

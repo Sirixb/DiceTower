@@ -63,21 +63,23 @@ namespace DiceTowerNew
                 return null;
             }
 
-            spriteContainer.CreateDictionary();
-            if (spriteContainer.SpriteDictionary.ContainsKey(spriteID))
-            {
-                return spriteContainer.SpriteDictionary[spriteID];
-            }
-            else
-            {
-                if (showError)
-                {
-                    Debug.LogError($"There is no sprite with this id {spriteID}");
-                }
-            }
+           return spriteContainer.GetSprite(spriteID);
+
+            //spriteContainer.CreateDictionary();
+            //if (spriteContainer.SpriteDictionary.ContainsKey(spriteID))
+            //{
+            //    return spriteContainer.SpriteDictionary[spriteID];
+            //}
+            //else
+            //{
+            //    if (showError)
+            //    {
+            //        Debug.LogError($"There is no sprite with this id {spriteID}");
+            //    }
+            //}
 
 
-            return null;
+            //return null;
         }
         /// <summary>
         /// Loads a container with the given object ID.

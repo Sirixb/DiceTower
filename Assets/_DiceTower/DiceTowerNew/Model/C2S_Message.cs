@@ -1,5 +1,4 @@
-﻿using DiceTower.Shared;
-using Newtonsoft.Json;
+﻿using Newtonsoft.Json;
 using System;
 
 namespace DiceTowerNew
@@ -32,7 +31,7 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class C2S_ReqReplaceEquipment : C2S_MessageBase
+    public class C2S_EquipmentValue : C2S_MessageBase
     {
         [JsonProperty] public EquipmentType Type { get; set; }
         [JsonProperty] public AbstractEnum EquipValue { get; set; }

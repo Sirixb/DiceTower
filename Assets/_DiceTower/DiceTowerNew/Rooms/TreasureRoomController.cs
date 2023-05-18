@@ -38,7 +38,7 @@ namespace DiceTowerNew
 			RewardInfo reward = null;
 			if (prize.rewardType == RewardType.Currency)
 			{
-				reward = new CurrencyReward() { Amount= prize.Amount, Type = DiceTower.Shared.CurrencyType.CO };
+				reward = new CurrencyReward() { Amount= prize.Amount, Type = CurrencyType.CO };
 			}
 			else
 			{
@@ -52,7 +52,6 @@ namespace DiceTowerNew
 				IsPlayerWin = true,
 				Rewards = new RewardInfo[] { reward },
 				Label = prize.Label,
-				// Amount = prize.Amount,
 				Icon = prize.Icon
 			});
 

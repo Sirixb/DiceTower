@@ -17,7 +17,6 @@ namespace DiceTowerNew
         [SerializeField] private Camera _mainCamera;
         [SerializeField] private Canvas _canvasRoom;
 
-        private EquipmentDataManager _equipmentDataManager;
         private RoomsControllersContainer _roomsContainer;
 
         [SerializeField] private EquipModalUIControl _equipModalUIControl;
@@ -78,7 +77,7 @@ namespace DiceTowerNew
             //}
         }
 
-        // Test method
+        // Test method, remove
         private void CheckRewards(ActivityResult result)
         {
             if (result.IsPlayerWin)
@@ -101,12 +100,14 @@ namespace DiceTowerNew
                     {
                         var reward = (CurrencyReward)result.Rewards[0];
 
+                        // TODO: Remove. This operation has to be done in the server.
+                        // Here due the treasure room data is calculated in client side.
                         NetSender.ReqAddCurrency(reward.Type, reward.Amount, (msg) =>
                         {
                             Debug.Log($"Adds currency: {reward.Type}, " + reward.Amount);
                             OnWinResult(result);
                         });
-
+                        //---------------
                         return;
                     }
 
