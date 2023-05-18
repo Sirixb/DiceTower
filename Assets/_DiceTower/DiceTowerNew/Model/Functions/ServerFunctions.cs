@@ -1,13 +1,9 @@
-﻿using Codice.Client.BaseCommands;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
-using UnityEditor.Android;
 
-namespace DiceTowerNew
-{
-	public class ServerFunctions
+namespace DiceTowerNew {
+    public class ServerFunctions
 	{
 		private readonly IDBHandler _db;
 
