@@ -433,7 +433,7 @@ namespace DiceTowerNew
                 TotalCoins = currencyData[CurrencyType.CO],
                 EnemiesBeaten = data.Enemies.Length,
                 CoinsObtained = coinsBet,
-                LostCoins = playerRunData.RoomStartingCoins - currencyData[CurrencyType.CO],
+                LostCoins = currencyData[CurrencyType.CO] - playerRunData.RoomStartingCoins,
                 TotalLife = playerRunData.Life,
                 RoomStartingLife = playerRunData.RoomStartingLife,
                 RoomStartingCoins = playerRunData.RoomStartingCoins,
