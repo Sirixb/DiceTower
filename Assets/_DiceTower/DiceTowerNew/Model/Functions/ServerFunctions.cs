@@ -11,7 +11,7 @@ namespace DiceTowerNew
     {
         private readonly IDBHandler _db;
 
-        public Func<C2S_EquipmentValue, S2C_ResponseBase> SendUpgradeEquipment { get; set; }
+       
 
         public ServerFunctions(IDBHandler db)
         {
@@ -523,6 +523,15 @@ namespace DiceTowerNew
             };
 
             return response;
+        }
+
+        public S2C_ResponseBase SendUpgradeEquipment(C2S_EquipmentValue msg)
+        {
+            // testing
+            _db.WriteUpgradeEquipment(msg.Type, msg.EquipValue);
+
+
+            return new S2C_ResponseBase() { Success = ErrorCode.Success };
         }
     }
 }

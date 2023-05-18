@@ -33,37 +33,36 @@ namespace DiceTowerNew
 
         private void S2C_ReqUnlockedEquipments(S2C_ReqUnlockedEquipments msg)
         {
-            Debug.Log("Equipment unlock: " + msg.Equipment.Count);
+            //Debug.Log("Equipment unlock: " + msg.Equipment.Count);
 
-            msg.Equipment.Add(new Equipment()
-            {
-                Level = 12,
-                Dices =
-                {
-                    new Die() { DieValue = 2 },
-                    new Die() { DieValue = -2 },
-                    new Die() { DieValue = 4 },
-                    new Die() { DieValue = 2 },
-                    new Die() { DieValue = 6 },
-                    new Die() { DieValue = 7 },
-                },
-                Effect = Effect.Fire,
-                EquipValue = SwordEquipment.MasterSword,
-                EquipmentType = EquipmentType.Sword
-            });
+            //msg.Equipment.Add(new Equipment()
+            //{
+            //    Level = 12,
+            //    Dices =
+            //    {
+            //        new Die() { DieValue = 2 },
+            //        new Die() { DieValue = -2 },
+            //        new Die() { DieValue = 4 },
+            //        new Die() { DieValue = 2 },
+            //        new Die() { DieValue = 6 },
+            //        new Die() { DieValue = 7 },
+            //    },
+            //    Effect = Effect.Fire,
+            //    EquipValue = SwordEquipment.MasterSword,
+            //    EquipmentType = EquipmentType.Sword
+            //});
 
             _equipmentScreenUI.ShowUnlockedEquipments(msg.Equipment, OnUpgradeItem);
 
-            for (int i = 0; i < msg.Equipment.Count; i++)
-            {
-                Debug.Log(msg.Equipment[i].EquipmentType);
-            }
         }
 
         public void OnUpgradeItem(EquipmentType type, AbstractEnum value)
         {
             _netSender.ReqUpgradeEquipment(type, value, (msg) =>
             {
+                Debug.Log("upgrade : " + type);
+                _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
+
                 // Event showing
             });
         }

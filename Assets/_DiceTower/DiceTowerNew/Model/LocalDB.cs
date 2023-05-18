@@ -52,12 +52,13 @@ namespace DiceTowerNew
 
             _playerRunData = new PlayerRunData() { Life = _playerData.Life, Equipment = _playerData.Equipment };
 
-            _unlockedEquipment = new List<Equipment>();
             UnityEngine.Debug.Log("Init db");
         }
 
         private void InitEquipmentDatabase()
         {
+            _unlockedEquipment = new List<Equipment>();
+
             var defaultDices = new List<Die>()
             {
                new Die() { DieValue = 1, IsCritic = false  },
@@ -75,7 +76,7 @@ namespace DiceTowerNew
                    EquipmentType = EquipmentType.Sword,
                    EquipValue = SwordEquipment.Default,
                    Effect = Effect.None,
-                   Dices = defaultDices,
+                   Dices = defaultDices.ToList(),
                 },
                 new Equipment()
                 {
@@ -102,7 +103,7 @@ namespace DiceTowerNew
                    EquipmentType = EquipmentType.Helmet,
                    EquipValue = HelmetEquipment.Default,
                    Effect = Effect.None,
-                   Dices = defaultDices,
+                   Dices = defaultDices.ToList(),
                 },
                 new Equipment()
                 {
@@ -129,7 +130,7 @@ namespace DiceTowerNew
                    EquipmentType = EquipmentType.Armor,
                    EquipValue = ArmorEquipment.Default,
                    Effect = Effect.None,
-                   Dices = defaultDices,
+                   Dices = defaultDices.ToList(),
                 },
                 new Equipment()
                 {
@@ -155,7 +156,7 @@ namespace DiceTowerNew
                    EquipmentType = EquipmentType.Gloves,
                    EquipValue = GlovesEquipment.Default,
                    Effect = Effect.None,
-                   Dices = defaultDices,
+                   Dices = defaultDices.ToList(),
                 },
                 new Equipment()
                 {
@@ -181,7 +182,7 @@ namespace DiceTowerNew
                    EquipmentType = EquipmentType.Belt,
                    EquipValue = BeltEquipment.Default,
                    Effect = Effect.None,
-                   Dices = defaultDices,
+                   Dices = defaultDices.ToList(),
                 },
                 new Equipment()
                 {
@@ -207,7 +208,7 @@ namespace DiceTowerNew
                    EquipmentType = EquipmentType.Boots,
                    EquipValue = BootsEquipment.Default,
                    Effect = Effect.None,
-                   Dices = defaultDices,
+                   Dices = defaultDices.ToList(),
                 },
                 new Equipment()
                 {
@@ -236,6 +237,10 @@ namespace DiceTowerNew
                 { EquipmentType.Boots, boots },
             };
 
+            for (int i = 0; i < _equipmentDatabase.Count; i++)
+            {
+                _unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
+            }
             /*
               Sword,
         Helmet,
@@ -347,6 +352,23 @@ namespace DiceTowerNew
             {
                 _unlockedEquipment.Add(equipment);
             }
+        }
+
+        public void WriteUpgradeEquipment(EquipmentType type, AbstractEnum equipValue)
+        {
+            var equipment = _equipmentDatabase[type].First(x => x.EquipValue.EnumValue == equipValue.EnumValue);
+
+            // for test only increase the level and dices value.
+            equipment.Level++;
+
+            for (int i = 0; i < equipment.Dices.Count; i++)
+            {
+                var dieFace = equipment.Dices[i];
+                dieFace.DieValue++;
+
+                equipment.Dices[i] = dieFace;
+            }
+            
         }
     }
 }

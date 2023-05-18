@@ -11,55 +11,65 @@ namespace DiceTowerNew
     {
         [SerializeField] private UpgradeItemUI _upgradeitemUIprefab;
 
-        [SerializeField] private UpgradeItemUI[] _upgradeitemsUI;
+        [SerializeField] private RectTransform _equipmentParent;
+
         [SerializeField] private TextMeshProUGUI _screenTitleText;
         [SerializeField] private EquipmentUpgradePopupUI _popup;
 
         private List<Equipment> _equipment;
 
-        public Action<EquipmentType, AbstractEnum> OnReqUpgrade;
         private GameAssetsManager _assetManager;
+
+        private List<UpgradeItemUI> _upgradeitemsUIInstanced;
+
 
         public void Init(GameAssetsManager assetManager)
         {
             _assetManager = assetManager;
+            _upgradeitemsUIInstanced = new List<UpgradeItemUI>();
         }
 
-        public void ShowUnlockedEquipments(List<Equipment> equipment, Action<EquipmentType, AbstractEnum> onUnlockCallback)
+        public void ShowUnlockedEquipments(List<Equipment> equipments, Action<EquipmentType, AbstractEnum> onUnlockCallback)
         {
-            _equipment = equipment;
+            Clear();
 
-            for (int i = 0; i < _upgradeitemsUI.Length; i++)
+            _equipment = equipments;
+            _popup.OnReqUpgrade = onUnlockCallback;
+
+            for (int i = 0; i < equipments.Count; i++)
             {
-                var containsEquipment = equipment.Count > i;
-
-                var upgradeUiItem = _upgradeitemsUI[i];
+                var upgradeUiItem = Instantiate(_upgradeitemUIprefab, _equipmentParent);// _upgradeitemsUIInstanced[i];
 
                 var index = i;
 
-                if (containsEquipment)
+                var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, equipments[i].EquipmentType.ToString());
+
+                upgradeUiItem.SetInfo(icon, equipments[i].Level.ToString());
+
+                upgradeUiItem.OnClick = () =>
                 {
-                    var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, equipment[i].EquipmentType.ToString());
+                    // show popup with this equipment info
+                    var equipment = _equipment[index];
 
-                    upgradeUiItem.SetInfo(icon, equipment[i].Level.ToString());
+                    Debug.Log("Show popup");
+                    _popup.Show(icon, equipment);
+                };
 
-                    upgradeUiItem.OnClick = () =>
-                    {
-                        // show popup with this equipment info
-                        var equipment = _equipment[index];
-
-                        Debug.Log("Show popup");
-                        _popup.Show(icon, equipment);
-                    };
-                }
-
-                upgradeUiItem.gameObject.SetActive(containsEquipment);
+                _upgradeitemsUIInstanced.Add(upgradeUiItem);
             }
         }
 
         public void Clear()
         {
+            if (_upgradeitemsUIInstanced.Count > 0)
+            {
+                for (int i = 0; i < _upgradeitemsUIInstanced.Count; i++)
+                {
+                    Destroy(_upgradeitemsUIInstanced[i].gameObject);
+                }
 
+                _upgradeitemsUIInstanced.Clear();
+            }
         }
     }
 }

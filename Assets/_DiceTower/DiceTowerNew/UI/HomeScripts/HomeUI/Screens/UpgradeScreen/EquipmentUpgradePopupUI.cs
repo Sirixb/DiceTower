@@ -10,7 +10,6 @@ namespace DiceTowerNew
 {
     public class EquipmentUpgradePopupUI : MonoBehaviour
     {
-        public Action<EquipmentType, AbstractEnum> OnReqUpgrade;
         [SerializeField] private Image _icon;
         [SerializeField] private Button _closeButton;
         [SerializeField] private Button _onUpgrade;
@@ -23,6 +22,7 @@ namespace DiceTowerNew
         [SerializeField] private TextMeshProUGUI _effectNameText;
 
         private Equipment _currentEquipment;
+        public Action<EquipmentType, AbstractEnum> OnReqUpgrade;
 
         private void Awake()
         {
@@ -36,7 +36,7 @@ namespace DiceTowerNew
             _icon.sprite = icon;
 
             _levelText.text = equipment.Level.ToString();
-            _equipNameText.text = equipment.EquipValue.Name;
+            _equipNameText.text = equipment.EquipmentType + ": " + equipment.EquipValue.Name;
             _effectNameText.text = "Effect: " + equipment.Effect.ToString() + "\n";
 
             for (int i = 0; i < _dicesText.Length; i++)
@@ -53,6 +53,7 @@ namespace DiceTowerNew
         public void _OnUpgradeClick()
         {
             OnReqUpgrade?.Invoke(_currentEquipment.EquipmentType, _currentEquipment.EquipValue);
+            _OnClose();
         }
 
         public void _OnClose()

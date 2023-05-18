@@ -28,5 +28,6 @@ namespace DiceTowerNew
 
         void RestartRunData();
         IRoomBaseData GetCurrentRoomData();
+        void WriteUpgradeEquipment(EquipmentType type, AbstractEnum equipValue);
     }
 }

@@ -404,7 +404,7 @@ namespace DiceTowerNew
 	{
 		public EquipmentType EquipmentType { get; set; }
 		public AbstractEnum EquipValue { get; set; } // Set the actual equioment enum (sword, helmet, boots etc..)
-		public int Level { get; set; }
+		public int Level { get; set; } = 1;
 		public List<Die> Dices { get; set; }
 		public Effect Effect { get; set; }
 		
