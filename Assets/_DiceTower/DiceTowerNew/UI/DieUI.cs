@@ -15,6 +15,11 @@ namespace DiceTowerNew
 
         public Action OnDieCliked;
 
+        private void Start() 
+        {
+            _button.onClickEvent.AddListener(_OnDieClicked);
+        }
+
         public void SetNumber(int value)
         {
             _text.text = value.ToString();

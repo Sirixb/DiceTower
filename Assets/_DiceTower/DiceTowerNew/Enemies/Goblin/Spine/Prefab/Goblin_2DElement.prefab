@@ -9,12 +9,12 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7541845003161177881}
-  - component: {fileID: 322215059999417657}
+  - component: {fileID: 8502438882667645299}
   - component: {fileID: 7541845003161177878}
   - component: {fileID: 7541845003161177880}
   - component: {fileID: 7541845003161177879}
   m_Layer: 0
-  m_Name: Goblin
+  m_Name: Goblin_2DElement
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -35,7 +35,7 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &322215059999417657
+--- !u!114 &8502438882667645299
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -44,14 +44,14 @@ MonoBehaviour:
   m_GameObject: {fileID: 7541845003161177877}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0fbc9f68424db0e459cd08ac722c02fe, type: 3}
+  m_Script: {fileID: 11500000, guid: 413841428f58e7448a35fbd4ff34ab4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   skeletonAnimation: {fileID: 7541845003161177878}
   m_stateMachineDatabase: {fileID: 11400000, guid: 908ef51126990d2459c072054078af87,
     type: 2}
   stateMachineAnimationType: 0
-  secuence: 
+  sequence: 
 --- !u!114 &7541845003161177878
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -138,7 +138,7 @@ MeshRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: 1064510673
+  m_SortingLayer: 1
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}

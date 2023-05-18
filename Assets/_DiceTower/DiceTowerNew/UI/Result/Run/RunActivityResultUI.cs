@@ -22,6 +22,11 @@ namespace DiceTowerNew
             _scroll.gameObject.SetActive(false);
         }
 
+        public void Configure(Action onContinue) 
+        {
+            OnContinue += onContinue;
+        }
+
         public void _OnContinue()
         {
             OnContinue.Invoke();

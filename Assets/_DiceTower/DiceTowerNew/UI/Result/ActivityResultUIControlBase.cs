@@ -1,19 +1,21 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using Doozy.Runtime.UIManager.Containers;
+using System;
 using UnityEngine;
+using UnityEngine.UI;
 
-namespace DiceTowerNew
-{
+namespace DiceTowerNew {
     public interface IActivityResultUIControlBase
     {
         void ShowResult(ActivityResult activityResult, Action onContinue);
         void HideResults();
     }
 
-    public abstract class ActivityResultUIControlBase<T> : MonoBehaviour, IActivityResultUIControlBase where T : ActivityResult
+    public abstract class ActivityResultUIControlBase<T> : MonoBehaviour, IActivityResultUIControlBase, IPopUp
+        where T : ActivityResult
     {
+        [field: SerializeField] public UIContainer UIContainer { get; private set; }
+        [field: SerializeField] public Image BlackPanel { get; private set; }
+
         void IActivityResultUIControlBase.ShowResult(ActivityResult info, Action onContinue)
         {
             ShowResult(info as T, onContinue);
@@ -24,10 +26,13 @@ namespace DiceTowerNew
             HideResults();
         }
 
-        public abstract void ShowResult(T info, Action onContinue);
+        public virtual void ShowResult(T info, Action onContinue) 
+        { 
+            (this as IPopUp).Show();
+        }
         public virtual void HideResults() 
         {
-            gameObject.SetActive(false);
+            (this as IPopUp).Hide();
         }
     }
 }

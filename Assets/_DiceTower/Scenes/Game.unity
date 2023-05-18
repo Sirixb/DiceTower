@@ -223,7 +223,7 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 31
-  m_SortingLayerID: 0
+  m_SortingLayerID: 1064510673
   m_SortingOrder: 1
   m_TargetDisplay: 0
 --- !u!1 &13700443
@@ -4887,7 +4887,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &299313491
 Transform:
   m_ObjectHideFlags: 0
@@ -22819,6 +22819,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   titleText: {fileID: 1209810141}
   descriptionText: {fileID: 1055811727}
+  acceptButtonText: {fileID: 0}
+  rejectButtonText: {fileID: 0}
   acceptButton: {fileID: 896913257}
   rejectButton: {fileID: 576448997}
 --- !u!1 &981187348
@@ -23257,7 +23259,7 @@ Canvas:
   serializedVersion: 3
   m_RenderMode: 1
   m_Camera: {fileID: 1499259256}
-  m_PlaneDistance: 100
+  m_PlaneDistance: 150
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
   m_OverrideSorting: 0
@@ -24195,6 +24197,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52af9058dddb4464cb159abc29cccdc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <UIContainer>k__BackingField: {fileID: 0}
+  <BlackPanel>k__BackingField: {fileID: 0}
+  _increasedBetUIContainer: {fileID: 0}
   _betUI: {fileID: 0}
 --- !u!1 &1055811725
 GameObject:
@@ -47362,11 +47367,6 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: RunSummaryUI
-      objectReference: {fileID: 0}
-    - target: {fileID: 8814735682352445748, guid: 1c7cbc27828570d4bb63fa3a2eb46b29,
-        type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8814735682352445751, guid: 1c7cbc27828570d4bb63fa3a2eb46b29,
         type: 3}
