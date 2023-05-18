@@ -357,27 +357,6 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ScrollBar_BG
-      rect:
-        serializedVersion: 2
-        x: 2542
-        y: 3849
-        width: 579
-        height: 52
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 288, y: 0, z: 288, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: feda2be057b61aa42b1c55a4b415f53e
-      internalID: -1582061513
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: Gem
       rect:
         serializedVersion: 2
@@ -483,16 +462,16 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ScrollBar_Thumb
+      name: ScrollBar_Handle_Horiz
       rect:
         serializedVersion: 2
-        x: 2542
+        x: 2594
         y: 3786
-        width: 579
+        width: 473
         height: 44
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 288, y: 0, z: 288, w: 0}
+      border: {x: 177, y: 0, z: 154, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -504,16 +483,16 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: ScrollBar_Border
+      name: ScrollBar_Border_Horiz
       rect:
         serializedVersion: 2
         x: 2542
-        y: 3701
+        y: 3702
         width: 579
-        height: 75
+        height: 68
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 64, y: 0, z: 63, w: 0}
+      border: {x: 53, y: 0, z: 52, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -528,13 +507,13 @@ TextureImporter:
       name: ProgressBar_Enemy
       rect:
         serializedVersion: 2
-        x: 2542
+        x: 2594
         y: 3638
-        width: 579
+        width: 475
         height: 44
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 288, y: 0, z: 288, w: 0}
+      border: {x: 160, y: 0, z: 207, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -576,7 +555,7 @@ TextureImporter:
         height: 44
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
-      border: {x: 207, y: 0, z: 207, w: 0}
+      border: {x: 163, y: 0, z: 207, w: 0}
       outline: []
       physicsShape: []
       tessellationDetail: 0
@@ -1386,7 +1365,7 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: DT_atlas_1_1
+      name: Lace_Big_Title
       rect:
         serializedVersion: 2
         x: 62
@@ -1427,6 +1406,69 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: ScrollBar_Border_Vert
+      rect:
+        serializedVersion: 2
+        x: 1846
+        y: 1449
+        width: 67
+        height: 576
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 50, z: 0, w: 49}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50fce494c3382dd43899b83a9594621a
+      internalID: -1991037109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ScrollBar_Handle_Vert
+      rect:
+        serializedVersion: 2
+        x: 1770
+        y: 1492
+        width: 47
+        height: 475
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 155, z: 0, w: 179}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 42e08ab399dba64479c3200be7af47aa
+      internalID: -619679080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Lace_Subtitle2
+      rect:
+        serializedVersion: 2
+        x: 2530
+        y: 2887
+        width: 999
+        height: 130
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 498, y: 0, z: 498, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 68690354dad0aee4385e6583f8071f43
+      internalID: 315785915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -1449,6 +1491,7 @@ TextureImporter:
       Container_Ppl: 1812976796
       Banner_Blu: -2113681920
       DT_atlas_1_37: -789376527
+      ScrollBar_Handle_Vert: -619679080
       Icon_Arrow_upgrade: -580632306
       Container_Beige: -91136309
       Container_Cat_Small: -1956381191
@@ -1467,6 +1510,7 @@ TextureImporter:
       Container_info_1: 670598863
       DT_atlas_1_38: -1134733114
       DT_atlas_1_41: -1846872082
+      ScrollBar_Border_Vert: -1991037109
       BG_Dice_player: -248490463
       Icon_Arrow_back: 2009070075
       Button_Big_Ppl: 714683181
@@ -1480,25 +1524,26 @@ TextureImporter:
       Border_Dice_player: -1658496064
       DT_atlas_1_30: -405606835
       Button_Small_Grn: -2057570495
-      ScrollBar_Thumb: -275019753
+      Container_Down: 560996626
+      Lace_Subtitle2: 315785915
       Container_Up: 1037147675
-      ScrollBar_Border: -1029874811
       Button_Small_Org: 324527492
       Container_currency: 1903523119
       Container_Small_Item_Grn: 318090083
-      Container_Down: 560996626
-      Banner_Defeat: 65692628
-      DT_atlas_1_39: -1616837586
-      DT_atlas_1_1: -807407180
-      Icon_Arrow_battle: -581634264
       ScrollBar_BG: -1582061513
+      Banner_Defeat: 65692628
+      ScrollBar_Border_Horiz: -1029874811
+      DT_atlas_1_39: -1616837586
+      Icon_Arrow_battle: -581634264
       DT_atlas_1_34: 1692486264
       Button_Medium_Grn: 50627873
       ProgressBar_Enemy: 1883639339
       Lace_Title: 1886053275
+      ScrollBar_Handle_Horiz: -275019753
       Banner_Victory: 436646037
       Gem_Decor_small: 342760773
       Tooltip_Arrow: 1698834392
+      Lace_Big_Title: -807407180
       DT_atlas_1_33: -904874423
       Container_info_2: 47723044
       Icon_X: -658648652
