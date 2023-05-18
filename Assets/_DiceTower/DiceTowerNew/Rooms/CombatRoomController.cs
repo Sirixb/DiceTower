@@ -16,6 +16,9 @@ namespace DiceTowerNew {
         private PairCompare _currentComparison;
         private UICharacterController _heroController;
 
+        private DieUI _selectedPlayerDie;
+        private EnemyUIControl _selectedEnemyDie;
+
         // If another room needs any of these please abstract.
         public CombatRoomController(ClientMsgSender clientSender, Camera camera)
         {
@@ -40,7 +43,7 @@ namespace DiceTowerNew {
             UpdateStats(runData.Life, runData.TotalCoins, runData.RoomStartingLife);
 
             // Dice UI
-            RoomUI.DiceUI.Init(roomData.Enemies.Length, PoolManager, OnPlayerDieClick);
+            RoomUI.DiceUI.Init(roomData.Enemies.Length, PoolManager, CanvasRoom, OnPlayerDieClick);
             RoomUI.DiceUI.OnRollDice = OnRollDice;
             RoomUI.DiceUI.InteractableRollDiceButton(false);
 
@@ -101,8 +104,10 @@ namespace DiceTowerNew {
             _netSender.ReqDiceRoll(_enemiesInRoom.Count(x => x.Data.IsAlive), S2C_ReqDiceRollReceive);
         }
 
-        private void OnPlayerDieClick(DiePairInfo dieInfo)
+        private void OnPlayerDieClick(DieUI playerDie, DiePairInfo dieInfo)
         {
+            _selectedPlayerDie = playerDie;
+
             _currentComparison.PlayerValue = dieInfo.Value;
             _currentComparison.PlayerDieIndex = dieInfo.Index;
 
@@ -113,6 +118,7 @@ namespace DiceTowerNew {
 
         private void OnEnemyCliked(EnemyBase enemy)
         {
+            _selectedEnemyDie = enemy?.EnemyUIControl;
             var goblinData = enemy.Data as GoblinEnemyData;
 
             _currentComparison.EnemyValue = goblinData.CurrentThreshold;
@@ -127,7 +133,7 @@ namespace DiceTowerNew {
         private void CheckPairsComparison()
         {
             if (_currentComparison.IsValid)
-            {
+            {   
                 // When a comparison is finished move the stack.
                 Debug.Log("P: " + _currentComparison.PlayerValue + " vs, E:" + _currentComparison.EnemyValue);
                 _pairing.Push(_currentComparison);
@@ -135,6 +141,9 @@ namespace DiceTowerNew {
                 // Block Enemy Button
                 _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(false);
                 RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
+
+                // Move PlayerDie to EnemyDie
+                _selectedPlayerDie?.MoveTo(_selectedEnemyDie.transform.position);
 
                 _currentComparison = new PairCompare();
             }

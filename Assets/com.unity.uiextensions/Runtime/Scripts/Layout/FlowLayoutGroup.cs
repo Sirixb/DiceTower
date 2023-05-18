@@ -44,12 +44,14 @@ namespace UnityEngine.UI.Extensions
 
 		public override void SetLayoutHorizontal()
 		{
-			SetLayout(0, false);
+			if (!enabled) return;
+            SetLayout(0, false);
 		}
 
 		public override void SetLayoutVertical()
 		{
-			SetLayout(1, false);
+			if (!enabled) return;
+            SetLayout(1, false);
 		}
 
 		public override void CalculateLayoutInputVertical()
