@@ -1,4 +1,6 @@
-﻿using System.Collections.Generic;
+﻿using Doozy.Runtime.Reactor.Animators;
+using System.Collections;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -9,9 +11,11 @@ namespace DiceTowerNew {
         [SerializeField] private PlayerDiceUIControl _diceUI;
         [SerializeField] private BetUIControl _betController;
         [SerializeField] private CombatActivityResultUIControl _combatResult;
+        [SerializeField] private UIAnimator _uiAnimator;
 
         [field: SerializeField] public Transform HeroContainer { get; private set; }
         [SerializeField] private Transform[] _enemiesGrid;
+        private Coroutine _waitForFeedbackEnds;
 
         public PlayerStatsUI StatsUI => _statsUI;
         public PlayerDiceUIControl DiceUI => _diceUI;
@@ -65,6 +69,35 @@ namespace DiceTowerNew {
         public void SetEnemyOutline(EnemyBase enemyBase, bool showOutline) 
         {
             enemyBase.SetOutline(showOutline);
+        }
+
+        /// <summary>Modify the outline status of the character received</summary>
+        /// <param name="characterController">The character who outline will be modified</param>
+        /// <param name="damageFeedback">Is is true active the outline</param>
+        public void SetPlayerDamageFeedback(UICharacterController characterController, string damageFeedback) 
+        {
+            characterController.ShowDamageFeedback(damageFeedback);
+
+            _uiAnimator.gameObject.SetActive(true);
+            _uiAnimator.Play();
+
+            if (_waitForFeedbackEnds is null)
+                _waitForFeedbackEnds = StartCoroutine(WaitForEndAnimation());
+
+            IEnumerator WaitForEndAnimation() {
+                yield return new WaitForSeconds(2);
+                _uiAnimator.Stop();
+                _uiAnimator.gameObject.SetActive(false);
+                _waitForFeedbackEnds = null;
+            }
+        }
+        
+        /// <summary>Modify the outline status of the enemy received</summary>
+        /// <param name="enemyBase">The enemy who outline will be modified</param>
+        /// <param name="damageFeedback">Is is true active the outline</param>
+        public void SetEnemyDamageFeedback(EnemyBase enemyBase, string damageFeedback) 
+        {
+            enemyBase.ShowDamageFeedback(damageFeedback);
         }
 
         /// <summary>Modify the enemy scale of the enemy received</summary>

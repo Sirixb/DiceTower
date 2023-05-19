@@ -146,6 +146,9 @@ namespace DiceTowerNew {
                     EnemyUIControl.SelectedEnemyUIControl.IsPaired = true;
                     DieUI.SelectedDiceUIControl.IsPaired = true;
 
+                    DieUI.SelectedDiceUIControl.EnemyUIDie = EnemyUIControl.SelectedEnemyUIControl;
+                    EnemyUIControl.SelectedEnemyUIControl.PlayerDieUI = DieUI.SelectedDiceUIControl;
+
                     EnemyUIControl.SelectedEnemyUIControl.SetActiveDie(false);
                     DieUI.SelectedDiceUIControl?.MoveTo(EnemyUIControl.SelectedEnemyUIControl.transform.position);
                 }
@@ -181,6 +184,9 @@ namespace DiceTowerNew {
             RoomUI.StartCoroutine(ShowResult());
 
             IEnumerator ShowResult() {
+                // Wait until the player could see the pairing dice
+                yield return new WaitForSeconds(1f);
+
                 for (int i = 0; i < res.Results.Length; i++) {
                     var isAbleToNextIteration = false;
                     var comparisonResult = res.Results[i];
@@ -188,9 +194,19 @@ namespace DiceTowerNew {
                     var diff = comparisonResult.Difference;
                     var enemy = _enemiesInRoom[comparisonResult.EnemyIndex];
 
+                    enemy.EnemyUIControl.PlayerDieUI?.SetActiveDie(false);
+
                     if (comparisonResult.IsWin) 
+                    { 
                         enemy.Data.IsAlive = false;
-                     
+                        RoomUI.SetEnemyDamageFeedback(enemy, $"-{comparisonResult.Difference + 1}");
+                    } 
+                    else 
+                    {
+                        // Plus one because the power is not considered yet
+                        RoomUI.SetPlayerDamageFeedback(_heroController, $"-{comparisonResult.Difference }");
+                    }
+
                     Debug.Log((comparisonResult.IsWin ? "Win: " : "Lose: ") + diff);
 
                     // Increase enemy size temporarily
@@ -198,7 +214,7 @@ namespace DiceTowerNew {
                     
                     // Set characters outline according if hero won or not
                     RoomUI.SetHeroOutline(_heroController, !comparisonResult.IsWin);
-                    RoomUI.SetEnemyOutline(enemy, comparisonResult.IsWin);
+                    RoomUI.SetEnemyOutline(enemy, true);
 
                     // Set and Play the Hero animation according if he won or not
                     _heroController.StateMachineController.SetAndPlayAnimation(
