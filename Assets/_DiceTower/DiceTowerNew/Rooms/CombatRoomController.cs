@@ -1,8 +1,10 @@
-﻿using System;
+﻿using DG.Tweening;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 
 namespace DiceTowerNew {
     public class CombatRoomController : RoomBase<CombatRoomData, CombatRoomUI>
@@ -15,9 +17,6 @@ namespace DiceTowerNew {
 
         private PairCompare _currentComparison;
         private UICharacterController _heroController;
-
-        private DieUI _selectedPlayerDie;
-        private EnemyUIControl _selectedEnemyDie;
 
         // If another room needs any of these please abstract.
         public CombatRoomController(ClientMsgSender clientSender, Camera camera)
@@ -106,7 +105,7 @@ namespace DiceTowerNew {
 
         private void OnPlayerDieClick(DieUI playerDie, DiePairInfo dieInfo)
         {
-            _selectedPlayerDie = playerDie;
+            DieUI.SelectedDiceUIControl = playerDie;
 
             _currentComparison.PlayerValue = dieInfo.Value;
             _currentComparison.PlayerDieIndex = dieInfo.Index;
@@ -118,7 +117,7 @@ namespace DiceTowerNew {
 
         private void OnEnemyCliked(EnemyBase enemy)
         {
-            _selectedEnemyDie = enemy?.EnemyUIControl;
+            EnemyUIControl.SelectedEnemyUIControl = enemy?.EnemyUIControl;
             var goblinData = enemy.Data as GoblinEnemyData;
 
             _currentComparison.EnemyValue = goblinData.CurrentThreshold;
@@ -143,7 +142,13 @@ namespace DiceTowerNew {
                 RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
                 // Move PlayerDie to EnemyDie
-                _selectedPlayerDie?.MoveTo(_selectedEnemyDie.transform.position);
+                if (DieUI.SelectedDiceUIControl is not null && EnemyUIControl.SelectedEnemyUIControl is not null) {
+                    EnemyUIControl.SelectedEnemyUIControl.IsPaired = true;
+                    DieUI.SelectedDiceUIControl.IsPaired = true;
+
+                    EnemyUIControl.SelectedEnemyUIControl.SetActiveDie(false);
+                    DieUI.SelectedDiceUIControl?.MoveTo(EnemyUIControl.SelectedEnemyUIControl.transform.position);
+                }
 
                 _currentComparison = new PairCompare();
             }
@@ -188,6 +193,13 @@ namespace DiceTowerNew {
                      
                     Debug.Log((comparisonResult.IsWin ? "Win: " : "Lose: ") + diff);
 
+                    // Increase enemy size temporarily
+                    RoomUI.ModifyEnemyScale(enemy, true);
+                    
+                    // Set characters outline according if hero won or not
+                    RoomUI.SetHeroOutline(_heroController, !comparisonResult.IsWin);
+                    RoomUI.SetEnemyOutline(enemy, comparisonResult.IsWin);
+
                     // Set and Play the Hero animation according if he won or not
                     _heroController.StateMachineController.SetAndPlayAnimation(
                         comparisonResult.IsWin ? StateMachineAnimationType.Attack : StateMachineAnimationType.GetHit,
@@ -203,9 +215,22 @@ namespace DiceTowerNew {
                         () => isAbleToNextIteration = true);
 
                     yield return new WaitUntil(() => isAbleToNextIteration);
+
+                    // Set enemy size as default
+                    RoomUI.ModifyEnemyScale(enemy, false);
+
+                    // Remove characters outline
+                    RoomUI.SetHeroOutline(_heroController, false);
+                    RoomUI.SetEnemyOutline(enemy, false);
                 }
 
-                _enemiesInRoom ?.ForEach(x => (x.Data.IsAlive ? (Action<bool>)x.InteractionEnabled : x.gameObject.SetActive)?.Invoke(x.Data.IsAlive));
+                // Once the attacks end, restart some enemy values
+                _enemiesInRoom ?.ForEach(x => 
+                {
+                    (x.Data.IsAlive ? (Action<bool>)x.InteractionEnabled : x.gameObject.SetActive)?.Invoke(x.Data.IsAlive);
+                    x.EnemyUIControl.IsPaired = false;
+                    x.EnemyUIControl.SetActiveDie(true);
+                });
 
                 _netSender.ReqPlayerRunData(msg =>
                 {
@@ -238,7 +263,6 @@ namespace DiceTowerNew {
                 else
                 {
                     SetEnemiesInteraction(false);
-
                     RoomUI.DiceUI.Restart();
                 }
             }

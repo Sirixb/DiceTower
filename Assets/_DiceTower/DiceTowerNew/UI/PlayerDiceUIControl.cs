@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -57,13 +58,12 @@ namespace DiceTowerNew
         {
             var totalDiceToSpawn = maxDices- _dices.Count;
 
-            if(totalDiceToSpawn > 0)
+            if (totalDiceToSpawn > 0)
             {
                 for (int i = 0; i < totalDiceToSpawn; i++)
                 {
                     var die = _pool.Spawn<DieUI>(PoolType.PlayerDicePool, Consts.IDs.PlayerDieAssetBundleID, default, _parent);
                     die.Configure(_canvas);
-                    die.transform.localScale = Vector3.one;
 
                     _dices.Add(die);
                 }
@@ -94,11 +94,12 @@ namespace DiceTowerNew
 
             for (int i = 0; i < _dices.Count; i++)
             {
+                _dices[i].IsPaired = false;
                 _dices[i].gameObject.SetActive(false);
             }
         }
 
-        public void ShowDice(List<Die> dice)
+        public async void ShowDice(List<Die> dice)
         {
             for (int i = 0; i < _dices.Count; i++)
             {
@@ -129,7 +130,15 @@ namespace DiceTowerNew
                 };
             }
 
+            // Wait for the next frame until the die component ends to activate and configure each die in layout
+            await Task.Yield();
+            _layoutGroup.enabled = true;
             LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
+
+            // Wait another frame until the layout is rebuilded; once it's finished, set dice starting positions and disable the layout again
+            await Task.Yield();
+            _dices.Where(x => x.gameObject.activeInHierarchy)?.ToList()?.ForEach(x => x.SetStartingPosition());
+            
             _layoutGroup.enabled = false;
         }
 
