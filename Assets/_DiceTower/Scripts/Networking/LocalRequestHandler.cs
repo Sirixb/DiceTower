@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace DiceTower
 {
-    public class LocalRequestHandler : MonoBehaviour, IRequestHandler
+    public class LocalRequestHandler_old : MonoBehaviour, IRequestHandler
     {
         [SerializeField] private LocalServer _localServer;
 

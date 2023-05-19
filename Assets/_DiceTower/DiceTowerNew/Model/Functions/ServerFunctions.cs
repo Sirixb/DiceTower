@@ -8,8 +8,6 @@ namespace DiceTowerNew
 	{
 		private readonly IDBHandler _db;
 
-	   
-
 		public ServerFunctions(IDBHandler db)
 		{
 			_db = db;
@@ -491,14 +489,14 @@ namespace DiceTowerNew
 			return reward;
 		}
 
-		public S2C_ReqUnlockedEquipments SendUnlockedEquipments()
-		{
-			return new S2C_ReqUnlockedEquipments()
-			{
-				Equipment = _db.GetUnlockedEquipment(),
-				Success = ErrorCode.Success
-			};
-		}                                                                                                                                                                                                                                          
+        public S2C_ReqUnlockedEquipments SendUnlockedEquipments()
+        {
+            return new S2C_ReqUnlockedEquipments()
+            {
+                Equipment = _db.GetUnlockedEquipment(),
+                Success = ErrorCode.Success
+            };
+        }
 
 		public S2C_ResponseBase SendTowerInfo()
 		{
@@ -530,13 +528,51 @@ namespace DiceTowerNew
 			return response;
 		}
 		
-		public S2C_ResponseBase SendUpgradeEquipment(C2S_EquipmentValue msg)
-		{
-			// testing
-			_db.WriteUpgradeEquipment(msg.Type, msg.EquipValue);
+        public S2C_ResponseBase SendUpgradeEquipment(C2S_EquipmentValue msg)
+        {
+            var currencies = _db.GetCurrency();
+            var cost = _db.GetEquipUpgradeCost(msg.Type, msg.EquipValue);
 
+            bool canUpgrade = true;
+
+            for (int i = 0; i < cost.Currencies.Count; i++)
+            {
+                var currency = cost.Currencies[i];
+                var type = currency.Item1;
+                var amount = currency.Item2;
+                var currentAmount = currencies[type];
+
+                currentAmount -= amount;
+
+                // TODO: This should be only one call
+                _db.WriteCurrency(CurrencyType.CO, currentAmount);
+            }
+
+            for (int i = 0; i < cost.Resources.Count; i++)
+            {
+                // TODO: decrease player resources.
+            }
+
+            if (canUpgrade)
+            {
+                _db.WriteUpgradeEquipment(msg.Type, msg.EquipValue);
+            }
 
 			return new S2C_ResponseBase() { Success = ErrorCode.Success };
 		}
-	}
+
+        public S2C_ReqEquipmentCost SendEquipmentCost(C2S_EquipmentValue msg)
+        {
+            var response = new S2C_ReqEquipmentCost()
+            {
+                Cost = _db.GetEquipUpgradeCost(msg.Type, msg.EquipValue),
+                EquipmentType = msg.Type, // Maybe not needed to be sent?
+                Value = msg.EquipValue,   // Maybe not needed to be sent?
+            };
+
+            response.Success = ErrorCode.Success;
+
+            return response;
+        }
+    }
 }
