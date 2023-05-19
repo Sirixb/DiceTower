@@ -123,4 +123,13 @@ namespace DiceTowerNew {
             Equipment = new List<Equipment>();
         }
     }
+
+
+    [Serializable]
+    public class S2C_ReqEquipmentCost : S2C_ResponseBase
+    {
+        public EquipmentType EquipmentType { get; set; }
+        public AbstractEnum Value { get; set; }
+        public EquipmentCost Cost { get; set; }
+    }
 }

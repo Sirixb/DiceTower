@@ -15,7 +15,7 @@ namespace DiceTower
         [SerializeField] private UserManager _userManager;
 
         private ServerRequestHandler _requestHandlerTest;
-        [SerializeField] private LocalRequestHandler _localRequestTest;
+        [SerializeField] private LocalRequestHandler_old _localRequestTest;
 
         public IRequestHandler RequestHandler => _localRequestTest;
 

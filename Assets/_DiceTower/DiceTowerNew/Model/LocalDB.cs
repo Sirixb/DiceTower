@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 namespace DiceTowerNew
 {
@@ -19,6 +16,10 @@ namespace DiceTowerNew
         private Dictionary<CurrencyType, int> _currencies;
         private List<Equipment> _unlockedEquipment;
 
+        private EquipmentCost _defaultUpgradeCost;
+
+        private Dictionary<EquipmentType, Dictionary<int, EquipmentCost>> _equipUpgradeCostByValue;
+
         public LocalDB()
         {
             InitEquipmentDatabase();
@@ -30,6 +31,24 @@ namespace DiceTowerNew
             equipment.SetEquipment(EquipmentType.Gloves, GlovesEquipment.Default);
             equipment.SetEquipment(EquipmentType.Belt, BeltEquipment.Default);
             equipment.SetEquipment(EquipmentType.Boots, BootsEquipment.Default);
+
+            _defaultUpgradeCost = new EquipmentCost()
+            {
+                Currencies = { (CurrencyType.CO, 5) },
+                Resources = { /*Maybe nothing?*/ }
+            };
+
+            var helmetsUpgradeCost = new Dictionary<int, EquipmentCost>()
+            {
+                { (int)HelmetEquipment.Default, new EquipmentCost() { Currencies = { (CurrencyType.CO, 5) } } },
+                { (int)HelmetEquipment.PoisonusHelmet, new EquipmentCost() { Currencies = { (CurrencyType.CO, 10) } } },
+            };
+
+            // TODO: add the other equipments
+            _equipUpgradeCostByValue = new Dictionary<EquipmentType, Dictionary<int, EquipmentCost>>()
+            {
+                { EquipmentType.Helmet, helmetsUpgradeCost }
+            };
 
             _currencies = new Dictionary<CurrencyType, int>()
             {
@@ -368,7 +387,21 @@ namespace DiceTowerNew
 
                 equipment.Dices[i] = dieFace;
             }
-            
+        }
+
+        public EquipmentCost GetEquipUpgradeCost(EquipmentType type, AbstractEnum value)
+        {
+            var cost = _defaultUpgradeCost;
+
+            if (_equipUpgradeCostByValue.TryGetValue(type, out var values))
+            {
+                if (values.TryGetValue(value.EnumValue, out var upgradeCost))
+                {
+                    cost = upgradeCost;
+                }
+            }
+
+            return cost;
         }
     }
 }
