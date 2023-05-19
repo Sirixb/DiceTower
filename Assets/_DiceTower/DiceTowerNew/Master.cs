@@ -6,52 +6,54 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class Master : MonoBehaviour
-    {
-        [SerializeField] private List<GameSystemBase> _gameSystems;
-        [SerializeField] private bool _isUsingRemoteRequests;
-        [SerializeField] private ScreenManager _screen;
+	public class Master : MonoBehaviour
+	{
+		[SerializeField] private List<GameSystemBase> _gameSystems;
+		[SerializeField] private bool _isUsingRemoteRequests;
+		[SerializeField] private ScreenManager _screen;
+		[SerializeField] private PersistentTopUIManager _topUIManager;
 
-        private EquipmentDataManager _equipmentDataManager;
-        private GameAssetsManager _assetDatabase;
-        private ClientMsgSender _clientSender;
-        private PoolManager _poolManager;
+		private EquipmentDataManager _equipmentDataManager;
+		private GameAssetsManager _assetDatabase;
+		private ClientMsgSender _clientSender;
+		private PoolManager _poolManager;
 
-        [SerializeField] private ScreenCategory _startScreen;
+		[SerializeField] private ScreenCategory _startScreen;
 
-        private void Awake()
-        {
-            _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler());
+		private void Awake()
+		{
+			_clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler());
 
-            _assetDatabase = new GameAssetsManager();
-            _poolManager = new PoolManager(_assetDatabase);
+			_assetDatabase = new GameAssetsManager();
+			_poolManager = new PoolManager(_assetDatabase);
 
-            _equipmentDataManager = new EquipmentDataManager(null/*Set json from network*/);
+			_equipmentDataManager = new EquipmentDataManager(null/*Set json from network*/);
 
-            InitScreens();
+			InitScreens();
 
-            Application.targetFrameRate = 60;
-            // maybe remove this
-        }
+			Application.targetFrameRate = 60;
+			// maybe remove this
+		}
 
-        private void InitScreens()
-        {
-            for (int i = 0; i < _gameSystems.Count; i++)
-            {
-                (_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _assetDatabase, _poolManager);
-            }
+		private void InitScreens()
+		{
+			for (int i = 0; i < _gameSystems.Count; i++)
+			{
+				(_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _assetDatabase, _poolManager);
+			}
 
-            _screen.Init();
-        }
+			_screen.Init();
+			_topUIManager.Config(_clientSender);
+		}
 
-        private void Start()
-        {
-            _screen.GoTo(_startScreen);
-        }
+		private void Start()
+		{
+			_screen.GoTo(_startScreen);
+		}
 
-        private void Update()
-        {
+		private void Update()
+		{
 
-        }
-    }
+		}
+	}
 }
