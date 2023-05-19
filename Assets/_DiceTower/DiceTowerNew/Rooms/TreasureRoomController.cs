@@ -17,8 +17,6 @@ namespace DiceTowerNew
 			this.camera = camera;
 		}
 
-
-
 		protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data)
 		{
 			Debug.Log("Treasure Room");
@@ -28,7 +26,6 @@ namespace DiceTowerNew
 			RoomUI.RouletteController.onSpinEndEventResult += CheckRoomActivityStatus;
 
 		}
-
 
 		private void CheckRoomActivityStatus(WheelPiece prize)
 		{
@@ -45,8 +42,6 @@ namespace DiceTowerNew
 				reward = new EquipmentReward() { Type = EquipmentType.Sword, Value = SwordEquipment.MasterSword };
 			}
 
-
-
 			OnRoomActivityFinished.Invoke(new TreasureRoomActivityResult()
 			{
 				IsPlayerWin = true,
@@ -62,6 +57,5 @@ namespace DiceTowerNew
 			Debug.Log("Treasure Room Close");
 			RoomUI.RouletteController.onSpinEndEventResult -= CheckRoomActivityStatus;
 		}
-
 	}
 }
