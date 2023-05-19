@@ -519,12 +519,14 @@ namespace DiceTowerNew
 
 		public S2C_ReqCurrency SendReqPlayerCurrency()
 		{
+			var playerRunData = _db.GetPlayerRunData();
 			var response = new S2C_ReqCurrency()
 			{
 				Currency = _db.GetCurrency(),
-				Success = ErrorCode.Success
+				Life = playerRunData.Life,
+				Success = ErrorCode.Success,
 			};
-
+			
 			return response;
 		}
 		
