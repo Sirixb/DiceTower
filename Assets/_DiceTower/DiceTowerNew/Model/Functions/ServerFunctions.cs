@@ -4,536 +4,537 @@ using System.Linq;
 
 namespace DiceTowerNew
 {
-    public class ServerFunctions
-    {
-        private readonly IDBHandler _db;
+	public class ServerFunctions
+	{
+		private readonly IDBHandler _db;
 
-       
+	   
 
-        public ServerFunctions(IDBHandler db)
-        {
-            _db = db;
-        }
+		public ServerFunctions(IDBHandler db)
+		{
+			_db = db;
+		}
 
-        public S2C_ReqDiceRoll SendRollDices(C2S_ReqDiceRoll msg)
-        {
-            var diceResponse = new S2C_ReqDiceRoll();
+		public S2C_ReqDiceRoll SendRollDices(C2S_ReqDiceRoll msg)
+		{
+			var diceResponse = new S2C_ReqDiceRoll();
 
-            var random = new Random();
+			var random = new Random();
 
-            // Randomizes the quipment order
-            var playerData = _db.GetPlayerData();
+			// Randomizes the quipment order
+			var playerData = _db.GetPlayerData();
 
-            var runEquipment = playerData.Equipment.GetAllEquipment().OrderBy(x => random.Next()).ToList();
+			var runEquipment = playerData.Equipment.GetAllEquipment().OrderBy(x => random.Next()).ToList();
 
-            var equipments = _db.GetEquipmentsData();
+			var equipments = _db.GetEquipmentsData();
 
-            for (int i = 0; i < msg.DiceCount; i++)
-            {
-                var item = runEquipment.ElementAt(i);
-                UnityEngine.Debug.Log(item);
+			for (int i = 0; i < msg.DiceCount; i++)
+			{
+				var item = runEquipment.ElementAt(i);
+				UnityEngine.Debug.Log(item);
 
-                var equipmentList = equipments[item.Key][item.Value];
+				var equipmentList = equipments[item.Key][item.Value];
 
-                var die = equipmentList.Dices[random.Next(0, 6)];
+				var die = equipmentList.Dices[random.Next(0, 6)];
 
-                diceResponse.Dice.Add(die);
-            }
+				diceResponse.Dice.Add(die);
+			}
 
-            diceResponse.Set = GetHighestPossibleValidSet(diceResponse.Dice);
-            diceResponse.Success = ErrorCode.Success;
+			diceResponse.Set = GetHighestPossibleValidSet(diceResponse.Dice);
+			diceResponse.Success = ErrorCode.Success;
 
-            return diceResponse;
-        }
+			return diceResponse;
+		}
 
-        private SetType GetHighestPossibleValidSet(List<Die> dices)
-        {
-            // do the calculations for the possible set,
+		private SetType GetHighestPossibleValidSet(List<Die> dices)
+		{
+			// do the calculations for the possible set,
 
-            return SetType.None;
-        }
+			return SetType.None;
+		}
 
-        public S2C_ReqTower SendTower(C2S_ReqTower msg)
-        {
-            // TODO: the real behavior is: if the tower doesn't exist, generate one, if exist get that data from playfab and return it.
-            var response = new S2C_ReqTower();
+		public S2C_ReqTower SendTower(C2S_ReqTower msg)
+		{
+			// TODO: the real behavior is: if the tower doesn't exist, generate one, if exist get that data from playfab and return it.
+			var response = new S2C_ReqTower();
 
-            var random = new Random();
+			var random = new Random();
 
-            var floorsCount = random.Next(3, 7);
+			var floorsCount = random.Next(3, 7);
 
-            var towerInfo = _db.GetCurrentTowerInfo();
+			var towerInfo = _db.GetCurrentTowerInfo();
 
-            if (towerInfo == null)
-            {
-                towerInfo = new TowerInfo();
+			if (towerInfo == null)
+			{
+				towerInfo = new TowerInfo();
 
-                towerInfo.Floors = new TowerFloorInfo[floorsCount];
-                var roomData = new IRoomBaseData[floorsCount][];
+				towerInfo.Floors = new TowerFloorInfo[floorsCount];
+				var roomData = new IRoomBaseData[floorsCount][];
 
-                for (int i = 0; i < towerInfo.Floors.Length; i++)
-                {
-                    // fix, from 1 to 3
-                    var roomsCount = random.Next(0, 3);
+				for (int i = 0; i < towerInfo.Floors.Length; i++)
+				{
+					// fix, from 1 to 3
+					var roomsCount = random.Next(0, 3);
 
-                    // remove the "+1"
-                    var count = roomsCount + 2;
+					// remove the "+1"
+					var count = roomsCount + 2;
 
-                    var roomsTypes = new RoomType[count];
-                    roomData[i] = new IRoomBaseData[count];
+					var roomsTypes = new RoomType[count];
+					roomData[i] = new IRoomBaseData[count];
 
-                    for (int j = 0; j < roomsCount; j++)
-                    {
-                        roomsTypes[j] = (RoomType)random.Next(0, 2); // put this be the number of rooms (4)
-                    }
+					for (int j = 0; j < roomsCount; j++)
+					{
+						roomsTypes[j] = (RoomType)random.Next(0, 2); // put this be the number of rooms (4)
+					}
 
-                    // remove
-                    roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
-                    roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
+					// remove
+					roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
+					roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
 
-                    towerInfo.Floors[i] = new TowerFloorInfo() { RoomTypes = roomsTypes };
-                }
+					towerInfo.Floors[i] = new TowerFloorInfo() { RoomTypes = roomsTypes };
+				}
 
-                _db.WriteRoomsData(roomData);
-            }
+				_db.WriteRoomsData(roomData);
+			}
 
-            // Map Configuration
-            response.TowerInfo = towerInfo;
+			// Map Configuration
+			response.TowerInfo = towerInfo;
 
-            _db.WriteCurrentTowerInfo(towerInfo);
+			_db.WriteCurrentTowerInfo(towerInfo);
 
-            var floorInfo = _db.GetCurrentFloorInfo();
+			var floorInfo = _db.GetCurrentFloorInfo();
 
-            response.FloorInfo = floorInfo;
+			response.FloorInfo = floorInfo;
 
-            response.Success = ErrorCode.Success;
+			response.Success = ErrorCode.Success;
 
-            return response;
-        }
+			return response;
+		}
 
-        public S2C_ReqTowerNextFloor SendTowerNextFloor()
-        {
-            var res = new S2C_ReqTowerNextFloor();
+		public S2C_ReqTowerNextFloor SendTowerNextFloor()
+		{
+			var res = new S2C_ReqTowerNextFloor();
 
-            var floorInfo = _db.GetCurrentFloorInfo();
-            var towerInfo = _db.GetCurrentTowerInfo();
+			var floorInfo = _db.GetCurrentFloorInfo();
+			var towerInfo = _db.GetCurrentTowerInfo();
 
-            if (floorInfo.FloorIndex + 1 < towerInfo.Floors.Length)
-            {
-                floorInfo.FloorIndex++;
-            }
-            else
-            {
-                floorInfo.FloorIndex = 0;
-                res.IsTowerComplete = true;
-            }
+			if (floorInfo.FloorIndex + 1 < towerInfo.Floors.Length)
+			{
+				floorInfo.FloorIndex++;
+			}
+			else
+			{
+				floorInfo.FloorIndex = 0;
+				res.IsTowerComplete = true;
+			}
 
-            _db.WriteFloorInfo(floorInfo.FloorIndex, floorInfo.RoomIndex);
+			_db.WriteFloorInfo(floorInfo.FloorIndex, floorInfo.RoomIndex);
 
-            res.Success = ErrorCode.Success;
+			res.Success = ErrorCode.Success;
 
-            res.FloorIndex = floorInfo.FloorIndex;
+			res.FloorIndex = floorInfo.FloorIndex;
 
-            return res;
-        }
+			return res;
+		}
 
-        public S2C_RunSummary SendEndRun()
-        {
-            var runData = _db.GetPlayerRunData();
+		public S2C_RunSummary SendEndRun()
+		{
+			var runData = _db.GetPlayerRunData();
 
-            var currency = _db.GetCurrency();
+			var currency = _db.GetCurrency();
 
-            var runResult = new RunResult()
-            {
-                IsPlayerWin = runData.IsRunWin,
-                TotalEnemiesBeaten = runData.TotalEnemiesBeaten,
-                Rewards = runData.RewardsObtained.ToArray(),
-                TotalCoins = currency[CurrencyType.CO],
+			var runResult = new RunResult()
+			{
+				IsPlayerWin = runData.IsRunWin,
+				TotalEnemiesBeaten = runData.TotalEnemiesBeaten,
+				Rewards = runData.RewardsObtained.ToArray(),
+				TotalCoins = currency[CurrencyType.CO],
 
-            };
+			};
 
-            var response = new S2C_RunSummary()
-            {
-                Result = runResult,
+			var response = new S2C_RunSummary()
+			{
+				Result = runResult,
 
-                Success = ErrorCode.Success,
-            };
+				Success = ErrorCode.Success,
+			};
 
-            var playerData = _db.GetPlayerData();
-            playerData.Equipment = runData.Equipment;
+			var playerData = _db.GetPlayerData();
+			playerData.Equipment = runData.Equipment;
 
-            _db.WritePlayerData(playerData);
+			_db.WritePlayerData(playerData);
 
-            // restart
-            _db.RestartRunData();
+			// restart
+			_db.RestartRunData();
 
-            return response;
-        }
+			return response;
+		}
 
-        public S2C_ReqGeneratedRoom SendGeneratedRoom(C2S_ReqGeneratedRoom msg)
-        {
-            var response = new S2C_ReqGeneratedRoom();
+		public S2C_ReqGeneratedRoom SendGeneratedRoom(C2S_ReqGeneratedRoom msg)
+		{
+			var response = new S2C_ReqGeneratedRoom();
 
-            var rooms = _db.GetCurrentRooms();
+			var rooms = _db.GetCurrentRooms();
 
-            var rundata = _db.GetPlayerRunData();
+			var rundata = _db.GetPlayerRunData();
 
-            var floorIndex = msg.FloorInfo.FloorIndex;
-            var roomIndex = msg.FloorInfo.RoomIndex;
+			var floorIndex = msg.FloorInfo.FloorIndex;
+			var roomIndex = msg.FloorInfo.RoomIndex;
 
-            var room = rooms[floorIndex][roomIndex];
+			var room = rooms[floorIndex][roomIndex];
 
-            if (room == null)
-            {
-                var towerInfo = _db.GetCurrentTowerInfo();
-                var roomType = towerInfo.Floors[floorIndex].RoomTypes[roomIndex];
+			if (room == null)
+			{
+				var towerInfo = _db.GetCurrentTowerInfo();
+				var roomType = towerInfo.Floors[floorIndex].RoomTypes[roomIndex];
 
-                switch (roomType)
-                {
-                    case RoomType.Combat:
+				switch (roomType)
+				{
+					case RoomType.Combat:
 
-                        var randomRooms = UnityEngine.Random.Range(1, 5);
-                        var enemies = new EnemyRaceType[randomRooms];
+						var randomRooms = UnityEngine.Random.Range(1, 5);
+						var enemies = new EnemyRaceType[randomRooms];
 
-                        for (int i = 0; i < randomRooms; i++)
-                        {
-                            enemies[i] = EnemyRaceType.Goblin;
-                        }
+						for (int i = 0; i < randomRooms; i++)
+						{
+							enemies[i] = EnemyRaceType.Goblin;
+						}
 
-                        var currency = _db.GetCurrency();
-                        rundata.RoomStartingCoins = currency[CurrencyType.CO];
+						var currency = _db.GetCurrency();
+						rundata.RoomStartingCoins = currency[CurrencyType.CO];
 
-                        var coinsAmount = currency[CurrencyType.CO] - enemies.Length;
+						var coinsAmount = currency[CurrencyType.CO] - enemies.Length;
 
-                        _db.WriteCurrency(CurrencyType.CO, coinsAmount);
+						_db.WriteCurrency(CurrencyType.CO, coinsAmount);
 
-                        rundata.TotalCoins = coinsAmount;
+						rundata.TotalCoins = coinsAmount;
 
-                        room = new CombatRoomData()
-                        {
-                            Enemies = enemies
-                            //{
-                            //    EnemyRaceType.Goblin,
-                            //    EnemyRaceType.Goblin,
-                            //}
-                        };
-                        break;
-                    case RoomType.Treasure:
-                        room = new TreasureRoomData()
-                        {
+						room = new CombatRoomData()
+						{
+							Enemies = enemies
+							//{
+							//    EnemyRaceType.Goblin,
+							//    EnemyRaceType.Goblin,
+							//}
+						};
+						break;
+					case RoomType.Treasure:
+						room = new TreasureRoomData()
+						{
 
-                        };
-                        break;
-                    case RoomType.NPC:
-                        room = new NPCRoomData()
-                        {
+						};
+						break;
+					case RoomType.NPC:
+						room = new NPCRoomData()
+						{
 
-                        };
-                        break;
-                    case RoomType.Trap:
-                        room = new TrapRoomData()
-                        {
+						};
+						break;
+					case RoomType.Trap:
+						room = new TrapRoomData()
+						{
 
-                        };
-                        break;
-                    case RoomType.Boss:
-                        room = new BossRoomData()
-                        {
+						};
+						break;
+					case RoomType.Boss:
+						room = new BossRoomData()
+						{
 
-                        };
-                        break;
-                }
+						};
+						break;
+				}
 
-                rooms[floorIndex][roomIndex] = room;
+				rooms[floorIndex][roomIndex] = room;
 
-                _db.WriteRoomsData(rooms);
-            }
+				_db.WriteRoomsData(rooms);
+			}
 
 
-            //TODO: ---- Remove this, life should not be restarted!---------------
-            rundata.Life = 20;
-            //-------------------------
-            rundata.RoomStartingLife = rundata.Life;
+			//TODO: ---- Remove this, life should not be restarted!---------------
+			rundata.Life = 20;
+			//-------------------------
+			rundata.RoomStartingLife = rundata.Life;
 
-            _db.WriteFloorInfo(floorIndex, roomIndex);
-            _db.WritePlayerRunData(rundata);
+			_db.WriteFloorInfo(floorIndex, roomIndex);
+			_db.WritePlayerRunData(rundata);
 
-            response.Room = room;
-            response.Success = ErrorCode.Success;
+			response.Room = room;
+			response.Success = ErrorCode.Success;
 
-            return response;
-        }
+			return response;
+		}
 
-        public S2C_ReqPairsComparison SendComparePair(C2S_ReqPairsComparison msg)
-        {
-            var response = new S2C_ReqPairsComparison(msg.Pairs.Length);
+		public S2C_ReqPairsComparison SendComparePair(C2S_ReqPairsComparison msg)
+		{
+			var response = new S2C_ReqPairsComparison(msg.Pairs.Length);
 
-            var runData = _db.GetPlayerRunData();
+			var runData = _db.GetPlayerRunData();
 
-            for (int i = 0; i < msg.Pairs.Length; i++)
-            {
-                var pair = msg.Pairs[i];
+			for (int i = 0; i < msg.Pairs.Length; i++)
+			{
+				var pair = msg.Pairs[i];
 
-                var compare = GetCompareResult(pair);
+				var compare = GetCompareResult(pair);
 
-                if (compare != null)
-                {
-                    response.Results[i] = compare;
+				if (compare != null)
+				{
+					response.Results[i] = compare;
 
-                    if (compare.IsWin)
-                    {
+					if (compare.IsWin)
+					{
 
-                        // Remove enemy
-                    }
-                    else
-                    {
-                        runData.Life = Math.Clamp(runData.Life - compare.Difference, 0, 30);
-                        // decrease player health with diff
-                    }
-                }
-                else
-                {
-                    return new S2C_ReqPairsComparison(0) { Success = ErrorCode.Fail };
-                }
-            }
+						// Remove enemy
+					}
+					else
+					{
+						runData.Life = Math.Clamp(runData.Life - compare.Difference, 0, 30);
+						// decrease player health with diff
+					}
+				}
+				else
+				{
+					return new S2C_ReqPairsComparison(0) { Success = ErrorCode.Fail };
+				}
+			}
 
-            _db.WritePlayerRunData(runData);
+			_db.WritePlayerRunData(runData);
 
-            response.Success = ErrorCode.Success;
+			response.Success = ErrorCode.Success;
 
-            return response;
-        }
+			return response;
+		}
 
-        private PairCompareResultBase GetCompareResult(PairCompare pair)
-        {
-            switch (pair.CompType)
-            {
-                case ComparisonType.Threshold:
-                    return GetThresholdComp(pair);
-                case ComparisonType.Evenness:
-                    break;
-                default:
-                    break;
-            }
+		private PairCompareResultBase GetCompareResult(PairCompare pair)
+		{
+			switch (pair.CompType)
+			{
+				case ComparisonType.Threshold:
+					return GetThresholdComp(pair);
+				case ComparisonType.Evenness:
+					break;
+				default:
+					break;
+			}
 
-            return null;
-        }
+			return null;
+		}
 
-        private PairCompareResultBase GetThresholdComp(PairCompare pair)
-        {
-            var diff = pair.EnemyValue - pair.PlayerValue;
+		private PairCompareResultBase GetThresholdComp(PairCompare pair)
+		{
+			var diff = pair.EnemyValue - pair.PlayerValue;
 
-            return new PairCompareThreshold()
-            {
-                Difference = Math.Abs(diff),
-                Result = (PairCompareResultType)Math.Sign(diff),
-                EnemyIndex = pair.EnemyIndex,
-            };
-        }
+			return new PairCompareThreshold()
+			{
+				Difference = Math.Abs(diff),
+				Result = (PairCompareResultType)Math.Sign(diff),
+				EnemyIndex = pair.EnemyIndex,
+			};
+		}
 
-        public S2C_ReqRewards SendRewards(C2S_ReqRewards msg)
-        {
-            var response = new S2C_ReqRewards();
+		public S2C_ReqRewards SendRewards(C2S_ReqRewards msg)
+		{
+			var response = new S2C_ReqRewards();
 
-            for (int i = 0; i < msg.RewardsInfo.Length; i++)
-            {
-                // fix this.
-                response.Rewards.Add(msg.RewardsInfo[i]);
-            }
+			for (int i = 0; i < msg.RewardsInfo.Length; i++)
+			{
+				// fix this.
+				response.Rewards.Add(msg.RewardsInfo[i]);
+			}
 
 
-            response.Success = ErrorCode.Success;
+			response.Success = ErrorCode.Success;
 
-            return response;
-        }
+			return response;
+		}
 
-        public S2C_PlayerRunData SendPlayerRunData()
-        {
-            var response = new S2C_PlayerRunData()
-            {
-                RunData = _db.GetPlayerRunData(),
-                Success = ErrorCode.Success
-            };
+		public S2C_PlayerRunData SendPlayerRunData()
+		{
+			var response = new S2C_PlayerRunData()
+			{
+				RunData = _db.GetPlayerRunData(),
+				Success = ErrorCode.Success
+			};
 
-            return response;
-        }
+			return response;
+		}
 
-        public S2C_PlayerData SendPlayerData()
-        {
-            var response = new S2C_PlayerData()
-            {
-                Data = _db.GetPlayerData(),
-                Success = ErrorCode.Success
-            };
+		public S2C_PlayerData SendPlayerData()
+		{
+			var response = new S2C_PlayerData()
+			{
+				Data = _db.GetPlayerData(),
+				Success = ErrorCode.Success
+			};
 
-            return response;
-        }
+			return response;
+		}
 
-        // TODO: this should be called "SendRoom Result, and let the server figure out which room the player is playing"
-        public S2C_ReqRoomResult SendCombatRoomResult()
-        {
-            var response = new S2C_ReqRoomResult();
+		// TODO: this should be called "SendRoom Result, and let the server figure out which room the player is playing"
+		public S2C_ReqRoomResult SendCombatRoomResult()
+		{
+			var response = new S2C_ReqRoomResult();
 
-            var playerRunData = _db.GetPlayerRunData();
+			var playerRunData = _db.GetPlayerRunData();
 
-            var data = _db.GetCurrentRoomData() as CombatRoomData;
-            var currencyData = _db.GetCurrency();
+			var data = _db.GetCurrentRoomData() as CombatRoomData;
+			var currencyData = _db.GetCurrency();
 
-            // TODO: has to take into account if the bet was increased, and which types of enemies change the amount of coins bet
-            var coinsBet = 0;
-            var coinsLost = 0;
+			// TODO: has to take into account if the bet was increased, and which types of enemies change the amount of coins bet
+			var coinsBet = 0;
+			var coinsLost = 0;
 
-            var rewards = default(RewardInfo[]);
+			var rewards = default(RewardInfo[]);
 
-            bool isPlayerAlive = playerRunData.Life > 0;
+			bool isPlayerAlive = playerRunData.Life > 0;
 
-            if (isPlayerAlive)
-            {
-                var randomReward = GetRandomReward();
+			if (isPlayerAlive)
+			{
+				var randomReward = GetRandomReward();
 
-                rewards = new RewardInfo[] { randomReward };
-                coinsBet = data.Enemies.Length;
+				rewards = new RewardInfo[] { randomReward };
+				coinsBet = data.Enemies.Length;
 
-                if (randomReward is CurrencyReward)
-                {
-                    var currency = (randomReward as CurrencyReward);
-                    var amount = coinsBet * 2;
+				if (randomReward is CurrencyReward)
+				{
+					var currency = (randomReward as CurrencyReward);
+					var amount = coinsBet * 2;
 
-                    currency.Amount = amount;
-                    //_db.WriteCurrency(currency.Type, currencyData[currency.Type] + amount);-
-                }
-                else
-                {
-                    if (randomReward is EquipmentReward)
-                    {
-                        var equipment = randomReward as EquipmentReward;
+					currency.Amount = amount;
+					//_db.WriteCurrency(currency.Type, currencyData[currency.Type] + amount);-
+				}
+				else
+				{
+					if (randomReward is EquipmentReward)
+					{
+						var equipment = randomReward as EquipmentReward;
 
-                        UnityEngine.Debug.Log("Unlocks equipment!");
-                        _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
-                    }
+						UnityEngine.Debug.Log("Unlocks equipment!");
+						_db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
+					}
 
-                    _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO] + coinsBet);
+					_db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO] + coinsBet);
 
-                    playerRunData.RewardsObtained.Add(randomReward);
-                }
+					playerRunData.RewardsObtained.Add(randomReward);
+				}
 
-                playerRunData.TotalEnemiesBeaten += data.Enemies.Length;
+				playerRunData.TotalEnemiesBeaten += data.Enemies.Length;
 
-                _db.WritePlayerRunData(playerRunData);
-            }
-            else
-            {
-                coinsLost = data.Enemies.Length;
-            }
+				_db.WritePlayerRunData(playerRunData);
+			}
+			else
+			{
+				coinsLost = data.Enemies.Length;
+			}
 
 
-            response.ResultInfo = new CombatRoomResult()
-            {
-                IsPlayerWin = isPlayerAlive,
-                TotalCoins = currencyData[CurrencyType.CO],
-                EnemiesBeaten = data.Enemies.Length,
-                CoinsObtained = coinsBet,
-                LostCoins = playerRunData.RoomStartingCoins - currencyData[CurrencyType.CO],
-                TotalLife = playerRunData.Life,
-                RoomStartingLife = playerRunData.RoomStartingLife,
-                RoomStartingCoins = playerRunData.RoomStartingCoins,
-                Rewards = rewards
-            };
+			response.ResultInfo = new CombatRoomResult()
+			{
+				IsPlayerWin = isPlayerAlive,
+				TotalCoins = currencyData[CurrencyType.CO],
+				EnemiesBeaten = data.Enemies.Length,
+				CoinsObtained = coinsBet,
+				LostCoins = playerRunData.RoomStartingCoins - currencyData[CurrencyType.CO],
+				TotalLife = playerRunData.Life,
+				RoomStartingLife = playerRunData.RoomStartingLife,
+				RoomStartingCoins = playerRunData.RoomStartingCoins,
+				Rewards = rewards
+			};
 
-            response.Success = ErrorCode.Success;
+			response.Success = ErrorCode.Success;
 
-            _db.WritePlayerRunData(playerRunData);
+			_db.WritePlayerRunData(playerRunData);
 
-            return response;
-        }
+			return response;
+		}
 
-        public S2C_ResponseBase SendAddCurrency(C2S_ReqAddCurrency msg)
-        {
-            var currencies = _db.GetCurrency();
+		public S2C_ResponseBase SendAddCurrency(C2S_ReqAddCurrency msg)
+		{
+			var currencies = _db.GetCurrency();
 
-            _db.WriteCurrency(msg.Type, currencies[msg.Type] + msg.Amount);
+			_db.WriteCurrency(msg.Type, currencies[msg.Type] + msg.Amount);
 
-            return new S2C_ResponseBase() { Success = ErrorCode.Success };
-        }
+			return new S2C_ResponseBase() { Success = ErrorCode.Success };
+		}
 
-        private RewardInfo GetRandomReward()
-        {
-            var random = new Random();
+		private RewardInfo GetRandomReward()
+		{
+			var random = new Random();
 
 
-            var types = Enum.GetValues(typeof(RewardType));
+			var types = Enum.GetValues(typeof(RewardType));
 
 
-            var rewardType = (RewardType)types.GetValue(random.Next(1, types.Length));
-            var reward = default(RewardInfo);
+			var rewardType = (RewardType)types.GetValue(random.Next(1, types.Length));
+			var reward = default(RewardInfo);
 
-            if (rewardType == RewardType.Equipment)
-            {
-                var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
+			if (rewardType == RewardType.Equipment)
+			{
+				var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
 
-                reward = new EquipmentReward()
-                {
-                    Type = (EquipmentType)random.Next(0, equipmentLength),
-                    Value = 1,
-                };
-            }
-            else if (rewardType == RewardType.Currency)
-            {
-                var length = Enum.GetValues(typeof(CurrencyType)).Length;
+				reward = new EquipmentReward()
+				{
+					Type = (EquipmentType)random.Next(0, equipmentLength),
+					Value = 1,
+				};
+			}
+			else if (rewardType == RewardType.Currency)
+			{
+				var length = Enum.GetValues(typeof(CurrencyType)).Length;
 
-                // for now let it be, coins
-                var type = CurrencyType.CO; //(CurrencyType)random.Next(1, length);
+				// for now let it be, coins
+				var type = CurrencyType.CO; //(CurrencyType)random.Next(1, length);
 
-                reward = new CurrencyReward() { Type = type };
+				reward = new CurrencyReward() { Type = type };
 
-            }
+			}
 
-            return reward;
-        }
+			return reward;
+		}
 
-        public S2C_ReqUnlockedEquipments SendUnlockedEquipments()
-        {
-            return new S2C_ReqUnlockedEquipments()
-            {
-                Equipment = _db.GetUnlockedEquipment(),
-                Success = ErrorCode.Success
-            };
-        }                                                                                                                                                                                                                                          
+		public S2C_ReqUnlockedEquipments SendUnlockedEquipments()
+		{
+			return new S2C_ReqUnlockedEquipments()
+			{
+				Equipment = _db.GetUnlockedEquipment(),
+				Success = ErrorCode.Success
+			};
+		}                                                                                                                                                                                                                                          
 
-        public S2C_ResponseBase SendTowerInfo()
-        {
-            return null;
-        }
+		public S2C_ResponseBase SendTowerInfo()
+		{
+			return null;
+		}
 
-        // TODO: the player run data needs to be notified of this change.
-        public S2C_ResponseBase SendReplaceEquipment(C2S_EquipmentValue msg)
-        {
-            var playerData = _db.GetPlayerData();
+		// TODO: the player run data needs to be notified of this change.
+		public S2C_ResponseBase SendReplaceEquipment(C2S_EquipmentValue msg)
+		{
+			var playerData = _db.GetPlayerData();
 
-            playerData.Equipment.SetEquipment(msg.Type, msg.EquipValue);
+			playerData.Equipment.SetEquipment(msg.Type, msg.EquipValue);
 
-            _db.WritePlayerData(playerData);
+			_db.WritePlayerData(playerData);
 
-            return new S2C_ResponseBase() { Success = ErrorCode.Success };
-        }
+			return new S2C_ResponseBase() { Success = ErrorCode.Success };
+		}
 
-        public S2C_ReqCurrency SendReqPlayerCurrency()
-        {
-            var response = new S2C_ReqCurrency()
-            {
-                Currency = _db.GetCurrency()
-            };
+		public S2C_ReqCurrency SendReqPlayerCurrency()
+		{
+			var response = new S2C_ReqCurrency()
+			{
+				Currency = _db.GetCurrency(),
+				Success = ErrorCode.Success
+			};
 
-            return response;
-        }
+			return response;
+		}
+		
+		public S2C_ResponseBase SendUpgradeEquipment(C2S_EquipmentValue msg)
+		{
+			// testing
+			_db.WriteUpgradeEquipment(msg.Type, msg.EquipValue);
 
-        public S2C_ResponseBase SendUpgradeEquipment(C2S_EquipmentValue msg)
-        {
-            // testing
-            _db.WriteUpgradeEquipment(msg.Type, msg.EquipValue);
 
-
-            return new S2C_ResponseBase() { Success = ErrorCode.Success };
-        }
-    }
+			return new S2C_ResponseBase() { Success = ErrorCode.Success };
+		}
+	}
 }
