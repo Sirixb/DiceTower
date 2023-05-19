@@ -427,18 +427,18 @@ namespace DiceTowerNew
 			}
 
 
-			response.ResultInfo = new CombatRoomResult()
-			{
-				IsPlayerWin = isPlayerAlive,
-				TotalCoins = currencyData[CurrencyType.CO],
-				EnemiesBeaten = data.Enemies.Length,
-				CoinsObtained = coinsBet,
-				LostCoins = playerRunData.RoomStartingCoins - currencyData[CurrencyType.CO],
-				TotalLife = playerRunData.Life,
-				RoomStartingLife = playerRunData.RoomStartingLife,
-				RoomStartingCoins = playerRunData.RoomStartingCoins,
-				Rewards = rewards
-			};
+            response.ResultInfo = new CombatRoomResult()
+            {
+                IsPlayerWin = isPlayerAlive,
+                TotalCoins = currencyData[CurrencyType.CO],
+                EnemiesBeaten = data.Enemies.Length,
+                CoinsObtained = coinsBet,
+                LostCoins = currencyData[CurrencyType.CO] - playerRunData.RoomStartingCoins,
+                TotalLife = playerRunData.Life,
+                RoomStartingLife = playerRunData.RoomStartingLife,
+                RoomStartingCoins = playerRunData.RoomStartingCoins,
+                Rewards = rewards
+            };
 
 			response.Success = ErrorCode.Success;
 

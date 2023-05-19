@@ -8,11 +8,9 @@ namespace DiceTowerNew
 {
     public class GoblinEnemy : EnemyBase
     {
-        [SerializeField] private EnemyUIControl _uiControl;
-
         protected override void Init(EnemyBaseData data, Action<EnemyBase> OnPairing)
         {
-            _uiControl.OnPairingAction = () => OnPairing(this);
+            EnemyUIControl.OnPairingAction = () => OnPairing(this);
 
             SetThresholdValue();
             UpdateUI();
@@ -31,11 +29,11 @@ namespace DiceTowerNew
         {
             var dat = Data as GoblinEnemyData;
 
-            _uiControl.SetThresholdAmount(dat.CurrentThreshold);
+            EnemyUIControl.SetThresholdAmount(dat.CurrentThreshold);
         }
         public override void InteractionEnabled(bool enabled)
         {
-            _uiControl.EnabledButton(enabled);
+            EnemyUIControl.EnabledButton(enabled);
         }
 
         public override void OnGameStarted()

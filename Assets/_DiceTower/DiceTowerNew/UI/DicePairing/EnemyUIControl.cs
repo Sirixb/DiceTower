@@ -16,14 +16,11 @@ namespace DiceTowerNew
         [SerializeField] private UIButton _button;
 
         public Action OnPairingAction;
+        public bool IsSelected => _button?.interactable ?? false;
 
         private void Start() 
         {
-            _button.onClickEvent.AddListener(OnPairing);
-        }
-        public void OnPairing()
-        {
-            OnPairingAction?.Invoke();
+            _button.onClickEvent.AddListener(() => OnPairingAction?.Invoke());
         }
 
         public void SetThresholdAmount(int value)

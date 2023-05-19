@@ -20,7 +20,7 @@ namespace DiceTowerNew
         protected Action<ActivityResult> OnRoomActivityFinished { get; private set; }
 
         private PoolManager _poolManager;
-        private Canvas _canvasRoom;
+        protected Canvas CanvasRoom { get; private set; }
         private UI _roomUI;
 
         protected PoolManager PoolManager => _poolManager;
@@ -35,7 +35,7 @@ namespace DiceTowerNew
             {
                 if (_roomUI == null)
                 {
-                    _roomUI = _poolManager.Spawn<UI>(PoolType.RoomUIPool, Consts.IDs.GetUIObjectID<UI>(), _canvasRoom.transform.position, _canvasRoom.transform);
+                    _roomUI = _poolManager.Spawn<UI>(PoolType.RoomUIPool, Consts.IDs.GetUIObjectID<UI>(), CanvasRoom.transform.position, CanvasRoom.transform);
                 }
 
                 return _roomUI;
@@ -48,7 +48,7 @@ namespace DiceTowerNew
         {
             OnRoomActivityFinished = onRoomActivityFinish;
 
-            _canvasRoom = canvasRoom;
+            CanvasRoom = canvasRoom;
             _poolManager = poolManager;
 
             RoomUI.OnInitialize();

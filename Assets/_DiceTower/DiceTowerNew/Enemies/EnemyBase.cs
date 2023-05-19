@@ -26,7 +26,7 @@ namespace DiceTowerNew
         public EnemyBaseData Data => _data;
 
 
-        [SerializeField] private EnemyUIControl _enemyUIControl;
+        [field: SerializeField] public EnemyUIControl EnemyUIControl { get; protected set; }
 
         public EnemyRaceType Type { get; protected set; }
         [field: SerializeField] public WorldStateMachineController StateMachineController { get; private set; }
@@ -37,7 +37,7 @@ namespace DiceTowerNew
         void IEnemyBase.Init(EnemyBaseData data, Action<EnemyBase> OnPairing, Camera camera)
         {
             _data = (EnemyBaseData)data.Clone();
-            _enemyUIControl.SetEventCamera(camera);
+            EnemyUIControl.SetEventCamera(camera);
             Init(_data, OnPairing);
         }
 
