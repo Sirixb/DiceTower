@@ -46,6 +46,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d3413b639058e043ac84f00e29d42b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  _skeletonRendererCustomMaterials: {fileID: 6288653262069758050}
+  <IncreaseScale>k__BackingField: 2
   <EnemyUIControl>k__BackingField: {fileID: 324748515905965718}
   <StateMachineController>k__BackingField: {fileID: 1316668434704104978}
 --- !u!1001 &7474574511486941025
@@ -120,7 +122,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 9102189895829250739, guid: 505413437f81e4f4aabb392c4ca9b9fd, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: 505413437f81e4f4aabb392c4ca9b9fd, type: 3}
 --- !u!4 &1085651153596987512 stripped
 Transform:
@@ -138,6 +141,18 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 413841428f58e7448a35fbd4ff34ab4e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &6288653262069758050 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3530484799197859587, guid: 505413437f81e4f4aabb392c4ca9b9fd,
+    type: 3}
+  m_PrefabInstance: {fileID: 7474574511486941025}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26947ae098a8447408d80c0c86e35b48, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &8180156406327415335
@@ -269,6 +284,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: fab17835b8664ef449fc0a220fe1b4b1, type: 3}
+--- !u!114 &577107238755436829 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8757120903916755770, guid: fab17835b8664ef449fc0a220fe1b4b1,
+    type: 3}
+  m_PrefabInstance: {fileID: 8180156406327415335}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3290245697543624115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 58ada66bc16d42029748b4f1816dd657, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &2337701505950119126 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 5905608666736060145, guid: fab17835b8664ef449fc0a220fe1b4b1,
@@ -323,6 +350,7 @@ MonoBehaviour:
   _canvas: {fileID: 4336618902293732399}
   _thresholdText: {fileID: 6170269837338120724}
   _button: {fileID: 2337701505950119126}
+  _uISelectableColorAnimator: {fileID: 577107238755436829}
 --- !u!114 &3660571018201274027
 MonoBehaviour:
   m_ObjectHideFlags: 0

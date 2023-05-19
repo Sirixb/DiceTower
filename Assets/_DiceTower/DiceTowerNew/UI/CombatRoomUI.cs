@@ -46,7 +46,33 @@ namespace DiceTowerNew {
                 enemyParent.DestroyChildrenImmediate();
                 enemy.transform.SetParent(enemyParent, true);
                 enemy.transform.localPosition = Vector3.zero;
+
+                enemy.SetStartingScale();
             }
+        }
+
+        /// <summary>Modify the outline status of the character received</summary>
+        /// <param name="characterController">The character who outline will be modified</param>
+        /// <param name="showOutline">Is is true active the outline</param>
+        public void SetHeroOutline(UICharacterController characterController, bool showOutline) 
+        {
+            characterController.SetOutline(showOutline);
+        }
+
+        /// <summary>Modify the outline status of the enemy received</summary>
+        /// <param name="enemyBase">The enemy who outline will be modified</param>
+        /// <param name="showOutline">Is is true active the outline</param>
+        public void SetEnemyOutline(EnemyBase enemyBase, bool showOutline) 
+        {
+            enemyBase.SetOutline(showOutline);
+        }
+
+        /// <summary>Modify the enemy scale of the enemy received</summary>
+        /// <param name="enemyBase">The enemy who scale will be modified</param>
+        /// <param name="isIncreasing">Is is true increase the scale by a percetange, if not, set as default</param>
+        public void ModifyEnemyScale(EnemyBase enemyBase, bool isIncreasing) 
+        {
+            enemyBase.ModifyScale(isIncreasing);
         }
     }
 }
