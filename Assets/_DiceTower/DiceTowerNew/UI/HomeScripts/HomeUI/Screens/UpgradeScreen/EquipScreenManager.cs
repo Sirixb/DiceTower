@@ -7,27 +7,20 @@ namespace DiceTowerNew
 {
     public class EquipScreenManager : HomeScreenControllerBase
     {
-        [SerializeField] private SpriteContainer _icons;
-
         private ClientMsgSender _netSender;
-        private GameAssetsManager _assetManager;
-
-        [SerializeField] private Image _testIcon;
 
         [SerializeField] private EquipmentScreenUI _equipmentScreenUI;
+        [SerializeField] private PersistentTopUIManager _topUIManager;
 
 
         public override void OnInit(ClientMsgSender sender, GameAssetsManager assetManager)
         {
             _netSender = sender;
-            _assetManager = assetManager;
-            _equipmentScreenUI.Init(assetManager);
+            _equipmentScreenUI.Init(sender, assetManager);
         }
 
         public override void OnScreenEnter()
         {
-            //_testIcon.sprite = _assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, "Test");
-
             _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
         }
 
@@ -42,7 +35,7 @@ namespace DiceTowerNew
             {
                 Debug.Log("upgrade : " + type);
                 _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
-
+                _topUIManager.GetCurrency();
                 // Event showing
             });
         }

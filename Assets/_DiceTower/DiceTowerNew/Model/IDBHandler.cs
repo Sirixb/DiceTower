@@ -13,7 +13,7 @@ namespace DiceTowerNew
         IRoomBaseData[][] GetCurrentRooms();
         TowerInfo GetCurrentTowerInfo();
         Dictionary<EquipmentType, List<Equipment>> GetEquipmentsData();
-        EquipmentCost GetEquipUpgradeCost(EquipmentType type, AbstractEnum value);
+        EquipmentUpgradeCost GetEquipUpgradeCost(EquipmentType type, AbstractEnum value);
 
         void WritePlayerData(PlayerData data);
         void WriteCurrentTowerInfo(TowerInfo data);

@@ -368,7 +368,7 @@ namespace DiceTowerNew
     public enum HelmetEquipment
     {
         Default,
-        PoisonusHelmet
+        PoisonousHelmet
     }
 
     public enum ArmorEquipment
@@ -458,15 +458,17 @@ namespace DiceTowerNew
         }
     }
 
+
     [SerializeField]
-    public class EquipmentCost
+    public class EquipmentUpgradeCost
     {
         public List<(CurrencyType, int)> Currencies { get; set; }
+        public int MaxUpgrades { get; set; } = 5;
 
         // TODO: set the proper resource base class
         public List<int> Resources { get; set; }
 
-        public EquipmentCost()
+        public EquipmentUpgradeCost()
         {
             Resources = new List<int>();
             Currencies = new List<(CurrencyType, int)>();
