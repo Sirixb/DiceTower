@@ -130,6 +130,6 @@ namespace DiceTowerNew {
     {
         public EquipmentType EquipmentType { get; set; }
         public AbstractEnum Value { get; set; }
-        public EquipmentCost Cost { get; set; }
+        public EquipmentUpgradeCost Cost { get; set; }
     }
 }

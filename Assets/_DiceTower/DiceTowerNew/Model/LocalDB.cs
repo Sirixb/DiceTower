@@ -16,9 +16,9 @@ namespace DiceTowerNew
         private Dictionary<CurrencyType, int> _currencies;
         private List<Equipment> _unlockedEquipment;
 
-        private EquipmentCost _defaultUpgradeCost;
+        private EquipmentUpgradeCost _defaultUpgradeCost;
 
-        private Dictionary<EquipmentType, Dictionary<int, EquipmentCost>> _equipUpgradeCostByValue;
+        private Dictionary<EquipmentType, Dictionary<int, EquipmentUpgradeCost>> _equipUpgradeCostByValue;
 
         public LocalDB()
         {
@@ -32,20 +32,20 @@ namespace DiceTowerNew
             equipment.SetEquipment(EquipmentType.Belt, BeltEquipment.Default);
             equipment.SetEquipment(EquipmentType.Boots, BootsEquipment.Default);
 
-            _defaultUpgradeCost = new EquipmentCost()
+            _defaultUpgradeCost = new EquipmentUpgradeCost()
             {
                 Currencies = { (CurrencyType.CO, 5) },
                 Resources = { /*Maybe nothing?*/ }
             };
 
-            var helmetsUpgradeCost = new Dictionary<int, EquipmentCost>()
+            var helmetsUpgradeCost = new Dictionary<int, EquipmentUpgradeCost>()
             {
-                { (int)HelmetEquipment.Default, new EquipmentCost() { Currencies = { (CurrencyType.CO, 5) } } },
-                { (int)HelmetEquipment.PoisonusHelmet, new EquipmentCost() { Currencies = { (CurrencyType.CO, 10) } } },
+                { (int)HelmetEquipment.Default, new EquipmentUpgradeCost() { Currencies = { (CurrencyType.CO, 5) } } },
+                { (int)HelmetEquipment.PoisonusHelmet, new EquipmentUpgradeCost() { Currencies = { (CurrencyType.CO, 10) } } },
             };
 
             // TODO: add the other equipments
-            _equipUpgradeCostByValue = new Dictionary<EquipmentType, Dictionary<int, EquipmentCost>>()
+            _equipUpgradeCostByValue = new Dictionary<EquipmentType, Dictionary<int, EquipmentUpgradeCost>>()
             {
                 { EquipmentType.Helmet, helmetsUpgradeCost }
             };
@@ -389,7 +389,7 @@ namespace DiceTowerNew
             }
         }
 
-        public EquipmentCost GetEquipUpgradeCost(EquipmentType type, AbstractEnum value)
+        public EquipmentUpgradeCost GetEquipUpgradeCost(EquipmentType type, AbstractEnum value)
         {
             var cost = _defaultUpgradeCost;
 
