@@ -30,7 +30,7 @@ namespace DiceTowerNew
                 Debug.LogError("Unknown reward type!");
             }
 
-            _resultUI.SetLabel("You won a " + info.Label);
+            _resultUI.SetLabel(amount > 1 ? "You won " + '"'+info.Label+'"' : "You won a " + '"'+info.Label+'"');
             _resultUI.SetAmount(amount);
             _resultUI.SetIcon(info.Icon);
 
