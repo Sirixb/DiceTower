@@ -26,7 +26,7 @@ namespace DiceTowerNew
             var equipment = new PlayerEquipment();
 
             equipment.SetEquipment(EquipmentType.Sword, SwordEquipment.Default);
-            equipment.SetEquipment(EquipmentType.Helmet, HelmetEquipment.PoisonusHelmet);
+            equipment.SetEquipment(EquipmentType.Helmet, HelmetEquipment.PoisonousHelmet);
             equipment.SetEquipment(EquipmentType.Armor, ArmorEquipment.Default);
             equipment.SetEquipment(EquipmentType.Gloves, GlovesEquipment.Default);
             equipment.SetEquipment(EquipmentType.Belt, BeltEquipment.Default);
@@ -41,7 +41,7 @@ namespace DiceTowerNew
             var helmetsUpgradeCost = new Dictionary<int, EquipmentUpgradeCost>()
             {
                 { (int)HelmetEquipment.Default, new EquipmentUpgradeCost() { Currencies = { (CurrencyType.CO, 5) } } },
-                { (int)HelmetEquipment.PoisonusHelmet, new EquipmentUpgradeCost() { Currencies = { (CurrencyType.CO, 10) } } },
+                { (int)HelmetEquipment.PoisonousHelmet, new EquipmentUpgradeCost() { Currencies = { (CurrencyType.CO, 10) } } },
             };
 
             // TODO: add the other equipments
@@ -127,7 +127,7 @@ namespace DiceTowerNew
                 new Equipment()
                 {
                    EquipmentType = EquipmentType.Helmet,
-                   EquipValue = HelmetEquipment.PoisonusHelmet,
+                   EquipValue = HelmetEquipment.PoisonousHelmet,
                    Effect = Effect.None,
                    Dices =
                    {

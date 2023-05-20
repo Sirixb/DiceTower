@@ -368,7 +368,7 @@ namespace DiceTowerNew
     public enum HelmetEquipment
     {
         Default,
-        PoisonusHelmet
+        PoisonousHelmet
     }
 
     public enum ArmorEquipment

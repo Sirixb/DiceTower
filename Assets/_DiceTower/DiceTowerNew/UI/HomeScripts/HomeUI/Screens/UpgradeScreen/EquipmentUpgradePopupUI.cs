@@ -29,7 +29,6 @@ namespace DiceTowerNew
 
         private void Awake()
         {
-            gameObject.SetActive(false);
             _onUpgrade.onClickEvent.AddListener(_OnUpgradeClick);
             _closeButton.onClickEvent.AddListener(_OnClose);
 
