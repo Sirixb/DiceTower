@@ -766,9 +766,9 @@ MonoBehaviour:
   m_ScrollSensitivity: 1
   m_Viewport: {fileID: 0}
   m_HorizontalScrollbar: {fileID: 0}
-  m_VerticalScrollbar: {fileID: 0}
+  m_VerticalScrollbar: {fileID: 8941812324246242674}
   m_HorizontalScrollbarVisibility: 0
-  m_VerticalScrollbarVisibility: 0
+  m_VerticalScrollbarVisibility: 1
   m_HorizontalScrollbarSpacing: 0
   m_VerticalScrollbarSpacing: 0
   m_OnValueChanged:
@@ -5507,7 +5507,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -16.704926, y: 17.884995}
+  m_AnchoredPosition: {x: -16.704926, y: 17.88501}
   m_SizeDelta: {x: 182.85013, y: 86.44999}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1339378343609852037
@@ -11009,12 +11009,12 @@ PrefabInstance:
     - target: {fileID: 7787580942797188047, guid: 97f5b97539b68b74a9ff86ce6b0ba30c,
         type: 3}
       propertyPath: m_Size
-      value: 1
+      value: 0.9245825
       objectReference: {fileID: 0}
     - target: {fileID: 7787580942797188047, guid: 97f5b97539b68b74a9ff86ce6b0ba30c,
         type: 3}
       propertyPath: m_Value
-      value: 0
+      value: 0.33151394
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 97f5b97539b68b74a9ff86ce6b0ba30c, type: 3}
@@ -11024,6 +11024,18 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 1154251318990171837}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &8941812324246242674 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7787580942797188047, guid: 97f5b97539b68b74a9ff86ce6b0ba30c,
+    type: 3}
+  m_PrefabInstance: {fileID: 1154251318990171837}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2a4db7a114972834c8e4117be1d82ba3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &1154251319190452437
 PrefabInstance:
   m_ObjectHideFlags: 0
