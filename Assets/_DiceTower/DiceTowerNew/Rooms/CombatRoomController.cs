@@ -40,7 +40,7 @@ namespace DiceTowerNew {
             RoomUI.SetHeroPosition(_heroController);
             InstanceEnemies(roomData);
 
-            UpdateStats(runData.Life, runData.TotalCoins, runData.RoomStartingLife);
+            UpdateStats(runData.Life, "Coin purse", runData.RoomStartingCoins, runData.RoomStartingLife);
 
             // Dice UI
             RoomUI.DiceUI.Init(roomData.Enemies.Length, PoolManager, CanvasRoom, OnPlayerDieClick);
@@ -51,27 +51,19 @@ namespace DiceTowerNew {
             RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
 
             RoomUI.BetUIControl.Show(
-                RoomUI, 
-                $"Your bet is {_enemiesInRoom.Count} gold coins, do you want to double your bet?", $"Coin purse {runData.TotalCoins}<sprite={Consts.IDs.CoinAssetBundleID}>" , 
+                RoomUI,
+                runData.TotalCoins,
+                runData.Bet,
+                $"Your bet is {runData.Bet.InitialBet} gold coins, do you want to double your bet?", 
+                $"Coin purse <sprite={Consts.IDs.CoinAssetBundleID}>{runData.RoomStartingCoins}" , 
                 ("Yes", "No"),
-                false, 
-                Consts.WaitToShowBetDoubleScreen);
+                delay: Consts.WaitToShowBetDoubleScreen);
         }
-
 
         private void OnBetAccept(bool accepted)
         {
             Debug.Log("Accept: " + accepted);
-
-            if (accepted)
-            {
-                for (int i = 0; i < _enemiesInRoom.Count; i++)
-                {
-                    _enemiesInRoom[i].OnBetIncreased();
-                }
-            }
-
-            RoomUI.DiceUI.InteractableRollDiceButton(true);
+            _netSender.ReqDoubleBet(accepted, S2C_ReqDoubleBet);
         }
 
         private void InstanceEnemies(CombatRoomData roomData)
@@ -92,9 +84,9 @@ namespace DiceTowerNew {
             RoomUI.SetEnemiesPosition(_enemiesInRoom);
         }
 
-        private void UpdateStats(int playerLife, int totalCoins, int? initialLife = null)
+        private void UpdateStats(int playerLife, string coinText, int totalCoins, int? initialLife = null)
         {
-            RoomUI.StatsUI.SetCoinsValue(totalCoins);
+            RoomUI.StatsUI.SetCoinsValue(coinText, totalCoins);
             RoomUI.StatsUI.SetLifeValue(playerLife, initialLife);
         }
 
@@ -164,6 +156,28 @@ namespace DiceTowerNew {
                 _currentComparison = new PairCompare();
 
                 _pairing.Clear();
+            }
+        }
+
+        private void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg) 
+        {
+            if (msg.Success == ErrorCode.Success) 
+            {
+                if (msg.Bet.IsBetDoubled) 
+                {
+                    for (int i = 0; i < _enemiesInRoom.Count; i++) 
+                    {
+                        _enemiesInRoom[i].OnBetIncreased();
+                    }
+                }
+
+                // Update UI stats according the bet doubled or not
+                _netSender.ReqPlayerRunData(msg => 
+                {
+                    UpdateStats(msg.RunData.Life, "Current bet", msg.RunData.Bet.GetBet);
+                });
+
+                RoomUI.DiceUI.InteractableRollDiceButton(true);
             }
         }
 
@@ -245,7 +259,7 @@ namespace DiceTowerNew {
                     _netSender.ReqPlayerRunData(msg => 
                     {
                         playerTurnHealth -= !comparisonResult.IsWin ? comparisonResult.Difference : 0;
-                        UpdateStats(playerTurnHealth, msg.RunData.TotalCoins);
+                        UpdateStats(playerTurnHealth, "Current bet", msg.RunData.Bet.GetBet);
                     });
 
                     yield return new WaitUntil(() => isAbleToNextIteration);

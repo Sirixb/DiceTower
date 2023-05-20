@@ -70,6 +70,7 @@ namespace DiceTowerNew
         public int EnemiesBeaten { get; set; }
         public int RoomStartingLife { get; set; }
         public int RoomStartingCoins { get; set; }
+        public Bet Bet { get; set; }
 
         public CombatRoomResult()
         {
@@ -132,6 +133,15 @@ namespace DiceTowerNew
     {
         Threshold,
         Evenness,
+    }
+
+    [Serializable]
+    public class Bet 
+    {
+        public int InitialBet { get; set; }
+        public bool IsBetDoubled { get; set; }
+
+        public int GetBet => IsBetDoubled ? InitialBet * 2 : InitialBet;
     }
 
     [Serializable]
@@ -317,6 +327,7 @@ namespace DiceTowerNew
         public int RoomStartingCoins { get; set; }
         public int RoundStartLife { get; set; }
         public int Life { get; set; }
+        public Bet Bet { get; set; }
         public PlayerEquipment Equipment { get; set; }
         public List<RewardInfo> RewardsObtained { get; set; }
         public List<PlayerResources> Resources { get; set; }

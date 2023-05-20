@@ -11,9 +11,9 @@ namespace DiceTowerNew {
         [SerializeField] private Image _progressBarImage;
         private int? _initialLife;
 
-        public void SetCoinsValue(int value)
+        public void SetCoinsValue(string text, int value)
         {
-            _coinsText.text = value.ToString();
+            _coinsText.text = $"{text} <sprite={Consts.IDs.CoinAssetBundleID}>{value}";
         }
 
         public void SetLifeValue(int value, int? initialLife = null)

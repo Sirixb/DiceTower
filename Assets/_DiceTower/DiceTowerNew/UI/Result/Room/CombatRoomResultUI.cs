@@ -35,9 +35,9 @@ namespace DiceTowerNew {
             _healthCountText.text = $"{current}/{max}";
         }
 
-        public void SetCoinPurse(int value)
+        public void SetBetCoins(int value)
         {
-            _coinPurseText.text = $"Coin Purse <sprite={Consts.IDs.CoinAssetBundleID}>{value}";
+            _coinPurseText.text = $"Current bet <sprite={Consts.IDs.CoinAssetBundleID}>{value}";
         }
         
         public void SetCoinPurseTotal(int value)
