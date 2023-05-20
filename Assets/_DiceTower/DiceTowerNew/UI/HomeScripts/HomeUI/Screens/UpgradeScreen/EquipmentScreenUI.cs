@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Analytics;
 
 namespace DiceTowerNew
 {
@@ -19,15 +20,16 @@ namespace DiceTowerNew
         private List<Equipment> _equipment;
 
         private GameAssetsManager _assetManager;
+        private ClientMsgSender _sender;
 
         private List<UpgradeItemUI> _upgradeitemsUIInstanced;
 
-
-        public void Init(GameAssetsManager assetManager)
+        public void Init(ClientMsgSender sender, GameAssetsManager assetManager)
         {
+            _sender = sender;
             _assetManager = assetManager;
 
-            if(_upgradeitemsUIInstanced == null)
+            if (_upgradeitemsUIInstanced == null)
             {
                 _upgradeitemsUIInstanced = new List<UpgradeItemUI>();
             }
@@ -40,7 +42,7 @@ namespace DiceTowerNew
             _equipment = equipments;
             _popup.OnReqUpgrade = onUnlockCallback;
 
-            for (int i = 0; i < 6/*equipments.Count*/; i++)
+            for (int i = 0; i < equipments.Count; i++)
             {
                 var upgradeUiItem = Instantiate(_upgradeitemUIprefab, _equipmentParent);// _upgradeitemsUIInstanced[i];
 
@@ -52,11 +54,13 @@ namespace DiceTowerNew
 
                 upgradeUiItem.OnClick = () =>
                 {
-                    // show popup with this equipment info
                     var equipment = _equipment[index];
 
-                    Debug.Log("Show popup");
-                    _popup.Show(icon, equipment);
+                    _sender.ReqEquipmentUpgradeCost(equipment.EquipmentType, equipment.EquipValue, (msg) =>
+                    {
+                        Debug.Log("Show popup");
+                        _popup.Show(icon, equipment,msg.Cost, msg.PlayerCoins);
+                    });
                 };
 
                 _upgradeitemsUIInstanced.Add(upgradeUiItem);

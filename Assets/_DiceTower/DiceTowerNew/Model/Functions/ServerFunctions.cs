@@ -619,6 +619,7 @@ namespace DiceTowerNew
                 Cost = _db.GetEquipUpgradeCost(msg.Type, msg.EquipValue),
                 EquipmentType = msg.Type, // Maybe not needed to be sent?
                 Value = msg.EquipValue,   // Maybe not needed to be sent?
+				PlayerCoins = _db.GetCurrency()[CurrencyType.CO] // Maybe not needed to be sent?
             };
 
             response.Success = ErrorCode.Success;
