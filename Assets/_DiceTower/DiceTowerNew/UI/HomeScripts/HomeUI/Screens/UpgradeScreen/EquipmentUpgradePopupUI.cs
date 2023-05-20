@@ -25,13 +25,18 @@ namespace DiceTowerNew
         private Equipment _currentEquipment;
         public Action<EquipmentType, AbstractEnum> OnReqUpgrade;
 
+        private ColorBlock _color;
+
         private void Awake()
         {
             gameObject.SetActive(false);
             _onUpgrade.onClickEvent.AddListener(_OnUpgradeClick);
             _closeButton.onClickEvent.AddListener(_OnClose);
+
+            _color = _onUpgrade.colors;
         }
-        public void Show(Sprite icon, Equipment equipment)
+
+        public void Show(Sprite icon, Equipment equipment, EquipmentUpgradeCost cost, int playerCoins)
         {
             gameObject.SetActive(true);
             _icon.sprite = icon;
@@ -45,10 +50,23 @@ namespace DiceTowerNew
                 _dicesText[i].text = equipment.Dices[i].DieValue.ToString();
             }
 
-
             _currentEquipment = equipment;
 
-            _priceAmountText.text = "Upgrade with\n '0'";
+            var costAmount = cost.Currencies[0].Item2;
+
+            var canBuy = playerCoins >= costAmount;
+            var enoughtToBattle_test = playerCoins - costAmount >= 4; // this is to prevent the coins reaching below zero when in battle.
+
+            _onUpgrade.interactable = canBuy && enoughtToBattle_test;
+
+            if (canBuy && enoughtToBattle_test)
+            {
+                _priceAmountText.text = $"Upgrade \n ({cost.Currencies[0].Item2})";
+            }
+            else
+            {
+                _priceAmountText.text = $"Need {costAmount - (playerCoins - 4)} coins more!";
+            }
         }
 
         public void _OnUpgradeClick()
