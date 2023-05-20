@@ -267,8 +267,9 @@ namespace DiceTowerNew
 			var response = new S2C_ReqPairsComparison(msg.Pairs.Length);
 
 			var runData = _db.GetPlayerRunData();
+			runData.RoundStartLife = runData.Life;
 
-			for (int i = 0; i < msg.Pairs.Length; i++)
+            for (int i = 0; i < msg.Pairs.Length; i++)
 			{
 				var pair = msg.Pairs[i];
 

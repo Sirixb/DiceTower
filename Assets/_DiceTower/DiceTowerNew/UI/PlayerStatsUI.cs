@@ -18,6 +18,10 @@ namespace DiceTowerNew {
 
         public void SetLifeValue(int value, int? initialLife = null)
         {
+            // If the value is negative, make a clamp to zero
+            if (value < 0)
+                value = 0;
+
             if (initialLife.HasValue)
                 _initialLife = value;
 

@@ -315,6 +315,7 @@ namespace DiceTowerNew
         public bool BossBeaten { get; set; }
         public int RoomStartingLife { get; set; }
         public int RoomStartingCoins { get; set; }
+        public int RoundStartLife { get; set; }
         public int Life { get; set; }
         public PlayerEquipment Equipment { get; set; }
         public List<RewardInfo> RewardsObtained { get; set; }

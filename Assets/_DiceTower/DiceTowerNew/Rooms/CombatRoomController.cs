@@ -17,6 +17,7 @@ namespace DiceTowerNew {
 
         private PairCompare _currentComparison;
         private UICharacterController _heroController;
+        private int _playerHealth;
 
         // If another room needs any of these please abstract.
         public CombatRoomController(ClientMsgSender clientSender, Camera camera)
@@ -187,6 +188,14 @@ namespace DiceTowerNew {
                 // Wait until the player could see the pairing dice
                 yield return new WaitForSeconds(1f);
 
+                var playerTurnHealth = 0;
+
+                // Get the sound start life to less battle values since it
+                _netSender.ReqPlayerRunData(msg => 
+                {
+                    playerTurnHealth = msg.RunData.RoundStartLife;
+                });
+
                 for (int i = 0; i < res.Results.Length; i++) {
                     var isAbleToNextIteration = false;
                     var comparisonResult = res.Results[i];
@@ -196,14 +205,16 @@ namespace DiceTowerNew {
 
                     enemy.EnemyUIControl.PlayerDieUI?.SetActiveDie(false);
 
+                    // If the Hero won the match, kill the enemy and show its damage feedback
                     if (comparisonResult.IsWin) 
                     { 
                         enemy.Data.IsAlive = false;
-                        RoomUI.SetEnemyDamageFeedback(enemy, $"-{comparisonResult.Difference + 1}");
+                        RoomUI.SetEnemyDamageFeedback(enemy, $"-{comparisonResult.Difference }");
                     } 
+
+                    // If not, show the hero damage feedback
                     else 
                     {
-                        // Plus one because the power is not considered yet
                         RoomUI.SetPlayerDamageFeedback(_heroController, $"-{comparisonResult.Difference }");
                     }
 
@@ -230,6 +241,13 @@ namespace DiceTowerNew {
                             : new[] { StateMachineAnimationType.Idle },
                         () => isAbleToNextIteration = true);
 
+                    // Update UI stats according the power difference and the current life
+                    _netSender.ReqPlayerRunData(msg => 
+                    {
+                        playerTurnHealth -= !comparisonResult.IsWin ? comparisonResult.Difference : 0;
+                        UpdateStats(playerTurnHealth, msg.RunData.TotalCoins);
+                    });
+
                     yield return new WaitUntil(() => isAbleToNextIteration);
 
                     // Set enemy size as default
@@ -250,8 +268,6 @@ namespace DiceTowerNew {
 
                 _netSender.ReqPlayerRunData(msg =>
                 {
-                    UpdateStats(msg.RunData.Life, msg.RunData.TotalCoins);
-
                     CheckRoomActivityStatus(msg.RunData);
                 });
             }
