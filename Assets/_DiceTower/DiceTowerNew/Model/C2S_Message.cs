@@ -19,6 +19,12 @@ namespace DiceTowerNew
     }
 
     [Serializable]
+    public class C2S_ReqDoubleBet : C2S_MessageBase
+    {
+        public bool IsBetDoubled { get; set; }
+    }
+    
+    [Serializable]
     public class C2S_ReqPairsComparison : C2S_MessageBase
     {
         public PairCompare[] Pairs { get; set; }

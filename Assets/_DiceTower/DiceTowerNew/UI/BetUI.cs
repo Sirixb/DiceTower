@@ -24,7 +24,15 @@ namespace DiceTowerNew
             acceptButton.interactable = rejectButton.interactable = true;
         }
 
-        public void IsOnlyAccepting(bool onlyAccepting) => rejectButton.gameObject.SetActive(!onlyAccepting);
+        public void SetActiveAcceptButton(bool isShowing) 
+        {
+            acceptButton.gameObject.SetActive(isShowing);
+        }
+
+        public void SetActiveRejectButton(bool isShowing) 
+        {
+            rejectButton.gameObject.SetActive(isShowing);
+        }
 
         public void SetTitleText(string _title)
         {

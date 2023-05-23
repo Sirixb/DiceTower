@@ -16,10 +16,10 @@ namespace DiceTowerNew
             base.ShowResult(info, onContinue);
 
             _resultUI.SetWin(info.IsPlayerWin);
-            _resultUI.SetCoinPurse(info.IsPlayerWin ? info.TotalCoins - info.CoinsObtained : info.TotalCoins + info.LostCoins);
+            _resultUI.SetBetCoins(info.Bet.GetBet);
+            _resultUI.SetCoinResult(info.IsPlayerWin ? info.CoinsObtained : info.LostCoins);
             _resultUI.SetCoinPurseTotal(info.TotalCoins);
             _resultUI.SetHealthValue(info.TotalLife, info.RoomStartingLife);
-            _resultUI.SetCoinResult(info.IsPlayerWin ? info.CoinsObtained : info.LostCoins);
 
             // test
             if (info.Rewards != null)

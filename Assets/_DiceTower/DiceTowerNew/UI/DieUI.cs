@@ -29,6 +29,7 @@ namespace DiceTowerNew {
         private const float clickDeltaTime = 0.2f;
 
         public bool IsPaired { get; set; }
+        public EnemyUIControl EnemyUIDie { get; set; }
         public static DieUI SelectedDiceUIControl { get; set; }
 
         private void Start() 
@@ -46,6 +47,11 @@ namespace DiceTowerNew {
         public void SetStartingPosition() 
         { 
             _startPosition = _rectTransform.position;
+        }
+
+        public void SetActiveDie(bool isShowing)
+        {
+            _button.gameObject.SetActive(isShowing);
         }
 
         public void SetNumber(int value)

@@ -199,9 +199,18 @@ namespace DiceTowerNew
 						}
 
 						var currency = _db.GetCurrency();
+
+						// Register the starting coins quantity that the player has when enter to the room
 						rundata.RoomStartingCoins = currency[CurrencyType.CO];
 
-						var coinsAmount = currency[CurrencyType.CO] - enemies.Length;
+						// Register the initial bet when the room is generated
+						rundata.Bet = new()
+						{
+							InitialBet = enemies.Length
+                        };
+
+						// Save the difference of the current coins and the initial bet
+                        var coinsAmount = currency[CurrencyType.CO] - rundata.Bet.InitialBet;
 
 						_db.WriteCurrency(CurrencyType.CO, coinsAmount);
 
@@ -262,13 +271,51 @@ namespace DiceTowerNew
 			return response;
 		}
 
-		public S2C_ReqPairsComparison SendComparePair(C2S_ReqPairsComparison msg)
+		public S2C_ReqDoubleBet SendDoublingBetResult(C2S_ReqDoubleBet msg) 
+		{
+            var runData = _db.GetPlayerRunData();
+
+			// Check if the runData or its Bet field have values before use them
+			if (runData is not null and { Bet: not null }) 
+			{ 
+				// Register to the RunPlayerData if the bet was doubled or not
+				runData.Bet.IsBetDoubled = msg.IsBetDoubled;
+                _db.WritePlayerRunData(runData);
+
+                if (runData.Bet.IsBetDoubled) 
+				{ 
+					var currency = _db.GetCurrency();
+
+					// Less the same initial quantity instead the doubled coin value
+                    var coinsAmount = currency[CurrencyType.CO] - runData.Bet.InitialBet;
+                    runData.TotalCoins = coinsAmount;
+
+                    _db.WriteCurrency(CurrencyType.CO, coinsAmount);
+                }
+
+                return new S2C_ReqDoubleBet() 
+				{
+                    Bet = runData.Bet,
+					Success = ErrorCode.Success
+                };
+			}
+
+			// If not, return the response only (TODO: return error?)
+			else return new S2C_ReqDoubleBet() 
+			{
+                ErrorMessage = "The initial bet was not set before. It's not possible double the bet",
+				Success = ErrorCode.Fail
+            };
+        }
+
+        public S2C_ReqPairsComparison SendComparePair(C2S_ReqPairsComparison msg)
 		{
 			var response = new S2C_ReqPairsComparison(msg.Pairs.Length);
 
 			var runData = _db.GetPlayerRunData();
+			runData.RoundStartLife = runData.Life;
 
-			for (int i = 0; i < msg.Pairs.Length; i++)
+            for (int i = 0; i < msg.Pairs.Length; i++)
 			{
 				var pair = msg.Pairs[i];
 
@@ -325,7 +372,7 @@ namespace DiceTowerNew
 			{
 				Difference = Math.Abs(diff),
 				Result = (PairCompareResultType)Math.Sign(diff),
-				EnemyIndex = pair.EnemyIndex,
+				PairCompare = pair,
 			};
 		}
 
@@ -377,51 +424,54 @@ namespace DiceTowerNew
 			var data = _db.GetCurrentRoomData() as CombatRoomData;
 			var currencyData = _db.GetCurrency();
 
-			// TODO: has to take into account if the bet was increased, and which types of enemies change the amount of coins bet
-			var coinsBet = 0;
-			var coinsLost = 0;
-
+			var earnedCoins = 0;
 			var rewards = default(RewardInfo[]);
 
 			bool isPlayerAlive = playerRunData.Life > 0;
 
+			// If the player still alive, recover the bet coins and get the same quantity (if the bet was not doubled) or
+			// a random reward according (if the bet was doubled)
 			if (isPlayerAlive)
 			{
-				var randomReward = GetRandomReward();
+				// If the bet is doubled, get a reward between equipment or the same bet quantity
+				if (playerRunData.Bet.IsBetDoubled) {
+					var randomReward = GetRandomReward();
+					rewards = new RewardInfo[] { randomReward };
 
-				rewards = new RewardInfo[] { randomReward };
-				coinsBet = data.Enemies.Length;
+					// Recover the bet coins
+					earnedCoins = playerRunData.Bet.GetBet;
 
-				if (randomReward is CurrencyReward)
-				{
-					var currency = (randomReward as CurrencyReward);
-					var amount = coinsBet * 2;
-
-					currency.Amount = amount;
-					//_db.WriteCurrency(currency.Type, currencyData[currency.Type] + amount);-
-				}
-				else
-				{
-					if (randomReward is EquipmentReward)
+					// If the random reward is currency, get the same quantity bet
+					if (randomReward is CurrencyReward) 
 					{
-						var equipment = randomReward as EquipmentReward;
+						earnedCoins += playerRunData.Bet.GetBet;
+					} 
+					else 
+					{
+						if (randomReward is EquipmentReward) 
+						{
+							var equipment = randomReward as EquipmentReward;
 
-						UnityEngine.Debug.Log("Unlocks equipment!");
-						_db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
+							UnityEngine.Debug.Log("Unlocks equipment!");
+							_db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
+						}
+
+						playerRunData.RewardsObtained.Add(randomReward);
 					}
+				} 
+				else 
+				{ 
+					// Recover the bet coins and get the same quantity too
+					earnedCoins = playerRunData.Bet.GetBet * 2;
+                }
 
-					_db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO] + coinsBet);
+                playerRunData.TotalEnemiesBeaten += data.Enemies.Length;
 
-					playerRunData.RewardsObtained.Add(randomReward);
-				}
+				// Get back the bet coins and add the earned ones
+				currencyData[CurrencyType.CO] += earnedCoins;
 
-				playerRunData.TotalEnemiesBeaten += data.Enemies.Length;
-
-				_db.WritePlayerRunData(playerRunData);
-			}
-			else
-			{
-				coinsLost = data.Enemies.Length;
+				// Save every currency modification
+                _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO]);
 			}
 
 
@@ -430,11 +480,12 @@ namespace DiceTowerNew
                 IsPlayerWin = isPlayerAlive,
                 TotalCoins = currencyData[CurrencyType.CO],
                 EnemiesBeaten = data.Enemies.Length,
-                CoinsObtained = coinsBet,
-                LostCoins = currencyData[CurrencyType.CO] - playerRunData.RoomStartingCoins,
+                CoinsObtained = earnedCoins - playerRunData.Bet.GetBet, // Get the real coins obtened without consider the bet
+                LostCoins = -playerRunData.Bet.GetBet, // The quantity of lost coins is the bet in negative
                 TotalLife = playerRunData.Life,
                 RoomStartingLife = playerRunData.RoomStartingLife,
                 RoomStartingCoins = playerRunData.RoomStartingCoins,
+				Bet = playerRunData.Bet,
                 Rewards = rewards
             };
 

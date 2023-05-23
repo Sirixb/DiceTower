@@ -1,10 +1,13 @@
 ﻿using DG.Tweening;
+using Doozy.Runtime.Reactor.Animators;
 using Spine.Unity;
 using Spine.Unity.Examples;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -26,9 +29,13 @@ namespace DiceTowerNew
     {
         [SerializeField, Range(0, 1)] private float _increaseScalePercentageNormalized = 0.2f;
         [SerializeField] private SkeletonRendererCustomMaterials _skeletonRendererCustomMaterials;
+        [SerializeField] private UIAnimator _uiAnimator;
+        [SerializeField] private Transform _turnFeedback;
+        [SerializeField] private TMP_Text _damageText;
 
         private Vector3 _enemyDefaultScale;
         private EnemyBaseData _data;
+        private Coroutine _waitForFeedbackEnds;
         public EnemyBaseData Data => _data;
 
         public EnemyRaceType Type { get; protected set; }
@@ -49,10 +56,35 @@ namespace DiceTowerNew
         public abstract void InteractionEnabled(bool enabled);
 
         /// <summary>Define if the enemy will active the custom material component that active the outline</summary>
-        /// <param name="showOutline">Is is true active the outline</param>
-        public void SetOutline(bool showOutline) 
+        /// <param name="isSetOutline">Is is true active the outline</param>
+        public void SetOutline(bool isSetOutline) 
         {
-            _skeletonRendererCustomMaterials.enabled = showOutline;
+            // Comented until the enemy asssets could show outline
+            //_skeletonRendererCustomMaterials.enabled = damageText;
+            _turnFeedback.gameObject.SetActive(isSetOutline);
+        }
+
+        /// <summary>Define the damage that the enemy received. The animation will be Ping-Pong to reset its values</summary>
+        /// <param name="damageText">Text of the damage</param>
+        public void ShowDamageFeedback(string damageText) 
+        {
+            _damageText.gameObject.SetActive(true);
+
+            if (!string.IsNullOrEmpty(damageText)) 
+            {
+                _damageText.text = damageText;
+                _uiAnimator.Play();
+
+                if (_waitForFeedbackEnds is null)
+                    _waitForFeedbackEnds = StartCoroutine(WaitForEndAnimation());
+            }
+
+            IEnumerator WaitForEndAnimation() {
+                yield return new WaitForSeconds(2);
+                _uiAnimator.Stop();
+                _damageText.gameObject.SetActive(false);
+                _waitForFeedbackEnds = null;
+            }
         }
         
         /// <summary>Register the enemy scale once was instantiated and set its parent and position</summary>

@@ -70,6 +70,7 @@ namespace DiceTowerNew
         public int EnemiesBeaten { get; set; }
         public int RoomStartingLife { get; set; }
         public int RoomStartingCoins { get; set; }
+        public Bet Bet { get; set; }
 
         public CombatRoomResult()
         {
@@ -135,6 +136,15 @@ namespace DiceTowerNew
     }
 
     [Serializable]
+    public class Bet 
+    {
+        public int InitialBet { get; set; }
+        public bool IsBetDoubled { get; set; }
+
+        public int GetBet => IsBetDoubled ? InitialBet * 2 : InitialBet;
+    }
+
+    [Serializable]
     public class PairCompare
     {
         // Maybe will be more safe to use the die index instead of the actual value
@@ -166,7 +176,7 @@ namespace DiceTowerNew
     {
         /// <summary>This value is always positive.</summary>
         public int Difference { get; set; }
-        public int EnemyIndex { get; set; }
+        public PairCompare PairCompare { get; set; }
         [JsonIgnore] public abstract bool IsWin { get; }
     }
 
@@ -315,7 +325,9 @@ namespace DiceTowerNew
         public bool BossBeaten { get; set; }
         public int RoomStartingLife { get; set; }
         public int RoomStartingCoins { get; set; }
+        public int RoundStartLife { get; set; }
         public int Life { get; set; }
+        public Bet Bet { get; set; }
         public PlayerEquipment Equipment { get; set; }
         public List<RewardInfo> RewardsObtained { get; set; }
         public List<PlayerResources> Resources { get; set; }

@@ -16,8 +16,9 @@ namespace DiceTowerNew {
 
         public Action OnPairingAction;
 
-        public static EnemyUIControl SelectedEnemyUIControl { get; set; }
         public bool IsPaired { get; set; }
+        public DieUI PlayerDieUI { get; set; }
+        public static EnemyUIControl SelectedEnemyUIControl { get; set; }
 
         private void Start() 
         {

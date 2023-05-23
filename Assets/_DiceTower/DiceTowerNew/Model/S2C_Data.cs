@@ -63,6 +63,12 @@ namespace DiceTowerNew {
 	{
 		public IRoomBaseData Room { get; set; }
 	}
+	
+	[Serializable]
+	public class S2C_ReqDoubleBet : S2C_ResponseBase
+	{
+		public Bet Bet { get; set; }
+	}
 
 	[Serializable]
 	public class S2C_ReqTowerNextFloor : S2C_ResponseBase

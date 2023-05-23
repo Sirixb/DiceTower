@@ -25,6 +25,11 @@ namespace DiceTowerNew
             SafeInvoke(ServerFunctions.SendReqPlayerCurrency, onResult);
         }
 
+        public void ReqDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendDoublingBetResult, onResult, msg);
+        }
+        
         public void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult)
         {
             SafeInvoke(ServerFunctions.SendComparePair, onResult, msg);
