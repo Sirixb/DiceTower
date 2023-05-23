@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -24,15 +25,16 @@ namespace DiceTowerNew
     public class PlayerDiceUIControl : MonoBehaviour
     {
         [SerializeField] private RectTransform _parent;
-        public Action OnRollDice;
-
-        private Action<DiePairInfo> _onDieClicked;
-
+        [SerializeField] private LayoutGroup _layoutGroup;
         [SerializeField] private UIButton _rollDiceButton;
 
+        public Action OnRollDice;
+
+        private int _maxDices;
+        private Canvas _canvas;
         private PoolManager _pool;
         private List<DieUI> _dices;
-        private int _maxDices;
+        private Action<DieUI, DiePairInfo> _onDieClicked;
 
         private void Awake()
         {
@@ -41,10 +43,11 @@ namespace DiceTowerNew
             _dices = new List<DieUI>();
         }
 
-        public void Init(int maxDices, PoolManager pool, Action<DiePairInfo> onDieClicked)
+        public void Init(int maxDices, PoolManager pool, Canvas canvas, Action<DieUI, DiePairInfo> onDieClicked)
         {
             _maxDices = maxDices;
             _pool = pool;
+            _canvas = canvas;
 
             _onDieClicked = onDieClicked;
 
@@ -55,12 +58,12 @@ namespace DiceTowerNew
         {
             var totalDiceToSpawn = maxDices- _dices.Count;
 
-            if(totalDiceToSpawn > 0)
+            if (totalDiceToSpawn > 0)
             {
                 for (int i = 0; i < totalDiceToSpawn; i++)
                 {
                     var die = _pool.Spawn<DieUI>(PoolType.PlayerDicePool, Consts.IDs.PlayerDieAssetBundleID, default, _parent);
-                    die.transform.localScale = Vector3.one;
+                    die.Configure(_canvas);
 
                     _dices.Add(die);
                 }
@@ -73,6 +76,7 @@ namespace DiceTowerNew
         {
             _rollDiceButton.gameObject.SetActive(false);
             _rollDiceButton.interactable = false;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
 
             OnRollDice?.Invoke();
         }
@@ -90,11 +94,12 @@ namespace DiceTowerNew
 
             for (int i = 0; i < _dices.Count; i++)
             {
+                _dices[i].IsPaired = false;
                 _dices[i].gameObject.SetActive(false);
             }
         }
 
-        public void ShowDice(List<Die> dice)
+        public async void ShowDice(List<Die> dice)
         {
             for (int i = 0; i < _dices.Count; i++)
             {
@@ -121,21 +126,25 @@ namespace DiceTowerNew
 
                 die.OnDieCliked = () =>
                 {
-                    OnDieCliked(index, value);
+                    _onDieClicked?.Invoke(die, new(index, value));
                 };
             }
+
+            // Wait for the next frame until the die component ends to activate and configure each die in layout
+            await Task.Yield();
+            _layoutGroup.enabled = true;
+            LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
+
+            // Wait another frame until the layout is rebuilded; once it's finished, set dice starting positions and disable the layout again
+            await Task.Yield();
+            _dices.Where(x => x.gameObject.activeInHierarchy)?.ToList()?.ForEach(x => x.SetStartingPosition());
+            
+            _layoutGroup.enabled = false;
         }
 
         public void DieInteraction(int index, bool enabled)
         {
             _dices[index].EnabledButton(enabled);
         }
-
-        private void OnDieCliked(int index, int value)
-        {
-            _onDieClicked?.Invoke(new DiePairInfo(index, value));
-        }
-
-        
     }
 }

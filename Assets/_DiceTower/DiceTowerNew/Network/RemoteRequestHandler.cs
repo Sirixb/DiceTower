@@ -72,5 +72,14 @@ namespace DiceTowerNew {
         {
             throw new NotImplementedException();
         }
+
+        public void ReqEquipmentUpgradeCost(C2S_EquipmentValue msg, Action<S2C_ReqEquipmentCost> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult) {
+            throw new NotImplementedException();
+        }
     }
 }

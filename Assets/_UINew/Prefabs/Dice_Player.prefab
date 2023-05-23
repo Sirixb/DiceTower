@@ -214,6 +214,8 @@ GameObject:
   - component: {fileID: 3887707732918917874}
   - component: {fileID: 892644143616790880}
   - component: {fileID: 2993063989780470878}
+  - component: {fileID: 7108454456801231749}
+  - component: {fileID: 5059017651677210298}
   m_Layer: 5
   m_Name: Dice_Player
   m_TagString: Untagged
@@ -258,6 +260,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _text: {fileID: 5524853571498932291}
   _button: {fileID: 5345992873088930650}
+  _diceDragTime: 0.15
+  _diceDragReturnTime: 0.5
 --- !u!114 &4411340073492049952
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -382,39 +386,8 @@ MonoBehaviour:
         m_PersistentCalls:
           m_Calls: []
   Behaviours:
-    Behaviours:
-    - EventName: PointerDown
-      Runners: []
-      Event:
-        m_PersistentCalls:
-          m_Calls:
-          - m_Target: {fileID: 0}
-            m_TargetAssemblyTypeName: DiceTowerNew.DieUI, Assembly-CSharp
-            m_MethodName: _OnDieClicked
-            m_Mode: 1
-            m_Arguments:
-              m_ObjectArgument: {fileID: 0}
-              m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-              m_IntArgument: 0
-              m_FloatArgument: 0
-              m_StringArgument: 
-              m_BoolArgument: 0
-            m_CallState: 2
-      BehaviourName: 2
-      Receiver:
-        ConnectionMode: 1
-        SignalProviderId:
-          Type: 0
-          Category: Pointer
-          Name: Down
-        ProviderReference: {fileID: 0}
-        StreamId:
-          Category: None
-          Name: None
-          Custom: 1
-      Cooldown: 0
-      Selectable: {fileID: 5345992873088930650}
-    SignalSource: {fileID: 0}
+    Behaviours: []
+    SignalSource: {fileID: 6086424810739944168}
     Selectable: {fileID: 5345992873088930650}
   Id:
     Category: None
@@ -513,12 +486,12 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {x: 0, y: -0.000030518, z: 0}
-      ToValue: {x: 0, y: -0.000030518, z: 0}
+      FromValue: {x: 0, y: 0, z: 0}
+      ToValue: {x: 0, y: 0, z: 0}
       CurrentValue: {x: 0, y: -0.000030518, z: 0}
       Enabled: 1
       AnimationType: 5
-      StartPosition: {x: 0, y: -0.000030518, z: 0}
+      StartPosition: {x: 0, y: 0, z: 0}
       FromReferenceValue: 1
       ToReferenceValue: 0
       FromCustomValue: {x: 0, y: 0, z: 0}
@@ -708,7 +681,7 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: 0.4
+      FromValue: 1
       ToValue: 1
       CurrentValue: 1
       Enabled: 1
@@ -783,12 +756,12 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {x: 0, y: -0.000030518, z: 0}
-      ToValue: {x: 0, y: 1.9999695, z: 0}
+      FromValue: {x: 0, y: 0, z: 0}
+      ToValue: {x: 0, y: 2, z: 0}
       CurrentValue: {x: 0, y: -0.000030518, z: 0}
       Enabled: 0
       AnimationType: 6
-      StartPosition: {x: 0, y: -0.000030518, z: 0}
+      StartPosition: {x: 0, y: 0, z: 0}
       FromReferenceValue: 0
       ToReferenceValue: 0
       FromCustomValue: {x: 0, y: 0, z: 0}
@@ -914,7 +887,7 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {x: 0.9, y: 0.9, z: 1}
+      FromValue: {x: 1, y: 1, z: 1}
       ToValue: {x: 1.2, y: 1.2, z: 1}
       CurrentValue: {x: 1.2, y: 1.2, z: 1}
       Enabled: 1
@@ -1053,12 +1026,12 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {x: 0, y: -0.000030518, z: 0}
-      ToValue: {x: 0, y: 7.9999695, z: 0}
+      FromValue: {x: 0, y: 0, z: 0}
+      ToValue: {x: 0, y: 8, z: 0}
       CurrentValue: {x: 0, y: -0.000030518, z: 0}
       Enabled: 0
       AnimationType: 6
-      StartPosition: {x: 0, y: -0.000030518, z: 0}
+      StartPosition: {x: 0, y: 0, z: 0}
       FromReferenceValue: 1
       ToReferenceValue: 0
       FromCustomValue: {x: 0, y: 0, z: 0}
@@ -1323,12 +1296,12 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {x: 0, y: -0.000030518, z: 0}
-      ToValue: {x: 0, y: 1.9999695, z: 0}
+      FromValue: {x: 0, y: 0, z: 0}
+      ToValue: {x: 0, y: 2, z: 0}
       CurrentValue: {x: 0, y: -0.000030518, z: 0}
       Enabled: 0
       AnimationType: 4
-      StartPosition: {x: 0, y: -0.000030518, z: 0}
+      StartPosition: {x: 0, y: 0, z: 0}
       FromReferenceValue: 0
       ToReferenceValue: 0
       FromCustomValue: {x: 0, y: 0, z: 0}
@@ -1454,7 +1427,7 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {x: 1.2, y: 1.2, z: 1}
+      FromValue: {x: 1, y: 1, z: 1}
       ToValue: {x: 1.1, y: 1.1, z: 1}
       CurrentValue: {x: 1.1, y: 1.1, z: 1}
       Enabled: 1
@@ -1593,12 +1566,12 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {x: 0, y: -0.000030518, z: 0}
-      ToValue: {x: 0, y: -0.000030518, z: 0}
-      CurrentValue: {x: 0, y: -0.000030518, z: 0}
+      FromValue: {x: 0, y: 0, z: 0}
+      ToValue: {x: 0, y: 0, z: 0}
+      CurrentValue: {x: 0, y: 0, z: 0}
       Enabled: 1
       AnimationType: 5
-      StartPosition: {x: 0, y: -0.000030518, z: 0}
+      StartPosition: {x: 0, y: 0, z: 0}
       FromReferenceValue: 1
       ToReferenceValue: 0
       FromCustomValue: {x: 0, y: 0, z: 0}
@@ -1724,7 +1697,7 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {x: 1.1, y: 1.1, z: 1}
+      FromValue: {x: 1, y: 1, z: 1}
       ToValue: {x: 1, y: 1, z: 1}
       CurrentValue: {x: 1, y: 1, z: 1}
       Enabled: 1
@@ -1788,17 +1761,17 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: 1
-      ToValue: 0.4
-      CurrentValue: 0.4
+      FromValue: 0.4
+      ToValue: 1
+      CurrentValue: 1
       Enabled: 1
       StartAlpha: 1
       FromReferenceValue: 1
-      ToReferenceValue: 2
+      ToReferenceValue: 0
       FromCustomValue: 0
       ToCustomValue: 0.4
       FromOffset: 0
-      ToOffset: 0.4
+      ToOffset: 0
 --- !u!114 &892644143616790880
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1896,7 +1869,7 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {r: 0.8018868, g: 0.8018868, b: 0.8018868, a: 1}
+      FromValue: {r: 1, g: 1, b: 1, a: 1}
       ToValue: {r: 1, g: 1, b: 1, a: 1}
       CurrentValue: {r: 1, g: 1, b: 1, a: 1}
       Enabled: 1
@@ -1978,7 +1951,7 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {r: 0.5660378, g: 0.5660378, b: 0.5660378, a: 1}
+      FromValue: {r: 1, g: 1, b: 1, a: 1}
       ToValue: {r: 0.8018868, g: 0.8018868, b: 0.8018868, a: 1}
       CurrentValue: {r: 0.8018868, g: 0.8018868, b: 0.8018868, a: 1}
       Enabled: 1
@@ -2060,7 +2033,7 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {r: 0.3679245, g: 0.3679245, b: 0.3679245, a: 1}
+      FromValue: {r: 1, g: 1, b: 1, a: 1}
       ToValue: {r: 0.5660378, g: 0.5660378, b: 0.5660378, a: 1}
       CurrentValue: {r: 0.5660378, g: 0.5660378, b: 0.5660378, a: 1}
       Enabled: 1
@@ -2142,7 +2115,7 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {r: 0.5660378, g: 0.5660378, b: 0.5660378, a: 0.54509807}
+      FromValue: {r: 1, g: 1, b: 1, a: 1}
       ToValue: {r: 0.3679245, g: 0.3679245, b: 0.3679245, a: 1}
       CurrentValue: {r: 0.3679245, g: 0.3679245, b: 0.3679245, a: 1}
       Enabled: 1
@@ -2224,15 +2197,15 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {r: 0.8018868, g: 0.8018868, b: 0.8018868, a: 1}
-      ToValue: {r: 0.5660378, g: 0.5660378, b: 0.5660378, a: 0.54509807}
-      CurrentValue: {r: 0.5660378, g: 0.5660378, b: 0.5660378, a: 0.54509807}
+      FromValue: {r: 1, g: 1, b: 1, a: 1}
+      ToValue: {r: 1, g: 1, b: 1, a: 1}
+      CurrentValue: {r: 1, g: 1, b: 1, a: 1}
       Enabled: 1
       StartColor: {r: 1, g: 1, b: 1, a: 1}
       FromReferenceValue: 1
       ToReferenceValue: 2
       FromCustomValue: {r: 1, g: 1, b: 1, a: 1}
-      ToCustomValue: {r: 0.5660378, g: 0.5660378, b: 0.5660378, a: 0.54509807}
+      ToCustomValue: {r: 1, g: 1, b: 1, a: 1}
       FromHueOffset: 0
       ToHueOffset: 0
       FromSaturationOffset: 0
@@ -2243,6 +2216,44 @@ MonoBehaviour:
       ToAlphaOffset: -0.5
     UseCustomStartValue: 0
     CustomStartValue: {r: 1, g: 1, b: 1, a: 1}
+--- !u!223 &7108454456801231749
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6086424810739944168}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_SortingLayerID: 1064510673
+  m_SortingOrder: 10
+  m_TargetDisplay: 0
+--- !u!114 &5059017651677210298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6086424810739944168}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &7236359951365069086
 GameObject:
   m_ObjectHideFlags: 0

@@ -1,8 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Diagnostics;
+﻿using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 
 namespace DiceTowerNew
 {
@@ -19,17 +16,39 @@ namespace DiceTowerNew
         private Dictionary<CurrencyType, int> _currencies;
         private List<Equipment> _unlockedEquipment;
 
+        private EquipmentUpgradeCost _defaultUpgradeCost;
+
+        private Dictionary<EquipmentType, Dictionary<int, EquipmentUpgradeCost>> _equipUpgradeCostByValue;
+
         public LocalDB()
         {
             InitEquipmentDatabase();
             var equipment = new PlayerEquipment();
 
             equipment.SetEquipment(EquipmentType.Sword, SwordEquipment.Default);
-            equipment.SetEquipment(EquipmentType.Helmet, HelmetEquipment.PoisonusHelmet);
+            equipment.SetEquipment(EquipmentType.Helmet, HelmetEquipment.PoisonousHelmet);
             equipment.SetEquipment(EquipmentType.Armor, ArmorEquipment.Default);
             equipment.SetEquipment(EquipmentType.Gloves, GlovesEquipment.Default);
             equipment.SetEquipment(EquipmentType.Belt, BeltEquipment.Default);
             equipment.SetEquipment(EquipmentType.Boots, BootsEquipment.Default);
+
+            _defaultUpgradeCost = new EquipmentUpgradeCost()
+            {
+                Currencies = { (CurrencyType.CO, 5) },
+                Resources = { /*Maybe nothing?*/ }
+            };
+
+            var helmetsUpgradeCost = new Dictionary<int, EquipmentUpgradeCost>()
+            {
+                { (int)HelmetEquipment.Default, new EquipmentUpgradeCost() { Currencies = { (CurrencyType.CO, 5) } } },
+                { (int)HelmetEquipment.PoisonousHelmet, new EquipmentUpgradeCost() { Currencies = { (CurrencyType.CO, 10) } } },
+            };
+
+            // TODO: add the other equipments
+            _equipUpgradeCostByValue = new Dictionary<EquipmentType, Dictionary<int, EquipmentUpgradeCost>>()
+            {
+                { EquipmentType.Helmet, helmetsUpgradeCost }
+            };
 
             _currencies = new Dictionary<CurrencyType, int>()
             {
@@ -108,7 +127,7 @@ namespace DiceTowerNew
                 new Equipment()
                 {
                    EquipmentType = EquipmentType.Helmet,
-                   EquipValue = HelmetEquipment.PoisonusHelmet,
+                   EquipValue = HelmetEquipment.PoisonousHelmet,
                    Effect = Effect.None,
                    Dices =
                    {
@@ -368,7 +387,21 @@ namespace DiceTowerNew
 
                 equipment.Dices[i] = dieFace;
             }
-            
+        }
+
+        public EquipmentUpgradeCost GetEquipUpgradeCost(EquipmentType type, AbstractEnum value)
+        {
+            var cost = _defaultUpgradeCost;
+
+            if (_equipUpgradeCostByValue.TryGetValue(type, out var values))
+            {
+                if (values.TryGetValue(value.EnumValue, out var upgradeCost))
+                {
+                    cost = upgradeCost;
+                }
+            }
+
+            return cost;
         }
     }
 }

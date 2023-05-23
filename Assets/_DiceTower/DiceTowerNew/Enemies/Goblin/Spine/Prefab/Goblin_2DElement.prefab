@@ -13,6 +13,8 @@ GameObject:
   - component: {fileID: 7541845003161177878}
   - component: {fileID: 7541845003161177880}
   - component: {fileID: 7541845003161177879}
+  - component: {fileID: 9102189895829250739}
+  - component: {fileID: 3530484799197859587}
   m_Layer: 0
   m_Name: Goblin_2DElement
   m_TagString: Untagged
@@ -142,3 +144,35 @@ MeshRenderer:
   m_SortingLayer: 1
   m_SortingOrder: 0
   m_AdditionalVertexStreams: {fileID: 0}
+--- !u!114 &9102189895829250739
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7541845003161177877}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0981c020d47118947a43a001fd115a8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonGraphic: {fileID: 7541845003161177878}
+--- !u!114 &3530484799197859587
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7541845003161177877}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 26947ae098a8447408d80c0c86e35b48, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  skeletonRenderer: {fileID: 7541845003161177878}
+  customSlotMaterials: []
+  customMaterialOverrides:
+  - overrideDisabled: 0
+    originalMaterial: {fileID: 2100000, guid: a1bd17e3806aeae4692d45e35a32c4d3, type: 2}
+    replacementMaterial: {fileID: 2100000, guid: 7ac44d8614c15ce49a6ab316ab9fd2b4,
+      type: 2}

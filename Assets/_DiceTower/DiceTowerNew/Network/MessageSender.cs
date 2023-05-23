@@ -12,6 +12,7 @@ namespace DiceTowerNew
         void ReqTower(C2S_ReqTower msg, Action<S2C_ReqTower> onResult);
         void ReqTowersInfo(Action<S2C_ResponseBase> onResult);
         void ReqEndRun(Action<S2C_RunSummary> onResult);
+        void ReqDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult);
         void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult);
         void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult);
         void ReqTowerNextFloor(Action<S2C_ReqTowerNextFloor> onResult);
@@ -20,11 +21,8 @@ namespace DiceTowerNew
         void ReqAddCurrency(C2S_ReqAddCurrency msg, Action<S2C_ResponseBase> onResult);
         void ReqUnlockedEquipments(Action<S2C_ReqUnlockedEquipments> onResult);
         void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> onResult);
-
-
-
-
-        void GetPlayerCurrency(Action<S2C_ReqCurrency> s2c_ReqCurrency);
+        void ReqEquipmentUpgradeCost(C2S_EquipmentValue msg, Action<S2C_ReqEquipmentCost> onResult);
+        void GetPlayerCurrency(Action<S2C_ReqCurrency> onResult);
     }
 
     public class ClientMsgSender
@@ -65,6 +63,17 @@ namespace DiceTowerNew
         public void ReqTowersInfo(Action<S2C_ResponseBase> onResult)
         {
             _server.ReqTowersInfo(onResult);
+        }
+
+        public void ReqDoubleBet(bool isDoublingBet, Action<S2C_ReqDoubleBet> onResult) 
+        {
+            var msg = new C2S_ReqDoubleBet()
+            {
+                IsBetDoubled = isDoublingBet
+            };
+
+            _server.ReqDoubleBet(msg, onResult);
+
         }
 
         public void ReqComparePairs(Action<S2C_ReqPairsComparison> onResult, params PairCompare[] comparisons)
@@ -135,6 +144,17 @@ namespace DiceTowerNew
             };
 
             _server.ReqUpgradeEquipment(msg, onResult);
+        }
+
+        public void ReqEquipmentUpgradeCost(EquipmentType type, AbstractEnum equipValue, Action<S2C_ReqEquipmentCost> onResult)
+        {
+            var msg = new C2S_EquipmentValue()
+            {
+                Type = type,
+                EquipValue = equipValue
+            };
+
+            _server?.ReqEquipmentUpgradeCost(msg, onResult);
         }
 
         public void ReqCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
