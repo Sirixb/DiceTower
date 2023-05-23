@@ -46,6 +46,10 @@ namespace DiceTowerNew
                 {
                     return "TreasureRoomUI";
                 }
+                if (typeof(T) == typeof(PVPRoomUI))
+                {
+                    return "PVPRoomUIPrefab";
+                }
 
                 Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
 
