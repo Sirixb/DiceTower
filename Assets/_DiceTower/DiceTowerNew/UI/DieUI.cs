@@ -14,6 +14,7 @@ namespace DiceTowerNew {
     {
         [SerializeField] private TextMeshProUGUI _text;
         [SerializeField] private UIButton _button;
+        [SerializeField] private bool _isUsingDragNDrop;
         [SerializeField] private float _diceDragTime = 0.15f;
         [SerializeField] private float _diceDragReturnTime = 0.5f;
 
@@ -107,7 +108,7 @@ namespace DiceTowerNew {
         /// <param name="eventData">The data of the pointer</param>
         public void OnDrag(PointerEventData eventData) 
         {
-            if (IsPaired || !_button.IsInteractable() || _isEndingDrag) return;
+            if (!_isUsingDragNDrop || IsPaired || !_button.IsInteractable() || _isEndingDrag) return;
 
             // Get the position of the mouse cursor in local space
             RectTransformUtility.ScreenPointToLocalPointInRectangle(
@@ -127,7 +128,7 @@ namespace DiceTowerNew {
         /// <param name="eventData">The data of the pointer</param>
         public void OnEndDrag(PointerEventData eventData) 
         {
-            if (IsPaired || !_button.IsInteractable() || _isEndingDrag) return;
+            if (!_isUsingDragNDrop || IsPaired || !_button.IsInteractable() || _isEndingDrag) return;
 
             _isEndingDrag = true;
 
