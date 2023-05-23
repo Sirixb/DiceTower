@@ -215,9 +215,11 @@ namespace DiceTowerNew {
                     var comparisonResult = res.Results[i];
 
                     var diff = comparisonResult.Difference;
-                    var enemy = _enemiesInRoom[comparisonResult.EnemyIndex];
+                    var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];
 
+                    RoomUI.ShowDiceFacing(comparisonResult.IsWin, comparisonResult.PairCompare);
                     enemy.EnemyUIControl.PlayerDieUI?.SetActiveDie(false);
+                    
 
                     // If the Hero won the match, kill the enemy and show its damage feedback
                     if (comparisonResult.IsWin) 
@@ -262,7 +264,10 @@ namespace DiceTowerNew {
                         UpdateStats(playerTurnHealth, "Current bet", msg.RunData.Bet.GetBet);
                     });
 
+                    yield return new WaitForSeconds(3);
                     yield return new WaitUntil(() => isAbleToNextIteration);
+
+                    RoomUI.HideDiceFacing();
 
                     // Set enemy size as default
                     RoomUI.ModifyEnemyScale(enemy, false);

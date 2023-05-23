@@ -176,7 +176,7 @@ namespace DiceTowerNew
     {
         /// <summary>This value is always positive.</summary>
         public int Difference { get; set; }
-        public int EnemyIndex { get; set; }
+        public PairCompare PairCompare { get; set; }
         [JsonIgnore] public abstract bool IsWin { get; }
     }
 

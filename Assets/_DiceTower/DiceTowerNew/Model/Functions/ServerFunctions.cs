@@ -372,7 +372,7 @@ namespace DiceTowerNew
 			{
 				Difference = Math.Abs(diff),
 				Result = (PairCompareResultType)Math.Sign(diff),
-				EnemyIndex = pair.EnemyIndex,
+				PairCompare = pair,
 			};
 		}
 
