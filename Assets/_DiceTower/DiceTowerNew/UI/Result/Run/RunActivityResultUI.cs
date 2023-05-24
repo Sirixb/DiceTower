@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -10,16 +11,27 @@ namespace DiceTowerNew
 {
     public class RunActivityResultUI : MonoBehaviour
     {
-        [SerializeField] private ScrollRect _scroll;
+        [SerializeField] private RectTransform _rewardsContainer;
         [SerializeField] TextMeshProUGUI _totalCoinsCountText;
         [SerializeField] TextMeshProUGUI _enemiesBeatenCountText;
+
+        [SerializeField] private RectTransform _background1;
+        [SerializeField] private RectTransform _background2;
+
         [SerializeField] private RunItemCollectedListUI _rewardsListUI;
 
         public Action OnContinue { get; set; }
 
+        // remove this
+        private void Update()
+        {
+            _background1.position = _background2.position;
+            _background1.sizeDelta = _background2.sizeDelta;
+        }
+
         public void Init()
         {
-            _scroll.gameObject.SetActive(false);
+            _rewardsContainer.gameObject.SetActive(false);
         }
 
         public void Configure(Action onContinue) 
