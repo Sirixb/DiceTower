@@ -34,9 +34,25 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class CombatRoomData : IRoomBaseData
+    public abstract class CombatDataBase : IRoomBaseData
+    {
+        public abstract int DiceCount { get; }
+    }
+    
+    [Serializable]
+    public class CombatRoomData : CombatDataBase 
     {
         public EnemyRaceType[] Enemies { get; set; } //=> _enemiesRaceType;
+        public override int DiceCount => Enemies?.Length ?? 0;
+    }
+
+    
+    [Serializable]
+    public class PVPRoomData : CombatDataBase 
+    {
+        public PVPPlayerData PVPPlayerData { get; set; }
+
+        public override int DiceCount => 3;
     }
 
     [Serializable]
@@ -315,6 +331,15 @@ namespace DiceTowerNew
         }
     }
 
+     [Serializable]
+    public class PVPPlayerData 
+    {
+        public HeroData Hero { get; set; }
+        public string DisplayName { get; set; }
+        public int Life { get; set; }
+        public Equipment Equipment { get; set; }
+    }
+
     public class PlayerRunData : ICloneable
     {
         public bool IsRunWin { get; set; }
@@ -548,7 +573,8 @@ namespace DiceTowerNew
         Treasure,
         NPC,
         Trap,
-        Boss
+        Boss,
+        PVP
     }
 
     [Serializable]
@@ -571,4 +597,6 @@ namespace DiceTowerNew
     {
         public RoomType[] RoomTypes { get; set; }
     }
+
+   
 }
