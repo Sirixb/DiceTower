@@ -130,19 +130,23 @@ namespace DiceTowerNew {
                 Debug.Log("P: " + _currentComparison.PlayerValue + " vs, E:" + _currentComparison.EnemyValue);
                 _pairing.Push(_currentComparison);
 
-                // Block Enemy Button
+                // Block dice Buttons
                 _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(false);
                 RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
-                // Move PlayerDie to EnemyDie
+                // Check if dice are properly determined; if so, mark them as paired and register their pair in each die
                 if (DieUI.SelectedDiceUIControl is not null && EnemyUIControl.SelectedEnemyUIControl is not null) {
+                    // Set dice as paired
                     EnemyUIControl.SelectedEnemyUIControl.IsPaired = true;
                     DieUI.SelectedDiceUIControl.IsPaired = true;
 
+                    // Register pair die in each die
                     DieUI.SelectedDiceUIControl.EnemyUIDie = EnemyUIControl.SelectedEnemyUIControl;
                     EnemyUIControl.SelectedEnemyUIControl.PlayerDieUI = DieUI.SelectedDiceUIControl;
 
                     EnemyUIControl.SelectedEnemyUIControl.SetActiveDie(false);
+
+                    // Move PlayerDie to EnemyDie
                     DieUI.SelectedDiceUIControl?.MoveTo(EnemyUIControl.SelectedEnemyUIControl.transform.position);
                 }
 
