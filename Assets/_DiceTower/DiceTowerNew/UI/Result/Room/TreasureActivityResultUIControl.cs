@@ -12,7 +12,7 @@ namespace DiceTowerNew
         [SerializeField] private TreasureRoomResultUI _resultUI;
 
         private int amount;
-        public override void ShowResult(TreasureRoomActivityResult info, Action onContinue)
+        protected override void ShowResult(TreasureRoomActivityResult info, Action onContinue)
         {
             base.ShowResult(info, onContinue);
 

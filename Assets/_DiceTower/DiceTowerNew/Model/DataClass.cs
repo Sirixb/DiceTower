@@ -92,6 +92,7 @@ namespace DiceTowerNew
 
     public class RewardInfo
     {
+        public string Name { get; set; }
     }
 
     public class EquipmentReward : RewardInfo

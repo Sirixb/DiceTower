@@ -513,18 +513,24 @@ namespace DiceTowerNew
 			var types = Enum.GetValues(typeof(RewardType));
 
 
-			var rewardType = (RewardType)types.GetValue(random.Next(1, types.Length));
+			var rewardType = RewardType.Equipment;// (RewardType)types.GetValue(random.Next(1, types.Length));
 			var reward = default(RewardInfo);
 
 			if (rewardType == RewardType.Equipment)
 			{
 				var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
 
-				reward = new EquipmentReward()
+				var type = (EquipmentType)random.Next(0, equipmentLength);
+				var value = 1;
+				var level = _db.GetEquipmentsData()[type][value].Level;
+
+                reward = new EquipmentReward()
 				{
-					Type = (EquipmentType)random.Next(0, equipmentLength),
-					Value = 1,
-				};
+					Type = type,
+					Value = value,
+					Level = level,
+					Name = Utils.GetEquipmentValue(type, value)
+                };
 			}
 			else if (rewardType == RewardType.Currency)
 			{

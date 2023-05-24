@@ -6,19 +6,20 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class ItemInfo
+    public class RewardUIInfo 
     {
         public Sprite Sprite { get; set; }
-        public int Amount { get; set; }
+        public RewardInfo Info { get; set; }
     }
+
 
     public class RunItemCollectedListUI : MonoBehaviour
     {
         [SerializeField] private RectTransform _innerParent;
-        [SerializeField] private RunItemCollectedUI _itemPrefab;
+        [SerializeField] private RunEquipmentCollectedUI _itemPrefab;
 
-        private RunItemCollectedUI[] _itemsObj;
-        public void SetItems(params ItemInfo[] items)
+        private RunEquipmentCollectedUI[] _itemsObj;
+        public void SetItems(params RewardUIInfo[] items)
         {
             if(_itemsObj != null)
             {
@@ -29,13 +30,13 @@ namespace DiceTowerNew
                 _itemsObj = null;
             }
             
-            _itemsObj = new RunItemCollectedUI[items.Length];
+            _itemsObj = new RunEquipmentCollectedUI[items.Length];
 
             for (int i = 0; i < items.Length; i++)
             {
                 var item = Instantiate(_itemPrefab, _innerParent);
 
-                item.SetItemInfo(items[i].Sprite, items[i].Amount);
+                item.SetItemInfo(items[i]);
 
                 _itemsObj[i] = item;
             }

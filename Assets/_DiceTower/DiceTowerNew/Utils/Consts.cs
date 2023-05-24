@@ -18,6 +18,24 @@ namespace DiceTowerNew
             public class Sprite
             {
                 public const string UpgradeIconsContainer = "UpgradeIcons";
+
+                public static string GetRewardSpriteID(RewardInfo rewardInfo)
+                {
+                    if (rewardInfo is EquipmentReward)
+                    {
+                       return (rewardInfo as EquipmentReward).Type.ToString();
+                    }
+                    else if (rewardInfo is CurrencyReward)
+                    {
+                        return (rewardInfo as CurrencyReward).Type.ToString();
+                    }
+                    else
+                    {
+                        Debug.LogError("Cannot find Sprite ID for reward");
+                    }
+
+                    return null;
+                }
             }
 
             public const int StartingPlayerLife = 10;

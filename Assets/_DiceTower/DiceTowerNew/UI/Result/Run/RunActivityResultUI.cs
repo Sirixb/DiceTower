@@ -34,7 +34,7 @@ namespace DiceTowerNew
             _rewardsContainer.gameObject.SetActive(false);
         }
 
-        public void Configure(Action onContinue) 
+        public void Configure(Action onContinue)
         {
             OnContinue += onContinue;
         }
@@ -54,23 +54,25 @@ namespace DiceTowerNew
             _enemiesBeatenCountText.text = totalEnemiesBeaten.ToString();
         }
 
-        public void SetTotalEquipmentFound(RewardInfo[] data)
+        public void SetTotalEquipmentFound(GameAssetsManager assetManager, RewardInfo[] data)
         {
             if (data != null)
             {
-                //Debug.Log("Rewards amount: " + (int)data);
+                Debug.Log("Rewards amount: " + data.Length);
             }
-            var itemInfo = new ItemInfo[data.Length];
+            var itemInfo = new RewardUIInfo[data.Length];
 
             for (int i = 0; i < itemInfo.Length; i++)
             {
-                itemInfo[i] = new ItemInfo() { Sprite = null, Amount = 1 };
-            }
-            
-            // Fix this
-            //--_rewardsListUI.SetItems(itemInfo);
+                var sprite = assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, Consts.IDs.Sprite.GetRewardSpriteID(data[i]));
 
-            //--_scroll.gameObject.SetActive(data != null);
+                itemInfo[i] = new RewardUIInfo() { Sprite = sprite, Info = data[i]};
+            }
+
+            // Fix this
+            _rewardsListUI.SetItems(itemInfo);
+
+            _rewardsContainer.gameObject.SetActive(data != null && data.Length > 0);
         }
     }
 }
