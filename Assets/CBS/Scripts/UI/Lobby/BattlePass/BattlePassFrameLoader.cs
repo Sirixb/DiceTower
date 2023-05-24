@@ -1,5 +1,5 @@
+using CBS.Models;
 using CBS.Scriptable;
-using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,10 +7,6 @@ namespace CBS.UI
 {
     public class BattlePassFrameLoader : MonoBehaviour
     {
-        [SerializeField]
-        private bool IncludeNotStarted;
-        [SerializeField]
-        private bool IncludeOutdated;
         [SerializeField]
         private Transform Root;
 
@@ -21,7 +17,7 @@ namespace CBS.UI
 
         private void Awake()
         {
-            BattlePass = CBSModule.Get<CBSBattlePass>();
+            BattlePass = CBSModule.Get<CBSBattlePassModule>();
             PassPrefabs = CBSScriptable.Get<BattlePassPrefabs>();
             FramePool = new Dictionary<int, BattlePassFrame>();
         }
@@ -32,36 +28,33 @@ namespace CBS.UI
             LoadAllFrames();
             BattlePass.OnExpirienceAdded += OnAddExpirience;
             BattlePass.OnRewardRecived += OnRewardRecived;
-            BattlePass.OnPremiumAccessGranted += OnPremiumAccessGranted;
+            BattlePass.OnTicketPurchased += OnPremiumAccessGranted;
         }
 
         private void OnDisable()
         {
             BattlePass.OnExpirienceAdded -= OnAddExpirience;
             BattlePass.OnRewardRecived -= OnRewardRecived;
-            BattlePass.OnPremiumAccessGranted -= OnPremiumAccessGranted;
+            BattlePass.OnTicketPurchased -= OnPremiumAccessGranted;
         }
 
         private void LoadAllFrames()
         {
-            BattlePass.GetPlayerStates(new BattlePassPlayerStateRequest {
-                IncludeNotStarted = IncludeNotStarted,
-                IncludeOutdated = IncludeOutdated
-            }, OnGetStates);
+            BattlePass.GetBattlePassStates(OnGetStates);
         }
 
-        private void OnGetStates(GetPlayerBattlePassStatesResult result)
+        private void OnGetStates(CBSGetPlayerBattlePassStatesResult result)
         {
             if (result.IsSuccess)
             {
-                var states = result.PlayerStates;
+                var states = result.States;
                 DrawStates(states);
             }
         }
 
         private void DrawStates(List<BattlePassUserInfo> states)
         {
-            for (int i=0;i<states.Count;i++)
+            for (int i = 0; i < states.Count; i++)
             {
                 var state = states[i];
                 var frame = GetFrameAt(i);
@@ -99,12 +92,12 @@ namespace CBS.UI
             LoadAllFrames();
         }
 
-        private void OnRewardRecived(PrizeObject reward)
+        private void OnRewardRecived(GrantRewardResult reward)
         {
             LoadAllFrames();
         }
 
-        private void OnPremiumAccessGranted(string battlePassID)
+        private void OnPremiumAccessGranted(BattlePassTicket ticket)
         {
             LoadAllFrames();
         }

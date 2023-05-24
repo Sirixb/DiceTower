@@ -1,30 +1,33 @@
-﻿using PlayFab;
-using PlayFab.ClientModels;
+﻿using CBS.Models;
+using PlayFab;
+using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
-using UnityEngine;
 
 namespace CBS.Playfab
 {
     public class FabTitleData : FabExecuter, IFabTitle
     {
-        public void GetTitleData (string [] keys, Action<GetTitleDataResult> onGet, Action<PlayFabError> onFailed)
+        public void GetAllTitleData(Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
-            var request = new GetTitleDataRequest {
-                Keys = keys.ToList()
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.GetAllTitleDataMethod,
+                FunctionParameter = new FunctionBaseRequest()
             };
-            PlayFabClientAPI.GetTitleData(request, onGet, onFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void GetTitleData(string key, Action<GetTitleDataResult> onGet, Action<PlayFabError> onFailed)
+        public void GetTitleDataByKey(string key, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
-            var request = new GetTitleDataRequest
+            var request = new ExecuteFunctionRequest
             {
-                Keys = new string[] { key }.ToList()
+                FunctionName = AzureFunctions.GetTitleDataByKeyMethod,
+                FunctionParameter = new FunctionKeyRequest
+                {
+                    Key = key
+                }
             };
-            PlayFabClientAPI.GetTitleData(request, onGet, onFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
     }
 }

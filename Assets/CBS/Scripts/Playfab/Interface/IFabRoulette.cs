@@ -1,16 +1,13 @@
 ﻿using PlayFab;
-using PlayFab.ClientModels;
+using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Playfab
 {
     public interface IFabRoulette
     {
-        void GetRouletteTable(string profileID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void GetRouletteTable(string profileID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void SpinRoulette(string profileID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+        void SpinRoulette(string profileID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
     }
 }

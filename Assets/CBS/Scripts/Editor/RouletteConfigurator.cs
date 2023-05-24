@@ -1,20 +1,20 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
-using PlayFab;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using PlayFab.ServerModels;
-using UnityEditor;
-using System.Linq;
-using System;
-using CBS.Scriptable;
 using CBS.Editor.Window;
+using CBS.Models;
+using CBS.Scriptable;
+using PlayFab;
+using PlayFab.ServerModels;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
 
 namespace CBS.Editor
 {
     public class RouletteConfigurator : BaseConfigurator
     {
-        private readonly string ROULETTE_TITLE_ID = CBSConstants.RouletteTitleKey;
+        private readonly string ROULETTE_TITLE_ID = TitleKeys.RouletteTitleKey;
 
         private RouletteTable RouletteTable { get; set; } = new RouletteTable();
 
@@ -77,11 +77,11 @@ namespace CBS.Editor
 
                 int allWeight = RouletteTable.Positions.Select(x => x.Weight).Sum();
 
-                for (int i=0;i< RouletteTable.Positions.Count; i++)
+                for (int i = 0; i < RouletteTable.Positions.Count; i++)
                 {
                     var position = RouletteTable.Positions[i];
                     GUILayout.BeginHorizontal();
-                    string dayString = (i+1).ToString();
+                    string dayString = (i + 1).ToString();
                     var positionDetail = position;
 
                     EditorGUILayout.LabelField(dayString, levelTitleStyle, new GUILayoutOption[] { GUILayout.MaxWidth(20) });
@@ -96,7 +96,7 @@ namespace CBS.Editor
                     int weight = position.Weight;
                     float persent = (float)weight / (float)allWeight;
 
-                    
+
                     float lastY = GUILayoutUtility.GetLastRect().y;
                     float lastX = GUILayoutUtility.GetLastRect().x;
 
@@ -107,15 +107,27 @@ namespace CBS.Editor
                     GUILayout.FlexibleSpace();
 
                     GUILayout.Space(50);
-                    if (EditorUtils.DrawButton("Configurate prize", EditorData.AddPrizeColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(150) }))
+                    // draw configure
+                    if (EditorUtils.DrawButton("Configure", EditorData.AddPrizeColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(80), GUILayout.Height(40) }))
                     {
-                        ShowRouletteDialog(position, ItemAction.EDIT, onAdd => {
+                        ShowRouletteDialog(position, ItemAction.EDIT, onAdd =>
+                        {
                             UpdateRouletteData(RouletteTable);
                         });
                     }
 
-                    // draw save button
-                    if (EditorUtils.DrawButton("Remove", EditorData.RemoveColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(100) }))
+                    // draw events
+                    if (EditorUtils.DrawButton("Events", EditorData.EventColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(80), GUILayout.Height(40) }))
+                    {
+                        EditorUtils.ShowProfileEventWindow(position.Events, onAdd =>
+                        {
+                            position.Events = onAdd;
+                            UpdateRouletteData(RouletteTable);
+                        });
+                    }
+
+                    // draw remove button
+                    if (EditorUtils.DrawButton("Remove", EditorData.RemoveColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(80), GUILayout.Height(40) }))
                     {
                         RemoveBonusDetail(position);
                     }
@@ -133,7 +145,8 @@ namespace CBS.Editor
                 // add new level
                 if (EditorUtils.DrawButton("Add position", EditorData.AddColor, 12, AddButtonOptions))
                 {
-                    ShowRouletteDialog(new RoulettePosition(), ItemAction.ADD, onAdd => {
+                    ShowRouletteDialog(new RoulettePosition(), ItemAction.ADD, onAdd =>
+                    {
                         AddNewRoulettePosition(onAdd);
                     });
                 }
@@ -148,25 +161,27 @@ namespace CBS.Editor
                         int lastLevelKey = RouletteTable.Positions.Count - 1;
                         RemoveBonusDetail(lastLevelKey);
                     }
-                    GUILayout.EndHorizontal();
                 }
+
+                GUILayout.EndHorizontal();
             }
         }
-        
+
         // get level table
         private void GetRouletteTable()
         {
             ShowProgress();
             var keyList = new List<string>();
             keyList.Add(ROULETTE_TITLE_ID);
-            var dataRequest = new PlayFab.AdminModels.GetTitleDataRequest {
+            var dataRequest = new PlayFab.AdminModels.GetTitleDataRequest
+            {
                 Keys = keyList
             };
 
-            PlayFabAdminAPI.GetTitleData(dataRequest, OnLevelTableGetted, OnLevelTableError);
+            PlayFabAdminAPI.GetTitleInternalData(dataRequest, OnRouletteTableGetted, OnLevelTableError);
         }
 
-        private void OnLevelTableGetted(PlayFab.AdminModels.GetTitleDataResult result)
+        private void OnRouletteTableGetted(PlayFab.AdminModels.GetTitleDataResult result)
         {
             bool tableExist = result.Data.ContainsKey(ROULETTE_TITLE_ID);
             if (tableExist)
@@ -211,7 +226,7 @@ namespace CBS.Editor
                 Value = listRaw
             };
 
-            PlayFabServerAPI.SetTitleData(dataRequest, OnLevelDataUpdated, OnUpdateLevelDataFailed);
+            PlayFabServerAPI.SetTitleInternalData(dataRequest, OnLevelDataUpdated, OnUpdateLevelDataFailed);
         }
 
         private void RemoveBonusDetail(int index)
@@ -252,10 +267,11 @@ namespace CBS.Editor
             {
                 ShowProgress();
                 var itemConfig = new ItemsConfigurator();
-                itemConfig.GetCategories(categoriesResult => {
-                    if (categoriesResult.Data.ContainsKey(CBSConstants.CategoriesKey))
+                itemConfig.GetTitleData(categoriesResult =>
+                {
+                    if (categoriesResult.Data.ContainsKey(TitleKeys.ItemsCategoriesKey))
                     {
-                        var rawData = categoriesResult.Data[CBSConstants.CategoriesKey];
+                        var rawData = categoriesResult.Data[TitleKeys.ItemsCategoriesKey];
                         CachedItemCategories = JsonUtility.FromJson<Categories>(rawData);
                     }
                     else
@@ -263,9 +279,9 @@ namespace CBS.Editor
                         CachedItemCategories = new Categories();
                     }
 
-                    if (categoriesResult.Data.ContainsKey(CBSConstants.LootboxesCategoriesKey))
+                    if (categoriesResult.Data.ContainsKey(TitleKeys.LootboxesCategoriesKey))
                     {
-                        var rawData = categoriesResult.Data[CBSConstants.LootboxesCategoriesKey];
+                        var rawData = categoriesResult.Data[TitleKeys.LootboxesCategoriesKey];
                         CachedLootBoxCategories = JsonUtility.FromJson<Categories>(rawData);
                     }
                     else
@@ -274,10 +290,12 @@ namespace CBS.Editor
                     }
 
                     // get item catalog
-                    itemConfig.GetItemsCatalog(itemsResult => {
+                    itemConfig.GetItemsCatalog(itemsResult =>
+                    {
                         HideProgress();
                         CachedItems = itemsResult.Catalog;
-                        itemConfig.GetAllCurrencies(curResult => {
+                        itemConfig.GetAllCurrencies(curResult =>
+                        {
                             CacheCurrencies = curResult.VirtualCurrencies.Select(x => x.CurrencyCode).ToList();
                             // show prize windows
                             AddRouletteWindow.Show(new RouletteWindowRequest

@@ -1,6 +1,6 @@
-﻿using CBS.Scriptable;
-using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
+using CBS.Scriptable;
+using CBS.Utils;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -21,21 +21,34 @@ namespace CBS.UI
 
         private IProfile CBSProfile { get; set; }
         private ProfilePrefabs Prefabs { get; set; }
+        private AuthData AuthData { get; set; }
+        private ProfileConfigData ProfileConfig { get; set; }
+        private AvatarDisplayOptions DisplayOption { get; set; }
 
         private void Start()
         {
             Prefabs = CBSScriptable.Get<ProfilePrefabs>();
-            CBSProfile = CBSModule.Get<CBSProfile>();
+            CBSProfile = CBSModule.Get<CBSProfileModule>();
+            AuthData = CBSScriptable.Get<AuthData>();
+            ProfileConfig = CBSScriptable.Get<ProfileConfigData>();
+            DisplayOption = ProfileConfig.AvatarDisplay;
             // subscribe to events
             CBSProfile.OnDisplayNameUpdated += OnDisplayNameUpdated;
             CBSProfile.OnPlayerExperienceUpdated += OnPlayerExperienceUpdated;
-            CBSProfile.OnAvatarImageUpdated += OnAvatarImageUpdated;
+            CBSProfile.OnAvatarUpdated += OnAvatarImageUpdated;
             // try display cache value
             DisplayName();
             DisplayLevelData();
             // get actual data from DB
             CBSProfile.GetAccountInfo(OnAccountInfoGetted);
-            CBSProfile.GetPlayerLevelData(OnGetLevelData);
+            if (AuthData.PreloadLevelData)
+            {
+                DisplayLevelData();
+            }
+            else
+            {
+                CBSProfile.GetProfileLevelDetail(OnGetLevelData);
+            }
 
             DrawAvatar();
         }
@@ -44,7 +57,7 @@ namespace CBS.UI
         {
             CBSProfile.OnDisplayNameUpdated -= OnDisplayNameUpdated;
             CBSProfile.OnPlayerExperienceUpdated -= OnPlayerExperienceUpdated;
-            CBSProfile.OnAvatarImageUpdated -= OnAvatarImageUpdated;
+            CBSProfile.OnAvatarUpdated -= OnAvatarImageUpdated;
         }
 
         private void DisplayName()
@@ -55,14 +68,20 @@ namespace CBS.UI
         private void DrawAvatar()
         {
             // draw avatar
-            var avatarUrl = CBSProfile.AvatarUrl;
-            var profileID = CBSProfile.PlayerID;
-            Avatar.LoadAvatarFromUrl(avatarUrl, profileID);
+            var avatarUrl = CBSProfile.Avatar.AvatarURL;
+            var avatarID = CBSProfile.Avatar.AvatarID;
+            var profileID = CBSProfile.ProfileID;
+            if (DisplayOption == AvatarDisplayOptions.ONLY_DEFAULT)
+                Avatar.DisplayDefaultAvatar();
+            else if (DisplayOption == AvatarDisplayOptions.LOAD_AVATAR_URL)
+                Avatar.LoadAvatarFromUrl(avatarUrl, profileID);
+            else if (DisplayOption == AvatarDisplayOptions.LOAD_AVATAR_SPRITE)
+                Avatar.DisplaySpriteAvatar(avatarID);
         }
 
         private void DisplayLevelData()
         {
-            var levelData = CBSProfile.CacheLevelInfo;
+            var levelData = CBSProfile.CachedLevelInfo;
             LevelLabel.text = levelData.CurrentLevel.ToString();
 
             int curExp = levelData.CurrentExp;
@@ -81,7 +100,7 @@ namespace CBS.UI
         }
 
         // events
-        private void OnPlayerExperienceUpdated(CBSUpdateLevelDataResult result)
+        private void OnPlayerExperienceUpdated(CBSLevelDataResult result)
         {
             DisplayLevelData();
         }
@@ -96,12 +115,12 @@ namespace CBS.UI
             DisplayName();
         }
 
-        private void OnGetLevelData(CBSGetLevelDataResult result)
+        private void OnGetLevelData(CBSLevelDataResult result)
         {
             DisplayLevelData();
         }
 
-        private void OnAvatarImageUpdated(CBSUpdateAvatarUrlResult obj)
+        private void OnAvatarImageUpdated(AvatarInfo obj)
         {
             DrawAvatar();
         }

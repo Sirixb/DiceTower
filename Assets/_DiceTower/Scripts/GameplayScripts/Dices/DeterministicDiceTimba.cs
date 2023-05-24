@@ -1,9 +1,11 @@
-using _DiceTower.Scripts.Utilities;
+using DiceTower;
+using DiceTower;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Pool;
 
-namespace _DiceTower.Scripts.GameplayScripts.Dices
+
+namespace DiceTower.Dices
 {
     public class DeterministicDiceTimba : MonoBehaviour, IPoolObject
     {
@@ -18,8 +20,13 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         private float topSide;
         [Range(0, 10000)] public float edgelandingforce = 1000f;
         public bool edgelandinginverter = false;
-        private IObjectPool<GameObject> _myPool;
-        IObjectPool<GameObject> IPoolObject.MyPool => _myPool;
+        private IObjectPool<MonoBehaviour> _myPool;
+        IObjectPool<MonoBehaviour> IPoolObject.MyPool => _myPool;
+        public TMP_Text[] tex;
+        
+        public Transform diceMesh;
+        public Transform[] positions;
+
     
         public enum diceTypeList
         {
@@ -31,13 +38,12 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
             D16 = 16,
             D20 = 20,
         }
-
-        void Start()
-        {
-            //Here you can add Torque and Force do a dice manually if you would like.
-        }
-
-        // Update is called once per frame
+        
+       
+        
+        /// <summary>
+        /// Checks when the dice is sleeping and assigns the topmost side to the diceRoll variable
+        /// </summary>
         void Update()
         {
             //Only execute when the dice has stopped rolling
@@ -94,31 +100,7 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
                 }
 
                 diceSleeping = true;
-
-                //Sometimes dices land exactly on their edge, this makes sure that they dont but applying a small downforce when they have stopped.
-
-                /*
-            Vector3 rollPosition = gameObject.transform.GetChild(diceRoll - 1).transform.position;
-            Vector3 dicePosition = gameObject.transform.position;
-            Vector3 forceDirection = (rollPosition - dicePosition);
-            Vector3 forceDirectionInverted = (dicePosition - rollPosition);
-
-
-            Debug.Log(forceDirection);
-            Debug.Log(forceDirectionInverted);
-
-            
-            Debug.DrawRay(rollPosition, forceDirectionInverted, Color.red, 5);
-
-            if (edgelandinginverter)
-            { 
-
-            gameObject.GetComponent<Rigidbody>().AddForceAtPosition(forceDirectionInverted * 100 * edgelandingforce, rollPosition);
-
-            }
-
-            gameObject.GetComponent<Rigidbody>().AddForceAtPosition(forceDirection * 10 * edgelandingforce, rollPosition);
-            */
+                
             }
 
             else
@@ -126,24 +108,48 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
                 diceSleeping = false;
             }
         }
-
-   
-
-        public void SetPool(IObjectPool<GameObject> pool)
+        
+        /// <summary>
+        /// Sets the pool of the object
+        /// </summary>
+        /// <param name="pool">Object pool</param>
+        public void SetPool(IObjectPool<MonoBehaviour> pool)
         {
             _myPool = pool;
         }
-
+        /// <summary>
+        /// Releases the object
+        /// </summary>
         public void Release()
         {
             if (_myPool != null)
             {
-                _myPool.Release(this.gameObject);
+                _myPool.Release(this);
             }
             else
             {
                 Debug.LogError($"This object {name} is not pooled");
                 Destroy(this.gameObject);
+            }
+        }
+        /// <summary>
+        /// Assigns a number to each of the sides of the dice
+        /// </summary>
+        /// <param name="diceD">Data of the dice</param>
+        public void SetNumberOfDiceFaces(Dice diceD)
+        {
+            if (diceD.values.Length!=tex.Length)
+            {
+                Debug.Log("error");
+                return;
+            }
+
+            for (int i = 0; i <diceD.values.Length ; i++)
+            {
+                if (tex[i] != null)
+                {
+                    tex[i].text = diceD.values[i].ToString();
+                }
             }
         }
     }

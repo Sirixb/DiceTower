@@ -1,6 +1,5 @@
 ﻿using CBS.Core;
-using System.Collections;
-using System.Collections.Generic;
+using CBS.Models;
 using System.Linq;
 using UnityEngine;
 
@@ -74,7 +73,7 @@ namespace CBS.UI
         public void PushForward(int num)
         {
             Direction = CacheDirection;
-            for (int i=0;i<num;i++)
+            for (int i = 0; i < num; i++)
             {
                 MoveNext();
             }

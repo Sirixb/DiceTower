@@ -1,180 +1,224 @@
-﻿using CBS;
+﻿using CBS.Models;
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS
 {
-    public interface IClan
+    public interface IClan : IClanExpirience, IClanEconomy, IClanTasks
     {
         /// <summary>
         /// Notifies when a user has created a clan.
         /// </summary>
-        event Action<CreateClanResult> OnCreateClan;
+        event Action<CBSCreateClanResult> OnCreateClan;
         /// <summary>
         /// Notifies when a user has joined a clan
         /// </summary>
-        event Action<AcceptClanInviteResult> OnJoinClan;
+        event Action<CBSJoinToClanResult> OnJoinClan;
         /// <summary>
         /// Notifies when a user has left the clan.
         /// </summary>
-        event Action<LeaveClanResult> OnLeaveClan;
+        event Action OnLeaveClan;
         /// <summary>
         /// Notifies when a user has deleted a clan.
         /// </summary>
-        event Action<RemoveClanResult> OnRemoveClan;
+        event Action OnDisbandClan;
         /// <summary>
         /// Notifies when a user has been accepted into a clan.
         /// </summary>
-        event Action<AcceptDeclineUserRequestResult> OnUserAccepted;
+        event Action<CBSAcceptDeclineClanRequestResult> OnProfileAccepted;
         /// <summary>
         /// Notifies when a clan invitation has been declined for a user.
         /// </summary>
-        event Action<AcceptDeclineUserRequestResult> OnUserDeclined;
+        event Action<CBSAcceptDeclineClanRequestResult> OnProfileDeclined;
         /// <summary>
         /// Notifies when a user has decline clan invation
         /// </summary>
-        event Action<DeclineInviteResult> OnUserDeclineClanInvation;
+        event Action<CBSDeclineInviteResult> OnDeclineInvation;
+        /// <summary>
+        /// Notifies when a user has accept clan invation
+        /// </summary>
+        event Action<CBSJoinToClanResult> OnProfileAcceptInvation;
 
         /// <summary>
-        /// Checks if the current user is a member of the clan. It also returns short information about the clan if it is a member.
+        /// Profile clan ID is exsit
         /// </summary>
-        /// <param name="result"></param>
-        void ExistInClan(Action<ExistInClanResult> result);
+        string CurrentClanID { get; }
         /// <summary>
-        /// Checks if the user is a member of the clan. It also returns short information about the clan if it is a member. Entity ID is used for the request, not to be confused with PlayerID.
+        /// Current clan Role ID 
         /// </summary>
-        /// <param name="entityID"></param>
-        /// <param name="result"></param>
-        void ExistInClan(string entityID, Action<ExistInClanResult> result);
+        string CurrentRoleID { get; }
+        /// <summary>
+        /// Check if profile exist if clan
+        /// </summary>
+        bool ExistInClan { get;  }
+
+        /// <summary>
+        /// Clan entity of joined clan
+        /// </summary>
+        ClanEntity CurrentClanEntity { get; }
+
         /// <summary>
         /// Creation of a new clan.
         /// </summary>
         /// <param name="request"></param>
         /// <param name="result"></param>
-        void CreateClan(CreateClanRequest request, Action<CreateClanResult> result);
-        /// <summary>
-        /// Get full information about the clan.
-        /// </summary>
-        /// <param name="clanID"></param>
-        /// <param name="result"></param>
-        void GetClanInfo(string clanID, Action<GetClanInfoResult> result);
-        /// <summary>
-        /// Get a list of all existing clans in the game.
-        /// </summary>
-        /// <param name="result"></param>
-        void GetClanList(Action<GetClanListResult> result);
+        void CreateClan(CBSCreateClanRequest request, Action<CBSCreateClanResult> result);
         /// <summary>
         /// Find a clan by name. Full name is required.
         /// </summary>
         /// <param name="clanName"></param>
         /// <param name="result"></param>
-        void SearchClanByName(string clanName, Action<GetClanListResult> result);
+        void SearchClanByName(string clanName, Action<CBSGetClanEntityResult> result);
+        /// <summary>
+        /// Get shot information about clan using constraints.
+        /// </summary>
+        /// <param name="clanID"></param>
+        /// <param name="constraints"></param>
+        /// <param name="result"></param>
+        void GetClanEntity(string clanID, CBSClanConstraints constraints, Action<CBSGetClanEntityResult> result);
+        /// <summary>
+        /// Get profile clan information.
+        /// </summary>
+        /// <param name="profileID"></param>
+        /// <param name="constraints"></param>
+        /// <param name="result"></param>
+        void GetClanOfProfile(string profileID, CBSClanConstraints constraints, Action<CBSGetClanEntityResult> result);
+        /// <summary>
+        /// Get full information about the clan.
+        /// </summary>
+        /// <param name="clanID"></param>
+        /// <param name="result"></param>
+        void GetClanFullInformation(string clanID, Action<CBSGetClanFullInfoResult> result);
         /// <summary>
         /// Send an application to join the clan.
         /// </summary>
         /// <param name="clanID"></param>
         /// <param name="result"></param>
-        void JoinClanRequest(string clanID, Action<JoinClanResult> result);
+        void SendJoinRequest(string clanID, Action<CBSBaseResult> result);
         /// <summary>
-        /// Leave the current clan if you are a member.
+        /// Leave current clan if exist.
         /// </summary>
-        /// <param name="clanID"></param>
         /// <param name="result"></param>
-        void LeaveClan(string clanID, Action<LeaveClanResult> result);
+        void LeaveClan(Action<CBSBaseResult> result);
         /// <summary>
-        /// Delete a clan. This can only be done by the administrator / creator of the clan.
+        /// Disband current clan.
         /// </summary>
         /// <param name="clanID"></param>
         /// <param name="clanName"></param>
         /// <param name="result"></param>
-        void RemoveClan(string clanID, string clanName, Action<RemoveClanResult> result);
+        void DisbandClan(Action<CBSBaseResult> result);
         /// <summary>
-        /// Send an invitation to a user to join a clan.
+        /// Send an invitation to a profile to join a clan.
         /// </summary>
-        /// <param name="clanID"></param>
-        /// <param name="userEntityID"></param>
+        /// <param name="profileIDToInvite"></param>
         /// <param name="result"></param>
-        void InviteUser(string clanID, string userEntityID, Action<InviteToClanResult> result);
+        void InviteToClan(string profileIDToInvite, Action<CBSInviteToClanResult> result);
         /// <summary>
-        /// Get a list of all invitations of the current user to join the clan.
+        /// Get a list of all invitations of the current profile to join the clan.
         /// </summary>
         /// <param name="result"></param>
-        void GetUserInvitations(Action<GetUserInvatitaionsResult> result);
+        void GetProfileInvitations(CBSClanConstraints constraints, Action<CBSGetProfileInvationsResult> result);
         /// <summary>
         /// Decline clan invitation to join.
         /// </summary>
         /// <param name="clanID"></param>
         /// <param name="result"></param>
-        void DeclineClanInvite(string clanID, Action<DeclineInviteResult> result);
+        void DeclineInvite(string clanID, Action<CBSDeclineInviteResult> result);
         /// <summary>
         /// Accept the clan's invitation to join.
         /// </summary>
         /// <param name="clanID"></param>
         /// <param name="result"></param>
-        void AcceptClanInvitatiion(string clanID, Action<AcceptClanInviteResult> result);
+        void AcceptInvite(string clanID, Action<CBSJoinToClanResult> result);
+        /// <summary>
+        /// Force join to clan if clan visibility is open
+        /// </summary>
+        /// <param name="clanID"></param>
+        /// <param name="result"></param>
+        void JoinToClan(string clanID, Action<CBSJoinToClanResult> result);
         /// <summary>
         /// Update the description of the clan the user is currently a member of
         /// </summary>
         /// <param name="clanID"></param>
         /// <param name="description"></param>
         /// <param name="result"></param>
-        void UpdateClanDescription(string clanID, string description, Action<UpdateClanDataResult> result);
+        void UpdateClanDescription(string description, Action<CBSBaseResult> result);
         /// <summary>
-        /// Update the link to the avatar of the clan in which the user is currently a member.
+        /// Update the avatar of the clan in which the user is currently a member.
         /// </summary>
         /// <param name="clanID"></param>
         /// <param name="url"></param>
         /// <param name="result"></param>
-        void UpdateClanImageURL(string clanID, string url, Action<UpdateClanDataResult> result);
+        void UpdateClanAvatar(ClanAvatarInfo clanAvatarInfo, Action<CBSBaseResult> result);
+        /// <summary>
+        /// Update the join request type of the clan the user is currently a member of
+        /// </summary>
+        /// <param name="visibility"></param>
+        /// <param name="result"></param>
+        void UpdateClanVisibility(ClanVisibility visibility, Action<CBSBaseResult> result);
+        /// <summary>
+        /// Update the display name of the clan the user is currently a member of
+        /// </summary>
+        /// <param name="visibility"></param>
+        /// <param name="result"></param>
+        void UpdateClanDisplayName(string displayName, Action<CBSBaseResult> result);
         /// <summary>
         /// Set clan clan custom data by specific id.
         /// </summary>
         /// <param name="clanID"></param>
-        /// <param name="dataKey"></param>
-        /// <param name="dataValue"></param>
+        /// <param name="updateRequest"></param>
         /// <param name="result"></param>
-        void SetOrUpdateClanData(string clanID, string dataKey, string dataValue, Action<UpdateClanDataResult> result);
+        void UpdateClanCustomData(string clanID, Dictionary<string, string> updateRequest, Action<CBSBaseResult> result);
         /// <summary>
-        /// Get clan clan custom data by specific id.
+        /// Get clan all custom data.
         /// </summary>
         /// <param name="clanID"></param>
-        /// <param name="dataKey"></param>
         /// <param name="result"></param>
-        void GetClanCustomData(string clanID, string dataKey, Action<GetClanDataResult> result);
+        void GetClanCustomData(string clanID, Action<CBSGetClanCustomDataResult> result);
         /// <summary>
         /// Get a list of all users who want to join the clan.
         /// </summary>
         /// <param name="clanID"></param>
         /// <param name="result"></param>
-        void GetClanUsersJoinRequests(string clanID, Action<GetClanRequestedUsersResult> result);
+        void GetClanJoinRequestsList(CBSProfileConstraints constraints, Action<CBSGetClanJoinRequestListResult> result);
         /// <summary>
-        /// Accept the user's request to join the clan.
+        /// Accept the profile request to join the clan.
         /// </summary>
-        /// <param name="entityID"></param>
+        /// <param name="profileIDToAccept"></param>
         /// <param name="clanID"></param>
         /// <param name="result"></param>
-        void AcceptUserJoinRequest(string entityID, string clanID, Action<AcceptDeclineUserRequestResult> result);
+        void AcceptProfileJoinRequest(string profileIDToAccept, Action<CBSAcceptDeclineClanRequestResult> result);
         /// <summary>
-        /// Decline the user's request to join the clan
+        /// Decline the profile request to join the clan
         /// </summary>
-        /// <param name="entityID"></param>
+        /// <param name="profileIDToDecline"></param>
         /// <param name="clanID"></param>
         /// <param name="result"></param>
-        void DeclineUserJoinRequest(string entityID, string clanID, Action<AcceptDeclineUserRequestResult> result);
+        void DeclineProfileJoinRequest(string profileIDToDecline, Action<CBSAcceptDeclineClanRequestResult> result);
         /// <summary>
         /// Get a list of all clan members.
         /// </summary>
         /// <param name="clanID"></param>
         /// <param name="result"></param>
-        void GetClanMemberships(string clanID, Action<GetClanMembershipsResult> result);
+        void GetClanMemberships(string clanID, CBSProfileConstraints constraints, Action<CBSGetClanMembersResult> result);
+        /// <summary>
+        /// Get information about requests/invations count for profile
+        /// </summary>
+        /// <param name="result"></param>
+        void GetClanBadge(Action<CBSGetClanBadgeResult> result);
         /// <summary>
         /// Remove a member from the clan.
         /// </summary>
         /// <param name="userEntityID"></param>
         /// <param name="clanID"></param>
         /// <param name="result"></param>
-        void RemoveClanMember(string userEntityID, string clanID, Action<RemoveClanMemberResult> result);
+        void KickClanMember(string profileIdToKick, Action<CBSBaseResult> result);
+        /// <summary>
+        /// Change clan member role is profile has permission for this action
+        /// </summary>
+        /// <param name="memberProfileID"></param>
+        /// <param name="newRoleID"></param>
+        /// <param name="result"></param>
+        void ChangeMemberRole(string memberProfileID, string newRoleID, Action<CBSChangeRoleResult> result);
     }
 }

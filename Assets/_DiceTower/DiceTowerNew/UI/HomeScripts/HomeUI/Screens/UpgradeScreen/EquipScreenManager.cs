@@ -1,0 +1,49 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace DiceTowerNew
+{
+    public class EquipScreenManager : HomeScreenControllerBase
+    {
+        private ClientMsgSender _netSender;
+
+        [SerializeField] private EquipmentScreenUI _equipmentScreenUI;
+        [SerializeField] private PersistentTopUIManager _topUIManager;
+
+
+        public override void OnInit(ClientMsgSender sender, GameAssetsManager assetManager)
+        {
+            _netSender = sender;
+            _equipmentScreenUI.Init(sender, assetManager);
+        }
+
+        public override void OnScreenEnter()
+        {
+            _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
+        }
+
+        private void S2C_ReqUnlockedEquipments(S2C_ReqUnlockedEquipments msg)
+        {
+            _equipmentScreenUI.ShowUnlockedEquipments(msg.Equipment, OnUpgradeItem);
+        }
+
+        public void OnUpgradeItem(EquipmentType type, AbstractEnum value)
+        {
+            _netSender.ReqUpgradeEquipment(type, value, (msg) =>
+            {
+                Debug.Log("upgrade : " + type);
+                _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
+                _topUIManager.GetCurrency();
+                // Event showing
+            });
+        }
+
+
+        public override void OnScreenExit()
+        {
+        }
+    }
+
+}

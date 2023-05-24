@@ -1,12 +1,12 @@
-﻿#if ENABLE_PLAYFABADMIN_API
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using PlayFab.AdminModels;
-using UnityEditor;
-using System.Linq;
+﻿
+#if ENABLE_PLAYFABADMIN_API
+using CBS.Models;
 using CBS.Scriptable;
-using CBS.Core;
+using PlayFab.AdminModels;
+using System.Collections.Generic;
+using System.Linq;
+using UnityEditor;
+using UnityEngine;
 
 namespace CBS.Editor.Window
 {
@@ -22,7 +22,7 @@ namespace CBS.Editor.Window
         private int SelectedItemCatagoryID { get; set; } = -1;
         private int SelectedCurrencyIndex { get; set; }
 
-        private string [] AllItemsIDs { get; set; }
+        private string[] AllItemsIDs { get; set; }
         private Categories ItemCategories { get; set; }
 
         private ItemsIcons Icons { get; set; }
@@ -36,7 +36,6 @@ namespace CBS.Editor.Window
             CurrenciesIcons = CBSScriptable.Get<CurrencyIcons>();
             ItemsConfigurator = BaseConfigurator.Get<ItemsConfigurator>();
             AllItemsIDs = ItemsConfigurator.Items.Select(x => x.ItemId).ToArray();
-            Debug.Log("Items count = " + AllItemsIDs.Length);
             ItemCategories = ItemsConfigurator.ItemsCategories;
 
             Titles[1] = "Packs";
@@ -123,9 +122,8 @@ namespace CBS.Editor.Window
             int selectedCategory = EditorGUILayout.Popup(SelectedItemCatagoryID == -1 ? 0 : SelectedItemCatagoryID, ItemCategories.List.ToArray());
             if (selectedCategory != SelectedItemCatagoryID)
             {
-                Debug.Log("On category selected with items count = "+ ItemsConfigurator.Items.Count);
                 string category = ItemCategories.List[selectedCategory];
-                AllItemsIDs = ItemsConfigurator.Items.Where(i=>i.Tags[0] == category).Select(x => x.ItemId).ToArray();
+                AllItemsIDs = ItemsConfigurator.Items.Where(i => i.Tags[0] == category).Select(x => x.ItemId).ToArray();
             }
             SelectedItemCatagoryID = selectedCategory;
             SelectedItemIndex = EditorGUILayout.Popup(SelectedItemIndex, AllItemsIDs);

@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CBS.Scriptable
 {
@@ -15,5 +13,37 @@ namespace CBS.Scriptable
         public Color SaveColor;
         public Color EditColor;
         public Color DuplicateColor;
+        public Color EventColor;
+        public Color StartColor;
+        public Color StopColor;
+        public Color ExecuteColor;
+        public Color ConfigureColor;
+
+        // recipe
+        public Color RecipeTarget;
+        public Color RecipeContent;
+        public Color RecipePrice;
+        public Color RecipeCustomData;
+        public Color UpgradeTitle;
+
+        // store
+        public Color StoreEnabledTitle;
+        public Color StoreDisabledTitle;
+        public Color StoreContent;
+
+        // battle pass
+        public Color BattlePassInfoTitle;
+        public Color BattlePassConfigTitle;
+        public Color BattlePassLevelTitle;
+        public Color BattlePassExtraLevelTitle;
+        public Color TicketTitle;
+        public Color TicketContent;
+
+        // notification
+        public Color NotificationTitle;
+        public Color NotificationExtend;
+
+        // events
+        public Color ProfileEventBackground;
     }
 }

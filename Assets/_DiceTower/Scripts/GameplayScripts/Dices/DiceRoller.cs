@@ -1,21 +1,30 @@
 using System.Collections.Generic;
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.Utilities;
-using Timba.Patterns;
+using DiceTower;
+using DiceTower;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.Dices
+namespace DiceTower.Dices
 {
     public class DiceRoller : MonoBehaviour
     {
-        [SerializeField] private List<int> receivedValues;
         private PoolManager _poolManager;
 
-        void Start()
+        /// <summary>
+        /// Awake method to get the Pool Manager.
+        /// </summary>
+        void Awake()
         {
-            _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
+            //_poolManager = ServiceLocator.Instance.GetService<PoolManager>();
         }
 
+        public void InitDependencies(PoolManager poolManager)
+        {
+            _poolManager = poolManager;
+        }
+
+        /// <summary>
+        /// Initialize the dices.
+        /// </summary>
         private void InitializeDices()
         {
             //Store all dice positions
@@ -24,27 +33,36 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
                 StorePosition(dice.gameObject);
             }
         }
-
+        /// <summary>
+        /// Update method to call RollUpdate.
+        /// </summary>
         public void Update()
         {
             RollUpdate();
         }
-        public void SetDiceFaces(List<Dice> diceList)
-        {
-            
-        }
-        public void SetDices(List<int> values)
+        /// <summary>
+        /// Set the dice list and values.
+        /// </summary>
+        /// <param name="diceList">List of dice.</param>
+        /// <param name="values">Roll values of dice.</param>
+        public void SetDices(List<Dice> diceList, List<int> values)
         {
             ReleaseDices();
+
+            if (values.Count != diceList.Count)
+            {
+                Debug.LogError("Dice Amount and Dice Data not match");
+                return;
+            }
 
             for (int i = 0; i < values.Count; i++)
             {
                 DeterministicDiceTimba deterministicDice = _poolManager
-                    .Spawn("D6", new Vector3(0, 5 + i * 2, 0), dicesGameObject.transform)
-                    .GetComponent<DeterministicDiceTimba>();
+                    .Spawn<DeterministicDiceTimba>("D6", new Vector3(0, 5 + i * 2, 0), dicesGameObject.transform);
                 dicesList.Add(deterministicDice);
                 dicesList[i].deterministicRoll = true;
-                dicesList[i].diceRollDeterministic = values[i]+1;
+                dicesList[i].diceRollDeterministic = values[i] + 1;
+                dicesList[i].SetNumberOfDiceFaces(diceList[i]);
 
                 if (dicesList[i] != null)
                 {
@@ -54,7 +72,10 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
 
             InitializeDices();
         }
-
+        /// <summary>
+        /// Get the dice values.
+        /// </summary>
+        /// <returns>List of dice values.</returns>
         public List<int> GetDicesValues()
         {
             List<int> values = new List<int>();
@@ -65,7 +86,9 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
 
             return values;
         }
-
+        /// <summary>
+        /// Release the dices in the pool to use them later.
+        /// </summary>
         public void ReleaseDices()
         {
             if (dicesList != null)
@@ -78,7 +101,9 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
 
             dicesList = new List<DeterministicDiceTimba>();
         }
-
+        /// <summary>
+        /// Roll the dice.
+        /// </summary>
         public void Roll()
         {
             rollDice = true;
@@ -650,26 +675,22 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
                             if (simulatedDiceRoll[dicelistcount] != 0)
                             {
                                 //Reset Mesh to original position.
-                                dice.transform.GetChild(dicesSidesList[dicelistcount]).localEulerAngles =
+                                dice.diceMesh.localEulerAngles =
                                     new Vector3(0, 0, 0);
                                 defaultVector = new Vector3(0, 0, 0);
 
                                 //Get the directions for the roll we want.
                                 wantedRollDirection =
-                                    dice.transform.GetChild(dice.diceRollDeterministic - 1).localPosition -
+                                    dice.positions[dice.diceRollDeterministic - 1].localPosition -
                                     defaultVector;
-                                //Debug.DrawLine(dice.transform.GetChild((wantedRoll[dicelistcount]) - 1).localPosition, defaultVector, Color.green, 200);
-
                                 //Get the directions for the roll we simulated.
                                 simulatedRollDirection =
-                                    dice.transform.GetChild((simulatedDiceRoll[dicelistcount]) - 1).localPosition -
+                                    dice.positions[(simulatedDiceRoll[dicelistcount]) - 1].localPosition -
                                     defaultVector;
-                                //Debug.DrawLine(dice.transform.GetChild((simulatedDiceRoll[dicelistcount]) - 1).localPosition, defaultVector, Color.red, 200);
-
                                 //Rotate the mesh to the correct position
-                                dice.transform.GetChild(dicesSidesList[dicelistcount]).localRotation *=
+                                dice.diceMesh.localRotation *=
                                     Quaternion.FromToRotation(wantedRollDirection, simulatedRollDirection);
-                                //Debug.Log("Rotating: " + wantedRollDirection + " " + simulatedRollDirection);
+
 
                                 dicelistcount++;
                             }
@@ -704,7 +725,5 @@ namespace _DiceTower.Scripts.GameplayScripts.Dices
         }
 
         #endregion
-
-        
     }
 }

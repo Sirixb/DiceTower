@@ -1,26 +1,28 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Timba.Patterns;
 using UnityEngine;
 
-public class UserManager : SingletonMonoBehaviour<UserManager>
+namespace DiceTower
 {
-    private int _selectedTower;
-
-
-    private void Awake()
+    // Create GameObject
+    public class UserManager : MonoBehaviour
     {
-        DontDestroyOnLoad(this.gameObject);
-    }
+        private int _selectedTower;
 
-    public void SelectTower(int selectedTower)
-    {
-        _selectedTower = selectedTower;
-    }
+        public void Awake()
+        {
+            DontDestroyOnLoad(gameObject);
+        }
 
-    public int GetSelectedTower()
-    {
-        return _selectedTower;
+        public void SelectTower(int selectedTower)
+        {
+            _selectedTower = selectedTower;
+        }
+
+        public int GetSelectedTower()
+        {
+            return _selectedTower;
+        }
     }
 }

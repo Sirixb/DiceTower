@@ -1,9 +1,9 @@
 using System;
-using _DiceTower.Scripts.DataClasses;
+using DiceTower;
 using TMPro;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class WeaponCardUI : MonoBehaviour
     {
@@ -12,7 +12,10 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         [SerializeField] private TMP_Text[] diceValues;
 
         public event Action<Dice> OnCardSelected;
-
+        /// <summary>
+        /// Sets the given Dice object to the corresponding UI elements.
+        /// </summary>
+        /// <param name="dice">The Dice object to be set.</param>
         public void Set(Dice dice)
         {
             _dice = dice;
@@ -23,7 +26,9 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
                 diceValues[i].text = dice.values[i].ToString();
             }
         }
-
+        /// <summary>
+        /// Invokes the OnCardSelected event with the current Dice object.
+        /// </summary>
         public void SelectWeapon()
         {
             OnCardSelected?.Invoke(_dice);

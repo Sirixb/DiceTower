@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using CBS.Models;
 
 namespace CBS.Utils
 {
@@ -9,9 +7,21 @@ namespace CBS.Utils
         public const string NotCompleteText = "Achievement not yet completed";
         public const string CompleteText = "Achievement completed!";
 
-        public static string GetLockText(int level)
+        public static string GetLockText(int level, IntFilter filter)
         {
-            return string.Format("Achievement is available at the level {0}", level);
+            if (filter == IntFilter.EQUAL_OR_GREATER)
+            {
+                return string.Format("Achievement is available at the level {0}", level);
+            }
+            else if (filter == IntFilter.EQUAL_OR_LESS)
+            {
+                return string.Format("Achievements available for level {0} or below", level);
+            }
+            else if (filter == IntFilter.EQUAL)
+            {
+                return string.Format("Achievements only available at level {0}", level);
+            }
+            return string.Empty;
         }
     }
 }

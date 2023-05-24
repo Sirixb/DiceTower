@@ -2,93 +2,73 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using _DiceTower.Scripts.DataClasses;
-using _DiceTower.Scripts.GameplayScripts.GameplayUIScripts;
+using DiceTower;
+using DiceTower;
 using UnityEngine;
 
 public class DiceEnemySelectionUI : MonoBehaviour
 {
-    private List<DiceCard> _diceCards;
-    private List<EnemyCard> _enemyCards;
+    [SerializeField] private List<DiceCard> _diceCards;
+    [SerializeField] private List<EnemyCard> _enemyCards;
 
     [SerializeField] private DiceCard diceCardPrefab;
     [SerializeField] private EnemyCard enemyCardPrefab;
 
     [SerializeField] private GameObject enemiesContainer;
     [SerializeField] private GameObject dicesResultContainer;
+    
+    public List<PairedCards> pairedCards;
+    [System.Serializable] 
+    public class PairedCards
+    {
+        public DiceCard diceCard;
+        public EnemyCard enemyCard;
+
+        public PairedCards(DiceCard diceCard, EnemyCard enemyCard)
+        {
+            this.diceCard = diceCard;
+            this.enemyCard = enemyCard;
+        }
+    }
+    
 
     private int selectedCard = -1;
     public event Action<int, int> OnCardOderChanged;
+    public event Action<List<PairedCards>> OnAllCardsPaired;
+
+    private EnemyCard selectedEnemyCard;
+    private DiceCard selectedDiceCard;
 
     public void Start()
     {
         _diceCards = new List<DiceCard>();
         _enemyCards = new List<EnemyCard>();
+        pairedCards = new List<PairedCards>();
     }
 
-    public void Set(EnemyData[] enemyData, int[] diceResults) //, int intuition)
+    public void Set(EnemyData[] enemyData) //, int intuition)
     {
-        ShowEnemies(enemyData.ToList()); //, intuition);
-        ShowDices(diceResults);
+        ShowEnemies(enemyData.ToList());
     }
 
     public void ShowEnemies(List<EnemyData> enemyData) //, int intuition)
     {
+        ClearEnemyCards();
         if (enemyData.Count == 0)
         {
             Debug.LogError("No Enemies");
             return;
         }
 
-
-        for (int i = 0; i < enemyData.Count || i < _enemyCards.Count; i++)
+        for (int i = 0; i < enemyData.Count; i++)
         {
-            if (i >= _enemyCards.Count)
-            {
-                _enemyCards.Add(Instantiate(enemyCardPrefab, enemiesContainer.transform));
-            }
-
-            if (i < enemyData.Count)
-            {
-                _enemyCards[i].gameObject.SetActive(true);
-                //bool isShowingValue = ((intuition - 6)) >= i * 2;
-                _enemyCards[i].SetEnemyCard(i, enemyData[i], true);
-                _enemyCards[i].OnEnemyCardSelected -= SelectCard;
-                _enemyCards[i].OnEnemyCardSelected += SelectCard;
-                _enemyCards[i].SetDangerColor(Color.white);
-            }
-            else
-            {
-                _enemyCards[i].gameObject.SetActive(false);
-            }
+            EnemyCard newEnemyCard = Instantiate(enemyCardPrefab, enemiesContainer.transform);
+            newEnemyCard.SetEnemyCard(i, enemyData[i], true);
+            newEnemyCard.OnEnemyCardSelected -= OnSelectEnemyCard;
+            newEnemyCard.OnEnemyCardSelected += OnSelectEnemyCard;
+            newEnemyCard.SetDangerColor(Color.white);
+            _enemyCards.Add(newEnemyCard);
         }
-
-        // //TODO THIS IS FOR INTUITION, MAYBE IT'S BETTER TO CHANGE THIS LOGIC IN OTHER SCRIPT
-        // List<EnemyData> newEnemyDataList = new List<EnemyData>();
-        // newEnemyDataList.AddRange(enemyData);
-        // if (intuition >= 2)
-        // {
-        //     EnemyData minEnemy = FindMinEnemy(newEnemyDataList);
-        //
-        //     int minEnemyIndex = enemyData.IndexOf(minEnemy);
-        //     if (minEnemyIndex >= 0)
-        //     {
-        //         _enemyCards[minEnemyIndex].SetDangerColor(Color.green);
-        //     }
-        // }
-        //
-        // if (intuition >= 4)
-        // {
-        //     if (newEnemyDataList.Count >= 1)
-        //     {
-        //         EnemyData maxEnemy = FindMaxEnemy(newEnemyDataList);
-        //         int maxEnemyIndex = enemyData.IndexOf(maxEnemy);
-        //         if (maxEnemyIndex >= 0)
-        //         {
-        //             _enemyCards[maxEnemyIndex].SetDangerColor(Color.red);
-        //         }
-        //     }
-        // }
     }
 
     private EnemyData FindMaxEnemy(List<EnemyData> enemyData)
@@ -116,46 +96,150 @@ public class DiceEnemySelectionUI : MonoBehaviour
         _enemyCards[index].UpdateStats(enemyData);
     }
 
-    private void SelectCard(int index)
+    private void DeselectAllEnemyCards()
     {
-        if (index >= _diceCards.Count) return;
-        if (selectedCard < 0) //Check if there is no card selected
+        foreach (EnemyCard enemyCard in _enemyCards)
         {
-            selectedCard = index;
-            _diceCards[selectedCard].ShowSelected(true);
+            enemyCard.ShowSelected(false);
+            enemyCard.SetInteractable(true);
+        }
+
+        selectedEnemyCard = null;
+    }
+    
+    private void DeselectAllDiceCards()
+    {
+        foreach (DiceCard diceCard in _diceCards)
+        {
+            diceCard.ShowSelected(false);
+            diceCard.SetInteractable(true);
+        }
+        selectedDiceCard = null;
+    }
+    public void SetAllDiceCards(bool state)
+    {
+        foreach (DiceCard diceCard in _diceCards)
+        {
+            diceCard.gameObject.SetActive(state);
+        }
+        selectedDiceCard = null;
+    }
+
+    public void ResetAllSelections()
+    {
+        DeselectAllDiceCards();
+        DeselectAllEnemyCards();
+        pairedCards.Clear();
+        ClearDiceCards();
+    }
+
+    private void ClearDiceCards()
+    {
+        for (int i = 0; i < _diceCards.Count; i++)
+        {
+            Destroy(_diceCards[i].gameObject);
+        }
+        _diceCards.Clear();
+    }
+    
+    private void ClearEnemyCards()
+    {
+        for (int i = 0; i < _enemyCards.Count; i++)
+        {
+            DestroyImmediate(_enemyCards[i].gameObject);
+        }
+        _enemyCards.Clear();
+    }
+
+    private void OnSelectEnemyCard(int index)
+    {
+        if (index >= _enemyCards.Count)
+        {
+            return;
+        }
+
+        if (selectedEnemyCard == null)
+        {
+            _enemyCards[index].ShowSelected(true);
+            selectedEnemyCard = _enemyCards[index];
+            PairCards();
         }
         else
         {
-            OnCardOderChanged?.Invoke(selectedCard, index);
-            _diceCards[selectedCard].ShowSelected(false);
-            selectedCard = -1;
+            selectedEnemyCard.ShowSelected(false);
+            selectedEnemyCard.SetInteractable(true);
+            selectedEnemyCard = null;
         }
     }
 
-    public void ShowDices(int[] diceResults)
+    private void SelectDiceCard(int index)
     {
-        for (int i = 0; i < diceResults.Length || i < _diceCards.Count; i++)
+        if (index >= _diceCards.Count)
         {
-            if (i >= _diceCards.Count)
-            {
-                _diceCards.Add(Instantiate(diceCardPrefab, dicesResultContainer.transform));
-            }
+            return;
+        };
 
-            if (i < diceResults.Length)
+        if (selectedDiceCard == null)
+        {
+            _diceCards[index].ShowSelected(true);
+            selectedDiceCard = _diceCards[index];
+            PairCards();
+        }
+        else
+        {
+            selectedDiceCard.ShowSelected(false);
+            selectedDiceCard.SetInteractable(true);
+            selectedDiceCard = null;
+        }
+    }
+
+    private void PairCards()
+    {
+        if (selectedEnemyCard != null)
+        {
+            if (selectedDiceCard != null)
             {
-                _diceCards[i].gameObject.SetActive(true);
-                _diceCards[i].Set(i, diceResults[i], Color.blue);
-                _diceCards[i].OnDiceSelected -= SelectCard;
-                _diceCards[i].OnDiceSelected += SelectCard;
-            }
-            else
-            {
-                _diceCards[i].gameObject.SetActive(false);
+                pairedCards.Add(new PairedCards(selectedDiceCard, selectedEnemyCard));
+                selectedEnemyCard.SetInteractable(false);
+                selectedDiceCard.SetInteractable(false);
+                selectedEnemyCard = null;
+                selectedDiceCard = null;
+                CheckCompleteCardSelection();
             }
         }
     }
 
-    public void AnimateDiceCard(int diceIndex, int result, bool isCritic)
+    private void CheckCompleteCardSelection()
+    {
+        if (pairedCards.Count == _diceCards.Count)
+        {
+            //JLJ - send Calculate
+            OnAllCardsPaired?.Invoke(pairedCards);
+        }
+    }
+
+    public void ShowDices(List<DiceResponse> diceResults)
+    {
+        if (diceResults.Count == 0)
+        {
+            Debug.LogError("No Dice Results");
+        }
+        
+        ClearDiceCards();
+        
+        for (int i = 0; i < diceResults.Count; i++)
+        {
+
+            DiceCard newDiceCard = Instantiate(diceCardPrefab, dicesResultContainer.transform);
+            newDiceCard.gameObject.SetActive(true);
+            newDiceCard.Set(i, diceResults[i], Color.blue);
+            newDiceCard.OnDiceSelected -= SelectDiceCard;
+            newDiceCard.OnDiceSelected += SelectDiceCard;
+            _diceCards.Add(newDiceCard);
+        }
+    }
+
+    public void AnimateDiceCard(int diceIndex, DiceResponse result, bool isCritic)
     {
         if (diceIndex >= _diceCards.Count) return;
         if (isCritic)

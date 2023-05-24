@@ -1,11 +1,11 @@
 using System;
 using System.Collections.Generic;
-using _DiceTower.Scripts.DataClasses;
+using DiceTower;
 using Doozy.Runtime.UIManager.Components;
 using TMPro;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class MapUILevel : MonoBehaviour
     {
@@ -17,6 +17,10 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         [SerializeField] private UIButton roomButton;
         private RoomData _roomData;
 
+        /// <summary>
+        /// Sets the level of the map UI
+        /// </summary>
+        /// <param name="layerIndex">
         public void SetLevel(int layerIndex, int index, RoomData roomData,int currentLayer, bool isActive)
         {
             this._index = index;
@@ -29,12 +33,18 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
                 roomName.text = $"completed";
             }
         }
-
+        /// <summary>
+        /// Gets the connections of the room
+        /// </summary>
+        /// <returns>The connections of the room</returns>
         public List<int> GetConnections()
         {
             return _roomData.connections;
         }
-
+        /// <summary>
+        /// Sets the level of the map UI
+        /// </summary>
+        /// <param name="layerIndex">
         public void SelectLevel()
         {
             OnLevelSelected?.Invoke(_layerIndex, _index);

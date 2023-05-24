@@ -1,63 +1,85 @@
-﻿using System;
+﻿using CBS.Models;
+using System;
+using System.Collections.Generic;
 
 namespace CBS
 {
     public interface ICBSItems
     {
         /// <summary>
-        /// Notify when item was purchased.
+        /// Notify when cbs item was purchased.
         /// </summary>
-        event Action<CBSPurchaseItemResult> OnItemPurchased;
+        event Action<CBSPurchaseItemWithCurrencyResult> OnItemPurchased;
         /// <summary>
-        /// Notify when items pack was purchased.
+        /// Notify when cbs item was purchased with real money.
         /// </summary>
-        event Action<PurchasePackResult> OnPackPurchased;
+        event Action<CBSPurchaseItemWithRealMoneyResult> OnItemPurchasedWithRealMoney;
         /// <summary>
-        /// Notify when loot box was purchased.
+        /// Notify when items was granted to user.
         /// </summary>
-        event Action<PurchaseLootboxResult> OnLootboxPurchased;
-        /// <summary>
-        /// Notify when item was granted to user.
-        /// </summary>
-        event Action<GrantItemResult> OnItemGranted;
-        /// <summary>
-        /// Notify when items pack was granted to user.
-        /// </summary>
-        event Action<GrandPackResult> OnPackGranted;
-        /// <summary>
-        /// Notify when loot box was granted to user.
-        /// </summary>
-        event Action<GrandLootboxResult> OnLootboxGranted;
+        event Action<CBSGrantItemsResult> OnItemGranted;
 
         /// <summary>
-        /// Updates the state of all items from the Playfab database. Do not use unnecessarily. This method is called at login.
+        /// Cached list of all cbs items available for playfab
+        /// </summary>
+        List<CBSItem> AllItems { get; }
+        /// <summary>
+        /// Cached list of all cbs packs available for playfab
+        /// </summary>
+        List<CBSItemPack> AllPacks { get; }
+        /// <summary>
+        /// Cached list of all cbs lootboxes available for playfab
+        /// </summary>
+        List<CBSLootbox> AllLootboxes { get; }
+        /// <summary>
+        /// Cached recipes data from playfab.
+        /// </summary>
+        CBSRecipeContainer Recipes { get; }
+        /// <summary>
+        /// Cached upgrades data from playfab.
+        /// </summary>
+        CBSItemUpgradesContainer Upgrades { get; }
+        /// <summary>
+        /// Dictionary of all cbs items (include packs and lutboxes).
+        /// </summary>
+        Dictionary<string, CBSBaseItem> ItemsDictionary { get; }
+
+        /// <summary>
+        /// Cached list of cbs items categories.
+        /// </summary>
+        string[] ItemCategories { get; }
+        /// <summary>
+        /// Cached list of cbs packs categories.
+        /// </summary>
+        string[] PackCategories { get; }
+        /// <summary>
+        /// Cached list of cbs lootbox categories.
+        /// </summary>
+        string[] LootboxCategories { get; }
+
+        /// <summary>
+        /// Updates the state of all items from the Playfab database(include recipes, upgrades, categories). Do not use unnecessarily. This method is called at login.
         /// </summary>
         /// <param name="result"></param>
-        void FetchAll(Action<FetchAllResult> result);
+        void FetchAll(Action<CBSFetchAllResult> result);
 
         /// <summary>
         /// Get all categories by specific items type.
         /// </summary>
         /// <param name="type"></param>
         /// <param name="result"></param>
-        void GetCategories(ItemType type, Action<GetCategoriesResult> result);
+        void GetCategories(ItemType type, Action<CBSGetCategoriesResult> result);
         /// <summary>
-        /// Get all items available from Playfab database.
+        /// Get all items by type or categoty.
         /// </summary>
         /// <param name="result"></param>
-        void GetItems(Action<GetItemsResult> result);
+        void GetCBSItems(CBSGetItemsRequest request, Action<CBSGetItemsResult> result);
         /// <summary>
-        /// Get all items available from Playfab database by category.
-        /// </summary>
-        /// <param name="category"></param>
-        /// <param name="result"></param>
-        void GetItemsByCategory(string category, Action<GetItemsResult> result);
-        /// <summary>
-        /// Get specific item information by id.
+        /// Get specific cbs item information by id.
         /// </summary>
         /// <param name="itemID"></param>
         /// <param name="result"></param>
-        void GetItemByID(string itemID, Action<GetItemResult> result);
+        void GetCBSItemByID(string itemID, Action<CBSGetItemResult> result);
         /// <summary>
         /// Purchase item by id. The currency will be debited automatically and the item will be added to the inventory.
         /// </summary>
@@ -65,83 +87,41 @@ namespace CBS
         /// <param name="currencyCode"></param>
         /// <param name="currencyValue"></param>
         /// <param name="result"></param>
-        void PurchaseItem(string itemID, string currencyCode, int currencyValue, Action<CBSPurchaseItemResult> result);
+        void PurchaseCBSItemWithCurrency(string itemID, string currencyCode, int currencyValue, Action<CBSPurchaseItemWithCurrencyResult> result);
         /// <summary>
-        /// Add item to user. The item automatically goes into inventory.
+        /// Purchase item with Unity IAP module. Currently working with iOS/Android only
         /// </summary>
         /// <param name="itemID"></param>
         /// <param name="result"></param>
-        void GrantItem(string itemID, Action<GrantItemResult> result);
+        void PurchaseCBSItemWithRealMoney(string itemID, Action<CBSPurchaseItemWithRealMoneyResult> result);
         /// <summary>
-        /// Add items to user. The items automatically goes into inventory.
+        /// Add item to to current auth user. The item automatically goes into inventory.
+        /// </summary>
+        /// <param name="itemID"></param>
+        /// <param name="result"></param>
+        void GrantItem(string itemID, Action<CBSGrantItemsResult> result);
+        /// <summary>
+        /// Add items to current auth user. The items automatically goes into inventory.
         /// </summary>
         /// <param name="itemsID"></param>
         /// <param name="result"></param>
-        void GrantItems(string[] itemsID, Action<GrantItemsResult> result);
+        void GrantItems(string[] itemsID, Action<CBSGrantItemsResult> result);
 
         /// <summary>
-        /// Get all items packs available from Playfab database.
+        /// Add item to profile by id. The item automatically goes into inventory.
         /// </summary>
+        /// <param name="itemID"></param>
         /// <param name="result"></param>
-        void GetPacks(Action<GetPacksResult> result);
-        /// <summary>
-        /// Get all items packs available from Playfab database by category.
-        /// </summary>
-        /// <param name="category"></param>
-        /// <param name="result"></param>
-        void GetPacksByCategory(string category, Action<GetPacksResult> result);
-        /// <summary>
-        /// Get specific items pack information by id.
-        /// </summary>
-        /// <param name="packID"></param>
-        /// <param name="result"></param>
-        void GetPackByID(string packID, Action<GetPackResult> result);
-        /// <summary>
-        /// Purchase items pack by id. The currency will be debited automatically and the items from pack will be added to the inventory.
-        /// </summary>
-        /// <param name="packID"></param>
-        /// <param name="currencyCode"></param>
-        /// <param name="currencyValue"></param>
-        /// <param name="result"></param>
-        void PurchasePack(string packID, string currencyCode, int currencyValue, Action<PurchasePackResult> result);
-        /// <summary>
-        /// Add items pack to user. The items from pack automatically goes into inventory.
-        /// </summary>
-        /// <param name="packID"></param>
-        /// <param name="result"></param>
-        void GrantPack(string packID, Action<GrandPackResult> result);
+        void GrantItemToProfile(string profileID, string itemID, Action<CBSGrantItemsResult> result);
 
         /// <summary>
-        /// Get all loot boxws available from Playfab database.
+        /// Add items to profile by id. The item automatically goes into inventory.
         /// </summary>
+        /// <param name="profileID"></param>
+        /// <param name="itemsIDs"></param>
         /// <param name="result"></param>
-        void GetLootboxes(Action<GetLootboxesResult> result);
-        /// <summary>
-        /// Get all loot boxws available from Playfab database by category.
-        /// </summary>
-        /// <param name="category"></param>
-        /// <param name="result"></param>
-        void GetLootboxesByCategory(string category, Action<GetLootboxesResult> result);
-        /// <summary>
-        /// Get specific loot box information by id.
-        /// </summary>
-        /// <param name="lootboxID"></param>
-        /// <param name="result"></param>
-        void GetLootboxByID(string lootboxID, Action<GetLootboxResult> result);
-        /// <summary>
-        /// Purchase loot box by id. The currency will be debited automatically and the loot box will be added to the inventory.
-        /// </summary>
-        /// <param name="lootboxID"></param>
-        /// <param name="currencyCode"></param>
-        /// <param name="currencyValue"></param>
-        /// <param name="result"></param>
-        void PurchaseLootbox(string lootboxID, string currencyCode, int currencyValue, Action<PurchaseLootboxResult> result);
-        /// <summary>
-        /// Add loot box to user. The loot box automatically goes into inventory.
-        /// </summary>
-        /// <param name="lootboxID"></param>
-        /// <param name="result"></param>
-        void GrantLootbox(string lootboxID, Action<GrandLootboxResult> result);
+        void GrantItemsToProfile(string profileID, string[] itemsIDs, Action<CBSGrantItemsResult> result);
+
         /// <summary>
         /// Get item from cached dictionary
         /// </summary>

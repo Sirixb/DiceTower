@@ -1,0 +1,71 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7cde67b51b13e7241ac4f66aa08b2a9e, type: 3}
+  m_Name: MinigameDatabase
+  m_EditorClassIdentifier: 
+  <MinigameDatabase>k__BackingField:
+    minigameDatas:
+    - minigameEnumName: RockPaperScissor
+      minigameName: Rock, Paper & Scissor
+      rockPaperScissorModel:
+        duration: 3
+      tileAndTrapsModel:
+        matrixLenght: 3
+      theStrawWarriorsModel:
+        bombWarriors: 1
+        warriorsGrid:
+          widthCount: 0
+          heightCount: 0
+        warriorsDefeatedPrizeModels:
+        - defeatRequiredQuantity: 0
+          coinsPrize: 0
+    - minigameEnumName: TilesAndTraps
+      minigameName: Tiles & Traps
+      rockPaperScissorModel:
+        duration: 0
+      tileAndTrapsModel:
+        matrixLenght: 3
+      theStrawWarriorsModel:
+        bombWarriors: 1
+        warriorsGrid:
+          widthCount: 0
+          heightCount: 0
+        warriorsDefeatedPrizeModels: []
+    - minigameEnumName: TheStrawWarriors
+      minigameName: The Straw Warriors
+      rockPaperScissorModel:
+        duration: 0
+      tileAndTrapsModel:
+        matrixLenght: 3
+      theStrawWarriorsModel:
+        bombWarriors: 1
+        warriorsGrid:
+          widthCount: 3
+          heightCount: 2
+        warriorsDefeatedPrizeModels:
+        - defeatRequiredQuantity: 1
+          coinsPrize: 0
+        - defeatRequiredQuantity: 2
+          coinsPrize: 1
+        - defeatRequiredQuantity: 3
+          coinsPrize: 1
+        - defeatRequiredQuantity: 4
+          coinsPrize: 2
+        - defeatRequiredQuantity: 5
+          coinsPrize: 2
+        - defeatRequiredQuantity: 6
+          coinsPrize: 2
+    minigameRooms:
+    - minigameRoomType: 1
+      minigamesTypes: 0100000003000000
+    - minigameRoomType: 2
+      minigamesTypes: 02000000

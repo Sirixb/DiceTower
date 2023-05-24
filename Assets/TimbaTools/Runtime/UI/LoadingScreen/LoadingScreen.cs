@@ -5,7 +5,7 @@ using UnityEngine.UI;
 using TMPro;
 using System.Collections;
 
-public class LoadingScreen : MonoBehaviour, IService {
+public class LoadingScreen : MonoBehaviour {
     public LoadingScreenType[] loadingScreenTypes;
 
     private GameObject loadingType;

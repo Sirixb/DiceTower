@@ -1,19 +1,58 @@
-using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using UnityEditor;
 using UnityEngine;
 
-namespace _DiceTower.Scripts.DataClasses
+namespace DiceTower
 {
-    public class DataBaseManager : MonoBehaviour, IService
+    public class DataBaseManager : MonoBehaviour
     {
         [SerializeField] private DiceDB diceDB;
+        [SerializeField] private TowersData towers;
+        public MinigameDatabase MinigameDatabase { get; private set; }
 
-        public Dice[] GetAllDices()
+        private bool _isDataLoaded = false;
+
+        #region Testing Only
+        //THIS IS ONLY FOR TESTING BUT IT SHOULD BE REMOVED, OR MAKE IT UNITY EDITOR ONLY, THIS DATA SHOULDN'T BE INSIDE THE GAME
+        [SerializeField] private TowerContainer towerContainer;
+        [SerializeField] private MinigameLocalTitleData minigameLocalTitleData;
+#if UNITY_EDITOR
+
+        public void Awake()
         {
-            return diceDB.dices;
+            MinigameDatabase = (MinigameDatabase)minigameLocalTitleData.MinigameDatabase.Clone();
+        }
+#endif
+        #endregion
+
+        public void OnDataLoaded(Dictionary<string, string> result)
+        {
+            towers = JsonUtility.FromJson<TowersData>(result["TowersData"]);
+            diceDB = JsonUtility.FromJson<DiceDB>(result["DiceDB"]);
+            MinigameDatabase = JsonUtility.FromJson<MinigameDatabase>(result[MinigameDatabase.DATABASE_ID]);
+            _isDataLoaded = true;
+        }
+
+        public TowerMap GetMainRoadTower(string id)
+        {
+            TowerMapScriptable towerMapScriptable = towerContainer.mainRoadTowers.First(x => x.towerMap.id == id);
+            return towerMapScriptable == null ? null : (TowerMap)towerMapScriptable.towerMap.Clone();
+        }
+
+        public TowersData GetTowersData()
+        {
+            return towers;
+        }
+
+        public DiceDB GetAllDices()
+        {
+            return diceDB;
+        }
+
+        public Dice GetDice(DiceEnum id)
+        {
+            return GetDice(id.ToString());
         }
 
         public Dice GetDice(string id)
@@ -21,11 +60,10 @@ namespace _DiceTower.Scripts.DataClasses
             return diceDB.dices.FirstOrDefault((x) => x.id == id);
         }
 
-
 #if UNITY_EDITOR
 
-        [Sirenix.OdinInspector.Button]
-        public void GenerateDiceJson()
+        // Editor Button
+        public void _GenerateDiceJson()
         {
             GenerateJson(diceDB);
         }
@@ -42,24 +80,25 @@ namespace _DiceTower.Scripts.DataClasses
             }
 
             File.WriteAllText(path, json);
-            AssetDatabase.Refresh();
+            UnityEditor.AssetDatabase.Refresh();
         }
 
-        [Sirenix.OdinInspector.Button]
-        public void CreateDiceEnum()
+        // Editor Button
+        public void _CreateDiceEnum()
         {
             string diceEnumName = "DiceEnum";
-            var path = $"{Application.dataPath}/_DiceTower/Scripts/DataClasses/{diceEnumName}.cs";
+            var path = $"{Application.dataPath}/_DiceTower/Scripts/DataClasses/SharedModels/{diceEnumName}.cs";
 
-            string enumStr = "public enum " + $"{diceEnumName}" + "\n" +
-                             "{\n";
+            string enumStr = "namespace _DiceTower \n" + "{\n";
+            enumStr += "public enum " + $"{diceEnumName}" + "\n" +
+                       "{\n";
             for (int i = 0; i < diceDB.dices.Length; i++)
             {
                 enumStr += $"{diceDB.dices[i].id},\n";
             }
 
             enumStr += "}\n";
-
+            enumStr += "}";
 
             if (File.Exists(path))
             {
@@ -67,12 +106,35 @@ namespace _DiceTower.Scripts.DataClasses
             }
 
             File.WriteAllText(path, enumStr);
-            AssetDatabase.Refresh();
+            UnityEditor.AssetDatabase.Refresh();
+        }
+
+        // Editor Button
+        public void _CreateMinigameEnum()
+        {
+            string MinigameEnumName = "MinigameType";
+            var path = $"{Application.dataPath}/_DiceTower/Scripts/DataClasses/SharedModels/{MinigameEnumName}.cs";
+
+            string enumStr = "namespace _DiceTower \n" + "{\n";
+            enumStr += "    public enum " + $"{MinigameEnumName}" + "\n" +
+                       "    {\n        None = 0,\n";
+            for (int i = 0; i < minigameLocalTitleData.MinigameDatabase.minigameDatas.Length; i++)
+                enumStr += $"        {minigameLocalTitleData.MinigameDatabase.minigameDatas[i].minigameEnumName}{(i < minigameLocalTitleData.MinigameDatabase.minigameDatas.Length - 1 ? "," : "")}\n";
+
+            enumStr += "    }\n}";
+
+            if (File.Exists(path))
+            {
+                File.Delete(path);
+            }
+
+            File.WriteAllText(path, enumStr);
+            UnityEditor.AssetDatabase.Refresh();
         }
 #endif
         public bool IsReady()
         {
-            return true;
+            return _isDataLoaded;
         }
     }
 }

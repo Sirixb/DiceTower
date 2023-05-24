@@ -1,9 +1,8 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
-using CBS.Core;
+using CBS.Models;
 using CBS.Scriptable;
 using PlayFab.AdminModels;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEditor;
@@ -22,7 +21,7 @@ namespace CBS.Editor.Window
         private static Action<RoulettePosition> ModifyCallback { get; set; }
         private static bool IncludeCurrencies { get; set; }
 
-        private static PrizeObject Bundle { get; set; }
+        private static RewardObject Bundle { get; set; }
         private static RoulettePosition RoulettePosition { get; set; }
 
         private string SelectedItemID { get; set; }
@@ -58,7 +57,7 @@ namespace CBS.Editor.Window
             Currencies = request.currencies;
             IncludeCurrencies = request.includeCurencies;
             RoulettePosition = request.position ?? new RoulettePosition();
-            Bundle = request.position.Prize ?? new PrizeObject();
+            Bundle = request.position.Reward ?? new RewardObject();
             Bundle.BundledItems = Bundle.BundledItems ?? new List<string>();
             Bundle.Lootboxes = Bundle.Lootboxes ?? new List<string>();
             Bundle.BundledVirtualCurrencies = Bundle.BundledVirtualCurrencies ?? new Dictionary<string, uint>();
@@ -70,7 +69,7 @@ namespace CBS.Editor.Window
             window.minSize = window.maxSize;
             window.Init();
             window.ShowUtility();
-            
+
         }
 
         private void Hide()
@@ -186,7 +185,6 @@ namespace CBS.Editor.Window
                 {
                     if (itemList.Count > 0)
                     {
-                        Debug.Log("On category selected");
                         string category = itemList[selectedCategory];
                         AllItemsIDs = AllItems.Where(i => i.Tags[0] == category).Select(x => x.ItemId).ToArray();
                     }
@@ -271,7 +269,6 @@ namespace CBS.Editor.Window
                 int selectedLootCategory = EditorGUILayout.Popup(SelectedLootCatagoryID == -1 ? 0 : SelectedLootCatagoryID, lootBoxList.ToArray());
                 if (selectedLootCategory != SelectedLootCatagoryID)
                 {
-                    Debug.Log("On category selected");
                     if (lootBoxList.Count > 0)
                     {
                         string category = lootBoxList[selectedLootCategory];
@@ -371,10 +368,6 @@ namespace CBS.Editor.Window
                         ModifyCallback?.Invoke(RoulettePosition);
                         Hide();
                     }
-                    else
-                    {
-                        Debug.Log("Not valid input");
-                    }
                 }
                 if (GUILayout.Button("Close"))
                 {
@@ -389,7 +382,7 @@ namespace CBS.Editor.Window
         {
             position.ID = ID;
             position.DisplayName = DisplayName;
-            position.Prize = Bundle;
+            position.Reward = Bundle;
             position.Weight = Weight;
 
             if (IconSprite == null)
@@ -406,7 +399,7 @@ namespace CBS.Editor.Window
         {
             if (string.IsNullOrEmpty(ID))
                 return false;
-            if (RoulettePosition.Prize == null || RoulettePosition.Prize.IsEmpty())
+            if (RoulettePosition.Reward == null || RoulettePosition.Reward.IsEmpty())
                 return false;
             return true;
         }

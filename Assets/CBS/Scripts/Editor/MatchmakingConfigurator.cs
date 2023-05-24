@@ -1,17 +1,16 @@
 ﻿#if ENABLE_PLAYFABADMIN_API
-using PlayFab;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-using PlayFab.AdminModels;
-using UnityEditor;
-using System.Linq;
-using System;
+using CBS.Editor.Window;
+using CBS.Models;
 using CBS.Playfab;
 using CBS.Scriptable;
-using PlayFab.MultiplayerModels;
+using CBS.Utils;
+using PlayFab;
 using PlayFab.ClientModels;
-using CBS.Editor.Window;
+using PlayFab.MultiplayerModels;
+using System;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
 
 namespace CBS.Editor
 {
@@ -82,7 +81,8 @@ namespace CBS.Editor
             GUILayout.FlexibleSpace();
             if (EditorUtils.DrawButton("Add new queue", EditorData.AddColor, 12, AddButtonOptions))
             {
-                AddMatchmakingQueueWindow.Show(newItem => {
+                AddMatchmakingQueueWindow.Show(newItem =>
+                {
                     AddNewQueue(newItem);
                 }, new MatchmakingQueueConfig(), ItemAction.ADD);
                 GUIUtility.ExitGUI();
@@ -132,7 +132,8 @@ namespace CBS.Editor
                     GUILayout.Space(50);
                     if (EditorUtils.DrawButton("Configurate", EditorData.AddPrizeColor, 12, new GUILayoutOption[] { GUILayout.MaxWidth(150), GUILayout.Height(50) }))
                     {
-                        AddMatchmakingQueueWindow.Show(newItem => {
+                        AddMatchmakingQueueWindow.Show(newItem =>
+                        {
                             AddNewQueue(newItem);
                         }, queue, ItemAction.EDIT);
                         GUIUtility.ExitGUI();
@@ -167,15 +168,18 @@ namespace CBS.Editor
         private void AuthPlayer()
         {
             ShowProgress();
-            var request = new LoginWithCustomIDRequest {
+            var request = new LoginWithCustomIDRequest
+            {
                 CreateAccount = true,
                 CustomId = SystemInfo.deviceUniqueIdentifier
             };
-            
-            PlayFabClientAPI.LoginWithCustomID(request, onLogin => {
+
+            PlayFabClientAPI.LoginWithCustomID(request, onLogin =>
+            {
                 PlayFabID = onLogin.PlayFabId;
                 GetEntityToken(GetMatchmakingList);
-            }, onFailed => {
+            }, onFailed =>
+            {
                 OnGetMatchmakingListFailed(onFailed);
             });
         }
@@ -190,7 +194,6 @@ namespace CBS.Editor
                 request,
                 result =>
                 {
-                    Debug.Log("On Get Entity Token "+ result.EntityToken);
                     TitleEntityToken = result.EntityToken;
                     onGet?.Invoke();
                 },
@@ -205,21 +208,19 @@ namespace CBS.Editor
         private void GetMatchmakingList()
         {
             ShowProgress();
-            FabMatchmaking.GetMatchmakingList(onGet => { 
+            FabMatchmaking.GetMatchmakingList(onGet =>
+            {
                 if (onGet.Error != null)
                 {
-                    Debug.Log(onGet.Error.Message);
                     OnGetMatchmakingListFailed(null);
                 }
                 else
                 {
-                    Debug.Log(onGet.FunctionResult);
-                    var rawResult = onGet.FunctionResult.ToString();
-                    var jsonPlugin = PluginManager.GetPlugin<ISerializerPlugin>(PluginContract.PlayFab_Serializer);
-                    var result = jsonPlugin.DeserializeObject<ListMatchmakingQueuesResult>(rawResult);
+                    var result = onGet.GetResult<ListMatchmakingQueuesResult>();
                     OnGetMatchmakingList(result);
                 }
-            }, onFailed => {
+            }, onFailed =>
+            {
                 OnGetMatchmakingListFailed(onFailed);
             });
         }
@@ -229,7 +230,6 @@ namespace CBS.Editor
         {
             HideProgress();
             MatchmakingQueues = result.MatchMakingQueues;
-            Debug.Log("MatchmakingQueues Count = "+ MatchmakingQueues.Count);
         }
 
         private void OnGetMatchmakingListFailed(PlayFabError error)
@@ -242,29 +242,26 @@ namespace CBS.Editor
         private void AddNewQueue(MatchmakingQueueConfig queueConfig)
         {
             ShowProgress();
-            Debug.Log(JsonUtility.ToJson(queueConfig));
-            FabMatchmaking.UpdateMatchmakingQueue(queueConfig, onUpdate => {
+            FabMatchmaking.UpdateMatchmakingQueue(queueConfig, onUpdate =>
+            {
                 if (onUpdate.Error != null)
                 {
-                    Debug.Log(onUpdate.Error.ToJson());
                     OnUpdateQueueFailed(null);
                 }
                 else
                 {
-                    var rawResult = onUpdate.FunctionResult.ToString();
-                    var jsonPlugin = PluginManager.GetPlugin<ISerializerPlugin>(PluginContract.PlayFab_Serializer);
-                    var result = jsonPlugin.DeserializeObject<SetMatchmakingQueueResult>(rawResult);
+                    var result = onUpdate.GetResult<SetMatchmakingQueueResult>();
 
                     OnUpdateQueue(result);
                 }
-            }, onFailed => {
+            }, onFailed =>
+            {
                 OnUpdateQueueFailed(onFailed);
             });
         }
 
         private void OnUpdateQueue(SetMatchmakingQueueResult result)
         {
-            Debug.Log("OnUpdateQueue " + result.ToJson());
             HideProgress();
             GetMatchmakingList();
         }
@@ -282,7 +279,8 @@ namespace CBS.Editor
 
             string queueName = queueConfig.Name;
 
-            FabMatchmaking.RemoveMatchmakingQueue(queueName, onRemove => { 
+            FabMatchmaking.RemoveMatchmakingQueue(queueName, onRemove =>
+            {
                 if (onRemove.Error != null)
                 {
                     HideProgress();
@@ -293,7 +291,8 @@ namespace CBS.Editor
                     HideProgress();
                     GetMatchmakingList();
                 }
-            }, onFailed => {
+            }, onFailed =>
+            {
                 HideProgress();
                 AddErrorLog(onFailed);
             });
@@ -302,7 +301,8 @@ namespace CBS.Editor
         // import default
         private void ImportDefaultQueues()
         {
-            var singleQueues = new MatchmakingQueueConfig {
+            var singleQueues = new MatchmakingQueueConfig
+            {
                 Name = "SingleGame",
                 MaxMatchSize = 2,
                 MinMatchSize = 2
@@ -320,7 +320,7 @@ namespace CBS.Editor
                 Name = "TeamGame",
                 MaxMatchSize = 10,
                 MinMatchSize = 10,
-                Teams = new List<MatchmakingQueueTeam>() { 
+                Teams = new List<MatchmakingQueueTeam>() {
                     new MatchmakingQueueTeam{
                         Name = "Blue",
                         MaxTeamSize = 5,

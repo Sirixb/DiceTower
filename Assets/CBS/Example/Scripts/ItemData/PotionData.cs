@@ -1,10 +1,6 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-namespace CBS.Example
+﻿namespace CBS.Example
 {
-    public class PotionData : CBSItemData
+    public class PotionData : CBSItemCustomData
     {
         public int Health;
         public int Duration;

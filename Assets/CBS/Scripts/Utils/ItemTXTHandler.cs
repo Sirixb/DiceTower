@@ -1,8 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-namespace CBS.Utils
+﻿namespace CBS.Utils
 {
     public class ItemTXTHandler
     {
@@ -17,5 +13,19 @@ namespace CBS.Utils
 
         public const string RequestUnEquipTitle = "Unequip this item?";
         public const string RequestUnEquipBody = "Are you sure you want to unequip this item?";
+
+        public const string CraftItemTitle = "You are successfully craft item";
+
+        public static string GetUpgradeTitle(int nextLevelIndex, bool isMax)
+        {
+            if (isMax)
+            {
+                return "Max level reached!";
+            }
+            else
+            {
+                return "Next upgrade level - " + nextLevelIndex.ToString();
+            }
+        }
     }
 }

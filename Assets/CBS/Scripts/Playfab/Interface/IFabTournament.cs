@@ -1,18 +1,15 @@
 ﻿using PlayFab;
-using PlayFab.ClientModels;
+using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 public interface IFabTournament
 {
-    void GetTournamentState(string profileID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed);
-    void FindAndJoinTournament(string profileID, string playerEntityID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnJoin, Action<PlayFabError> OnFailed);
-    void LeaveTournament(string profileID, string playerEntityID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
-    void UpdateTournamentPoint(string profileID, int point, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed);
-    void AddTournamentPoint(string profileID, int point, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed);
-    void FinishTournament(string profileID, string playerEntityID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnFinish, Action<PlayFabError> OnFailed);
-    void GetTournamentDataByID(string tournamentID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
-    void GetAllTournaments(Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnGet, Action<PlayFabError> OnFailed);
+    void GetTournamentState(string profileID, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed);
+    void FindAndJoinTournament(string profileID, string playerEntityID, Action<ExecuteFunctionResult> onJoin, Action<PlayFabError> onFailed);
+    void LeaveTournament(string profileID, string playerEntityID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
+    void UpdateTournamentPoint(string profileID, int point, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed);
+    void AddTournamentPoint(string profileID, int point, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed);
+    void FinishTournament(string profileID, string playerEntityID, Action<ExecuteFunctionResult> onFinish, Action<PlayFabError> onFailed);
+    void GetTournamentDataByID(string tournamentID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
+    void GetAllTournaments(Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 }

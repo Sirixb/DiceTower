@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using CBS.Models;
+using System;
 
 namespace CBS
 {
@@ -11,12 +9,12 @@ namespace CBS
         /// Get list of all roulette positions
         /// </summary>
         /// <param name="result"></param>
-        void GetRouletteTable(Action<GetRouletteTableResult> result);
+        void GetRouletteTable(Action<CBSGetRouletteTableResult> result);
 
         /// <summary>
         /// Start spin roulette and get spin result
         /// </summary>
         /// <param name="result"></param>
-        void Spin(Action<SpinRouletteResult> result);
+        void Spin(Action<CBSSpinRouletteResult> result);
     }
 }

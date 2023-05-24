@@ -1,18 +1,20 @@
 ﻿using PlayFab;
-using PlayFab.ClientModels;
+using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Playfab
 {
     public interface IFabInventory
     {
-        void GetInventory(Action<GetUserInventoryResult> OnGet, Action<PlayFabError> OnFailed);
-        void RemoveInventoryItem(string inventoryID, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnRemove, Action<PlayFabError> OnFailed);
-        void ConsumeItem(string instanceID, int count, Action<ConsumeItemResult> OnConsume, Action<PlayFabError> OnFailed);
-        void SetItemCustomData(UpdateInventoryCustomDataRequest requestData, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed);
-        void UnlockContainer(string instanceID, Action<UnlockContainerItemResult> OnUnlock, Action<PlayFabError> OnFailed);
+        void GetInventory(string profileID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
+        void GetItemByInventoryID(string profileID, string inventoryItemID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
+        void GetLootBoxes(string profileID, string lootboxesIDsRaw, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
+        void GetLootBoxesBadge(string profileID, string lootboxesIDsRaw, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
+        void SetItemEquipState(string profileID, string inventoryItemID, bool state, Action<ExecuteFunctionResult> onRemove, Action<PlayFabError> onFailed);
+        void RemokeInventoryItemsFromProfile(string profileID, string[] inventoryIDs, Action<ExecuteFunctionResult> onRemove, Action<PlayFabError> onFailed);
+        void ConsumeItem(string profileID, string instanceID, int count, Action<ExecuteFunctionResult> onConsume, Action<PlayFabError> onFailed);
+        void ModifyItemUsesCount(string profileID, string instanceID, int count, Action<ExecuteFunctionResult> onModify, Action<PlayFabError> onFailed);
+        void UpdateItemDataByKey(string profileID, string inventoryItemID, string dataKey, string dataValue, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed);
+        void UnlockContainer(string profileID, string inventoryItemID, Action<ExecuteFunctionResult> onUnlock, Action<PlayFabError> onFailed);
     }
 }

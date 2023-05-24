@@ -1,6 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using UnityEngine;
 
 namespace CBS.Scriptable
 {
@@ -14,5 +12,8 @@ namespace CBS.Scriptable
         public GameObject BubbleChatMessage;
         public GameObject ClanChatMessage;
         public GameObject SimpleChatView;
+        public GameObject StickerSlot;
+        public GameObject ItemSlot;
+        public GameObject DialogSlot;
     }
 }

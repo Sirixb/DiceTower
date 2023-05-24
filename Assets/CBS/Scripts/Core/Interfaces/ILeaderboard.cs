@@ -1,7 +1,5 @@
-﻿using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using CBS.Models;
+using System;
 
 namespace CBS
 {
@@ -11,76 +9,97 @@ namespace CBS
         /// Get users leaderboard based by player level/xp
         /// </summary>
         /// <param name="result"></param>
-        void GetLevelLeadearboard(Action<GetLeaderboardResult> result);
+        void GetLevelLeadearboard(CBSGetLevelLeaderboardRequest request, Action<CBSGetLeaderboardResult> result);
 
         /// <summary>
         /// Get friends leaderboard based by player level/xp
         /// </summary>
         /// <param name="result"></param>
-        void GetFriendsLeadearboard(Action<GetLeaderboardResult> result);
+        void GetFriendsLeadearboard(CBSGetLeaderboardRequest request, Action<CBSGetLeaderboardResult> result);
 
         /// <summary>
         /// Get users leaderboard based on custom statistics.
         /// </summary>
         /// <param name="statisticName"></param>
         /// <param name="result"></param>
-        void GetLeadearboardByStatistic(string statisticName, Action<GetLeaderboardResult> result);
+        void GetLeadearboard(CBSGetLeaderboardRequest request, Action<CBSGetLeaderboardResult> result);
 
         /// <summary>
-        /// Update custom statisitc points
+        /// Get leaderboard by profile id
+        /// </summary>
+        /// <param name="profileID"></param>
+        /// <param name="request"></param>
+        /// <param name="result"></param>
+        void GetLeadearboardByProfileID(string profileID, CBSGetLeaderboardRequest request, Action<CBSGetLeaderboardResult> result);
+
+        /// <summary>
+        /// Update statisitc points by statistic name
         /// </summary>
         /// <param name="statisticName"></param>
         /// <param name="value"></param>
         /// <param name="result"></param>
-        void UpdateStatisticPoint(string statisticName, int value, Action<UpdateStatisticResult> result);
+        void UpdateStatisticPoint(string statisticName, int value, Action<CBSUpdateStatisticResult> result);
 
         /// <summary>
-        /// Add custom statisitc points
+        /// Add statisitc points by statistic name
         /// </summary>
         /// <param name="statisticName"></param>
         /// <param name="value"></param>
         /// <param name="result"></param>
-        void AddStatisticPoint(string statisticName, int value, Action<UpdateStatisticResult> result);
-
-        /// <summary>
-        /// Add clan statistic point
-        /// </summary>
-        /// <param name="clanID"></param>
-        /// <param name="value"></param>
-        /// <param name="result"></param>
-        void AddClanStatisticPoint(string clanID, int value, Action<UpdateStatisticResult> result);
-
-        /// <summary>
-        /// Update clan statistic point
-        /// </summary>
-        /// <param name="clanID"></param>
-        /// <param name="value"></param>
-        /// <param name="result"></param>
-        void UpdateClanStatisticPoint(string clanID, int value, Action<UpdateStatisticResult> result);
-
-        /// <summary>
-        /// Get clans leaderboard
-        /// </summary>
-        /// <param name="result"></param>
-        void GetClansLeaderboard(Action<GetClanLeaderboardResult> result);
+        void AddStatisticPoint(string statisticName, int value, Action<CBSUpdateStatisticResult> result);
 
         /// <summary>
         /// Reset all players statistics, include all leaderboards and player exp/level.
         /// </summary>
         /// <param name="result"></param>
-        void ResetAllPlayersStatistics(Action<ResetPlayersStatisticsResult> result);
+        void ResetAllProfileStatistics(Action<CBSBaseResult> result);
 
         /// <summary>
         /// Get leaderboard around user based by player level/xp
         /// </summary>
         /// <param name="result"></param>
-        void GetLevelLeadearboardAroundPlayer(Action<GetLeaderboardResult> result);
+        void GetLevelLeadearboardAroundProfile(CBSGetLevelLeaderboardRequest request, Action<CBSGetLeaderboardResult> result);
 
         /// <summary>
         /// Get leaderboard around user based on custom statistics.
         /// </summary>
         /// <param name="statisticName"></param>
         /// <param name="result"></param>
-        void GetLeadearboardAroundUserByStatistic(string statisticName, Action<GetLeaderboardResult> result);
+        void GetLeadearboardAround(CBSGetLeaderboardRequest request, Action<CBSGetLeaderboardResult> result);
+
+        /// <summary>
+        /// Get leaderboard around players by profile id.
+        /// </summary>
+        /// <param name="request"></param>
+        /// <param name="result"></param>
+        void GetLeadearboardAroundByProfileID(string profileID, CBSGetLeaderboardRequest request, Action<CBSGetLeaderboardResult> result);
+
+        /// <summary>
+        /// Add clan statistic point of current profile clan
+        /// </summary>
+        /// <param name="statisticName"></param>
+        /// <param name="value"></param>
+        /// <param name="result"></param>
+        void AddClanStatisticPoint(string statisticName, int value, Action<CBSUpdateClanStatisticResult> result);
+
+        /// <summary>
+        /// Update clan statistic point of current profile clan
+        /// </summary>
+        /// <param name="statisticName"></param>
+        /// <param name="value"></param>
+        /// <param name="result"></param>
+        void UpdateClanStatisticPoint(string statisticName, int value, Action<CBSUpdateClanStatisticResult> result);
+
+        /// <summary>
+        /// Get clans leaderboard
+        /// </summary>
+        /// <param name="result"></param>
+        void GetClanLeaderboard(CBSGetClanLeaderboardRequest request, Action<CBSGetClanLeaderboardResult> result);
+
+        /// <summary>
+        /// Get leaderboard around clan
+        /// </summary>
+        /// <param name="result"></param>
+        void GetLeaderboardAroundClan(string clanID, CBSGetClanLeaderboardRequest request, Action<CBSGetClanLeaderboardResult> result);
     }
 }

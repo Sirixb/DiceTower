@@ -4,7 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
+namespace DiceTower
 {
     public class CombatUI : MonoBehaviour
     {
@@ -13,13 +13,49 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         private EnemyCard[] _enemyCards;
         [SerializeField] private UIButton uiButton;
 
-        [SerializeField] private Image healthBar;
-        [SerializeField] private TMP_Text healthValue;
+        [SerializeField] private HealthBarUI playerHealthBar;
+        [SerializeField] private HealthBarUI bossHealthBar;
+        
+        [SerializeField] private TMP_Text _healthText;
+        [SerializeField] private TMP_Text _goldText;
 
-        public void SetCharacterHealth(int health, int maxHealth)
+        private int _totalHealth;
+        private int _maxHealth;
+
+        public void SetValues(int maxHealth)
         {
-            healthBar.fillAmount = (float)health / maxHealth;
-            healthValue.text = health.ToString();
+            _totalHealth = maxHealth;
+            _maxHealth = maxHealth;
+            SetHealthText(_totalHealth);
+        }
+
+        public void SetPlayerDamageReceived(int damage)
+        {
+            _totalHealth -= damage;
+            if (_totalHealth <= 0)
+            {
+                Debug.Log($"Player Dead");
+            }
+            else
+            {
+                playerHealthBar.SetFillAmount((float)_totalHealth / _maxHealth);
+                SetHealthText(_totalHealth);
+            }
+        }
+
+        private void SetHealthText(int currentHealth)
+        {
+            _healthText.text = $"{currentHealth}";
+        }
+
+        public void SetBossHealth(int health, int maxHealth)
+        {
+            bossHealthBar.SetFillAmount((float)health / maxHealth);
+        }
+
+        public void SetCharacterGold(int value)
+        {
+            _goldText.text = value.ToString();
         }
 
         public void RollDices()
@@ -30,6 +66,12 @@ namespace _DiceTower.Scripts.GameplayScripts.GameplayUIScripts
         public void ActiveRollDices(bool b)
         {
             uiButton.interactable = b;
+        }
+
+        public void SetUI(bool isBossRoom)
+        {
+            playerHealthBar.gameObject.SetActive(isBossRoom);
+            bossHealthBar.gameObject.SetActive(isBossRoom);
         }
     }
 }

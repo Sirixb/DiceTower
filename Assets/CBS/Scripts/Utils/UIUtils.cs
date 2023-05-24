@@ -1,8 +1,4 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
-namespace CBS.Utils
+﻿namespace CBS.Utils
 {
     public class UIUtils
     {
@@ -12,6 +8,7 @@ namespace CBS.Utils
     public enum AvatarDisplayOptions
     {
         ONLY_DEFAULT,
-        LOAD_AVATAR_URL
+        LOAD_AVATAR_URL,
+        LOAD_AVATAR_SPRITE
     }
 }

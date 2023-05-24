@@ -1,38 +1,80 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using CBS.Models;
 using PlayFab;
-using PlayFab.ClientModels;
+using PlayFab.CloudScriptModels;
 using System;
 
 namespace CBS.Playfab
 {
     public class FabCurrency : FabExecuter, IFabCurrency
     {
-        public void AddPlayerCurrerncy(string currency, int amount, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed)
+        public void AddProfileCurrerncy(string profileID, string code, int amount, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed)
         {
-            var request = new PlayFab.CloudScriptModels.ExecuteFunctionRequest
+            var request = new ExecuteFunctionRequest
             {
-                FunctionName = AzureFunctions.AddCurrencyMethod,
-                FunctionParameter = new { Currency = currency, Amount = amount }
+                FunctionName = AzureFunctions.AddProfileCurrencyMethod,
+                FunctionParameter = new FunctionChangeCurrencyRequest
+                {
+                    ProfileID = profileID,
+                    Code = code,
+                    Amount = amount
+                }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnUpdate, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onUpdate, onFailed);
         }
 
-        public void DecreasePlayerCurrerncy(string currency, int amount, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed)
+        public void SubtractProfileCurrerncy(string profileID, string code, int amount, Action<ExecuteFunctionResult> onUpdate, Action<PlayFabError> onFailed)
         {
-            var request = new PlayFab.CloudScriptModels.ExecuteFunctionRequest
+            var request = new ExecuteFunctionRequest
             {
-                FunctionName = AzureFunctions.DecreaseCurrencyMethod,
-                FunctionParameter = new { Currency = currency, Amount = amount }
+                FunctionName = AzureFunctions.SubtractProfileCurrencyMethod,
+                FunctionParameter = new FunctionChangeCurrencyRequest
+                {
+                    ProfileID = profileID,
+                    Code = code,
+                    Amount = amount
+                }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnUpdate, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onUpdate, onFailed);
         }
 
-        public void GetUserCurrencies(Action<GetUserInventoryResult> OnGet, Action<PlayFabError> OnFailed)
+        public void GetProfileCurrencies(string profileID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
-            var request = new GetUserInventoryRequest();
-            PlayFabClientAPI.GetUserInventory(request, OnGet, OnFailed);
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.GetProfileCurrencyMethod,
+                FunctionParameter = new FunctionBaseRequest
+                {
+                    ProfileID = profileID
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
+        }
+
+        public void GetCurrenciesPacks(string tag, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.GetCurrenciesPackMethod,
+                FunctionParameter = new FunctionKeyRequest
+                {
+                    Key = tag
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
+        }
+
+        public void GrantCurrencyPack(string profileID, string packID, Action<ExecuteFunctionResult> onGrant, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.GrantCurrencyPackMethod,
+                FunctionParameter = new FunctionGrantItemRequest
+                {
+                    ProfileID = profileID,
+                    ItemID = packID
+                }
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGrant, onFailed);
         }
     }
 }

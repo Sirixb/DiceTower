@@ -1,22 +1,30 @@
-﻿using PlayFab;
-using PlayFab.ClientModels;
+﻿using CBS.Models;
+using PlayFab;
+using PlayFab.CloudScriptModels;
 using System;
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
 
 namespace CBS.Playfab
 {
     public interface IFabFriends
     {
-        void GetFriendsList(Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> onGet, Action<PlayFabError> OnFailed);
+        void GetFriendsList(string profileID, CBSProfileConstraints constraints, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void SendFriendsRequest(string friendUserId, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnAdd, Action<PlayFabError> OnFailed);
+        void GetRequestedFriendsList(string profileID, CBSProfileConstraints constraints, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
 
-        void RemoveFriend(string friendUserId, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> onRemove, Action<PlayFabError> OnFailed);
+        void SendFriendsRequest(string profileID, string friendUserId, Action<ExecuteFunctionResult> onAdd, Action<PlayFabError> onFailed);
 
-        void AcceptFriend(string friendUserId, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> onRemove, Action<PlayFabError> OnFailed);
+        void RemoveFriend(string profileID, string friendUserId, Action<ExecuteFunctionResult> onRemove, Action<PlayFabError> onFailed);
 
-        void ForceAddFriend(string friendUserId, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> onAccept, Action<PlayFabError> OnFailed);
+        void AcceptFriend(string profileID, string friendUserId, Action<ExecuteFunctionResult> onAccept, Action<PlayFabError> onFailed);
+
+        void ForceAddFriend(string profileID, string friendUserId, Action<ExecuteFunctionResult> onAccept, Action<PlayFabError> onFailed);
+
+        void CheckFriendship(string profileID, string friendProfileID, Action<ExecuteFunctionResult> onCheck, Action<PlayFabError> onFailed);
+
+        void GetFriendsBadge(string profileID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
+
+        void DeclineFriend(string profileID, string friendProfileID, Action<ExecuteFunctionResult> onDecline, Action<PlayFabError> onFailed);
+
+        void GetSharedFriends(string profileID, string withProfileID, CBSProfileConstraints constraints, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed);
     }
 }

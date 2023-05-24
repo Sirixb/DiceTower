@@ -1,101 +1,114 @@
-﻿using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+﻿using CBS.Models;
+using CBS.Utils;
 using PlayFab;
 using PlayFab.ClientModels;
+using PlayFab.CloudScriptModels;
 using System;
 
 namespace CBS.Playfab
 {
     public class FabItems : FabExecuter, IFabItems
     {
-        public void GetCatalogItems(string catalog, Action<GetCatalogItemsResult> OnGet, Action<PlayFabError> OnFailed)
+        public void FetchItems(Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
-            var request = new GetCatalogItemsRequest{ CatalogVersion = catalog };
-            PlayFabClientAPI.GetCatalogItems(request, OnGet, OnFailed);
-        }
-
-        public void PurchaseItem(CBSPurchaseRequest requestData, Action<PurchaseItemResult> OnPurchase, Action<PlayFabError> OnFailed)
-        {
-            var request = new PurchaseItemRequest {
-                ItemId = requestData.ItemID,
-                VirtualCurrency = requestData.CurrencyCode,
-                Price = requestData.CurrencyValue,
-                CatalogVersion = requestData.Catalog
-            };
-            PlayFabClientAPI.PurchaseItem(request, OnPurchase, OnFailed);
-        }
-
-        public void GrandItems(string [] itemsIDs, string catalogVersion, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed)
-        {
-            var jsonPlugin = PluginManager.GetPlugin<ISerializerPlugin>(PluginContract.PlayFab_Serializer);
-            var itemsRawData = jsonPlugin.SerializeObject(itemsIDs);
-
-            var request = new PlayFab.CloudScriptModels.ExecuteFunctionRequest
+            var request = new ExecuteFunctionRequest
             {
-                FunctionName = AzureFunctions.GrantItemMethod,
-                FunctionParameter = new
+                FunctionName = AzureFunctions.FetchItemsMethod
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
+        }
+
+        public void GetItems(ItemType type, string category, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.GetFabItemsMethod,
+                FunctionParameter = new FunctionGetItemsRequest
                 {
-                    items = itemsRawData,
-                    catalogID = catalogVersion
+                    ItemType = type,
+                    SpecificCategory = category
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnUpdate, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void GrandBundle(string itemsID, string catalogVersion, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed)
+        public void GetItemByID(string itemID, Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
-            var request = new PlayFab.CloudScriptModels.ExecuteFunctionRequest
+            var request = new ExecuteFunctionRequest
             {
-                FunctionName = AzureFunctions.GrantBundleMethod,
-                FunctionParameter = new
+                FunctionName = AzureFunctions.GetFabItemByIDMethod,
+                FunctionParameter = new FunctionIDRequest
                 {
-                    item = itemsID,
-                    catalogID = catalogVersion
+                    ID = itemID
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnUpdate, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
         }
 
-        public void GrandRegistrationPrize(string playerId, Action<PlayFab.CloudScriptModels.ExecuteFunctionResult> OnUpdate, Action<PlayFabError> OnFailed)
+        public void GetCategories(Action<ExecuteFunctionResult> onGet, Action<PlayFabError> onFailed)
         {
-            var request = new PlayFab.CloudScriptModels.ExecuteFunctionRequest
+            var request = new ExecuteFunctionRequest
             {
-                FunctionName = AzureFunctions.GrantRegistrationPrizeMethod,
-                FunctionParameter = new
+                FunctionName = AzureFunctions.GetItemsCategoriesMethod
+            };
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGet, onFailed);
+        }
+
+        public void PurchaseItem(FabPurchaseRequest purchaseRequest, Action<PurchaseItemResult, FunctionPostPurchaseResult, CBSError> onPurchase, Action<PlayFabError> onFailed)
+        {
+            var profileID = purchaseRequest.ProfileID;
+            var itemID = purchaseRequest.ItemID;
+            var currencyCode = purchaseRequest.CurrencyCode;
+            var currencyValue = purchaseRequest.CurrencyValue;
+            var itemType = purchaseRequest.ItemType;
+
+            var request = new PurchaseItemRequest
+            {
+                ItemId = itemID,
+                VirtualCurrency = currencyCode,
+                Price = currencyValue,
+                CatalogVersion = CatalogKeys.ItemsCatalogID
+            };
+            PlayFabClientAPI.PurchaseItem(request, purchaseProcces =>
+            {
+                if (itemType == ItemType.PACKS)
                 {
-                    playerID = playerId,
-                    levelGroupId = CBSConstants.LevelTitleKey
+                    var postRequest = new ExecuteFunctionRequest
+                    {
+                        FunctionName = AzureFunctions.PostPurchaseProccessMethod,
+                        FunctionParameter = new FunctionPostPurchaseRequest
+                        {
+                            ProfileID = profileID,
+                            ItemID = itemID
+                        }
+                    };
+                    PlayFabCloudScriptAPI.ExecuteFunction(postRequest, onProccess =>
+                    {
+                        var cbsError = onProccess.GetCBSError();
+                        var functionResult = onProccess.GetResult<FunctionPostPurchaseResult>();
+                        onPurchase?.Invoke(purchaseProcces, functionResult, cbsError);
+                    }, onFailed);
+                }
+                else
+                {
+                    onPurchase?.Invoke(purchaseProcces, null, null);
+                }
+            }, onFailed);
+        }
+
+        public void GrantItems(string profileID, string[] itemsIDs, bool containPack, Action<ExecuteFunctionResult> onGrant, Action<PlayFabError> onFailed)
+        {
+            var request = new ExecuteFunctionRequest
+            {
+                FunctionName = AzureFunctions.GrantItemsToProfileMethod,
+                FunctionParameter = new GrantItemsToProfileRequest
+                {
+                    ProfileID = profileID,
+                    ItemsIDs = itemsIDs,
+                    ContainPack = containPack,
                 }
             };
-            PlayFabCloudScriptAPI.ExecuteFunction(request, OnUpdate, OnFailed);
+            PlayFabCloudScriptAPI.ExecuteFunction(request, onGrant, onFailed);
         }
-    }
-
-    [Serializable]
-    public class GrandItemObject
-    {
-        public GrandItemResult [] ItemGrantResults;
-    }
-
-    [Serializable]
-    public class GrandItemResult
-    {
-        public string PlayFabId;
-        public bool Result;
-        public string ItemId;
-        public string ItemInstanceId;
-        public string PurchaseDate;
-        public string CatalogVersion;
-        public string DisplayName;
-        public string UnitPrice;
-    }
-
-    public struct CBSPurchaseRequest
-    {
-        public string Catalog;
-        public string ItemID;
-        public string CurrencyCode;
-        public int CurrencyValue;
     }
 }

@@ -1,0 +1,65 @@
+using Doozy.Runtime.UIManager.Components;
+using Doozy.Runtime.UIManager.Events;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace DiceTowerNew
+{
+    public class HomeController : GameSystemBase
+    {
+        [SerializeField] private MainUI mainUI;
+        [SerializeField] private HomeScreenControllerBase[] _screens;
+
+        private HomeScreenControllerBase _currentScreen;
+        [SerializeField] private List<UIToggle> _toggles;
+
+        private void OnScreenSelected(int index)
+        {
+            var selectedScreen = _screens[index];
+            
+            if (_currentScreen != selectedScreen)
+            {
+                Debug.Log(index);
+
+                _currentScreen?.OnScreenExit();
+                _currentScreen = selectedScreen;
+                _currentScreen?.OnScreenEnter();
+            }
+        }
+
+        public override void OnInit()
+        {
+            for (int i = 0; i < _toggles.Count; i++)
+            {
+                _screens[i]?.OnInit(NetSender, AssetManager);
+
+                _toggles[i].OnToggleOnCallback.Event.RemoveAllListeners();
+                
+                var index = i;
+
+                _toggles[i].OnToggleOnCallback.Event.AddListener(() =>
+                {
+
+                    OnScreenSelected(index);
+                });
+            }
+
+        }
+
+        public void _Battle() // This Method is called from the editor
+        {
+            ScreenManager.GoTo(ScreenCategory.Gameplay);
+        }
+
+        public void _GoToUpgrade()// This Method is called from the editor
+        {
+            ScreenManager.GoTo(ScreenCategory.Upgrade);
+        }
+
+        public override void OnExit()
+        {
+
+        }
+    }
+}

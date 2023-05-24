@@ -1,6 +1,5 @@
-﻿using CBS.Scriptable;
-using System.Collections;
-using System.Collections.Generic;
+﻿using CBS.Models;
+using CBS.Scriptable;
 using UnityEngine;
 
 namespace CBS.UI
@@ -15,7 +14,7 @@ namespace CBS.UI
 
         private void Awake()
         {
-            Matchmaking = CBSModule.Get<CBSMatchmaking>();
+            Matchmaking = CBSModule.Get<CBSMatchmakingModule>();
             Prefabs = CBSScriptable.Get<MatchmakingPrefabs>();
         }
 
@@ -25,7 +24,7 @@ namespace CBS.UI
             Matchmaking.GetMatchmakingQueuesList(OnGetQueueList);
         }
 
-        private void OnGetQueueList(GetMatchmakingListResult result)
+        private void OnGetQueueList(CBSGetMatchmakingListResult result)
         {
             if (result.IsSuccess)
             {
