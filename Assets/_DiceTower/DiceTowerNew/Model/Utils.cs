@@ -35,5 +35,34 @@ namespace DiceTowerNew
 
             return value;
         }
+
+        public static Enum GetEquipmentEnum(EquipmentType type)
+        {
+            var value = default(Enum);
+
+            switch (type)
+            {
+                case EquipmentType.Sword:
+                    value = default(SwordEquipment);
+                    break;
+                case EquipmentType.Helmet:
+                    value = default(HelmetEquipment);
+                    break;
+                case EquipmentType.Armor:
+                    value = default(ArmorEquipment);
+                    break;
+                case EquipmentType.Gloves:
+                    value = default(GlovesEquipment);
+                    break;
+                case EquipmentType.Belt:
+                    value = default(BeltEquipment);
+                    break;
+                case EquipmentType.Boots:
+                    value = default(BootsEquipment);
+                    break;
+            }
+
+            return value;
+        }
     }
 }

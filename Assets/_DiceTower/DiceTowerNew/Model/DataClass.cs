@@ -408,11 +408,7 @@ namespace DiceTowerNew
         Boots
     }
 
-    public enum SwordEquipment
-    {
-        Default,
-        MasterSword,
-    }
+    
 
     public enum HelmetEquipment
     {

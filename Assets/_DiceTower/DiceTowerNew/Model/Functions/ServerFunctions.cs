@@ -386,7 +386,7 @@ namespace DiceTowerNew
 			var enemy = _db.GetCurrentEnemiesInCombat()[pair.EnemyIndex];
 			var weakness = _db.GetEnemyWeakness(enemy);
 
-			var dieEffect = Effect.Poison; // testing
+			var dieEffect = Effect.Poison; // TODO: use actual dice effect
 
             var effectAdvantage = weakness == dieEffect ? 1: 0;
 
