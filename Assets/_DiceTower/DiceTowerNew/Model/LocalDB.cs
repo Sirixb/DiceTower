@@ -97,173 +97,173 @@ namespace DiceTowerNew
                new Die() { DieValue = 6, IsCritic = false  },
             };
 
-            var swords = new List<Equipment>()
-            {
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Sword,
-                   EquipValue = SwordEquipment.Default,
-                   Effect = Effect.None,
-                   Dices = defaultDices.ToList(),
-                },
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Sword,
-                   EquipValue = SwordEquipment.MasterSword,
-                   Effect = Effect.None,
-                   Dices = new List<Die>()
-                   {
-                      new Die() { DieValue = 7, IsCritic = false  },
-                      new Die() { DieValue = 9, IsCritic = false  },
-                      new Die() { DieValue = 12, IsCritic = false  },
-                      new Die() { DieValue = -8, IsCritic = false  },
-                      new Die() { DieValue = 26, IsCritic = false  },
-                      new Die() { DieValue = 61, IsCritic = false  },
-                   },
-                },
-            };
+            //var swords = new List<Equipment>()
+            //{
+            //    new Equipment()
+            //    {
+            //       EquipmentType = EquipmentType.Sword,
+            //       EquipValue = SwordEquipment.Default,
+            //       Effect = Effect.None,
+            //       Dices = defaultDices.ToArray(),
+            //    },
+            //    new Equipment()
+            //    {
+            //       EquipmentType = EquipmentType.Sword,
+            //       EquipValue = SwordEquipment.MasterSword,
+            //       Effect = Effect.None,
+            //       Dices = new Die[]
+            //       {
+            //          new Die() { DieValue = 7, IsCritic = false  },
+            //          new Die() { DieValue = 9, IsCritic = false  },
+            //          new Die() { DieValue = 12, IsCritic = false  },
+            //          new Die() { DieValue = -8, IsCritic = false  },
+            //          new Die() { DieValue = 26, IsCritic = false  },
+            //          new Die() { DieValue = 61, IsCritic = false  },
+            //       },
+            //    },
+            //};
 
 
-            var helmets = new List<Equipment>()
-            {
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Helmet,
-                   EquipValue = HelmetEquipment.Default,
-                   Effect = Effect.None,
-                   Dices = defaultDices.ToList(),
-                },
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Helmet,
-                   EquipValue = HelmetEquipment.PoisonousHelmet,
-                   Effect = Effect.None,
-                   Dices =
-                   {
-                       new Die() { DieValue = -1, IsCritic = false  },
-                       new Die() { DieValue = 2,  IsCritic = false  },
-                       new Die() { DieValue = 0,  IsCritic = false  },
-                       new Die() { DieValue = 4,  IsCritic = false  },
-                       new Die() { DieValue = -5, IsCritic = false  },
-                       new Die() { DieValue = 8,  IsCritic = false  },
-                   },
-                }
-            };
+            //var helmets = new List<Equipment>()
+            //{
+            //    new Equipment()
+            //    {
+            //       EquipmentType = EquipmentType.Helmet,
+            //       EquipValue = HelmetEquipment.Default,
+            //       Effect = Effect.None,
+            //       Dices = defaultDices.ToArray(),
+            //    },
+            //    new Equipment()
+            //    {
+            //       EquipmentType = EquipmentType.Helmet,
+            //       EquipValue = HelmetEquipment.PoisonousHelmet,
+            //       Effect = Effect.None,
+            //       Dices = new Die[]
+            //       {
+            //           new Die() { DieValue = -1, IsCritic = false  },
+            //           new Die() { DieValue = 2,  IsCritic = false  },
+            //           new Die() { DieValue = 0,  IsCritic = false  },
+            //           new Die() { DieValue = 4,  IsCritic = false  },
+            //           new Die() { DieValue = -5, IsCritic = false  },
+            //           new Die() { DieValue = 8,  IsCritic = false  },
+            //       },
+            //    }
+            //};
 
 
-            var Armor = new List<Equipment>()
-            {
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Armor,
-                   EquipValue = ArmorEquipment.Default,
-                   Effect = Effect.None,
-                   Dices = defaultDices.ToList(),
-                },
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Armor,
-                   EquipValue = ArmorEquipment.DiamondArmor,
-                   Effect = Effect.None,
-                   Dices =
-                   {
-                       new Die() { DieValue = 7, IsCritic = false  },
-                       new Die() { DieValue = 7,  IsCritic = false  },
-                       new Die() { DieValue = 7,  IsCritic = false  },
-                       new Die() { DieValue = 7,  IsCritic = false  },
-                       new Die() { DieValue = 7, IsCritic = false  },
-                       new Die() { DieValue = 7,  IsCritic = false  },
-                   },
-                },
-            };
+            //var Armor = new List<Equipment>()
+            //{
+            //    new Equipment()
+            //    {
+            //       EquipmentType = EquipmentType.Armor,
+            //       EquipValue = ArmorEquipment.Default,
+            //       Effect = Effect.None,
+            //       Dices = defaultDices.ToArray(),
+            //    },
+            //    new Equipment()
+            //    {
+            //       EquipmentType = EquipmentType.Armor,
+            //       EquipValue = ArmorEquipment.DiamondArmor,
+            //       Effect = Effect.None,
+            //       Dices = new Die[]
+            //       {
+            //           new Die() { DieValue = 7, IsCritic = false  },
+            //           new Die() { DieValue = 7,  IsCritic = false  },
+            //           new Die() { DieValue = 7,  IsCritic = false  },
+            //           new Die() { DieValue = 7,  IsCritic = false  },
+            //           new Die() { DieValue = 7, IsCritic = false  },
+            //           new Die() { DieValue = 7,  IsCritic = false  },
+            //       },
+            //    },
+            //};
 
-            var gloves = new List<Equipment>()
-            {
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Gloves,
-                   EquipValue = GlovesEquipment.Default,
-                   Effect = Effect.None,
-                   Dices = defaultDices.ToList(),
-                },
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Gloves,
-                   EquipValue = GlovesEquipment.WoodGloves,
-                   Effect = Effect.None,
-                   Dices =
-                   {
-                       new Die() { DieValue = 4, IsCritic = false  },
-                       new Die() { DieValue = 7,  IsCritic = false  },
-                       new Die() { DieValue = 8,  IsCritic = false  },
-                       new Die() { DieValue = -2,  IsCritic = false  },
-                       new Die() { DieValue = -3, IsCritic = false  },
-                       new Die() { DieValue = 7,  IsCritic = false  },
-                   },
-                },
-            };
+            //var gloves = new List<Equipment>()
+            //{
+            //    new Equipment()
+            //    {
+            //       EquipmentType = EquipmentType.Gloves,
+            //       EquipValue = GlovesEquipment.Default,
+            //       Effect = Effect.None,
+            //       Dices = defaultDices.ToArray(),
+            //    },
+            //    new Equipment()
+            //    {
+            //       EquipmentType = EquipmentType.Gloves,
+            //       EquipValue = GlovesEquipment.WoodGloves,
+            //       Effect = Effect.None,
+            //       Dices = new Die[]
+            //       {
+            //           new Die() { DieValue = 4, IsCritic = false  },
+            //           new Die() { DieValue = 7,  IsCritic = false  },
+            //           new Die() { DieValue = 8,  IsCritic = false  },
+            //           new Die() { DieValue = -2,  IsCritic = false  },
+            //           new Die() { DieValue = -3, IsCritic = false  },
+            //           new Die() { DieValue = 7,  IsCritic = false  },
+            //       },
+            //    },
+            //};
 
-            var belts = new List<Equipment>()
-            {
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Belt,
-                   EquipValue = BeltEquipment.Default,
-                   Effect = Effect.None,
-                   Dices = defaultDices.ToList(),
-                },
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Belt,
-                   EquipValue = BeltEquipment.IronBelt,
-                   Effect = Effect.None,
-                   Dices =
-                   {
-                       new Die() { DieValue = 6, IsCritic = false  },
-                       new Die() { DieValue = 7,  IsCritic = false  },
-                       new Die() { DieValue = 9,  IsCritic = false  },
-                       new Die() { DieValue = 1,  IsCritic = false  },
-                       new Die() { DieValue = 2, IsCritic = false  },
-                       new Die() { DieValue = 2,  IsCritic = false  },
-                   },
-                },
-            };
+            //var belts = new List<Equipment>()
+            //{
+            //    new Equipment()
+            //    {
+            //       EquipmentType = EquipmentType.Belt,
+            //       EquipValue = BeltEquipment.Default,
+            //       Effect = Effect.None,
+            //       Dices = defaultDices.ToArray(),
+            //    },
+            //    new Equipment()
+            //    {
+            //       EquipmentType = EquipmentType.Belt,
+            //       EquipValue = BeltEquipment.IronBelt,
+            //       Effect = Effect.None,
+            //       Dices =new Die[]
+            //       {
+            //           new Die() { DieValue = 6, IsCritic = false  },
+            //           new Die() { DieValue = 7,  IsCritic = false  },
+            //           new Die() { DieValue = 9,  IsCritic = false  },
+            //           new Die() { DieValue = 1,  IsCritic = false  },
+            //           new Die() { DieValue = 2, IsCritic = false  },
+            //           new Die() { DieValue = 2,  IsCritic = false  },
+            //       },
+            //    },
+            //};
 
-            var boots = new List<Equipment>()
-            {
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Boots,
-                   EquipValue = BootsEquipment.Default,
-                   Effect = Effect.None,
-                   Dices = defaultDices.ToList(),
-                },
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Boots,
-                   EquipValue = BootsEquipment.FlyingBoots,
-                   Effect = Effect.None,
-                   Dices =
-                   {
-                       new Die() { DieValue = 9, IsCritic = false  },
-                       new Die() { DieValue = 12,  IsCritic = false  },
-                       new Die() { DieValue = 9,  IsCritic = false  },
-                       new Die() { DieValue = 3,  IsCritic = false  },
-                       new Die() { DieValue = 6, IsCritic = false  },
-                       new Die() { DieValue = 5,  IsCritic = false  },
-                   },
-                },
-            };
+            //var boots = new List<Equipment>()
+            //{
+            //    new Equipment()
+            //    {
+            //       EquipmentType = EquipmentType.Boots,
+            //       EquipValue = BootsEquipment.Default,
+            //       Effect = Effect.None,
+            //       Dices = defaultDices.ToArray(),
+            //    },
+            //    new Equipment()
+            //    {
+            //       EquipmentType = EquipmentType.Boots,
+            //       EquipValue = BootsEquipment.FlyingBoots,
+            //       Effect = Effect.None,
+            //       Dices =new Die[]
+            //       {
+            //           new Die() { DieValue = 9, IsCritic = false  },
+            //           new Die() { DieValue = 12,  IsCritic = false  },
+            //           new Die() { DieValue = 9,  IsCritic = false  },
+            //           new Die() { DieValue = 3,  IsCritic = false  },
+            //           new Die() { DieValue = 6, IsCritic = false  },
+            //           new Die() { DieValue = 5,  IsCritic = false  },
+            //       },
+            //    },
+            //};
 
-            _equipmentDatabase = new Dictionary<EquipmentType, List<Equipment>>()
-            {
-                { EquipmentType.Sword, swords },
-                { EquipmentType.Helmet, helmets },
-                { EquipmentType.Armor, Armor },
-                { EquipmentType.Gloves, gloves },
-                { EquipmentType.Belt, belts },
-                { EquipmentType.Boots, boots },
-            };
+            //_equipmentDatabase = new Dictionary<EquipmentType, List<Equipment>>()
+            //{
+            //    { EquipmentType.Sword, swords },
+            //    { EquipmentType.Helmet, helmets },
+            //    { EquipmentType.Armor, Armor },
+            //    { EquipmentType.Gloves, gloves },
+            //    { EquipmentType.Belt, belts },
+            //    { EquipmentType.Boots, boots },
+            //};
 
             for (int i = 0; i < _equipmentDatabase.Count; i++)
             {
@@ -389,7 +389,7 @@ namespace DiceTowerNew
             // for test only increase the level and dices value.
             equipment.Level++;
 
-            for (int i = 0; i < equipment.Dices.Count; i++)
+            for (int i = 0; i < equipment.Dices.Length; i++)
             {
                 var dieFace = equipment.Dices[i];
                 dieFace.DieValue++;
@@ -425,7 +425,7 @@ namespace DiceTowerNew
                     new Equipment()
                     {
                         EquipmentType = EquipmentType.Sword,
-                        Dices = new List<Die> {
+                        Dices = new Die[] {
                             new Die() { DieValue = 1, IsCritic = false  },
                             new Die() { DieValue = 3, IsCritic = false  },
                             new Die() { DieValue = 5, IsCritic = false  }
@@ -434,7 +434,7 @@ namespace DiceTowerNew
                     new Equipment()
                     {
                         EquipmentType = EquipmentType.Armor,
-                        Dices = new List<Die> {
+                        Dices = new Die[] {
                             new Die() { DieValue = 0, IsCritic = false  },
                             new Die() { DieValue = 2, IsCritic = false  },
                             new Die() { DieValue = 4, IsCritic = false  }
@@ -443,7 +443,7 @@ namespace DiceTowerNew
                     new Equipment()
                     {
                         EquipmentType = EquipmentType.Belt,
-                        Dices = new List<Die> {
+                        Dices = new Die[] {
                             new Die() { DieValue = 0, IsCritic = false  },
                             new Die() { DieValue = 4, IsCritic = false  },
                             new Die() { DieValue = 5, IsCritic = false  }

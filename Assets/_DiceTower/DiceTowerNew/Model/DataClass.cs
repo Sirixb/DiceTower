@@ -408,39 +408,6 @@ namespace DiceTowerNew
         Boots
     }
 
-    
-
-    public enum HelmetEquipment
-    {
-        Default,
-        PoisonousHelmet
-    }
-
-    public enum ArmorEquipment
-    {
-        Default,
-        DiamondArmor,
-    }
-
-    public enum GlovesEquipment
-    {
-        Default,
-        WoodGloves,
-    }
-
-    public enum BeltEquipment
-    {
-        Default,
-        IronBelt,
-    }
-
-    public enum BootsEquipment
-    {
-        Default,
-        FlyingBoots,
-    }
-
-
     public enum PlayerResources
     {
         Default,
@@ -452,27 +419,33 @@ namespace DiceTowerNew
     {
         public EquipmentType EquipmentType { get; set; }
         public AbstractEnum EquipValue { get; set; } // Set the actual equioment enum (sword, helmet, boots etc..)
+        public string IconID { get; set; }
+
+        [Obsolete("Should not be used here")]
         public int Level { get; set; } = 1;
-        public List<Die> Dices { get; set; }
+        public Die[] Dices { get; set; }
         public Effect Effect { get; set; }
         public Equipment()
         {
-            Dices = new List<Die>();
+            Dices = new Die[6];
         }
     }
-
+    
     [Serializable]
     public struct AbstractEnum
     {
         [JsonProperty] public int EnumValue { get; set; }
 
-        // The name of the enum selected
+        // The name of the enum value selected
         [JsonProperty] public string Name { get; set; }
+        [JsonProperty] public string EnumTypeName { get; set; }
 
         public static implicit operator AbstractEnum(Enum enumValue)
         {
             return new AbstractEnum()
             {
+                //Enum = enumValue,
+                EnumTypeName = enumValue.GetType().Name,
                 Name = Enum.GetName(enumValue.GetType(), enumValue),
                 EnumValue = (int)Convert.ChangeType(enumValue, enumValue.GetTypeCode())
             };
