@@ -344,7 +344,7 @@ namespace DiceTowerNew
 
 					if (compare.IsWin)
 					{
-
+						UnityEngine.Debug.Log("Weakness advantage: " + compare.WeaknessAdvantage);
 						// Remove enemy
 					}
 					else
@@ -386,7 +386,7 @@ namespace DiceTowerNew
 			var enemy = _db.GetCurrentEnemiesInCombat()[pair.EnemyIndex];
 			var weakness = _db.GetEnemyWeakness(enemy);
 
-			var dieEffect = Effect.Poison;
+			var dieEffect = Effect.Poison; // testing
 
             var effectAdvantage = weakness == dieEffect ? 1: 0;
 
@@ -397,7 +397,8 @@ namespace DiceTowerNew
 				Difference = Math.Abs(diff),
 				Result = (PairCompareResultType)Math.Sign(diff),
 				PairCompare = pair,
-			};
+				WeaknessAdvantage = effectAdvantage
+            };
 		}
 
 		public S2C_ReqRewards SendRewards(C2S_ReqRewards msg)

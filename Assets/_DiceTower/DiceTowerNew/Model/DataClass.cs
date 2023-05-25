@@ -194,6 +194,7 @@ namespace DiceTowerNew
         /// <summary>This value is always positive.</summary>
         public int Difference { get; set; }
         public PairCompare PairCompare { get; set; }
+        public int WeaknessAdvantage { get; set; }
         [JsonIgnore] public abstract bool IsWin { get; }
     }
 
@@ -241,7 +242,6 @@ namespace DiceTowerNew
     [Serializable]
     public abstract class NonHumanEnemyData : EnemyBaseData 
     {
-        public abstract Effect Weaknesses { get; protected set; }
         public abstract EnemyRaceType Race { get; }
         [JsonIgnore] public int EnemyIndex { get; set; } = -1;
     }
@@ -271,7 +271,6 @@ namespace DiceTowerNew
 
 
         public override EnemyRaceType Race => EnemyRaceType.Goblin;
-        public override Effect Weaknesses { get; protected set; } = Effect.Poison;
 
 
         //public static GoblinEnemyData operator+(GoblinEnemyData a, GoblinEnemyData b)
