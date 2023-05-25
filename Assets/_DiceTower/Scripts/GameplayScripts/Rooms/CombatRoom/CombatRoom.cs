@@ -7,7 +7,8 @@ using UnityEngine;
 
 namespace DiceTower
 {
-    public class CombatRoom : RoomBase
+    [Obsolete]
+    public class CombatRoom_old : RoomBase_old
     {
         [SerializeField] private Transform[] positions;
         //private DataBaseManager DatabaseManager;

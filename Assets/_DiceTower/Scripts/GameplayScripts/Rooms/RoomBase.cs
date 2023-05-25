@@ -6,7 +6,8 @@ using AbstractCharacterController = DiceTowerNew.AbstractCharacterController;
 
 namespace DiceTower
 {
-    public abstract class RoomBase : MonoBehaviour
+    [Obsolete]
+    public abstract class RoomBase_old : MonoBehaviour
     {
         protected RoomData _roomData;
         protected PlayerData _playerData;

@@ -102,12 +102,12 @@ namespace DiceTower.Minigames {
 
         /// <summary> Get and interpretate the info necesary from the room to play the minigame </summary>
         public override void PlayMinigame() {
-            if (!RoomVariables.ContainsKey(RoomBase.CHARACTER_CONTROLLER_KEY)) {
-                Debug.LogWarning($"<color=red>The {nameof(RoomVariables)} don't contains an entry with the key <b>{RoomBase.CHARACTER_CONTROLLER_KEY}</b></color>");
+            if (!RoomVariables.ContainsKey(RoomBase_old.CHARACTER_CONTROLLER_KEY)) {
+                Debug.LogWarning($"<color=red>The {nameof(RoomVariables)} don't contains an entry with the key <b>{RoomBase_old.CHARACTER_CONTROLLER_KEY}</b></color>");
                 return;
             }
 
-            m_characterController = (CharacterController)RoomVariables[RoomBase.CHARACTER_CONTROLLER_KEY];
+            m_characterController = (CharacterController)RoomVariables[RoomBase_old.CHARACTER_CONTROLLER_KEY];
             m_characterController.transform.position = startPosition.transform.position;
         }
        

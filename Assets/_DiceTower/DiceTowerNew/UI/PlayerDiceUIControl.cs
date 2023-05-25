@@ -14,11 +14,13 @@ namespace DiceTowerNew
     {
         public int Value { get; }
         public int Index { get; }
+        public Effect Effect { get; }
 
-        public DiePairInfo(int index, int value)
+        public DiePairInfo(int index, int value, Effect effect)
         {
             Index = index;
             Value = value;
+            Effect = effect;
         }
     }
 
@@ -99,13 +101,13 @@ namespace DiceTowerNew
             }
         }
 
-        public async void ShowDice(List<Die> dice)
+        public async void ShowDice((Die, Effect)[] dices)
         {
             for (int i = 0; i < _dices.Count; i++)
             {
                 // copying the values to use it with the delegate object
 
-                if(i >= dice.Count)
+                if(i >= dices.Length)
                 {
                     _dices[i].gameObject.SetActive(false);
 
@@ -114,19 +116,21 @@ namespace DiceTowerNew
                     continue;
                 }
 
-                var die = _dices[i];
+                var dieUI = _dices[i];
+                var dieData = dices[i];
 
-                die.SetNumber(dice[i].DieValue);
-                die.gameObject.SetActive(true);
+                dieUI.SetNumber(dieData.Item1.DieValue);
+                dieUI.gameObject.SetActive(true);
 
                 DieInteraction(i, true);
 
-                var index = i;
-                var value = dice[index].DieValue;
+                var value = dieData.Item1.DieValue;
 
-                die.OnDieCliked = () =>
+                var index = i;
+
+                dieUI.OnDieCliked = () =>
                 {
-                    _onDieClicked?.Invoke(die, new(index, value));
+                    _onDieClicked?.Invoke(dieUI, new(index, value, dieData.Item2));
                 };
             }
 

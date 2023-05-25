@@ -1,10 +1,8 @@
-﻿using DG.Tweening;
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
-using static UnityEngine.EventSystems.EventTrigger;
 
 namespace DiceTowerNew {
     public class CombatRoomController : RoomBase<CombatRoomData, CombatRoomUI>
@@ -17,7 +15,6 @@ namespace DiceTowerNew {
 
         private PairCompare _currentComparison;
         private UICharacterController _heroController;
-        private int _playerHealth;
 
         // If another room needs any of these please abstract.
         public CombatRoomController(ClientMsgSender clientSender, Camera camera)
@@ -148,6 +145,7 @@ namespace DiceTowerNew {
 
                 _currentComparison = new PairCompare();
             }
+
 
             if (_pairing.Count == _enemiesInRoom.Count(x => x.isActiveAndEnabled))
             {

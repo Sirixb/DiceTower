@@ -19,10 +19,20 @@ namespace DiceTowerNew
         private EquipmentUpgradeCost _defaultUpgradeCost;
 
         private Dictionary<EquipmentType, Dictionary<int, EquipmentUpgradeCost>> _equipUpgradeCostByValue;
+        private List<EnemyRaceType> _enemiesInCombat;
+        private Dictionary<EnemyRaceType, Effect> _enemyWeakness;
+
 
         public LocalDB()
         {
             InitEquipmentDatabase();
+
+            _enemyWeakness = new Dictionary<EnemyRaceType, Effect>()
+            {
+                { EnemyRaceType.Goblin, Effect.Poison },
+                { EnemyRaceType.Rat, Effect.None },
+            };
+
             var equipment = new PlayerEquipment();
 
             equipment.SetEquipment(EquipmentType.Sword, SwordEquipment.Default);
@@ -261,7 +271,7 @@ namespace DiceTowerNew
                 _unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
             }
             /*
-              Sword,
+        Sword,
         Helmet,
         Armor,
         Gloves,
@@ -335,6 +345,8 @@ namespace DiceTowerNew
 
             _currentFloorInfo = default;
 
+            _enemiesInCombat?.Clear();
+
             _playerRunData = new PlayerRunData()
             {
                 Life = _playerData.Life,
@@ -402,6 +414,21 @@ namespace DiceTowerNew
             }
 
             return cost;
+        }
+
+        public EnemyRaceType[] GetCurrentEnemiesInCombat()
+        {
+            return _enemiesInCombat.ToArray();
+        }
+
+        public void WriteCurrentEnemiesInCombat(EnemyRaceType[] enemies)
+        {
+            _enemiesInCombat = enemies.ToList();
+        }
+
+        public Effect GetEnemyWeakness(EnemyRaceType raceType)
+        {
+            return _enemyWeakness[raceType];
         }
     }
 }

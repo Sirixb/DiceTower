@@ -5,7 +5,7 @@ using UnityEngine;
 
 namespace DiceTower
 {
-    public class TreasureRoom : RoomBase
+    public class TreasureRoom : RoomBase_old
     {
         private TreasureData _treasureData;
         [SerializeField] private RouletteController rouletteController;

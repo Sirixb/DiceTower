@@ -26,25 +26,29 @@ namespace DiceTowerNew
 
 			var equipments = _db.GetEquipmentsData();
 
+			var diceData = new (Die, Effect)[msg.DiceCount];
+
 			for (int i = 0; i < msg.DiceCount; i++)
 			{
 				var item = runEquipment.ElementAt(i);
 				UnityEngine.Debug.Log(item);
 
-				var equipmentList = equipments[item.Key][item.Value];
+				var equipment = equipments[item.Key][item.Value];
 
-				var die = equipmentList.Dices[random.Next(0, 6)];
+				var die = equipment.Dices[random.Next(0, 6)];
 
-				diceResponse.Dice.Add(die);
-			}
+				diceData[i] = (die, equipment.Effect);
+            }
 
-			diceResponse.Set = GetHighestPossibleValidSet(diceResponse.Dice);
+            diceResponse.Dice = diceData;
+
+            diceResponse.Set = GetHighestPossibleValidSet(diceResponse.Dice);
 			diceResponse.Success = ErrorCode.Success;
 
 			return diceResponse;
 		}
 
-		private SetType GetHighestPossibleValidSet(List<Die> dices)
+		private SetType GetHighestPossibleValidSet((Die, Effect)[] dices)
 		{
 			// do the calculations for the possible set,
 
@@ -224,6 +228,9 @@ namespace DiceTowerNew
 							//    EnemyRaceType.Goblin,
 							//}
 						};
+
+						_db.WriteCurrentEnemiesInCombat(enemies);
+
 						break;
 					case RoomType.Treasure:
 						room = new TreasureRoomData()
@@ -366,7 +373,14 @@ namespace DiceTowerNew
 
 		private PairCompareResultBase GetThresholdComp(PairCompare pair)
 		{
-			var diff = pair.EnemyValue - pair.PlayerValue;
+			var enemy = _db.GetCurrentEnemiesInCombat()[pair.EnemyIndex];
+			var weakness = _db.GetEnemyWeakness(enemy);
+
+			var dieEffect = Effect.Poison;
+
+            var effectAdvantage = weakness == dieEffect ? 1: 0;
+
+            var diff = pair.EnemyValue - (pair.PlayerValue + effectAdvantage);
 
 			return new PairCompareThreshold()
 			{
