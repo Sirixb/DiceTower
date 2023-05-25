@@ -44,7 +44,7 @@ namespace DiceTowerEditor
             _sidebarRect.height = Screen.height - 44;
 
             _clientRect.height = Screen.height;
-            _clientRect.width = Screen.width - _clientRect.x; 
+            _clientRect.width = EditorGUIUtility.currentViewWidth - _clientRect.x; 
             
             if (_buttonStyle == null)
             {
