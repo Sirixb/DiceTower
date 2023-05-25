@@ -55,6 +55,17 @@ namespace DiceTowerNew
 
                 return null;
             }
+
+            public static string GetHumanEnemyAssetBundleID(HeroType heroType) 
+            {
+                switch (heroType) {
+                    case HeroType.Warrior:
+                        return WarriorFront2DAssetBundleID;
+
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);
+                }
+            }
         }
 
 

@@ -1,14 +1,11 @@
 ﻿using DG.Tweening;
 using Doozy.Runtime.Reactor.Animators;
-using System;
 using System.Collections;
-using System.Collections.Generic;
-using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
-using UnityEngine.UI;
 
-namespace DiceTowerNew {
+namespace DiceTowerNew 
+{
     public abstract class CombatUIBase : RoomUIBase
     {
         [SerializeField] protected PlayerStatsUI _statsUI;
@@ -23,7 +20,6 @@ namespace DiceTowerNew {
         [SerializeField] protected Transform diePlayerFacingParent, dieEnemyFacingParent;
 
         [field: SerializeField] public Transform HeroContainer { get; protected set; }
-        [SerializeField] protected Transform[] _enemiesGrid;
         private Coroutine _waitForFeedbackEnds;
 
         public PlayerStatsUI StatsUI => _statsUI;
@@ -50,22 +46,6 @@ namespace DiceTowerNew {
             heroRectTransform.anchorMin = Vector2.zero;
             heroRectTransform.anchorMax = Vector2.one;
             heroRectTransform.offsetMin = heroRectTransform.offsetMax = Vector2.zero;
-        }
-        
-        public void SetEnemiesPosition(IEnumerable<EnemyBase> enemies) 
-        {
-            var enemiesToUse = enemies?.Take(_enemiesGrid.Length)?.ToArray();
-
-            for (var i = 0; i < enemiesToUse.Length; i++) {
-                var enemyParent = _enemiesGrid[i];
-                var enemy = enemiesToUse[i];
-
-                enemyParent.DestroyChildrenImmediate();
-                enemy.transform.SetParent(enemyParent, true);
-                enemy.transform.localPosition = Vector3.zero;
-
-                enemy.SetStartingScale();
-            }
         }
 
         /// <summary>Modify the outline status of the character received</summary>

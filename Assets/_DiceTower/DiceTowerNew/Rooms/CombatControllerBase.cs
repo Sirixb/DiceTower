@@ -1,7 +1,8 @@
-﻿using System;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
-namespace DiceTowerNew {
+namespace DiceTowerNew
+{
     public abstract class CombatControllerBase<Data, UI> : RoomBase<Data, UI> 
         where Data : CombatDataBase
         where UI : CombatUIBase
@@ -9,7 +10,7 @@ namespace DiceTowerNew {
         protected ClientMsgSender _netSender;
         protected Camera _camera;
 
-
+        protected Stack<PairCompare> _pairing;
         protected PairCompare _currentComparison;
         protected UICharacterController _heroController;
         protected int _playerHealth;
@@ -19,6 +20,7 @@ namespace DiceTowerNew {
         // If another room needs any of these please abstract.
         public CombatControllerBase(ClientMsgSender clientSender, Camera camera)
         {
+            _pairing = new Stack<PairCompare>();
             _netSender = clientSender;
             _camera = camera;
         }
@@ -110,7 +112,7 @@ namespace DiceTowerNew {
                 EnemyUIControl.SelectedEnemyUIControl.SetActiveDie(false);
 
                 // Move PlayerDie to EnemyDie
-                DieUI.SelectedDiceUIControl?.MoveTo(EnemyUIControl.SelectedEnemyUIControl.transform.position);
+                DieUI.SelectedDiceUIControl?.MoveTo(EnemyUIControl.SelectedEnemyUIControl.DicePosition);
             }
         }
 

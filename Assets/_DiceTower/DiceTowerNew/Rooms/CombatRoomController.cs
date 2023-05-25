@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
-namespace DiceTowerNew {
+namespace DiceTowerNew
+{
     public class CombatRoomController : CombatControllerBase<CombatRoomData, CombatRoomUI>
     {
-        protected Stack<PairCompare> _pairing;
         protected List<EnemyBase> _enemiesInRoom;
 
         // RPH: This checks if the room is clear (no enemies left)
@@ -16,7 +16,6 @@ namespace DiceTowerNew {
         // If another room needs any of these please abstract.
         public CombatRoomController(ClientMsgSender clientSender, Camera camera) : base(clientSender, camera) 
         { 
-            _pairing = new Stack<PairCompare>();
             _enemiesInRoom = new List<EnemyBase>();
         }
 
@@ -27,7 +26,8 @@ namespace DiceTowerNew {
             base.OnInitialized(runData, roomData);
         }
 
-        protected override void InstanceEnemies(CombatRoomData roomData) {
+        protected override void InstanceEnemies(CombatRoomData roomData) 
+        {
             for (int i = 0; i < roomData.Enemies.Length; i++) {
                 // At the momment the only enemy being spawn in the goblin.
                 var enemy = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, Consts.IDs.GoblinEnemyAssetBundleID);

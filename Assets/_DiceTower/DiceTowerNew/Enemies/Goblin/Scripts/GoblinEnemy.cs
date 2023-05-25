@@ -1,12 +1,8 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class GoblinEnemy : EnemyBase
+    public class GoblinEnemy : NonHumanEnemy
     {
         protected override void Init(EnemyBaseData data, Action<EnemyBase> OnPairing)
         {
@@ -24,13 +20,13 @@ namespace DiceTowerNew
 
         }
 
-
         private void UpdateUI()
         {
             var dat = Data as GoblinEnemyData;
 
             EnemyUIControl.SetThresholdAmount(dat.CurrentThreshold);
         }
+
         public override void InteractionEnabled(bool enabled)
         {
             EnemyUIControl.EnabledButton(enabled);

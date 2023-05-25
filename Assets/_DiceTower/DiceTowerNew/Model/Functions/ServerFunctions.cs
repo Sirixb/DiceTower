@@ -244,12 +244,6 @@ namespace DiceTowerNew
 
 						};
 						break;
-					case RoomType.PVP:
-						room = new PVPRoomData()
-						{
-
-						};
-						break;
 					case RoomType.Boss:
 						room = new BossRoomData()
 						{
@@ -258,23 +252,12 @@ namespace DiceTowerNew
 						break;
 
                     case RoomType.PVP:
-						// Dummy PVP (Local data manage)
-
-                        room = new PVPRoomData() {
-							PVPPlayerData = new PVPPlayerData() 
-							{ 
-								Hero = new HeroData() 
-								{ 
-									Hero = HeroType.Warrior // TODO: include other races
-								},
-								DisplayName = "Rodolfo de la Cruz de todos los Santos Alegres",
-								Life = 8,
-								Equipment = new Equipment() 
-								{
-									EquipmentType = EquipmentType.Sword
-								}
-							}
+                        room = new PVPRoomData() 
+						{
+                            PVPPlayerData = _db.FindPVPEnemyData()
                         };
+
+                        
                         break;
                 }
 
