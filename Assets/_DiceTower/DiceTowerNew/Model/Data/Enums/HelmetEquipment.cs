@@ -5,6 +5,5 @@ namespace DiceTowerNew
    {
       Default,
       PoisonousHelmet,
-      IronHelmet,
    }
 }

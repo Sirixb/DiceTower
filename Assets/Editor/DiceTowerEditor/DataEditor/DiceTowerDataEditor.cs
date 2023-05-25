@@ -98,12 +98,14 @@ namespace DiceTowerEditor
             {
                 var type = (EquipmentType)i;
 
-                var names = Enum.GetNames(Utils.GetEquipmentEnum(type).GetType());
+                var valueType = Utils.GetEquipmentEnum(type);
+
+                var names = Enum.GetNames(valueType.GetType());
                 var list = new List<Equipment>();
 
                 for (int j = 0; j < names.Length; j++)
                 {
-                    list.Add(new Equipment());
+                    list.Add(new Equipment() {  EquipValue = valueType, EquipmentType = type });
                 }
 
                 _equipments.Add(type, list);
@@ -210,7 +212,7 @@ namespace DiceTowerEditor
         private void SideBar()
         {
             var equipmentType = (EquipmentType)_selected;
-            var enumType = Utils.GetEquipmentEnum(equipmentType);
+            var equipmentValueType = Utils.GetEquipmentEnum(equipmentType);
 
             GUILayout.BeginArea(_sidebarRect, EditorStyles.helpBox);
 
@@ -224,9 +226,9 @@ namespace DiceTowerEditor
 
                 if (isValidName && EditorUtility.DisplayDialog("Add Value", $"Add new value to {(EquipmentType)_selected}?", "Add", "Cancel"))
                 {
-                    _equipments[equipmentType].Add(new Equipment());
+                    _equipments[equipmentType].Add(new Equipment() {  EquipmentType = equipmentType, EquipValue = equipmentValueType });
                     Save();
-                    ModifyEnum(enumType, _newEnumName);
+                    ModifyEnum(equipmentValueType, _newEnumName);
                     _names = Enum.GetNames(typeof(EquipmentType));
                     _newEnumName = string.Empty;
 
@@ -243,7 +245,7 @@ namespace DiceTowerEditor
 
 
 
-            var names = Enum.GetNames(enumType.GetType());
+            var names = Enum.GetNames(equipmentValueType.GetType());
 
             if (_selectedEquipmentIndex >= names.Length)
             {
@@ -278,7 +280,7 @@ namespace DiceTowerEditor
                 {
                     if (GUILayout.Button("X", _buttonStyle, GUILayout.Width(30), GUILayout.Height(30)))
                     {
-                        if (EditorUtility.DisplayDialog("Remove Value?", $"Remove '{names[i]}' of '{enumType.GetType().Name}'?", "Remove", "Cancel"))
+                        if (EditorUtility.DisplayDialog("Remove Value?", $"Remove '{names[i]}' of '{equipmentValueType.GetType().Name}'?", "Remove", "Cancel"))
                         {
                             if(_equipments[equipmentType].Count > i)
                             {
@@ -286,7 +288,7 @@ namespace DiceTowerEditor
                                 Save();
                             }
 
-                            ModifyEnum(enumType, names[i], true);
+                            ModifyEnum(equipmentValueType, names[i], true);
                         }
                     }
                 }
@@ -295,7 +297,7 @@ namespace DiceTowerEditor
             }
 
             GUILayout.EndScrollView();
-            if (GUILayout.Button("Save"))
+            if (GUILayout.Button("Save Global"))
             {
                 Save();
                 AssetDatabase.Refresh();
@@ -310,36 +312,7 @@ namespace DiceTowerEditor
             var json = JsonConvert.SerializeObject(_equipments);
             File.WriteAllText(EquipmentJsonPath, json);
         }
-        //private void AddNewValue(Action<string> onCreate = null)
-        //{
-        //    var fullScreen = new Rect(0, 0, EditorGUIUtility.currentViewWidth, Screen.height);
-        //    var depth = GUI.depth;
-        //    GUI.depth = -1;
-        //    GUI.Button(fullScreen, string.Empty);
-
-        //    EditorGUI.DrawRect(fullScreen, Color.black * 0.5f);
-        //    GUI.depth = depth;
-        //    GUILayout.BeginArea(new Rect(EditorGUIUtility.currentViewWidth / 2- 100, Screen.height / 2 - (65/2), 200, 65), EditorStyles.helpBox);
-        //    GUILayout.Label("Text info");
-        //    GUILayout.TextField("Name");
-
-        //    GUILayout.BeginHorizontal();
-        //    if (GUILayout.Button("Create"))
-        //    {
-
-        //    }
-
-        //    if (GUILayout.Button("Cancel"))
-        //    {
-
-        //    }
-        //    GUILayout.EndHorizontal();
-
-
-        //    GUILayout.EndArea();
-        //}
-
-
+      
         private void ModifyEnum(Enum enumType, string value, bool remove = false)
         {
             var names = Enum.GetNames(enumType.GetType()).ToList();

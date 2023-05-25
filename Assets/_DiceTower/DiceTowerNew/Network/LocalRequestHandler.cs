@@ -10,9 +10,9 @@ namespace DiceTowerNew
     {
         private ServerFunctions ServerFunctions { get; }
 
-        public LocalRequestHandler()
+        public LocalRequestHandler(GameAssetsManager assetDatabase)
         {
-            ServerFunctions = new ServerFunctions(new LocalDB());
+            ServerFunctions = new ServerFunctions(new LocalDB(assetDatabase));
         }
 
         /// <summary>

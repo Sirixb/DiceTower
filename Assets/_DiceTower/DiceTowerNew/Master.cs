@@ -13,7 +13,6 @@ namespace DiceTowerNew
 		[SerializeField] private ScreenManager _screen;
 		[SerializeField] private PersistentTopUIManager _topUIManager;
 
-		private EquipmentDataManager _equipmentDataManager;
 		private GameAssetsManager _assetDatabase;
 		private ClientMsgSender _clientSender;
 		private PoolManager _poolManager;
@@ -22,12 +21,12 @@ namespace DiceTowerNew
 
 		private void Awake()
 		{
-			_clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler());
+            _assetDatabase = new GameAssetsManager();
+            _poolManager = new PoolManager(_assetDatabase);
 
-			_assetDatabase = new GameAssetsManager();
-			_poolManager = new PoolManager(_assetDatabase);
+            _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler(_assetDatabase));
 
-			_equipmentDataManager = new EquipmentDataManager(null/*Set json from network*/);
+
 
 			InitScreens();
 

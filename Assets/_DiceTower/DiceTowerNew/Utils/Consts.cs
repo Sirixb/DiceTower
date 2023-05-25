@@ -54,6 +54,8 @@ namespace DiceTowerNew
             public const string
                 CoinAssetBundleID = "8";
 
+            public const string EquipmentData = "EquipmentData";
+
             public static string GetUIObjectID<T>() where T : RoomUIBase
             {
                 if (typeof(T) == typeof(CombatRoomUI))
