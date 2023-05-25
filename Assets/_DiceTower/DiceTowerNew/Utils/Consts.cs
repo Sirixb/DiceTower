@@ -46,10 +46,25 @@ namespace DiceTowerNew
                 {
                     return "TreasureRoomUI";
                 }
+                if (typeof(T) == typeof(PVPRoomUI))
+                {
+                    return "PVPRoomUIPrefab";
+                }
 
                 Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
 
                 return null;
+            }
+
+            public static string GetHumanEnemyAssetBundleID(HeroType heroType) 
+            {
+                switch (heroType) {
+                    case HeroType.Warrior:
+                        return WarriorFront2DAssetBundleID;
+
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);
+                }
             }
         }
 

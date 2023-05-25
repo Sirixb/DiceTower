@@ -249,7 +249,7 @@ MonoBehaviour:
   - {fileID: 1712907585, guid: dda965814fd7fec449ce07b09f690523, type: 3}
   - {fileID: 1011053873, guid: dda965814fd7fec449ce07b09f690523, type: 3}
   - {fileID: 441873659, guid: dda965814fd7fec449ce07b09f690523, type: 3}
-  - {fileID: 1011053873, guid: dda965814fd7fec449ce07b09f690523, type: 3}
+  - {fileID: -474632249, guid: dda965814fd7fec449ce07b09f690523, type: 3}
   _rowPrefab_TEST: {fileID: -8732355170676078999, guid: c6bbe553fc516be43a0ad96054bc4c6e,
     type: 3}
   _contentSizeFitter: {fileID: 6384922505289089565}
@@ -696,11 +696,44 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 2009070075, guid: 3d10156534c264d43b143c0b6efcd31c,
         type: 3}
+    - target: {fileID: 8488155672091727420, guid: 312c181072a34364189a58c9c7a0d489,
+        type: 3}
+      propertyPath: CurrentStateName
+      value: Normal
+      objectReference: {fileID: 0}
+    - target: {fileID: 8488155672091727420, guid: 312c181072a34364189a58c9c7a0d489,
+        type: 3}
+      propertyPath: Behaviours.Selectable
+      value: 
+      objectReference: {fileID: 3265164345221353752}
+    - target: {fileID: 8488155672091727420, guid: 312c181072a34364189a58c9c7a0d489,
+        type: 3}
+      propertyPath: Behaviours.SignalSource
+      value: 
+      objectReference: {fileID: 3014201753762200711}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 312c181072a34364189a58c9c7a0d489, type: 3}
+--- !u!1 &3014201753762200711 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8164838893331741603, guid: 312c181072a34364189a58c9c7a0d489,
+    type: 3}
+  m_PrefabInstance: {fileID: 6384922505773975332}
+  m_PrefabAsset: {fileID: 0}
 --- !u!224 &3014201753762200712 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 8164838893331741612, guid: 312c181072a34364189a58c9c7a0d489,
     type: 3}
   m_PrefabInstance: {fileID: 6384922505773975332}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3265164345221353752 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8488155672091727420, guid: 312c181072a34364189a58c9c7a0d489,
+    type: 3}
+  m_PrefabInstance: {fileID: 6384922505773975332}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3014201753762200711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77c6d918500348269ab48ea9646e337b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

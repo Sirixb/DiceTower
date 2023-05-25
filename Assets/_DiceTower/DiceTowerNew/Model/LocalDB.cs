@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace DiceTowerNew
@@ -402,6 +403,46 @@ namespace DiceTowerNew
             }
 
             return cost;
+        }
+
+        public HumanEnemyData FindPVPEnemyData() 
+        {
+            return new HumanEnemyData() 
+            {
+                ID = "0000",
+                DisplayName = "Rodolfo de la Cruz de todos los Santos Alegres",
+                EnemyType = HeroType.Warrior,
+                Equipments = new Equipment[3]
+                {
+                    new Equipment()
+                    {
+                        EquipmentType = EquipmentType.Sword,
+                        Dices = new List<Die> {
+                            new Die() { DieValue = 1, IsCritic = false  },
+                            new Die() { DieValue = 3, IsCritic = false  },
+                            new Die() { DieValue = 5, IsCritic = false  }
+                        }
+                    },
+                    new Equipment()
+                    {
+                        EquipmentType = EquipmentType.Armor,
+                        Dices = new List<Die> {
+                            new Die() { DieValue = 0, IsCritic = false  },
+                            new Die() { DieValue = 2, IsCritic = false  },
+                            new Die() { DieValue = 4, IsCritic = false  }
+                        }
+                    },
+                    new Equipment()
+                    {
+                        EquipmentType = EquipmentType.Belt,
+                        Dices = new List<Die> {
+                            new Die() { DieValue = 0, IsCritic = false  },
+                            new Die() { DieValue = 4, IsCritic = false  },
+                            new Die() { DieValue = 5, IsCritic = false  }
+                        }
+                    }
+                }
+            };
         }
     }
 }
