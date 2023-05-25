@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DiceTower;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -14,7 +15,9 @@ namespace DiceTowerNew
         void Update();
     }
 
-    public abstract class RoomBase<T, UI> : IRoomBase where T : IRoomBaseData where UI : RoomUIBase
+    public abstract class RoomBase<T, UI> : IRoomBase 
+        where T : class, IRoomBaseData 
+        where UI : RoomUIBase
     {
         /// <summary>Notifies to the Gameplay Manager, and all the others possible listeners, that the current room activity is finished.</summary>
         protected Action<ActivityResult> OnRoomActivityFinished { get; private set; }
@@ -22,6 +25,7 @@ namespace DiceTowerNew
         private PoolManager _poolManager;
         protected Canvas CanvasRoom { get; private set; }
         private UI _roomUI;
+        private T _roomData;
 
         protected PoolManager PoolManager => _poolManager;
         RoomUIBase IRoomBase.UI => _roomUI;
@@ -42,10 +46,13 @@ namespace DiceTowerNew
             }
         }
 
+        public T RoomData => _roomData;
+
         public virtual void Update() { }
 
         void IRoomBase.OnInitialized(PlayerRunData runData, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<ActivityResult> onRoomActivityFinish)
         {
+            _roomData = (T)data;
             OnRoomActivityFinished = onRoomActivityFinish;
 
             CanvasRoom = canvasRoom;

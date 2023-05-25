@@ -34,9 +34,25 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class CombatRoomData : IRoomBaseData
+    public abstract class CombatDataBase : IRoomBaseData
+    {
+        public abstract int DiceCount { get; }
+    }
+    
+    [Serializable]
+    public class CombatRoomData : CombatDataBase 
     {
         public EnemyRaceType[] Enemies { get; set; } //=> _enemiesRaceType;
+        public override int DiceCount => Enemies?.Length ?? 0;
+    }
+
+    
+    [Serializable]
+    public class PVPRoomData : CombatDataBase 
+    {
+        public HumanEnemyData PVPPlayerData { get; set; }
+
+        public override int DiceCount => 3;
     }
 
     [Serializable]
@@ -189,26 +205,17 @@ namespace DiceTowerNew
     }
 
 
-    //public enum EnemyFightingStyle 
-    //{
-    //    Dice,
-    //    Threshold,
-    //    DiceNumberEvenness // Take damage depending if the paired dice is even or odd
-    //}
+    #region EnemyData
 
     // This is the base class of any type of enemy, even a boss
     [Serializable]
     public abstract class EnemyBaseData : ICloneable
     {
         public bool IsCompanion { get; set; }
-        public abstract EnemyRaceType Race { get; }
-        public abstract Effect Weaknesses { get; protected set; }
-        //public EnemyFightingStyle FightingStyle { get; set; }
         public virtual int Power { get; set; } = 0;
         public virtual int Life { get; set; } = 1;
         public virtual int ConcealmentLevel { get; set; } = 1;
 
-        [JsonIgnore] public int EnemyIndex { get; set; } = -1;
         [JsonIgnore] public bool IsAlive { get; set; } = true;
 
         public object Clone()
@@ -217,51 +224,51 @@ namespace DiceTowerNew
         }
     }
 
-    // One will be choosed depending the bet level index.
-    public class EnemyBetUpdagradeRulesBase
+    /// <summary>
+    /// Class used for each enemy that don't share caracteristics with other enemies. This class is used for PVP enemies
+    /// </summary>
+    [Serializable]
+    public class HumanEnemyData : EnemyBaseData 
     {
-        private List<EnemyBaseData> _enemyDataByBetIndexLevel;
-        public int Count => _enemyDataByBetIndexLevel.Count;
+        public string ID { get; set; }
+        public string DisplayName { get; set; }
+        public HeroType EnemyType { get; set; }
+        public Equipment[] Equipments { get; set; }
 
-        public EnemyBetUpdagradeRulesBase()
-        {
-            _enemyDataByBetIndexLevel = new List<EnemyBaseData>();
-        }
-
-        /// <summary>Returns the index where the data was placed</summary>
-        public int Add(EnemyBaseData data)
-        {
-            _enemyDataByBetIndexLevel.Add(data);
-
-            return _enemyDataByBetIndexLevel.Count - 1;
-        }
-
-        /// <summary>Count starts from zero, ex: if player increase the bet by three, the right index is 2</summary>
-        /// <returns></returns>
-        public EnemyBaseData GetEnemyDataByBetIndex(int index)
-        {
-            if (_enemyDataByBetIndexLevel.Count > index)
-            {
-                return _enemyDataByBetIndexLevel[index];
-            }
-            else if (_enemyDataByBetIndexLevel.Count > 0)
-            {
-                return _enemyDataByBetIndexLevel[0];
-            }
-
-            throw new Exception("Doesn't contain any enemy data");
-        }
+        public override int Life => 8;
     }
 
-
     [Serializable]
-    public class GoblinEnemyData : EnemyBaseData
+    public abstract class NonHumanEnemyData : EnemyBaseData 
+    {
+        public abstract Effect Weaknesses { get; protected set; }
+        public abstract EnemyRaceType Race { get; }
+        [JsonIgnore] public int EnemyIndex { get; set; } = -1;
+    }
+    
+    [Serializable]
+    public abstract class ThresholdEnemyData : NonHumanEnemyData 
     {
         public int MinThreshold { get; set; } = 2;
         public int MaxThreshold { get; set; } = 4;
-        public override int ConcealmentLevel { get; set; } = 4;
 
         [JsonIgnore] public int CurrentThreshold { get; set; } = 0;
+
+    }
+
+    public abstract class DiceEnemyData : NonHumanEnemyData 
+    {
+        public abstract int[] DiceValues { get; }
+    }
+    
+    
+
+
+    [Serializable]
+    public class GoblinEnemyData : ThresholdEnemyData
+    {
+        public override int ConcealmentLevel { get; set; } = 4;
+
 
         public override EnemyRaceType Race => EnemyRaceType.Goblin;
         public override Effect Weaknesses { get; protected set; } = Effect.Poison;
@@ -280,6 +287,36 @@ namespace DiceTowerNew
         //}
     }
 
+    // One will be choosed depending the bet level index.
+    public class EnemyBetUpdagradeRulesBase {
+        private List<EnemyBaseData> _enemyDataByBetIndexLevel;
+        public int Count => _enemyDataByBetIndexLevel.Count;
+
+        public EnemyBetUpdagradeRulesBase() {
+            _enemyDataByBetIndexLevel = new List<EnemyBaseData>();
+        }
+
+        /// <summary>Returns the index where the data was placed</summary>
+        public int Add(EnemyBaseData data) {
+            _enemyDataByBetIndexLevel.Add(data);
+
+            return _enemyDataByBetIndexLevel.Count - 1;
+        }
+
+        /// <summary>Count starts from zero, ex: if player increase the bet by three, the right index is 2</summary>
+        /// <returns></returns>
+        public EnemyBaseData GetEnemyDataByBetIndex(int index) {
+            if (_enemyDataByBetIndexLevel.Count > index) {
+                return _enemyDataByBetIndexLevel[index];
+            } else if (_enemyDataByBetIndexLevel.Count > 0) {
+                return _enemyDataByBetIndexLevel[0];
+            }
+
+            throw new Exception("Doesn't contain any enemy data");
+        }
+    }
+
+    #endregion EnemyData
 
     public enum EnemyRaceType
     {
@@ -549,7 +586,8 @@ namespace DiceTowerNew
         Treasure,
         NPC,
         Trap,
-        Boss
+        Boss,
+        PVP
     }
 
     [Serializable]
@@ -572,4 +610,6 @@ namespace DiceTowerNew
     {
         public RoomType[] RoomTypes { get; set; }
     }
+
+   
 }

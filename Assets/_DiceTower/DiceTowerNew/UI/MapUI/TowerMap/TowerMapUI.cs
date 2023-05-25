@@ -78,7 +78,7 @@ namespace DiceTowerNew
                     {
                         nodeTest.SetIcon(_Icons_Test[2], TowerNodeSize.Normal);
                     }
-                    else if (room == RoomType.Trap)
+                    else if (room == RoomType.PVP)
                     {
                         nodeTest.SetIcon(_Icons_Test[3], TowerNodeSize.Normal);
                     }

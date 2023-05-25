@@ -5,6 +5,9 @@ using System.Text;
 
 namespace DiceTowerNew
 {
+    /// <summary>
+    /// NOTE: All of these function will be async, then is necessary to use callback to get the data
+    /// </summary>
     public interface IDBHandler
     {
         PlayerData GetPlayerData();
@@ -29,6 +32,7 @@ namespace DiceTowerNew
         Dictionary<CurrencyType, int> GetCurrency();
         List<Equipment> GetUnlockedEquipment();
 
+        HumanEnemyData FindPVPEnemyData();
 
         void RestartRunData();
         IRoomBaseData GetCurrentRoomData();

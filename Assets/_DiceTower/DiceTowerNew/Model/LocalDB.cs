@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Linq;
 
 namespace DiceTowerNew
@@ -19,20 +20,10 @@ namespace DiceTowerNew
         private EquipmentUpgradeCost _defaultUpgradeCost;
 
         private Dictionary<EquipmentType, Dictionary<int, EquipmentUpgradeCost>> _equipUpgradeCostByValue;
-        private List<EnemyRaceType> _enemiesInCombat;
-        private Dictionary<EnemyRaceType, Effect> _enemyWeakness;
-
 
         public LocalDB()
         {
             InitEquipmentDatabase();
-
-            _enemyWeakness = new Dictionary<EnemyRaceType, Effect>()
-            {
-                { EnemyRaceType.Goblin, Effect.Poison },
-                { EnemyRaceType.Rat, Effect.None },
-            };
-
             var equipment = new PlayerEquipment();
 
             equipment.SetEquipment(EquipmentType.Sword, SwordEquipment.Default);
@@ -271,7 +262,7 @@ namespace DiceTowerNew
                 _unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
             }
             /*
-        Sword,
+              Sword,
         Helmet,
         Armor,
         Gloves,
@@ -345,8 +336,6 @@ namespace DiceTowerNew
 
             _currentFloorInfo = default;
 
-            _enemiesInCombat?.Clear();
-
             _playerRunData = new PlayerRunData()
             {
                 Life = _playerData.Life,
@@ -416,19 +405,44 @@ namespace DiceTowerNew
             return cost;
         }
 
-        public EnemyRaceType[] GetCurrentEnemiesInCombat()
+        public HumanEnemyData FindPVPEnemyData() 
         {
-            return _enemiesInCombat.ToArray();
-        }
-
-        public void WriteCurrentEnemiesInCombat(EnemyRaceType[] enemies)
-        {
-            _enemiesInCombat = enemies.ToList();
-        }
-
-        public Effect GetEnemyWeakness(EnemyRaceType raceType)
-        {
-            return _enemyWeakness[raceType];
+            return new HumanEnemyData() 
+            {
+                ID = "0000",
+                DisplayName = "Rodolfo de la Cruz de todos los Santos Alegres",
+                EnemyType = HeroType.Warrior,
+                Equipments = new Equipment[3]
+                {
+                    new Equipment()
+                    {
+                        EquipmentType = EquipmentType.Sword,
+                        Dices = new List<Die> {
+                            new Die() { DieValue = 1, IsCritic = false  },
+                            new Die() { DieValue = 3, IsCritic = false  },
+                            new Die() { DieValue = 5, IsCritic = false  }
+                        }
+                    },
+                    new Equipment()
+                    {
+                        EquipmentType = EquipmentType.Armor,
+                        Dices = new List<Die> {
+                            new Die() { DieValue = 0, IsCritic = false  },
+                            new Die() { DieValue = 2, IsCritic = false  },
+                            new Die() { DieValue = 4, IsCritic = false  }
+                        }
+                    },
+                    new Equipment()
+                    {
+                        EquipmentType = EquipmentType.Belt,
+                        Dices = new List<Die> {
+                            new Die() { DieValue = 0, IsCritic = false  },
+                            new Die() { DieValue = 4, IsCritic = false  },
+                            new Die() { DieValue = 5, IsCritic = false  }
+                        }
+                    }
+                }
+            };
         }
     }
 }

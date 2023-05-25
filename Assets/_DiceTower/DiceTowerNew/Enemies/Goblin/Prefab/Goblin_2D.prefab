@@ -627,6 +627,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8384396520917727067}
   - component: {fileID: -9114480755290145818}
+  - component: {fileID: 8428358896773148574}
   m_Layer: 0
   m_Name: Goblin_2D
   m_TagString: Untagged
@@ -664,13 +665,30 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d3413b639058e043ac84f00e29d42b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  <EnemyUIControl>k__BackingField: {fileID: 8428358896773148574}
+  <StateMachineController>k__BackingField: {fileID: 1316668434704104978}
+  <Type>k__BackingField: 1
+--- !u!114 &8428358896773148574
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2476627756082431613}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8b9673444bbfd9649ae7001e7e98606d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _canvas: {fileID: 4336618902293732399}
+  _thresholdText: {fileID: 6170269837338120724}
+  _button: {fileID: 2337701505950119126}
+  _uISelectableColorAnimator: {fileID: 577107238755436829}
   _increaseScalePercentageNormalized: 0.2
   _skeletonRendererCustomMaterials: {fileID: 6288653262069758050}
   _uiAnimator: {fileID: 8427912877304820709}
   _turnFeedback: {fileID: 7053432013978633713}
   _damageText: {fileID: 2646538276839468890}
-  <EnemyUIControl>k__BackingField: {fileID: 324748515905965718}
-  <StateMachineController>k__BackingField: {fileID: 1316668434704104978}
 --- !u!1001 &7474574511486941025
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1106,22 +1124,6 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
---- !u!114 &324748515905965718
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3290245697543624115}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8b9673444bbfd9649ae7001e7e98606d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  _canvas: {fileID: 4336618902293732399}
-  _thresholdText: {fileID: 6170269837338120724}
-  _button: {fileID: 2337701505950119126}
-  _uISelectableColorAnimator: {fileID: 577107238755436829}
 --- !u!114 &3660571018201274027
 MonoBehaviour:
   m_ObjectHideFlags: 0

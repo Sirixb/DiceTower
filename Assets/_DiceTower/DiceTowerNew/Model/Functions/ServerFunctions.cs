@@ -79,19 +79,20 @@ namespace DiceTowerNew
 					var roomsCount = random.Next(0, 3);
 
 					// remove the "+1"
-					var count = roomsCount + 2;
+					var count = roomsCount + 3;
 
 					var roomsTypes = new RoomType[count];
 					roomData[i] = new IRoomBaseData[count];
 
 					for (int j = 0; j < roomsCount; j++)
 					{
-						roomsTypes[j] = (RoomType)random.Next(0, 2); // put this be the number of rooms (4)
+						roomsTypes[j] = (RoomType)random.Next(0, 3); // put this be the number of rooms (4)
 					}
 
 					// remove
 					roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
 					roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
+					roomsTypes[roomsTypes.Length - 3] = RoomType.PVP;
 
 					towerInfo.Floors[i] = new TowerFloorInfo() { RoomTypes = roomsTypes };
 				}
@@ -256,7 +257,16 @@ namespace DiceTowerNew
 
 						};
 						break;
-				}
+
+                    case RoomType.PVP:
+                        room = new PVPRoomData() 
+						{
+                            PVPPlayerData = _db.FindPVPEnemyData()
+                        };
+
+                        
+                        break;
+                }
 
 				rooms[floorIndex][roomIndex] = room;
 
