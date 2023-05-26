@@ -4,7 +4,8 @@ namespace DiceTowerNew
    public enum ArmorEquipment
    {
       Default,
-      DiamondArmor,
-      IronArmor,
+      LowerNumbers,
+      MiddlePoint,
+      StrangeOdds,
    }
 }

@@ -546,6 +546,7 @@ namespace DiceTowerNew
 				var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
 
 				var type = (EquipmentType)random.Next(0, equipmentLength);
+				var equipValue = Utils.GetEquipmentEnum(type);
 				var value = 1;
 				var level = _db.GetEquipmentsData()[type][value].Level;
 

@@ -4,7 +4,6 @@ namespace DiceTowerNew
    public enum GlovesEquipment
    {
       Default,
-      WoodGloves,
-      IronGloves,
+      BigEnd,
    }
 }

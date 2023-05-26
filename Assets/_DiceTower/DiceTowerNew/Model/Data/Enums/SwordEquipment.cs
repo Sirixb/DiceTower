@@ -4,6 +4,8 @@ namespace DiceTowerNew
    public enum SwordEquipment
    {
       Default,
-      MasterSword,
+      ExtremeDice,
+      FrontierDice,
+      StrangeOdds,
    }
 }

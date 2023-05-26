@@ -455,7 +455,7 @@ namespace DiceTowerNew
         {
             return new AbstractEnum()
             {
-                Name = String.Empty,
+                Name = string.Empty,
                 EnumValue = value
             };
         }

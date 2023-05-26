@@ -51,7 +51,7 @@ namespace DiceTowerNew
             var helmetsUpgradeCost = new Dictionary<int, EquipmentUpgradeCost>()
             {
                 { (int)HelmetEquipment.Default, new EquipmentUpgradeCost() { Currencies = { (CurrencyType.CO, 5) } } },
-                { (int)HelmetEquipment.PoisonousHelmet, new EquipmentUpgradeCost() { Currencies = { (CurrencyType.CO, 10) } } },
+                //{ (int)HelmetEquipment.PoisonousHelmet, new EquipmentUpgradeCost() { Currencies = { (CurrencyType.CO, 10) } } },
             };
 
             // TODO: add the other equipments

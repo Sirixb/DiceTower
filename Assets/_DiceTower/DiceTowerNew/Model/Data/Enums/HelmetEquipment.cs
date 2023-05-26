@@ -4,6 +4,7 @@ namespace DiceTowerNew
    public enum HelmetEquipment
    {
       Default,
-      PoisonousHelmet,
+      InTheMiddle,
+      ControlledRisk,
    }
 }

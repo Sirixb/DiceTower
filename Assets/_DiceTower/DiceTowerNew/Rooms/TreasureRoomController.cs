@@ -39,7 +39,7 @@ namespace DiceTowerNew
 			}
 			else
 			{
-				reward = new EquipmentReward() { Type = EquipmentType.Sword, Value = SwordEquipment.MasterSword };
+				reward = new EquipmentReward() { Type = EquipmentType.Sword, Value = (SwordEquipment)1 };
 			}
 
 			OnRoomActivityFinished.Invoke(new TreasureRoomActivityResult()

@@ -4,7 +4,8 @@ namespace DiceTowerNew
    public enum BootsEquipment
    {
       Default,
-      FlyingBoots,
-      IronBoots,
+      LowerNumbers,
+      SafeLuck,
+      GoodBadAndUggly,
    }
 }

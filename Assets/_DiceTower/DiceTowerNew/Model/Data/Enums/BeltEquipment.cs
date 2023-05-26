@@ -4,7 +4,6 @@ namespace DiceTowerNew
    public enum BeltEquipment
    {
       Default,
-      IronBelt,
-      DiamodBelt,
+      MiddleComfort,
    }
 }

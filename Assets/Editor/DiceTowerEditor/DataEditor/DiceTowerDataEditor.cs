@@ -44,13 +44,25 @@ namespace DiceTowerEditor
             if (!string.IsNullOrEmpty(json))
             {
                 _equipments = JsonConvert.DeserializeObject<Dictionary<EquipmentType, List<Equipment>>>(json);
+
+                foreach (var item in _equipments)
+                {
+                    var valueType = Utils.GetEquipmentEnum(item.Key);
+                    var values = Enum.GetValues(valueType.GetType());
+                   
+                    for (int i = 0; i < item.Value.Count; i++)
+                    {
+                        var value = (Enum)values.GetValue(i);
+                        item.Value[i].EquipValue = value;
+                    }
+                }
+
+                Save();
             }
             else
             {
                 InitEquipmentData();
             }
-
-            
         }
 
         private void UpdateEnum(string enumName, List<string> contents)
@@ -98,14 +110,17 @@ namespace DiceTowerEditor
             {
                 var type = (EquipmentType)i;
 
-                var valueType = Utils.GetEquipmentEnum(type);
 
-                var names = Enum.GetNames(valueType.GetType());
+                var valueType = Utils.GetEquipmentEnum(type);
+                var values = Enum.GetValues(valueType.GetType());
+
                 var list = new List<Equipment>();
 
-                for (int j = 0; j < names.Length; j++)
+                for (int j = 0; j < values.Length; j++)
                 {
-                    list.Add(new Equipment() {  EquipValue = valueType, EquipmentType = type });
+                    var value = (Enum)values.GetValue(j);
+
+                    list.Add(new Equipment() { EquipValue = value, EquipmentType = type });
                 }
 
                 _equipments.Add(type, list);
@@ -226,7 +241,7 @@ namespace DiceTowerEditor
 
                 if (isValidName && EditorUtility.DisplayDialog("Add Value", $"Add new value to {(EquipmentType)_selected}?", "Add", "Cancel"))
                 {
-                    _equipments[equipmentType].Add(new Equipment() {  EquipmentType = equipmentType, EquipValue = equipmentValueType });
+                    _equipments[equipmentType].Add(new Equipment() {  EquipmentType = equipmentType, EquipValue = Enum.GetValues(equipmentValueType.GetType()).Length });
                     Save();
                     ModifyEnum(equipmentValueType, _newEnumName);
                     _names = Enum.GetNames(typeof(EquipmentType));
