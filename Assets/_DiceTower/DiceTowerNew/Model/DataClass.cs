@@ -248,8 +248,8 @@ namespace DiceTowerNew
     [Serializable]
     public abstract class ThresholdEnemyData : NonHumanEnemyData 
     {
-        public int MinThreshold { get; set; } = 2;
-        public int MaxThreshold { get; set; } = 4;
+        public int MinThreshold { get; set; } = 1;
+        public int MaxThreshold { get; set; } = 3;
 
         [JsonIgnore] public int CurrentThreshold { get; set; } = 0;
 
