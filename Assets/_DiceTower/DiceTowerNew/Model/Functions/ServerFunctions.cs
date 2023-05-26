@@ -208,10 +208,10 @@ namespace DiceTowerNew
 						rundata.Bet = new()
 						{
 							InitialBet = enemies.Length
-                        };
+						};
 
 						// Save the difference of the current coins and the initial bet
-                        var coinsAmount = currency[CurrencyType.CO] - rundata.Bet.InitialBet;
+						var coinsAmount = currency[CurrencyType.CO] - rundata.Bet.InitialBet;
 
 						_db.WriteCurrency(CurrencyType.CO, coinsAmount);
 
@@ -251,15 +251,15 @@ namespace DiceTowerNew
 						};
 						break;
 
-                    case RoomType.PVP:
-                        room = new PVPRoomData() 
+					case RoomType.PVP:
+						room = new PVPRoomData() 
 						{
-                            PVPPlayerData = _db.FindPVPEnemyData()
-                        };
+							PVPPlayerData = _db.FindPVPEnemyData()
+						};
 
-                        
-                        break;
-                }
+						
+						break;
+				}
 
 				rooms[floorIndex][roomIndex] = room;
 
@@ -283,49 +283,49 @@ namespace DiceTowerNew
 
 		public S2C_ReqDoubleBet SendDoublingBetResult(C2S_ReqDoubleBet msg) 
 		{
-            var runData = _db.GetPlayerRunData();
+			var runData = _db.GetPlayerRunData();
 
 			// Check if the runData or its Bet field have values before use them
 			if (runData is not null and { Bet: not null }) 
 			{ 
 				// Register to the RunPlayerData if the bet was doubled or not
 				runData.Bet.IsBetDoubled = msg.IsBetDoubled;
-                _db.WritePlayerRunData(runData);
+				_db.WritePlayerRunData(runData);
 
-                if (runData.Bet.IsBetDoubled) 
+				if (runData.Bet.IsBetDoubled) 
 				{ 
 					var currency = _db.GetCurrency();
 
 					// Less the same initial quantity instead the doubled coin value
-                    var coinsAmount = currency[CurrencyType.CO] - runData.Bet.InitialBet;
-                    runData.TotalCoins = coinsAmount;
+					var coinsAmount = currency[CurrencyType.CO] - runData.Bet.InitialBet;
+					runData.TotalCoins = coinsAmount;
 
-                    _db.WriteCurrency(CurrencyType.CO, coinsAmount);
-                }
+					_db.WriteCurrency(CurrencyType.CO, coinsAmount);
+				}
 
-                return new S2C_ReqDoubleBet() 
+				return new S2C_ReqDoubleBet() 
 				{
-                    Bet = runData.Bet,
+					Bet = runData.Bet,
 					Success = ErrorCode.Success
-                };
+				};
 			}
 
 			// If not, return the response only (TODO: return error?)
 			else return new S2C_ReqDoubleBet() 
 			{
-                ErrorMessage = "The initial bet was not set before. It's not possible double the bet",
+				ErrorMessage = "The initial bet was not set before. It's not possible double the bet",
 				Success = ErrorCode.Fail
-            };
-        }
+			};
+		}
 
-        public S2C_ReqPairsComparison SendComparePair(C2S_ReqPairsComparison msg)
+		public S2C_ReqPairsComparison SendComparePair(C2S_ReqPairsComparison msg)
 		{
 			var response = new S2C_ReqPairsComparison(msg.Pairs.Length);
 
 			var runData = _db.GetPlayerRunData();
 			runData.RoundStartLife = runData.Life;
 
-            for (int i = 0; i < msg.Pairs.Length; i++)
+			for (int i = 0; i < msg.Pairs.Length; i++)
 			{
 				var pair = msg.Pairs[i];
 
@@ -473,31 +473,31 @@ namespace DiceTowerNew
 				{ 
 					// Recover the bet coins and get the same quantity too
 					earnedCoins = playerRunData.Bet.GetBet * 2;
-                }
+				}
 
-                playerRunData.TotalEnemiesBeaten += data.Enemies.Length;
+				playerRunData.TotalEnemiesBeaten += data.Enemies.Length;
 
 				// Get back the bet coins and add the earned ones
 				currencyData[CurrencyType.CO] += earnedCoins;
 
 				// Save every currency modification
-                _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO]);
+				_db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO]);
 			}
 
 
-            response.ResultInfo = new CombatRoomResult()
-            {
-                IsPlayerWin = isPlayerAlive,
-                TotalCoins = currencyData[CurrencyType.CO],
-                EnemiesBeaten = data.Enemies.Length,
-                CoinsObtained = earnedCoins - playerRunData.Bet.GetBet, // Get the real coins obtened without consider the bet
-                LostCoins = -playerRunData.Bet.GetBet, // The quantity of lost coins is the bet in negative
-                TotalLife = playerRunData.Life,
-                RoomStartingLife = playerRunData.RoomStartingLife,
-                RoomStartingCoins = playerRunData.RoomStartingCoins,
+			response.ResultInfo = new CombatRoomResult()
+			{
+				IsPlayerWin = isPlayerAlive,
+				TotalCoins = currencyData[CurrencyType.CO],
+				EnemiesBeaten = data.Enemies.Length,
+				CoinsObtained = earnedCoins - playerRunData.Bet.GetBet, // Get the real coins obtened without consider the bet
+				LostCoins = -playerRunData.Bet.GetBet, // The quantity of lost coins is the bet in negative
+				TotalLife = playerRunData.Life,
+				RoomStartingLife = playerRunData.RoomStartingLife,
+				RoomStartingCoins = playerRunData.RoomStartingCoins,
 				Bet = playerRunData.Bet,
-                Rewards = rewards
-            };
+				Rewards = rewards
+			};
 
 			response.Success = ErrorCode.Success;
 
@@ -550,14 +550,14 @@ namespace DiceTowerNew
 			return reward;
 		}
 
-        public S2C_ReqUnlockedEquipments SendUnlockedEquipments()
-        {
-            return new S2C_ReqUnlockedEquipments()
-            {
-                Equipment = _db.GetUnlockedEquipment(),
-                Success = ErrorCode.Success
-            };
-        }
+		public S2C_ReqUnlockedEquipments SendUnlockedEquipments()
+		{
+			return new S2C_ReqUnlockedEquipments()
+			{
+				Equipment = _db.GetUnlockedEquipment(),
+				Success = ErrorCode.Success
+			};
+		}
 
 		public S2C_ResponseBase SendTowerInfo()
 		{
@@ -572,6 +572,8 @@ namespace DiceTowerNew
 			playerData.Equipment.SetEquipment(msg.Type, msg.EquipValue);
 
 			_db.WritePlayerData(playerData);
+				
+			_db.WriteUnlockedEquipment(msg.Type, msg.EquipValue);
 
 			return new S2C_ResponseBase() { Success = ErrorCode.Success };
 		}
@@ -589,52 +591,52 @@ namespace DiceTowerNew
 			return response;
 		}
 		
-        public S2C_ResponseBase SendUpgradeEquipment(C2S_EquipmentValue msg)
-        {
-            var currencies = _db.GetCurrency();
-            var cost = _db.GetEquipUpgradeCost(msg.Type, msg.EquipValue);
+		public S2C_ResponseBase SendUpgradeEquipment(C2S_EquipmentValue msg)
+		{
+			var currencies = _db.GetCurrency();
+			var cost = _db.GetEquipUpgradeCost(msg.Type, msg.EquipValue);
 
-            bool canUpgrade = true;
+			bool canUpgrade = true;
 
-            for (int i = 0; i < cost.Currencies.Count; i++)
-            {
-                var currency = cost.Currencies[i];
-                var type = currency.Item1;
-                var amount = currency.Item2;
-                var currentAmount = currencies[type];
+			for (int i = 0; i < cost.Currencies.Count; i++)
+			{
+				var currency = cost.Currencies[i];
+				var type = currency.Item1;
+				var amount = currency.Item2;
+				var currentAmount = currencies[type];
 
-                currentAmount -= amount;
+				currentAmount -= amount;
 
-                // TODO: This should be only one call
-                _db.WriteCurrency(CurrencyType.CO, currentAmount);
-            }
+				// TODO: This should be only one call
+				_db.WriteCurrency(CurrencyType.CO, currentAmount);
+			}
 
-            for (int i = 0; i < cost.Resources.Count; i++)
-            {
-                // TODO: decrease player resources.
-            }
+			for (int i = 0; i < cost.Resources.Count; i++)
+			{
+				// TODO: decrease player resources.
+			}
 
-            if (canUpgrade)
-            {
-                _db.WriteUpgradeEquipment(msg.Type, msg.EquipValue);
-            }
+			if (canUpgrade)
+			{
+				_db.WriteUpgradeEquipment(msg.Type, msg.EquipValue);
+			}
 
 			return new S2C_ResponseBase() { Success = ErrorCode.Success };
 		}
 
-        public S2C_ReqEquipmentCost SendEquipmentCost(C2S_EquipmentValue msg)
-        {
-            var response = new S2C_ReqEquipmentCost()
-            {
-                Cost = _db.GetEquipUpgradeCost(msg.Type, msg.EquipValue),
-                EquipmentType = msg.Type, // Maybe not needed to be sent?
-                Value = msg.EquipValue,   // Maybe not needed to be sent?
+		public S2C_ReqEquipmentCost SendEquipmentCost(C2S_EquipmentValue msg)
+		{
+			var response = new S2C_ReqEquipmentCost()
+			{
+				Cost = _db.GetEquipUpgradeCost(msg.Type, msg.EquipValue),
+				EquipmentType = msg.Type, // Maybe not needed to be sent?
+				Value = msg.EquipValue,   // Maybe not needed to be sent?
 				PlayerCoins = _db.GetCurrency()[CurrencyType.CO] // Maybe not needed to be sent?
-            };
+			};
 
-            response.Success = ErrorCode.Success;
+			response.Success = ErrorCode.Success;
 
-            return response;
-        }
-    }
+			return response;
+		}
+	}
 }
