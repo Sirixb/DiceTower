@@ -23,6 +23,7 @@ namespace DiceTowerNew
         private Dictionary<EquipmentType, Dictionary<int, EquipmentUpgradeCost>> _equipUpgradeCostByValue;
         private List<EnemyRaceType> _enemiesInCombat;
         private Dictionary<EnemyRaceType, Effect> _enemyWeakness;
+        private (Die, Effect)[] _playerCurrentDices;
 
         public LocalDB(GameAssetsManager assetDatabase)
         {
@@ -293,6 +294,16 @@ namespace DiceTowerNew
         public Effect GetEnemyWeakness(EnemyRaceType raceType)
         {
             return _enemyWeakness[raceType];
+        }
+
+        public (Die, Effect)[] GetPlayerCurrentDices()
+        {
+            return _playerCurrentDices;
+        }
+
+        public void WritePlayerCurrentDices((Die, Effect)[] dices)
+        {
+            _playerCurrentDices = dices.ToArray();
         }
     }
 }

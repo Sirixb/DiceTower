@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 
 namespace DiceTowerNew
@@ -45,7 +46,10 @@ namespace DiceTowerNew
             diceResponse.Set = GetHighestPossibleValidSet(diceResponse.Dice);
 			diceResponse.Success = ErrorCode.Success;
 
-			return diceResponse;
+			_db.WritePlayerCurrentDices(diceData);
+
+
+            return diceResponse;
 		}
 
 		private SetType GetHighestPossibleValidSet((Die, Effect)[] dices)
@@ -386,9 +390,17 @@ namespace DiceTowerNew
 			var enemy = _db.GetCurrentEnemiesInCombat()[pair.EnemyIndex];
 			var weakness = _db.GetEnemyWeakness(enemy);
 
-			var dieEffect = Effect.Poison; // TODO: use actual dice effect
+			var die = _db.GetPlayerCurrentDices()[pair.PlayerDieIndex];
 
-            var effectAdvantage = weakness == dieEffect ? 1: 0;
+			if(die.Item1.DieValue != pair.PlayerValue)
+			{
+				throw new Exception("Fatal error, player dice is not the same!");
+			}
+
+			var playerDieEffect = die.Item2;
+
+			UnityEngine.Debug.Log("player Die effect: " + playerDieEffect);
+            var effectAdvantage = weakness == playerDieEffect ? 1: 0;
 
             var diff = pair.EnemyValue - (pair.PlayerValue + effectAdvantage);
 
