@@ -7,6 +7,7 @@ namespace DiceTowerNew
 		[SerializeField] private RouletteController _rouletteController;
 		[SerializeField] private TreasureActivityResultUIControl _treasureResult;
 
+		public TreasureActivityResultUIControl TreasureResult => _treasureResult;
 		public RouletteController RouletteController => _rouletteController;
 		
 		

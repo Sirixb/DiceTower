@@ -129,14 +129,21 @@ namespace DiceTowerNew {
 		{
 			Equipment = new List<Equipment>();
 		}
-    }
+	}
 
-    [Serializable]
-    public class S2C_ReqEquipmentCost : S2C_ResponseBase
-    {
-        public EquipmentType EquipmentType { get; set; }
-        public AbstractEnum Value { get; set; }
-        public EquipmentUpgradeCost Cost { get; set; }
+	[Serializable]
+	public class S2C_ReqEquipmentCost : S2C_ResponseBase
+	{
+		public EquipmentType EquipmentType { get; set; }
+		public AbstractEnum Value { get; set; }
+		public EquipmentUpgradeCost Cost { get; set; }
 		public int PlayerCoins { get; set; }
+	}
+   
+	[Serializable]
+	public class S2C_ReqEquipment : S2C_ResponseBase
+	{
+		public EquipmentReward Equipment{get;set;}
+		
 	}
 }

@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -38,17 +38,17 @@ namespace DiceTowerNew
     {
         public abstract int DiceCount { get; }
     }
-    
+
     [Serializable]
-    public class CombatRoomData : CombatDataBase 
+    public class CombatRoomData : CombatDataBase
     {
         public EnemyRaceType[] Enemies { get; set; } //=> _enemiesRaceType;
         public override int DiceCount => Enemies?.Length ?? 0;
     }
 
-    
+
     [Serializable]
-    public class PVPRoomData : CombatDataBase 
+    public class PVPRoomData : CombatDataBase
     {
         public HumanEnemyData PVPPlayerData { get; set; }
 
@@ -115,6 +115,13 @@ namespace DiceTowerNew
         public EquipmentType Type { get; set; }
         public AbstractEnum Value { get; set; }
         public int Level { get; set; }
+        public List<Die> Dices { get; set; }
+        public Effect Effect { get; set; }
+        public EquipmentReward()
+        {
+            Dices = new List<Die>();
+        }
+        public bool IsEquip { get; set; } = false;
     }
 
     public class CurrencyReward : RewardInfo
@@ -152,7 +159,7 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class Bet 
+    public class Bet
     {
         public int InitialBet { get; set; }
         public bool IsBetDoubled { get; set; }
@@ -227,7 +234,7 @@ namespace DiceTowerNew
     /// Class used for each enemy that don't share caracteristics with other enemies. This class is used for PVP enemies
     /// </summary>
     [Serializable]
-    public class HumanEnemyData : EnemyBaseData 
+    public class HumanEnemyData : EnemyBaseData
     {
         public string ID { get; set; }
         public string DisplayName { get; set; }
@@ -238,15 +245,15 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public abstract class NonHumanEnemyData : EnemyBaseData 
+    public abstract class NonHumanEnemyData : EnemyBaseData
     {
         public abstract Effect Weaknesses { get; protected set; }
         public abstract EnemyRaceType Race { get; }
         [JsonIgnore] public int EnemyIndex { get; set; } = -1;
     }
-    
+
     [Serializable]
-    public abstract class ThresholdEnemyData : NonHumanEnemyData 
+    public abstract class ThresholdEnemyData : NonHumanEnemyData
     {
         public int MinThreshold { get; set; } = 1;
         public int MaxThreshold { get; set; } = 3;
@@ -255,12 +262,12 @@ namespace DiceTowerNew
 
     }
 
-    public abstract class DiceEnemyData : NonHumanEnemyData 
+    public abstract class DiceEnemyData : NonHumanEnemyData
     {
         public abstract int[] DiceValues { get; }
     }
-    
-    
+
+
 
 
     [Serializable]
@@ -610,5 +617,5 @@ namespace DiceTowerNew
         public RoomType[] RoomTypes { get; set; }
     }
 
-   
+
 }

@@ -24,6 +24,7 @@ namespace DiceTowerNew
 			_playerRunData = playerRunData;
 
 			RoomUI.RouletteController.onSpinEndEventResult += CheckRoomActivityStatus;
+			RoomUI.TreasureResult.Init(clientSender);
 
 		}
 
