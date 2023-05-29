@@ -1,8 +1,10 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
@@ -17,11 +19,27 @@ namespace DiceTowerNew
     {
         [SerializeField] private RectTransform _innerParent;
         [SerializeField] private RunEquipmentCollectedUI _itemPrefab;
+        [SerializeField] private ContentSizeFitter _fitter;
 
         private RunEquipmentCollectedUI[] _itemsObj;
+
+        private void OnEnable()
+        {
+            StartCoroutine(EnableFitter());
+        }
+
+        private IEnumerator EnableFitter()
+        {
+            yield return null;
+
+            _fitter.enabled = true;
+        }
+
         public void SetItems(params RewardUIInfo[] items)
         {
-            if(_itemsObj != null)
+            _fitter.enabled = false;
+
+            if (_itemsObj != null)
             {
                 for (int i = 0; i < _itemsObj.Length; i++)
                 {

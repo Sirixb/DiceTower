@@ -402,7 +402,7 @@ namespace DiceTowerNew
 			UnityEngine.Debug.Log("player Die effect: " + playerDieEffect);
             var effectAdvantage = weakness == playerDieEffect ? 1: 0;
 
-            var diff = pair.EnemyValue - (pair.PlayerValue + effectAdvantage);
+            var diff = pair.EnemyValue - (die.Item1.DieValue + effectAdvantage);
 
 			return new PairCompareThreshold()
 			{

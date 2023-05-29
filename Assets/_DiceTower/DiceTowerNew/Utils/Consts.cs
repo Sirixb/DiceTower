@@ -55,6 +55,7 @@ namespace DiceTowerNew
                 CoinAssetBundleID = "8";
 
             public const string EquipmentData = "EquipmentData";
+            public const int MaxEquipmentUpgradeLevel = 8;
 
             public static string GetUIObjectID<T>() where T : RoomUIBase
             {
