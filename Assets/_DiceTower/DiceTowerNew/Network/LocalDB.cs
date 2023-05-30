@@ -276,7 +276,7 @@ namespace DiceTowerNew
                     new EnemyEquipment(2)
                     {
                         EquipmentType = EquipmentType.Gloves,
-                        Dices = new List<Die> {
+                        Dices = new Die[]{
                             new Die() { DieValue = 0, IsCritic = false  },
                             new Die() { DieValue = 4, IsCritic = false  },
                             new Die() { DieValue = 5, IsCritic = false  }
@@ -285,7 +285,7 @@ namespace DiceTowerNew
                     new EnemyEquipment(3)
                     {
                         EquipmentType = EquipmentType.Helmet,
-                        Dices = new List<Die> {
+                        Dices = new Die[] {
                             new Die() { DieValue = 3, IsCritic = false  },
                             new Die() { DieValue = 3, IsCritic = false  },
                             new Die() { DieValue = 3, IsCritic = false  }
@@ -294,7 +294,7 @@ namespace DiceTowerNew
                     new EnemyEquipment(4)
                     {
                         EquipmentType = EquipmentType.Boots,
-                        Dices = new List<Die> {
+                        Dices = new Die[] {
                             new Die() { DieValue = 0, IsCritic = false  },
                             new Die() { DieValue = -2, IsCritic = false  },
                             new Die() { DieValue = 5, IsCritic = false  }
@@ -303,7 +303,7 @@ namespace DiceTowerNew
                     new EnemyEquipment(5)
                     {
                         EquipmentType = EquipmentType.Belt,
-                        Dices = new List<Die> {
+                        Dices = new Die[]{
                             new Die() { DieValue = -3, IsCritic = false  },
                             new Die() { DieValue = -3, IsCritic = false  },
                             new Die() { DieValue = 7, IsCritic = false  }
