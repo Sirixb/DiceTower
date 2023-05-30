@@ -192,12 +192,13 @@ namespace DiceTowerNew
 					case RoomType.Combat:
 
 						var randomRooms = UnityEngine.Random.Range(1, 5);
-						var enemies = new EnemyRaceType[randomRooms];
+						var enemies = new NonHumanEnemyData[randomRooms];
 
 						for (int i = 0; i < randomRooms; i++)
 						{
-							enemies[i] = EnemyRaceType.Goblin;
-						}
+                            // TODO: include other races
+                            enemies[i] = new GoblinEnemyData(i);
+                        }
 
 						var currency = _db.GetCurrency();
 
@@ -252,12 +253,11 @@ namespace DiceTowerNew
 						break;
 
                     case RoomType.PVP:
-                        room = new PVPRoomData() 
-						{
-                            PVPPlayerData = _db.FindPVPEnemyData()
-                        };
+						room = new PVPRoomData();
 
-                        
+						var pvpRoom = (PVPRoomData)room;
+						pvpRoom.PVPPlayerData = _db.FindPVPEnemyData(pvpRoom.TotalDiceCount);
+
                         break;
                 }
 
@@ -290,11 +290,24 @@ namespace DiceTowerNew
 			{ 
 				// Register to the RunPlayerData if the bet was doubled or not
 				runData.Bet.IsBetDoubled = msg.IsBetDoubled;
-                _db.WritePlayerRunData(runData);
 
                 if (runData.Bet.IsBetDoubled) 
 				{ 
-					var currency = _db.GetCurrency();
+					var roomData = _db.GetCurrentRoomData();
+
+					switch (roomData)
+					{
+						case CombatRoomData combatRoomData :
+							Array.ForEach(combatRoomData.Enemies, x => x.OnDoubleBet());
+							break;
+						
+						case PVPRoomData pvpRoomData:
+                            pvpRoomData.PVPPlayerData.OnDoubleBet();
+							break;
+					}
+                    _db.WriteCurrentRoomData(roomData);
+
+                    var currency = _db.GetCurrency();
 
 					// Less the same initial quantity instead the doubled coin value
                     var coinsAmount = currency[CurrencyType.CO] - runData.Bet.InitialBet;
@@ -302,6 +315,7 @@ namespace DiceTowerNew
 
                     _db.WriteCurrency(CurrencyType.CO, coinsAmount);
                 }
+                _db.WritePlayerRunData(runData);
 
                 return new S2C_ReqDoubleBet() 
 				{
@@ -322,14 +336,15 @@ namespace DiceTowerNew
 		{
 			var response = new S2C_ReqPairsComparison(msg.Pairs.Length);
 
-			var runData = _db.GetPlayerRunData();
+            var currentRoom = _db.GetCurrentRoomData();
+            var runData = _db.GetPlayerRunData();
 			runData.RoundStartLife = runData.Life;
-
+            
             for (int i = 0; i < msg.Pairs.Length; i++)
 			{
 				var pair = msg.Pairs[i];
 
-				var compare = GetCompareResult(pair);
+				var compare = GetCompareResult(currentRoom, pair);
 
 				if (compare != null)
 				{
@@ -359,9 +374,26 @@ namespace DiceTowerNew
 			return response;
 		}
 
-		private PairCompareResultBase GetCompareResult(PairCompare pair)
+		private PairCompareResultBase GetCompareResult(IRoomBaseData currentRoom, PairCompare pair)
 		{
-			switch (pair.CompType)
+			switch (currentRoom) 
+			{ 
+				case CombatRoomData combatRoom:
+					var enemy = combatRoom?.Enemies?.FirstOrDefault(x => x.EnemyIndex == pair.EnemyIndex);
+
+					// If the enemy is not null and is an IDiceEnemyData, get the value of the die that before was hidden
+					if (enemy is not null and IDiceEnemyData)
+					{
+						pair.EnemyDiceAndThresholdValue = (enemy as IDiceAndThresholdBaseEnemyData).GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
+					}
+					else if (enemy is not null and IThresholdEnemyData)
+					{ 
+						pair.EnemyDiceAndThresholdValue = (enemy as IThresholdEnemyData).GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
+                    }
+                    return GetThresholdComp(pair);
+			}
+
+            switch (pair.CompType)
 			{
 				case ComparisonType.Threshold:
 					return GetThresholdComp(pair);
@@ -376,7 +408,7 @@ namespace DiceTowerNew
 
 		private PairCompareResultBase GetThresholdComp(PairCompare pair)
 		{
-			var diff = pair.EnemyValue - pair.PlayerValue;
+			var diff = pair.EnemyDiceAndThresholdValue - pair.PlayerDieValue;
 
 			return new PairCompareThreshold()
 			{

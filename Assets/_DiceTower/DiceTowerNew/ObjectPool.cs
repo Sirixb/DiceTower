@@ -1,8 +1,5 @@
-﻿using Doozy.Runtime.Mody.Actions;
-using System;
-using System.Collections;
+﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -12,6 +9,7 @@ namespace DiceTowerNew
     {
         EnemyPool,
         PlayerDicePool,
+        EnemyDicePool,
         RoomUIPool,
         HeroPool,
 
@@ -44,9 +42,22 @@ namespace DiceTowerNew
         /// <returns>A MonoBehaviour object</returns>
         public T Spawn<T>(PoolType id, string objectID) where T : MonoBehaviour
         {
-            if (!_poolDictionary.ContainsKey(id))
+            bool isPreviouslyChecked = false;
+
+            // Check if the pool exists
+            if (!_poolDictionary.ContainsKey(id) || !_poolDictionary[id].ContainsKey(typeof(T)))
             {
-                CreatePool<T>(id, objectID, null);
+                // Check in the first time if there is any addressable with the given key
+                if (!isPreviouslyChecked) 
+                { 
+                    CreatePool<T>(id, objectID, null);
+                } 
+                // If not, show a warning and return null
+                else 
+                {
+                    Debug.LogWarning($"<color=red>Was not possible create {id} pool</color>\n\n<color=yellow>There isn't any addressable with key {objectID} valid to start the pool</color>");
+                    return null;
+                }
             }
 
             return (T)_poolDictionary[id][typeof(T)].Get();
@@ -103,8 +114,11 @@ namespace DiceTowerNew
             //_poolDictionary[id].Get(out MonoBehaviour spawnedObject);
             var spawnedObject = GetPooledPobject<T>(id).Get();
 
+            // Register the start scale to be able to reset it when the object is released
+            var localScale = spawnedObject.transform.localScale;
             spawnedObject.transform.position = position;
             spawnedObject.transform.parent = parent;
+            spawnedObject.transform.localScale = localScale;
 
             return (T)spawnedObject;
         }
@@ -118,6 +132,12 @@ namespace DiceTowerNew
         private MonoBehaviour IntializePool<T>(PoolType id, string objectID, Transform parent) where T : MonoBehaviour
         {
             MonoBehaviour prefab = _assetsManager.LoadPrefab<T>(objectID);
+            if (prefab is null) 
+            {
+                Debug.LogWarning($"<color=red>Is not possible instantiate {id}</color>\n\n<color=yellow>There isn't any addressable with key {objectID} with component {typeof(T).Name}</color>");
+                return null;
+            }
+
             MonoBehaviour objectBase = UnityEngine.Object.Instantiate(prefab, parent);
 
             if (objectBase.GetComponent<IPoolObject>() != null)
@@ -143,7 +163,7 @@ namespace DiceTowerNew
         /// <param name="objectBase">The MonoBehaviour object to take from the pool</param>
         private void TakeFromPool(MonoBehaviour objectBase)
         {
-            objectBase.gameObject.SetActive(true);
+            objectBase?.gameObject.SetActive(true);
         }
 
         /// <summary>
@@ -152,12 +172,15 @@ namespace DiceTowerNew
         /// <param name="objectBase">The MonoBehaviour object to remove from the pool</param>
         private void RemoveFromPool(MonoBehaviour objectBase)
         {
-            objectBase.gameObject.SetActive(false);
+            objectBase?.gameObject.SetActive(false);
         }
 
         private void OnDestroyObject(MonoBehaviour obj)
         {
-            UnityEngine.Object.Destroy(obj.gameObject);
+            if (obj is not null and { gameObject: not null }) 
+            {
+                UnityEngine.Object.Destroy(obj.gameObject);
+            }
         }
 
         public void DestroyPools()

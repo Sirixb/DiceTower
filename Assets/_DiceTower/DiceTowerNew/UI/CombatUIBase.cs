@@ -1,6 +1,8 @@
 ﻿using DG.Tweening;
+using DiceTower;
 using Doozy.Runtime.Reactor.Animators;
 using System.Collections;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -14,14 +16,14 @@ namespace DiceTowerNew
         [SerializeField] protected CombatActivityResultUIControl _combatResult;
         [SerializeField] protected UIAnimator _feedbackUIAnimator;
 
-
-        [SerializeField] protected DieUI dieFacingPrefab;
+        [SerializeField] protected PlayerDieUI dieFacingPrefab;
         [SerializeField] protected Transform dieFacingParent;
         [SerializeField] protected Transform diePlayerFacingParent, dieEnemyFacingParent;
 
         [field: SerializeField] public Transform HeroContainer { get; protected set; }
         private Coroutine _waitForFeedbackEnds;
 
+        protected PoolManager PoolManager { get; private set; }
         public PlayerStatsUI StatsUI => _statsUI;
         public PlayerDiceUIControl DiceUI => _diceUI;
         public BetUIControl BetUIControl => _betController;
@@ -33,19 +35,28 @@ namespace DiceTowerNew
             dieFacingParent.gameObject.SetActive(false);
         }
 
-        public void SetHeroPosition(UICharacterController characterController) 
+        public void RegisterPoolManager(PoolManager poolManager) 
+        {
+            PoolManager = poolManager;
+        }
+
+        public UICharacterController InstantiateHero(PlayerRunData playerRunData) 
         {
             HeroContainer.DestroyChildrenImmediate();
+            var _heroController = PoolManager.Spawn<UICharacterController>(
+                PoolType.HeroPool, 
+                Consts.IDs.GetHeroUIAssetBundleID(playerRunData.HeroType), 
+                HeroContainer.transform.position, 
+                HeroContainer.transform);
 
-            characterController.transform.SetParent(HeroContainer.transform, true);
-            characterController.transform.localPosition = Vector3.zero;
-            characterController.transform.localScale = Vector3.one;
+            _heroController.transform.localScale = Vector3.one;
             
-            var heroRectTransform = characterController.GetComponent<RectTransform>();
-
+            var heroRectTransform = _heroController.GetComponent<RectTransform>();
             heroRectTransform.anchorMin = Vector2.zero;
             heroRectTransform.anchorMax = Vector2.one;
             heroRectTransform.offsetMin = heroRectTransform.offsetMax = Vector2.zero;
+
+            return _heroController;
         }
 
         /// <summary>Modify the outline status of the character received</summary>
@@ -59,7 +70,7 @@ namespace DiceTowerNew
         /// <summary>Modify the outline status of the enemy received</summary>
         /// <param name="enemyBase">The enemy who outline will be modified</param>
         /// <param name="showOutline">Is is true active the outline</param>
-        public void SetEnemyOutline(EnemyBase enemyBase, bool showOutline) 
+        public void SetEnemyOutline(IEnemyBase enemyBase, bool showOutline) 
         {
             enemyBase.SetOutline(showOutline);
         }
@@ -88,7 +99,7 @@ namespace DiceTowerNew
         /// <summary>Modify the outline status of the enemy received</summary>
         /// <param name="enemyBase">The enemy who outline will be modified</param>
         /// <param name="damageFeedback">Is is true active the outline</param>
-        public void SetEnemyDamageFeedback(EnemyBase enemyBase, string damageFeedback) 
+        public void SetEnemyDamageFeedback(IEnemyBase enemyBase, string damageFeedback) 
         {
             enemyBase.ShowDamageFeedback(damageFeedback);
         }
@@ -104,8 +115,8 @@ namespace DiceTowerNew
 
             await Task.Yield();
 
-            playerDieInstance.SetNumber(pairCompare.PlayerValue);
-            enemyDieInstance.SetNumber(pairCompare.EnemyValue);
+            playerDieInstance.SetValue(pairCompare.PlayerDieValue.ToString());
+            enemyDieInstance.SetValue(pairCompare.EnemyDiceAndThresholdValue.ToString());
 
             playerDieRectTransform.pivot = new(0.5f, 0.5f);
             enemyDieRectTransform.pivot = new(0.5f, 0.5f);

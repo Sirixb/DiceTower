@@ -1,17 +1,23 @@
 ﻿using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 
 namespace DiceTowerNew {
     public class PVPRoomUI : CombatUIBase 
     {
+        [SerializeField] protected TMP_Text _enemyName;
         [SerializeField] protected Transform _enemyParent;
-        public void SetEnemyPosition(EnemyBase enemy) 
+
+        public HumanEnemy InstantiateEnemy(PVPRoomData roomData) 
         {
             _enemyParent.DestroyChildrenImmediate();
-            enemy.transform.SetParent(_enemyParent, true);
-            enemy.transform.localPosition = Vector3.zero;
+            _enemyName.text = roomData.PVPPlayerData.DisplayName;
 
-            enemy.SetStartingScale();
+            return PoolManager.Spawn<HumanEnemy>(
+                PoolType.EnemyPool,
+                Consts.IDs.GetHumanEnemy2DAssetBundleID(roomData.PVPPlayerData.EnemyType),
+                _enemyParent.transform.position,
+                _enemyParent);
         }
     }
 }
