@@ -43,12 +43,22 @@ namespace DiceTowerNew
 
             public const string GameName = "Dice Tower";
             public const string PlayerDieAssetBundleID = "Dice_Player";
+            public const string EnemyDieAssetBundleID = "Dice_Enemy";
+
+            // Heroes
             public const string
-                GoblinEnemyAssetBundleID = "Goblin_2D",
                 WarriorFront2DAssetBundleID = "WarriorFront_2D",
                 WarriorFrontUIAssetBundleID = "WarriorFront_UI",
-                WarriorBack2DAssetBundleID = "WarriorBack_2D",
-                WarriorBackUIAssetBundleID = "WarriorBack_UI";
+                WarriorBack2DAssetBundleID = "WarriorBack_2D";
+
+            // Non-Human Enemies
+            public const string
+               GoblinEnemy2DAssetBundleID = "Goblin_2D";
+
+            // Human Enemies
+            public const string
+                WarriorEnemyFront2DAssetBundleID = "WarriorFront_2D_Enemy",
+                WarriorEnemyFrontUIAssetBundleID = "WarriorFront_UI_Enemy";
 
             // TODO: use scriptable to link sprites instead constants
             public const string
@@ -77,14 +87,36 @@ namespace DiceTowerNew
                 return null;
             }
 
-            public static string GetHumanEnemyAssetBundleID(HeroType heroType) 
+            public static string GetHeroUIAssetBundleID(HeroType heroType) 
             {
                 switch (heroType) {
                     case HeroType.Warrior:
-                        return WarriorFront2DAssetBundleID;
+                        return WarriorFrontUIAssetBundleID;
 
                     default:
                         throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);
+                }
+            }
+            
+            public static string GetHumanEnemy2DAssetBundleID(HeroType heroType) 
+            {
+                switch (heroType) {
+                    case HeroType.Warrior:
+                        return WarriorEnemyFront2DAssetBundleID;
+
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);
+                }
+            }
+            
+            public static string GetNonHumanEnemy2DAssetBundleID(EnemyRaceType enemyRaceType) 
+            {
+                switch (enemyRaceType) {
+                    case EnemyRaceType.Goblin:
+                        return GoblinEnemy2DAssetBundleID;
+
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(enemyRaceType), enemyRaceType, null);
                 }
             }
         }

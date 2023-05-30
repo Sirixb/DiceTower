@@ -10,20 +10,6 @@ using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
-    public struct DiePairInfo
-    {
-        public int Value { get; }
-        public int Index { get; }
-        public Effect Effect { get; }
-
-        public DiePairInfo(int index, int value, Effect effect)
-        {
-            Index = index;
-            Value = value;
-            Effect = effect;
-        }
-    }
-
     public class PlayerDiceUIControl : MonoBehaviour
     {
         [SerializeField] private RectTransform _parent;
@@ -35,17 +21,17 @@ namespace DiceTowerNew
         private int _maxDices;
         private Canvas _canvas;
         private PoolManager _pool;
-        private List<DieUI> _dices;
-        private Action<DieUI, DiePairInfo> _onDieClicked;
+        private List<PlayerDieUI> _dices;
+        private Action<PlayerDieUI, DiePairInfo> _onDieClicked;
 
         private void Awake()
         {
             _rollDiceButton.onClickEvent.AddListener(_OnRollDice);
 
-            _dices = new List<DieUI>();
+            _dices = new List<PlayerDieUI>();
         }
 
-        public void Init(int maxDices, PoolManager pool, Canvas canvas, Action<DieUI, DiePairInfo> onDieClicked)
+        public void Init(int maxDices, PoolManager pool, Canvas canvas, Action<PlayerDieUI, DiePairInfo> onDieClicked)
         {
             _maxDices = maxDices;
             _pool = pool;
@@ -64,7 +50,7 @@ namespace DiceTowerNew
             {
                 for (int i = 0; i < totalDiceToSpawn; i++)
                 {
-                    var die = _pool.Spawn<DieUI>(PoolType.PlayerDicePool, Consts.IDs.PlayerDieAssetBundleID, default, _parent);
+                    var die = _pool.Spawn<PlayerDieUI>(PoolType.PlayerDicePool, Consts.IDs.PlayerDieAssetBundleID, default, _parent);
                     die.Configure(_canvas);
 
                     _dices.Add(die);
@@ -96,18 +82,18 @@ namespace DiceTowerNew
 
             for (int i = 0; i < _dices.Count; i++)
             {
-                _dices[i].IsPaired = false;
+                _dices[i].SetPairedStatus(false);
                 _dices[i].gameObject.SetActive(false);
             }
         }
 
-        public async void ShowDice((Die, Effect)[] dices)
+        public async void ShowDice(List<Die> dice)
         {
             for (int i = 0; i < _dices.Count; i++)
             {
                 // copying the values to use it with the delegate object
 
-                if(i >= dices.Length)
+                if(i >= dice.Count)
                 {
                     _dices[i].gameObject.SetActive(false);
 
@@ -116,22 +102,20 @@ namespace DiceTowerNew
                     continue;
                 }
 
-                var dieUI = _dices[i];
-                var dieData = dices[i];
+                var die = _dices[i];
 
-                dieUI.SetNumber(dieData.Item1.DieValue);
-                dieUI.gameObject.SetActive(true);
+                die.SetValue(dice[i].DieValue.ToString());
+                die.gameObject.SetActive(true);
 
                 DieInteraction(i, true);
 
-                var value = dieData.Item1.DieValue;
-
                 var index = i;
+                var value = dice[index].DieValue;
 
-                dieUI.OnDieCliked = () =>
+                die.SetOnDieClickEvent(() =>
                 {
-                    _onDieClicked?.Invoke(dieUI, new(index, value, dieData.Item2));
-                };
+                    _onDieClicked?.Invoke(die, new(index, value));
+                });
             }
 
             // Wait for the next frame until the die component ends to activate and configure each die in layout

@@ -184,6 +184,11 @@ namespace DiceTowerNew
         {
             return _currentRoomsData[_currentFloorInfo.FloorIndex][_currentFloorInfo.RoomIndex];
         }
+        
+        public void WriteCurrentRoomData(IRoomBaseData roomBaseData)
+        {
+            _currentRoomsData[_currentFloorInfo.FloorIndex][_currentFloorInfo.RoomIndex] = roomBaseData;
+        }
 
         public void WriteCurrency(CurrencyType type, int amount)
         {
@@ -241,16 +246,16 @@ namespace DiceTowerNew
             return cost;
         }
 
-        public HumanEnemyData FindPVPEnemyData() 
+        public HumanEnemyData FindPVPEnemyData(int equipmentToUseQuantity) 
         {
-            return new HumanEnemyData() 
+            return new HumanEnemyData(equipmentToUseQuantity) 
             {
                 ID = "0000",
                 DisplayName = "Rodolfo de la Cruz de todos los Santos Alegres",
                 EnemyType = HeroType.Warrior,
-                Equipments = new Equipment[3]
+                BaseEquipments = new EnemyEquipment[6]
                 {
-                    new Equipment()
+                    new EnemyEquipment(0)
                     {
                         EquipmentType = EquipmentType.Sword,
                         Dices = new Die[] {
@@ -259,7 +264,7 @@ namespace DiceTowerNew
                             new Die() { DieValue = 5, IsCritic = false  }
                         }
                     },
-                    new Equipment()
+                    new EnemyEquipment(1)
                     {
                         EquipmentType = EquipmentType.Armor,
                         Dices = new Die[] {
@@ -268,16 +273,43 @@ namespace DiceTowerNew
                             new Die() { DieValue = 4, IsCritic = false  }
                         }
                     },
-                    new Equipment()
+                    new EnemyEquipment(2)
                     {
-                        EquipmentType = EquipmentType.Belt,
-                        Dices = new Die[] {
+                        EquipmentType = EquipmentType.Gloves,
+                        Dices = new List<Die> {
                             new Die() { DieValue = 0, IsCritic = false  },
                             new Die() { DieValue = 4, IsCritic = false  },
                             new Die() { DieValue = 5, IsCritic = false  }
                         }
+                    },
+                    new EnemyEquipment(3)
+                    {
+                        EquipmentType = EquipmentType.Helmet,
+                        Dices = new List<Die> {
+                            new Die() { DieValue = 3, IsCritic = false  },
+                            new Die() { DieValue = 3, IsCritic = false  },
+                            new Die() { DieValue = 3, IsCritic = false  }
+                        }
+                    },
+                    new EnemyEquipment(4)
+                    {
+                        EquipmentType = EquipmentType.Boots,
+                        Dices = new List<Die> {
+                            new Die() { DieValue = 0, IsCritic = false  },
+                            new Die() { DieValue = -2, IsCritic = false  },
+                            new Die() { DieValue = 5, IsCritic = false  }
+                        }
+                    },
+                    new EnemyEquipment(5)
+                    {
+                        EquipmentType = EquipmentType.Belt,
+                        Dices = new List<Die> {
+                            new Die() { DieValue = -3, IsCritic = false  },
+                            new Die() { DieValue = -3, IsCritic = false  },
+                            new Die() { DieValue = 7, IsCritic = false  }
+                        }
                     }
-                }
+                },
             };
         }
 

@@ -34,10 +34,11 @@ namespace DiceTowerNew
         Dictionary<CurrencyType, int> GetCurrency();
         List<Equipment> GetUnlockedEquipment();
 
-        HumanEnemyData FindPVPEnemyData();
+        HumanEnemyData FindPVPEnemyData(int equipmentToUseQuantity);
 
         void RestartRunData();
         IRoomBaseData GetCurrentRoomData();
+        void WriteCurrentRoomData(IRoomBaseData roomBaseData);
         void WriteUpgradeEquipment(EquipmentType type, AbstractEnum equipValue);
     }
 }
