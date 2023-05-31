@@ -73,14 +73,18 @@ namespace DiceTowerNew
                 {
                     return "CombatRoomUIPrefab";
                 }
-                if (typeof(T) == typeof(TreasureRoomUI))
+                else if (typeof(T) == typeof(TreasureRoomUI))
                 {
                     return "TreasureRoomUI";
                 }
-                if (typeof(T) == typeof(PVPRoomUI))
+                else if (typeof(T) == typeof(PVPRoomUI))
                 {
                     return "PVPRoomUIPrefab";
                 }
+                //else if (typeof(T) == typeof(BossRoomUI))
+                //{
+                //    return "Boss0RoomUIPrefab";
+                //}
 
                 Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
 

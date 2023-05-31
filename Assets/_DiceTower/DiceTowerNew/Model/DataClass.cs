@@ -22,9 +22,10 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class BossRoomData : IRoomBaseData
+    public class BossTower1RoomData : CombatBaseData
     {
-
+        public BossTower1EnemyData Boss { get; set; }
+        public override int TotalDiceCount => Boss.PlayerCoinsToBet;
     }
 
     [Serializable]
@@ -45,17 +46,18 @@ namespace DiceTowerNew
     {
         public abstract int TotalDiceCount { get; }
     }
-    
+
     [Serializable]
-    public class CombatRoomData : CombatBaseData 
+    public class CombatRoomData : CombatBaseData
     {
-        public NonHumanEnemyData[] Enemies { get; set; } 
-        public override int TotalDiceCount => Enemies?.Sum(x => x.GetDiceAndThresholdBaseCount()) ?? 0;
+        public NonHumanEnemyData[] Enemies { get; set; }
+        // TODO: use player dice count.
+        public override int TotalDiceCount => Enemies?.Sum(x => /*x.PlayerCoinsToBet*/ x.GetDiceAndThresholdBaseCount() /**/) ?? 0;
     }
 
-    
+
     [Serializable]
-    public class PVPRoomData : CombatBaseData 
+    public class PVPRoomData : CombatBaseData
     {
         public HumanEnemyData PVPPlayerData { get; set; }
 
@@ -152,7 +154,7 @@ namespace DiceTowerNew
         }
     }
 
-    
+
 
     public class EnemyConfigBase
     {
@@ -176,7 +178,7 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class Bet 
+    public class Bet
     {
         public int InitialBet { get; set; }
         public bool IsBetDoubled { get; set; }
@@ -237,7 +239,7 @@ namespace DiceTowerNew
         /// <summary>Get dice or threshold registered values </summary>
         /// <param name="diceAndThresholdIndex">The index of the dice or threshold to get the value</param>
         /// <returns></returns>
-        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex);
+        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex = 0);
     }
 
     /// <summary>Interface used for enemies that have thresholds. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
@@ -261,7 +263,7 @@ namespace DiceTowerNew
     public interface IDiceEnemyData : IDiceAndThresholdBaseEnemyData
     {
         // TODO: check value of dice
-        public abstract int[] DiceValues { get; }
+        int[][] DiceValues { get; }
     }
 
     /// <summary>Used for each DiceAndThreshold (<see cref="EnemyEquipment"/> or <see cref="EnemyThreshold"/>) of the enemy. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
@@ -326,6 +328,7 @@ namespace DiceTowerNew
 
         public bool IsAlive { get; private set; }
         public int DiceAvailableCount { get; private set; }
+        public virtual int PlayerCoinsToBet { get; } = 1;
 
         public EnemyBaseData()
         {
@@ -343,16 +346,16 @@ namespace DiceTowerNew
 
         /// <summary> Get the base value registered for the number of dice available for the enemy</summary>
         public virtual int GetDiceAndThresholdBaseCount()
-        { 
+        {
             return 1;
         }
-        
+
         /// <summary>Function that subtract 1 to the number of dice available for the enemy</summary>
         public void DestroyDie()
         {
             DiceAvailableCount -= 1;
         }
-        
+
         /// <summary>Function used to determine if the enemy is alive or not</summary>
         public void KillEnemy()
         {
@@ -362,7 +365,7 @@ namespace DiceTowerNew
 
     /// <summary>Class used for each enemy that don't share caracteristics with other enemies. This class is used for PVP enemies</summary>
     [Serializable]
-    public class HumanEnemyData : EnemyBaseData 
+    public class HumanEnemyData : EnemyBaseData
     {
         public string ID { get; set; }
         public string DisplayName { get; set; }
@@ -386,7 +389,7 @@ namespace DiceTowerNew
         {
             // Add another die to the enemy
             if (EquipmentsToUse.Count < BaseEquipments.Length)
-            { 
+            {
                 EquipmentsToUse.Add(BaseEquipments.ElementAtOrDefault(EquipmentsToUse.Count));
             }
 
@@ -397,13 +400,13 @@ namespace DiceTowerNew
             ConcealmentLevel += 1;
 
             // Add 1 to each die value
-            EquipmentsToUse.ForEach(x=> (x as IDiceAndThresholdEnemy).SetValue(x.CurrentValue + 1));
+            EquipmentsToUse.ForEach(x => (x as IDiceAndThresholdEnemy).SetValue(x.CurrentValue + 1));
         }
     }
 
     /// <summary>Class used for each enemy that share caracteristics with other enemies. This class is used for PVE enemies</summary>
     [Serializable]
-    public abstract class NonHumanEnemyData : EnemyBaseData 
+    public abstract class NonHumanEnemyData : EnemyBaseData
     {
         public abstract EnemyRaceType Race { get; }
         public int EnemyIndex { get; } = -1;
@@ -425,13 +428,13 @@ namespace DiceTowerNew
 
         public GoblinEnemyData(int enemyIndex) : base(enemyIndex)
         {
-            Thresholds = new EnemyThreshold[] 
-            { 
-                new EnemyThreshold(0, new Threshold(1, 3)) 
+            Thresholds = new EnemyThreshold[]
+            {
+                new EnemyThreshold(0, new Threshold(1, 3))
             };
         }
 
-        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
+        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex)
         {
             return (this as IThresholdEnemyData).TryGetValue(diceAndThresholdIndex);
         }
@@ -456,16 +459,19 @@ namespace DiceTowerNew
     }
 
     // One will be choosed depending the bet level index.
-    public class EnemyBetUpdagradeRulesBase {
+    public class EnemyBetUpdagradeRulesBase
+    {
         private List<EnemyBaseData> _enemyDataByBetIndexLevel;
         public int Count => _enemyDataByBetIndexLevel.Count;
 
-        public EnemyBetUpdagradeRulesBase() {
+        public EnemyBetUpdagradeRulesBase()
+        {
             _enemyDataByBetIndexLevel = new List<EnemyBaseData>();
         }
 
         /// <summary>Returns the index where the data was placed</summary>
-        public int Add(EnemyBaseData data) {
+        public int Add(EnemyBaseData data)
+        {
             _enemyDataByBetIndexLevel.Add(data);
 
             return _enemyDataByBetIndexLevel.Count - 1;
@@ -473,10 +479,14 @@ namespace DiceTowerNew
 
         /// <summary>Count starts from zero, ex: if player increase the bet by three, the right index is 2</summary>
         /// <returns></returns>
-        public EnemyBaseData GetEnemyDataByBetIndex(int index) {
-            if (_enemyDataByBetIndexLevel.Count > index) {
+        public EnemyBaseData GetEnemyDataByBetIndex(int index)
+        {
+            if (_enemyDataByBetIndexLevel.Count > index)
+            {
                 return _enemyDataByBetIndexLevel[index];
-            } else if (_enemyDataByBetIndexLevel.Count > 0) {
+            }
+            else if (_enemyDataByBetIndexLevel.Count > 0)
+            {
                 return _enemyDataByBetIndexLevel[0];
             }
 
@@ -490,8 +500,8 @@ namespace DiceTowerNew
     {
         Null,
         Goblin,
-        Rat
-
+        Rat,
+        BossTower1
     }
 
 
@@ -602,7 +612,7 @@ namespace DiceTowerNew
             Dices = new Die[6];
         }
     }
-    
+
     [Serializable]
     public struct AbstractEnum
     {
@@ -750,5 +760,5 @@ namespace DiceTowerNew
         public RoomType[] RoomTypes { get; set; }
     }
 
-   
+
 }

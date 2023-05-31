@@ -10,16 +10,15 @@ namespace DiceTowerNew
             base.Configure(enemy, pool, OnSelectDie);
 
             var goblinData = enemy.EnemyData as GoblinEnemyData;
-            _goblinDie = SpawnDie(
-                OnSelectDie, 
-                goblinData.EnemyIndex,
-                new DiePairInfo(goblinData.Thresholds[0].DiceAndThresholdIndex, goblinData.GetDiceAndThresholdValue(0)));
+            var pairInfo = new DiePairInfo(goblinData.Thresholds[0].DiceAndThresholdIndex, goblinData.GetDiceAndThresholdValue(0, 0));
+
+            _goblinDie = SpawnDie(OnSelectDie, goblinData.EnemyIndex, pairInfo);
         }
 
-        public void UpdateDieThreshold() 
+        public void UpdateDieThreshold()
         {
             var goblinData = Enemy.EnemyData as GoblinEnemyData;
-            _goblinDie?.SetValue(goblinData?.GetDiceAndThresholdValue(0)?.ToString() ?? "Null");
+            _goblinDie?.SetValue(goblinData?.GetDiceAndThresholdValue(0, 0)?.ToString() ?? "Null");
         }
     }
 }

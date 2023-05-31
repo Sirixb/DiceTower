@@ -25,7 +25,9 @@ namespace DiceTowerNew
         protected PlayerDieUI SelectedPlayerDie { get; private set; }
         protected EnemyDieUI SelectedEnemyDie { get; private set; }
         protected bool IsAbleToNextPairing { get; private set; }
-        protected abstract bool IsPlayerWinner { get; }
+
+        // TODO: remove this
+        protected virtual bool IsPlayerWinner { get; }
 
         // If another room needs any of these please abstract.
         public CombatControllerBase(ClientMsgSender clientSender, Camera camera)
@@ -247,6 +249,7 @@ namespace DiceTowerNew
 
                     _netSender.ReqCombatRoomActivityResult(msg =>
                     {
+                        
                         OnRoomActivityFinished.Invoke(msg.ResultInfo);
                     });
 

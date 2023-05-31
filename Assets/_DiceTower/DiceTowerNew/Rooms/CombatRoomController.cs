@@ -10,7 +10,7 @@ namespace DiceTowerNew
     {
         protected List<NonHumanEnemy> _enemiesInRoom;
 
-        // RPH: This checks if the room is clear (no enemies left)
+        // TODO: this should be realized by the server.
         protected override bool IsPlayerWinner => _enemiesInRoom.All(x => !x.EnemyData.IsAlive);
 
         // If another room needs any of these please abstract.
