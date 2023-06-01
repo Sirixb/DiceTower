@@ -28,7 +28,7 @@ namespace DiceTowerNew
 
 			_towerMapController.OnLoadRoom = OnLoadRoom;
 
-			NetSender.ReqTower(0, S2C_ReqTower);
+			NetSender.ReqTower(TowerType.Classic, S2C_ReqTower);
 
 			// _topUIManager?.Configure(NetSender);
 		}

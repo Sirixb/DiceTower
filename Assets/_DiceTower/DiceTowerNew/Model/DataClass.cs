@@ -22,9 +22,9 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class BossTower1RoomData : CombatBaseData
+    public class WarlockBossRoomData : CombatBaseData
     {
-        public BossTower1EnemyData Boss { get; set; }
+        public WarlockBossEnemyData Boss { get; set; }
         public override int TotalDiceCount => Boss.PlayerCoinsToBet;
     }
 
@@ -501,7 +501,7 @@ namespace DiceTowerNew
         Null,
         Goblin,
         Rat,
-        BossTower1
+        Boss
     }
 
 
@@ -746,12 +746,34 @@ namespace DiceTowerNew
         public int RoomIndex { get; set; }
     }
 
+    public enum BossRaceType
+    {
+        Warlock,
+        Moth
+    }
+
     [Serializable]
     public class TowerInfo
     {
+        public TowerType Type { get; set; }
         public int CurrentFloor { get; set; }
         public int TowerID { get; set; }
         public TowerFloorInfo[] Floors { get; set; }
+    }
+
+    [Serializable]
+    public class TowerLayout
+    {
+        //[JsonProperty] public TowerType Type { get; set; }
+        [JsonProperty] public EnemyRaceType[] EnemiesRaces { get; set; }
+        [JsonProperty] public BossRaceType Boss { get; set; }
+    }
+
+    public enum TowerType
+    {
+        Classic,
+        Garden,
+        RockAndFire
     }
 
     [Serializable]

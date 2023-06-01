@@ -44,11 +44,11 @@ namespace DiceTowerNew
             _server.ReqDiceRoll(msg, onResult);
         }
 
-        public void ReqTower(int index, Action<S2C_ReqTower> onResult)
+        public void ReqTower(TowerType type, Action<S2C_ReqTower> onResult)
         {
             var msg = new C2S_ReqTower()
             {
-                TowerIndex = index,
+                Type = type,
             };
 
             _server.ReqTower(msg, onResult);

@@ -5,15 +5,15 @@ using System.Text;
 
 namespace DiceTowerNew
 {
-    public class BossTower1EnemyData : NonHumanEnemyData, IDiceEnemyData
+    public class WarlockBossEnemyData : NonHumanEnemyData, IDiceEnemyData
     {
         public override int Life => 15;
         public override int PlayerCoinsToBet => 4;
-        public override EnemyRaceType Race => EnemyRaceType.BossTower1;
+        public override EnemyRaceType Race => EnemyRaceType.Boss;
 
         public int[][] DiceValues { get; }
 
-        public BossTower1EnemyData(int enemyIndex) : base(enemyIndex)
+        public WarlockBossEnemyData() : base(0)
         {
             DiceValues = new int[2][]
             {

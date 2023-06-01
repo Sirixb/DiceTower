@@ -1,6 +1,7 @@
 ﻿using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 
 namespace DiceTowerNew
@@ -24,6 +25,8 @@ namespace DiceTowerNew
         private List<EnemyRaceType> _enemiesInCombat;
         private Dictionary<EnemyRaceType, Effect> _enemyWeakness;
         private (Die, Effect)[] _playerCurrentDices;
+
+        private Dictionary<TowerType, TowerLayout> _towerLayouts;
 
         public LocalDB(GameAssetsManager assetDatabase)
         {
@@ -81,6 +84,20 @@ namespace DiceTowerNew
             };
 
             _playerRunData = new PlayerRunData() { Life = _playerData.Life, Equipment = _playerData.Equipment };
+
+            var classicTowerLayout = new TowerLayout() 
+            {
+                Boss = BossRaceType.Warlock, 
+                EnemiesRaces = new EnemyRaceType[]
+                {
+                    EnemyRaceType.Goblin 
+                }
+            };
+
+            _towerLayouts = new Dictionary<TowerType, TowerLayout>()
+            {
+                { TowerType.Classic, classicTowerLayout }
+            };
 
             UnityEngine.Debug.Log("Init db");
         }
@@ -336,6 +353,18 @@ namespace DiceTowerNew
         public void WritePlayerCurrentDices((Die, Effect)[] dices)
         {
             _playerCurrentDices = dices.ToArray();
+        }
+
+        public TowerLayout GetTowerLayoutInfo(TowerType type)
+        {
+            if(_towerLayouts.TryGetValue(type, out var layout))
+            {
+                return layout;
+            }
+
+            UnityEngine.Debug.LogError($"Cannot find layout of tower {type}, maybe is not added.");
+
+            return null;
         }
     }
 }
