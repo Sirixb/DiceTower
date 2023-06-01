@@ -113,10 +113,10 @@ namespace DiceTowerNew
 
             _equipmentDatabase = JsonConvert.DeserializeObject<Dictionary<EquipmentType, List<Equipment>>>(str);
 
-			for (int i = 0; i < _equipmentDatabase.Count; i++)
-			{
-				_unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
-			}
+			//for (int i = 0; i < _equipmentDatabase.Count; i++)
+			//{
+			//	_unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
+			//}
 			
 			 _equipmentRoulette = new List<Equipment>()
 			{

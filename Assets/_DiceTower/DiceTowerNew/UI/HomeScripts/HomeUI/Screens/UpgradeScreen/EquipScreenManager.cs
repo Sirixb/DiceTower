@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -26,7 +27,7 @@ namespace DiceTowerNew
 
         private void S2C_ReqUnlockedEquipments(S2C_ReqUnlockedEquipments msg)
         {
-            _equipmentScreenUI.ShowUnlockedEquipments(msg.Equipment, OnUpgradeItem);
+            _equipmentScreenUI.ShowUnlockedEquipments(msg.AllEquipmentCount, msg.UnlockedEquipment, OnUpgradeItem);
         }
 
         public void OnUpgradeItem(EquipmentType type, AbstractEnum value)

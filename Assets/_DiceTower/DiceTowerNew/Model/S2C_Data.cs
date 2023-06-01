@@ -119,11 +119,12 @@ namespace DiceTowerNew {
 	[Serializable]
 	public class S2C_ReqUnlockedEquipments : S2C_ResponseBase
 	{
-		public List<Equipment> Equipment { get; set; }
+		public Equipment[] UnlockedEquipment { get; set; }
+		public Dictionary<EquipmentType, int> AllEquipmentCount { get; set; }
 
 		public S2C_ReqUnlockedEquipments()
 		{
-			Equipment = new List<Equipment>();
+			AllEquipmentCount = new Dictionary<EquipmentType, int>();
 		}
 	}
 
