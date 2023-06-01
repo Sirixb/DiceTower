@@ -37,11 +37,8 @@ namespace DiceTowerNew
         void WritePlayerCurrentDices((Die, Effect)[] dices);
 
 
-        Dictionary<CurrencyType, int> GetCurrency();
-        List<Equipment> GetUnlockedEquipment();
         List<Equipment> GetRouletteData();
 
-        HumanEnemyData FindPVPEnemyData(int equipmentToUseQuantity);
 
 
         void RestartRunData();

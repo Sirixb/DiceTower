@@ -23,6 +23,7 @@ namespace DiceTowerNew
         void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> onResult);
         void ReqEquipmentUpgradeCost(C2S_EquipmentValue msg, Action<S2C_ReqEquipmentCost> onResult);
         void GetPlayerCurrency(Action<S2C_ReqCurrency> onResult);
+        void ReqNewEquipment(C2S_EquipmentValue msg, Action<S2C_ReqEquipment> onResult);
     }
 
     public class ClientMsgSender
