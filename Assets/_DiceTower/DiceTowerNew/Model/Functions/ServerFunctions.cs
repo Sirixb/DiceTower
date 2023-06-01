@@ -72,9 +72,12 @@ namespace DiceTowerNew
 
             if (towerInfo == null)
             {
-                towerInfo = new TowerInfo();
+                towerInfo = new TowerInfo()
+                {
+                    Type = msg.Type,
+                    Floors = new TowerFloorInfo[floorsCount]
+                };
 
-                towerInfo.Floors = new TowerFloorInfo[floorsCount];
                 var roomData = new IRoomBaseData[floorsCount][];
 
                 for (int i = 0; i < towerInfo.Floors.Length; i++)
@@ -193,6 +196,8 @@ namespace DiceTowerNew
 
         public S2C_ReqGeneratedRoom SendGeneratedRoom(C2S_ReqGeneratedRoom msg)
         {
+            var random = new Random();
+
             var response = new S2C_ReqGeneratedRoom();
 
             var rooms = _db.GetCurrentRooms();
@@ -207,6 +212,9 @@ namespace DiceTowerNew
             if (room == null)
             {
                 var towerInfo = _db.GetCurrentTowerInfo();
+
+                var towerLayout = _db.GetTowerLayoutInfo(towerInfo.Type);
+
                 var roomType = towerInfo.Floors[floorIndex].RoomTypes[roomIndex];
 
                 switch (roomType)
@@ -218,8 +226,14 @@ namespace DiceTowerNew
 
                             for (int i = 0; i < randomRooms; i++)
                             {
-                                // TODO: include other races
-                                enemies[i] = new GoblinEnemyData(i);
+                                var index = random.Next(0, towerLayout.EnemiesRaces.Length);
+                                var race = towerLayout.EnemiesRaces[index];
+
+                                // TODO: Remove this 'if', and get the enemyData from another method
+                                if(race == EnemyRaceType.Goblin)
+                                {
+                                    enemies[i] = new GoblinEnemyData(i);
+                                }
                             }
 
                             var currency = _db.GetCurrency();
@@ -243,10 +257,6 @@ namespace DiceTowerNew
                             room = new CombatRoomData()
                             {
                                 Enemies = enemies
-                                //{
-                                //    EnemyRaceType.Goblin,
-                                //    EnemyRaceType.Goblin,
-                                //}
                             };
 
                             _db.WriteCurrentEnemiesInCombat(enemies.Select(x => x.Race).ToArray());
@@ -255,13 +265,13 @@ namespace DiceTowerNew
                     case RoomType.Treasure:
                         room = new TreasureRoomData()
                         {
-
+                            // Prizes might depend of the tower.
                         };
                         break;
                     case RoomType.NPC:
                         room = new NPCRoomData()
                         {
-
+                            
                         };
                         break;
                     case RoomType.Trap:
@@ -272,23 +282,28 @@ namespace DiceTowerNew
                         break;
                     case RoomType.Boss:
                         {
-                            // TODO: the right boss room should be choosed instead.
+                            var boss = default(NonHumanEnemyData);
+
+                            // TODO: remove this if.
+                            if (towerLayout.Boss == BossRaceType.Warlock)
+                            {
+                                boss = new WarlockBossEnemyData();
+
+                                room = new WarlockBossRoomData()
+                                {
+                                    Boss = (WarlockBossEnemyData)boss
+                                };
+                            }
+
 
                             var currency = _db.GetCurrency();
                             // Register the starting coins quantity that the player has when enter to the room
                             rundata.RoomStartingCoins = currency[CurrencyType.CO];
 
-                            var boss = new BossTower1EnemyData(0);
-
                             // Register the initial bet when the room is generated
                             rundata.Bet = new()
                             {
                                 InitialBet = boss.PlayerCoinsToBet
-                            };
-
-                            room = new BossTower1RoomData()
-                            {
-                                Boss = boss
                             };
                         }
                         break;

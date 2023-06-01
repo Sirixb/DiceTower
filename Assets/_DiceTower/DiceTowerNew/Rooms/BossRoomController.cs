@@ -6,7 +6,7 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class BossRoomController : CombatControllerBase<BossTower1RoomData, BossRoomUI>
+    public class BossRoomController : CombatControllerBase<WarlockBossRoomData, BossRoomUI>
     {
         public BossRoomController(ClientMsgSender clientSender, Camera camera) : base(clientSender, camera)
         {
@@ -19,7 +19,7 @@ namespace DiceTowerNew
 
         }
 
-        protected override void InstanceEnemy(BossTower1RoomData roomData)
+        protected override void InstanceEnemy(WarlockBossRoomData roomData)
         {
 
         }

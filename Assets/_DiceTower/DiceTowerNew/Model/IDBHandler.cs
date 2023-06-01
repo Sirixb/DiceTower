@@ -20,6 +20,11 @@ namespace DiceTowerNew
         EnemyRaceType[] GetCurrentEnemiesInCombat();
         Effect GetEnemyWeakness(EnemyRaceType raceType);
         (Die, Effect)[] GetPlayerCurrentDices();
+        Dictionary<CurrencyType, int> GetCurrency();
+        List<Equipment> GetUnlockedEquipment();
+        IRoomBaseData GetCurrentRoomData();
+        HumanEnemyData FindPVPEnemyData(int equipmentToUseQuantity);
+        TowerLayout GetTowerLayoutInfo(TowerType type);
 
         void WritePlayerData(PlayerData data);
         void WriteCurrentTowerInfo(TowerInfo data);
@@ -31,14 +36,15 @@ namespace DiceTowerNew
         void WriteCurrentEnemiesInCombat(EnemyRaceType[] enemies);
         void WritePlayerCurrentDices((Die, Effect)[] dices);
 
+
         Dictionary<CurrencyType, int> GetCurrency();
         List<Equipment> GetUnlockedEquipment();
         List<Equipment> GetRouletteData();
 
         HumanEnemyData FindPVPEnemyData(int equipmentToUseQuantity);
 
+
         void RestartRunData();
-        IRoomBaseData GetCurrentRoomData();
         void WriteCurrentRoomData(IRoomBaseData roomBaseData);
         void WriteUpgradeEquipment(EquipmentType type, AbstractEnum equipValue);
     }

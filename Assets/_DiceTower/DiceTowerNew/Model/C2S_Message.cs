@@ -15,7 +15,7 @@ namespace DiceTowerNew
     [Serializable]
     public class C2S_ReqTower : C2S_MessageBase
     {
-        public int TowerIndex { get; set; }
+        public TowerType Type { get; set; }
     }
 
     [Serializable]
