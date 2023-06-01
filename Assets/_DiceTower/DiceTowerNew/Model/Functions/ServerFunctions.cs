@@ -229,7 +229,7 @@ namespace DiceTowerNew
                                 var index = random.Next(0, towerLayout.EnemiesRaces.Length);
                                 var race = towerLayout.EnemiesRaces[index];
 
-                                // TODO: Remove this 'if'
+                                // TODO: Remove this 'if', and get the enemyData from another method
                                 if(race == EnemyRaceType.Goblin)
                                 {
                                     enemies[i] = new GoblinEnemyData(i);
@@ -265,7 +265,7 @@ namespace DiceTowerNew
                     case RoomType.Treasure:
                         room = new TreasureRoomData()
                         {
-
+                            // Prizes might depend of the tower.
                         };
                         break;
                     case RoomType.NPC:
