@@ -8,13 +8,15 @@ namespace DiceTowerNew
 	{
 		private ClientMsgSender clientSender;
 		private Camera camera;
+		private GameAssetsManager _assetManager;
 
 		private PlayerRunData _playerRunData;
 		private UnityAction<WheelPiece> onSpinEndEventInController;
-		public TreasureRoomController(ClientMsgSender clientSender, Camera camera)
+		public TreasureRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager)
 		{
 			this.clientSender = clientSender;
 			this.camera = camera;
+			this._assetManager = assetManager;
 		}
 
 		protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data)
@@ -24,7 +26,7 @@ namespace DiceTowerNew
 			_playerRunData = playerRunData;
 
 			RoomUI.RouletteController.onSpinEndEventResult += CheckRoomActivityStatus;
-			RoomUI.TreasureResult.Init(clientSender);
+			RoomUI.TreasureResult.Init(clientSender,_assetManager);
 
 		}
 

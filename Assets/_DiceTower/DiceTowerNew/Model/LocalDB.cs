@@ -16,6 +16,7 @@ namespace DiceTowerNew
 		private Dictionary<EquipmentType, List<Equipment>> _equipmentDatabase;
 		private Dictionary<CurrencyType, int> _currencies;
 		private List<Equipment> _unlockedEquipment;
+		private List<Equipment> _equipmentRoulette;
 
 		private EquipmentUpgradeCost _defaultUpgradeCost;
 
@@ -261,6 +262,32 @@ namespace DiceTowerNew
 			{
 				_unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
 			}
+			
+			 _equipmentRoulette = new List<Equipment>()
+			{
+				new Equipment()
+				{
+				   EquipmentType = EquipmentType.Sword,
+				   EquipValue = SwordEquipment.Default,
+				   Effect = Effect.None,
+				   Dices = defaultDices.ToList(),
+				},
+				new Equipment()
+				{
+				   EquipmentType = EquipmentType.Sword,
+				   EquipValue = SwordEquipment.MasterSword,
+				   Effect = Effect.None,
+				   Dices = new List<Die>()
+				   {
+					  new Die() { DieValue = 7, IsCritic = false  },
+					  new Die() { DieValue = 9, IsCritic = false  },
+					  new Die() { DieValue = 12, IsCritic = false  },
+					  new Die() { DieValue = -8, IsCritic = false  },
+					  new Die() { DieValue = 26, IsCritic = false  },
+					  new Die() { DieValue = 61, IsCritic = false  },
+				   },
+				},
+			};
 			/*
 			  Sword,
 		Helmet,
@@ -363,28 +390,24 @@ namespace DiceTowerNew
 		{
 			return _unlockedEquipment;
 		}
-
+		public List<Equipment> GetRouletteData()
+		{
+			return _equipmentRoulette;
+		}
 		public void WriteUnlockedEquipment(EquipmentType type, AbstractEnum value)
 		{
 			var equipment = _equipmentDatabase[type][value.EnumValue];
 			
-			// if (!_unlockedEquipment.Contains(equipment))
-			// {
-			// 	_unlockedEquipment.Add(equipment);
-			// }
-
-			int index = _unlockedEquipment.FindIndex(equipment => equipment.EquipmentType == type);
-
-			if (index != -1)
+			if (!_unlockedEquipment.Contains(equipment))
 			{
-				_unlockedEquipment[index] = equipment;
+				_unlockedEquipment.Add(equipment);
 			}
 		}
 
 		public void WriteUpgradeEquipment(EquipmentType type, AbstractEnum equipValue)
 		{
 			var equipment = _equipmentDatabase[type].First(x => x.EquipValue.EnumValue == equipValue.EnumValue);
-
+			
 			// for test only increase the level and dices value.
 			equipment.Level++;
 
@@ -394,7 +417,7 @@ namespace DiceTowerNew
 				dieFace.DieValue++;
 
 				equipment.Dices[i] = dieFace;
-			}
+			}	
 		}
 
 		public EquipmentUpgradeCost GetEquipUpgradeCost(EquipmentType type, AbstractEnum value)

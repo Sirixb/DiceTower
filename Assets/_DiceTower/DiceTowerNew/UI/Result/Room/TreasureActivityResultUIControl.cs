@@ -7,63 +7,92 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class TreasureActivityResultUIControl : ActivityResultUIControlBase<TreasureRoomActivityResult>
-    {
-        [SerializeField] private TreasureRoomResultUI _resultUI;
-        [SerializeField] private NewEquipmentUI _resultUINewEquipment;
-        private ClientMsgSender _sender;
-        private int amount;
-        private EquipmentReward newEquipment;
-        private EquipmentReward newEquipmentBDInfo;
-        bool isEquipPressed = false;
-        bool isDiscardPressed = false;
-        public void Init(ClientMsgSender sender)
-        {
-            _sender = sender;
-        }
+	public class TreasureActivityResultUIControl : ActivityResultUIControlBase<TreasureRoomActivityResult>
+	{
+		[SerializeField] private TreasureRoomResultUI _resultUI;
+		[SerializeField] private NewEquipmentUI _resultUINewEquipment;
+		private ClientMsgSender _sender;
+		private GameAssetsManager _assetManager;
+		private EquipmentReward _equipmentReward;
+		private int amount;
 
-        public override void ShowResult(TreasureRoomActivityResult info, Action onContinue)
-        {
-            base.ShowResult(info, onContinue);
+		public void Init(ClientMsgSender sender, GameAssetsManager assetManager)
+		{
+			_sender = sender;
+			_assetManager = assetManager;
+		}
 
-            RewardInfo rewardInfo = info.Rewards[0];
-            if (rewardInfo is CurrencyReward currencyReward)
-            {
-                amount = currencyReward.Amount;
-                _resultUI.OnContinue = onContinue;
-            }
-            else if (rewardInfo is EquipmentReward equipmentReward)
-            {
-                amount = 1;
-                newEquipment = (EquipmentReward)rewardInfo;
+		public override void ShowResult(TreasureRoomActivityResult info, Action onContinue)
+		{
+			base.ShowResult(info, onContinue);
 
-                _sender.ReqNewEquipment(newEquipment.Type, newEquipment.Value, (newEquipmentBDInfo) =>
-                            {
-                                _resultUI.OnContinue = () => _resultUINewEquipment.ShowPopUp(newEquipmentBDInfo.Equipment);
-                            });
-                _resultUINewEquipment.OnEquip = () => SetEquip(onContinue); ;
-                _resultUINewEquipment.OnDiscard = () => DiscardEquip(onContinue);
-            }
-            else
-            {
-                Debug.LogError("Unknown reward type!");
-            }
 
-            _resultUI.SetLabel(amount > 1 ? "You won " + '"' + info.Label + '"' : "You won a " + '"' + info.Label + '"');
-            _resultUI.SetAmount(amount);
-            _resultUI.SetIcon(info.Icon);
-        }
+			RewardInfo rewardInfo = info.Rewards[0];
+			if (rewardInfo is CurrencyReward currencyReward)
+			{
+				amount = currencyReward.Amount;
+				_resultUI.OnContinue = onContinue;
+			}
+			else if (rewardInfo is EquipmentReward equipmentReward)
+			{
+				amount = 1;
+				_equipmentReward = (EquipmentReward)rewardInfo;
 
-        public void SetEquip(Action onContinue)
-        {
-            newEquipment.IsEquip = true;
-            onContinue();
-        }
-        public void DiscardEquip(Action onContinue)
-        {
-            newEquipment.IsEquip = false;
-            onContinue();
-        }
+				_sender.ReqNewEquipment(_equipmentReward.Type, _equipmentReward.Value, (EquipmentBDInfo) =>
+							{
+								// Debug.Log("Equipment type: " + EquipmentBDInfo.CurrentSwordEquipment.EquipmentType + " Equipment value: " + EquipmentBDInfo.CurrentSwordEquipment.EquipValue.Name);
 
-    }
+								var spriteContainer = Consts.IDs.Sprite.UpgradeIconsContainer;
+
+								var currentEquipmentType = EquipmentBDInfo.CurrentSwordEquipment.EquipmentType.ToString();
+								var currentEquipmentName = EquipmentBDInfo.CurrentSwordEquipment.EquipValue.Name.ToString();
+								var iconCurrentEquipment = _assetManager.LoadSprite(spriteContainer, currentEquipmentType + "_" + currentEquipmentName);
+
+
+								var rewardEquipmentType = EquipmentBDInfo.EquipmentReward.Type.ToString();
+								var rewardEquipmentName = EquipmentBDInfo.EquipmentReward.Value.Name.ToString();
+								var iconNewEquipment = _assetManager.LoadSprite(spriteContainer, rewardEquipmentType + "_" + rewardEquipmentName);
+
+								var playerCurrentEquipment = EquipmentBDInfo.playerCurrentEquipment;
+
+
+								for (int i = 0; i < playerCurrentEquipment.Count; i++)
+								{
+									var equipmentType = playerCurrentEquipment[i].EquipmentType.ToString();
+									var equipmentName = playerCurrentEquipment[i].EquipValue.Name.ToString();
+									_resultUINewEquipment._Icons[i].sprite = _assetManager.LoadSprite(spriteContainer, equipmentType + "_" + equipmentName);
+								}
+
+								_resultUI.OnContinue = () => _resultUINewEquipment.ShowPopUp(iconNewEquipment, EquipmentBDInfo.EquipmentReward, iconCurrentEquipment, EquipmentBDInfo.CurrentSwordEquipment/*,  playerCurrentEquipment */);
+							});
+						_sender.ReqAddCurrency(CurrencyType.CO, 100, (msg) =>
+						{
+							Debug.LogWarning("Delete only for test");
+						});
+
+				_resultUINewEquipment.OnEquip = () => SetEquip(onContinue); ;
+				_resultUINewEquipment.OnDiscard = () => DiscardEquip(onContinue);
+			}
+			else
+			{
+				Debug.LogError("Unknown reward type!");
+			}
+
+			_resultUI.SetLabel(amount > 1 ? "You won " + '"' + info.Label + '"' : "You won a " + '"' + info.Label + '"');
+			_resultUI.SetAmount(amount);
+			_resultUI.SetIcon(info.Icon);
+		}
+
+		public void SetEquip(Action onContinue)
+		{
+			_equipmentReward.IsEquip = true;
+			onContinue();
+		}
+		public void DiscardEquip(Action onContinue)
+		{
+			_equipmentReward.IsEquip = false;
+			onContinue();
+		}
+
+	}
 }

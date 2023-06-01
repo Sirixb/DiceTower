@@ -28,6 +28,7 @@ namespace DiceTowerNew
 
         Dictionary<CurrencyType, int> GetCurrency();
         List<Equipment> GetUnlockedEquipment();
+        List<Equipment> GetRouletteData();
 
         HumanEnemyData FindPVPEnemyData();
 

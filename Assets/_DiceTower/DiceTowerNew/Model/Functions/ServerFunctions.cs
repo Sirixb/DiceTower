@@ -252,12 +252,12 @@ namespace DiceTowerNew
 						break;
 
 					case RoomType.PVP:
-						room = new PVPRoomData() 
+						room = new PVPRoomData()
 						{
 							PVPPlayerData = _db.FindPVPEnemyData()
 						};
 
-						
+
 						break;
 				}
 
@@ -281,19 +281,19 @@ namespace DiceTowerNew
 			return response;
 		}
 
-		public S2C_ReqDoubleBet SendDoublingBetResult(C2S_ReqDoubleBet msg) 
+		public S2C_ReqDoubleBet SendDoublingBetResult(C2S_ReqDoubleBet msg)
 		{
 			var runData = _db.GetPlayerRunData();
 
 			// Check if the runData or its Bet field have values before use them
-			if (runData is not null and { Bet: not null }) 
-			{ 
+			if (runData is not null and { Bet: not null })
+			{
 				// Register to the RunPlayerData if the bet was doubled or not
 				runData.Bet.IsBetDoubled = msg.IsBetDoubled;
 				_db.WritePlayerRunData(runData);
 
-				if (runData.Bet.IsBetDoubled) 
-				{ 
+				if (runData.Bet.IsBetDoubled)
+				{
 					var currency = _db.GetCurrency();
 
 					// Less the same initial quantity instead the doubled coin value
@@ -303,7 +303,7 @@ namespace DiceTowerNew
 					_db.WriteCurrency(CurrencyType.CO, coinsAmount);
 				}
 
-				return new S2C_ReqDoubleBet() 
+				return new S2C_ReqDoubleBet()
 				{
 					Bet = runData.Bet,
 					Success = ErrorCode.Success
@@ -311,7 +311,7 @@ namespace DiceTowerNew
 			}
 
 			// If not, return the response only (TODO: return error?)
-			else return new S2C_ReqDoubleBet() 
+			else return new S2C_ReqDoubleBet()
 			{
 				ErrorMessage = "The initial bet was not set before. It's not possible double the bet",
 				Success = ErrorCode.Fail
@@ -444,7 +444,7 @@ namespace DiceTowerNew
 			if (isPlayerAlive)
 			{
 				// If the bet is doubled, get a reward between equipment or the same bet quantity
-				if (playerRunData.Bet.IsBetDoubled) {
+				if (playerRunData.Bet.IsBetDoubled){
 					var randomReward = GetRandomReward();
 					rewards = new RewardInfo[] { randomReward };
 
@@ -452,13 +452,13 @@ namespace DiceTowerNew
 					earnedCoins = playerRunData.Bet.GetBet;
 
 					// If the random reward is currency, get the same quantity bet
-					if (randomReward is CurrencyReward) 
+					if (randomReward is CurrencyReward)
 					{
 						earnedCoins += playerRunData.Bet.GetBet;
-					} 
-					else 
+					}
+					else
 					{
-						if (randomReward is EquipmentReward) 
+						if (randomReward is EquipmentReward)
 						{
 							var equipment = randomReward as EquipmentReward;
 
@@ -468,9 +468,9 @@ namespace DiceTowerNew
 
 						playerRunData.RewardsObtained.Add(randomReward);
 					}
-				} 
-				else 
-				{ 
+				}
+				else
+				{
 					// Recover the bet coins and get the same quantity too
 					earnedCoins = playerRunData.Bet.GetBet * 2;
 				}
@@ -572,7 +572,7 @@ namespace DiceTowerNew
 			playerData.Equipment.SetEquipment(msg.Type, msg.EquipValue);
 
 			_db.WritePlayerData(playerData);
-				
+
 			_db.WriteUnlockedEquipment(msg.Type, msg.EquipValue);
 
 			return new S2C_ResponseBase() { Success = ErrorCode.Success };
@@ -587,10 +587,10 @@ namespace DiceTowerNew
 				Life = playerRunData.Life,
 				Success = ErrorCode.Success,
 			};
-			
+
 			return response;
 		}
-		
+
 		public S2C_ResponseBase SendUpgradeEquipment(C2S_EquipmentValue msg)
 		{
 			var currencies = _db.GetCurrency();
@@ -638,5 +638,46 @@ namespace DiceTowerNew
 
 			return response;
 		}
+		
+		public S2C_ReqEquipment SendNewEquipment(C2S_EquipmentValue msg)
+		{
+			var playerData = _db.GetPlayerData();
+			var allPlayerEquipment = playerData.Equipment.GetAllEquipment();
+			var equipmentSelected = allPlayerEquipment.FirstOrDefault(e => e.Key == msg.Type);
+			
+			var equipmentsDB = _db.GetEquipmentsData();
+			var currentEquipment = equipmentsDB[equipmentSelected.Key][equipmentSelected.Value];
+
+			List<Equipment> allEquipments = new List<Equipment>();
+			allEquipments.Clear();
+			
+			for (int i = 0; i < allPlayerEquipment.Length; i++)
+			{
+				allEquipments.Add(equipmentsDB[allPlayerEquipment[i].Key][allPlayerEquipment[i].Value]);
+			}
+					
+			//EquipmentDBRoulette
+			var equipmentDBRoulette = _db.GetRouletteData();
+			var equipmentReward = equipmentDBRoulette[msg.EquipValue];
+
+			var response = new S2C_ReqEquipment()
+			{
+				EquipmentReward = new EquipmentReward()
+				{
+					Type = equipmentReward.EquipmentType,
+					Value = equipmentReward.EquipValue,
+					Level = equipmentReward.Level,
+					Dices = equipmentReward.Dices,
+					Effect = equipmentReward.Effect,
+				},
+				CurrentSwordEquipment = currentEquipment,
+				playerCurrentEquipment = allEquipments,
+		
+				Success = ErrorCode.Success
+			};
+
+			return response;
+		}
+
 	}
 }
