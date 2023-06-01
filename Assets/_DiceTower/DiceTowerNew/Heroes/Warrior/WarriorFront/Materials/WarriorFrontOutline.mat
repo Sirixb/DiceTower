@@ -8,11 +8,11 @@ Material:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_Name: WarriorFrontOutline
-  m_Shader: {fileID: 4800000, guid: e2e059aaa0b4fb24982f80201c72cfef, type: 3}
+  m_Shader: {fileID: 4800000, guid: 28b5cf4804845fe4b868531fd0bb81d5, type: 3}
   m_ValidKeywords:
-  - _CANVAS_GROUP_COMPATIBLE
   - _USE8NEIGHBOURHOOD_ON
-  m_InvalidKeywords: []
+  m_InvalidKeywords:
+  - _CANVAS_GROUP_COMPATIBLE
   m_LightmapFlags: 5
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -47,7 +47,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 0}
+        m_Texture: {fileID: 2800000, guid: 6a6251b5680b85640a755640409dd085, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MetallicGlossMap:
@@ -68,7 +68,7 @@ Material:
     - _BumpScale: 1
     - _CanvasGroupCompatible: 1
     - _ColorMask: 15
-    - _Cutoff: 0.5
+    - _Cutoff: 0.1
     - _DetailNormalMapScale: 1
     - _DstBlend: 0
     - _EnableExternalAlpha: 0
@@ -87,6 +87,7 @@ Material:
     - _StencilComp: 8
     - _StencilOp: 0
     - _StencilReadMask: 255
+    - _StencilRef: 1
     - _StencilWriteMask: 255
     - _StraightAlphaInput: 0
     - _ThresholdEnd: 0

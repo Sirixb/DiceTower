@@ -20,12 +20,8 @@ namespace DiceTowerNew {
 	[Serializable]
 	public class S2C_ReqDiceRoll : S2C_ResponseBase
 	{
-		public List<Die> Dice { get; private set; }
+		public (Die, Effect)[] Dice { get; set; }
 		public SetType Set { get; set; }
-		public S2C_ReqDiceRoll()
-		{
-			Dice = new List<Die>();
-		}
 	}
 
 	[Serializable]

@@ -1,27 +1,37 @@
-﻿using System;
+﻿using DiceTower;
+using System;
 using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public abstract class EnemyBase : PoolManagedBehavior, IEnemyBase
+    public abstract class EnemyBase<Data, UI> : PoolManagedBehavior, IEnemyBase 
+        where Data : EnemyBaseData
+        where UI : EnemyUIControl
     {
-        [field: SerializeField] public EnemyUIControl EnemyUIControl { get; protected set; }
         [field: SerializeField] public WorldStateMachineController StateMachineController { get; private set; }
 
-        public EnemyBaseData Data { get; set; }
-        
+        public Data EnemyData { get; set; }
+        public abstract UI EnemyUIControl { get; set; }
+
+        // NOTE: i pretend use this property dinamically but it is not possible because all interface
+        // reference should be of type T and it's not possible define its value in some cases
+        // For the moment i will use directly the base class as reference and cast it to the correct type
+        // According this, i create a dummy dinamically property that will pass the data to the interface base class
+        EnemyBaseData IEnemyBase.EnemyData { get => this.EnemyData; }
+        EnemyUIControl IEnemyBase.EnemyUIControl { get => EnemyUIControl; }
+
+        void IEnemyBase.Init(EnemyBaseData data, Action<EnemyDieUI, int, DiePairInfo> OnPairing, Camera camera, PoolManager poolManager)
+        {
+            EnemyData = (Data)data.Clone();
+
+            EnemyUIControl.Configure(this, poolManager, OnPairing);
+            EnemyUIControl.SetEventCamera(camera);
+            Init(EnemyData);
+        }
+        protected abstract void Init(EnemyBaseData data);
+
         public virtual void OnGameStarted() { }
         public abstract void OnBetIncreased();
-
-        void IEnemyBase.Init(EnemyBaseData data, Action<EnemyBase> OnPairing, Camera camera)
-        {
-            Data = (EnemyBaseData)data.Clone();
-            EnemyUIControl.SetEventCamera(camera);
-            EnemyUIControl.Configure(this);
-            Init(Data, OnPairing);
-        }
-        protected abstract void Init(EnemyBaseData data, Action<EnemyBase> OnPairing);
-
         public abstract void InteractionEnabled(bool enabled);
 
         /// <summary>Define if the enemy will active the custom material component that active the outline</summary>
@@ -37,19 +47,16 @@ namespace DiceTowerNew
         {
             EnemyUIControl.ShowDamageFeedback(damageText);
         }
-        
-        /// <summary>Register the enemy scale once was instantiated and set its parent and position</summary>
-        public void SetStartingScale() 
-        {
-            EnemyUIControl.SetStartingScale();
-        }
 
-        /// <summary>Modify the enemy transform scale using DoTween. Its default scale is multiplied by increase percentage</summary>
-        /// <param name="isIncreasing">If is increasing or setting as default</param>
-        public void ModifyScale(bool isIncreasing) 
+        /// <summary>Event that will be called when the enemy die or threshold is defeated</summary>
+        /// <param name="onDefeatDie">Action that return the enemy live status</param>
+        public void DefeatDie() 
         {
-            EnemyUIControl.ModifyScale(isIncreasing);
+            EnemyData.DestroyDie();
+            if (EnemyData.DiceAvailableCount <= 0)
+            { 
+                EnemyData.KillEnemy();
+            }
         }
-
     }
 }

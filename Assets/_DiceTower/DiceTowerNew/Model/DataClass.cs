@@ -3,9 +3,16 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using Random = System.Random;
 
 namespace DiceTowerNew
 {
+    /// <summary>
+    /// NOTE: this class is very extensive, it should be split into smaller classes
+    /// Is important to keep in mind that this class is serialized and deserialized, that's why the data will be structs at the end
+    /// Because this class will be used by backend, is necessary use only basic libraries or defined in azure project .csproj
+    /// Is important diferenciate between the TitleData (only game readonly data) and PlayerData (data that will be modified by the player)
+    /// </summary>
     public interface IRoomBaseData { }
 
     [Serializable]
@@ -15,9 +22,10 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class BossRoomData : IRoomBaseData
+    public class BossTower1RoomData : CombatBaseData
     {
-
+        public BossTower1EnemyData Boss { get; set; }
+        public override int TotalDiceCount => Boss.PlayerCoinsToBet;
     }
 
     [Serializable]
@@ -34,25 +42,26 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public abstract class CombatDataBase : IRoomBaseData
+    public abstract class CombatBaseData : IRoomBaseData
     {
-        public abstract int DiceCount { get; }
+        public abstract int TotalDiceCount { get; }
     }
 
     [Serializable]
-    public class CombatRoomData : CombatDataBase
+    public class CombatRoomData : CombatBaseData
     {
-        public EnemyRaceType[] Enemies { get; set; } //=> _enemiesRaceType;
-        public override int DiceCount => Enemies?.Length ?? 0;
+        public NonHumanEnemyData[] Enemies { get; set; }
+        // TODO: use player dice count.
+        public override int TotalDiceCount => Enemies?.Sum(x => /*x.PlayerCoinsToBet*/ x.GetDiceAndThresholdBaseCount() /**/) ?? 0;
     }
 
 
     [Serializable]
-    public class PVPRoomData : CombatDataBase
+    public class PVPRoomData : CombatBaseData
     {
         public HumanEnemyData PVPPlayerData { get; set; }
 
-        public override int DiceCount => 3;
+        public override int TotalDiceCount => 3;
     }
 
     [Serializable]
@@ -108,6 +117,7 @@ namespace DiceTowerNew
 
     public class RewardInfo
     {
+        public string Name { get; set; }
     }
 
     public class EquipmentReward : RewardInfo
@@ -115,11 +125,11 @@ namespace DiceTowerNew
         public EquipmentType Type { get; set; }
         public AbstractEnum Value { get; set; }
         public int Level { get; set; }
-        public List<Die> Dices { get; set; }
+        public Die[] Dices { get; set; }
         public Effect Effect { get; set; }
         public EquipmentReward()
         {
-            Dices = new List<Die>();
+            Dices = new Die[6];
         }
         public bool IsEquip { get; set; } = false;
     }
@@ -136,6 +146,22 @@ namespace DiceTowerNew
         public int DieValue { get; set; }
         public bool IsCritic { get; set; }
     }
+
+    /// <summary>The data that will be used for some enemies. Determine a value according a range</summary>
+    [Serializable]
+    public struct Threshold
+    {
+        public int Min { get; set; }
+        public int Max { get; set; }
+
+        public Threshold(int min, int max)
+        {
+            Min = min;
+            Max = max;
+        }
+    }
+
+
 
     public class EnemyConfigBase
     {
@@ -171,17 +197,18 @@ namespace DiceTowerNew
     public class PairCompare
     {
         // Maybe will be more safe to use the die index instead of the actual value
-        public int PlayerValue { get; set; } = int.MaxValue;
         public int PlayerDieIndex { get; set; } = int.MaxValue;
+        public int PlayerDieValue { get; set; } = int.MaxValue;
 
         // Maybe will be more secure to use the enemy index instead of the actual value
-        public int EnemyValue { get; set; } = int.MaxValue;
         public int EnemyIndex { get; set; } = int.MaxValue;
+        public int EnemyDiceAndThresholdIndex { get; set; } = int.MaxValue;
+        public int EnemyDiceAndThresholdValue { get; set; } = int.MaxValue;
         public ComparisonType CompType { get; set; }
 
         [JsonIgnore]
-        public bool IsValid => PlayerValue != int.MaxValue && PlayerDieIndex != int.MaxValue &&
-                                            EnemyValue != int.MaxValue && EnemyIndex != int.MaxValue;
+        public bool IsValid => PlayerDieValue != int.MaxValue && PlayerDieIndex != int.MaxValue &&
+                                            /*EnemyDieValue != int.MaxValue && */EnemyIndex != int.MaxValue;
     }
 
     public enum PairCompareResultType
@@ -200,6 +227,7 @@ namespace DiceTowerNew
         /// <summary>This value is always positive.</summary>
         public int Difference { get; set; }
         public PairCompare PairCompare { get; set; }
+        public int WeaknessAdvantage { get; set; }
         [JsonIgnore] public abstract bool IsWin { get; }
     }
 
@@ -212,8 +240,91 @@ namespace DiceTowerNew
 
 
     #region EnemyData
+    /// <summary>Used for all enemies. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
+    public interface IDiceAndThresholdBaseEnemyData
+    {
+        /// <summary>Get dice or threshold registered values </summary>
+        /// <param name="diceAndThresholdIndex">The index of the dice or threshold to get the value</param>
+        /// <returns></returns>
+        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex = 0);
+    }
 
-    // This is the base class of any type of enemy, even a boss
+    /// <summary>Interface used for enemies that have thresholds. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
+    public interface IThresholdEnemyData : IDiceAndThresholdBaseEnemyData
+    {
+        public EnemyThreshold[] Thresholds { get; }
+
+        /// <summary>
+        /// Specialized function to get value of interface IThresholdEnemyData<br></br><br></br>
+        /// Method use for get override with custom data the default method of interface <see cref="IDiceAndThresholdBaseEnemyData.GetDiceAndThresholdValue(int)"/>
+        /// </summary>
+        /// <param name="thresholdIndex"></param>
+        /// <returns></returns>
+        public int? TryGetValue(int thresholdIndex)
+        {
+            return Thresholds.Length > thresholdIndex ? Thresholds[thresholdIndex].CurrentValue : null;
+        }
+    }
+
+    /// <summary>Interface used for enemies that have dice. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
+    public interface IDiceEnemyData : IDiceAndThresholdBaseEnemyData
+    {
+        // TODO: check value of dice
+        int[][] DiceValues { get; }
+    }
+
+    /// <summary>Used for each DiceAndThreshold (<see cref="EnemyEquipment"/> or <see cref="EnemyThreshold"/>) of the enemy. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
+    public interface IDiceAndThresholdEnemy
+    {
+        /// <summary>The value of the dice or threshold defined in the enemy</summary>
+        public int CurrentValue { get; set; }
+
+        /// <summary>The index of the dice or threshold in the enemy</summary>
+        public int DiceAndThresholdIndex { get; }
+
+        /// <summary>Function used to override externally the default value of <see cref="CurrentValue"/></summary>
+        /// <param name="value">The new value of the <see cref="CurrentValue"/></param>
+        public void SetValue(int value)
+        {
+            CurrentValue = value;
+        }
+    }
+
+    /// <summary>Class used for enemies that have thresholds. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
+    [Serializable]
+    public class EnemyThreshold : IDiceAndThresholdEnemy
+    {
+        /// <summary>The starting range of the threshold</summary>
+        public Threshold Threshold { get; }
+
+        public int CurrentValue { get; set; }
+        public int DiceAndThresholdIndex { get; }
+
+        public EnemyThreshold(int diceAndThresholdIndex, Threshold threshold)
+        {
+            Threshold = threshold;
+
+            CurrentValue = new Random().Next(Threshold.Min, Threshold.Max + 1);
+            DiceAndThresholdIndex = diceAndThresholdIndex;
+        }
+    }
+
+    /// <summary>Class used for enemies that have dice. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
+    [Serializable]
+    public class EnemyEquipment : Equipment, IDiceAndThresholdEnemy
+    {
+        public int CurrentValue { get; set; }
+        public int DiceAndThresholdIndex { get; }
+
+        public EnemyEquipment(int dieIndex)
+        {
+            CurrentValue = Dices?[dieIndex].DieValue ?? -1;
+            DiceAndThresholdIndex = dieIndex;
+        }
+    }
+
+
+    /// <summary>This is the base class of any type of enemy, even a boss</summary>
     [Serializable]
     public abstract class EnemyBaseData : ICloneable
     {
@@ -222,63 +333,124 @@ namespace DiceTowerNew
         public virtual int Life { get; set; } = 1;
         public virtual int ConcealmentLevel { get; set; } = 1;
 
-        [JsonIgnore] public bool IsAlive { get; set; } = true;
+        public bool IsAlive { get; private set; }
+        public int DiceAvailableCount { get; private set; }
+        public virtual int PlayerCoinsToBet { get; } = 1;
+
+        public EnemyBaseData()
+        {
+            IsAlive = true;
+            DiceAvailableCount = GetDiceAndThresholdBaseCount();
+        }
 
         public object Clone()
         {
             return MemberwiseClone();
         }
+
+        /// <summary>Function that is called when the enemy double bet</summary>
+        public abstract void OnDoubleBet();
+
+        /// <summary> Get the base value registered for the number of dice available for the enemy</summary>
+        public virtual int GetDiceAndThresholdBaseCount()
+        {
+            return 1;
+        }
+
+        /// <summary>Function that subtract 1 to the number of dice available for the enemy</summary>
+        public void DestroyDie()
+        {
+            DiceAvailableCount -= 1;
+        }
+
+        /// <summary>Function used to determine if the enemy is alive or not</summary>
+        public void KillEnemy()
+        {
+            IsAlive = false;
+        }
     }
 
-    /// <summary>
-    /// Class used for each enemy that don't share caracteristics with other enemies. This class is used for PVP enemies
-    /// </summary>
+    /// <summary>Class used for each enemy that don't share caracteristics with other enemies. This class is used for PVP enemies</summary>
     [Serializable]
     public class HumanEnemyData : EnemyBaseData
     {
         public string ID { get; set; }
         public string DisplayName { get; set; }
         public HeroType EnemyType { get; set; }
-        public Equipment[] Equipments { get; set; }
+        public EnemyEquipment[] BaseEquipments { get; set; }
+        public List<EnemyEquipment> EquipmentsToUse { get; set; }
 
         public override int Life => 8;
+
+        public HumanEnemyData(int equipmentToUseQuantity)
+        {
+            EquipmentsToUse = BaseEquipments?.Take(equipmentToUseQuantity).ToList();
+        }
+
+        public override int GetDiceAndThresholdBaseCount()
+        {
+            return EquipmentsToUse.Count;
+        }
+
+        public override void OnDoubleBet()
+        {
+            // Add another die to the enemy
+            if (EquipmentsToUse.Count < BaseEquipments.Length)
+            {
+                EquipmentsToUse.Add(BaseEquipments.ElementAtOrDefault(EquipmentsToUse.Count));
+            }
+
+            // Add 6 to the enemy life
+            Life += 6;
+
+            // Add 1 to the concealment level
+            ConcealmentLevel += 1;
+
+            // Add 1 to each die value
+            EquipmentsToUse.ForEach(x => (x as IDiceAndThresholdEnemy).SetValue(x.CurrentValue + 1));
+        }
     }
 
+    /// <summary>Class used for each enemy that share caracteristics with other enemies. This class is used for PVE enemies</summary>
     [Serializable]
     public abstract class NonHumanEnemyData : EnemyBaseData
     {
-        public abstract Effect Weaknesses { get; protected set; }
         public abstract EnemyRaceType Race { get; }
-        [JsonIgnore] public int EnemyIndex { get; set; } = -1;
+        public int EnemyIndex { get; } = -1;
+
+        public NonHumanEnemyData(int enemyIndex) : base()
+        {
+            EnemyIndex = enemyIndex;
+        }
     }
 
+    /// <summary>Specific class for the Goblin enemy</summary>
     [Serializable]
-    public abstract class ThresholdEnemyData : NonHumanEnemyData
-    {
-        public int MinThreshold { get; set; } = 1;
-        public int MaxThreshold { get; set; } = 3;
-
-        [JsonIgnore] public int CurrentThreshold { get; set; } = 0;
-
-    }
-
-    public abstract class DiceEnemyData : NonHumanEnemyData
-    {
-        public abstract int[] DiceValues { get; }
-    }
-
-
-
-
-    [Serializable]
-    public class GoblinEnemyData : ThresholdEnemyData
+    public class GoblinEnemyData : NonHumanEnemyData, IThresholdEnemyData
     {
         public override int ConcealmentLevel { get; set; } = 4;
-
-
         public override EnemyRaceType Race => EnemyRaceType.Goblin;
-        public override Effect Weaknesses { get; protected set; } = Effect.Poison;
 
+        public EnemyThreshold[] Thresholds { get; }
+
+        public GoblinEnemyData(int enemyIndex) : base(enemyIndex)
+        {
+            Thresholds = new EnemyThreshold[]
+            {
+                new EnemyThreshold(0, new Threshold(1, 3))
+            };
+        }
+
+        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex)
+        {
+            return (this as IThresholdEnemyData).TryGetValue(diceAndThresholdIndex);
+        }
+
+        public override void OnDoubleBet()
+        {
+            // Add 2 to each threshold value
+            Array.ForEach(Thresholds, x => (x as IDiceAndThresholdEnemy).SetValue(x.CurrentValue + 2));
+        }
 
         //public static GoblinEnemyData operator+(GoblinEnemyData a, GoblinEnemyData b)
         //{
@@ -294,16 +466,19 @@ namespace DiceTowerNew
     }
 
     // One will be choosed depending the bet level index.
-    public class EnemyBetUpdagradeRulesBase {
+    public class EnemyBetUpdagradeRulesBase
+    {
         private List<EnemyBaseData> _enemyDataByBetIndexLevel;
         public int Count => _enemyDataByBetIndexLevel.Count;
 
-        public EnemyBetUpdagradeRulesBase() {
+        public EnemyBetUpdagradeRulesBase()
+        {
             _enemyDataByBetIndexLevel = new List<EnemyBaseData>();
         }
 
         /// <summary>Returns the index where the data was placed</summary>
-        public int Add(EnemyBaseData data) {
+        public int Add(EnemyBaseData data)
+        {
             _enemyDataByBetIndexLevel.Add(data);
 
             return _enemyDataByBetIndexLevel.Count - 1;
@@ -311,10 +486,14 @@ namespace DiceTowerNew
 
         /// <summary>Count starts from zero, ex: if player increase the bet by three, the right index is 2</summary>
         /// <returns></returns>
-        public EnemyBaseData GetEnemyDataByBetIndex(int index) {
-            if (_enemyDataByBetIndexLevel.Count > index) {
+        public EnemyBaseData GetEnemyDataByBetIndex(int index)
+        {
+            if (_enemyDataByBetIndexLevel.Count > index)
+            {
                 return _enemyDataByBetIndexLevel[index];
-            } else if (_enemyDataByBetIndexLevel.Count > 0) {
+            }
+            else if (_enemyDataByBetIndexLevel.Count > 0)
+            {
                 return _enemyDataByBetIndexLevel[0];
             }
 
@@ -328,8 +507,8 @@ namespace DiceTowerNew
     {
         Null,
         Goblin,
-        Rat
-
+        Rat,
+        BossTower1
     }
 
 
@@ -371,6 +550,8 @@ namespace DiceTowerNew
         public int RoomStartingCoins { get; set; }
         public int RoundStartLife { get; set; }
         public int Life { get; set; }
+
+        public HeroType HeroType { get; set; }
         public Bet Bet { get; set; }
         public PlayerEquipment Equipment { get; set; }
         public List<RewardInfo> RewardsObtained { get; set; }
@@ -382,6 +563,7 @@ namespace DiceTowerNew
             RewardsObtained = new List<RewardInfo>();
             Resources = new List<PlayerResources>();
             Equipment = new PlayerEquipment();
+            HeroType = HeroType.Warrior;
         }
 
         public object Clone()
@@ -415,43 +597,6 @@ namespace DiceTowerNew
         Boots
     }
 
-    public enum SwordEquipment
-    {
-        Default,
-        MasterSword,
-    }
-
-    public enum HelmetEquipment
-    {
-        Default,
-        PoisonousHelmet
-    }
-
-    public enum ArmorEquipment
-    {
-        Default,
-        DiamondArmor,
-    }
-
-    public enum GlovesEquipment
-    {
-        Default,
-        WoodGloves,
-    }
-
-    public enum BeltEquipment
-    {
-        Default,
-        IronBelt,
-    }
-
-    public enum BootsEquipment
-    {
-        Default,
-        FlyingBoots,
-    }
-
-
     public enum PlayerResources
     {
         Default,
@@ -463,12 +608,15 @@ namespace DiceTowerNew
     {
         public EquipmentType EquipmentType { get; set; }
         public AbstractEnum EquipValue { get; set; } // Set the actual equioment enum (sword, helmet, boots etc..)
+        public string IconID { get; set; }
+
+        [Obsolete("Should not be used here, but in the player data")]
         public int Level { get; set; } = 1;
-        public List<Die> Dices { get; set; }
+        public Die[] Dices { get; set; }
         public Effect Effect { get; set; }
         public Equipment()
         {
-            Dices = new List<Die>();
+            Dices = new Die[6];
         }
     }
 
@@ -477,13 +625,16 @@ namespace DiceTowerNew
     {
         [JsonProperty] public int EnumValue { get; set; }
 
-        // The name of the enum selected
+        // The name of the enum value selected
         [JsonProperty] public string Name { get; set; }
+        [JsonProperty] public string EnumTypeName { get; set; }
 
         public static implicit operator AbstractEnum(Enum enumValue)
         {
             return new AbstractEnum()
             {
+                //Enum = enumValue,
+                EnumTypeName = enumValue.GetType().Name,
                 Name = Enum.GetName(enumValue.GetType(), enumValue),
                 EnumValue = (int)Convert.ChangeType(enumValue, enumValue.GetTypeCode())
             };
@@ -493,7 +644,7 @@ namespace DiceTowerNew
         {
             return new AbstractEnum()
             {
-                Name = String.Empty,
+                Name = string.Empty,
                 EnumValue = value
             };
         }
@@ -513,7 +664,6 @@ namespace DiceTowerNew
             return $"[{Name}: {EnumValue}]";
         }
     }
-
 
     [SerializeField]
     public class EquipmentUpgradeCost

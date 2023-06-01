@@ -82,6 +82,10 @@ namespace DiceTowerNew
                     {
                         nodeTest.SetIcon(_Icons_Test[3], TowerNodeSize.Normal);
                     }
+                    else if (room == RoomType.Boss)
+                    {
+                        nodeTest.SetIcon(_Icons_Test[4], TowerNodeSize.Big);
+                    }
                 }
             }
 

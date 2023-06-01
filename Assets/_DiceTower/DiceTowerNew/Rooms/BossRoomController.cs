@@ -1,0 +1,47 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using UnityEngine;
+
+namespace DiceTowerNew
+{
+    public class BossRoomController : CombatControllerBase<BossTower1RoomData, BossRoomUI>
+    {
+        public BossRoomController(ClientMsgSender clientSender, Camera camera) : base(clientSender, camera)
+        {
+
+        }
+
+
+        protected override void CheckPairsComparison()
+        {
+
+        }
+
+        protected override void InstanceEnemy(BossTower1RoomData roomData)
+        {
+
+        }
+
+        protected override void OnClosed()
+        {
+
+        }
+
+        protected override void OnRollDice()
+        {
+
+        }
+
+        protected override void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res)
+        {
+
+        }
+
+        protected override void SetEnemiesInteraction(bool enabled)
+        {
+
+        }
+    }
+}

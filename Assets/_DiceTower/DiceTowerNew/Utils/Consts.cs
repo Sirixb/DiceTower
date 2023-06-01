@@ -18,6 +18,24 @@ namespace DiceTowerNew
             public class Sprite
             {
                 public const string UpgradeIconsContainer = "UpgradeIcons";
+
+                public static string GetRewardSpriteID(RewardInfo rewardInfo)
+                {
+                    if (rewardInfo is EquipmentReward)
+                    {
+                       return (rewardInfo as EquipmentReward).Type.ToString();
+                    }
+                    else if (rewardInfo is CurrencyReward)
+                    {
+                        return (rewardInfo as CurrencyReward).Type.ToString();
+                    }
+                    else
+                    {
+                        Debug.LogError("Cannot find Sprite ID for reward");
+                    }
+
+                    return null;
+                }
             }
 
             public const int StartingPlayerLife = 10;
@@ -25,16 +43,29 @@ namespace DiceTowerNew
 
             public const string GameName = "Dice Tower";
             public const string PlayerDieAssetBundleID = "Dice_Player";
+            public const string EnemyDieAssetBundleID = "Dice_Enemy";
+
+            // Heroes
             public const string
-                GoblinEnemyAssetBundleID = "Goblin_2D",
                 WarriorFront2DAssetBundleID = "WarriorFront_2D",
                 WarriorFrontUIAssetBundleID = "WarriorFront_UI",
-                WarriorBack2DAssetBundleID = "WarriorBack_2D",
-                WarriorBackUIAssetBundleID = "WarriorBack_UI";
+                WarriorBack2DAssetBundleID = "WarriorBack_2D";
+
+            // Non-Human Enemies
+            public const string
+               GoblinEnemy2DAssetBundleID = "Goblin_2D";
+
+            // Human Enemies
+            public const string
+                WarriorEnemyFront2DAssetBundleID = "WarriorFront_2D_Enemy",
+                WarriorEnemyFrontUIAssetBundleID = "WarriorFront_UI_Enemy";
 
             // TODO: use scriptable to link sprites instead constants
             public const string
                 CoinAssetBundleID = "8";
+
+            public const string EquipmentData = "EquipmentData";
+            public const int MaxEquipmentUpgradeLevel = 8;
 
             public static string GetUIObjectID<T>() where T : RoomUIBase
             {
@@ -42,28 +73,54 @@ namespace DiceTowerNew
                 {
                     return "CombatRoomUIPrefab";
                 }
-                if (typeof(T) == typeof(TreasureRoomUI))
+                else if (typeof(T) == typeof(TreasureRoomUI))
                 {
                     return "TreasureRoomUI";
                 }
-                if (typeof(T) == typeof(PVPRoomUI))
+                else if (typeof(T) == typeof(PVPRoomUI))
                 {
                     return "PVPRoomUIPrefab";
                 }
+                //else if (typeof(T) == typeof(BossRoomUI))
+                //{
+                //    return "Boss0RoomUIPrefab";
+                //}
 
                 Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
 
                 return null;
             }
 
-            public static string GetHumanEnemyAssetBundleID(HeroType heroType) 
+            public static string GetHeroUIAssetBundleID(HeroType heroType) 
             {
                 switch (heroType) {
                     case HeroType.Warrior:
-                        return WarriorFront2DAssetBundleID;
+                        return WarriorFrontUIAssetBundleID;
 
                     default:
                         throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);
+                }
+            }
+            
+            public static string GetHumanEnemy2DAssetBundleID(HeroType heroType) 
+            {
+                switch (heroType) {
+                    case HeroType.Warrior:
+                        return WarriorEnemyFront2DAssetBundleID;
+
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);
+                }
+            }
+            
+            public static string GetNonHumanEnemy2DAssetBundleID(EnemyRaceType enemyRaceType) 
+            {
+                switch (enemyRaceType) {
+                    case EnemyRaceType.Goblin:
+                        return GoblinEnemy2DAssetBundleID;
+
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(enemyRaceType), enemyRaceType, null);
                 }
             }
         }

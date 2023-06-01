@@ -22,7 +22,7 @@ namespace DiceTowerNew
 			_assetManager = assetManager;
 		}
 
-		public override void ShowResult(TreasureRoomActivityResult info, Action onContinue)
+		protected override void ShowResult(TreasureRoomActivityResult info, Action onContinue)
 		{
 			base.ShowResult(info, onContinue);
 
@@ -65,11 +65,7 @@ namespace DiceTowerNew
 
 								_resultUI.OnContinue = () => _resultUINewEquipment.ShowPopUp(iconNewEquipment, EquipmentBDInfo.EquipmentReward, iconCurrentEquipment, EquipmentBDInfo.CurrentSwordEquipment/*,  playerCurrentEquipment */);
 							});
-						_sender.ReqAddCurrency(CurrencyType.CO, 100, (msg) =>
-						{
-							Debug.LogWarning("Delete only for test");
-						});
-
+						
 				_resultUINewEquipment.OnEquip = () => SetEquip(onContinue); ;
 				_resultUINewEquipment.OnDiscard = () => DiscardEquip(onContinue);
 			}

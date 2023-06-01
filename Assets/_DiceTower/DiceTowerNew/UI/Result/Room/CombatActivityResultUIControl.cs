@@ -11,7 +11,7 @@ namespace DiceTowerNew
     {
         [SerializeField] private CombatRoomResultUI _resultUI;
 
-        public override void ShowResult(CombatRoomResult info, Action onContinue)
+        protected override void ShowResult(CombatRoomResult info, Action onContinue)
         {
             base.ShowResult(info, onContinue);
 

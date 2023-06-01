@@ -65,7 +65,7 @@ namespace DiceTowerNew
 
 		private void OnRoomActivityFinished(ActivityResult result)
 		{
-			_currentRoom.UI.ResultControl.ShowResult(result, () => CheckRewards(result));
+			_currentRoom.UI.ResultControl.ShowResult(AssetManager, result, () => CheckRewards(result));
 			//if (result.IsPlayerWin)
 			//{
 			//    _currentRoom.UI.ResultControl.ShowResult(result, () => CheckRewards(result));
@@ -178,7 +178,7 @@ namespace DiceTowerNew
 
 		private void ShowRunSummaryUI(RunResult result)
 		{
-			_runUIControl.ShowResult(result, () =>
+			_runUIControl.ShowResult(AssetManager, result, () =>
 			{
 				_currentRoom?.OnClosed();
 				ScreenManager.GoTo(ScreenCategory.Home);
