@@ -43,7 +43,9 @@ namespace DiceTowerNew
             _popup.OnReqUpgrade = onUnlockCallback;
 
             // TODO: the count should be dependant of the equipment type
-            var countREMOVE = totalEquipment.Sum(x => x.Value);
+
+            var defaultEquipmentCount = Enum.GetNames(typeof(EquipmentType)).Length;
+            var countREMOVE = totalEquipment.Sum(x => x.Value) - defaultEquipmentCount;
 
             for (int i = 0; i < countREMOVE; i++)
             {
@@ -69,7 +71,6 @@ namespace DiceTowerNew
                             _popup.Show(icon, equipment, msg.Cost, msg.PlayerCoins);
                         });
                     };
-
                 }
                 else
                 {

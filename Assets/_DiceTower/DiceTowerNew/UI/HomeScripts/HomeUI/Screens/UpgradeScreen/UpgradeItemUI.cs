@@ -32,13 +32,16 @@ namespace DiceTowerNew
             _levelText.transform.parent.gameObject.SetActive(enabled);
             _upgradeIconObject.SetActive(enabled);
 
+
             if (enabled)
             {
+                _icon.color = Color.white;
                 _containerImage.sprite = _redContainer;
                 _button.onClickEvent.AddListener(_OnClick);
             }
             else
             {
+                _icon.color = Color.black;
                 _containerImage.sprite = _yellowContainer;
             }
         }
