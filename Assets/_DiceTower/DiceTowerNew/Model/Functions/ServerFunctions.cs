@@ -66,7 +66,7 @@ namespace DiceTowerNew
 
             var random = new Random();
 
-            var floorsCount = 2;// random.Next(3, 7);
+            var floorsCount = 1;// random.Next(3, 7);
 
             var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -84,8 +84,8 @@ namespace DiceTowerNew
                 {
                     var floor = default(TowerFloorInfo);
 
-                    if (i < towerInfo.Floors.Length - 1)
-                    {
+                    // if (i < towerInfo.Floors.Length - 1)
+                    // {
                         // fix, from 1 to 3
                         var roomsCount = random.Next(0, 3);
 
@@ -107,13 +107,13 @@ namespace DiceTowerNew
                         roomsTypes[roomsTypes.Length - 3] = RoomType.PVP;
 
                         floor = new TowerFloorInfo() { RoomTypes = roomsTypes };
-                    }
-                    else
-                    {
-                        roomData[i] = new IRoomBaseData[1];
+                    // }
+                    // else
+                    // {
+                    //     roomData[i] = new IRoomBaseData[1];
 
-                        floor = new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } };
-                    }
+                    //     floor = new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } };
+                    // }
 
                     towerInfo.Floors[i] = floor;
                 }
@@ -579,7 +579,7 @@ namespace DiceTowerNew
                     earnedCoins = playerRunData.Bet.GetBet * 2;
                 }
 
-                playerRunData.TotalEnemiesBeaten += data.Enemies.Length;
+				playerRunData.TotalEnemiesBeaten += data.Enemies.Length;
 
                 // Get back the bet coins and add the earned ones
                 currencyData[CurrencyType.CO] += earnedCoins;
@@ -661,14 +661,14 @@ namespace DiceTowerNew
             return reward;
         }
 
-        public S2C_ReqUnlockedEquipments SendUnlockedEquipments()
-        {
-            return new S2C_ReqUnlockedEquipments()
-            {
-                Equipment = _db.GetUnlockedEquipment(),
-                Success = ErrorCode.Success
-            };
-        }
+		public S2C_ReqUnlockedEquipments SendUnlockedEquipments()
+		{
+			return new S2C_ReqUnlockedEquipments()
+			{
+				Equipment = _db.GetUnlockedEquipment(),
+				Success = ErrorCode.Success
+			};
+		}
 
         public S2C_ResponseBase SendTowerInfo()
         {
@@ -684,51 +684,53 @@ namespace DiceTowerNew
 
             _db.WritePlayerData(playerData);
 
-            return new S2C_ResponseBase() { Success = ErrorCode.Success };
-        }
+			_db.WriteUnlockedEquipment(msg.Type, msg.EquipValue);
 
-        public S2C_ReqCurrency SendReqPlayerCurrency()
-        {
-            var playerRunData = _db.GetPlayerRunData();
-            var response = new S2C_ReqCurrency()
-            {
-                Currency = _db.GetCurrency(),
-                Life = playerRunData.Life,
-                Success = ErrorCode.Success,
-            };
+			return new S2C_ResponseBase() { Success = ErrorCode.Success };
+		}
 
-            return response;
-        }
+		public S2C_ReqCurrency SendReqPlayerCurrency()
+		{
+			var playerRunData = _db.GetPlayerRunData();
+			var response = new S2C_ReqCurrency()
+			{
+				Currency = _db.GetCurrency(),
+				Life = playerRunData.Life,
+				Success = ErrorCode.Success,
+			};
 
-        public S2C_ResponseBase SendUpgradeEquipment(C2S_EquipmentValue msg)
-        {
-            var currencies = _db.GetCurrency();
-            var cost = _db.GetEquipUpgradeCost(msg.Type, msg.EquipValue);
+			return response;
+		}
 
-            bool canUpgrade = true;
+		public S2C_ResponseBase SendUpgradeEquipment(C2S_EquipmentValue msg)
+		{
+			var currencies = _db.GetCurrency();
+			var cost = _db.GetEquipUpgradeCost(msg.Type, msg.EquipValue);
 
-            for (int i = 0; i < cost.Currencies.Count; i++)
-            {
-                var currency = cost.Currencies[i];
-                var type = currency.Item1;
-                var amount = currency.Item2;
-                var currentAmount = currencies[type];
+			bool canUpgrade = true;
 
-                currentAmount -= amount;
+			for (int i = 0; i < cost.Currencies.Count; i++)
+			{
+				var currency = cost.Currencies[i];
+				var type = currency.Item1;
+				var amount = currency.Item2;
+				var currentAmount = currencies[type];
 
-                // TODO: This should be only one call
-                _db.WriteCurrency(CurrencyType.CO, currentAmount);
-            }
+				currentAmount -= amount;
 
-            for (int i = 0; i < cost.Resources.Count; i++)
-            {
-                // TODO: decrease player resources.
-            }
+				// TODO: This should be only one call
+				_db.WriteCurrency(CurrencyType.CO, currentAmount);
+			}
 
-            if (canUpgrade)
-            {
-                _db.WriteUpgradeEquipment(msg.Type, msg.EquipValue);
-            }
+			for (int i = 0; i < cost.Resources.Count; i++)
+			{
+				// TODO: decrease player resources.
+			}
+
+			if (canUpgrade)
+			{
+				_db.WriteUpgradeEquipment(msg.Type, msg.EquipValue);
+			}
 
             return new S2C_ResponseBase() { Success = ErrorCode.Success };
         }
@@ -743,9 +745,50 @@ namespace DiceTowerNew
                 PlayerCoins = _db.GetCurrency()[CurrencyType.CO] // Maybe not needed to be sent?
             };
 
-            response.Success = ErrorCode.Success;
+			response.Success = ErrorCode.Success;
 
-            return response;
-        }
-    }
+			return response;
+		}
+		
+		public S2C_ReqEquipment SendNewEquipment(C2S_EquipmentValue msg)
+		{
+			var playerData = _db.GetPlayerData();
+			var allPlayerEquipment = playerData.Equipment.GetAllEquipment();
+			var equipmentSelected = allPlayerEquipment.FirstOrDefault(e => e.Key == msg.Type);
+			
+			var equipmentsDB = _db.GetEquipmentsData();
+			var currentEquipment = equipmentsDB[equipmentSelected.Key][equipmentSelected.Value];
+
+			List<Equipment> allEquipments = new List<Equipment>();
+			allEquipments.Clear();
+			
+			for (int i = 0; i < allPlayerEquipment.Length; i++)
+			{
+				allEquipments.Add(equipmentsDB[allPlayerEquipment[i].Key][allPlayerEquipment[i].Value]);
+			}
+					
+			//EquipmentDBRoulette
+			var equipmentDBRoulette = _db.GetRouletteData();
+			var equipmentReward = equipmentDBRoulette[msg.EquipValue];
+
+			var response = new S2C_ReqEquipment()
+			{
+				EquipmentReward = new EquipmentReward()
+				{
+					Type = equipmentReward.EquipmentType,
+					Value = equipmentReward.EquipValue,
+					Level = equipmentReward.Level,
+					Dices = equipmentReward.Dices,
+					Effect = equipmentReward.Effect,
+				},
+				CurrentSwordEquipment = currentEquipment,
+				playerCurrentEquipment = allEquipments,
+		
+				Success = ErrorCode.Success
+			};
+
+			return response;
+		}
+
+	}
 }

@@ -35,6 +35,15 @@ namespace DiceTowerNew
         void WriteUnlockedEquipment(EquipmentType type, AbstractEnum value);
         void WriteCurrentEnemiesInCombat(EnemyRaceType[] enemies);
         void WritePlayerCurrentDices((Die, Effect)[] dices);
+
+
+        Dictionary<CurrencyType, int> GetCurrency();
+        List<Equipment> GetUnlockedEquipment();
+        List<Equipment> GetRouletteData();
+
+        HumanEnemyData FindPVPEnemyData(int equipmentToUseQuantity);
+
+
         void RestartRunData();
         void WriteCurrentRoomData(IRoomBaseData roomBaseData);
         void WriteUpgradeEquipment(EquipmentType type, AbstractEnum equipValue);

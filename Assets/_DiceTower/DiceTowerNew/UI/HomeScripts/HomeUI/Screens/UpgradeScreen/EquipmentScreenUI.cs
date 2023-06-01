@@ -48,7 +48,7 @@ namespace DiceTowerNew
 
                 var index = i;
 
-                var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, equipments[i].EquipmentType.ToString());
+                var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, equipments[i].EquipmentType.ToString() + "_" + equipments[i].EquipValue.Name.ToString());
 
                 upgradeUiItem.SetInfo(icon, equipments[i].Level.ToString());
 
@@ -59,7 +59,7 @@ namespace DiceTowerNew
                     _sender.ReqEquipmentUpgradeCost(equipment.EquipmentType, equipment.EquipValue, (msg) =>
                     {
                         Debug.Log("Show popup");
-                        _popup.Show(icon, equipment,msg.Cost, msg.PlayerCoins);
+                        _popup.Show(icon, equipment, msg.Cost, msg.PlayerCoins);
                     });
                 };
 

@@ -125,5 +125,9 @@ namespace DiceTowerNew
             }
         }
 
+        public void ReqNewEquipment(C2S_EquipmentValue msg, Action<S2C_ReqEquipment> onResult)
+        {
+             SafeInvoke(ServerFunctions.SendNewEquipment, onResult, msg);
+        }
     }
 }

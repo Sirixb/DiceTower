@@ -24,7 +24,7 @@ namespace DiceTowerNew
 
 		public override void OnInit()
 		{
-			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera);
+			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager);
 
 			_towerMapController.OnLoadRoom = OnLoadRoom;
 
@@ -90,13 +90,15 @@ namespace DiceTowerNew
 					{
 						var reward = (EquipmentReward)result.Rewards[0];
 
-						NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
+						if(reward.IsEquip)
 						{
-							Debug.Log("replace equipment: " + reward.Value.Name);
-							OnWinResult(result);
-						});
-
-						return;
+							NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
+							{
+								Debug.Log("replace equipment: " + reward.Value.Name);
+								OnWinResult(result);
+							});
+							return;
+						}
 					}
 					else if (result.Rewards[0] is CurrencyReward)
 					{

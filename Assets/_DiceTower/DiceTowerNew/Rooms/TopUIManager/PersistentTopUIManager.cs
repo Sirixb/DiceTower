@@ -14,16 +14,6 @@ public class PersistentTopUIManager : MonoBehaviour
 	{
 		NetSender = clientMsgSender;
 		Show();
-		Debug.Log("inicializado");
-	}
-
-	private void Update()
-	{
-		if (Input.GetKeyDown(KeyCode.Space))
-		{
-			Debug.Log("llamado con tecla space");
-			GetCurrency();
-		}
 	}
 
 	public void GetCurrency()
@@ -32,7 +22,6 @@ public class PersistentTopUIManager : MonoBehaviour
 			{
 				int coins = msg.Currency[CurrencyType.CO];
 				int life = msg.Life;
-				Debug.Log("GetCurrency call " + coins + " and life "+ life);
 				SetCoins(coins);
 				SetHealth(life);
 			});

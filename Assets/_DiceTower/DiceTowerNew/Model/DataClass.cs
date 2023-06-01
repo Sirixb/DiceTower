@@ -1,4 +1,4 @@
-﻿using Newtonsoft.Json;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -125,6 +125,13 @@ namespace DiceTowerNew
         public EquipmentType Type { get; set; }
         public AbstractEnum Value { get; set; }
         public int Level { get; set; }
+        public Die[] Dices { get; set; }
+        public Effect Effect { get; set; }
+        public EquipmentReward()
+        {
+            Dices = new Die[6];
+        }
+        public bool IsEquip { get; set; } = false;
     }
 
     public class CurrencyReward : RewardInfo

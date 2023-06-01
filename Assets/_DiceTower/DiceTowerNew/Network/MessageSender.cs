@@ -165,5 +165,16 @@ namespace DiceTowerNew
         /// <summary>Get the currency of the player according the <see cref="IRequestHandler"/> source</summary>
         /// <param name="onResult">Callback invoked when the request has a result</param>
         public void ReqGetCurrency(Action<S2C_ReqCurrency> onResult) => _server?.GetPlayerCurrency(onResult);
+      
+      public void ReqNewEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ReqEquipment> onResult)
+		  {
+		 	var msg = new C2S_EquipmentValue()
+			{
+				Type = type,
+				EquipValue = equipValue,
+			};
+
+			_server?.ReqNewEquipment(msg,onResult);
+		 }
     }
 }
