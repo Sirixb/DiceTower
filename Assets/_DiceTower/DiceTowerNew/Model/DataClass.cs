@@ -437,7 +437,7 @@ namespace DiceTowerNew
         {
             Thresholds = new EnemyThreshold[]
             {
-                new EnemyThreshold(0, new Threshold(1, 3))
+                new EnemyThreshold(0, new Threshold(-10/* 1 */,-5/* 3 */))
             };
         }
 

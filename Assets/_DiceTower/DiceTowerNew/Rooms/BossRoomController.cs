@@ -8,7 +8,7 @@ namespace DiceTowerNew
 {
     public class BossRoomController : CombatControllerBase<WarlockBossRoomData, BossRoomUI>
     {
-        public BossRoomController(ClientMsgSender clientSender, Camera camera) : base(clientSender, camera)
+        public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
         {
 
         }

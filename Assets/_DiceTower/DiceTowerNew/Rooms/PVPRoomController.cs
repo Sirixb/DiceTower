@@ -10,7 +10,7 @@ namespace DiceTowerNew
         protected HumanEnemy _enemy;
         protected override bool IsPlayerWinner => _enemy?.EnemyData?.IsAlive ?? false;
 
-        public PVPRoomController(ClientMsgSender clientSender, Camera camera) : base(clientSender, camera)
+        public PVPRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera,gameAssetsManager)
         {
             _enemy = null;
         }

@@ -1,5 +1,4 @@
 using System;
-using System.Collections.Generic;
 using Doozy.Runtime.UIManager.Components;
 using TMPro;
 using UnityEngine;
@@ -16,6 +15,7 @@ namespace DiceTowerNew
 		[SerializeField] private TextMeshProUGUI _NameText;
 		[SerializeField] private Image _Icon;
 		public Image[] _Icons = new Image[6];
+		public UIButton[] _equipmentButtons = new UIButton[6];
 		[SerializeField] private TextMeshProUGUI _LevelText;
 		[SerializeField] private TextMeshProUGUI[] _DicesText;
 		[SerializeField] private TextMeshProUGUI _EffectNameText;
@@ -31,6 +31,15 @@ namespace DiceTowerNew
 		public Action OnEquip { get; set; }
 		public Action OnDiscard { get; set; }
 
+		[Space(30)]
+		[Header("ToolTip")]
+		public GameObject _toolTip;
+		[SerializeField] private TextMeshProUGUI _toolTipNameText;
+		[SerializeField] private Image _ToolTipIcon;
+		[SerializeField] private TextMeshProUGUI _toolTipLevelText;
+		public TextMeshProUGUI[] _toolTipDicesText;
+		[SerializeField] private TextMeshProUGUI _toolTipEffectNameText;
+		
 		private void Awake()
 		{
 			_onEquipButton.onClickEvent.AddListener(_OnEquip);
@@ -54,14 +63,14 @@ namespace DiceTowerNew
 		{
 			gameObject.SetActive(true);
 
-			
-			SetCurrentEquipmentUI(iconCurrentEquipment,playerEquipment);
+
+			SetCurrentEquipmentUI(iconCurrentEquipment, playerEquipment);
 			SetNewEquipmentUI(iconNewEquipment, newEquipment);
 		}
 
 		private void SetCurrentEquipmentUI(Sprite iconCurrentEquipment, Equipment currentEquipment)
 		{
-			_Icon.sprite= iconCurrentEquipment;
+			_Icon.sprite = iconCurrentEquipment;
 			_NameText.text = currentEquipment.EquipValue.Name.ToString();
 			_LevelText.text = currentEquipment.Level.ToString();
 
