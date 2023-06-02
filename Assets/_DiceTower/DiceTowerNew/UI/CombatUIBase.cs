@@ -30,7 +30,9 @@ namespace DiceTowerNew
         public PlayerDiceUIControl DiceUI => _diceUI;
         public BetUIControl BetUIControl => _betController;
         public override IActivityResultUIControlBase ResultControl => _combatResult;
-
+		public CombatActivityResultUIControl CombatActivityResultUIControl => _combatResult;
+		public ClientMsgSender clientMsgSender{ get;  set; } 
+		public GameAssetsManager assetManager { get;  set; } 
         public override void OnInitialize() 
         {
             _feedbackUIAnimator.gameObject.SetActive(false);

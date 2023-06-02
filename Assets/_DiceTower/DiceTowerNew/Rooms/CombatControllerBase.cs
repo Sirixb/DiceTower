@@ -24,7 +24,7 @@ namespace DiceTowerNew
         protected bool IsAbleToNextPairing { get; private set; }
 
         // If another room needs any of these please abstract.
-        public CombatControllerBase(ClientMsgSender clientSender, Camera camera)
+        public CombatControllerBase(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetsManager)
         {
             _pairing = new Stack<PairCompare>();
             _diceUIPairing = new();

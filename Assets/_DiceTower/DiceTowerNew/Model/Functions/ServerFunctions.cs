@@ -981,7 +981,7 @@ namespace DiceTowerNew
                     Dices = equipmentReward.Dices,
                     Effect = equipmentReward.Effect,
                 },
-                CurrentSwordEquipment = currentEquipment,
+                CurrentEquipment = currentEquipment,
                 playerCurrentEquipment = allEquipments,
 
                 Success = ErrorCode.Success
