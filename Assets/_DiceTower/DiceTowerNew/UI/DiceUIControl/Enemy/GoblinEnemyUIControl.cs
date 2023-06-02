@@ -19,7 +19,7 @@ namespace DiceTowerNew
         public override void OnBetIncreased() 
         {
             var goblinData = Enemy.EnemyData as GoblinEnemyData;
-            _goblinDie?.SetValue(goblinData?.GetDiceAndThresholdValue(0)?.ToString() ?? "?");
+            _goblinDie?.SetValue(goblinData?.GetDiceAndThresholdValue(0, 0)?.ToString() ?? "?");
         }
     }
 }

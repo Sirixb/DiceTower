@@ -25,7 +25,9 @@ namespace DiceTowerNew
     public class WarlockBossRoomData : CombatBaseData
     {
         public WarlockBossEnemyData Boss { get; set; }
-        public override int TotalDiceCount => Boss.PlayerCoinsToBet;
+        public override int CurrentDiceCount => -1;
+
+        public override int StartingDiceCount => 2;
     }
 
     [Serializable]
@@ -45,7 +47,7 @@ namespace DiceTowerNew
     public abstract class CombatBaseData : IRoomBaseData
     {
         public abstract int StartingDiceCount { get; }
-        public abstract int TotalDiceCount { get; }
+        public abstract int CurrentDiceCount { get; }
     }
 
     [Serializable]
@@ -54,11 +56,11 @@ namespace DiceTowerNew
         public NonHumanEnemyData[] Enemies { get; set; }
 
         /// <summary>Contains the total dice count of the room, this is the sum of all the enemies dice count</summary>
-        public override int TotalDiceCount => Enemies?.Sum(x => x.GetDiceAndThresholdBaseCount()) ?? 0;
+        public override int CurrentDiceCount => Enemies?.Sum(x => x.GetDiceAndThresholdBaseCount()) ?? 0;
 
         private int? _startingDiceCount;
         /// <summary>Contains a reference to the starting dice count, if null, the starting dice count will be the same as the total dice count.</summary>
-        public override int StartingDiceCount { get => _startingDiceCount ?? TotalDiceCount; }
+        public override int StartingDiceCount { get => _startingDiceCount ?? CurrentDiceCount; }
     }
 
 
@@ -68,7 +70,7 @@ namespace DiceTowerNew
         public HumanEnemyData PVPPlayerData { get; set; }
 
         public override int StartingDiceCount => 3;
-        public override int TotalDiceCount => PVPPlayerData.GetDiceAndThresholdBaseCount();
+        public override int CurrentDiceCount => PVPPlayerData.GetDiceAndThresholdBaseCount();
     }
 
     [Serializable]
@@ -417,6 +419,9 @@ namespace DiceTowerNew
 
         public int EquipmentsToUseQuantity { get; private set; }
 
+        [Obsolete]
+        public int[][] DiceValues => throw new NotImplementedException();
+
 
         /// <summary>Contructor that set the enemy equipments and define the <see cref="EquipmentsToUseQuantity"/> based on the number of equipments to use"/></summary>
         /// <param name="equipmentToUseQuantity"></param>
@@ -466,6 +471,11 @@ namespace DiceTowerNew
                     enemyEquipment.SetValue(randomDie.DieValue + OnBetValueToAdd);
                 }
             }
+        }
+
+        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex = 0)
+        {
+            throw new NotImplementedException();
         }
     }
 

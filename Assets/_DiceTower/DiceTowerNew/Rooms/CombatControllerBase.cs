@@ -85,7 +85,7 @@ namespace DiceTowerNew
         protected void OnRollDice() 
         {
             // req server to roll the dices
-            _netSender.ReqDiceRoll(RoomData.TotalDiceCount, S2C_ReqDiceRollReceive);
+            _netSender.ReqDiceRoll(RoomData.CurrentDiceCount, S2C_ReqDiceRollReceive);
         }
 
         protected void OnPlayerDieClicked(PlayerDieUI playerDie, DiePairInfo dieInfo)

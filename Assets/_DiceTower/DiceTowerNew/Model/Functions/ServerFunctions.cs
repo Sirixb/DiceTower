@@ -159,40 +159,6 @@ namespace DiceTowerNew
             return res;
         }
 
-        public S2C_RunSummary SendEndRun()
-        {
-            var runData = _db.GetPlayerRunData();
-
-            var currency = _db.GetCurrency();
-
-            var runResult = new RunResult()
-            {
-                ActivityResultType = runData.IsRunWin ? ActivityResultType.PlayerVictory : ActivityResultType.PlayerLose,
-                IsPlayerWin = runData.IsRunWin,
-                TotalEnemiesBeaten = runData.TotalEnemiesBeaten,
-                Rewards = runData.RewardsObtained.ToArray(),
-                TotalCoins = currency[CurrencyType.CO],
-
-            };
-
-            var response = new S2C_RunSummary()
-            {
-                Result = runResult,
-
-                Success = ErrorCode.Success,
-            };
-
-            var playerData = _db.GetPlayerData();
-            playerData.Equipment = runData.Equipment;
-
-            _db.WritePlayerData(playerData);
-
-            // restart
-            _db.RestartRunData();
-
-            return response;
-        }
-
         public S2C_ReqGeneratedRoom SendGeneratedRoom(C2S_ReqGeneratedRoom msg)
         {
             var random = new Random();
@@ -292,14 +258,13 @@ namespace DiceTowerNew
                                 };
                             }
 
-                            var currency = _db.GetCurrency();
                             // Register the starting coins quantity that the player has when enter to the room
                             rundata.RoomStartingCoins = currency[CurrencyType.CO];
 
                             // Register the initial bet when the room is generated
                             rundata.Bet = new()
                             {
-                                InitialBet = boss.PlayerCoinsToBet
+                                InitialBet = -1, // TODO: fix to set the initial value.
                             };
                         }
                         break;
@@ -320,7 +285,7 @@ namespace DiceTowerNew
 
                   rooms[floorIndex][roomIndex] = room;
 				
-                 _db.WriteRoomsData(roomData);
+                 _db.WriteRoomsData(rooms);
 			}
 
             //TODO: ---- Remove this, life should not be restarted!---------------
@@ -335,32 +300,6 @@ namespace DiceTowerNew
             response.Success = ErrorCode.Success;
 
             return response;
-		}
-
-		public S2C_ReqTowerNextFloor SendTowerNextFloor()
-		{
-			var res = new S2C_ReqTowerNextFloor();
-
-			var floorInfo = _db.GetCurrentFloorInfo();
-			var towerInfo = _db.GetCurrentTowerInfo();
-
-			if (floorInfo.FloorIndex + 1 < towerInfo.Floors.Length)
-			{
-				floorInfo.FloorIndex++;
-			}
-			else
-			{
-				floorInfo.FloorIndex = 0;
-				res.IsTowerComplete = true;
-			}
-
-			_db.WriteFloorInfo(floorInfo.FloorIndex, floorInfo.RoomIndex);
-
-			res.Success = ErrorCode.Success;
-
-			res.FloorIndex = floorInfo.FloorIndex;
-
-			return res;
 		}
 
 		public S2C_RunSummary SendEndRun()

@@ -11,9 +11,7 @@ namespace DiceTowerNew
 {
     public class UpgradeItemUI : EquipmentUI
     {
-        [SerializeField] private Image _icon;
         [SerializeField] private Image _containerImage;
-        [SerializeField] private TextMeshProUGUI _levelText;
         [SerializeField] private Sprite _redContainer;
         [SerializeField] private Sprite _yellowContainer;
         [SerializeField] private GameObject _upgradeIconObject;

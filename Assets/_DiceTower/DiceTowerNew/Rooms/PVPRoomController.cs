@@ -61,7 +61,7 @@ namespace DiceTowerNew
                 CheckAndDisplacePlayerDice();
             }
 
-            if (_pairing.Count == RoomData.TotalDiceCount) 
+            if (_pairing.Count == RoomData.CurrentDiceCount) 
             {
                 _netSender.ReqComparePairs(S2C_ReqPairsComparisonReceive, _pairing.ToArray());
 
