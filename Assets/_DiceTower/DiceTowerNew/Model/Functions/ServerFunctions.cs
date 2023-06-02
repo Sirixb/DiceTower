@@ -2,11 +2,10 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
-using static UnityEngine.EventSystems.EventTrigger;
 
 namespace DiceTowerNew
 {
-    public class ServerFunctions
+    public partial class ServerFunctions
     {
         private readonly IDBHandler _db;
 
