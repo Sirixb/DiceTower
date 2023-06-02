@@ -130,6 +130,11 @@ namespace DiceTowerNew
             _layoutGroup.enabled = false;
         }
 
+        public PlayerDieUI GetDieUI(int index)
+        {
+            return _dices[index];
+        }
+        
         public void DieInteraction(int index, bool enabled)
         {
             _dices[index].EnabledButton(enabled);

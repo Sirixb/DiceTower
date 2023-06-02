@@ -47,18 +47,17 @@ namespace DiceTowerNew
 
             // Heroes
             public const string
-                WarriorFront2DAssetBundleID = "WarriorFront_2D",
-                WarriorFrontUIAssetBundleID = "WarriorFront_UI",
-                WarriorBack2DAssetBundleID = "WarriorBack_2D";
+                WarriorPlayerFrontUIAssetBundleID = "WarriorFront_UI_Player";
+
+            // Human Enemies
+            public const string
+                WarriorEnemyFrontUIAssetBundleID = "WarriorFront_UI_Enemy",
+                WarriorEnemyFront2DAssetBundleID = "WarriorFront_2D_Enemy";
 
             // Non-Human Enemies
             public const string
                GoblinEnemy2DAssetBundleID = "Goblin_2D";
-
-            // Human Enemies
-            public const string
-                WarriorEnemyFront2DAssetBundleID = "WarriorFront_2D_Enemy",
-                WarriorEnemyFrontUIAssetBundleID = "WarriorFront_UI_Enemy";
+            
 
             // TODO: use scriptable to link sprites instead constants
             public const string
@@ -87,17 +86,31 @@ namespace DiceTowerNew
                 return null;
             }
 
+            
+            
             public static string GetHeroUIAssetBundleID(HeroType heroType) 
             {
                 switch (heroType) {
                     case HeroType.Warrior:
-                        return WarriorFrontUIAssetBundleID;
+                        return WarriorPlayerFrontUIAssetBundleID;
 
                     default:
                         throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);
                 }
             }
-            
+
+            public static string GetHumanEnemyUIAssetBundleID(HeroType heroType)
+            {
+                switch (heroType)
+                {
+                    case HeroType.Warrior:
+                        return WarriorEnemyFrontUIAssetBundleID;
+
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);
+                }
+            }
+
             public static string GetHumanEnemy2DAssetBundleID(HeroType heroType) 
             {
                 switch (heroType) {

@@ -21,10 +21,16 @@ namespace DiceTowerNew
 
         protected override void OnInitialized(PlayerRunData runData, CombatRoomData roomData) 
         {
-            _pairing.Clear();
-            _diceUIPairing.Clear();
             _enemiesInRoom.Clear();
+
             base.OnInitialized(runData, roomData);
+            ShowBetPopUp(runData);
+        }
+
+        protected override void OnBetAccept(bool accepted)
+        {
+            Debug.Log("Accept: " + accepted);
+            _netSender.ReqDoubleBet(accepted, S2C_ReqDoubleBet);
         }
 
         protected override void InstanceEnemy(CombatRoomData roomData) 
@@ -46,12 +52,6 @@ namespace DiceTowerNew
             }
         }
 
-        protected override void OnRollDice() 
-        {
-            // req server to roll the dices
-            _netSender.ReqDiceRoll(_enemiesInRoom.Count(x => x.EnemyData.IsAlive), S2C_ReqDiceRollReceive);
-        }
-
         protected override void OnEnemyDieCliked(EnemyDieUI enemyDie, int enemyIndex, DiePairInfo dieInfo)
         {
             _currentComparison.CompType = ComparisonType.Threshold;
@@ -66,10 +66,13 @@ namespace DiceTowerNew
                 _pairing.Push(_currentComparison);
 
                 // Block dice Buttons
-                _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(false);
+                _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
                 RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
                 CheckAndDisplacePlayerDice();
+
+                // Move PlayerDie to EnemyDie
+                SelectedPlayerDie?.MoveTo(SelectedEnemyDie);
 
                 _currentComparison = new PairCompare();
             }
@@ -88,23 +91,6 @@ namespace DiceTowerNew
             for (int i = 0; i < _enemiesInRoom.Count; i++)
             {
                 _enemiesInRoom[i].InteractionEnabled(enabled);
-            }
-        }
-
-        protected override void CheckAndDisplacePlayerDice()
-        {
-            base.CheckAndDisplacePlayerDice();
-
-            // Check if dice are properly determined; if so, mark them as paired and register their pair in each die
-            if (SelectedPlayerDie is not null && SelectedEnemyDie is not null)
-            {
-                if (SelectedEnemyDie is null)
-                    return;
-
-                SelectedEnemyDie.SetActiveDie(false);
-
-                // Move PlayerDie to EnemyDie
-                SelectedPlayerDie?.MoveTo(SelectedEnemyDie.DicePosition);
             }
         }
 

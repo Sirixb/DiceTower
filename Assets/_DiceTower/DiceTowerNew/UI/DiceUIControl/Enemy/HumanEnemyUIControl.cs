@@ -10,10 +10,15 @@ namespace DiceTowerNew
             _elementParent?.DestroyChildren();
 
             var data = enemy.EnemyData as HumanEnemyData;
-            for (int i = 0; i < data.EquipmentsToUse.Count; i++)
+            for (int i = 0; i < data.EquipmentsToUseQuantity; i++)
             {
-                SpawnDie(OnSelectDie, 0, new DiePairInfo(i, null));
+                SpawnDieAndThreshold(OnSelectDie, 0, new DiePairInfo(i, null));
             }
         }
+
+        /// <summary>
+        /// When the bet is increased do nothing. The UI will be modified when the dice is paired
+        /// </summary>
+        public override void OnBetIncreased() { }
     }
 }

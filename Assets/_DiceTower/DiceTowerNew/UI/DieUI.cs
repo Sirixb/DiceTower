@@ -8,6 +8,7 @@ namespace DiceTowerNew
     public abstract class DieUI : PoolManagedBehavior
     {
         [SerializeField] protected Canvas _canvas;
+        [SerializeField] protected CanvasGroup _canvasGroup;
         [SerializeField] protected UIButton _dieButton;
         [SerializeField] protected TMP_Text _dieValueText;
 
@@ -32,9 +33,11 @@ namespace DiceTowerNew
         /// <param name="isShowing"></param>
         public void SetActiveDie(bool isShowing)
         {
-            _dieButton.gameObject.SetActive(isShowing);
+            _canvasGroup.interactable = isShowing;
+            _canvasGroup.alpha = isShowing ? 1 : 0;
+            //_dieButton.gameObject.SetActive(isShowing);
         }
-
+        
         public void SetValue(string value)
         {
             _dieValueText.text = value;

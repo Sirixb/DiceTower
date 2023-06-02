@@ -9,18 +9,14 @@ using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
-    public class UpgradeItemUI : MonoBehaviour
+    public class UpgradeItemUI : EquipmentUI
     {
-        [SerializeField] private Image _icon;
-        [SerializeField] private TextMeshProUGUI _levelText;
-
         public Action OnClick { get; set; }
         [SerializeField] private UIButton _button;
 
-        public void SetInfo(Sprite icon, string level)
+        public override void SetInfo(Sprite icon, string level)
         {
-            _icon.sprite = icon;
-            _levelText.text = level;
+            base.SetInfo(icon, level);
 
             _button.onClickEvent.RemoveAllListeners();
             _button.onClickEvent.AddListener(_OnClick);

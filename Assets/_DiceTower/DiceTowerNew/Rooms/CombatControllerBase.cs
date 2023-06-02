@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Security.Cryptography;
 using UnityEngine;
+using static PixelCrushers.DialogueSystem.DialogueSystemSaver;
 using static UnityEngine.EventSystems.EventTrigger;
 
 namespace DiceTowerNew
@@ -38,6 +39,8 @@ namespace DiceTowerNew
 
         protected override void OnInitialized(PlayerRunData runData, Data roomData)
         {
+            _pairing.Clear();
+            _diceUIPairing.Clear();
             _currentComparison = new PairCompare();
 
             RoomUI.RegisterPoolManager(PoolManager);
@@ -50,8 +53,11 @@ namespace DiceTowerNew
             RoomUI.DiceUI.Init(roomData.TotalDiceCount, PoolManager, CanvasRoom, OnPlayerDieClicked);
             RoomUI.DiceUI.OnRollDice = OnRollDice;
             RoomUI.DiceUI.InteractableRollDiceButton(false);
+        }
 
-            if (runData.Bet is not null) 
+        protected void ShowBetPopUp(PlayerRunData runData)
+        {
+            if (runData.Bet is not null)
             {
                 RoomUI.BetUIControl.UnBindOnAcceptAction(OnBetAccept);
                 RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
@@ -59,23 +65,19 @@ namespace DiceTowerNew
                 RoomUI.BetUIControl.Show(
                     RoomUI,
                     runData.TotalCoins,
-                    runData.Bet,
-                    $"Your bet is {runData.Bet.InitialBet} gold coins, do you want to double your bet?", 
-                    $"Coin purse <sprite={Consts.IDs.CoinAssetBundleID}>{runData.RoomStartingCoins}" , 
+                runData.Bet,
+                    $"Your bet is {runData.Bet.InitialBet} gold coins, do you want to double your bet?",
+                    $"Coin purse <sprite={Consts.IDs.CoinAssetBundleID}>{runData.RoomStartingCoins}",
                     ("Yes", "No"),
                     delay: Consts.WaitToShowBetDoubleScreen);
-            } 
-            else 
+            }
+            else
             {
                 Debug.LogWarning($"<color=red>Couldn't configure bet ui control because bet data is null</color>");
             }
         }
 
-        protected void OnBetAccept(bool accepted)
-        {
-            Debug.Log("Accept: " + accepted);
-            _netSender.ReqDoubleBet(accepted, S2C_ReqDoubleBet);
-        }
+        protected abstract void OnBetAccept(bool accepted);
 
         protected abstract void InstanceEnemy(Data roomData);
 
@@ -85,7 +87,11 @@ namespace DiceTowerNew
             RoomUI.StatsUI.SetLifeValue(playerLife, initialLife);
         }
 
-        protected abstract void OnRollDice();
+        protected void OnRollDice() 
+        {
+            // req server to roll the dices
+            _netSender.ReqDiceRoll(RoomData.TotalDiceCount, S2C_ReqDiceRollReceive);
+        }
 
         protected void OnPlayerDieClicked(PlayerDieUI playerDie, DiePairInfo dieInfo)
         {
@@ -123,6 +129,7 @@ namespace DiceTowerNew
                 // Set dice as paired
                 SelectedEnemyDie.SetPairedStatus(true);
                 SelectedPlayerDie.SetPairedStatus(true);
+                SelectedEnemyDie.SetActiveDie(false);
             }
         }
 
@@ -131,18 +138,19 @@ namespace DiceTowerNew
             if (msg.Success == ErrorCode.Success) 
             {
                 // Update UI stats according the bet doubled or not
-                _netSender.ReqPlayerRunData(msg =>  UpdateStats(msg.RunData.Life, "Current bet", msg.RunData.Bet.GetBet));
+                _netSender.ReqPlayerRunData(msg =>
+                { 
+                    UpdateStats(msg.RunData.Life, "Current bet", msg.RunData.Bet.GetBet);
+                });
                 RoomUI.DiceUI.InteractableRollDiceButton(true);
             }
         }
 
-        protected void S2C_ReqDiceRollReceive(S2C_ResponseBase msg)
+        protected virtual void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
         {
-            var res = msg as S2C_ReqDiceRoll;
-
-            if (res.Success == ErrorCode.Success)
+            if (msg.Success == ErrorCode.Success)
             {
-                RoomUI.DiceUI.ShowDice(res.Dice);
+                RoomUI.DiceUI.ShowDice(msg.Dice);
 
                 // Enable enemies interaction, so the dices can be paired.
                 SetEnemiesInteraction(true);
@@ -231,9 +239,9 @@ namespace DiceTowerNew
             enemy.EnemyUIControl.IsPaired = false;
 
             // Iterate for the number of dices available and set them as active
-            for (int i = 0; i < enemy.EnemyData.GetDiceAndThresholdBaseCount(); i++)
+            for (int i = 0; i < enemy.EnemyData.DiceAvailableCount; i++)
             {
-                enemy.EnemyUIControl.SetActiveDice(i, i < enemy.EnemyData.DiceAvailableCount);
+                enemy.EnemyUIControl.SetActiveDiceAndThreshold(i, i < enemy.EnemyData.DiceAvailableCount);
             }
         }
 

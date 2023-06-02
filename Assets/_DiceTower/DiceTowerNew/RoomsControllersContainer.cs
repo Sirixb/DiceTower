@@ -11,13 +11,13 @@ namespace DiceTowerNew
     {
         private Dictionary<Type, IRoomBase> _rooms;
 
-        public RoomsControllersContainer(ClientMsgSender clientSender, Camera camera)
+        public RoomsControllersContainer(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager)
         {
             _rooms = new Dictionary<Type, IRoomBase>()
             {
                 { typeof(CombatRoomData), new CombatRoomController(clientSender, camera) },
                 { typeof(TreasureRoomData), new TreasureRoomController(clientSender, camera) },
-                { typeof(PVPRoomData), new PVPRoomController(clientSender, camera) }
+                { typeof(PVPRoomData), new PVPRoomController(clientSender, camera, assetManager) }
             }; 
         }
 

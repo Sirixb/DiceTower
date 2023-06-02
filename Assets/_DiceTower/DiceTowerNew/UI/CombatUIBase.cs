@@ -3,6 +3,7 @@ using DiceTower;
 using Doozy.Runtime.Reactor.Animators;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 
@@ -24,6 +25,7 @@ namespace DiceTowerNew
         private Coroutine _waitForFeedbackEnds;
 
         protected PoolManager PoolManager { get; private set; }
+        public IEnemyBase[] Enemies { get; private set; }
         public PlayerStatsUI StatsUI => _statsUI;
         public PlayerDiceUIControl DiceUI => _diceUI;
         public BetUIControl BetUIControl => _betController;
@@ -58,6 +60,8 @@ namespace DiceTowerNew
 
             return _heroController;
         }
+
+        public abstract void RevealEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas);
 
         /// <summary>Modify the outline status of the character received</summary>
         /// <param name="characterController">The character who outline will be modified</param>
@@ -99,7 +103,7 @@ namespace DiceTowerNew
         /// <summary>Modify the outline status of the enemy received</summary>
         /// <param name="enemyBase">The enemy who outline will be modified</param>
         /// <param name="damageFeedback">Is is true active the outline</param>
-        public void SetEnemyDamageFeedback(IEnemyBase enemyBase, string damageFeedback) 
+        public virtual void SetEnemyDamageFeedback(IEnemyBase enemyBase, string damageFeedback) 
         {
             enemyBase.ShowDamageFeedback(damageFeedback);
         }

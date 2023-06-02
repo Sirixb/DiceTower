@@ -11,7 +11,10 @@ namespace DiceTowerNew {
         public GameObject gameObject { get; }
         public void Show(Action onShow = null) 
         {
-            gameObject.SetActive(true);
+            if (!gameObject.activeInHierarchy)
+            {
+                gameObject.SetActive(true);
+            }
 
             BlackPanel?.gameObject.SetActive(true);
             UIContainer?.Show();
@@ -19,6 +22,11 @@ namespace DiceTowerNew {
 
         public void Hide(Action onHide = null, bool _isInstant = false) 
         {
+            if (!gameObject.activeInHierarchy)
+            { 
+                gameObject.SetActive(true);
+            }
+
             BlackPanel?.gameObject.SetActive(false);
             (_isInstant ? (Action)UIContainer.InstantHide : UIContainer.Hide)?.Invoke();
         }

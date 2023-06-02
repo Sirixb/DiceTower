@@ -1,4 +1,5 @@
-﻿using Doozy.Runtime.Reactor.Animators;
+﻿using DiceTower;
+using Doozy.Runtime.Reactor.Animators;
 using Spine.Unity;
 using System;
 using System.Collections;
@@ -19,24 +20,29 @@ namespace DiceTowerNew
         [SerializeField] protected TMP_Text _damageText;
 
         protected PoolManager _pool;
-        private List<DieUI> _dieInstances;
+        private List<EnemyDieUI> _dieInstances;
         private Coroutine _waitForFeedbackEnds;
 
         public bool IsPaired { get; set; }
         protected IEnemyBase Enemy { get; private set; }
 
+        public int GetInstancesCount() => _dieInstances?.Count ?? 0;
+        public DieUI GetDieUI(int index) => _dieInstances?.ElementAtOrDefault(index);
 
         public virtual void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie) 
         {
             Enemy = enemy;
             _pool = pool;
             _dieInstances = new();
+            _damageText.gameObject.SetActive(false);
+            _elementParent.gameObject.SetActive(true);
             _elementParent.DestroyChildren();
         }
 
-        protected EnemyDieUI SpawnDie(Action<EnemyDieUI, int, DiePairInfo> OnSelectDie, int enemyIndex, DiePairInfo enemyDieIndex)
+        protected EnemyDieUI SpawnDieAndThreshold(Action<EnemyDieUI, int, DiePairInfo> OnSelectDie, int enemyIndex, DiePairInfo enemyDieIndex)
         {
             var die = _pool.Spawn<EnemyDieUI>(PoolType.EnemyDicePool, Consts.IDs.EnemyDieAssetBundleID, _elementParent.transform.position, _elementParent);
+            die.SetDieIndex(enemyDieIndex.Index);
             die.SetValue(enemyDieIndex.Value?.ToString() ?? "?");
             die.SetOnDieClickEvent(() => 
             {
@@ -48,17 +54,41 @@ namespace DiceTowerNew
             return die;
         }
 
+        public abstract void OnBetIncreased();
+
+        public void RevealEnemyDice(IDiceEnemyData diceEnemyData)
+        {
+            // Iterate for each selected equipment a define its UI pair
+            for (int dieIndex = 0; dieIndex < diceEnemyData.EquipmentsToUse.Count; dieIndex++)
+            {
+                var equipment = diceEnemyData.EquipmentsToUse[dieIndex];
+                var dieUI = _dieInstances?.FirstOrDefault(x => x.AttachedDieIndex == equipment.DiceAndThresholdIndex);
+
+                dieUI?.SetValue(equipment.CurrentValue.ToString());
+            }
+        }
+
         public void SetEventCamera(Camera camera)
         {
             _dieInstances.ForEach(x => x.SetEventCamera(camera));
         }
 
-        public void SetActiveDice(int index, bool isActive)
+        public void SetActiveDiceAndThreshold(int index, bool isActive)
         {
             _dieInstances[index]?.SetActiveDie(isActive);
         }
 
-        public void EnabledDice(int index, bool enable)
+        /// <summary>Set enable or not all Dice or Threshold instances</summary>
+        /// <param name="enable">Determine if the Dice or Threshold is enabled or not</param>
+        public void EnabledDiceAndThreshold(bool enable)
+        {
+            _dieInstances?.ForEach(x => x?.EnabledButton(enable));
+        }
+
+        /// <summary>Set enable or not a specific Dice or Threshold instance</summary>
+        /// <param name="index">The Dice or Threshold instance index</param>
+        /// <param name="enable">Determine if the Dice or Threshold is enabled or not</param>
+        public void EnabledDiceAndThreshold(int index, bool enable)
         {
             _dieInstances[index]?.EnabledButton(enable);
         }

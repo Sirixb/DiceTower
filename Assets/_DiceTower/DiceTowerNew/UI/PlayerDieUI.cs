@@ -45,9 +45,30 @@ namespace DiceTowerNew {
         /// <summary>Function that displace the die to the defined <paramref name="destinyPosition"/></summary>
         /// <param name="destinyPosition">The die destiny defined in Vector3</param>
         /// <param name="onCompleteMovement">[Optional] Event invoked when the die reaches the destiny</param>
-        public void MoveTo(Vector3 destinyPosition, Action onCompleteMovement = null) 
+        public void MoveTo(DieUI dieUI, Action onCompleteMovement = null) 
         {
-            _moveTweener = _rectTransform?.DOMove(destinyPosition, _diceDragReturnTime);
+
+            var enemyWorldSizeDelta = dieUI.transform.TransformVector((dieUI.transform as RectTransform).sizeDelta);
+            var enemyLocalSizeDelta = _rectTransform.InverseTransformVector(enemyWorldSizeDelta);
+
+            _rectTransform?.DOSizeDelta(enemyLocalSizeDelta, _diceDragReturnTime);
+            _moveTweener = _rectTransform?.DOMove(dieUI.DicePosition, _diceDragReturnTime);
+
+            _moveTweener.onComplete += () => 
+            { 
+                _isEndingDrag = false;
+                onCompleteMovement?.Invoke();
+            };
+        }
+        
+        /// <summary>Function that displace the die to the defined <paramref name="destinyPosition"/></summary>
+        /// <param name="destinyPosition">The die destiny defined in Vector3</param>
+        /// <param name="onCompleteMovement">[Optional] Event invoked when the die reaches the destiny</param>
+        public void MoveTo(Vector3 position, Action onCompleteMovement = null) 
+        {
+            _rectTransform?.DOScale(1, _diceDragReturnTime);
+            _moveTweener = _rectTransform?.DOMove(position, _diceDragReturnTime);
+
             _moveTweener.onComplete += () => 
             { 
                 _isEndingDrag = false;
