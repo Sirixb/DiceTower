@@ -1,4 +1,5 @@
 using System;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew {
@@ -19,6 +20,8 @@ namespace DiceTowerNew {
         public WorldStateMachineController StateMachineController { get; }
 
         public void Init(EnemyBaseData data, Action<EnemyDieUI, int, DiePairInfo> OnPairing, Camera camera, PoolManager poolManager);
+
+        public void UpdateData(EnemyBaseData data);
 
         public void InteractionEnabled(bool enabled);
 

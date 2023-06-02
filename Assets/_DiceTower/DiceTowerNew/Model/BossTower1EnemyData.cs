@@ -7,11 +7,18 @@ namespace DiceTowerNew
 {
     public class WarlockBossEnemyData : NonHumanEnemyData, IDiceEnemyData
     {
-        public override int Life => 15;
-        public override int PlayerCoinsToBet => 4;
+        public override int StartingLife => 15;
+        //public override int PlayerCoinsToBet => 4;
         public override EnemyRaceType Race => EnemyRaceType.Boss;
 
+        [Obsolete]
         public int[][] DiceValues { get; }
+
+        public override bool AreDiceAbleToBeDestroy => throw new NotImplementedException();
+
+        public List<EnemyEquipment> EquipmentsToUse { get => throw new NotImplementedException(); set => throw new NotImplementedException(); }
+
+        public int EquipmentsToUseQuantity => throw new NotImplementedException();
 
         public WarlockBossEnemyData() : base(0)
         {
@@ -31,6 +38,11 @@ namespace DiceTowerNew
         public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex = 0)
         {
             return DiceValues[groupIndex][diceAndThresholdIndex];
+        }
+
+        public void OnRevealDice()
+        {
+            throw new NotImplementedException();
         }
     }
 }

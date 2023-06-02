@@ -10,6 +10,7 @@ namespace DiceTowerNew
     public class SpriteContainer : ScriptableObject
     {
         [SerializeField] private Dictionary<string, Sprite> _icons;
+        [SerializeField] private Sprite _defaultSprite;
 
         [Serializable]
         private struct SpriteInfo
@@ -40,10 +41,10 @@ namespace DiceTowerNew
             }
             else
             {
-                Debug.LogError($"Icon '{icon}' not found!");
+                Debug.LogError($"Icon '{icon}' not found! scriptable: {name}");
             }
 
-            return null;
+            return _defaultSprite;
         }
 
     }

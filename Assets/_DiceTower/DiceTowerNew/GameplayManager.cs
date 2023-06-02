@@ -51,8 +51,10 @@ namespace DiceTowerNew
 				NetSender.ReqPlayerRunData(msg =>
 				{
 					_towerMapController.HideMap();
-					if(_currentRoom is CombatRoomController)
-					_topUIManager.Hide();
+					if (_currentRoom is CombatRoomController or PVPRoomController)
+					{ 
+						_topUIManager.Hide();
+					}
 										
 					_currentRoom.OnInitialized(msg.RunData, response.Room, PoolManager, _canvasRoom, OnRoomActivityFinished);
 				});
@@ -82,7 +84,7 @@ namespace DiceTowerNew
 		// Test method, remove
 		private void CheckRewards(ActivityResult result)
 		{
-			if (result.IsPlayerWin)
+			if (result.ActivityResultType is ActivityResultType.PlayerVictory)
 			{
 				if (result.Rewards != null)
 				{
@@ -121,7 +123,7 @@ namespace DiceTowerNew
 
 				OnWinResult(result);
 			}
-			else
+			else if (result.ActivityResultType is ActivityResultType.PlayerLose)
 			{
 				NetSender.ReqEndRun((msg) =>
 				{

@@ -47,7 +47,7 @@ namespace DiceTowerNew
 
 			OnRoomActivityFinished.Invoke(new TreasureRoomActivityResult()
 			{
-				IsPlayerWin = true,
+				ActivityResultType = ActivityResultType.PlayerVictory,
 				Rewards = new RewardInfo[] { reward },
 				Label = prize.Label,
 				Icon = prize.Icon

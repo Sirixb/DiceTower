@@ -113,10 +113,10 @@ namespace DiceTowerNew
 
             _equipmentDatabase = JsonConvert.DeserializeObject<Dictionary<EquipmentType, List<Equipment>>>(str);
 
-			for (int i = 0; i < _equipmentDatabase.Count; i++)
-			{
-				_unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
-			}
+			//for (int i = 0; i < _equipmentDatabase.Count; i++)
+			//{
+			//	_unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
+			//}
 			
 			 _equipmentRoulette = new List<Equipment>()
 			{
@@ -305,68 +305,69 @@ namespace DiceTowerNew
 
         public HumanEnemyData FindPVPEnemyData(int equipmentToUseQuantity) 
         {
-            return new HumanEnemyData(equipmentToUseQuantity) 
+            var equipments = new EnemyEquipment[6]
+            {
+                new EnemyEquipment(0)
+                {
+                    EquipmentType = EquipmentType.Sword,
+                    Dices = new Die[] {
+                        new Die() { DieValue = 1, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 5, IsCritic = false  }
+                    }
+                },
+                new EnemyEquipment(1)
+                {
+                    EquipmentType = EquipmentType.Armor,
+                    Dices = new Die[] {
+                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = 2, IsCritic = false  },
+                        new Die() { DieValue = 4, IsCritic = false  }
+                    }
+                },
+                new EnemyEquipment(2)
+                {
+                    EquipmentType = EquipmentType.Gloves,
+                    Dices = new Die[]{
+                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = 4, IsCritic = false  },
+                        new Die() { DieValue = 5, IsCritic = false  }
+                    }
+                },
+                new EnemyEquipment(3)
+                {
+                    EquipmentType = EquipmentType.Helmet,
+                    Dices = new Die[] {
+                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  }
+                    }
+                },
+                new EnemyEquipment(4)
+                {
+                    EquipmentType = EquipmentType.Boots,
+                    Dices = new Die[] {
+                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = -2, IsCritic = false  },
+                        new Die() { DieValue = 5, IsCritic = false  }
+                    }
+                },
+                new EnemyEquipment(5)
+                {
+                    EquipmentType = EquipmentType.Belt,
+                    Dices = new Die[]{
+                        new Die() { DieValue = -3, IsCritic = false  },
+                        new Die() { DieValue = -3, IsCritic = false  },
+                        new Die() { DieValue = 7, IsCritic = false  }
+                    }
+                }
+            };
+
+            return new HumanEnemyData(equipmentToUseQuantity, equipments) 
             {
                 ID = "0000",
                 DisplayName = "Rodolfo de la Cruz de todos los Santos Alegres",
                 EnemyType = HeroType.Warrior,
-                BaseEquipments = new EnemyEquipment[6]
-                {
-                    new EnemyEquipment(0)
-                    {
-                        EquipmentType = EquipmentType.Sword,
-                        Dices = new Die[] {
-                            new Die() { DieValue = 1, IsCritic = false  },
-                            new Die() { DieValue = 3, IsCritic = false  },
-                            new Die() { DieValue = 5, IsCritic = false  }
-                        }
-                    },
-                    new EnemyEquipment(1)
-                    {
-                        EquipmentType = EquipmentType.Armor,
-                        Dices = new Die[] {
-                            new Die() { DieValue = 0, IsCritic = false  },
-                            new Die() { DieValue = 2, IsCritic = false  },
-                            new Die() { DieValue = 4, IsCritic = false  }
-                        }
-                    },
-                    new EnemyEquipment(2)
-                    {
-                        EquipmentType = EquipmentType.Gloves,
-                        Dices = new Die[]{
-                            new Die() { DieValue = 0, IsCritic = false  },
-                            new Die() { DieValue = 4, IsCritic = false  },
-                            new Die() { DieValue = 5, IsCritic = false  }
-                        }
-                    },
-                    new EnemyEquipment(3)
-                    {
-                        EquipmentType = EquipmentType.Helmet,
-                        Dices = new Die[] {
-                            new Die() { DieValue = 3, IsCritic = false  },
-                            new Die() { DieValue = 3, IsCritic = false  },
-                            new Die() { DieValue = 3, IsCritic = false  }
-                        }
-                    },
-                    new EnemyEquipment(4)
-                    {
-                        EquipmentType = EquipmentType.Boots,
-                        Dices = new Die[] {
-                            new Die() { DieValue = 0, IsCritic = false  },
-                            new Die() { DieValue = -2, IsCritic = false  },
-                            new Die() { DieValue = 5, IsCritic = false  }
-                        }
-                    },
-                    new EnemyEquipment(5)
-                    {
-                        EquipmentType = EquipmentType.Belt,
-                        Dices = new Die[]{
-                            new Die() { DieValue = -3, IsCritic = false  },
-                            new Die() { DieValue = -3, IsCritic = false  },
-                            new Die() { DieValue = 7, IsCritic = false  }
-                        }
-                    }
-                },
             };
         }
 

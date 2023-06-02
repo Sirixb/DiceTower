@@ -33,36 +33,6 @@ namespace DiceTowerNew
             _poolDictionary = new Dictionary<PoolType, Dictionary<Type, IObjectPool<MonoBehaviour>>>();
         }
 
-
-        /// <summary>
-        /// Spawns an object from the pool.
-        /// </summary>
-        /// <param name="id">The identifier of the object pool</param>
-        /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
-        /// <returns>A MonoBehaviour object</returns>
-        public T Spawn<T>(PoolType id, string objectID) where T : MonoBehaviour
-        {
-            bool isPreviouslyChecked = false;
-
-            // Check if the pool exists
-            if (!_poolDictionary.ContainsKey(id) || !_poolDictionary[id].ContainsKey(typeof(T)))
-            {
-                // Check in the first time if there is any addressable with the given key
-                if (!isPreviouslyChecked) 
-                { 
-                    CreatePool<T>(id, objectID, null);
-                } 
-                // If not, show a warning and return null
-                else 
-                {
-                    Debug.LogWarning($"<color=red>Was not possible create {id} pool</color>\n\n<color=yellow>There isn't any addressable with key {objectID} valid to start the pool</color>");
-                    return null;
-                }
-            }
-
-            return (T)_poolDictionary[id][typeof(T)].Get();
-        }
-
         /// <summary>
         /// Creates a pool of objects of type T.
         /// </summary>
@@ -106,19 +76,25 @@ namespace DiceTowerNew
         /// <returns>A MonoBehaviour object</returns>
         public T Spawn<T>(PoolType id, string objectID, Vector3 position, Transform parent) where T : MonoBehaviour
         {
+            // Check if the pool exists
             if (!_poolDictionary.ContainsKey(id) || !_poolDictionary[id].ContainsKey(typeof(T)))
             {
                 CreatePool<T>(id, objectID, parent);
             }
 
-            //_poolDictionary[id].Get(out MonoBehaviour spawnedObject);
             var spawnedObject = GetPooledPobject<T>(id).Get();
-
-            // Register the start scale to be able to reset it when the object is released
-            var localScale = spawnedObject.transform.localScale;
-            spawnedObject.transform.position = position;
-            spawnedObject.transform.parent = parent;
-            spawnedObject.transform.localScale = localScale;
+            if (spawnedObject is not null)
+            {
+                // Register the start scale to be able to reset it when the object is released
+                var localScale = spawnedObject.transform.localScale;
+                spawnedObject.transform.position = position;
+                spawnedObject.transform.SetParent(parent);
+                spawnedObject.transform.localScale = localScale;
+            }
+            else
+            {
+                Debug.LogWarning($"<color=red>Was not possible get {objectID} addressable</color>");
+            }
 
             return (T)spawnedObject;
         }

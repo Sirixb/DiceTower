@@ -3,174 +3,177 @@ using DiceTower;
 using Doozy.Runtime.Reactor.Animators;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew 
 {
-	public abstract class CombatUIBase : RoomUIBase
-	{
-		[SerializeField] protected PlayerStatsUI _statsUI;
-		[SerializeField] protected PlayerDiceUIControl _diceUI;
-		[SerializeField] protected BetUIControl _betController;
-		[SerializeField] protected CombatActivityResultUIControl _combatResult;
-		[SerializeField] protected UIAnimator _feedbackUIAnimator;
+    public abstract class CombatUIBase : RoomUIBase
+    {
+        [SerializeField] protected PlayerStatsUI _statsUI;
+        [SerializeField] protected PlayerDiceUIControl _diceUI;
+        [SerializeField] protected BetUIControl _betController;
+        [SerializeField] protected CombatActivityResultUIControl _combatResult;
+        [SerializeField] protected UIAnimator _feedbackUIAnimator;
 
-		[SerializeField] protected PlayerDieUI dieFacingPrefab;
-		[SerializeField] protected Transform dieFacingParent;
-		[SerializeField] protected Transform diePlayerFacingParent, dieEnemyFacingParent;
+        [SerializeField] protected PlayerDieUI dieFacingPrefab;
+        [SerializeField] protected Transform dieFacingParent;
+        [SerializeField] protected Transform diePlayerFacingParent, dieEnemyFacingParent;
 
-		[field: SerializeField] public Transform HeroContainer { get; protected set; }
-		private Coroutine _waitForFeedbackEnds;
+        [field: SerializeField] public Transform HeroContainer { get; protected set; }
+        private Coroutine _waitForFeedbackEnds;
 
-		protected PoolManager PoolManager { get; private set; }
-		public PlayerStatsUI StatsUI => _statsUI;
-		public PlayerDiceUIControl DiceUI => _diceUI;
-		public BetUIControl BetUIControl => _betController;
-		public CombatActivityResultUIControl CombatActivityResultUIControl => _combatResult;
-		public ClientMsgSender clientMsgSender ;
-		public GameAssetsManager assetManager ;
-		public override IActivityResultUIControlBase ResultControl => _combatResult;
+        protected PoolManager PoolManager { get; private set; }
+        public IEnemyBase[] Enemies { get; private set; }
+        public PlayerStatsUI StatsUI => _statsUI;
+        public PlayerDiceUIControl DiceUI => _diceUI;
+        public BetUIControl BetUIControl => _betController;
+        public override IActivityResultUIControlBase ResultControl => _combatResult;
 
-		public override void OnInitialize() 
-		{
-			_feedbackUIAnimator.gameObject.SetActive(false);
-			dieFacingParent.gameObject.SetActive(false);
-		}
+        public override void OnInitialize() 
+        {
+            _feedbackUIAnimator.gameObject.SetActive(false);
+            dieFacingParent.gameObject.SetActive(false);
+        }
 
-		public void RegisterPoolManager(PoolManager poolManager) 
-		{
-			PoolManager = poolManager;
-		}
+        public void RegisterPoolManager(PoolManager poolManager) 
+        {
+            PoolManager = poolManager;
+        }
 
-		public UICharacterController InstantiateHero(PlayerRunData playerRunData) 
-		{
-			HeroContainer.DestroyChildrenImmediate();
-			var _heroController = PoolManager.Spawn<UICharacterController>(
-				PoolType.HeroPool, 
-				Consts.IDs.GetHeroUIAssetBundleID(playerRunData.HeroType), 
-				HeroContainer.transform.position, 
-				HeroContainer.transform);
+        public UICharacterController InstantiateHero(PlayerRunData playerRunData) 
+        {
+            HeroContainer.DestroyChildrenImmediate();
+            var _heroController = PoolManager.Spawn<UICharacterController>(
+                PoolType.HeroPool, 
+                Consts.IDs.GetHeroUIAssetBundleID(playerRunData.HeroType), 
+                HeroContainer.transform.position, 
+                HeroContainer.transform);
 
-			_heroController.transform.localScale = Vector3.one;
-			
-			var heroRectTransform = _heroController.GetComponent<RectTransform>();
-			heroRectTransform.anchorMin = Vector2.zero;
-			heroRectTransform.anchorMax = Vector2.one;
-			heroRectTransform.offsetMin = heroRectTransform.offsetMax = Vector2.zero;
+            _heroController.transform.localScale = Vector3.one;
+            
+            var heroRectTransform = _heroController.GetComponent<RectTransform>();
+            heroRectTransform.anchorMin = Vector2.zero;
+            heroRectTransform.anchorMax = Vector2.one;
+            heroRectTransform.offsetMin = heroRectTransform.offsetMax = Vector2.zero;
 
-			return _heroController;
-		}
+            return _heroController;
+        }
 
-		/// <summary>Modify the outline status of the character received</summary>
-		/// <param name="characterController">The character who outline will be modified</param>
-		/// <param name="showOutline">Is is true active the outline</param>
-		public void SetHeroOutline(UICharacterController characterController, bool showOutline) 
-		{
-			characterController.SetOutline(showOutline);
-		}
+        public abstract void RevealEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas);
 
-		/// <summary>Modify the outline status of the enemy received</summary>
-		/// <param name="enemyBase">The enemy who outline will be modified</param>
-		/// <param name="showOutline">Is is true active the outline</param>
-		public void SetEnemyOutline(IEnemyBase enemyBase, bool showOutline) 
-		{
-			enemyBase.SetOutline(showOutline);
-		}
+        public abstract void HideEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas);
 
-		/// <summary>Modify the outline status of the character received</summary>
-		/// <param name="characterController">The character who outline will be modified</param>
-		/// <param name="damageFeedback">Is is true active the outline</param>
-		public void SetPlayerDamageFeedback(UICharacterController characterController, string damageFeedback) 
-		{
-			characterController.ShowDamageFeedback(damageFeedback);
+        /// <summary>Modify the outline status of the character received</summary>
+        /// <param name="characterController">The character who outline will be modified</param>
+        /// <param name="showOutline">Is is true active the outline</param>
+        public void SetHeroOutline(UICharacterController characterController, bool showOutline) 
+        {
+            characterController.SetOutline(showOutline);
+        }
 
-			_feedbackUIAnimator.gameObject.SetActive(true);
-			_feedbackUIAnimator.Play();
+        /// <summary>Modify the outline status of the enemy received</summary>
+        /// <param name="enemyBase">The enemy who outline will be modified</param>
+        /// <param name="showOutline">Is is true active the outline</param>
+        public void SetEnemyOutline(IEnemyBase enemyBase, bool showOutline) 
+        {
+            enemyBase.SetOutline(showOutline);
+        }
 
-			if (_waitForFeedbackEnds is null)
-				_waitForFeedbackEnds = StartCoroutine(WaitForEndAnimation());
+        /// <summary>Modify the outline status of the character received</summary>
+        /// <param name="characterController">The character who outline will be modified</param>
+        /// <param name="damageFeedback">Is is true active the outline</param>
+        public void SetPlayerDamageFeedback(UICharacterController characterController, string damageFeedback) 
+        {
+            characterController.ShowDamageFeedback(damageFeedback);
 
-			IEnumerator WaitForEndAnimation() {
-				yield return new WaitForSeconds(2);
-				_feedbackUIAnimator.Stop();
-				_feedbackUIAnimator.gameObject.SetActive(false);
-				_waitForFeedbackEnds = null;
-			}
-		}
-		
-		/// <summary>Modify the outline status of the enemy received</summary>
-		/// <param name="enemyBase">The enemy who outline will be modified</param>
-		/// <param name="damageFeedback">Is is true active the outline</param>
-		public void SetEnemyDamageFeedback(IEnemyBase enemyBase, string damageFeedback) 
-		{
-			enemyBase.ShowDamageFeedback(damageFeedback);
-		}
+            _feedbackUIAnimator.gameObject.SetActive(true);
+            _feedbackUIAnimator.Play();
 
-		public async void ShowDiceFacing(bool playerWon, PairCompare pairCompare) {
-			dieFacingParent.gameObject.SetActive(true);
+            if (_waitForFeedbackEnds is null)
+                _waitForFeedbackEnds = StartCoroutine(WaitForEndAnimation());
 
-			var playerDieInstance = Instantiate(dieFacingPrefab, diePlayerFacingParent.transform);
-			var enemyDieInstance = Instantiate(dieFacingPrefab, dieEnemyFacingParent.transform);
+            IEnumerator WaitForEndAnimation() {
+                yield return new WaitForSeconds(2);
+                _feedbackUIAnimator.Stop();
+                _feedbackUIAnimator.gameObject.SetActive(false);
+                _waitForFeedbackEnds = null;
+            }
+        }
+        
+        /// <summary>Modify the outline status of the enemy received</summary>
+        /// <param name="enemyBase">The enemy who outline will be modified</param>
+        /// <param name="damageFeedback">Is is true active the outline</param>
+        public virtual void SetEnemyDamageFeedback(IEnemyBase enemyBase, string damageFeedback) 
+        {
+            enemyBase.ShowDamageFeedback(damageFeedback);
+        }
 
-			var playerDieRectTransform = (RectTransform)playerDieInstance.transform;
-			var enemyDieRectTransform = (RectTransform)enemyDieInstance.transform;
+        public async void ShowDiceFacing(bool playerWon, PairCompare pairCompare) {
+            dieFacingParent.gameObject.SetActive(true);
 
-			await Task.Yield();
+            var playerDieInstance = Instantiate(dieFacingPrefab, diePlayerFacingParent.transform);
+            var enemyDieInstance = Instantiate(dieFacingPrefab, dieEnemyFacingParent.transform);
 
-			playerDieInstance.SetValue(pairCompare.PlayerDieValue.ToString());
-			enemyDieInstance.SetValue(pairCompare.EnemyDiceAndThresholdValue.ToString());
+            var playerDieRectTransform = (RectTransform)playerDieInstance.transform;
+            var enemyDieRectTransform = (RectTransform)enemyDieInstance.transform;
 
-			playerDieRectTransform.pivot = new(0.5f, 0.5f);
-			enemyDieRectTransform.pivot = new(0.5f, 0.5f);
+            await Task.Yield();
 
-			playerDieRectTransform.localPosition = Vector3.zero;
-			enemyDieRectTransform.localPosition = Vector3.zero;
+            playerDieInstance.SetValue(pairCompare.PlayerDieValue.ToString());
+            enemyDieInstance.SetValue(pairCompare.EnemyDiceAndThresholdValue.ToString());
 
-			playerDieRectTransform.anchorMin = Vector2.zero;
-			enemyDieRectTransform.anchorMin = Vector2.zero;
+            playerDieRectTransform.pivot = new(0.5f, 0.5f);
+            enemyDieRectTransform.pivot = new(0.5f, 0.5f);
 
-			playerDieRectTransform.anchorMax = Vector2.one;
-			enemyDieRectTransform.anchorMax = Vector2.one;
+            playerDieRectTransform.localPosition = Vector3.zero;
+            enemyDieRectTransform.localPosition = Vector3.zero;
 
-			playerDieRectTransform.offsetMin = playerDieRectTransform.offsetMax = Vector2.zero;
-			enemyDieRectTransform.offsetMin = enemyDieRectTransform.offsetMax = Vector2.zero;
+            playerDieRectTransform.anchorMin = Vector2.zero;
+            enemyDieRectTransform.anchorMin = Vector2.zero;
 
-			await Task.Delay(1000);
+            playerDieRectTransform.anchorMax = Vector2.one;
+            enemyDieRectTransform.anchorMax = Vector2.one;
 
-			var playerMove = playerDieRectTransform.DOMove(dieFacingParent.position, 0.25f);
-			var enemyMove = enemyDieRectTransform.DOMove(dieFacingParent.position, 0.25f);
+            playerDieRectTransform.offsetMin = playerDieRectTransform.offsetMax = Vector2.zero;
+            enemyDieRectTransform.offsetMin = enemyDieRectTransform.offsetMax = Vector2.zero;
 
-			playerMove.onComplete += () => 
-			{
-				if (playerWon) 
-				{ 
-					playerDieRectTransform.DOShakeScale(1f);
-				}
-				else 
-				{ 
-					playerDieRectTransform.gameObject.SetActive(false);
-				}
-			};
+            await Task.Delay(1000);
 
-			enemyMove.onComplete += () => 
-			{
-				if (!playerWon) 
-				{
-					enemyDieRectTransform.DOShakeScale(1f);
-				}
-				else 
-				{
-					enemyDieRectTransform.gameObject.SetActive(false);
-				}
-			};
-		}
+            var playerMove = playerDieRectTransform.DOMove(dieFacingParent.position, 0.25f);
+            var enemyMove = enemyDieRectTransform.DOMove(dieFacingParent.position, 0.25f);
 
-		public void HideDiceFacing() 
-		{
-			dieFacingParent.gameObject.SetActive(false);
-			diePlayerFacingParent.transform.DestroyChildren();
-			dieEnemyFacingParent.transform.DestroyChildren();
-		}
-	}
+            playerMove.onComplete += () => 
+            {
+                if (playerWon) 
+                { 
+                    playerDieRectTransform.DOShakeScale(1f);
+                }
+                else 
+                { 
+                    playerDieRectTransform.gameObject.SetActive(false);
+                }
+            };
+
+            enemyMove.onComplete += () => 
+            {
+                if (!playerWon) 
+                {
+                    enemyDieRectTransform.DOShakeScale(1f);
+                }
+                else 
+                {
+                    enemyDieRectTransform.gameObject.SetActive(false);
+                }
+            };
+        }
+
+        public void HideDiceFacing() 
+        {
+            dieFacingParent.gameObject.SetActive(false);
+            diePlayerFacingParent.transform.DestroyChildren();
+            dieEnemyFacingParent.transform.DestroyChildren();
+        }
+    }
 }

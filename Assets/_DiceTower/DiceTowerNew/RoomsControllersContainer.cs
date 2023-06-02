@@ -15,10 +15,10 @@ namespace DiceTowerNew
         {
             _rooms = new Dictionary<Type, IRoomBase>()
             {
-                { typeof(CombatRoomData), new CombatRoomController(clientSender, camera, assetManager) },
+                { typeof(CombatRoomData), new CombatRoomController(clientSender, camera) },
                 { typeof(TreasureRoomData), new TreasureRoomController(clientSender, camera, assetManager) },
-                { typeof(PVPRoomData), new PVPRoomController(clientSender, camera ,assetManager) },
-                { typeof(WarlockBossRoomData), new BossRoomController(clientSender, camera,assetManager) },
+                { typeof(WarlockBossRoomData), new BossRoomController(clientSender, camera) },
+                { typeof(PVPRoomData), new PVPRoomController(clientSender, camera, assetManager) }
             }; 
         }
 

@@ -13,7 +13,6 @@ namespace DiceTowerNew
 
         }
 
-
         protected override void CheckPairsComparison()
         {
 
@@ -24,12 +23,12 @@ namespace DiceTowerNew
 
         }
 
-        protected override void OnClosed()
+        protected override void OnBetAccept(bool accepted)
         {
 
         }
 
-        protected override void OnRollDice()
+        protected override void OnClosed()
         {
 
         }
