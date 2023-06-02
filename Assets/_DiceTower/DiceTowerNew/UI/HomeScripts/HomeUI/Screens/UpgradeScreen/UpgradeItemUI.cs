@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
-    public class UpgradeItemUI : MonoBehaviour
+    public class UpgradeItemUI : EquipmentUI
     {
         [SerializeField] private Image _icon;
         [SerializeField] private Image _containerImage;

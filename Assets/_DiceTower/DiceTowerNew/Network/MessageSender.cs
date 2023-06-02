@@ -12,6 +12,7 @@ namespace DiceTowerNew
         void ReqTower(C2S_ReqTower msg, Action<S2C_ReqTower> onResult);
         void ReqTowersInfo(Action<S2C_ResponseBase> onResult);
         void ReqEndRun(Action<S2C_RunSummary> onResult);
+        void ReqPVPDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult);
         void ReqDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult);
         void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult);
         void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult);
@@ -66,6 +67,16 @@ namespace DiceTowerNew
             _server.ReqTowersInfo(onResult);
         }
 
+        public void ReqPVPDoubleBet(bool isDoublingBet, Action<S2C_ReqDoubleBet> onResult) 
+        {
+            var msg = new C2S_ReqDoubleBet()
+            {
+                IsBetDoubled = isDoublingBet
+            };
+
+            _server.ReqPVPDoubleBet(msg, onResult);
+        }
+        
         public void ReqDoubleBet(bool isDoublingBet, Action<S2C_ReqDoubleBet> onResult) 
         {
             var msg = new C2S_ReqDoubleBet()
@@ -74,7 +85,6 @@ namespace DiceTowerNew
             };
 
             _server.ReqDoubleBet(msg, onResult);
-
         }
 
         public void ReqComparePairs(Action<S2C_ReqPairsComparison> onResult, params PairCompare[] comparisons)

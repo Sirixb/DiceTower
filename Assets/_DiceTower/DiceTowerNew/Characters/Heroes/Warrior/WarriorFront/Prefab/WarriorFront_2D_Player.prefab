@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 2870418570405190144}
   - component: {fileID: 9076765420394984124}
   m_Layer: 0
-  m_Name: WarriorFront_2D
+  m_Name: WarriorFront_2D_Player
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -117,6 +117,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: WarriorFront_2DElement
+      objectReference: {fileID: 0}
+    - target: {fileID: 8698249357832009978, guid: 7e254e55217aac847ba1e6a00e41f793,
+        type: 3}
+      propertyPath: _animationName
+      value: WarriorFront_IdleFront_Anim
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 7e254e55217aac847ba1e6a00e41f793, type: 3}

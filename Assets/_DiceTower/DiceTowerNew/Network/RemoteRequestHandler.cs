@@ -82,7 +82,8 @@ namespace DiceTowerNew {
             throw new NotImplementedException();
         }
 
-        public void ReqNewEquipment(C2S_EquipmentValue msg, Action<S2C_ReqEquipment> value)
+        public void ReqNewEquipment(C2S_EquipmentValue msg, Action<S2C_ReqEquipment> value) { }
+        public void ReqPVPDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult)
         {
             throw new NotImplementedException();
         }

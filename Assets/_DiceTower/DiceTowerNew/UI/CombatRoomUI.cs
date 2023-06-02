@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -30,6 +31,34 @@ namespace DiceTowerNew
                 enemiesToUse?.Add(enemy);
             }
             return enemiesToUse;
+        }
+
+        public override void RevealEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas)
+        {
+            var enemiesWithDice = enemies
+                ?.Where(x => x.EnemyData is IDiceEnemyData)
+                ?.ToList();
+
+            foreach (var item in diceEnemyDatas)
+            {
+                var enemy = enemiesWithDice.FirstOrDefault(x => (x.EnemyData as NonHumanEnemyData).EnemyIndex == (item as NonHumanEnemyData).EnemyIndex);
+                var enemyUI = enemy.EnemyUIControl;
+                enemyUI.RevealEnemyDice(enemy.EnemyData as IDiceEnemyData);
+            }
+        }
+
+        public override void HideEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas)
+        {
+            var enemiesWithDice = enemies
+                 ?.Where(x => x.EnemyData is IDiceEnemyData)
+                 ?.ToList();
+
+            foreach (var item in diceEnemyDatas)
+            {
+                var enemy = enemiesWithDice.FirstOrDefault(x => (x.EnemyData as NonHumanEnemyData).EnemyIndex == (item as NonHumanEnemyData).EnemyIndex);
+                var enemyUI = enemy.EnemyUIControl;
+                enemyUI.HideEnemyDice(enemy.EnemyData as IDiceEnemyData);
+            }
         }
 
         /// <summary>Modify the enemy scale of the enemy received</summary>

@@ -41,9 +41,11 @@ namespace DiceTowerNew {
 	{
 		// TODO: make this an array.
 		public PairCompareResultBase[] Results { get; protected set; }
+        public int PlayerLife { get; set; }
+        public IDiceEnemyData[] EnemiesDice { get; set; }
 
-		// A deserializer might need this
-		protected S2C_ReqPairsComparison() { }
+        // A deserializer might need this
+        protected S2C_ReqPairsComparison() { }
 
 		public S2C_ReqPairsComparison(int arraySize)
 		{
@@ -61,12 +63,21 @@ namespace DiceTowerNew {
 	}
 	
 	[Serializable]
+	public class S2C_ReqPVPBet : S2C_ResponseBase
+	{
+		public bool IsBet { get; set; }
+		public Bet Bet { get; set; }
+	}
+	
+	[Serializable]
 	public class S2C_ReqDoubleBet : S2C_ResponseBase
 	{
 		public Bet Bet { get; set; }
-	}
+        public EnemyBaseData[] Enemies { get; set; }
 
-	[Serializable]
+    }
+
+    [Serializable]
 	public class S2C_ReqTowerNextFloor : S2C_ResponseBase
 	{
 		public int FloorIndex { get; set; }

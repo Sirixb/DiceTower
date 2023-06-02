@@ -17,8 +17,8 @@ namespace DiceTowerNew
             {
                 { typeof(CombatRoomData), new CombatRoomController(clientSender, camera) },
                 { typeof(TreasureRoomData), new TreasureRoomController(clientSender, camera, assetManager) },
-                { typeof(PVPRoomData), new PVPRoomController(clientSender, camera) },
                 { typeof(WarlockBossRoomData), new BossRoomController(clientSender, camera) },
+                { typeof(PVPRoomData), new PVPRoomController(clientSender, camera, assetManager) }
             }; 
         }
 

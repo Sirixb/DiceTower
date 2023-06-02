@@ -1,5 +1,6 @@
 ﻿using DiceTower;
 using System;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -30,9 +31,24 @@ namespace DiceTowerNew
         }
         protected abstract void Init(EnemyBaseData data);
 
+        public void UpdateData(EnemyBaseData data)
+        {
+            EnemyData = (Data)data;
+        }
+
         public virtual void OnGameStarted() { }
+
         public abstract void OnBetIncreased();
-        public abstract void InteractionEnabled(bool enabled);
+
+        public void InteractionEnabled(bool enabled)
+        {
+            EnemyUIControl.EnabledDiceAndThreshold(enabled);
+        }
+
+        public void InteractionEnabled(int dieAndThresholdIndex, bool enabled)
+        {
+            EnemyUIControl.EnabledDiceAndThreshold(dieAndThresholdIndex, enabled);
+        }
 
         /// <summary>Define if the enemy will active the custom material component that active the outline</summary>
         /// <param name="isSetOutline">Is is true active the outline</param>
@@ -46,17 +62,6 @@ namespace DiceTowerNew
         public void ShowDamageFeedback(string damageText) 
         {
             EnemyUIControl.ShowDamageFeedback(damageText);
-        }
-
-        /// <summary>Event that will be called when the enemy die or threshold is defeated</summary>
-        /// <param name="onDefeatDie">Action that return the enemy live status</param>
-        public void DefeatDie() 
-        {
-            EnemyData.DestroyDie();
-            if (EnemyData.DiceAvailableCount <= 0)
-            { 
-                EnemyData.KillEnemy();
-            }
         }
     }
 }

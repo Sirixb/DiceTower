@@ -1,4 +1,4 @@
-﻿using System;
+﻿using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -7,22 +7,14 @@ namespace DiceTowerNew
     public class HumanEnemy : EnemyBase<HumanEnemyData, HumanEnemyUIControl>
     {
         [field: SerializeField] public HeroType Type { get; protected set; }
-
         [field: SerializeField] public override HumanEnemyUIControl EnemyUIControl { get; set; }
 
-        public override void InteractionEnabled(bool enabled) 
+        protected override void Init(EnemyBaseData data)
         {
-            throw new NotImplementedException();
         }
 
-        public override void OnBetIncreased() 
+        public override void OnBetIncreased()
         {
-            throw new NotImplementedException();
-        }
-
-        protected override void Init(EnemyBaseData data) 
-        {
-            throw new NotImplementedException();
         }
     }
 }

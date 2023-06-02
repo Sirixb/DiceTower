@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -10,8 +11,6 @@ namespace DiceTowerNew
     {
         protected List<NonHumanEnemy> _enemiesInRoom;
 
-        // TODO: this should be realized by the server.
-        protected override bool IsPlayerWinner => _enemiesInRoom.All(x => !x.EnemyData.IsAlive);
 
         // If another room needs any of these please abstract.
         public CombatRoomController(ClientMsgSender clientSender, Camera camera) : base(clientSender, camera) 
@@ -21,10 +20,16 @@ namespace DiceTowerNew
 
         protected override void OnInitialized(PlayerRunData runData, CombatRoomData roomData) 
         {
-            _pairing.Clear();
-            _diceUIPairing.Clear();
             _enemiesInRoom.Clear();
+
             base.OnInitialized(runData, roomData);
+            ShowBetPopUp(runData);
+        }
+
+        protected override void OnBetAccept(bool accepted)
+        {
+            Debug.Log("Accept: " + accepted);
+            _netSender.ReqDoubleBet(accepted, S2C_ReqDoubleBet);
         }
 
         protected override void InstanceEnemy(CombatRoomData roomData) 
@@ -46,12 +51,6 @@ namespace DiceTowerNew
             }
         }
 
-        protected override void OnRollDice() 
-        {
-            // req server to roll the dices
-            _netSender.ReqDiceRoll(_enemiesInRoom.Count(x => x.EnemyData.IsAlive), S2C_ReqDiceRollReceive);
-        }
-
         protected override void OnEnemyDieCliked(EnemyDieUI enemyDie, int enemyIndex, DiePairInfo dieInfo)
         {
             _currentComparison.CompType = ComparisonType.Threshold;
@@ -60,25 +59,23 @@ namespace DiceTowerNew
 
         protected override void CheckPairsComparison() {
             // Check if the dice indeces are set properly
-            if (_currentComparison.IsValid) {
+            if (_currentComparison.IsValid) 
+            {
                 // When a comparison is finished move the stack.
                 Debug.Log($"<color=blue>Player index: {_currentComparison.PlayerDieIndex}</color> vs <color=red>Enemy index: {_currentComparison.PlayerDieIndex}</color>");
                 _pairing.Push(_currentComparison);
 
                 // Block dice Buttons
-                _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(false);
+                _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
                 RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
                 CheckAndDisplacePlayerDice();
-
-                _currentComparison = new PairCompare();
             }
 
             if (_pairing.Count == _enemiesInRoom.Count(x => x.isActiveAndEnabled)) {
                 _netSender.ReqComparePairs(S2C_ReqPairsComparisonReceive, _pairing.ToArray());
 
                 _currentComparison = new PairCompare();
-
                 _pairing.Clear();
             }
         }
@@ -91,36 +88,23 @@ namespace DiceTowerNew
             }
         }
 
-        protected override void CheckAndDisplacePlayerDice()
-        {
-            base.CheckAndDisplacePlayerDice();
-
-            // Check if dice are properly determined; if so, mark them as paired and register their pair in each die
-            if (SelectedPlayerDie is not null && SelectedEnemyDie is not null)
-            {
-                if (SelectedEnemyDie is null)
-                    return;
-
-                SelectedEnemyDie.SetActiveDie(false);
-
-                // Move PlayerDie to EnemyDie
-                SelectedPlayerDie?.MoveTo(SelectedEnemyDie.DicePosition);
-            }
-        }
-
         protected override void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg) 
         {
+            base.S2C_ReqDoubleBet(msg);
+
             if (msg.Success == ErrorCode.Success) 
             {
                 if (msg.Bet.IsBetDoubled) 
                 {
                     for (int i = 0; i < _enemiesInRoom.Count; i++) 
                     {
-                        _enemiesInRoom[i].OnBetIncreased();
+                        var enemy = _enemiesInRoom[i];
+                        var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == enemy.EnemyData.EnemyIndex);
+
+                        enemy.UpdateData(newEnemyData);
+                        enemy.OnBetIncreased();
                     }
                 }
-
-                base.S2C_ReqDoubleBet(msg);
             }
         }
 
@@ -143,13 +127,18 @@ namespace DiceTowerNew
                 for (int i = 0; i < res.Results.Length; i++) 
                 {
                     var comparisonResult = res.Results[i];
-                    var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];
 
-                    // If the Hero won the match, kill the enemy and show its damage feedback
+                    // Get a reference of the current enemy
+                    var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];
+                    
+                    // Update the local enemy data according the received data
+                    var newEnemyData = (NonHumanEnemyData)res.EnemiesDice?.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == comparisonResult.PairCompare.EnemyIndex);
+                    enemy.UpdateData(newEnemyData);
+
+                    // If the Hero won the comparisson, make damage to the enemy and show its on feedback text
                     if (comparisonResult.IsWin)
                     {
-                        enemy.DefeatDie();
-                        RoomUI.SetEnemyDamageFeedback(enemy, $"-{comparisonResult.Difference}");
+                        RoomUI.SetEnemyDamageFeedback(enemy, $"-{comparisonResult.Difference + 1}");
                     }
                     else // If not, show the hero damage feedback
                     {

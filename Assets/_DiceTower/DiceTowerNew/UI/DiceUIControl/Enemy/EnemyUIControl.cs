@@ -1,9 +1,12 @@
-﻿using Doozy.Runtime.Reactor.Animators;
+﻿using DiceTower;
+using DiceTower.Minigames.TilesAndTraps;
+using Doozy.Runtime.Reactor.Animators;
 using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using static UnityEngine.EventSystems.EventTrigger;
@@ -19,33 +22,61 @@ namespace DiceTowerNew
         [SerializeField] protected TMP_Text _damageText;
 
         protected PoolManager _pool;
-        private List<DieUI> _dieInstances;
+        private List<EnemyDieUI> _dieInstances;
         private Coroutine _waitForFeedbackEnds;
 
         public bool IsPaired { get; set; }
         protected IEnemyBase Enemy { get; private set; }
 
+        public DieUI GetDieUI(int index) => _dieInstances?.ElementAtOrDefault(index);
 
         public virtual void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie) 
         {
             Enemy = enemy;
             _pool = pool;
             _dieInstances = new();
+            _damageText.gameObject.SetActive(false);
+            _elementParent.gameObject.SetActive(true);
             _elementParent.DestroyChildren();
         }
 
-        protected EnemyDieUI SpawnDie(Action<EnemyDieUI, int, DiePairInfo> OnSelectDie, int enemyIndex, DiePairInfo enemyDieIndex)
+        protected EnemyDieUI SpawnDieAndThreshold(Action<EnemyDieUI, int, DiePairInfo> OnSelectDie, int enemyIndex, DiePairInfo enemyDieIndex)
         {
             var die = _pool.Spawn<EnemyDieUI>(PoolType.EnemyDicePool, Consts.IDs.EnemyDieAssetBundleID, _elementParent.transform.position, _elementParent);
+
+            die.SetDieIndex(enemyDieIndex.Index);
             die.SetValue(enemyDieIndex.Value?.ToString() ?? "?");
+            die.SetStartingPosition();
             die.SetOnDieClickEvent(() => 
             {
                 OnSelectDie?.Invoke(die, enemyIndex, enemyDieIndex);
             });
 
             _dieInstances.Add(die);
-            
+
             return die;
+        }
+
+        public abstract void OnBetIncreased();
+
+        public void RevealEnemyDice(IDiceEnemyData diceEnemyData)
+        {
+            // Iterate for each selected equipment a define its UI pair
+            for (int dieIndex = 0; dieIndex < diceEnemyData.EquipmentsToUse.Count; dieIndex++)
+            {
+                var equipment = diceEnemyData.EquipmentsToUse[dieIndex];
+                var dieUI = _dieInstances?.FirstOrDefault(x => x.AttachedDieIndex == equipment.DiceAndThresholdIndex);
+
+                dieUI?.SetValue(equipment.CurrentValue.ToString());
+            }
+        }
+        
+        public void HideEnemyDice(IDiceEnemyData diceEnemyData)
+        {
+            for (int dieIndex = 0; dieIndex < diceEnemyData.EquipmentsToUse.Count; dieIndex++)
+            {
+                _dieInstances.ElementAtOrDefault(dieIndex).SetValue("?");
+            }
         }
 
         public void SetEventCamera(Camera camera)
@@ -53,12 +84,27 @@ namespace DiceTowerNew
             _dieInstances.ForEach(x => x.SetEventCamera(camera));
         }
 
-        public void SetActiveDice(int index, bool isActive)
+        public void SetActiveDiceAndThreshold(bool isActive)
         {
-            _dieInstances[index]?.SetActiveDie(isActive);
+            _dieInstances.ForEach(x => x?.SetActiveDie(isActive));
+        }
+        
+        public void SetActiveDiceAndThreshold(int index, bool isActive)
+        {
+            _dieInstances.ElementAtOrDefault(index)?.SetActiveDie(isActive);
         }
 
-        public void EnabledDice(int index, bool enable)
+        /// <summary>Set enable or not all Dice or Threshold instances</summary>
+        /// <param name="enable">Determine if the Dice or Threshold is enabled or not</param>
+        public void EnabledDiceAndThreshold(bool enable)
+        {
+            _dieInstances?.ForEach(x => x?.EnabledButton(enable));
+        }
+
+        /// <summary>Set enable or not a specific Dice or Threshold instance</summary>
+        /// <param name="index">The Dice or Threshold instance index</param>
+        /// <param name="enable">Determine if the Dice or Threshold is enabled or not</param>
+        public void EnabledDiceAndThreshold(int index, bool enable)
         {
             _dieInstances[index]?.EnabledButton(enable);
         }
