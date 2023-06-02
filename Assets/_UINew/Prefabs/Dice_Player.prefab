@@ -36,10 +36,10 @@ RectTransform:
   m_Father: {fileID: 3370876008708704045}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: -0.00000015195621, y: 0.0000004243677}
-  m_AnchorMax: {x: 0.99999994, y: 1.0000007}
-  m_AnchoredPosition: {x: -0.0000076293945, y: 0.00005340576}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchorMin: {x: 0.00088063005, y: 0.00000065656667}
+  m_AnchorMax: {x: 0.9991191, y: 1.000001}
+  m_AnchoredPosition: {x: -0.000015258789, y: 0}
+  m_SizeDelta: {x: 0, y: 0.0000038146973}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6124430116575380559
 CanvasRenderer:
@@ -140,10 +140,10 @@ RectTransform:
   m_Father: {fileID: 3510186751601608724}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.000000112637586, y: 0.0000004243677}
+  m_AnchorMin: {x: 0.000000073163626, y: -0.00000023905773}
   m_AnchorMax: {x: 0.9999997, y: 1.0000007}
-  m_AnchoredPosition: {x: 0.000030517578, y: -0.00018310547}
-  m_SizeDelta: {x: 0, y: -0.000061035156}
+  m_AnchoredPosition: {x: 0.000091552734, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2816652800003547745
 CanvasRenderer:
@@ -491,7 +491,7 @@ MonoBehaviour:
         FadeOutShake: 0
       FromValue: {x: 0, y: 0, z: 0}
       ToValue: {x: 0, y: 0, z: 0}
-      CurrentValue: {x: 0, y: -0.000030518, z: 0}
+      CurrentValue: {x: 0, y: 0, z: 0}
       Enabled: 1
       AnimationType: 5
       StartPosition: {x: 0, y: 0, z: 0}
@@ -690,7 +690,7 @@ MonoBehaviour:
       Enabled: 1
       StartAlpha: 1
       FromReferenceValue: 1
-      ToReferenceValue: 0
+      ToReferenceValue: 2
       FromCustomValue: 1
       ToCustomValue: 1
       FromOffset: 0
@@ -1301,7 +1301,7 @@ MonoBehaviour:
         FadeOutShake: 0
       FromValue: {x: 0, y: 0, z: 0}
       ToValue: {x: 0, y: 2, z: 0}
-      CurrentValue: {x: 0, y: -0.000030518, z: 0}
+      CurrentValue: {x: 0, y: 0, z: 0}
       Enabled: 0
       AnimationType: 4
       StartPosition: {x: 0, y: 0, z: 0}
@@ -1764,10 +1764,10 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: 0.4
+      FromValue: 1
       ToValue: 1
       CurrentValue: 1
-      Enabled: 1
+      Enabled: 0
       StartAlpha: 1
       FromReferenceValue: 1
       ToReferenceValue: 0
@@ -2292,8 +2292,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.3397107, y: 0.11081745}
   m_AnchorMax: {x: 0.6602891, y: 0.4313957}
-  m_AnchoredPosition: {x: -0.000019073486, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0.0000019073486, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4889916449035123414
 CanvasRenderer:
@@ -2366,10 +2366,10 @@ RectTransform:
   m_Father: {fileID: 3370876008708704045}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 2.2046967, y: 36.986}
-  m_SizeDelta: {x: -39.684, y: -124.7}
+  m_AnchorMin: {x: 0.095686376, y: 0.43189564}
+  m_AnchorMax: {x: 0.9234511, y: 0.88972175}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4570393696349693217
 CanvasRenderer:
@@ -2426,11 +2426,11 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 111.75
+  m_fontSize: 81
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
-  m_fontSizeMin: 18
+  m_fontSizeMin: 2
   m_fontSizeMax: 200
   m_fontStyle: 0
   m_HorizontalAlignment: 2
@@ -2462,7 +2462,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: -20, z: 0, w: -20}
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0

@@ -1,5 +1,6 @@
 ﻿using DiceTower;
 using System;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -30,12 +31,14 @@ namespace DiceTowerNew
         }
         protected abstract void Init(EnemyBaseData data);
 
+        public void UpdateData(EnemyBaseData data)
+        {
+            EnemyData = (Data)data;
+        }
+
         public virtual void OnGameStarted() { }
 
-        public void OnBetIncreased()
-        {
-            EnemyUIControl.OnBetIncreased();
-        }
+        public abstract void OnBetIncreased();
 
         public void InteractionEnabled(bool enabled)
         {
@@ -60,17 +63,5 @@ namespace DiceTowerNew
         {
             EnemyUIControl.ShowDamageFeedback(damageText);
         }
-
-        /// <summary>Event that will be called when the enemy die or threshold is defeated</summary>
-        /// <param name="onDefeatDie">Action that return the enemy live status</param>
-        public void DefeatDie() 
-        {
-            EnemyData.DestroyDie();
-            if (EnemyData.DiceAvailableCount <= 0)
-            { 
-                EnemyData.KillEnemy();
-            }
-        }
-
     }
 }

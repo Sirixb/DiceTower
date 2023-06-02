@@ -1,12 +1,8 @@
-﻿using Doozy.Runtime.UIManager.Components;
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Security.Cryptography;
 using UnityEngine;
-using static PixelCrushers.DialogueSystem.DialogueSystemSaver;
-using static UnityEngine.EventSystems.EventTrigger;
 
 namespace DiceTowerNew
 {
@@ -26,7 +22,6 @@ namespace DiceTowerNew
         protected PlayerDieUI SelectedPlayerDie { get; private set; }
         protected EnemyDieUI SelectedEnemyDie { get; private set; }
         protected bool IsAbleToNextPairing { get; private set; }
-        protected abstract bool IsPlayerWinner { get; }
 
         // If another room needs any of these please abstract.
         public CombatControllerBase(ClientMsgSender clientSender, Camera camera)
@@ -50,7 +45,7 @@ namespace DiceTowerNew
             UpdateStats(runData.Life, "Coin purse", runData.RoomStartingCoins, runData.RoomStartingLife);
 
             // Dice UI
-            RoomUI.DiceUI.Init(roomData.TotalDiceCount, PoolManager, CanvasRoom, OnPlayerDieClicked);
+            RoomUI.DiceUI.Init(roomData.StartingDiceCount, PoolManager, CanvasRoom, OnPlayerDieClicked);
             RoomUI.DiceUI.OnRollDice = OnRollDice;
             RoomUI.DiceUI.InteractableRollDiceButton(false);
         }
@@ -100,9 +95,8 @@ namespace DiceTowerNew
             _currentComparison.PlayerDieIndex = dieInfo.Index;
             _currentComparison.PlayerDieValue = dieInfo.Value ?? 0;
 
-            CheckPairsComparison();
-
             // Add to the pair list and if the pair is completed lock the buttons
+            CheckPairsComparison();
         }
 
         protected virtual void OnEnemyDieCliked(EnemyDieUI enemyDie, int enemyIndex, DiePairInfo dieInfo)
@@ -130,6 +124,10 @@ namespace DiceTowerNew
                 SelectedEnemyDie.SetPairedStatus(true);
                 SelectedPlayerDie.SetPairedStatus(true);
                 SelectedEnemyDie.SetActiveDie(false);
+
+                // Move PlayerDie to EnemyDie
+                SelectedPlayerDie?.MoveTo(SelectedEnemyDie);
+                _currentComparison = new PairCompare();
             }
         }
 
@@ -160,10 +158,7 @@ namespace DiceTowerNew
         protected abstract void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res);
 
         
-
-        /// <summary>
-        /// Avoid that next animation starts before the previous one ends
-        /// </summary>
+        /// <summary>Avoid that next animation starts before the previous one ends</summary>
         /// <param name="isAbleToNextPairing"></param>
         protected void SetEnemyAbleToInteract(bool isAbleToNextPairing) 
         {
@@ -176,6 +171,7 @@ namespace DiceTowerNew
             Debug.Log((comparisonResult.IsWin ? "Win: " : "Lose: ") + diff);
 
             var playerDie = _diceUIPairing?.FirstOrDefault(x => x.Key.PlayerDieIndex == comparisonResult.PairCompare.PlayerDieIndex).Value.playerDie;
+            playerDie.transform.position = playerDie.DieStartPosition;
             playerDie?.SetActiveDie(false);
 
             SetEnemyAbleToInteract(false);
@@ -207,8 +203,9 @@ namespace DiceTowerNew
             enemy.StateMachineController.SetAndPlayAnimation(
                 comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack,
                 comparisonResult.IsWin
-                    ? enemy.EnemyData.IsAlive ? new[] { StateMachineAnimationType.Idle } : new[] { StateMachineAnimationType.Death }
-                    : new[] { StateMachineAnimationType.Idle },
+                    ? !comparisonResult.IsSomeoneDead && enemy.EnemyData.IsAlive 
+                        ? new[] { StateMachineAnimationType.Idle } : new[] { StateMachineAnimationType.Death }
+                        : new[] { StateMachineAnimationType.Idle },
                 () => SetEnemyAbleToInteract(true));
         }
 
@@ -238,49 +235,55 @@ namespace DiceTowerNew
             (enemy.EnemyData.IsAlive ? (Action<bool>)enemy.InteractionEnabled : enemy.gameObject.SetActive)?.Invoke(enemy.EnemyData.IsAlive);
             enemy.EnemyUIControl.IsPaired = false;
 
-            // Iterate for the number of dices available and set them as active
-            for (int i = 0; i < enemy.EnemyData.DiceAvailableCount; i++)
+            if (enemy.EnemyData.IsAlive)
             {
-                enemy.EnemyUIControl.SetActiveDiceAndThreshold(i, i < enemy.EnemyData.DiceAvailableCount);
+                if (enemy.EnemyData is NonHumanEnemyData and { AreDiceAbleToBeDestroy: true })
+                {
+                    var nonHumanEnemyData = (NonHumanEnemyData)enemy.EnemyData;
+                    for (int i = 0; i < nonHumanEnemyData.GetDiceAndThresholdBaseCount(); i++)
+                    {
+                        enemy.EnemyUIControl.SetActiveDiceAndThreshold(i, i < nonHumanEnemyData.DiceAndThresholdAvailableCount - 1);
+                    }
+                }
+                else
+                { 
+                    // Iterate for the number of dices and set them as active
+                    enemy.EnemyUIControl.SetActiveDiceAndThreshold(true);
+                }
             }
         }
 
-        protected void CheckRoomActivityStatus(PlayerRunData runData)
+        protected virtual void CheckRoomActivityStatus(PlayerRunData runData)
         {
-            if (runData.Life > 0)
-            {
-                if (IsPlayerWinner)
-                {
-                    RoomUI.DiceUI.Restart(false);
+            SetEnemiesInteraction(false);
 
-                    _netSender.ReqCombatRoomActivityResult(msg =>
+            _netSender.ReqCombatRoomActivityResult(msg =>
+            {
+                if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
+                {
+
+                    if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
                     {
+                        Debug.Log("Room is clear, player wins!");
                         OnRoomActivityFinished.Invoke(msg.ResultInfo);
-                    });
-
-                    Debug.Log("Room is clear, player wins!");
+                    }
+                    else
+                    {
+                        Debug.Log("Player died, run lost");
+                        _heroController.StateMachineController.SetAndPlayAnimation(
+                            StateMachineAnimationType.Death,
+                            onCompleteAnimations: () => {
+                                _netSender.ReqCombatRoomActivityResult(msg =>
+                                {
+                                    OnRoomActivityFinished.Invoke(msg.ResultInfo);
+                                });
+                            });
+                    }
                 }
-                else
-                {
-                    SetEnemiesInteraction(false);
-                    RoomUI.DiceUI.Restart();
-                }
-            }
-            else
-            {
-                Debug.Log("Player died, run lost");
-                SetEnemiesInteraction(false);
-                RoomUI.DiceUI.Restart(false);
 
-                _heroController.StateMachineController.SetAndPlayAnimation(
-                    StateMachineAnimationType.Death,
-                    onCompleteAnimations: () => {
-                        _netSender.ReqCombatRoomActivityResult(msg =>
-                        {
-                            OnRoomActivityFinished.Invoke(msg.ResultInfo);
-                        });
-                    });
-            }
+                RoomUI.DiceUI.Restart(msg.ResultInfo.ActivityResultType is ActivityResultType.None or ActivityResultType.InProccess);
+
+            });
         }
 
         protected abstract void SetEnemiesInteraction(bool enabled);

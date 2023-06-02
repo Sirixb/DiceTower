@@ -1,10 +1,12 @@
 ﻿using DiceTower;
+using DiceTower.Minigames.TilesAndTraps;
 using Doozy.Runtime.Reactor.Animators;
 using Spine.Unity;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using static UnityEngine.EventSystems.EventTrigger;
@@ -26,7 +28,6 @@ namespace DiceTowerNew
         public bool IsPaired { get; set; }
         protected IEnemyBase Enemy { get; private set; }
 
-        public int GetInstancesCount() => _dieInstances?.Count ?? 0;
         public DieUI GetDieUI(int index) => _dieInstances?.ElementAtOrDefault(index);
 
         public virtual void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie) 
@@ -42,15 +43,17 @@ namespace DiceTowerNew
         protected EnemyDieUI SpawnDieAndThreshold(Action<EnemyDieUI, int, DiePairInfo> OnSelectDie, int enemyIndex, DiePairInfo enemyDieIndex)
         {
             var die = _pool.Spawn<EnemyDieUI>(PoolType.EnemyDicePool, Consts.IDs.EnemyDieAssetBundleID, _elementParent.transform.position, _elementParent);
+
             die.SetDieIndex(enemyDieIndex.Index);
             die.SetValue(enemyDieIndex.Value?.ToString() ?? "?");
+            die.SetStartingPosition();
             die.SetOnDieClickEvent(() => 
             {
                 OnSelectDie?.Invoke(die, enemyIndex, enemyDieIndex);
             });
 
             _dieInstances.Add(die);
-            
+
             return die;
         }
 
@@ -67,15 +70,28 @@ namespace DiceTowerNew
                 dieUI?.SetValue(equipment.CurrentValue.ToString());
             }
         }
+        
+        public void HideEnemyDice(IDiceEnemyData diceEnemyData)
+        {
+            for (int dieIndex = 0; dieIndex < diceEnemyData.EquipmentsToUse.Count; dieIndex++)
+            {
+                _dieInstances.ElementAtOrDefault(dieIndex).SetValue("?");
+            }
+        }
 
         public void SetEventCamera(Camera camera)
         {
             _dieInstances.ForEach(x => x.SetEventCamera(camera));
         }
 
+        public void SetActiveDiceAndThreshold(bool isActive)
+        {
+            _dieInstances.ForEach(x => x?.SetActiveDie(isActive));
+        }
+        
         public void SetActiveDiceAndThreshold(int index, bool isActive)
         {
-            _dieInstances[index]?.SetActiveDie(isActive);
+            _dieInstances.ElementAtOrDefault(index)?.SetActiveDie(isActive);
         }
 
         /// <summary>Set enable or not all Dice or Threshold instances</summary>

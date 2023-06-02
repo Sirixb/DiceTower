@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using System.Threading.Tasks;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -8,6 +9,12 @@ namespace DiceTowerNew
         [field: SerializeField] public HeroType Type { get; protected set; }
         [field: SerializeField] public override HumanEnemyUIControl EnemyUIControl { get; set; }
 
-        protected override void Init(EnemyBaseData data) {}
+        protected override void Init(EnemyBaseData data)
+        {
+        }
+
+        public override void OnBetIncreased()
+        {
+        }
     }
 }

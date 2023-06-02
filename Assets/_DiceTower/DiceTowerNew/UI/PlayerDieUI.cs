@@ -16,19 +16,13 @@ namespace DiceTowerNew {
         [SerializeField] private float _diceDragTime = 0.15f;
         [SerializeField] private float _diceDragReturnTime = 0.5f;
 
-        private RectTransform _rectTransform;
         private Canvas _mainCanvas;
         private TweenerCore<Vector3, Vector3, VectorOptions> _moveTweener;
-        private Vector3 _startPosition;
         private bool _isEndingDrag;
         private float _downClickTime;
 
         private const float clickDeltaTime = 0.2f;
 
-        private void Start() 
-        {
-            _rectTransform = GetComponent<RectTransform>();
-        }
 
         public void Configure(Canvas canvas) 
         {
@@ -36,23 +30,17 @@ namespace DiceTowerNew {
             transform.localScale = Vector3.one;
         }
 
-        /// <summary>Register the starting position of the die to return to this one when it's necessary</summary>
-        public void SetStartingPosition() 
-        { 
-            _startPosition = _rectTransform.position;
-        }
 
         /// <summary>Function that displace the die to the defined <paramref name="destinyPosition"/></summary>
         /// <param name="destinyPosition">The die destiny defined in Vector3</param>
         /// <param name="onCompleteMovement">[Optional] Event invoked when the die reaches the destiny</param>
         public void MoveTo(DieUI dieUI, Action onCompleteMovement = null) 
         {
+            var enemyWorldSizeDelta = dieUI.transform.TransformVector(dieUI.DieSizeDelta);
+            var enemyLocalSizeDelta = RectTransform.InverseTransformVector(enemyWorldSizeDelta);
 
-            var enemyWorldSizeDelta = dieUI.transform.TransformVector((dieUI.transform as RectTransform).sizeDelta);
-            var enemyLocalSizeDelta = _rectTransform.InverseTransformVector(enemyWorldSizeDelta);
-
-            _rectTransform?.DOSizeDelta(enemyLocalSizeDelta, _diceDragReturnTime);
-            _moveTweener = _rectTransform?.DOMove(dieUI.DicePosition, _diceDragReturnTime);
+            RectTransform?.DOSizeDelta(enemyLocalSizeDelta, _diceDragReturnTime);
+            _moveTweener = RectTransform?.DOMove(dieUI.DicePosition, _diceDragReturnTime);
 
             _moveTweener.onComplete += () => 
             { 
@@ -66,8 +54,8 @@ namespace DiceTowerNew {
         /// <param name="onCompleteMovement">[Optional] Event invoked when the die reaches the destiny</param>
         public void MoveTo(Vector3 position, Action onCompleteMovement = null) 
         {
-            _rectTransform?.DOScale(1, _diceDragReturnTime);
-            _moveTweener = _rectTransform?.DOMove(position, _diceDragReturnTime);
+            RectTransform?.DOScale(1, _diceDragReturnTime);
+            _moveTweener = RectTransform?.DOMove(position, _diceDragReturnTime);
 
             _moveTweener.onComplete += () => 
             { 
@@ -116,7 +104,7 @@ namespace DiceTowerNew {
                 out Vector2 localPoint);
 
             // Transform the local position of point in canvas on world position and assign this to die
-            _moveTweener = _rectTransform.DOMove(_mainCanvas.transform.TransformPoint(localPoint), _diceDragTime);
+            _moveTweener = RectTransform.DOMove(_mainCanvas.transform.TransformPoint(localPoint), _diceDragTime);
         }
 
         /// <summary>
@@ -138,7 +126,7 @@ namespace DiceTowerNew {
                    out Vector2 localPoint);
 
             // Transform the local position of point in canvas on world position and assign this to die
-            _rectTransform.position = _mainCanvas.transform.TransformPoint(localPoint);
+            RectTransform.position = _mainCanvas.transform.TransformPoint(localPoint);
 
             // Get every canvas hovered by mouse (not only the main canvas) to recognize the enemy dice
             var results = new List<RaycastResult>();
@@ -156,7 +144,7 @@ namespace DiceTowerNew {
             } 
             else 
             {
-                MoveTo(_startPosition);
+                MoveTo(DieStartPosition);
             }
         }
         #endregion OnDrag Events

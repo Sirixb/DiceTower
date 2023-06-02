@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using static UnityEngine.EventSystems.EventTrigger;
 
 namespace DiceTowerNew
 {
@@ -151,7 +152,7 @@ namespace DiceTowerNew
 
 			var runResult = new RunResult()
 			{
-				IsPlayerWin = runData.IsRunWin,
+				ActivityResultType = runData.IsRunWin ? ActivityResultType.PlayerVictory : ActivityResultType.PlayerLose,
 				TotalEnemiesBeaten = runData.TotalEnemiesBeaten,
 				Rewards = runData.RewardsObtained.ToArray(),
 				TotalCoins = currency[CurrencyType.CO],
@@ -270,7 +271,7 @@ namespace DiceTowerNew
                         };
 
 						var pvpRoom = (PVPRoomData)(room = new PVPRoomData());
-						pvpRoom.PVPPlayerData = _db.FindPVPEnemyData(pvpRoom.TotalDiceCount);
+						pvpRoom.PVPPlayerData = _db.FindPVPEnemyData(pvpRoom.StartingDiceCount);
 
                         break;
                 }
@@ -301,7 +302,9 @@ namespace DiceTowerNew
 
 			// Check if the runData or its Bet field have values before use them
 			if (runData is not null and { Bet: not null }) 
-			{ 
+			{
+                EnemyBaseData[] enemies = null;
+
 				// Register to the RunPlayerData if the bet was doubled or not
 				runData.Bet.IsBetDoubled = msg.IsBetDoubled;
 
@@ -312,10 +315,12 @@ namespace DiceTowerNew
 					switch (roomData)
 					{
 						case CombatRoomData combatRoomData :
-							Array.ForEach(combatRoomData.Enemies, x => x.OnDoubleBet());
+                            enemies = combatRoomData.Enemies;
+							Array.ForEach(enemies, x => x.OnDoubleBet());
 							break;
 						
 						case PVPRoomData pvpRoomData:
+                            enemies = new EnemyBaseData[] { pvpRoomData.PVPPlayerData };
                             pvpRoomData.PVPPlayerData.OnDoubleBet();
 							break;
 					}
@@ -334,7 +339,8 @@ namespace DiceTowerNew
                 return new S2C_ReqDoubleBet() 
 				{
                     Bet = runData.Bet,
-					Success = ErrorCode.Success
+					Enemies = enemies,
+                    Success = ErrorCode.Success
                 };
 			}
 
@@ -367,33 +373,94 @@ namespace DiceTowerNew
 			runData.RoundStartLife = runData.Life;
             response.EnemiesDice = SetEnemiesDice();
 
-            for (int i = 0; i < msg.Pairs.Length; i++)
+			// If the player is dead, stop the iterations and return the data collected
+			if (runData.Life > 0)
 			{
-				var pair = msg.Pairs[i];
-
-				var compare = GetCompareResult(currentRoom, pair);
-
-				if (compare != null)
+				for (int i = 0; i < msg.Pairs.Length; i++)
 				{
-					response.Results[i] = compare;
+					var pair = msg.Pairs[i];
+                    EnemyBaseData enemyData = null;
 
-					if (compare.IsWin)
+                    // If the pair is null, ommit it because the player or the enmy are already defeated
+                    if (pair is null)
 					{
-						// Remove enemy
+						continue;
+					}
+
+					// Get the enemy data depending on the room type
+					if (currentRoom is CombatRoomData)
+					{
+						enemyData = (currentRoom as CombatRoomData).Enemies.FirstOrDefault(x => x.EnemyIndex == pair.EnemyIndex);
+					}
+					else if (currentRoom is PVPRoomData)
+					{
+						enemyData = (currentRoom as PVPRoomData).PVPPlayerData;
+					}
+
+					// If the enemy is dead, ommit him
+					if (!enemyData.IsAlive)
+					{
+						continue;
+					}
+
+					// Compare the values only if the characters still alive
+					var compare = GetCompareResult(currentRoom, pair);
+
+					if (compare != null)
+					{
+						response.Results[i] = compare;
+
+						if (compare.IsWin)
+						{
+                            // Register the enemy comparative values and decrease the health
+                            compare.EnemyStartingLife = enemyData.Life;
+							compare.EnemyLifeOnCompare = (compare.Difference + 1);
+							enemyData.Life = Math.Clamp(enemyData.Life - compare.EnemyLifeOnCompare, 0, int.MaxValue);
+
+							// Check if the enemy is a nonhuman and if him has set the option to destroy the die
+							if (enemyData is NonHumanEnemyData)
+							{
+								var nonHumanData = (NonHumanEnemyData)enemyData;
+								if (nonHumanData.AreDiceAbleToBeDestroy)
+								{
+									nonHumanData.DestroyDie();
+								}
+							}
+
+							// Try to kill the enemy (he couldn't still alive if the enemy required a special condition to be defeated)
+							if (enemyData.Life <= 0)
+							{
+                                compare.IsSomeoneDead = true;
+                                enemyData.TryToKillEnemy();
+							}
+
+							// Override the enemy data in each comparison
+							_db.WriteCurrentRoomData(currentRoom);
+						}
+						else
+						{
+                            // Register the player comparative values and decrease the health
+                            compare.PlayerStartingLife = runData.Life;
+                            compare.PlayerLifeOnCompare = compare.Difference;
+							runData.Life = Math.Clamp(runData.Life - compare.PlayerLifeOnCompare, 0, 30);
+
+							// If the player is dead, set this into the response
+							if (runData.Life <= 0)
+							{
+                                compare.IsSomeoneDead = true;
+                            }
+						}
 					}
 					else
 					{
-						runData.Life = Math.Clamp(runData.Life - compare.Difference, 0, 30);
-						// decrease player health with diff
+						return new S2C_ReqPairsComparison(0) { Success = ErrorCode.Fail };
 					}
 				}
-				else
-				{
-					return new S2C_ReqPairsComparison(0) { Success = ErrorCode.Fail };
-				}
 			}
+			response.PlayerLife = runData.Life;
 
-			_db.WritePlayerRunData(runData);
+            _db.WriteCurrentRoomData(currentRoom);
+            _db.WritePlayerRunData(runData);
 
             response.Success = ErrorCode.Success;
 
@@ -431,15 +498,14 @@ namespace DiceTowerNew
             switch (pair.CompType)
 			{
 				case ComparisonType.Threshold:
-					return GetThresholdComp(pair);
+                    return GetThresholdComp(pair);
 
 				case ComparisonType.Evenness:
                     return GetEvennessComp(pair);
-				default:
-					break;
-			}
 
-			return null;
+                default:
+                    return null;
+			}
 		}
 
 		private PairCompareResultBase GetThresholdComp(PairCompare pair)
@@ -498,14 +564,17 @@ namespace DiceTowerNew
             {
                 case CombatRoomData combatRoom:
                     diceEnemies.AddRange(combatRoom.Enemies
-                        ?.Where(x => x is IDiceEnemyData)
+                        ?.Where(x => x is IDiceEnemyData && x.IsAlive)
                         ?.Select(x => x as IDiceEnemyData)
                         ?.ToArray());
 
                     break;
 
                 case PVPRoomData pvpRoom:
-                    diceEnemies.Add(pvpRoom.PVPPlayerData);
+					if (pvpRoom.PVPPlayerData.IsAlive)
+					{ 
+						diceEnemies.Add(pvpRoom.PVPPlayerData);
+					}
                     break;
             }
 
@@ -568,16 +637,55 @@ namespace DiceTowerNew
 
 			var playerRunData = _db.GetPlayerRunData();
 
+			var currentRoomData = _db.GetCurrentRoomData();
 			var currencyData = _db.GetCurrency();
 
 			var earnedCoins = 0;
 			var rewards = default(RewardInfo[]);
 
-			bool isPlayerAlive = playerRunData.Life > 0;
+			// Check if the player still alive and if the enemies are defeated
+			ActivityResultType isPlayerAlive = ActivityResultType.InProccess;
+			if (playerRunData.Life > 0)
+			{
+				if (currentRoomData is CombatRoomData)
+				{
+					var combatRoomData = (CombatRoomData)currentRoomData;
 
-			// If the player still alive, recover the bet coins and get the same quantity (if the bet was not doubled) or
-			// a random reward according (if the bet was doubled)
-			if (isPlayerAlive)
+					if (!combatRoomData.Enemies.Any(x => x.IsAlive))
+					{
+						isPlayerAlive = ActivityResultType.PlayerVictory;
+					}
+				}
+				else if (currentRoomData is PVPRoomData)
+				{
+					var pvpRoomData = (PVPRoomData)currentRoomData;
+
+					if (!pvpRoomData.PVPPlayerData.IsAlive)
+					{
+						isPlayerAlive = ActivityResultType.PlayerVictory;
+					}
+				}
+			}
+			else
+			{ 
+				isPlayerAlive = ActivityResultType.PlayerLose;
+            }
+
+			// If the result still in progress, return only the status and register it
+			if (isPlayerAlive is ActivityResultType.InProccess)
+			{
+				response.Success = ErrorCode.Success;
+                response.ResultInfo = new CombatRoomResult()
+                {
+                    ActivityResultType = isPlayerAlive
+                };
+                _db.WritePlayerRunData(playerRunData);
+				return response;
+            }
+
+            // If the player still alive, recover the bet coins and get the same quantity (if the bet was not doubled) or
+            // a random reward according (if the bet was doubled)
+            if (isPlayerAlive is ActivityResultType.PlayerVictory)
 			{
 				// If the bet is doubled, get a reward between equipment or the same bet quantity
 				if (playerRunData.Bet.IsBetDoubled) {
@@ -635,7 +743,7 @@ namespace DiceTowerNew
 
             response.ResultInfo = new CombatRoomResult()
             {
-                IsPlayerWin = isPlayerAlive,
+                ActivityResultType = isPlayerAlive,
                 TotalCoins = currencyData[CurrencyType.CO],
                 EnemiesBeaten = defeatedEnemies,
                 CoinsObtained = earnedCoins - playerRunData.Bet.GetBet, // Get the real coins obtened without consider the bet

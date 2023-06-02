@@ -43,6 +43,7 @@ namespace DiceTowerNew
     [Serializable]
     public abstract class CombatBaseData : IRoomBaseData
     {
+        public abstract int StartingDiceCount { get; }
         public abstract int TotalDiceCount { get; }
     }
 
@@ -50,7 +51,13 @@ namespace DiceTowerNew
     public class CombatRoomData : CombatBaseData
     {
         public NonHumanEnemyData[] Enemies { get; set; }
-        public override int TotalDiceCount => Enemies?.Sum(x => x.DiceAvailableCount) ?? 0;
+
+        private int? _startingDiceCount;
+        /// <summary>Contains a reference to the starting dice count, if null, the starting dice count will be the same as the total dice count.</summary>
+        public override int StartingDiceCount { get => _startingDiceCount ?? TotalDiceCount; }
+
+        /// <summary>Contains the total dice count of the room, this is the sum of all the enemies dice count</summary>
+        public override int TotalDiceCount => Enemies?.Sum(x => x.GetDiceAndThresholdBaseCount()) ?? 0;
     }
 
 
@@ -59,13 +66,15 @@ namespace DiceTowerNew
     {
         public HumanEnemyData PVPPlayerData { get; set; }
 
-        public override int TotalDiceCount => 3;
+        public override int StartingDiceCount => 3;
+        public override int TotalDiceCount => PVPPlayerData.GetDiceAndThresholdBaseCount();
     }
 
     [Serializable]
     public class ActivityResult // this contains valuable info about the outcome of the room (winning/losing, etc.. :)
     {
-        public bool IsPlayerWin { get; set; }
+        /// <summary>The type of the activity result, this is used to determine if the player won or lost the room</summary>
+        public ActivityResultType ActivityResultType { get; set; }
         public RewardInfo[] Rewards { get; set; }
     }
 
@@ -219,6 +228,14 @@ namespace DiceTowerNew
         public int Difference { get; set; }
         public PairCompare PairCompare { get; set; }
 
+        public bool IsSomeoneDead { get; set; }
+
+        public int PlayerStartingLife { get; set; }
+        public int PlayerLifeOnCompare { get; set; }
+
+        public int EnemyStartingLife { get; set; }
+        public int EnemyLifeOnCompare { get; set; }
+
         // Commented because Human enemies don't have weakness
         //public int WeaknessAdvantage { get; set; }
         [JsonIgnore] public abstract bool IsWin { get; }
@@ -279,7 +296,6 @@ namespace DiceTowerNew
         public List<EnemyEquipment> EquipmentsToUse { get; set; }
 
         public int EquipmentsToUseQuantity { get; }
-        public DiceDoubledBetInfo? DiceDoubledBetInfo { get; }
         public abstract void OnRevealDice();
     }
 
@@ -338,17 +354,18 @@ namespace DiceTowerNew
     public abstract class EnemyBaseData : ICloneable
     {
         public bool IsCompanion { get; set; }
+        public int Life { get; set; }
         public virtual int Power { get; set; } = 0;
-        public virtual int Life { get; set; } = 1;
         public virtual int ConcealmentLevel { get; set; } = 1;
 
+        public virtual int StartingLife { get; } = 1;
         public bool IsAlive { get; private set; }
-        public int? DiceAvailableCount { get; protected set; }
-
+        public virtual int OnBetValueToAdd => 1;
 
         public EnemyBaseData()
         {
             IsAlive = true;
+            Life = StartingLife;
         }
 
         public object Clone()
@@ -360,19 +377,13 @@ namespace DiceTowerNew
         public abstract void OnDoubleBet();
         
         /// <summary> Get the base value registered for the number of dice available for the enemy</summary>
-        protected virtual int GetDiceAndThresholdBaseCount()
+        public virtual int GetDiceAndThresholdBaseCount()
         { 
             return 1;
         }
         
-        /// <summary>Function that subtract 1 to the number of dice available for the enemy</summary>
-        public void DestroyDie()
-        {
-            DiceAvailableCount -= 1;
-        }
-        
         /// <summary>Function used to determine if the enemy is alive or not</summary>
-        public void KillEnemy()
+        public virtual void TryToKillEnemy()
         {
             IsAlive = false;
         }
@@ -388,21 +399,18 @@ namespace DiceTowerNew
         public EnemyEquipment[] BaseEquipments { get; private set; }
         public List<EnemyEquipment> EquipmentsToUse { get; set; }
 
-        public override int Life => 8;
+        public override int StartingLife { get; } = 8;
 
         public int EquipmentsToUseQuantity { get; private set; }
-        public DiceDoubledBetInfo? DiceDoubledBetInfo { get; private set; }
 
-        /// <summary>
-        /// Contructor that set the enemy equipments and define the <see cref="DiceAvailableCount"/> based on the number of equipments"/>
-        /// </summary>
+
+        /// <summary>Contructor that set the enemy equipments and define the <see cref="EquipmentsToUseQuantity"/> based on the number of equipments to use"/></summary>
         /// <param name="equipmentToUseQuantity"></param>
         /// <param name="baseEquipments"></param>
         public HumanEnemyData(int equipmentToUseQuantity, EnemyEquipment[] baseEquipments) 
         {
             EquipmentsToUseQuantity = equipmentToUseQuantity;
             BaseEquipments = baseEquipments;
-            DiceAvailableCount = EquipmentsToUseQuantity;
         }
 
         public int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
@@ -410,50 +418,38 @@ namespace DiceTowerNew
             return EquipmentsToUse?.ElementAtOrDefault(diceAndThresholdIndex)?.CurrentValue;
         }
 
-        protected override int GetDiceAndThresholdBaseCount()
+        public override int GetDiceAndThresholdBaseCount()
         {
-            return EquipmentsToUse.Count;
+            return EquipmentsToUseQuantity;
         }
 
         public override void OnDoubleBet()
         {
-            DiceDoubledBetInfo = new DiceDoubledBetInfo()
-            {
-                LifeToAdd = 6,
-                ValueToAdd = 1,
-                ConcealmentToAdd = 1,
-                DiceToAdd = 1
-            };
+            Life += 6;
+            ConcealmentLevel += 1;
+            EquipmentsToUseQuantity += 1;
         }
 
         public void OnRevealDice()
         {
-            if (DiceDoubledBetInfo.HasValue) { 
-                var diceDoubleBetInfo = DiceDoubledBetInfo.Value;
+            // Add another die to the enemy
+            if (BaseEquipments is not null and { Length: > 0})
+            {
+                // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
+                EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
+                    ?.Take(EquipmentsToUseQuantity)
+                    ?.Select(x => (EnemyEquipment)x.Clone())
+                    ?.ToList();
 
-                // Add another die to the enemy
-                if (BaseEquipments is not null and { Length: > 0})
+                // Set Die current value according the equipments that the enemy has
+                var random = new Random();
+                foreach (var item in EquipmentsToUse)
                 {
-                    // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
-                    EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
-                        ?.Take(EquipmentsToUseQuantity + diceDoubleBetInfo.DiceToAdd)
-                        ?.Select(x => (EnemyEquipment)x.Clone())
-                        ?.ToList();
+                    var enemyEquipment = (item as IDiceAndThresholdEnemy);
+                    var randomDie = item.Dices[random.Next(0, item.Dices.Length)];
 
-
-                    // Set Die current value according the equipments that the enemy has
-                    var random = new Random();
-                    foreach (var item in EquipmentsToUse)
-                    {
-                        var enemyEquipment = (item as IDiceAndThresholdEnemy);
-                        var randomDie = item.Dices[random.Next(0, item.Dices.Length)];
-
-                        enemyEquipment.SetValue(randomDie.DieValue);
-                    }
+                    enemyEquipment.SetValue(randomDie.DieValue + OnBetValueToAdd);
                 }
-
-                Life += diceDoubleBetInfo.LifeToAdd;
-                ConcealmentLevel += diceDoubleBetInfo.ConcealmentToAdd;
             }
         }
     }
@@ -464,10 +460,19 @@ namespace DiceTowerNew
     {
         public abstract EnemyRaceType Race { get; }
         public int EnemyIndex { get; } = -1;
+        public int? DiceAndThresholdAvailableCount { get; protected set; }
+
+        public abstract bool AreDiceAbleToBeDestroy { get; }
 
         public NonHumanEnemyData(int enemyIndex) : base()
         {
             EnemyIndex = enemyIndex;
+        }
+
+        /// <summary>Function that subtract 1 to the number of dice available for the enemy</summary>
+        public void DestroyDie()
+        {
+            DiceAndThresholdAvailableCount -= 1;
         }
     }
 
@@ -480,6 +485,8 @@ namespace DiceTowerNew
 
         public EnemyThreshold[] Thresholds { get; }
 
+        public override bool AreDiceAbleToBeDestroy => true;
+
         public GoblinEnemyData(int enemyIndex) : base(enemyIndex)
         {
             Thresholds = new EnemyThreshold[] 
@@ -487,7 +494,7 @@ namespace DiceTowerNew
                 new EnemyThreshold(0, new Threshold(1, 3)) 
             };
 
-            DiceAvailableCount = GetDiceAndThresholdBaseCount();
+            DiceAndThresholdAvailableCount = GetDiceAndThresholdBaseCount();
         }
 
         public int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
@@ -631,6 +638,14 @@ namespace DiceTowerNew
     {
         Default,
 
+    }
+    
+    public enum ActivityResultType
+    {
+        None = 0,
+        InProccess = 1,
+        PlayerVictory = 2,
+        PlayerLose = 3,
     }
 
     [Serializable]
@@ -787,16 +802,6 @@ namespace DiceTowerNew
     {
         public int FloorIndex { get; set; }
         public int RoomIndex { get; set; }
-    }
-
-    [Serializable]
-    public struct DiceDoubledBetInfo
-    { 
-        public int LifeToAdd { get; set; }
-        public int ValueToAdd { get; set; }
-        public int DiceToAdd { get; set; }
-        public int ConcealmentToAdd { get; set; }
-
     }
 
     [Serializable]

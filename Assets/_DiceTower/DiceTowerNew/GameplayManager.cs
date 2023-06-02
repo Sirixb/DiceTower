@@ -84,7 +84,7 @@ namespace DiceTowerNew
 		// Test method, remove
 		private void CheckRewards(ActivityResult result)
 		{
-			if (result.IsPlayerWin)
+			if (result.ActivityResultType is ActivityResultType.PlayerVictory)
 			{
 				if (result.Rewards != null)
 				{
@@ -121,7 +121,7 @@ namespace DiceTowerNew
 
 				OnWinResult(result);
 			}
-			else
+			else if (result.ActivityResultType is ActivityResultType.PlayerLose)
 			{
 				NetSender.ReqEndRun((msg) =>
 				{

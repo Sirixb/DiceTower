@@ -42,9 +42,12 @@ namespace DiceTowerNew
             SpawnDices(maxDices);
         }
 
-        private void SpawnDices(int maxDices)
+        public void SpawnDices(int maxDices)
         {
-            var totalDiceToSpawn = maxDices- _dices.Count;
+            _dices = new List<PlayerDieUI>();
+            _parent?.DestroyChildren();
+
+            var totalDiceToSpawn = maxDices - _dices.Count;
 
             if (totalDiceToSpawn > 0)
             {
@@ -83,7 +86,7 @@ namespace DiceTowerNew
             for (int i = 0; i < _dices.Count; i++)
             {
                 _dices[i].SetPairedStatus(false);
-                _dices[i].gameObject.SetActive(false);
+                _dices[i].SetActiveDie(false);
             }
         }
 
@@ -105,7 +108,7 @@ namespace DiceTowerNew
                 var die = _dices[i];
 
                 die.SetValue(dice[i].Item1.DieValue.ToString());
-                die.gameObject.SetActive(true);
+                die.SetActiveDie(true);
 
                 DieInteraction(i, true);
 
@@ -125,8 +128,14 @@ namespace DiceTowerNew
 
             // Wait another frame until the layout is rebuilded; once it's finished, set dice starting positions and disable the layout again
             await Task.Yield();
-            _dices.Where(x => x.gameObject.activeInHierarchy)?.ToList()?.ForEach(x => x.SetStartingPosition());
-            
+            _dices
+                ?.Where(x => x.gameObject.activeInHierarchy)
+                ?.ToList()
+                ?.ForEach(x => 
+                {
+                    x.SetStartingPosition();
+                });
+
             _layoutGroup.enabled = false;
         }
 
@@ -134,7 +143,12 @@ namespace DiceTowerNew
         {
             return _dices[index];
         }
-        
+
+        public void SetActiveDiceAndThreshold(bool isActive)
+        {
+            _dices.ForEach(x => x?.SetActiveDie(isActive));
+        }
+
         public void DieInteraction(int index, bool enabled)
         {
             _dices[index].EnabledButton(enabled);

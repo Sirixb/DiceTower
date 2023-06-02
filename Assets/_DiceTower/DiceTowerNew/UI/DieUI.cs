@@ -1,5 +1,7 @@
+using Doozy.Runtime.UIManager;
 using Doozy.Runtime.UIManager.Components;
 using System;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 
@@ -13,9 +15,13 @@ namespace DiceTowerNew
         [SerializeField] protected TMP_Text _dieValueText;
 
         public Action OnDieCliked;
+        protected RectTransform _rectTransform;
 
         public bool IsPaired { get; private set; }
+        public Vector3 DieStartPosition { get; private set; }
         public Vector3 DicePosition => _dieButton?.transform.position ?? transform.position;
+        public Vector3 DieSizeDelta => RectTransform.sizeDelta;
+        protected RectTransform RectTransform { get => _rectTransform ?? (_rectTransform = transform as RectTransform); }
 
         private void Start()
         {
@@ -26,16 +32,26 @@ namespace DiceTowerNew
         {
             IsPaired = isPaired;
         }
-        
+
+        /// <summary>Register the starting position of the die to return to this one when it's necessary</summary>
+        public void SetStartingPosition()
+        {
+            DieStartPosition = RectTransform.position;
+        }
+
         /// <summary>
         /// Activate or deactivate the die object
         /// </summary>
         /// <param name="isShowing"></param>
-        public void SetActiveDie(bool isShowing)
+        public async void SetActiveDie(bool isShowing)
         {
-            _canvasGroup.interactable = isShowing;
-            _canvasGroup.alpha = isShowing ? 1 : 0;
-            //_dieButton.gameObject.SetActive(isShowing);
+            if (isShowing && !_dieButton.gameObject.activeInHierarchy)
+            { 
+                _dieButton.gameObject.SetActive(true);
+                await Task.Yield();
+            }
+
+            _canvas.enabled = isShowing;
         }
         
         public void SetValue(string value)

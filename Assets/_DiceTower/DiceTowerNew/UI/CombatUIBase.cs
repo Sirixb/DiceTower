@@ -63,6 +63,8 @@ namespace DiceTowerNew
 
         public abstract void RevealEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas);
 
+        public abstract void HideEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas);
+
         /// <summary>Modify the outline status of the character received</summary>
         /// <param name="characterController">The character who outline will be modified</param>
         /// <param name="showOutline">Is is true active the outline</param>

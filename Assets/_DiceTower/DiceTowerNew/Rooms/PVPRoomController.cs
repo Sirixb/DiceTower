@@ -1,5 +1,4 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -10,7 +9,6 @@ namespace DiceTowerNew
     {
         protected GameAssetsManager _assetManager;
         protected HumanEnemy _enemy;
-        protected override bool IsPlayerWinner => _enemy?.EnemyData?.IsAlive ?? false;
 
         public PVPRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager) : base(clientSender, camera)
         {
@@ -48,7 +46,7 @@ namespace DiceTowerNew
             _enemy.InteractionEnabled(false);
         }
 
-        protected async override void CheckPairsComparison() 
+        protected override void CheckPairsComparison() 
         {
             if (_currentComparison.IsValid) 
             {
@@ -61,8 +59,6 @@ namespace DiceTowerNew
                 RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
                 CheckAndDisplacePlayerDice();
-
-                _currentComparison = new PairCompare();
             }
 
             if (_pairing.Count == RoomData.TotalDiceCount) 
@@ -86,32 +82,32 @@ namespace DiceTowerNew
             {
                 if (msg.Bet.IsBetDoubled) 
                 {
+                    var newEnemyData = msg.Enemies.FirstOrDefault();
+
+                    _enemy.UpdateData(newEnemyData);
+
+                    RoomUI.DiceUI.SpawnDices(newEnemyData.GetDiceAndThresholdBaseCount());
+                    _enemy.EnemyUIControl.Configure(_enemy, PoolManager, OnEnemyDieCliked);
+                    _enemy.InteractionEnabled(false);
+
                     _enemy.OnBetIncreased();
                 }
 
-                RoomUI.SetLifeValue(_enemy.EnemyData.Life, _enemy.EnemyData.Life);
+                RoomUI.SetNemesisLifeValue(_enemy.EnemyData.Life, _enemy.EnemyData.StartingLife);
                 base.S2C_ReqDoubleBet(msg);
             }
         }
 
-        protected override void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
-        {
-            if (msg.Success == ErrorCode.Success)
-            {
-                // TODO: set enemies dice
-            }
-
-            base.S2C_ReqDiceRollReceive(msg);
-        }
-
         protected override void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res) 
         {
+            // Update the local enemy data according the received data
+            _enemy.UpdateData(res.EnemiesDice[0] as HumanEnemyData); 
             RoomUI.RevealEnemiesDice(new IEnemyBase[] { _enemy }, res.EnemiesDice);
             RoomUI.StartCoroutine(ShowResult());
 
             IEnumerator ShowResult() {
                 // Wait until the player could see the pairing dice
-                yield return new WaitForSeconds(3f);
+                yield return new WaitForSeconds(1f);
 
                 _playerHealth = 0;
 
@@ -124,28 +120,29 @@ namespace DiceTowerNew
                 for (int i = 0; i < res.Results.Length; i++) 
                 {
                     var comparisonResult = res.Results[i];
-                    var enemy = _enemy;
+                    var enemyHealth = comparisonResult.EnemyStartingLife;
 
                     var playerDie = RoomUI.DiceUI.GetDieUI(comparisonResult.PairCompare.PlayerDieIndex);
-                    var enemyDie = enemy.EnemyUIControl.GetDieUI(comparisonResult.PairCompare.EnemyDiceAndThresholdIndex);
-
-                    var isInPosition = false;
-                    playerDie.MoveTo(enemyDie, () => isInPosition = true);
-                    yield return new WaitUntil(() => isInPosition == true);
+                    var enemyDie = _enemy.EnemyUIControl.GetDieUI(comparisonResult.PairCompare.EnemyDiceAndThresholdIndex);
 
                     // If the Hero won the match, kill the enemy and show its damage feedback
                     if (comparisonResult.IsWin)
                     {
-                        // TODO: set die damage and defeat die if there aren't more dices
-                        enemy.EnemyData.Life -= comparisonResult.Difference;
-                        RoomUI.SetEnemyDamageFeedback(enemy, $"-{comparisonResult.Difference}");
+                        enemyHealth -= comparisonResult.EnemyLifeOnCompare;
+                        RoomUI.SetEnemyDamageFeedback(_enemy, enemyHealth, $"-{comparisonResult.EnemyLifeOnCompare}");
                     }
                     else // If not, show the hero damage feedback
                     {
-                        RoomUI.SetPlayerDamageFeedback(_heroController, $"-{comparisonResult.Difference}");
+                        RoomUI.SetPlayerDamageFeedback(_heroController, $"-{comparisonResult.PlayerLifeOnCompare}");
                     }
 
-                    yield return ShowEnemyPairing(enemy, comparisonResult);
+                    yield return ShowEnemyPairing(_enemy, comparisonResult);
+
+                    // If someone died in this turn, check who is an break the loop
+                    if (comparisonResult.IsSomeoneDead && (!_enemy.EnemyData.IsAlive || res.PlayerLife <= 0)) 
+                    {
+                        break;
+                    }
                 }
 
                 // Once the attacks end, restart some enemy values
@@ -158,6 +155,12 @@ namespace DiceTowerNew
                     CheckRoomActivityStatus(msg.RunData);
                 });
             }
+        }
+
+        protected override void CheckRoomActivityStatus(PlayerRunData runData)
+        {
+            base.CheckRoomActivityStatus(runData);
+            RoomUI.HideEnemiesDice(new IEnemyBase[] { _enemy }, new IDiceEnemyData[] { _enemy.EnemyData });
         }
 
         protected override void OnClosed() 

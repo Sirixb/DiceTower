@@ -43,12 +43,24 @@ namespace DiceTowerNew {
             }
         }
 
+        public override void HideEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas)
+        {
+            if (enemies is not null and { Length: > 0 } && diceEnemyDatas is not null and { Length: > 0 })
+            {
+                enemies[0].EnemyUIControl.HideEnemyDice(diceEnemyDatas[0]);
+            }
+            else
+            {
+                Debug.LogWarning($"<color=red>The enemy which we tried to reveal theirs dice is null or their data is empty</color>");
+            }
+        }
+
         public void ShowNemesisPopUp(HumanEnemyData nemesisData, Bet bet, GameAssetsManager gameAssetsManager, Action onFight, Action onSteal)
         {
             _nemesisPopUp.Show(nemesisData, bet, PoolManager, gameAssetsManager, onFight, onSteal);
         }
 
-        public void SetLifeValue(int value, int? initialLife = null)
+        public void SetNemesisLifeValue(int value, int? initialLife = null)
         {
             // If is the first time that the life is set, show the life bar
             if (initialLife.HasValue)
@@ -61,10 +73,12 @@ namespace DiceTowerNew {
         /// <summary>Modify the outline status of the enemy received</summary>
         /// <param name="enemyBase">The enemy who outline will be modified</param>
         /// <param name="damageFeedback">Is is true active the outline</param>
-        public override void SetEnemyDamageFeedback(IEnemyBase enemyBase, string damageFeedback)
+        public void SetEnemyDamageFeedback(IEnemyBase enemyBase, int life, string damageFeedback)
         {
             enemyBase.ShowDamageFeedback(damageFeedback);
-            SetLifeValue((enemyBase as HumanEnemy).EnemyData.Life);
+            SetNemesisLifeValue(life);
         }
+
+        
     }
 }

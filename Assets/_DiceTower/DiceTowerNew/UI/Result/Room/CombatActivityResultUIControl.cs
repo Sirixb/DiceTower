@@ -15,9 +15,9 @@ namespace DiceTowerNew
         {
             base.ShowResult(info, onContinue);
 
-            _resultUI.SetWin(info.IsPlayerWin);
+            _resultUI.SetWin(info.ActivityResultType is ActivityResultType.PlayerVictory);
             _resultUI.SetBetCoins(info.Bet.GetBet);
-            _resultUI.SetCoinResult(info.IsPlayerWin ? info.CoinsObtained : info.LostCoins);
+            _resultUI.SetCoinResult(info.ActivityResultType is ActivityResultType.PlayerVictory ? info.CoinsObtained : info.LostCoins);
             _resultUI.SetCoinPurseTotal(info.TotalCoins);
             _resultUI.SetHealthValue(info.TotalLife, info.RoomStartingLife);
 
