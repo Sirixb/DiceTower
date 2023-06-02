@@ -24,7 +24,7 @@ namespace DiceTowerNew
 
 		public override void OnInit()
 		{
-			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera);
+			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager);
 
 			_towerMapController.OnLoadRoom = OnLoadRoom;
 
@@ -51,8 +51,10 @@ namespace DiceTowerNew
 				NetSender.ReqPlayerRunData(msg =>
 				{
 					_towerMapController.HideMap();
-					if(_currentRoom is CombatRoomController)
-					_topUIManager.Hide();
+					if (_currentRoom is CombatRoomController or PVPRoomController)
+					{ 
+						_topUIManager.Hide();
+					}
 										
 					_currentRoom.OnInitialized(msg.RunData, response.Room, PoolManager, _canvasRoom, OnRoomActivityFinished);
 				});

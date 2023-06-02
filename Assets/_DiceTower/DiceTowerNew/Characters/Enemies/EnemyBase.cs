@@ -31,8 +31,21 @@ namespace DiceTowerNew
         protected abstract void Init(EnemyBaseData data);
 
         public virtual void OnGameStarted() { }
-        public abstract void OnBetIncreased();
-        public abstract void InteractionEnabled(bool enabled);
+
+        public void OnBetIncreased()
+        {
+            EnemyUIControl.OnBetIncreased();
+        }
+
+        public void InteractionEnabled(bool enabled)
+        {
+            EnemyUIControl.EnabledDiceAndThreshold(enabled);
+        }
+
+        public void InteractionEnabled(int dieAndThresholdIndex, bool enabled)
+        {
+            EnemyUIControl.EnabledDiceAndThreshold(dieAndThresholdIndex, enabled);
+        }
 
         /// <summary>Define if the enemy will active the custom material component that active the outline</summary>
         /// <param name="isSetOutline">Is is true active the outline</param>
@@ -58,5 +71,6 @@ namespace DiceTowerNew
                 EnemyData.KillEnemy();
             }
         }
+
     }
 }
