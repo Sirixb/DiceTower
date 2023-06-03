@@ -72,7 +72,12 @@ namespace DiceTowerNew
 
         public static string GetEquipmentIconName(this Equipment equipment)
         {
-            return $"{equipment.EquipmentType}_{equipment.EquipValue.Name}";
+            return GetEquipmentIconName(equipment.EquipmentType, equipment.EquipValue);
+        }
+
+        public static string GetEquipmentIconName(this EquipmentReward equipment)
+        {
+            return GetEquipmentIconName(equipment.Type, equipment.Value);
         }
     }
 }
