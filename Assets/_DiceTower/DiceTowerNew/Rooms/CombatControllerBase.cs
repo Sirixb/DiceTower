@@ -30,8 +30,7 @@ namespace DiceTowerNew
 			_diceUIPairing = new();
 			_netSender = clientSender;
 			_camera = camera;
-			_assetsManager = assetsManager;
-			
+			_assetsManager = assetsManager;	
 		}
 
 		protected override void OnInitialized(PlayerRunData runData, Data roomData)
@@ -207,7 +206,7 @@ namespace DiceTowerNew
 			enemy.StateMachineController.SetAndPlayAnimation(
 				comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack,
 				comparisonResult.IsWin
-					? !comparisonResult.IsSomeoneDead && enemy.EnemyData.IsAlive 
+					? !comparisonResult.PairCompare.IsSomeoneDead && enemy.EnemyData.IsAlive 
 						? new[] { StateMachineAnimationType.Idle } : new[] { StateMachineAnimationType.Death }
 						: new[] { StateMachineAnimationType.Idle },
 				() => SetEnemyAbleToInteract(true));
@@ -241,12 +240,13 @@ namespace DiceTowerNew
 
 			if (enemy.EnemyData.IsAlive)
 			{
+				// Check if the dice are able to be destroyed and set them as active or not
 				if (enemy.EnemyData is NonHumanEnemyData and { AreDiceAbleToBeDestroy: true })
 				{
 					var nonHumanEnemyData = (NonHumanEnemyData)enemy.EnemyData;
 					for (int i = 0; i < nonHumanEnemyData.GetDiceAndThresholdBaseCount(); i++)
 					{
-						enemy.EnemyUIControl.SetActiveDiceAndThreshold(i, i < nonHumanEnemyData.DiceAndThresholdAvailableCount - 1);
+						enemy.EnemyUIControl.SetActiveDiceAndThreshold(i, i < nonHumanEnemyData.DiceAndThresholdAvailableCount);
 					}
 				}
 				else

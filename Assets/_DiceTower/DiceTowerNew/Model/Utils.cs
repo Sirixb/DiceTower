@@ -64,5 +64,15 @@ namespace DiceTowerNew
 
             return value;
         }
+
+        public static string GetEquipmentIconName(EquipmentType equipmentType, AbstractEnum value)
+        {
+            return $"{equipmentType}_{value.Name}";
+        }
+
+        public static string GetEquipmentIconName(this Equipment equipment)
+        {
+            return $"{equipment.EquipmentType}_{equipment.EquipValue.Name}";
+        }
     }
 }

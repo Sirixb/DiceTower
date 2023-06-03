@@ -42,7 +42,7 @@ namespace DiceTowerNew {
 		// TODO: make this an array.
 		public PairCompareResultBase[] Results { get; protected set; }
         public int PlayerLife { get; set; }
-        public IDiceEnemyData[] EnemiesDice { get; set; }
+        public IDiceAndThresholdBaseEnemyData[] EnemiesDiceAntThreshold { get; set; }
 
         // A deserializer might need this
         protected S2C_ReqPairsComparison() { }

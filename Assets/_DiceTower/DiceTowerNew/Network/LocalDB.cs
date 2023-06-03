@@ -310,6 +310,7 @@ namespace DiceTowerNew
                 new EnemyEquipment(0)
                 {
                     EquipmentType = EquipmentType.Sword,
+                    EquipValue = SwordEquipment.Default,
                     Dices = new Die[] {
                         new Die() { DieValue = 1, IsCritic = false  },
                         new Die() { DieValue = 3, IsCritic = false  },
@@ -319,6 +320,7 @@ namespace DiceTowerNew
                 new EnemyEquipment(1)
                 {
                     EquipmentType = EquipmentType.Armor,
+                    EquipValue = ArmorEquipment.Default,
                     Dices = new Die[] {
                         new Die() { DieValue = 0, IsCritic = false  },
                         new Die() { DieValue = 2, IsCritic = false  },
@@ -328,6 +330,7 @@ namespace DiceTowerNew
                 new EnemyEquipment(2)
                 {
                     EquipmentType = EquipmentType.Gloves,
+                    EquipValue = GlovesEquipment.Default,
                     Dices = new Die[]{
                         new Die() { DieValue = 0, IsCritic = false  },
                         new Die() { DieValue = 4, IsCritic = false  },
@@ -337,6 +340,7 @@ namespace DiceTowerNew
                 new EnemyEquipment(3)
                 {
                     EquipmentType = EquipmentType.Helmet,
+                    EquipValue = HelmetEquipment.Default,
                     Dices = new Die[] {
                         new Die() { DieValue = 3, IsCritic = false  },
                         new Die() { DieValue = 3, IsCritic = false  },
@@ -346,6 +350,7 @@ namespace DiceTowerNew
                 new EnemyEquipment(4)
                 {
                     EquipmentType = EquipmentType.Boots,
+                    EquipValue = BootsEquipment.Default,
                     Dices = new Die[] {
                         new Die() { DieValue = 0, IsCritic = false  },
                         new Die() { DieValue = -2, IsCritic = false  },
@@ -355,6 +360,7 @@ namespace DiceTowerNew
                 new EnemyEquipment(5)
                 {
                     EquipmentType = EquipmentType.Belt,
+					EquipValue = BeltEquipment.Default,
                     Dices = new Die[]{
                         new Die() { DieValue = -3, IsCritic = false  },
                         new Die() { DieValue = -3, IsCritic = false  },

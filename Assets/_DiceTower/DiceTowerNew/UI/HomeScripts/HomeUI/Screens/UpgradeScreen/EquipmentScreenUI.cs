@@ -57,7 +57,9 @@ namespace DiceTowerNew
 
                     var index = i;
 
-                    var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, equipments[i].EquipmentType.ToString());
+                    var equipment = equipments[i];
+
+                    var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, Utils.GetEquipmentIconName(equipment.EquipmentType, equipment.EquipValue));
 
                     upgradeUiItem.SetInfo(icon, equipments[i].Level, true);
 
