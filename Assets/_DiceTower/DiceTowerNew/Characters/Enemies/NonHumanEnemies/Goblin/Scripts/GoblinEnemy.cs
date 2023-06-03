@@ -10,6 +10,7 @@ namespace DiceTowerNew
 
         public override void OnBetIncreased()
         {
+            EnemyUIControl.OnBetIncreased();
         }
     }
 }

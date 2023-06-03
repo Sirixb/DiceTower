@@ -17,25 +17,24 @@ namespace DiceTowerNew
         public S2C_ReqDiceRoll SendRollDices(C2S_ReqDiceRoll msg)
         {
             var diceResponse = new S2C_ReqDiceRoll();
-
             var random = new Random();
 
-            // Randomizes the quipment order
             var playerData = _db.GetPlayerData();
-
-            var runEquipment = playerData.Equipment.GetAllEquipment().OrderBy(x => random.Next()).ToList();
-
+            var combatRoomData = _db.GetCurrentRoomData() as CombatBaseData;
             var equipments = _db.GetEquipmentsData();
 
-            var diceData = new (Die, Effect)[msg.DiceCount];
+            // Randomizes the quipment order
+            var runEquipment = playerData.Equipment.GetAllEquipment().OrderBy(x => random.Next()).ToList();
 
-            for (int i = 0; i < msg.DiceCount; i++)
+            // Determine the number of dices to roll according the number of enemies and their dices.
+            var diceData = new (Die, Effect)[combatRoomData.CurrentDiceCount];
+
+            for (int i = 0; i < diceData.Length; i++)
             {
                 var item = runEquipment.ElementAt(i);
                 UnityEngine.Debug.Log(item);
 
                 var equipment = equipments[item.Key][item.Value];
-
                 var die = equipment.Dices[random.Next(0, 6)];
 
                 diceData[i] = (die, equipment.Effect);
@@ -409,7 +408,7 @@ namespace DiceTowerNew
             var currentRoom = _db.GetCurrentRoomData();
             var runData = _db.GetPlayerRunData();
 			runData.RoundStartLife = runData.Life;
-            response.EnemiesDice = SetEnemiesDice();
+            response.EnemiesDiceAntThreshold = SetEnemiesDiceAndThreshold();
 
 			// If the player is dead, stop the iterations and return the data collected
 			if (runData.Life > 0)
@@ -593,17 +592,17 @@ namespace DiceTowerNew
             };
 		}
 
-        private IDiceEnemyData[] SetEnemiesDice()
+        private IDiceAndThresholdBaseEnemyData[] SetEnemiesDiceAndThreshold()
         {
             var currentRoom = _db.GetCurrentRoomData();
-            var diceEnemies = new List<IDiceEnemyData>();
+            var diceEnemies = new List<IDiceAndThresholdBaseEnemyData>();
 
             switch (currentRoom)
             {
                 case CombatRoomData combatRoom:
                     diceEnemies.AddRange(combatRoom.Enemies
-                        ?.Where(x => x is IDiceEnemyData && x.IsAlive)
-                        ?.Select(x => x as IDiceEnemyData)
+                        ?.Where(x => x is IDiceAndThresholdBaseEnemyData && x.IsAlive)
+                        ?.Select(x => x as IDiceAndThresholdBaseEnemyData)
                         ?.ToArray());
 
                     break;
@@ -617,9 +616,9 @@ namespace DiceTowerNew
             }
 
             // If there are enemies that use dice, reveal their values
-            if (diceEnemies is not null)
+            if (diceEnemies is not null && diceEnemies.Any(x => x is IDiceEnemyData))
             {
-                foreach (var item in diceEnemies)
+                foreach (var item in diceEnemies.Select(x => x as IDiceEnemyData))
                 {
                     item.OnRevealDice();
                 }

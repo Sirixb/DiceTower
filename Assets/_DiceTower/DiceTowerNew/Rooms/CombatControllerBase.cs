@@ -237,12 +237,13 @@ namespace DiceTowerNew
 
             if (enemy.EnemyData.IsAlive)
             {
+                // Check if the dice are able to be destroyed and set them as active or not
                 if (enemy.EnemyData is NonHumanEnemyData and { AreDiceAbleToBeDestroy: true })
                 {
                     var nonHumanEnemyData = (NonHumanEnemyData)enemy.EnemyData;
                     for (int i = 0; i < nonHumanEnemyData.GetDiceAndThresholdBaseCount(); i++)
                     {
-                        enemy.EnemyUIControl.SetActiveDiceAndThreshold(i, i < nonHumanEnemyData.DiceAndThresholdAvailableCount - 1);
+                        enemy.EnemyUIControl.SetActiveDiceAndThreshold(i, i < nonHumanEnemyData.DiceAndThresholdAvailableCount);
                     }
                 }
                 else
