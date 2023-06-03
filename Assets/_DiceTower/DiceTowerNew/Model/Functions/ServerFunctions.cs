@@ -826,7 +826,7 @@ namespace DiceTowerNew
 
                 var type = (EquipmentType)random.Next(0, equipmentLength);
                 var equipValue = Utils.GetEquipmentEnum(type);
-                var value = 1;
+                var value = Utils.GetEquipmentValue(type, 1);
                 var level = _db.GetEquipmentsData()[type][value].Level;
 
                 reward = new EquipmentReward()
@@ -834,7 +834,7 @@ namespace DiceTowerNew
                     Type = type,
                     Value = value,
                     Level = level,
-                    Name = Utils.GetEquipmentValue(type, value)
+                    Name = value
                 };
             }
             else if (rewardType == RewardType.Currency)

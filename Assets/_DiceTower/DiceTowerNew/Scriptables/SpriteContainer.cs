@@ -6,46 +6,45 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    [CreateAssetMenu]
+    [Serializable]
+    public class StringBySpriteDictionary : SerializableDictionary<string, Sprite> { }
+
     public class SpriteContainer : ScriptableObject
     {
-        [SerializeField] private Dictionary<string, Sprite> _icons;
-        [SerializeField] private Sprite _defaultSprite;
+        [SerializeField] protected StringBySpriteDictionary _sprites;
 
-        [Serializable]
-        private struct SpriteInfo
+        public SpriteContainer() : base()
         {
-            public string Name;
-            public Sprite Sprite;
+            _sprites = new StringBySpriteDictionary();
         }
 
-        [SerializeField] private List<SpriteInfo> _iconList;
-
-        public Sprite GetSprite(string icon)
+        public Sprite GetSprite(string id)
         {
-            if (_icons == null)
+            if (!string.IsNullOrEmpty(id))
             {
-                _icons = new Dictionary<string, Sprite>();
-
-                for (int i = 0; i < _iconList.Count; i++)
+                if (_sprites.TryGetValue(id, out var iconIt))
                 {
-                    var iconItem = _iconList[i];
-
-                    _icons.Add(iconItem.Name, iconItem.Sprite);
+                    return iconIt;
+                }
+                else if (Application.isPlaying)
+                {
+                    Debug.LogError($"Icon '{id}' not found! scriptable: {name}");
                 }
             }
 
-            if(_icons.TryGetValue(icon, out var iconIt))
+            return null;
+        }
+
+        public void SetSprite(string id, Sprite sprite)
+        {
+            if (_sprites.TryGetValue(id, out var iconIt))
             {
-                return iconIt;
+                _sprites[id] = sprite;
             }
             else
             {
-                Debug.LogError($"Icon '{icon}' not found! scriptable: {name}");
+                _sprites.Add(id, sprite);
             }
-
-            return _defaultSprite;
         }
-
     }
 }

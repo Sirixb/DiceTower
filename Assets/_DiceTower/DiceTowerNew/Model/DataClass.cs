@@ -685,8 +685,6 @@ namespace DiceTowerNew
     {
         public EquipmentType EquipmentType { get; set; }
         public AbstractEnum EquipValue { get; set; } // Set the actual equioment enum (sword, helmet, boots etc..)
-        public string IconID { get; set; }
-
         [Obsolete("Should not be used here, but in the player data")]
         public int Level { get; set; } = 1;
         public Die[] Dices { get; set; }

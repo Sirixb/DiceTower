@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.IO;
@@ -8,7 +9,7 @@ using UnityEngine.Serialization;
 
 namespace DiceTower
 {
-    [CreateAssetMenu(fileName = "TowerContainer", menuName = "DiceTowerScriptables/SpriteContainer", order = 1)]
+    [Obsolete, CreateAssetMenu(fileName = "TowerContainer", menuName = "DiceTowerScriptables/SpriteContainer", order = 1)]
     public class SpriteContainer : ScriptableObject
     {
         [SerializeField] private List<Sprite> spriteList;

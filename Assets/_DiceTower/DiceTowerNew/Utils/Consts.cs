@@ -9,7 +9,7 @@ namespace DiceTowerNew
     /// <summary>Contains all the constants used in Dice Tower.</summary>
     public static class Consts
     {
-        public const int MaxPlayerLife = 20; 
+        public const int MaxPlayerLife = 20;
         public const float WaitToShowBetDoubleScreen = 1f;
         public const float WaitToHideIncreaseBetScreen = 2f;
 
@@ -23,7 +23,11 @@ namespace DiceTowerNew
                 {
                     if (rewardInfo is EquipmentReward)
                     {
-                       return (rewardInfo as EquipmentReward).Type.ToString();
+                        var equipmentReward = (rewardInfo as EquipmentReward);
+
+                        Debug.Log("Value: " + equipmentReward.Value);
+
+                        return Utils.GetEquipmentIconName(equipmentReward.Type, equipmentReward.Value);
                     }
                     else if (rewardInfo is CurrencyReward)
                     {
@@ -57,7 +61,7 @@ namespace DiceTowerNew
             // Non-Human Enemies
             public const string
                GoblinEnemy2DAssetBundleID = "Goblin_2D";
-            
+
 
             // TODO: use scriptable to link sprites instead constants
             public const string
@@ -90,11 +94,12 @@ namespace DiceTowerNew
                 return null;
             }
 
-            
-            
-            public static string GetHeroUIAssetBundleID(HeroType heroType) 
+
+
+            public static string GetHeroUIAssetBundleID(HeroType heroType)
             {
-                switch (heroType) {
+                switch (heroType)
+                {
                     case HeroType.Warrior:
                         return WarriorPlayerFrontUIAssetBundleID;
 
@@ -115,9 +120,10 @@ namespace DiceTowerNew
                 }
             }
 
-            public static string GetHumanEnemy2DAssetBundleID(HeroType heroType) 
+            public static string GetHumanEnemy2DAssetBundleID(HeroType heroType)
             {
-                switch (heroType) {
+                switch (heroType)
+                {
                     case HeroType.Warrior:
                         return WarriorEnemyFront2DAssetBundleID;
 
@@ -125,10 +131,11 @@ namespace DiceTowerNew
                         throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);
                 }
             }
-            
-            public static string GetNonHumanEnemy2DAssetBundleID(EnemyRaceType enemyRaceType) 
+
+            public static string GetNonHumanEnemy2DAssetBundleID(EnemyRaceType enemyRaceType)
             {
-                switch (enemyRaceType) {
+                switch (enemyRaceType)
+                {
                     case EnemyRaceType.Goblin:
                         return GoblinEnemy2DAssetBundleID;
 

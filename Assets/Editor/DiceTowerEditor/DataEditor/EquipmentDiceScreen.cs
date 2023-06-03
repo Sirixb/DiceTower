@@ -24,6 +24,16 @@ namespace DiceTowerEditor
 
         private Dictionary<EquipmentType, List<Equipment>> _equipments;
 
+        private string _newEnumName;
+        private EquipmentType _equipmentType;
+        private int _selected;
+        private string[] _names;
+        private bool _aboutToCompile;
+
+        private Vector2 _scroll;
+        private Equipment _currentEquipment;
+        private SpriteContainer _iconAsset;
+
         public void OnEnable()
         {
             var exist = File.Exists(EquipmentJsonPath);
@@ -73,8 +83,6 @@ namespace DiceTowerEditor
             AssetDatabase.Refresh();
         }
 
-        private Texture2D _texture;
-        private Equipment _currentEquipment;
 
         private void Init()
         {
@@ -85,6 +93,16 @@ namespace DiceTowerEditor
                 _buttonStyle.padding.left = 10;
 
                 _names = Enum.GetNames(typeof(EquipmentType));
+
+                _iconAsset = AssetDatabase.LoadAssetAtPath<SpriteContainer>("Assets/_DiceTower/DiceTowerNew/Scriptables/UpgradeIcons.asset");
+
+                if (_iconAsset == null)
+                {
+                    _iconAsset = ScriptableObject.CreateInstance<SpriteContainer>();
+
+                    AssetDatabase.CreateAsset(_iconAsset, "Assets/_DiceTower/DiceTowerNew/Scriptables/UpgradeIcons.asset");
+                    AssetDatabase.Refresh();
+                }
             }
         }
 
@@ -126,7 +144,7 @@ namespace DiceTowerEditor
 
             if (!EditorApplication.isCompiling)
             {
-                _sidebarRect.height = Screen.height - 44;
+                _sidebarRect.height = Screen.height - 84;
 
                 _clientRect.y = rect.y;
                 _clientRect.height = Screen.height;
@@ -163,15 +181,15 @@ namespace DiceTowerEditor
 
             GUILayout.BeginHorizontal();
             GUILayout.Label("Icon", GUILayout.MaxWidth(100));
-            _texture = (Texture2D)EditorGUILayout.ObjectField(_texture, typeof(Texture2D), false, GUILayout.Width(70), GUILayout.Height(70));
-            if (_texture)
+
+            var uncachedName_ReMOVE = Utils.GetEquipmentIconName(_currentEquipment.EquipmentType, _currentEquipment.EquipValue);
+
+            var equipmentSprite = (Sprite)EditorGUILayout.ObjectField(_iconAsset.GetSprite(uncachedName_ReMOVE), typeof(Sprite), false, GUILayout.Width(70), GUILayout.Height(70));
+            if (equipmentSprite)
             {
-                _currentEquipment.IconID = _texture.name;
+                _iconAsset.SetSprite(uncachedName_ReMOVE, equipmentSprite);
             }
-            else
-            {
-                _currentEquipment.IconID = null;
-            }
+
             GUILayout.EndHorizontal();
 
             GUILayout.BeginHorizontal();
@@ -209,14 +227,6 @@ namespace DiceTowerEditor
             GUILayout.EndArea();
         }
 
-
-        private string _newEnumName;
-        private EquipmentType _equipmentType;
-        private int _selected;
-        private string[] _names;
-        private bool _aboutToCompile;
-
-        private Vector2 _scroll;
 
         private void SideBar()
         {
