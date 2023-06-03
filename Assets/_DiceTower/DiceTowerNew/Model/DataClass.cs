@@ -56,7 +56,9 @@ namespace DiceTowerNew
         public NonHumanEnemyData[] Enemies { get; set; }
 
         /// <summary>Contains the total dice count of the room, this is the sum of all the enemies dice count</summary>
-        public override int CurrentDiceCount => Enemies?.Sum(x => x.GetDiceAndThresholdBaseCount()) ?? 0;
+        public override int CurrentDiceCount => Enemies
+            ?.Where(x => x.IsAlive)
+            ?.Sum(x => x.GetDiceAndThresholdBaseCount()) ?? 0;
 
         private int? _startingDiceCount;
         /// <summary>Contains a reference to the starting dice count, if null, the starting dice count will be the same as the total dice count.</summary>
@@ -214,6 +216,8 @@ namespace DiceTowerNew
         public int EnemyIndex { get; set; } = int.MaxValue;
         public int EnemyDiceAndThresholdIndex { get; set; } = int.MaxValue;
         public int EnemyDiceAndThresholdValue { get; set; } = int.MaxValue;
+
+        public bool IsSomeoneDead { get; set; }
         public ComparisonType CompType { get; set; }
 
         [JsonIgnore]
@@ -237,8 +241,6 @@ namespace DiceTowerNew
         /// <summary>This value is always positive.</summary>
         public int Difference { get; set; }
         public PairCompare PairCompare { get; set; }
-
-        public bool IsSomeoneDead { get; set; }
 
         public int PlayerStartingLife { get; set; }
         public int PlayerLifeOnCompare { get; set; }

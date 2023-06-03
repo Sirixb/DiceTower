@@ -132,7 +132,7 @@ namespace DiceTowerNew
                     var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];
                     
                     // Update the local enemy data according the received data
-                    var newEnemyData = (NonHumanEnemyData)res.EnemiesDice?.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == comparisonResult.PairCompare.EnemyIndex);
+                    var newEnemyData = (NonHumanEnemyData)res.EnemiesDiceAntThreshold?.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == comparisonResult.PairCompare.EnemyIndex);
                     enemy.UpdateData(newEnemyData);
 
                     // If the Hero won the comparisson, make damage to the enemy and show its on feedback text

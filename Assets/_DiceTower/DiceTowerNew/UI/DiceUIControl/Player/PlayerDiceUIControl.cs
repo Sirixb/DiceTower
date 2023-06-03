@@ -24,11 +24,9 @@ namespace DiceTowerNew
         private List<PlayerDieUI> _dices;
         private Action<PlayerDieUI, DiePairInfo> _onDieClicked;
 
-        private void Awake()
+        private void Start()
         {
             _rollDiceButton.onClickEvent.AddListener(_OnRollDice);
-
-            _dices = new List<PlayerDieUI>();
         }
 
         public void Init(int maxDices, PoolManager pool, Canvas canvas, Action<PlayerDieUI, DiePairInfo> onDieClicked)
@@ -53,7 +51,7 @@ namespace DiceTowerNew
             {
                 for (int i = 0; i < totalDiceToSpawn; i++)
                 {
-                    var die = _pool.Spawn<PlayerDieUI>(PoolType.PlayerDicePool, Consts.IDs.PlayerDieAssetBundleID, default, _parent);
+                    var die = _pool.Spawn<PlayerDieUI>(PoolType.PlayerDicePool, Consts.IDs.PlayerDieAssetBundleID, _parent.transform.position, _parent);
                     die.Configure(_canvas);
 
                     _dices.Add(die);
@@ -142,11 +140,6 @@ namespace DiceTowerNew
         public PlayerDieUI GetDieUI(int index)
         {
             return _dices[index];
-        }
-
-        public void SetActiveDiceAndThreshold(bool isActive)
-        {
-            _dices.ForEach(x => x?.SetActiveDie(isActive));
         }
 
         public void DieInteraction(int index, bool enabled)

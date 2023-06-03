@@ -1,4 +1,5 @@
 ﻿using System.Collections;
+using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
@@ -100,9 +101,11 @@ namespace DiceTowerNew
 
         protected override void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res) 
         {
+            var diceEnemies = res.EnemiesDiceAntThreshold.Select(x => x as IDiceEnemyData).ToArray();
+
             // Update the local enemy data according the received data
-            _enemy.UpdateData(res.EnemiesDice[0] as HumanEnemyData); 
-            RoomUI.RevealEnemiesDice(new IEnemyBase[] { _enemy }, res.EnemiesDice);
+            _enemy.UpdateData(res.EnemiesDiceAntThreshold[0] as HumanEnemyData); 
+            RoomUI.RevealEnemiesDice(new IEnemyBase[] { _enemy }, diceEnemies);
             RoomUI.StartCoroutine(ShowResult());
 
             IEnumerator ShowResult() {
@@ -139,7 +142,7 @@ namespace DiceTowerNew
                     yield return ShowEnemyPairing(_enemy, comparisonResult);
 
                     // If someone died in this turn, check who is an break the loop
-                    if (comparisonResult.IsSomeoneDead && (!_enemy.EnemyData.IsAlive || res.PlayerLife <= 0)) 
+                    if (comparisonResult.PairCompare.IsSomeoneDead && (!_enemy.EnemyData.IsAlive || res.PlayerLife <= 0)) 
                     {
                         break;
                     }
