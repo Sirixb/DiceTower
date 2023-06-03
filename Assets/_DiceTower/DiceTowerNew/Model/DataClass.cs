@@ -216,6 +216,8 @@ namespace DiceTowerNew
         public int EnemyIndex { get; set; } = int.MaxValue;
         public int EnemyDiceAndThresholdIndex { get; set; } = int.MaxValue;
         public int EnemyDiceAndThresholdValue { get; set; } = int.MaxValue;
+
+        public bool IsSomeoneDead { get; set; }
         public ComparisonType CompType { get; set; }
 
         [JsonIgnore]
@@ -239,8 +241,6 @@ namespace DiceTowerNew
         /// <summary>This value is always positive.</summary>
         public int Difference { get; set; }
         public PairCompare PairCompare { get; set; }
-
-        public bool IsSomeoneDead { get; set; }
 
         public int PlayerStartingLife { get; set; }
         public int PlayerLifeOnCompare { get; set; }

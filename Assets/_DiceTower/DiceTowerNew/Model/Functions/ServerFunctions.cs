@@ -467,7 +467,7 @@ namespace DiceTowerNew
 							// Try to kill the enemy (he couldn't still alive if the enemy required a special condition to be defeated)
 							if (enemyData.Life <= 0)
 							{
-                                compare.IsSomeoneDead = true;
+                                pair.IsSomeoneDead = true;
                                 enemyData.TryToKillEnemy();
 							}
 
@@ -484,7 +484,7 @@ namespace DiceTowerNew
 							// If the player is dead, set this into the response
 							if (runData.Life <= 0)
 							{
-                                compare.IsSomeoneDead = true;
+                                pair.IsSomeoneDead = true;
                             }
 						}
 					}

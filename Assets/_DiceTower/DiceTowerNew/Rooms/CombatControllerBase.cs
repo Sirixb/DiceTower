@@ -203,7 +203,7 @@ namespace DiceTowerNew
             enemy.StateMachineController.SetAndPlayAnimation(
                 comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack,
                 comparisonResult.IsWin
-                    ? !comparisonResult.IsSomeoneDead && enemy.EnemyData.IsAlive 
+                    ? !comparisonResult.PairCompare.IsSomeoneDead && enemy.EnemyData.IsAlive 
                         ? new[] { StateMachineAnimationType.Idle } : new[] { StateMachineAnimationType.Death }
                         : new[] { StateMachineAnimationType.Idle },
                 () => SetEnemyAbleToInteract(true));

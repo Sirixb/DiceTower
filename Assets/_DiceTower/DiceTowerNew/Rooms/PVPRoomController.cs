@@ -142,7 +142,7 @@ namespace DiceTowerNew
                     yield return ShowEnemyPairing(_enemy, comparisonResult);
 
                     // If someone died in this turn, check who is an break the loop
-                    if (comparisonResult.IsSomeoneDead && (!_enemy.EnemyData.IsAlive || res.PlayerLife <= 0)) 
+                    if (comparisonResult.PairCompare.IsSomeoneDead && (!_enemy.EnemyData.IsAlive || res.PlayerLife <= 0)) 
                     {
                         break;
                     }
