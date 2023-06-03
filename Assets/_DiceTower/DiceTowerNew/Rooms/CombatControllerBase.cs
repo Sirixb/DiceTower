@@ -35,8 +35,7 @@ namespace DiceTowerNew
 
 		protected override void OnInitialized(PlayerRunData runData, Data roomData)
 		{
-			RoomUI.clientMsgSender=_netSender;
-			RoomUI.assetManager=_assetsManager;
+			RoomUI.CombatActivityResultUIControl.Init(_netSender,_assetsManager);
 			_pairing.Clear();
 			_diceUIPairing.Clear();
 			_currentComparison = new PairCompare();

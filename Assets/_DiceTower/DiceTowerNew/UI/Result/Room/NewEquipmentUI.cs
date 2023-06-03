@@ -72,8 +72,8 @@ namespace DiceTowerNew
         private void SetCurrentEquipmentUI(Sprite iconCurrentEquipment, Equipment currentEquipment)
         {
             _Icon.sprite = iconCurrentEquipment;
-            _NameTitleText.text = "Equipped " + currentEquipment.EquipValue.Name.ToString();
-            _NameText.text = currentEquipment.EquipValue.Name.ToString();
+            _NameTitleText.text = "Equipped " + currentEquipment.EquipmentType.ToString();
+            _NameText.text = currentEquipment.EquipmentType.ToString() + " "+currentEquipment.EquipValue.Name.ToString();
             _LevelText.text = currentEquipment.Level.ToString();
 
             for (int i = 0; i < _DicesText.Length; i++)
@@ -85,8 +85,8 @@ namespace DiceTowerNew
         private void SetNewEquipmentUI(Sprite icon, EquipmentReward newEquipment)
         {
             _newIcon.sprite = icon;
-            _newNameTitleText.text = "New " + newEquipment.Value.Name.ToString();
-            _newNameText.text = newEquipment.Value.Name.ToString();
+            _newNameTitleText.text = "New " + newEquipment.Type.ToString();
+            _newNameText.text = newEquipment.Type.ToString()+ " "+ newEquipment.Value.Name.ToString();
             _newLevelText.text = newEquipment.Level.ToString();
 
             for (int i = 0; i < _newDicesText.Length; i++)
