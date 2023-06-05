@@ -1,4 +1,4 @@
-﻿﻿using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -19,6 +19,8 @@ namespace DiceTowerNew
 		private GameAssetsManager _assetManager;
 
 		private EquipmentReward equip;
+
+		Sprite iconNewEquipment, iconCurrentEquipment;
 		public void Init(ClientMsgSender sender, GameAssetsManager assetManager)
 		{
 			_sender = sender;
@@ -43,22 +45,22 @@ namespace DiceTowerNew
 					equip = (reward as EquipmentReward);
 					Debug.Log("Reward: (Equipment)" + equip.Type + ", EnumValue: " + equip.Value + ", Index: " + equip.Value.EnumValue);
 
-					_sender.ReqNewEquipment(equip.Type , equip.Value, (EquipmentBDInfo) =>
+					_sender.ReqNewEquipment(equip.Type, equip.Value, (responseEquipment) =>
 							{
-								// Debug.Log("Equipment type: " + EquipmentBDInfo.CurrentSwordEquipment.EquipmentType + " Equipment value: " + EquipmentBDInfo.CurrentSwordEquipment.EquipValue.Name);
+								Debug.Log("Equipment type: " + responseEquipment.CurrentEquipment.EquipmentType + " Equipment value: " + responseEquipment.CurrentEquipment.EquipValue.Name);
 
 								var spriteContainer = Consts.IDs.Sprite.UpgradeIconsContainer;
 
-								var currentEquipmentType = EquipmentBDInfo.CurrentEquipment.EquipmentType.ToString();
-								var currentEquipmentName = EquipmentBDInfo.CurrentEquipment.EquipValue.Name.ToString();
+								var currentEquipmentType = responseEquipment.CurrentEquipment.EquipmentType.ToString();
+								var currentEquipmentName = responseEquipment.CurrentEquipment.EquipValue.Name.ToString();
 								var iconCurrentEquipment = _assetManager.LoadSprite(spriteContainer, currentEquipmentType + "_" + currentEquipmentName);
 
 
-								var rewardEquipmentType = EquipmentBDInfo.EquipmentReward.Type.ToString();
-								var rewardEquipmentName = EquipmentBDInfo.EquipmentReward.Value.Name.ToString();
+								var rewardEquipmentType = responseEquipment.EquipmentReward.Type.ToString();
+								var rewardEquipmentName = responseEquipment.EquipmentReward.Value.Name.ToString();
 								var iconNewEquipment = _assetManager.LoadSprite(spriteContainer, rewardEquipmentType + "_" + rewardEquipmentName);
 
-								var playerCurrentEquipment = EquipmentBDInfo.playerCurrentEquipment;
+								var playerCurrentEquipment = responseEquipment.CurrentPlayerEquipment;
 
 
 								for (int i = 0; i < playerCurrentEquipment.Count; i++)
@@ -66,19 +68,24 @@ namespace DiceTowerNew
 									var equipmentType = playerCurrentEquipment[i].EquipmentType.ToString();
 									var equipmentName = playerCurrentEquipment[i].EquipValue.Name.ToString();
 									_resultUINewEquipment._Icons[i].sprite = _assetManager.LoadSprite(spriteContainer, equipmentType + "_" + equipmentName);
-									_resultUINewEquipment._equipmentButtons[i].onClickEvent.AddListener(()=>
+
+									var buttonIndex = i;
+									var buttonEquipmentType = equipmentType;
+									var buttonEquipmentName = equipmentName;
+
+									_resultUINewEquipment._equipmentButtons[i].onClickEvent.AddListener(() =>
 									 {
-									 	Debug.Log(":::::: presiono:::::::::");
-										_resultUINewEquipment._toolTip.SetActive(true);
-									 });
-									 _resultUINewEquipment._equipmentButtons[i].AddBehaviour(Doozy.Runtime.UIManager.UIBehaviour.Name.PointerClick).Event.AddListener(()=>
-									 {
-									 	Debug.Log(":::::: presiono Behaviour:::::::::");
-										_resultUINewEquipment._toolTip.SetActive(true);
+									    //  Debug.Log(":::::: presiono:::::::::");
+									    //  Debug.Log("Presionó el botón: " + buttonIndex);
+									    //  Debug.Log("Tipo de equipo: " + buttonEquipmentType);
+									    //  Debug.Log("Nombre del equipo: " + buttonEquipmentName);
+									     _resultUINewEquipment._toolTip.SetActive(true);
 									 });
 								}
-
-								/* _resultUI.OnContinue = () => */ _resultUINewEquipment.ShowPopUp(iconNewEquipment, EquipmentBDInfo.EquipmentReward, iconCurrentEquipment, EquipmentBDInfo.CurrentEquipment/*,  playerCurrentEquipment */);
+								
+									
+								/* _resultUI.OnContinue = () => */
+								_resultUINewEquipment.ShowPopUp( iconNewEquipment, responseEquipment.EquipmentReward, iconCurrentEquipment,  responseEquipment.CurrentEquipment /*,  playerCurrentEquipment */);
 							});
 				}
 			}
@@ -91,7 +98,7 @@ namespace DiceTowerNew
 			var isPlayerWin = info.ActivityResultType == ActivityResultType.PlayerVictory;
 			_resultUI.SetWin(isPlayerWin);
 			_resultUI.SetBetCoins(info.Bet.GetBet);
-			_resultUI.SetCoinResult(isPlayerWin? info.CoinsObtained : info.LostCoins);
+			_resultUI.SetCoinResult(isPlayerWin ? info.CoinsObtained : info.LostCoins);
 			_resultUI.SetCoinPurseTotal(info.TotalCoins);
 			_resultUI.SetHealthValue(info.TotalLife, info.RoomStartingLife);
 			_resultUI.OnContinue = () =>
@@ -107,14 +114,14 @@ namespace DiceTowerNew
 			base.ShowResult(info, onContinue);
 		}
 
-		public void SetEquip(CombatRoomResult info,Action onContinue)
+		public void SetEquip(CombatRoomResult info, Action onContinue)
 		{
-			 ShowFinalResult(info, onContinue);
+			ShowFinalResult(info, onContinue);
 			equip.IsEquip = true;
 		}
 		public void DiscardEquip(CombatRoomResult info, Action onContinue)
 		{
-			 ShowFinalResult(info, onContinue);
+			ShowFinalResult(info, onContinue);
 			equip.IsEquip = false;
 		}
 	}
