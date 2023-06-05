@@ -12,9 +12,6 @@ namespace DiceTowerNew
 		[SerializeField] private CombatRoomResultUI _resultUI;
 		[SerializeField] private NewEquipmentUI _resultUINewEquipment;
 
-		public Sprite sprite;
-		Equipment equipment;
-		EquipmentReward equipmentReward;
 		private ClientMsgSender _sender;
 		private GameAssetsManager _assetManager;
 
@@ -62,7 +59,9 @@ namespace DiceTowerNew
 
 								var playerCurrentEquipment = responseEquipment.CurrentPlayerEquipment;
 
+								_resultUINewEquipment.ShowPopUp(iconNewEquipment, responseEquipment.EquipmentReward, iconCurrentEquipment, responseEquipment.CurrentEquipment /*,  playerCurrentEquipment */);
 
+								//Tooltip
 								for (int i = 0; i < playerCurrentEquipment.Count; i++)
 								{
 									var equipmentType = playerCurrentEquipment[i].EquipmentType.ToString();
@@ -75,17 +74,15 @@ namespace DiceTowerNew
 
 									_resultUINewEquipment._equipmentButtons[i].onClickEvent.AddListener(() =>
 									 {
-									    //  Debug.Log(":::::: presiono:::::::::");
-									    //  Debug.Log("Presionó el botón: " + buttonIndex);
-									    //  Debug.Log("Tipo de equipo: " + buttonEquipmentType);
-									    //  Debug.Log("Nombre del equipo: " + buttonEquipmentName);
-									     _resultUINewEquipment._toolTip.SetActive(true);
+										//  Debug.Log(":::::: presiono:::::::::");
+										//  Debug.Log("Presionó el botón: " + buttonIndex);
+										//  Debug.Log("Tipo de equipo: " + buttonEquipmentType);
+										//  Debug.Log("Nombre del equipo: " + buttonEquipmentName);
+										 _resultUINewEquipment._toolTip.SetActive(true);
+										//  _resultUINewEquipment._toolTipDicesText.SetActive(true);
 									 });
 								}
-								
-									
-								/* _resultUI.OnContinue = () => */
-								_resultUINewEquipment.ShowPopUp( iconNewEquipment, responseEquipment.EquipmentReward, iconCurrentEquipment,  responseEquipment.CurrentEquipment /*,  playerCurrentEquipment */);
+
 							});
 				}
 			}
