@@ -69,10 +69,20 @@ namespace DiceTowerNew
     [Serializable]
     public class PVPRoomData : CombatBaseData
     {
-        public HumanEnemyData PVPPlayerData { get; set; }
+        public HumanEnemyData NemesisData { get; set; }
+        public PVPPlayerDecision? PlayerDecision { get; set; }
+        public PVPStealResultType? StealResultType { get; set; }
+        public int? StealResultValue { get; set; }
 
         public override int StartingDiceCount => 3;
-        public override int CurrentDiceCount => PVPPlayerData.GetDiceAndThresholdBaseCount();
+        public override int CurrentDiceCount => NemesisData.GetDiceAndThresholdBaseCount();
+    }
+
+    public enum PVPPlayerDecision 
+    {
+        None = 0,
+        Steal = 1,
+        Fight = 2
     }
 
     [Serializable]
@@ -378,12 +388,17 @@ namespace DiceTowerNew
         public virtual int StartingLife { get; } = 1;
         public bool IsAlive { get; private set; }
 
-        public virtual int OnBetValueToAdd => 1;
+        // Register the value to add in each enemy die in case of the bet was doubled
+        public virtual int OnDoubleBetDiceValueToAdd => 1;
+
+        // The current bet value to add in each enemy die
+        public int CurrentDiceValueToAddOnDoubleBet { get; private set; }
 
         public EnemyBaseData()
         {
             IsAlive = true;
             Life = StartingLife;
+            CurrentDiceValueToAddOnDoubleBet = 0;
         }
 
         public object Clone()
@@ -392,7 +407,10 @@ namespace DiceTowerNew
         }
 
         /// <summary>Function that is called when the enemy double bet</summary>
-        public abstract void OnDoubleBet();
+        public virtual void OnDoubleBet()
+        {
+            CurrentDiceValueToAddOnDoubleBet = OnDoubleBetDiceValueToAdd;
+        }
         
         /// <summary> Get the base value registered for the number of dice available for the enemy</summary>
         public virtual int GetDiceAndThresholdBaseCount()
@@ -470,7 +488,7 @@ namespace DiceTowerNew
                     var enemyEquipment = (item as IDiceAndThresholdEnemy);
                     var randomDie = item.Dices[random.Next(0, item.Dices.Length)];
 
-                    enemyEquipment.SetValue(randomDie.DieValue + OnBetValueToAdd);
+                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet);
                 }
             }
         }
@@ -680,6 +698,14 @@ namespace DiceTowerNew
         InProccess = 1,
         PlayerVictory = 2,
         PlayerLose = 3,
+    }
+
+    public enum PVPStealResultType
+    {
+        None = 0,
+        NemesisStolen = 1,
+        FailAndScape = 2,
+        FailAndFight = 3,
     }
 
     [Serializable]

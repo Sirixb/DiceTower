@@ -1,8 +1,11 @@
-﻿using System.Collections;
+﻿using DiceTower;
+using System;
+using System.Collections;
 using System.ComponentModel;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
+using static PixelCrushers.DialogueSystem.DialogueSystemSaver;
 
 namespace DiceTowerNew
 {
@@ -10,6 +13,8 @@ namespace DiceTowerNew
     {
         protected GameAssetsManager _assetManager;
         protected HumanEnemy _enemy;
+        private PVPPlayerDecision _playerDecision;
+        private PVPStealResultType _stealResult;
 
         public PVPRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager) : base(clientSender, camera)
         {
@@ -23,13 +28,148 @@ namespace DiceTowerNew
 
             // Yield necessary to wait monobehaviour Start functions complete their calls
             await Task.Yield();
-            RoomUI.ShowNemesisPopUp(roomData.PVPPlayerData, runData.Bet, _assetManager, () => ShowBetPopUp(runData), null);
+
+            // Show the necemesis popUp and subscribe events to the buttons of the popUp
+            RoomUI.ShowNemesisPopUp(
+                roomData.NemesisData,
+                runData.Bet,
+                _assetManager, 
+                decision => OnDeterminePlayerIntentions(decision, runData, roomData));
+        }
+
+        private void OnDeterminePlayerIntentions(PVPPlayerDecision decision, PlayerRunData runData, PVPRoomData roomData)
+        {
+            _netSender.ReqPVPPlayerDecision(
+                decision, 
+                request => 
+                {
+                    if (request.Success is ErrorCode.Success)
+                    {
+                        _playerDecision = decision;
+
+                        switch (decision)
+                        {
+                            case PVPPlayerDecision.Steal:
+                                RoomUI.DiceUI.InteractableRollDiceButton(true);
+                                break;
+
+                            case PVPPlayerDecision.Fight:
+                                CreateNemesis(roomData.NemesisData);
+
+                                ShowBetPopUp(runData);
+                                break;
+
+                            case PVPPlayerDecision.None:
+                            default:
+                                Debug.LogWarning($"<color=red>The player decision was not expected (\"{ decision}\"), it's important select if the player will (\"{PVPPlayerDecision.Fight}\") or if he will (\"{PVPPlayerDecision.Steal}\")</color>");
+                                return;
+                        }
+                    }
+                });
+        }
+
+        protected override void OnRollDice() 
+        {
+            switch (_playerDecision)
+            {
+                case PVPPlayerDecision.Steal:
+                    // Check if the player can steal to the enemy without having the die result yet
+                    if (_stealResult is PVPStealResultType.None)
+                    {
+                        // Request to server to roll one die to determine if the player can steal to the enemy or if its intentions will failure
+                        _netSender.ReqPVPStealRollDie(S2C_ReqPVPStealDieRollReceive);
+                    }
+
+                    // If the player fail to steal to the enemy, he will fight against him
+                    else if (_stealResult is PVPStealResultType.FailAndFight)
+                    {
+                        // Request to server to roll the dices according the enemy dice number
+                        base.OnRollDice();
+                    }
+
+                    break;
+
+                case PVPPlayerDecision.Fight:
+                    // Request to server to roll the dices according the enemy dice number
+                    base.OnRollDice();
+                    break;
+
+                case PVPPlayerDecision.None:
+                default:
+                    break;
+            }
+            
+        }
+
+        private async void S2C_ReqPVPStealDieRollReceive(S2C_ReqPVPStealRollDie msg)
+        {
+            if (msg.Success == ErrorCode.Success)
+            {
+                _stealResult = msg.StealResultType;
+
+                RoomUI.DiceUI.SpawnDices(1);
+                RoomUI.DiceUI.SetActiveRollDiceButton(false);
+                await Task.Yield();
+
+                RoomUI.DiceUI.ShowDice(
+                    new (Die, Effect)[] 
+                    { 
+                        (new Die() { DieValue = msg.DieValue, IsCritic = false },
+                        Effect.None) 
+                    }, 
+                    false);
+
+                await Task.Delay((int)(Consts.WaitToShowStealDie * 1000));
+                RoomUI.DiceUI.Restart(false);
+
+                switch (msg.StealResultType)
+                {
+                    case PVPStealResultType.NemesisStolen:
+                        CheckRoomActivityStatus();
+                        break;
+
+                    case PVPStealResultType.FailAndScape:
+                        RoomUI.ShowNotStealAndScapePopUp();
+                        await Task.Delay((int)(Consts.WaitToShowStealFailButEscape * 1000));
+
+                        CheckRoomActivityStatus();
+                        break;
+
+                    case PVPStealResultType.FailAndFight:
+                        UpdateStats(msg.RunData.Life, "Stealing enemy");
+
+                        RoomUI.ShowCaughtPopUp();
+                        await Task.Delay((int)(Consts.WaitToShowStealcaught * 1000));
+
+                        RoomUI.DiceUI.SetActiveRollDiceButton(true);
+                        RoomUI.DiceUI.InteractableRollDiceButton(true);
+                        CreateNemesis(msg.NemesisData);
+
+                        break;
+
+                    case PVPStealResultType.None:
+                        break;
+                }
+            }
         }
 
         protected override void OnBetAccept(bool accepted)
         {
             Debug.Log("Accept: " + accepted);
             _netSender.ReqPVPDoubleBet(accepted, S2C_ReqDoubleBet);
+        }
+
+        private void CreateNemesis(HumanEnemyData humanEnemyData)
+        {
+            _enemy.UpdateData(humanEnemyData);
+
+            RoomUI.DiceUI.SpawnDices(humanEnemyData.GetDiceAndThresholdBaseCount());
+            _enemy.EnemyUIControl.Configure(_enemy, PoolManager, OnEnemyDieCliked);
+            _enemy.EnemyUIControl.SpawnNemesisDice();
+            _enemy.InteractionEnabled(false);
+
+            _enemy.OnBetIncreased();
+            RoomUI.SetNemesisLifeValue(_enemy.EnemyData.Life, _enemy.EnemyData.StartingLife);
         }
 
         protected override void InstanceEnemy(PVPRoomData roomData) 
@@ -41,7 +181,7 @@ namespace DiceTowerNew
                 return;
             }
             
-            ((IEnemyBase)_enemy).Init(roomData.PVPPlayerData, OnEnemyDieCliked, _camera, PoolManager);
+            ((IEnemyBase)_enemy).Init(roomData.NemesisData, OnEnemyDieCliked, _camera, PoolManager);
 
             // Enemies cannot be clicked before the player rolls the dices
             _enemy.InteractionEnabled(false);
@@ -81,20 +221,12 @@ namespace DiceTowerNew
         {
             if (msg.Success == ErrorCode.Success) 
             {
-                if (msg.Bet.IsBetDoubled) 
+                var newEnemyData = msg.Enemies?.FirstOrDefault();
+                if (newEnemyData is HumanEnemyData)
                 {
-                    var newEnemyData = msg.Enemies.FirstOrDefault();
-
-                    _enemy.UpdateData(newEnemyData);
-
-                    RoomUI.DiceUI.SpawnDices(newEnemyData.GetDiceAndThresholdBaseCount());
-                    _enemy.EnemyUIControl.Configure(_enemy, PoolManager, OnEnemyDieCliked);
-                    _enemy.InteractionEnabled(false);
-
-                    _enemy.OnBetIncreased();
+                    CreateNemesis(newEnemyData as HumanEnemyData);
                 }
 
-                RoomUI.SetNemesisLifeValue(_enemy.EnemyData.Life, _enemy.EnemyData.StartingLife);
                 base.S2C_ReqDoubleBet(msg);
             }
         }
@@ -155,14 +287,19 @@ namespace DiceTowerNew
 
                 _netSender.ReqPlayerRunData(msg => 
                 {
-                    CheckRoomActivityStatus(msg.RunData);
+                    CheckRoomActivityStatus();
                 });
             }
         }
 
-        protected override void CheckRoomActivityStatus(PlayerRunData runData)
+        protected override void CheckRoomActivityStatus()
         {
-            base.CheckRoomActivityStatus(runData);
+            base.CheckRoomActivityStatus();
+
+            _netSender.ReqPVPCombatRoomActivityResult(msg =>
+            {
+                OnGetCombatRoomActivityRequest(msg);
+            });
             RoomUI.HideEnemiesDice(new IEnemyBase[] { _enemy }, new IDiceEnemyData[] { _enemy.EnemyData });
         }
 

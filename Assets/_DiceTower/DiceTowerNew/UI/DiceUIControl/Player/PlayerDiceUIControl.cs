@@ -70,16 +70,20 @@ namespace DiceTowerNew
             OnRollDice?.Invoke();
         }
 
+        public void SetActiveRollDiceButton(bool active) 
+        {
+            _rollDiceButton.gameObject.SetActive(active);
+        }
+        
         public void InteractableRollDiceButton(bool active) 
         {
             _rollDiceButton.interactable = active;
-
         }
 
         public void Restart(bool interactableRollButton = true)
         {
-            _rollDiceButton.gameObject.SetActive(interactableRollButton);
-            _rollDiceButton.interactable = interactableRollButton;
+            SetActiveRollDiceButton(interactableRollButton);
+            InteractableRollDiceButton(interactableRollButton);
 
             for (int i = 0; i < _dices.Count; i++)
             {
@@ -88,7 +92,7 @@ namespace DiceTowerNew
             }
         }
 
-        public async void ShowDice((Die, Effect)[] dice)
+        public async void ShowDice((Die, Effect)[] dice, bool interactable = true)
         {
             for (int i = 0; i < _dices.Count; i++)
             {
@@ -108,7 +112,7 @@ namespace DiceTowerNew
                 die.SetValue(dice[i].Item1.DieValue.ToString());
                 die.SetActiveDie(true);
 
-                DieInteraction(i, true);
+                DieInteraction(i, interactable);
 
                 var index = i;
                 var value = dice[index].Item1.DieValue;
