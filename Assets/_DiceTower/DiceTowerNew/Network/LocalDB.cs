@@ -39,7 +39,7 @@ namespace DiceTowerNew
             };
 
             var equipment = new PlayerEquipment();
-
+			
             equipment.SetEquipment(EquipmentType.Sword, SwordEquipment.Default);
             equipment.SetEquipment(EquipmentType.Helmet, HelmetEquipment.Default);
             equipment.SetEquipment(EquipmentType.Armor, ArmorEquipment.Default);
@@ -109,16 +109,21 @@ namespace DiceTowerNew
         {
             _unlockedEquipment = new List<Equipment>();
 
+
             var str = assetDatabase.LoadTextFile(Consts.IDs.EquipmentData);
 
             _equipmentDatabase = JsonConvert.DeserializeObject<Dictionary<EquipmentType, List<Equipment>>>(str);
 
-			//for (int i = 0; i < _equipmentDatabase.Count; i++)
-			//{
-			//	_unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
-			//}
-			
-			 _equipmentRoulette = new List<Equipment>()
+   //         // REMOVE THIS!
+			//WriteUnlockedEquipment(EquipmentType.Belt, BeltEquipment.MiddleComfort);
+
+
+            //for (int i = 0; i < _equipmentDatabase.Count; i++)
+            //{
+            //	_unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
+            //}
+
+            _equipmentRoulette = new List<Equipment>()
 			{
 				new Equipment()
 				{

@@ -12,6 +12,7 @@ namespace DiceTowerNew
         public const int MaxPlayerLife = 20;
         public const float WaitToShowBetDoubleScreen = 1f;
         public const float WaitToHideIncreaseBetScreen = 2f;
+        public const int MaxEquipmentUpgradeLevel = 8;
 
         public static class IDs
         {
@@ -68,7 +69,6 @@ namespace DiceTowerNew
                 CoinAssetBundleID = "8";
 
             public const string EquipmentData = "EquipmentData";
-            public const int MaxEquipmentUpgradeLevel = 8;
 
             public static string GetUIObjectID<T>() where T : RoomUIBase
             {
