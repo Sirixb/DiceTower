@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -78,6 +79,28 @@ namespace DiceTowerNew
         public static string GetEquipmentIconName(this EquipmentReward equipment)
         {
             return GetEquipmentIconName(equipment.Type, equipment.Value);
+        }
+
+        public static Color32 GetDieEffectColor(Effect effect)
+        {
+            switch (effect)
+            {
+                case Effect.None:
+                    return Color.white;
+                case Effect.Poison:
+                    return new Color32(40, 158, 13, 255);
+                case Effect.Electricity:
+                    return new Color32(200, 38, 38, 255);
+                case Effect.Curse:
+                    return new Color32(97, 38, 200, 255);
+                case Effect.Ice:
+                    return new Color32(38, 145, 200, 255);
+                case Effect.Fire:
+                    return new Color32(200, 38, 28, 255);
+
+            }
+
+            return Color.black;
         }
     }
 }

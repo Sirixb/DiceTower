@@ -207,6 +207,9 @@ MonoBehaviour:
   _canvasGroup: {fileID: 2072889813404567383}
   _dieButton: {fileID: 7048598402480794966}
   _dieValueText: {fileID: 3836975622037669369}
+  _dieBackground: {fileID: 7893087689298008638}
+  _colorAnimator: {fileID: 5433618070154078398}
+  _colorTarget: {fileID: 4249799180337214623}
 --- !u!114 &7893087689298008638
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -315,7 +318,7 @@ MonoBehaviour:
   NormalState:
     StateType: 0
     StateEvent:
-      EventName: Normal
+      EventName: Normal State
       Runners: []
       Event:
         m_PersistentCalls:

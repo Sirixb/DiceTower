@@ -196,10 +196,12 @@ namespace DiceTowerNew
 								var index = random.Next(0, towerLayout.EnemiesRaces.Length);
 								var race = towerLayout.EnemiesRaces[index];
 
+								var weakness = _db.GetEnemyWeakness(race);
+
 								// TODO: Remove this 'if', and get the enemyData from another method
 								if (race == EnemyRaceType.Goblin)
 								{
-									enemies[i] = new GoblinEnemyData(i);
+									enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
 								}
 							}
 
