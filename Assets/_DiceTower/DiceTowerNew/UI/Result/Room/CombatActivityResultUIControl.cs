@@ -60,38 +60,18 @@ namespace DiceTowerNew
 								var playerCurrentEquipment = responseEquipment.CurrentPlayerEquipment;
 
 								_resultUINewEquipment.ShowPopUp(iconNewEquipment, responseEquipment.EquipmentReward, iconCurrentEquipment, responseEquipment.CurrentEquipment /*,  playerCurrentEquipment */);
-
-								//Tooltip
-								for (int i = 0; i < playerCurrentEquipment.Count; i++)
-								{
-									var equipmentType = playerCurrentEquipment[i].EquipmentType.ToString();
-									var equipmentName = playerCurrentEquipment[i].EquipValue.Name.ToString();
-									_resultUINewEquipment._Icons[i].sprite = _assetManager.LoadSprite(spriteContainer, equipmentType + "_" + equipmentName);
-
-									var buttonIndex = i;
-									var buttonEquipmentType = equipmentType;
-									var buttonEquipmentName = equipmentName;
-
-									_resultUINewEquipment._equipmentButtons[i].onClickEvent.AddListener(() =>
-									 {
-										//  Debug.Log(":::::: presiono:::::::::");
-										//  Debug.Log("Presionó el botón: " + buttonIndex);
-										//  Debug.Log("Tipo de equipo: " + buttonEquipmentType);
-										//  Debug.Log("Nombre del equipo: " + buttonEquipmentName);
-										 _resultUINewEquipment._toolTip.SetActive(true);
-										//  _resultUINewEquipment._toolTipDicesText.SetActive(true);
-									 });
-								}
+								_resultUINewEquipment.OnEquip = () => SetEquip(info, onContinue); ;
+								_resultUINewEquipment.OnDiscard = () => DiscardEquip(info, onContinue);
+								_resultUINewEquipment.ShowToolTip(playerCurrentEquipment, spriteContainer, _assetManager);
 
 							});
 				}
 			}
-			_resultUINewEquipment.OnEquip = () => SetEquip(info, onContinue); ;
-			_resultUINewEquipment.OnDiscard = () => DiscardEquip(info, onContinue);
+			else //No bet
+			{
+				ShowFinalResult(info, onContinue);
+			}
 
-
-			// TODO: rewards
-			//info.Rewards
 			var isPlayerWin = info.ActivityResultType == ActivityResultType.PlayerVictory;
 			_resultUI.SetWin(isPlayerWin);
 			_resultUI.SetBetCoins(info.Bet.GetBet);
@@ -100,7 +80,6 @@ namespace DiceTowerNew
 			_resultUI.SetHealthValue(info.TotalLife, info.RoomStartingLife);
 			_resultUI.OnContinue = () =>
 			{
-				//HideResults();
 				onContinue();
 			};
 		}
