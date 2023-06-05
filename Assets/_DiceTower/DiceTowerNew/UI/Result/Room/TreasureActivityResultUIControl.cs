@@ -63,13 +63,7 @@ namespace DiceTowerNew
 									_resultUINewEquipment._Icons[i].sprite = _assetManager.LoadSprite(spriteContainer, equipmentType + "_" + equipmentName);
 									 _resultUINewEquipment._equipmentButtons[i].onClickEvent.AddListener(()=>
 									 {
-									 	Debug.Log(":::::: presiono:::::::::eliminar");
-										_resultUINewEquipment._toolTip.SetActive(true);
-									 });
-									 _resultUINewEquipment._equipmentButtons[i].AddBehaviour(Doozy.Runtime.UIManager.UIBehaviour.Name.PointerClick).Event.AddListener(()=>
-									 {
-									 	Debug.Log(":::::: presiono Behaviour:::::::::eliminar");
-										_resultUINewEquipment._toolTip.SetActive(true);
+										// _resultUINewEquipment._toolTip.SetActive(true);
 									 });
 								}
 

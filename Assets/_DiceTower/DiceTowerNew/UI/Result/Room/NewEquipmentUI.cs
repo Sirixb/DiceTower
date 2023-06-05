@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using Doozy.Runtime.UIManager.Components;
 using TMPro;
 using UnityEngine;
@@ -36,6 +37,7 @@ namespace DiceTowerNew
         [Space(30)]
         [Header("ToolTip")]
         public GameObject _toolTip;
+        public RectTransform _toolTipArrow;
         [SerializeField] private TextMeshProUGUI _toolTipNameText;
         [SerializeField] private Image _ToolTipIcon;
         [SerializeField] private TextMeshProUGUI _toolTipLevelText;
@@ -73,7 +75,7 @@ namespace DiceTowerNew
         {
             _Icon.sprite = iconCurrentEquipment;
             _NameTitleText.text = "Equipped " + currentEquipment.EquipmentType.ToString();
-            _NameText.text = currentEquipment.EquipmentType.ToString() + " "+currentEquipment.EquipValue.Name.ToString();
+            _NameText.text = currentEquipment.EquipmentType.ToString() + " " + currentEquipment.EquipValue.Name.ToString();
             _LevelText.text = currentEquipment.Level.ToString();
 
             for (int i = 0; i < _DicesText.Length; i++)
@@ -86,7 +88,7 @@ namespace DiceTowerNew
         {
             _newIcon.sprite = icon;
             _newNameTitleText.text = "New " + newEquipment.Type.ToString();
-            _newNameText.text = newEquipment.Type.ToString()+ " "+ newEquipment.Value.Name.ToString();
+            _newNameText.text = newEquipment.Type.ToString() + " " + newEquipment.Value.Name.ToString();
             _newLevelText.text = newEquipment.Level.ToString();
 
             for (int i = 0; i < _newDicesText.Length; i++)
@@ -97,6 +99,38 @@ namespace DiceTowerNew
         }
 
         public void HidePopUp()
+        {
+            gameObject.SetActive(false);
+        }
+
+        public void ShowToolTip(List<Equipment> playerCurrentEquipment, string spriteContainer, GameAssetsManager gameAssetsManager)
+        {
+            //Tooltip
+            for (int i = 0; i < playerCurrentEquipment.Count; i++)
+            {
+                var equipmentType = playerCurrentEquipment[i].EquipmentType.ToString();
+                var equipmentName = playerCurrentEquipment[i].EquipValue.Name.ToString();
+                var equipmentLevel = playerCurrentEquipment[i].Level.ToString();
+                var equipmentEfect = playerCurrentEquipment[i].Effect.ToString();
+                var equipmentDice = playerCurrentEquipment[i].Dices;
+                var equipmentIcon = _Icons[i].sprite = gameAssetsManager.LoadSprite(spriteContainer, equipmentType + "_" + equipmentName);
+
+                _equipmentButtons[i].onClickEvent.AddListener(() =>
+                 {
+                     _toolTip.SetActive(true);
+                     _toolTipArrow.position = _equipmentButtons[i].rectTransform.position;
+                     _toolTipNameText.text = equipmentType + " " + equipmentName;
+                     _toolTipLevelText.text = equipmentLevel;
+                     _toolTipEffectNameText.text = "Effect: " + equipmentEfect;
+                     _ToolTipIcon.sprite = equipmentIcon;
+                     for (int o = 0; o < equipmentDice.Length; o++)
+                     {
+                         _toolTipDicesText[o].text = equipmentDice[o].DieValue.ToString();
+                     }
+                 });
+            }
+        }
+        public void HideToolTip()
         {
             gameObject.SetActive(false);
         }
