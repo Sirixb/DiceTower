@@ -53,7 +53,7 @@ namespace DiceTowerNew
                 {
                     var die = _pool.Spawn<PlayerDieUI>(PoolType.PlayerDicePool, Consts.IDs.PlayerDieAssetBundleID, _parent.transform.position, _parent);
                     die.Configure(_canvas);
-
+                 
                     _dices.Add(die);
                 }
             }
@@ -112,6 +112,7 @@ namespace DiceTowerNew
                 die.SetValue(dice[i].Item1.DieValue.ToString());
                 die.SetActiveDie(true);
 
+                die.SetDieColor(Utils.GetDieEffectColor(dice[i].Item2));
                 DieInteraction(i, interactable);
 
                 var index = i;

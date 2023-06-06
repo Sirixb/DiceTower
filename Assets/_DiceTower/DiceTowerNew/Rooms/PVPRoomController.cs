@@ -16,7 +16,7 @@ namespace DiceTowerNew
         private PVPPlayerDecision _playerDecision;
         private PVPStealResultType _stealResult;
 
-        public PVPRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager) : base(clientSender, camera)
+        public PVPRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager) : base(clientSender, camera, assetManager)
         {
             _assetManager= assetManager;
             _enemy = null;

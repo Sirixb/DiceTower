@@ -44,8 +44,8 @@ namespace DiceTowerNew
 
 								var spriteContainer = Consts.IDs.Sprite.UpgradeIconsContainer;
 
-								var currentEquipmentType = EquipmentBDInfo.CurrentSwordEquipment.EquipmentType.ToString();
-								var currentEquipmentName = EquipmentBDInfo.CurrentSwordEquipment.EquipValue.Name.ToString();
+								var currentEquipmentType = EquipmentBDInfo.CurrentEquipment.EquipmentType.ToString();
+								var currentEquipmentName = EquipmentBDInfo.CurrentEquipment.EquipValue.Name.ToString();
 								var iconCurrentEquipment = _assetManager.LoadSprite(spriteContainer, currentEquipmentType + "_" + currentEquipmentName);
 
 
@@ -53,7 +53,7 @@ namespace DiceTowerNew
 								var rewardEquipmentName = EquipmentBDInfo.EquipmentReward.Value.Name.ToString();
 								var iconNewEquipment = _assetManager.LoadSprite(spriteContainer, rewardEquipmentType + "_" + rewardEquipmentName);
 
-								var playerCurrentEquipment = EquipmentBDInfo.playerCurrentEquipment;
+								var playerCurrentEquipment = EquipmentBDInfo.CurrentPlayerEquipment;
 
 
 								for (int i = 0; i < playerCurrentEquipment.Count; i++)
@@ -61,9 +61,13 @@ namespace DiceTowerNew
 									var equipmentType = playerCurrentEquipment[i].EquipmentType.ToString();
 									var equipmentName = playerCurrentEquipment[i].EquipValue.Name.ToString();
 									_resultUINewEquipment._Icons[i].sprite = _assetManager.LoadSprite(spriteContainer, equipmentType + "_" + equipmentName);
+									 _resultUINewEquipment._equipmentButtons[i].onClickEvent.AddListener(()=>
+									 {
+										// _resultUINewEquipment._toolTip.SetActive(true);
+									 });
 								}
 
-								_resultUI.OnContinue = () => _resultUINewEquipment.ShowPopUp(iconNewEquipment, EquipmentBDInfo.EquipmentReward, iconCurrentEquipment, EquipmentBDInfo.CurrentSwordEquipment/*,  playerCurrentEquipment */);
+								_resultUI.OnContinue = () => _resultUINewEquipment.ShowPopUp(iconNewEquipment, EquipmentBDInfo.EquipmentReward, iconCurrentEquipment, EquipmentBDInfo.CurrentEquipment/*,  playerCurrentEquipment */);
 							});
 						
 				_resultUINewEquipment.OnEquip = () => SetEquip(onContinue); ;

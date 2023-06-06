@@ -58,8 +58,7 @@ namespace DiceTowerNew
                 }
 
                 var icon = gameAssetsManager.LoadSprite(
-                    Consts.IDs.Sprite.UpgradeIconsContainer, 
-                    equipment.EquipmentType.ToString());
+                    Consts.IDs.Sprite.UpgradeIconsContainer, equipment.GetEquipmentIconName());
 
                 _nemesisEquipments[i].Equipment.SetInfo(icon, equipment.Level.ToString());
             }

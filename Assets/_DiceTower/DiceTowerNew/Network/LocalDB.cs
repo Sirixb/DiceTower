@@ -39,7 +39,7 @@ namespace DiceTowerNew
             };
 
             var equipment = new PlayerEquipment();
-
+			
             equipment.SetEquipment(EquipmentType.Sword, SwordEquipment.Default);
             equipment.SetEquipment(EquipmentType.Helmet, HelmetEquipment.Default);
             equipment.SetEquipment(EquipmentType.Armor, ArmorEquipment.Default);
@@ -109,16 +109,21 @@ namespace DiceTowerNew
         {
             _unlockedEquipment = new List<Equipment>();
 
+
             var str = assetDatabase.LoadTextFile(Consts.IDs.EquipmentData);
 
             _equipmentDatabase = JsonConvert.DeserializeObject<Dictionary<EquipmentType, List<Equipment>>>(str);
 
-			//for (int i = 0; i < _equipmentDatabase.Count; i++)
-			//{
-			//	_unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
-			//}
-			
-			 _equipmentRoulette = new List<Equipment>()
+   //         // REMOVE THIS!
+			//WriteUnlockedEquipment(EquipmentType.Belt, BeltEquipment.MiddleComfort);
+
+
+            //for (int i = 0; i < _equipmentDatabase.Count; i++)
+            //{
+            //	_unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
+            //}
+
+            _equipmentRoulette = new List<Equipment>()
 			{
 				new Equipment()
 				{
@@ -310,6 +315,7 @@ namespace DiceTowerNew
                 new EnemyEquipment(0)
                 {
                     EquipmentType = EquipmentType.Sword,
+                    EquipValue = SwordEquipment.Default,
                     Dices = new Die[] {
                         new Die() { DieValue = 1, IsCritic = false  },
                         new Die() { DieValue = 3, IsCritic = false  },
@@ -319,6 +325,7 @@ namespace DiceTowerNew
                 new EnemyEquipment(1)
                 {
                     EquipmentType = EquipmentType.Armor,
+                    EquipValue = ArmorEquipment.Default,
                     Dices = new Die[] {
                         new Die() { DieValue = 0, IsCritic = false  },
                         new Die() { DieValue = 2, IsCritic = false  },
@@ -328,6 +335,7 @@ namespace DiceTowerNew
                 new EnemyEquipment(2)
                 {
                     EquipmentType = EquipmentType.Gloves,
+                    EquipValue = GlovesEquipment.Default,
                     Dices = new Die[]{
                         new Die() { DieValue = 0, IsCritic = false  },
                         new Die() { DieValue = 4, IsCritic = false  },
@@ -337,6 +345,7 @@ namespace DiceTowerNew
                 new EnemyEquipment(3)
                 {
                     EquipmentType = EquipmentType.Helmet,
+                    EquipValue = HelmetEquipment.Default,
                     Dices = new Die[] {
                         new Die() { DieValue = 3, IsCritic = false  },
                         new Die() { DieValue = 3, IsCritic = false  },
@@ -346,6 +355,7 @@ namespace DiceTowerNew
                 new EnemyEquipment(4)
                 {
                     EquipmentType = EquipmentType.Boots,
+                    EquipValue = BootsEquipment.Default,
                     Dices = new Die[] {
                         new Die() { DieValue = 0, IsCritic = false  },
                         new Die() { DieValue = -2, IsCritic = false  },
@@ -355,6 +365,7 @@ namespace DiceTowerNew
                 new EnemyEquipment(5)
                 {
                     EquipmentType = EquipmentType.Belt,
+					EquipValue = BeltEquipment.Default,
                     Dices = new Die[]{
                         new Die() { DieValue = -3, IsCritic = false  },
                         new Die() { DieValue = -3, IsCritic = false  },

@@ -144,12 +144,12 @@ namespace DiceTowerNew {
 	public class S2C_ReqEquipment : S2C_ResponseBase
 	{
 		public EquipmentReward EquipmentReward{get;set;}
-		public Equipment CurrentSwordEquipment{get;set;}
-		public List<Equipment> playerCurrentEquipment{get;set;}
+		public Equipment CurrentEquipment{get;set;}
+		public List<Equipment> CurrentPlayerEquipment{get;set;}
 		
 		public S2C_ReqEquipment()
 		{
-			playerCurrentEquipment = new List<Equipment>();
+			CurrentPlayerEquipment = new List<Equipment>();
 		}
 		
 	}

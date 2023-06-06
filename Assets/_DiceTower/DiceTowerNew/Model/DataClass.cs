@@ -252,11 +252,10 @@ namespace DiceTowerNew
         public int Difference { get; set; }
         public PairCompare PairCompare { get; set; }
 
-        public int PlayerStartingLife { get; set; }
-        public int PlayerLifeOnCompare { get; set; }
+        public LifePairing PlayerLifePairing { get; set; }
+        public LifePairing EnemyLifePairing { get; set; }
 
-        public int EnemyStartingLife { get; set; }
-        public int EnemyLifeOnCompare { get; set; }
+        public int WeaknessAdvantage { get; set; }
 
         // Commented because Human enemies don't have weakness
         //public int WeaknessAdvantage { get; set; }
@@ -268,13 +267,20 @@ namespace DiceTowerNew
     }
 
     [Serializable]
+    public class LifePairing 
+    {
+        public int StartingLife { get; set; }
+        public int EndLife { get; set; }
+        public int LifeOnCompare { get; set; }
+    }
+
+    [Serializable]
     public class PairCompareThreshold : PairCompareResultBase
     {
         //public PairCompareResultType Result { get; set; }
         [JsonIgnore] public override bool IsWin => ((int)Result) <= 0;
 
-        // TODO: check with Reynardo why it's not here before
-        public int WeaknessAdvantage { get; set; }
+        
     }
     
     [Serializable]
@@ -393,6 +399,7 @@ namespace DiceTowerNew
 
         // The current bet value to add in each enemy die
         public int CurrentDiceValueToAddOnDoubleBet { get; private set; }
+        public Effect Weakness { get; set; }
 
         public EnemyBaseData()
         {
@@ -536,7 +543,7 @@ namespace DiceTowerNew
         {
             Thresholds = new EnemyThreshold[]
             {
-                new EnemyThreshold(0, new Threshold(1, 3))
+                new EnemyThreshold(0, new Threshold(1,3))
             };
 
             DiceAndThresholdAvailableCount = GetDiceAndThresholdBaseCount();
@@ -713,8 +720,6 @@ namespace DiceTowerNew
     {
         public EquipmentType EquipmentType { get; set; }
         public AbstractEnum EquipValue { get; set; } // Set the actual equioment enum (sword, helmet, boots etc..)
-        public string IconID { get; set; }
-
         [Obsolete("Should not be used here, but in the player data")]
         public int Level { get; set; } = 1;
         public Die[] Dices { get; set; }

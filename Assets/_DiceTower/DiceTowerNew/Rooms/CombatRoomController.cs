@@ -13,7 +13,7 @@ namespace DiceTowerNew
 
 
         // If another room needs any of these please abstract.
-        public CombatRoomController(ClientMsgSender clientSender, Camera camera) : base(clientSender, camera) 
+        public CombatRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager) : base(clientSender, camera, assetManager) 
         { 
             _enemiesInRoom = new();
         }

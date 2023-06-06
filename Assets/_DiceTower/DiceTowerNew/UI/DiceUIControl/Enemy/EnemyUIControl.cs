@@ -45,6 +45,7 @@ namespace DiceTowerNew
             var die = _pool.Spawn<EnemyDieUI>(PoolType.EnemyDicePool, Consts.IDs.EnemyDieAssetBundleID, _elementParent.transform.position, _elementParent);
 
             die.SetDieIndex(enemyDieIndex.Index);
+            die.SetDieColor(Utils.GetDieEffectColor(Enemy.EnemyData.Weakness));
             die.SetValue(enemyDieIndex.Value?.ToString() ?? "?");
             die.SetStartingPosition();
             die.SetOnDieClickEvent(() => 
