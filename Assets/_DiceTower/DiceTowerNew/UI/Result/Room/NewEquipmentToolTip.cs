@@ -12,7 +12,6 @@ namespace DiceTowerNew
         public Action OnSelect { get; set; }
         public Action OnDeselect { get; set; }
 
-        [Header("ToolTip")]
        [Header("ToolTip")]
         public GameObject _toolTip;
         [SerializeField] private TextMeshProUGUI _toolTipNameText;
