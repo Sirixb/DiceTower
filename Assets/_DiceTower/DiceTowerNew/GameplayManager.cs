@@ -20,8 +20,6 @@ namespace DiceTowerNew
 
 		private RoomsControllersContainer _roomsContainer;
 
-		[SerializeField] private EquipModalUIControl _equipModalUIControl;
-
 		public override void OnInit()
 		{
 			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager);
