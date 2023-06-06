@@ -47,7 +47,7 @@ namespace DiceTowerNew
 
         }
 
-        public void _Battle() // This Method is called from the editor
+        public void _TowerSelection() // This Method is called from the editor
         {
             ScreenManager.GoTo(ScreenCategory.Gameplay);
         }

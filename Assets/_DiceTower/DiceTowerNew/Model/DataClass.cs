@@ -885,6 +885,13 @@ namespace DiceTowerNew
     }
 
     [Serializable]
+    public class TowerBasicInfo
+    {
+        public TowerType Type { get; set; }
+        public int Level { get; set; }
+    }
+
+    [Serializable]
     public class TowerLayout
     {
         //[JsonProperty] public TowerType Type { get; set; }
