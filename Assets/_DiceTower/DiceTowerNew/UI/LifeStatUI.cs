@@ -16,7 +16,7 @@ namespace DiceTowerNew {
             if (value < 0)
                 value = 0;
 
-            if (!_initialLife.HasValue && initialLife.HasValue)
+            if (initialLife.HasValue)
                 _initialLife = value;
 
             if (_progressBarImage is not null)

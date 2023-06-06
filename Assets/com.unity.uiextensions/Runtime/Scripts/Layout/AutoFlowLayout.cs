@@ -49,6 +49,8 @@ namespace UnityEngine.UI.Extensions
 
         public override void CalculateLayoutInputHorizontal()
         {
+            if (!enabled) return;
+
             if (startAxis == Axis.Horizontal)
             {
                 base.CalculateLayoutInputHorizontal();
@@ -65,16 +67,22 @@ namespace UnityEngine.UI.Extensions
 
         public override void SetLayoutHorizontal()
         {
+            if (!enabled) return;
+
             SetLayout(0, false);
         }
 
         public override void SetLayoutVertical()
         {
+            if (!enabled) return;
+
             SetLayout(1, false);
         }
 
         public override void CalculateLayoutInputVertical()
         {
+            if (!enabled) return;
+
             if (startAxis == Axis.Horizontal)
             {
                 _layoutHeight = SetLayout(1, true);
@@ -136,7 +144,7 @@ namespace UnityEngine.UI.Extensions
         /// <param name="axis">0 for horizontal axis, 1 for vertical</param>
         /// <param name="layoutInput">If true, sets the layout input for the axis. If false, sets child position for axis</param>
         public float SetLayout(int axis, bool layoutInput)
-        {
+        {           
             //container height and width
             var groupHeight = rectTransform.rect.height;
             var groupWidth = rectTransform.rect.width;

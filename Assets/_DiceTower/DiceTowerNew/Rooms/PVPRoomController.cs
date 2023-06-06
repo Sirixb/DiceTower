@@ -18,8 +18,10 @@ namespace DiceTowerNew
 
         public PVPRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager) : base(clientSender, camera, assetManager)
         {
-            _assetManager= assetManager;
+            _assetManager = assetManager;
             _enemy = null;
+            _playerDecision = PVPPlayerDecision.None;
+            _stealResult = PVPStealResultType.None;
         }
 
         protected override async void OnInitialized(PlayerRunData runData, PVPRoomData roomData) 
@@ -169,7 +171,7 @@ namespace DiceTowerNew
             _enemy.InteractionEnabled(false);
 
             _enemy.OnBetIncreased();
-            RoomUI.SetNemesisLifeValue(_enemy.EnemyData.Life, _enemy.EnemyData.StartingLife);
+            RoomUI.SetNemesisLifeValue(_enemy.EnemyData.Life, _enemy.EnemyData.Life);
         }
 
         protected override void InstanceEnemy(PVPRoomData roomData) 
@@ -255,20 +257,20 @@ namespace DiceTowerNew
                 for (int i = 0; i < res.Results.Length; i++) 
                 {
                     var comparisonResult = res.Results[i];
-                    var enemyHealth = comparisonResult.EnemyStartingLife;
-
                     var playerDie = RoomUI.DiceUI.GetDieUI(comparisonResult.PairCompare.PlayerDieIndex);
                     var enemyDie = _enemy.EnemyUIControl.GetDieUI(comparisonResult.PairCompare.EnemyDiceAndThresholdIndex);
 
                     // If the Hero won the match, kill the enemy and show its damage feedback
                     if (comparisonResult.IsWin)
                     {
-                        enemyHealth -= comparisonResult.EnemyLifeOnCompare;
-                        RoomUI.SetEnemyDamageFeedback(_enemy, enemyHealth, $"-{comparisonResult.EnemyLifeOnCompare}");
+                        RoomUI.SetEnemyDamageFeedback(
+                            _enemy, 
+                            comparisonResult.EnemyLifePairing.EndLife, 
+                            $"{(comparisonResult.EnemyLifePairing.LifeOnCompare == 0 ? "" : "-")}{comparisonResult.EnemyLifePairing.LifeOnCompare}");
                     }
                     else // If not, show the hero damage feedback
                     {
-                        RoomUI.SetPlayerDamageFeedback(_heroController, $"-{comparisonResult.PlayerLifeOnCompare}");
+                        RoomUI.SetPlayerDamageFeedback(_heroController, $"-{comparisonResult.PlayerLifePairing.LifeOnCompare}");
                     }
 
                     yield return ShowEnemyPairing(_enemy, comparisonResult);
@@ -306,7 +308,8 @@ namespace DiceTowerNew
         protected override void OnClosed() 
         {
             GameObject.Destroy(_enemy.gameObject);
-
+            _playerDecision = PVPPlayerDecision.None;
+            _stealResult = PVPStealResultType.None;
             Debug.Log("Closing PVP room");
         }
     }

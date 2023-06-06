@@ -138,7 +138,7 @@ namespace DiceTowerNew
                     // If the Hero won the comparisson, make damage to the enemy and show its on feedback text
                     if (comparisonResult.IsWin)
                     {
-                        RoomUI.SetEnemyDamageFeedback(enemy, $"-{comparisonResult.Difference + 1}");
+                        RoomUI.SetEnemyDamageFeedback(enemy, $"-{comparisonResult.Difference}");
                     }
                     else // If not, show the hero damage feedback
                     {

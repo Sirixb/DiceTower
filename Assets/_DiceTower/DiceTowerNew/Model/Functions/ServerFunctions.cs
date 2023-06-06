@@ -443,7 +443,7 @@ namespace DiceTowerNew
 							{
 								StartingLife = enemyData.Life,
                                 LifeOnCompare = compare.Difference,
-                                EndLife = enemyData.Life = Math.Clamp(enemyData.Life - (compare.Difference + 1), 0, int.MaxValue)
+                                EndLife = enemyData.Life = Math.Clamp(enemyData.Life - (compare.Difference > 0 ? compare.Difference : 1), 0, int.MaxValue)
                             };
 
 							// Check if the enemy is a nonhuman and if him has set the option to destroy the die
@@ -1159,9 +1159,9 @@ namespace DiceTowerNew
                         // Save every currency modification
                         _db.WriteCurrency(CurrencyType.CO, goldCurrencyData);
                     }
-					else if (pvpRoomData.PlayerDecision is not PVPPlayerDecision.Steal && pvpRoomData.StealResultType is PVPStealResultType.NemesisStolen)
+					else if (pvpRoomData.PlayerDecision is PVPPlayerDecision.Steal && pvpRoomData.StealResultType is not PVPStealResultType.FailAndScape)
 					{
-						// If the player accepts the fiht at start, the bet is double (recover the initial bet and win the same amount)
+						// If the player accepts the fight at start, the bet is double (recover the initial bet and win the same amount)
 						goldCurrencyData += playerRunData.Bet.GetBet;
 					}
 

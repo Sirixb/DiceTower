@@ -51,7 +51,7 @@ namespace DiceTowerNew {
 
             if (wonRewards)
             {
-                _descriptionText.text += $"\n\nYou have won equipment";
+                _descriptionText.text += $"\nYou have won equipment";
             }
         }
 
