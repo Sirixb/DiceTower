@@ -17,6 +17,7 @@ namespace DiceTowerNew
 
         [SerializeField] private TextMeshProUGUI[] _dicesText;
         [SerializeField] private TextMeshProUGUI _levelText;
+        [SerializeField] private TextMeshProUGUI _upgradeDetailsText;
         [SerializeField] private TextMeshProUGUI _priceAmountText;
         [SerializeField] private TextMeshProUGUI _equipNameText;
         [SerializeField] private TextMeshProUGUI _maxLevelText;
@@ -39,8 +40,20 @@ namespace DiceTowerNew
         {
             gameObject.SetActive(true);
             _icon.sprite = icon;
+            _currentEquipment = equipment;
 
-            _levelText.text = equipment.Level.ToString();
+            var isMaxLevel = equipment.Level >= Consts.MaxEquipmentUpgradeLevel;
+            _upgradeDetailsText.gameObject.SetActive(!isMaxLevel);
+
+            if (!isMaxLevel)
+            {
+                _levelText.text = $"Level {equipment.Level} of {Consts.MaxEquipmentUpgradeLevel}";
+            }
+            else
+            {
+                _levelText.text = "Max Level";
+            }
+
             _equipNameText.text = equipment.EquipmentType + ": " + equipment.EquipValue.Name;
             _effectNameText.text = "Effect: " + equipment.Effect.ToString() + "\n";
 
@@ -49,28 +62,38 @@ namespace DiceTowerNew
                 _dicesText[i].text = equipment.Dices[i].DieValue.ToString();
             }
 
-            _currentEquipment = equipment;
-
-            var costAmount = cost.Currencies[0].Item2;
-
-            var canBuy = playerCoins >= costAmount;
-            var enoughtToBattle_test = playerCoins - costAmount >= 4; // this is to prevent the coins reaching below zero when in battle.
-
-            _onUpgrade.interactable = canBuy && enoughtToBattle_test;
-
-            if (canBuy && enoughtToBattle_test)
+           
+            if (!isMaxLevel)
             {
-                _priceAmountText.text = $"Upgrade \n ({cost.Currencies[0].Item2})";
+                var costAmount = cost.Currencies[0].Item2;
+
+                var canBuy = playerCoins >= costAmount;
+                var enoughtToBattle_test = playerCoins - costAmount >= 4; // this is to prevent the coins reaching below zero when in battle.
+
+                _onUpgrade.interactable = canBuy && enoughtToBattle_test;
+
+                if (canBuy && enoughtToBattle_test)
+                {
+                    _priceAmountText.text = $"Upgrade \n ({cost.Currencies[0].Item2})";
+                }
+                else
+                {
+                    _priceAmountText.text = $"Need {costAmount - (playerCoins - 4)} coins more!";
+                }
             }
             else
             {
-                _priceAmountText.text = $"Need {costAmount - (playerCoins - 4)} coins more!";
+                _priceAmountText.text = "Continue";
             }
         }
 
         public void _OnUpgradeClick()
         {
-            OnReqUpgrade?.Invoke(_currentEquipment.EquipmentType, _currentEquipment.EquipValue);
+            if (_currentEquipment.Level < Consts.MaxEquipmentUpgradeLevel)
+            {
+                OnReqUpgrade?.Invoke(_currentEquipment.EquipmentType, _currentEquipment.EquipValue);
+            }
+
             _OnClose();
         }
 

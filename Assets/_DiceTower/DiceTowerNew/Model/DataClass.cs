@@ -248,6 +248,8 @@ namespace DiceTowerNew
         public int EnemyStartingLife { get; set; }
         public int EnemyLifeOnCompare { get; set; }
 
+        public int WeaknessAdvantage { get; set; }
+
         // Commented because Human enemies don't have weakness
         //public int WeaknessAdvantage { get; set; }
         [JsonIgnore] public abstract bool IsWin { get; }
@@ -263,8 +265,7 @@ namespace DiceTowerNew
         //public PairCompareResultType Result { get; set; }
         [JsonIgnore] public override bool IsWin => ((int)Result) <= 0;
 
-        // TODO: check with Reynardo why it's not here before
-        public int WeaknessAdvantage { get; set; }
+        
     }
     
     [Serializable]
@@ -379,6 +380,7 @@ namespace DiceTowerNew
         public bool IsAlive { get; private set; }
 
         public virtual int OnBetValueToAdd => 1;
+        public Effect Weakness { get; set; }
 
         public EnemyBaseData()
         {

@@ -1,9 +1,12 @@
+using Doozy.Runtime.Reactor.Targets;
 using Doozy.Runtime.UIManager;
+using Doozy.Runtime.UIManager.Animators;
 using Doozy.Runtime.UIManager.Components;
 using System;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
@@ -13,6 +16,9 @@ namespace DiceTowerNew
         [SerializeField] protected CanvasGroup _canvasGroup;
         [SerializeField] protected UIButton _dieButton;
         [SerializeField] protected TMP_Text _dieValueText;
+        [SerializeField] protected Image _dieBackground;
+
+        [SerializeField] private UISelectableColorAnimator _colorAnimator;
 
         public Action OnDieCliked;
         protected RectTransform _rectTransform;
@@ -22,6 +28,19 @@ namespace DiceTowerNew
         public Vector3 DicePosition => _dieButton?.transform.position ?? transform.position;
         public Vector3 DieSizeDelta => RectTransform.sizeDelta;
         protected RectTransform RectTransform { get => _rectTransform ?? (_rectTransform = transform as RectTransform); }
+
+        public void SetDieColor(Color32 color)
+        {
+           // _colorTarget.color = color;
+
+            _colorAnimator.normalAnimation.startColor = color;
+            _colorAnimator.highlightedAnimation.startColor = color;
+            _colorAnimator.pressedAnimation.startColor = color;
+            _colorAnimator.selectedAnimation.startColor = color;
+            _colorAnimator.disabledAnimation.startColor = color;
+
+            _dieBackground.color = color;
+        }
 
         private void Start()
         {
