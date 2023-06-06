@@ -62,16 +62,16 @@ namespace DiceTowerNew
                 _dicesText[i].text = equipment.Dices[i].DieValue.ToString();
             }
 
-
-            var costAmount = cost.Currencies[0].Item2;
-
-            var canBuy = playerCoins >= costAmount;
-            var enoughtToBattle_test = playerCoins - costAmount >= 4; // this is to prevent the coins reaching below zero when in battle.
-
-            _onUpgrade.interactable = canBuy && enoughtToBattle_test;
-
+           
             if (!isMaxLevel)
             {
+                var costAmount = cost.Currencies[0].Item2;
+
+                var canBuy = playerCoins >= costAmount;
+                var enoughtToBattle_test = playerCoins - costAmount >= 4; // this is to prevent the coins reaching below zero when in battle.
+
+                _onUpgrade.interactable = canBuy && enoughtToBattle_test;
+
                 if (canBuy && enoughtToBattle_test)
                 {
                     _priceAmountText.text = $"Upgrade \n ({cost.Currencies[0].Item2})";
