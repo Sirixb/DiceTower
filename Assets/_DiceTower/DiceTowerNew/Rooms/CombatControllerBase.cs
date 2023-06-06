@@ -78,17 +78,17 @@ namespace DiceTowerNew
 
 		protected abstract void InstanceEnemy(Data roomData);
 
-		protected void UpdateStats(int playerLife, string coinText, int totalCoins, int? initialLife = null)
-		{
-			RoomUI.StatsUI.SetCoinsValue(coinText, totalCoins);
-			RoomUI.StatsUI.SetLifeValue(playerLife, initialLife);
-		}
+        protected void UpdateStats(int playerLife, string coinText, int? totalCoins = null, int? initialLife = null)
+        {
+            RoomUI.StatsUI.SetCoinsValue(coinText, totalCoins);
+            RoomUI.StatsUI.SetLifeValue(playerLife, initialLife);
+        }
 
-		protected void OnRollDice() 
-		{
-			// req server to roll the dices
-			_netSender.ReqDiceRoll(RoomData.CurrentDiceCount, S2C_ReqDiceRollReceive);
-		}
+        protected virtual void OnRollDice() 
+        {
+            // req server to roll the dices
+            _netSender.ReqDiceRoll(RoomData.CurrentDiceCount, S2C_ReqDiceRollReceive);
+        }
 
 		protected void OnPlayerDieClicked(PlayerDieUI playerDie, DiePairInfo dieInfo)
 		{
@@ -202,13 +202,14 @@ namespace DiceTowerNew
 				() => SetEnemyAbleToInteract(true));
 
 			// Set and Play the Enemy animation according if he won or not
-			enemy.StateMachineController.SetAndPlayAnimation(
-				comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack,
-				comparisonResult.IsWin
-					? !comparisonResult.PairCompare.IsSomeoneDead && enemy.EnemyData.IsAlive 
-						? new[] { StateMachineAnimationType.Idle } : new[] { StateMachineAnimationType.Death }
-						: new[] { StateMachineAnimationType.Idle },
-				() => SetEnemyAbleToInteract(true));
+            enemy.StateMachineController.SetAndPlayAnimation(
+                comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack,
+                comparisonResult.IsWin
+                    ? comparisonResult.PairCompare.IsSomeoneDead && !enemy.EnemyData.IsAlive 
+                        ? new[] { StateMachineAnimationType.Death }
+                        : new[] { StateMachineAnimationType.Idle } 
+                    : new[] { StateMachineAnimationType.Idle },
+                () => SetEnemyAbleToInteract(true));
 		}
 
 		private void HidePairingFeedback(IEnemyBase enemy) 
@@ -256,40 +257,37 @@ namespace DiceTowerNew
 			}
 		}
 
-		protected virtual void CheckRoomActivityStatus(PlayerRunData runData)
-		{
-			SetEnemiesInteraction(false);
+        protected virtual void CheckRoomActivityStatus()
+        {
+            SetEnemiesInteraction(false);
 
-			_netSender.ReqCombatRoomActivityResult(msg =>
-			{
-				if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
-				{
+            // In each sub-class, check if the room activity is finished calling the specific sub-class request
+        }
 
-					if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
-					{
-						Debug.Log("Room is clear, player wins!");
+        protected void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
+        {
+            if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
+            {
 
-						OnRoomActivityFinished.Invoke(msg.ResultInfo);
-					}
-					else
-					{
-						Debug.Log("Player died, run lost");
-						_heroController.StateMachineController.SetAndPlayAnimation(
-							StateMachineAnimationType.Death,
-							onCompleteAnimations: () => {
-								_netSender.ReqCombatRoomActivityResult(msg =>
-								{
-									OnRoomActivityFinished.Invoke(msg.ResultInfo);
-								});
-							});
-					}
-				}
+                if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
+                {
+                    Debug.Log("Room is clear, player wins!");
 
-				RoomUI.DiceUI.Restart(msg.ResultInfo.ActivityResultType is ActivityResultType.None or ActivityResultType.InProccess);
+                    OnRoomActivityFinished.Invoke(msg.ResultInfo);
+                }
+                else
+                {
+                    Debug.Log("Player died, run lost");
+                    _heroController.StateMachineController.SetAndPlayAnimation(
+                        StateMachineAnimationType.Death,
+                        onCompleteAnimations: () => {
+                            OnRoomActivityFinished.Invoke(msg.ResultInfo);
+                        });
+                }
+            }
 
-			});
-		}
-
+            RoomUI.DiceUI.Restart(msg.ResultInfo.ActivityResultType is ActivityResultType.None or ActivityResultType.InProccess);
+        }
 		protected abstract void SetEnemiesInteraction(bool enabled);
 
 		protected abstract override void OnClosed();

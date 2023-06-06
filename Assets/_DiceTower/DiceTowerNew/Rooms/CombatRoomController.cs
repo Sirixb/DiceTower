@@ -90,8 +90,6 @@ namespace DiceTowerNew
 
         protected override void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg) 
         {
-            base.S2C_ReqDoubleBet(msg);
-
             if (msg.Success == ErrorCode.Success) 
             {
                 if (msg.Bet.IsBetDoubled) 
@@ -106,6 +104,8 @@ namespace DiceTowerNew
                     }
                 }
             }
+
+            base.S2C_ReqDoubleBet(msg);
         }
 
         protected override void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res)
@@ -138,7 +138,7 @@ namespace DiceTowerNew
                     // If the Hero won the comparisson, make damage to the enemy and show its on feedback text
                     if (comparisonResult.IsWin)
                     {
-                        RoomUI.SetEnemyDamageFeedback(enemy, $"-{comparisonResult.Difference + 1}");
+                        RoomUI.SetEnemyDamageFeedback(enemy, $"-{comparisonResult.Difference}");
                     }
                     else // If not, show the hero damage feedback
                     {
@@ -163,9 +163,19 @@ namespace DiceTowerNew
 
                 _netSender.ReqPlayerRunData(msg =>
                 {
-                    CheckRoomActivityStatus(msg.RunData);
+                    CheckRoomActivityStatus();
                 });
             }
+        }
+
+        protected override void CheckRoomActivityStatus()
+        {
+            base.CheckRoomActivityStatus();
+
+            _netSender.ReqCombatRoomActivityResult(msg =>
+            {
+                OnGetCombatRoomActivityRequest(msg);
+            });
         }
 
         protected override void OnClosed() 

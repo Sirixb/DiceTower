@@ -87,5 +87,20 @@ namespace DiceTowerNew {
         {
             throw new NotImplementedException();
         }
+
+        public void ReqPVPStealRollDie(Action<S2C_ReqPVPStealRollDie> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqPVPPlayerDecision(C2S_ReqPVPPlayerDecision msg, Action<S2C_ResponseBase> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqPVPCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

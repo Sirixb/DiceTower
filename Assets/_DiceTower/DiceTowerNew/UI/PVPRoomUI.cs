@@ -1,15 +1,22 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
+﻿using Doozy.Runtime.Reactor.Animators;
+using Doozy.Runtime.UIManager.Components;
+using Doozy.Runtime.UIManager.Containers;
+using System;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 
-namespace DiceTowerNew {
+namespace DiceTowerNew
+{
     public class PVPRoomUI : CombatUIBase 
     {
         [SerializeField] protected TMP_Text _enemyName;
         [SerializeField] protected Transform _enemyParent;
-        [SerializeField] protected Transform _noStealFeedback;
+
+        [SerializeField] protected UIAnimator _noStealFeedback;
+
+
+        [SerializeField] protected PVPStealCaughtPopUp _stealCaughtPopUp;
         [SerializeField] protected NemesisPopUp _nemesisPopUp;
         [SerializeField] protected LifeStatUI _nemesisLifeStatUI;
 
@@ -22,11 +29,11 @@ namespace DiceTowerNew {
         public HumanEnemy InstantiateEnemy(PVPRoomData roomData) 
         {
             _enemyParent.DestroyChildrenImmediate();
-            _enemyName.text = roomData.PVPPlayerData.DisplayName;
+            _enemyName.text = roomData.NemesisData.DisplayName;
 
             return PoolManager.Spawn<HumanEnemy>(
                 PoolType.EnemyPool,
-                Consts.IDs.GetHumanEnemy2DAssetBundleID(roomData.PVPPlayerData.EnemyType),
+                Consts.IDs.GetHumanEnemy2DAssetBundleID(roomData.NemesisData.EnemyType),
                 _enemyParent.transform.position,
                 _enemyParent);
         }
@@ -55,9 +62,14 @@ namespace DiceTowerNew {
             }
         }
 
-        public void ShowNemesisPopUp(HumanEnemyData nemesisData, Bet bet, GameAssetsManager gameAssetsManager, Action onFight, Action onSteal)
+        public void ShowNemesisPopUp(HumanEnemyData nemesisData, Bet bet, GameAssetsManager gameAssetsManager, Action<PVPPlayerDecision> onDeterminePlayerDecision)
         {
-            _nemesisPopUp.Show(nemesisData, bet, PoolManager, gameAssetsManager, onFight, onSteal);
+            _nemesisPopUp.Show(
+                nemesisData, 
+                bet, 
+                PoolManager, 
+                gameAssetsManager, 
+                onDeterminePlayerDecision);
         }
 
         public void SetNemesisLifeValue(int value, int? initialLife = null)
@@ -79,6 +91,20 @@ namespace DiceTowerNew {
             SetNemesisLifeValue(life);
         }
 
+        public async void ShowNotStealAndScapePopUp()
+        {
+            if (!_noStealFeedback.gameObject.activeInHierarchy)
+            {
+                _noStealFeedback.gameObject.SetActive(true);
+            }
+
+            await Task.Yield();
+            _noStealFeedback.Play();
+        }
         
+        public void ShowCaughtPopUp()
+        {
+            _stealCaughtPopUp.Show();
+        }
     }
 }

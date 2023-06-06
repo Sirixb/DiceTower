@@ -35,9 +35,9 @@ namespace DiceTowerNew {
             _healthCountText.text = $"{current}/{max}";
         }
 
-        public void SetBetCoins(int value)
+        public void SetBetCoins(int value, bool isUsingBet = true)
         {
-            _coinPurseText.text = $"Current bet <sprite={Consts.IDs.CoinAssetBundleID}>{value}";
+            _coinPurseText.text = $"Current {(isUsingBet ? "bet" : "purse")} <sprite={Consts.IDs.CoinAssetBundleID}>{value}";
         }
         
         public void SetCoinPurseTotal(int value)
@@ -45,9 +45,14 @@ namespace DiceTowerNew {
             _totalCoinsBagText.text = value.ToString();
         }
         
-        public void SetCoinResult(int value)
+        public void SetCoinResult(int value, bool wonRewards = false)
         {
             _descriptionText.text = $"You have {(value > 0 ? $"won {value}" : value < 0 ? $"lost {Math.Abs(value)} " : "no granted ")} gold coins.";
+
+            if (wonRewards)
+            {
+                _descriptionText.text += $"\nYou have won equipment";
+            }
         }
 
         public void SetWin(bool isPlayerWin)

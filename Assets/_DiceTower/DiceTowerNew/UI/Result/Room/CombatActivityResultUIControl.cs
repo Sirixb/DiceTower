@@ -14,7 +14,6 @@ namespace DiceTowerNew
 
 		private ClientMsgSender _sender;
 		private GameAssetsManager _assetManager;
-
 		private EquipmentReward equip;
 
 		Sprite iconNewEquipment, iconCurrentEquipment;
@@ -72,12 +71,13 @@ namespace DiceTowerNew
 				ShowFinalResult(info, onContinue);
 			}
 
-			var isPlayerWin = info.ActivityResultType == ActivityResultType.PlayerVictory;
-			_resultUI.SetWin(isPlayerWin);
-			_resultUI.SetBetCoins(info.Bet.GetBet);
-			_resultUI.SetCoinResult(isPlayerWin ? info.CoinsObtained : info.LostCoins);
-			_resultUI.SetCoinPurseTotal(info.TotalCoins);
-			_resultUI.SetHealthValue(info.TotalLife, info.RoomStartingLife);
+			_resultUI.SetWin(info.ActivityResultType is ActivityResultType.PlayerVictory);
+            _resultUI.SetBetCoins(info.Bet?.GetBet ?? info.RoomStartingCoins, info.Bet is not null);
+            _resultUI.SetCoinResult(
+				info.ActivityResultType is ActivityResultType.PlayerVictory ? info.CoinsObtained : info.LostCoins, 
+                info.Rewards?.Any(x => x is EquipmentReward /*and { IsEquip: true }*/) ?? false);
+            _resultUI.SetCoinPurseTotal(info.TotalCoins);
+            _resultUI.SetHealthValue(info.TotalLife, info.RoomStartingLife);
 			_resultUI.OnContinue = () =>
 			{
 				onContinue();
