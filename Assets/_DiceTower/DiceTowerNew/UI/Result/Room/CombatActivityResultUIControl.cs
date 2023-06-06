@@ -17,7 +17,6 @@ namespace DiceTowerNew
 
 		private EquipmentReward equip;
 
-		Sprite iconNewEquipment, iconCurrentEquipment;
 		public void Init(ClientMsgSender sender, GameAssetsManager assetManager)
 		{
 			_sender = sender;
@@ -26,7 +25,6 @@ namespace DiceTowerNew
 
 		protected override void ShowResult(CombatRoomResult info, Action onContinue)
 		{
-			// test
 			if (info.Rewards != null)
 			{
 				var reward = info.Rewards.ElementAt(0);
