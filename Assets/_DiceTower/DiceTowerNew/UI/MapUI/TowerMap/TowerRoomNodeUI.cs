@@ -8,64 +8,69 @@ using Doozy.Runtime.UIManager.Components;
 
 namespace DiceTowerNew
 {
-    public enum TowerNodeSize
-    {
-        Normal, Big
-    }
+	public enum TowerNodeSize
+	{
+		Normal, Big
+	}
 
-    public class TowerRoomNodeUI : MonoBehaviour
-    {
-        [SerializeField] private Image _image;
-        [SerializeField] private UIButton _button;
-        [SerializeField] private Image _background_Off;
-        [SerializeField] private RectTransform _roomSelectedContainer;
+	public class TowerRoomNodeUI : MonoBehaviour
+	{
+		[SerializeField] private Image _image;
+		[SerializeField] private UIButton _button;
+		[SerializeField] private Image _background_Off;
+		[SerializeField] private Image _background_QuestionMark;
+		[SerializeField] private RectTransform _roomSelectedContainer;
 
-        public Action OnClick { get; set; }
-        private bool _selected = false;
+		public Action OnClick { get; set; }
+		private bool _selected = false;
 
-        private void Awake()
-        {
-            _button.interactable = false;
-        }
+		private void Awake()
+		{
+			_button.interactable = false;
+		}
 
-        public void SetIcon(Sprite icon, TowerNodeSize size) 
-        {
-            var rect = transform as RectTransform;
+		public void SetIcon(Sprite icon, TowerNodeSize size, bool hasQuestionMark) 
+		{
+			var rect = transform as RectTransform;
 
-            _image.sprite = icon;
+			_image.sprite = icon;
+			_image.gameObject.SetActive(!hasQuestionMark);
+			_background_QuestionMark.gameObject.SetActive(hasQuestionMark);
 
-            switch (size)
-            {
-                case TowerNodeSize.Normal:
-                    rect.sizeDelta = new Vector2(160, 160);
-                    break;
-                case TowerNodeSize.Big:
-                    rect.sizeDelta = new Vector2(260, 260);
-                    break;
-            }
-        }
+			switch (size)
+			{
+				case TowerNodeSize.Normal:
+					rect.sizeDelta = new Vector2(160, 160);
+					break;
+				case TowerNodeSize.Big:
+					rect.sizeDelta = new Vector2(260, 260);
+					break;
+			} 
+		}
 
-        public void Show(bool isSelected)
-        {
-            _roomSelectedContainer.gameObject.SetActive(isSelected);
-        }
+		public void Show(bool isSelected)
+		{
+			_roomSelectedContainer.gameObject.SetActive(isSelected);
+		}
 
-        public void _OnRoomSelected()
-        {
-            _selected = true;
-            OnClick?.Invoke();
+		public void _OnRoomSelected()
+		{
+			_selected = true;
+			OnClick?.Invoke();
+			_image.gameObject.SetActive(true);
+			_background_QuestionMark.gameObject.SetActive(false);
 
-            _roomSelectedContainer.gameObject.SetActive(true);
-        }
+			_roomSelectedContainer.gameObject.SetActive(true);
+		}
 
-        public void SetUnlockState(bool unlocked)
-        {
-            _button.interactable = unlocked;
+		public void SetUnlockState(bool unlocked)
+		{
+			_button.interactable = unlocked;
 
-            if (!_selected)
-            {
-                _background_Off.gameObject.SetActive(!unlocked);
-            }
-        }
-    }
+			if (!_selected)
+			{
+				_background_Off.gameObject.SetActive(!unlocked);
+			}
+		}
+	}
 }
