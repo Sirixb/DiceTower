@@ -27,21 +27,22 @@ namespace DiceTowerNew
             _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler(_assetDatabase));
 
 
-
 			InitScreens();
 
 			Application.targetFrameRate = 60;
-			// maybe remove this
 		}
 
-		private void InitScreens()
+
+		--------
+		// TODO: when a UIview enters the system in charge needs to be Initialized by doozy using the OnInit Method
+		private void Init-Screens()
 		{
 			for (int i = 0; i < _gameSystems.Count; i++)
 			{
 				(_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _assetDatabase, _poolManager);
 			}
 
-			_screen.Init();
+			//_screen.Init();
 			_topUIManager.Config(_clientSender);
 		}
 
