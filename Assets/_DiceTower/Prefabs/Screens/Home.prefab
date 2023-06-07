@@ -666,7 +666,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0.0009765625, y: -56.68008}
+  m_AnchoredPosition: {x: 0.0009765625, y: -56.680115}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &1143700639
@@ -1304,7 +1304,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.21636036, y: 0.20714363}
   m_AnchorMax: {x: 0.80341184, y: 0.42450923}
-  m_AnchoredPosition: {x: 0.14416504, y: -22.371185}
+  m_AnchoredPosition: {x: 0.14416504, y: -22.371216}
   m_SizeDelta: {x: 41.223087, y: 36.66884}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1627527605
@@ -3079,7 +3079,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1154251320905774531}
-  m_RootOrder: 2
+  m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &1154251319137339732
 MonoBehaviour:
@@ -3129,7 +3129,7 @@ RectTransform:
   - {fileID: 1154251320146533807}
   - {fileID: 1154251318872766245}
   m_Father: {fileID: 1154251320905774531}
-  m_RootOrder: 1
+  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -3146,7 +3146,7 @@ Canvas:
   m_Enabled: 1
   serializedVersion: 3
   m_RenderMode: 1
-  m_Camera: {fileID: 1154251320723845288}
+  m_Camera: {fileID: 0}
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
@@ -3613,7 +3613,7 @@ MonoBehaviour:
   Id:
     Category: Home
     Name: Main
-    Custom: 0
+    Custom: 1
 --- !u!114 &1154251320146533805
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4208,90 +4208,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   towerContainer: {fileID: 0}
   scrollSnap: {fileID: 0}
---- !u!1 &1154251320723845291
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1154251320723845286}
-  - component: {fileID: 1154251320723845288}
-  - component: {fileID: 1154251320723845289}
-  m_Layer: 0
-  m_Name: Main Camera
-  m_TagString: MainCamera
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1154251320723845286
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1154251320723845291}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -607.6218, y: -13.729977, z: -73.2482}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1154251320905774531}
-  m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!20 &1154251320723845288
-Camera:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1154251320723845291}
-  m_Enabled: 1
-  serializedVersion: 2
-  m_ClearFlags: 1
-  m_BackGroundColor: {r: 0.19215687, g: 0.3019608, b: 0.4745098, a: 0}
-  m_projectionMatrixMode: 1
-  m_GateFitMode: 2
-  m_FOVAxisMode: 0
-  m_SensorSize: {x: 36, y: 24}
-  m_LensShift: {x: 0, y: 0}
-  m_FocalLength: 50
-  m_NormalizedViewPortRect:
-    serializedVersion: 2
-    x: 0
-    y: 0
-    width: 1
-    height: 1
-  near clip plane: 0.3
-  far clip plane: 1000
-  field of view: 60
-  orthographic: 0
-  orthographic size: 5
-  m_Depth: -1
-  m_CullingMask:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_RenderingPath: -1
-  m_TargetTexture: {fileID: 0}
-  m_TargetDisplay: 0
-  m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
-  m_AllowDynamicResolution: 0
-  m_ForceIntoRT: 0
-  m_OcclusionCulling: 1
-  m_StereoConvergence: 10
-  m_StereoSeparation: 0.022
---- !u!81 &1154251320723845289
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1154251320723845291}
-  m_Enabled: 1
 --- !u!1 &1154251320905774530
 GameObject:
   m_ObjectHideFlags: 0
@@ -4321,7 +4237,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1154251320723845286}
   - {fileID: 1154251319836799671}
   - {fileID: 1154251319137339735}
   m_Father: {fileID: 0}
@@ -5468,9 +5383,9 @@ GameObject:
   - component: {fileID: 8579228754004854192}
   - component: {fileID: 7930779443103010032}
   - component: {fileID: 7024522399164415805}
-  - component: {fileID: 2209217763963400048}
   - component: {fileID: 8473460173751000954}
   - component: {fileID: 6995340946891439162}
+  - component: {fileID: 1944061609}
   m_Layer: 5
   m_Name: BattleScreen
   m_TagString: Untagged
@@ -5538,61 +5453,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &2209217763963400048
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2626286411421213488}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b71aa88e9bf8432f89217a09c5a0b21c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MultiplayerInfo: {fileID: 0}
-  OnStartBehaviour: 2
-  OnShowCallback:
-    EventName: OnShowCallback
-    Runners: []
-    Event:
-      m_PersistentCalls:
-        m_Calls: []
-  OnVisibleCallback:
-    EventName: OnVisibleCallback
-    Runners: []
-    Event:
-      m_PersistentCalls:
-        m_Calls: []
-  OnHideCallback:
-    EventName: OnHideCallback
-    Runners: []
-    Event:
-      m_PersistentCalls:
-        m_Calls: []
-  OnHiddenCallback:
-    EventName: OnHiddenCallback
-    Runners: []
-    Event:
-      m_PersistentCalls:
-        m_Calls: []
-  OnVisibilityChangedCallback:
-    m_PersistentCalls:
-      m_Calls: []
-  ShowProgressors: []
-  HideProgressors: []
-  ShowHideProgressors: []
-  CustomStartPosition: {x: 0, y: 0, z: 0}
-  UseCustomStartPosition: 1
-  AutoHideAfterShow: 0
-  AutoHideAfterShowDelay: 0
-  DisableGameObjectWhenHidden: 0
-  DisableCanvasWhenHidden: 1
-  DisableGraphicRaycasterWhenHidden: 1
-  ClearSelectedOnShow: 0
-  ClearSelectedOnHide: 0
-  AutoSelectAfterShow: 0
-  AutoSelectTarget: {fileID: 0}
 --- !u!225 &8473460173751000954
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -5617,7 +5477,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5ac75d8059442fe85fb36ebf07c1dee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Controller: {fileID: 2209217763963400048}
+  Controller: {fileID: 1944061609}
   ShowAnimation:
     OnPlayCallback:
       m_PersistentCalls:
@@ -6158,6 +6018,65 @@ MonoBehaviour:
       ToCustomValue: 1
       FromOffset: 0
       ToOffset: 0
+--- !u!114 &1944061609
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2626286411421213488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bdd92761f8f457190f4bab9efcf67bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MultiplayerInfo: {fileID: 0}
+  OnStartBehaviour: 2
+  OnShowCallback:
+    EventName: OnShowCallback
+    Runners: []
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  OnVisibleCallback:
+    EventName: OnVisibleCallback
+    Runners: []
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  OnHideCallback:
+    EventName: OnHideCallback
+    Runners: []
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  OnHiddenCallback:
+    EventName: OnHiddenCallback
+    Runners: []
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  OnVisibilityChangedCallback:
+    m_PersistentCalls:
+      m_Calls: []
+  ShowProgressors: []
+  HideProgressors: []
+  ShowHideProgressors: []
+  CustomStartPosition: {x: 0, y: 0, z: 0}
+  UseCustomStartPosition: 1
+  AutoHideAfterShow: 0
+  AutoHideAfterShowDelay: 0
+  DisableGameObjectWhenHidden: 0
+  DisableCanvasWhenHidden: 1
+  DisableGraphicRaycasterWhenHidden: 1
+  ClearSelectedOnShow: 0
+  ClearSelectedOnHide: 0
+  AutoSelectAfterShow: 0
+  AutoSelectTarget: {fileID: 0}
+  Id:
+    Category: Home
+    Name: BattleScreen
+    Custom: 0
 --- !u!1 &2977695321590111184
 GameObject:
   m_ObjectHideFlags: 0
@@ -7753,11 +7672,11 @@ GameObject:
   - component: {fileID: 1076272716645520415}
   - component: {fileID: 8987496024450182651}
   - component: {fileID: 5046527492658189302}
-  - component: {fileID: 8733820490986901726}
   - component: {fileID: 8733984967925635134}
   - component: {fileID: 7043440576425305259}
   - component: {fileID: 1154251319590532248}
   - component: {fileID: 1154251319590532249}
+  - component: {fileID: 1005100702}
   m_Layer: 5
   m_Name: UpgradeScreen
   m_TagString: Untagged
@@ -7825,61 +7744,6 @@ MonoBehaviour:
   m_BlockingMask:
     serializedVersion: 2
     m_Bits: 4294967295
---- !u!114 &8733820490986901726
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5345057961525428143}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b71aa88e9bf8432f89217a09c5a0b21c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MultiplayerInfo: {fileID: 0}
-  OnStartBehaviour: 1
-  OnShowCallback:
-    EventName: OnShowCallback
-    Runners: []
-    Event:
-      m_PersistentCalls:
-        m_Calls: []
-  OnVisibleCallback:
-    EventName: OnVisibleCallback
-    Runners: []
-    Event:
-      m_PersistentCalls:
-        m_Calls: []
-  OnHideCallback:
-    EventName: OnHideCallback
-    Runners: []
-    Event:
-      m_PersistentCalls:
-        m_Calls: []
-  OnHiddenCallback:
-    EventName: OnHiddenCallback
-    Runners: []
-    Event:
-      m_PersistentCalls:
-        m_Calls: []
-  OnVisibilityChangedCallback:
-    m_PersistentCalls:
-      m_Calls: []
-  ShowProgressors: []
-  HideProgressors: []
-  ShowHideProgressors: []
-  CustomStartPosition: {x: 0, y: 0, z: 0}
-  UseCustomStartPosition: 1
-  AutoHideAfterShow: 0
-  AutoHideAfterShowDelay: 0
-  DisableGameObjectWhenHidden: 0
-  DisableCanvasWhenHidden: 1
-  DisableGraphicRaycasterWhenHidden: 1
-  ClearSelectedOnShow: 0
-  ClearSelectedOnHide: 0
-  AutoSelectAfterShow: 0
-  AutoSelectTarget: {fileID: 0}
 --- !u!225 &8733984967925635134
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -7904,7 +7768,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f5ac75d8059442fe85fb36ebf07c1dee, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Controller: {fileID: 8733820490986901726}
+  Controller: {fileID: 1005100702}
   ShowAnimation:
     OnPlayCallback:
       m_PersistentCalls:
@@ -8476,6 +8340,65 @@ MonoBehaviour:
   _equipmentParent: {fileID: 1143700638}
   _screenTitleText: {fileID: 6052718328732180833}
   _popup: {fileID: 351512728}
+--- !u!114 &1005100702
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5345057961525428143}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bdd92761f8f457190f4bab9efcf67bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MultiplayerInfo: {fileID: 0}
+  OnStartBehaviour: 1
+  OnShowCallback:
+    EventName: OnShowCallback
+    Runners: []
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  OnVisibleCallback:
+    EventName: OnVisibleCallback
+    Runners: []
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  OnHideCallback:
+    EventName: OnHideCallback
+    Runners: []
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  OnHiddenCallback:
+    EventName: OnHiddenCallback
+    Runners: []
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  OnVisibilityChangedCallback:
+    m_PersistentCalls:
+      m_Calls: []
+  ShowProgressors: []
+  HideProgressors: []
+  ShowHideProgressors: []
+  CustomStartPosition: {x: 0, y: 0, z: 0}
+  UseCustomStartPosition: 1
+  AutoHideAfterShow: 0
+  AutoHideAfterShowDelay: 0
+  DisableGameObjectWhenHidden: 0
+  DisableCanvasWhenHidden: 1
+  DisableGraphicRaycasterWhenHidden: 1
+  ClearSelectedOnShow: 0
+  ClearSelectedOnHide: 0
+  AutoSelectAfterShow: 0
+  AutoSelectTarget: {fileID: 0}
+  Id:
+    Category: Home
+    Name: UpgradeScreen
+    Custom: 0
 --- !u!1 &7426059581987169034
 GameObject:
   m_ObjectHideFlags: 0
@@ -8990,7 +8913,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   ToggleGroup: {fileID: 975327692215199843}
-  TargetContainer: {fileID: 2209217763963400048}
+  TargetContainer: {fileID: 0}
 --- !u!225 &4868244001061569131
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -10817,12 +10740,12 @@ PrefabInstance:
     - target: {fileID: 7787580942797188047, guid: 97f5b97539b68b74a9ff86ce6b0ba30c,
         type: 3}
       propertyPath: m_Size
-      value: 0.9999991
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7787580942797188047, guid: 97f5b97539b68b74a9ff86ce6b0ba30c,
         type: 3}
       propertyPath: m_Value
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 97f5b97539b68b74a9ff86ce6b0ba30c, type: 3}
@@ -13346,7 +13269,7 @@ PrefabInstance:
     - target: {fileID: 1585312267467295644, guid: e9fee90b5c6dfab48985ddcb572aedef,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -56.799133
+      value: -56.799164
       objectReference: {fileID: 0}
     - target: {fileID: 1585312267467295644, guid: e9fee90b5c6dfab48985ddcb572aedef,
         type: 3}
@@ -14830,6 +14753,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559634144919270004, guid: e9fee90b5c6dfab48985ddcb572aedef,
+        type: 3}
+      propertyPath: Id.Name
+      value: GoToTowerSelection
+      objectReference: {fileID: 0}
+    - target: {fileID: 3559634144919270004, guid: e9fee90b5c6dfab48985ddcb572aedef,
+        type: 3}
+      propertyPath: Id.Category
+      value: Battle
       objectReference: {fileID: 0}
     m_RemovedComponents:
     - {fileID: 2727748561338164706, guid: e9fee90b5c6dfab48985ddcb572aedef, type: 3}
@@ -16363,7 +16296,7 @@ PrefabInstance:
     - target: {fileID: 473352945414833709, guid: f9a1ded4be399004bbd28cc8d287c7d5,
         type: 3}
       propertyPath: m_Name
-      value: Button_Home
+      value: Tab - Battle
       objectReference: {fileID: 0}
     - target: {fileID: 473352945414833709, guid: f9a1ded4be399004bbd28cc8d287c7d5,
         type: 3}
@@ -16395,7 +16328,7 @@ PrefabInstance:
         type: 3}
       propertyPath: TargetContainer
       value: 
-      objectReference: {fileID: 2209217763963400048}
+      objectReference: {fileID: 0}
     - target: {fileID: 2936039651563619687, guid: f9a1ded4be399004bbd28cc8d287c7d5,
         type: 3}
       propertyPath: m_Pivot.x
@@ -16503,6 +16436,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3860363896670602859, guid: f9a1ded4be399004bbd28cc8d287c7d5,
         type: 3}
+      propertyPath: Id.Name
+      value: Battle
+      objectReference: {fileID: 0}
+    - target: {fileID: 3860363896670602859, guid: f9a1ded4be399004bbd28cc8d287c7d5,
+        type: 3}
+      propertyPath: Id.Category
+      value: HomeTab
+      objectReference: {fileID: 0}
+    - target: {fileID: 3860363896670602859, guid: f9a1ded4be399004bbd28cc8d287c7d5,
+        type: 3}
       propertyPath: ToggleGroup
       value: 
       objectReference: {fileID: 975327692215199843}
@@ -16510,7 +16453,7 @@ PrefabInstance:
         type: 3}
       propertyPath: TargetContainer
       value: 
-      objectReference: {fileID: 2209217763963400048}
+      objectReference: {fileID: 0}
     - target: {fileID: 8377434686283967500, guid: f9a1ded4be399004bbd28cc8d287c7d5,
         type: 3}
       propertyPath: m_text
@@ -16566,7 +16509,7 @@ PrefabInstance:
     - target: {fileID: 473352945414833709, guid: f9a1ded4be399004bbd28cc8d287c7d5,
         type: 3}
       propertyPath: m_Name
-      value: Button_Home (3)
+      value: Tab - Upgrade
       objectReference: {fileID: 0}
     - target: {fileID: 473352945414833709, guid: f9a1ded4be399004bbd28cc8d287c7d5,
         type: 3}
@@ -16593,7 +16536,7 @@ PrefabInstance:
         type: 3}
       propertyPath: TargetContainer
       value: 
-      objectReference: {fileID: 8733820490986901726}
+      objectReference: {fileID: 0}
     - target: {fileID: 2936039651563619687, guid: f9a1ded4be399004bbd28cc8d287c7d5,
         type: 3}
       propertyPath: m_Pivot.x
@@ -16701,6 +16644,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3860363896670602859, guid: f9a1ded4be399004bbd28cc8d287c7d5,
         type: 3}
+      propertyPath: Id.Name
+      value: Upgrade
+      objectReference: {fileID: 0}
+    - target: {fileID: 3860363896670602859, guid: f9a1ded4be399004bbd28cc8d287c7d5,
+        type: 3}
+      propertyPath: Id.Category
+      value: HomeTab
+      objectReference: {fileID: 0}
+    - target: {fileID: 3860363896670602859, guid: f9a1ded4be399004bbd28cc8d287c7d5,
+        type: 3}
       propertyPath: ToggleGroup
       value: 
       objectReference: {fileID: 975327692215199843}
@@ -16708,7 +16661,7 @@ PrefabInstance:
         type: 3}
       propertyPath: TargetContainer
       value: 
-      objectReference: {fileID: 8733820490986901726}
+      objectReference: {fileID: 0}
     - target: {fileID: 8377434686283967500, guid: f9a1ded4be399004bbd28cc8d287c7d5,
         type: 3}
       propertyPath: m_text

@@ -197,6 +197,9 @@ GameObject:
   - component: {fileID: 6384922506137490114}
   - component: {fileID: 6384922506137490113}
   - component: {fileID: 6384922506137490112}
+  - component: {fileID: 2061405516}
+  - component: {fileID: 2061405515}
+  - component: {fileID: 2061405514}
   m_Layer: 0
   m_Name: TowerMap
   m_TagString: Untagged
@@ -211,7 +214,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6384922506137490115}
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -266,6 +269,103 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _mapUI: {fileID: 6384922506137490113}
+--- !u!223 &2061405516
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6384922506137490115}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!114 &2061405515
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6384922506137490115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+--- !u!114 &2061405514
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6384922506137490115}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bdd92761f8f457190f4bab9efcf67bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MultiplayerInfo: {fileID: 0}
+  OnStartBehaviour: 1
+  OnShowCallback:
+    EventName: OnShowCallback
+    Runners: []
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  OnVisibleCallback:
+    EventName: OnVisibleCallback
+    Runners: []
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  OnHideCallback:
+    EventName: OnHideCallback
+    Runners: []
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  OnHiddenCallback:
+    EventName: OnHiddenCallback
+    Runners: []
+    Event:
+      m_PersistentCalls:
+        m_Calls: []
+  OnVisibilityChangedCallback:
+    m_PersistentCalls:
+      m_Calls: []
+  ShowProgressors: []
+  HideProgressors: []
+  ShowHideProgressors: []
+  CustomStartPosition: {x: 0, y: 0, z: 0}
+  UseCustomStartPosition: 1
+  AutoHideAfterShow: 0
+  AutoHideAfterShowDelay: 0
+  DisableGameObjectWhenHidden: 0
+  DisableCanvasWhenHidden: 1
+  DisableGraphicRaycasterWhenHidden: 1
+  ClearSelectedOnShow: 0
+  ClearSelectedOnHide: 0
+  AutoSelectAfterShow: 0
+  AutoSelectTarget: {fileID: 0}
+  Id:
+    Category: Battle
+    Name: TowerMap
+    Custom: 0
 --- !u!1 &6384922506839146996
 GameObject:
   m_ObjectHideFlags: 0
@@ -353,6 +453,7 @@ GameObject:
   - component: {fileID: 6384922506903645250}
   - component: {fileID: 6384922506903645248}
   - component: {fileID: 6384922506903645249}
+  - component: {fileID: 6384922505110909153}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -419,6 +520,27 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!223 &6384922505110909153
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6384922506903645251}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 2
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 1
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_AdditionalShaderChannelsFlag: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: -3
+  m_TargetDisplay: 0
 --- !u!1001 &6384922505329301608
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -434,6 +556,11 @@ PrefabInstance:
     - target: {fileID: 1936928399166227437, guid: f73d88ee0d55f6a4c8fca78cd9101159,
         type: 3}
       propertyPath: m_SizeDelta.x
+      value: 14.640132
+      objectReference: {fileID: 0}
+    - target: {fileID: 1936928399166227437, guid: f73d88ee0d55f6a4c8fca78cd9101159,
+        type: 3}
+      propertyPath: m_AnchoredPosition.x
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3334323665042178270, guid: f73d88ee0d55f6a4c8fca78cd9101159,
@@ -454,7 +581,7 @@ PrefabInstance:
     - target: {fileID: 5148196044334134789, guid: f73d88ee0d55f6a4c8fca78cd9101159,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5148196044334134790, guid: f73d88ee0d55f6a4c8fca78cd9101159,
         type: 3}
@@ -564,7 +691,7 @@ PrefabInstance:
     - target: {fileID: 5378730830753178444, guid: f73d88ee0d55f6a4c8fca78cd9101159,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 8.836966
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f73d88ee0d55f6a4c8fca78cd9101159, type: 3}
@@ -585,6 +712,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Button_Small_Circle
+      objectReference: {fileID: 0}
+    - target: {fileID: 8164838893331741603, guid: 312c181072a34364189a58c9c7a0d489,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8164838893331741612, guid: 312c181072a34364189a58c9c7a0d489,
         type: 3}
@@ -624,7 +756,7 @@ PrefabInstance:
     - target: {fileID: 8164838893331741612, guid: 312c181072a34364189a58c9c7a0d489,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 0
+      value: 2.8187718
       objectReference: {fileID: 0}
     - target: {fileID: 8164838893331741612, guid: 312c181072a34364189a58c9c7a0d489,
         type: 3}

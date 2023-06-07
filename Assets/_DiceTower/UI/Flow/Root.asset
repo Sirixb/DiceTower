@@ -38,6 +38,136 @@ MonoBehaviour:
   ClearGraphHistory: 1
   Position: {x: 0, y: 0}
   SystemNodeType: 0
+--- !u!114 &-1728652222205126033
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c01f9a7d07f5c04a9f277379e94a10b, type: 3}
+  m_Name: UI
+  m_EditorClassIdentifier: 
+  FlowGraphId: 56ce41d6-fa16-47bc-8549-27fa1a0090be
+  NodeId: 6774ebf4-e1a3-4b66-a557-c50a3903de97
+  NodeType: 0
+  NodeName: TowerMap
+  NodeDescription: 
+  InputPorts:
+  - NodeId: 6774ebf4-e1a3-4b66-a557-c50a3903de97
+    PortId: f408442f-f714-41d6-8d21-2f905538898a
+    Direction: 0
+    Capacity: 1
+    Connections:
+    - 8b69906a-b7eb-410b-bcd3-c52382b7df14
+    Value: '{"CanGoBack":true}'
+    ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.GoBackInputPortData,
+      Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  OutputPorts:
+  - NodeId: 6774ebf4-e1a3-4b66-a557-c50a3903de97
+    PortId: ee40222b-3512-4e7f-a5d8-440b5a1608a4
+    Direction: 1
+    Capacity: 0
+    Connections:
+    - 1934ec20-da2f-47a0-aa0e-c412777765df
+    Value: '{"Trigger":2,"TimeDelay":3.0,"SignalPayload":{"StreamId":{"Category":"None","Name":"None","Custom":false},"SignalValueType":0,"IntegerValue":0,"BooleanValue":false,"FloatValue":0.0,"StringValue":"","ColorValue":{"r":0.0,"g":0.0,"b":0.0,"a":0.0},"Vector2Value":{"x":0.0,"y":0.0},"Vector3Value":{"x":0.0,"y":0.0,"z":0.0},"Vector4Value":{"x":0.0,"y":0.0,"z":0.0,"w":0.0}},"ButtonId":{"Category":"Battle","Name":"GoToGameplay","Custom":false},"ToggleId":{"Category":"None","Name":"None","Custom":false},"CommandToggle":2,"ViewId":{"Category":"None","Name":"None","Custom":false},"CommandShowHide":0}'
+    ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.UIOutputPortData,
+      Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  RunUpdate: 0
+  RunFixedUpdate: 0
+  RunLateUpdate: 0
+  NodeState: 0
+  CanBeDeleted: 1
+  Passthrough: 0
+  ClearGraphHistory: 0
+  Position: {x: 952.6125, y: 79}
+  OnEnterShowViews:
+  - Id:
+      Category: Battle
+      Name: TowerMap
+      Custom: 0
+    Mode: 0
+  OnEnterHideViews: []
+  OnExitShowViews: []
+  OnExitHideViews:
+  - Id:
+      Category: Battle
+      Name: TowerMap
+      Custom: 0
+    Mode: 0
+  OnEnterHideAllViews: 0
+  OnExitHideAllViews: 0
+--- !u!114 &-1139315551380096439
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c01f9a7d07f5c04a9f277379e94a10b, type: 3}
+  m_Name: UI
+  m_EditorClassIdentifier: 
+  FlowGraphId: 56ce41d6-fa16-47bc-8549-27fa1a0090be
+  NodeId: 7eaa0c5a-fd35-4f2b-9759-674c2002aa76
+  NodeType: 0
+  NodeName: SelectedTower
+  NodeDescription: 
+  InputPorts:
+  - NodeId: 7eaa0c5a-fd35-4f2b-9759-674c2002aa76
+    PortId: 0ea67467-103d-46ae-885a-6382d6183f63
+    Direction: 0
+    Capacity: 1
+    Connections:
+    - b1620fdd-78fa-47cc-aa8f-08539f19d92f
+    Value: '{"CanGoBack":true}'
+    ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.GoBackInputPortData,
+      Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  OutputPorts:
+  - NodeId: 7eaa0c5a-fd35-4f2b-9759-674c2002aa76
+    PortId: 8b69906a-b7eb-410b-bcd3-c52382b7df14
+    Direction: 1
+    Capacity: 0
+    Connections:
+    - f408442f-f714-41d6-8d21-2f905538898a
+    Value: '{"Trigger":2,"TimeDelay":3.0,"SignalPayload":{"StreamId":{"Category":"None","Name":"None","Custom":false},"SignalValueType":0,"IntegerValue":0,"BooleanValue":false,"FloatValue":0.0,"StringValue":"","ColorValue":{"r":0.0,"g":0.0,"b":0.0,"a":0.0},"Vector2Value":{"x":0.0,"y":0.0},"Vector3Value":{"x":0.0,"y":0.0,"z":0.0},"Vector4Value":{"x":0.0,"y":0.0,"z":0.0,"w":0.0}},"ButtonId":{"Category":"Battle","Name":"GoToTowerMap","Custom":false},"ToggleId":{"Category":"None","Name":"None","Custom":false},"CommandToggle":2,"ViewId":{"Category":"None","Name":"None","Custom":false},"CommandShowHide":0}'
+    ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.UIOutputPortData,
+      Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  RunUpdate: 0
+  RunFixedUpdate: 0
+  RunLateUpdate: 0
+  NodeState: 0
+  CanBeDeleted: 1
+  Passthrough: 0
+  ClearGraphHistory: 0
+  Position: {x: 733.9676, y: 78.99999}
+  OnEnterShowViews:
+  - Id:
+      Category: Battle
+      Name: SelectedTower
+      Custom: 0
+    Mode: 0
+  OnEnterHideViews: []
+  OnExitShowViews: []
+  OnExitHideViews:
+  - Id:
+      Category: Battle
+      Name: SelectedTower
+      Custom: 0
+    Mode: 0
+  OnEnterHideAllViews: 0
+  OnExitHideAllViews: 0
 --- !u!114 &-1002998120464012239
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -53,7 +183,7 @@ MonoBehaviour:
   FlowGraphId: 56ce41d6-fa16-47bc-8549-27fa1a0090be
   NodeId: 050f68c8-3750-404b-98f2-395e98d48f9b
   NodeType: 0
-  NodeName: Home
+  NodeName: Battle
   NodeDescription: 
   InputPorts:
   - NodeId: 050f68c8-3750-404b-98f2-395e98d48f9b
@@ -62,7 +192,8 @@ MonoBehaviour:
     Capacity: 1
     Connections:
     - 7e3623a8-b316-4474-89f2-9751b0908051
-    Value: '{"CanGoBack":false}'
+    - d608de0a-f9a3-4465-ac48-006e5bc691ee
+    Value: '{"CanGoBack":true}'
     ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.GoBackInputPortData,
       Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     CanBeDeleted: 0
@@ -74,11 +205,22 @@ MonoBehaviour:
     Capacity: 0
     Connections:
     - e9805236-b111-4df9-8b79-aa29ba6de35c
-    Value: '{"Trigger":0,"TimeDelay":3.0,"SignalPayload":{"StreamId":{"Category":"None","Name":"None","Custom":false},"SignalValueType":0,"IntegerValue":0,"BooleanValue":false,"FloatValue":0.0,"StringValue":"","ColorValue":{"r":0.0,"g":0.0,"b":0.0,"a":0.0},"Vector2Value":{"x":0.0,"y":0.0},"Vector3Value":{"x":0.0,"y":0.0,"z":0.0},"Vector4Value":{"x":0.0,"y":0.0,"z":0.0,"w":0.0}},"ButtonId":{"Category":"None","Name":"None","Custom":false},"ToggleId":{"Category":"None","Name":"None","Custom":false},"CommandToggle":2,"ViewId":{"Category":"None","Name":"None","Custom":false},"CommandShowHide":0}'
+    Value: '{"Trigger":3,"TimeDelay":3.0,"SignalPayload":{"StreamId":{"Category":"None","Name":"None","Custom":false},"SignalValueType":0,"IntegerValue":0,"BooleanValue":false,"FloatValue":0.0,"StringValue":"","ColorValue":{"r":0.0,"g":0.0,"b":0.0,"a":0.0},"Vector2Value":{"x":0.0,"y":0.0},"Vector3Value":{"x":0.0,"y":0.0,"z":0.0},"Vector4Value":{"x":0.0,"y":0.0,"z":0.0,"w":0.0}},"ButtonId":{"Category":"None","Name":"None","Custom":false},"ToggleId":{"Category":"HomeTab","Name":"Upgrade","Custom":false},"CommandToggle":2,"ViewId":{"Category":"None","Name":"None","Custom":false},"CommandShowHide":0}'
     ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.UIOutputPortData,
       Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     CanBeDeleted: 0
     CanBeReordered: 0
+  - NodeId: 050f68c8-3750-404b-98f2-395e98d48f9b
+    PortId: bae93248-b522-4a5c-b355-7c64359f7101
+    Direction: 1
+    Capacity: 0
+    Connections:
+    - 4b81d11a-9077-4748-b467-8467f96be149
+    Value: '{"Trigger":2,"TimeDelay":3.0,"SignalPayload":{"StreamId":{"Category":"None","Name":"None","Custom":false},"SignalValueType":0,"IntegerValue":0,"BooleanValue":false,"FloatValue":0.0,"StringValue":"","ColorValue":{"r":0.0,"g":0.0,"b":0.0,"a":0.0},"Vector2Value":{"x":0.0,"y":0.0},"Vector3Value":{"x":0.0,"y":0.0,"z":0.0},"Vector4Value":{"x":0.0,"y":0.0,"z":0.0,"w":0.0}},"ButtonId":{"Category":"Battle","Name":"GoToTowerSelection","Custom":false},"ToggleId":{"Category":"None","Name":"None","Custom":false},"CommandToggle":2,"ViewId":{"Category":"None","Name":"None","Custom":false},"CommandShowHide":0}'
+    ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.UIOutputPortData,
+      Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    CanBeDeleted: 1
+    CanBeReordered: 1
   RunUpdate: 0
   RunFixedUpdate: 0
   RunLateUpdate: 0
@@ -86,13 +228,71 @@ MonoBehaviour:
   CanBeDeleted: 1
   Passthrough: 0
   ClearGraphHistory: 0
-  Position: {x: 154.67676, y: -103.00001}
-  OnEnterShowViews: []
+  Position: {x: 245.15878, y: -139.43857}
+  OnEnterShowViews:
+  - Id:
+      Category: Home
+      Name: BattleScreen
+      Custom: 0
+    Mode: 0
   OnEnterHideViews: []
   OnExitShowViews: []
-  OnExitHideViews: []
+  OnExitHideViews:
+  - Id:
+      Category: Home
+      Name: BattleScreen
+      Custom: 0
+    Mode: 0
   OnEnterHideAllViews: 0
   OnExitHideAllViews: 0
+--- !u!114 &-471639429941359490
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d26771609544c5348b153b61330ee08f, type: 3}
+  m_Name: Pivot
+  m_EditorClassIdentifier: 
+  FlowGraphId: 56ce41d6-fa16-47bc-8549-27fa1a0090be
+  NodeId: 996e9aee-9461-4b60-9510-183a872416ed
+  NodeType: 0
+  NodeName: Pivot
+  NodeDescription: 
+  InputPorts:
+  - NodeId: 996e9aee-9461-4b60-9510-183a872416ed
+    PortId: 7e99b529-da68-4199-9649-bd8cac1d944d
+    Direction: 0
+    Capacity: 1
+    Connections:
+    - 954b6ac0-db5d-4204-a1a7-3c9c3b8ea58c
+    Value: 
+    ValueTypeQualifiedName: 
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  OutputPorts:
+  - NodeId: 996e9aee-9461-4b60-9510-183a872416ed
+    PortId: d608de0a-f9a3-4465-ac48-006e5bc691ee
+    Direction: 1
+    Capacity: 0
+    Connections:
+    - 30487139-dfa4-4c4d-ba9e-ac850cdebc68
+    Value: 
+    ValueTypeQualifiedName: 
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  RunUpdate: 0
+  RunFixedUpdate: 0
+  RunLateUpdate: 0
+  NodeState: 0
+  CanBeDeleted: 1
+  Passthrough: 1
+  ClearGraphHistory: 0
+  Position: {x: 163.29001, y: -214.99995}
+  PivotOrientation: 2
 --- !u!114 &11400000
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -105,8 +305,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 02761efe598a45c98fa1baf4d446c6a7, type: 3}
   m_Name: Root
   m_EditorClassIdentifier: 
-  EditorPosition: {x: 163, y: 245, z: 0}
-  EditorScale: {x: 1.15, y: 1.15, z: 1}
+  EditorPosition: {x: -368, y: 221, z: 0}
+  EditorScale: {x: 0.7561437, y: 0.7561437, z: 1}
   Id: 56ce41d6-fa16-47bc-8549-27fa1a0090be
   GraphName: Flow Graph
   GraphDescription: 
@@ -119,8 +319,242 @@ MonoBehaviour:
   - {fileID: -7512299447959817909}
   - {fileID: -1002998120464012239}
   - {fileID: 7245752271953188021}
+  - {fileID: 1486978682390337006}
+  - {fileID: -471639429941359490}
+  - {fileID: 905255195422728286}
+  - {fileID: -1139315551380096439}
+  - {fileID: -1728652222205126033}
+  - {fileID: 4057842024989267299}
+  - {fileID: 6327352008143324995}
   RootNode: {fileID: -7512299447959817909}
   ActiveNode: {fileID: 0}
+--- !u!114 &905255195422728286
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c01f9a7d07f5c04a9f277379e94a10b, type: 3}
+  m_Name: UI
+  m_EditorClassIdentifier: 
+  FlowGraphId: 56ce41d6-fa16-47bc-8549-27fa1a0090be
+  NodeId: 60fea736-3aab-422e-8686-b6e8eb412c28
+  NodeType: 0
+  NodeName: TowerSelection
+  NodeDescription: 
+  InputPorts:
+  - NodeId: 60fea736-3aab-422e-8686-b6e8eb412c28
+    PortId: 4b81d11a-9077-4748-b467-8467f96be149
+    Direction: 0
+    Capacity: 1
+    Connections:
+    - bae93248-b522-4a5c-b355-7c64359f7101
+    Value: '{"CanGoBack":true}'
+    ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.GoBackInputPortData,
+      Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  OutputPorts:
+  - NodeId: 60fea736-3aab-422e-8686-b6e8eb412c28
+    PortId: b1620fdd-78fa-47cc-aa8f-08539f19d92f
+    Direction: 1
+    Capacity: 0
+    Connections:
+    - 0ea67467-103d-46ae-885a-6382d6183f63
+    Value: '{"Trigger":2,"TimeDelay":3.0,"SignalPayload":{"StreamId":{"Category":"None","Name":"None","Custom":false},"SignalValueType":0,"IntegerValue":0,"BooleanValue":false,"FloatValue":0.0,"StringValue":"","ColorValue":{"r":0.0,"g":0.0,"b":0.0,"a":0.0},"Vector2Value":{"x":0.0,"y":0.0},"Vector3Value":{"x":0.0,"y":0.0,"z":0.0},"Vector4Value":{"x":0.0,"y":0.0,"z":0.0,"w":0.0}},"ButtonId":{"Category":"Battle","Name":"GoToTowerPicked","Custom":false},"ToggleId":{"Category":"None","Name":"None","Custom":false},"CommandToggle":2,"ViewId":{"Category":"None","Name":"None","Custom":false},"CommandShowHide":0}'
+    ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.UIOutputPortData,
+      Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  RunUpdate: 0
+  RunFixedUpdate: 0
+  RunLateUpdate: 0
+  NodeState: 0
+  CanBeDeleted: 1
+  Passthrough: 0
+  ClearGraphHistory: 0
+  Position: {x: 504.00003, y: 78.99999}
+  OnEnterShowViews:
+  - Id:
+      Category: Battle
+      Name: TowerSelection
+      Custom: 0
+    Mode: 0
+  OnEnterHideViews: []
+  OnExitShowViews: []
+  OnExitHideViews:
+  - Id:
+      Category: Battle
+      Name: TowerSelection
+      Custom: 0
+    Mode: 0
+  OnEnterHideAllViews: 0
+  OnExitHideAllViews: 0
+--- !u!114 &1486978682390337006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d26771609544c5348b153b61330ee08f, type: 3}
+  m_Name: Pivot
+  m_EditorClassIdentifier: 
+  FlowGraphId: 56ce41d6-fa16-47bc-8549-27fa1a0090be
+  NodeId: 372843ad-3165-4ab3-937f-f5af9e180650
+  NodeType: 0
+  NodeName: Pivot
+  NodeDescription: 
+  InputPorts:
+  - NodeId: 372843ad-3165-4ab3-937f-f5af9e180650
+    PortId: 8f4efa85-d99a-431e-8f00-2b1331f706bc
+    Direction: 0
+    Capacity: 1
+    Connections:
+    - 1b924f95-6127-4c7d-a2eb-a65b1688983f
+    - d5c8b894-c3f0-4fd1-b1b0-6360db3b6bec
+    Value: 
+    ValueTypeQualifiedName: 
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  OutputPorts:
+  - NodeId: 372843ad-3165-4ab3-937f-f5af9e180650
+    PortId: 954b6ac0-db5d-4204-a1a7-3c9c3b8ea58c
+    Direction: 1
+    Capacity: 0
+    Connections:
+    - 7e99b529-da68-4199-9649-bd8cac1d944d
+    Value: 
+    ValueTypeQualifiedName: 
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  RunUpdate: 0
+  RunFixedUpdate: 0
+  RunLateUpdate: 0
+  NodeState: 0
+  CanBeDeleted: 1
+  Passthrough: 1
+  ClearGraphHistory: 0
+  Position: {x: 771.913, y: -215}
+  PivotOrientation: 3
+--- !u!114 &4057842024989267299
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1c01f9a7d07f5c04a9f277379e94a10b, type: 3}
+  m_Name: UI
+  m_EditorClassIdentifier: 
+  FlowGraphId: 56ce41d6-fa16-47bc-8549-27fa1a0090be
+  NodeId: 5f994f8d-9274-4ec8-a34d-5fb578ad8fee
+  NodeType: 0
+  NodeName: Gameplay View
+  NodeDescription: 
+  InputPorts:
+  - NodeId: 5f994f8d-9274-4ec8-a34d-5fb578ad8fee
+    PortId: 1934ec20-da2f-47a0-aa0e-c412777765df
+    Direction: 0
+    Capacity: 1
+    Connections:
+    - ee40222b-3512-4e7f-a5d8-440b5a1608a4
+    Value: '{"CanGoBack":false}'
+    ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.GoBackInputPortData,
+      Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  OutputPorts:
+  - NodeId: 5f994f8d-9274-4ec8-a34d-5fb578ad8fee
+    PortId: a7df8331-f868-4367-8e93-33bc83bce88b
+    Direction: 1
+    Capacity: 0
+    Connections:
+    - 0e975f3a-3344-465c-ae79-cfea745dff8e
+    Value: '{"Trigger":2,"TimeDelay":3.0,"SignalPayload":{"StreamId":{"Category":"None","Name":"None","Custom":false},"SignalValueType":0,"IntegerValue":0,"BooleanValue":false,"FloatValue":0.0,"StringValue":"","ColorValue":{"r":0.0,"g":0.0,"b":0.0,"a":0.0},"Vector2Value":{"x":0.0,"y":0.0},"Vector3Value":{"x":0.0,"y":0.0,"z":0.0},"Vector4Value":{"x":0.0,"y":0.0,"z":0.0,"w":0.0}},"ButtonId":{"Category":"Battle","Name":"GoToGameplay","Custom":false},"ToggleId":{"Category":"None","Name":"None","Custom":false},"CommandToggle":2,"ViewId":{"Category":"None","Name":"None","Custom":false},"CommandShowHide":0}'
+    ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.UIOutputPortData,
+      Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  RunUpdate: 0
+  RunFixedUpdate: 0
+  RunLateUpdate: 0
+  NodeState: 0
+  CanBeDeleted: 1
+  Passthrough: 0
+  ClearGraphHistory: 0
+  Position: {x: 1178.9025, y: 79}
+  OnEnterShowViews:
+  - Id:
+      Category: Battle
+      Name: GameplayView
+      Custom: 0
+    Mode: 1
+  OnEnterHideViews: []
+  OnExitShowViews: []
+  OnExitHideViews:
+  - Id:
+      Category: Battle
+      Name: GameplayView
+      Custom: 0
+    Mode: 1
+  OnEnterHideAllViews: 0
+  OnExitHideAllViews: 0
+--- !u!114 &6327352008143324995
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d26771609544c5348b153b61330ee08f, type: 3}
+  m_Name: Pivot
+  m_EditorClassIdentifier: 
+  FlowGraphId: 56ce41d6-fa16-47bc-8549-27fa1a0090be
+  NodeId: cc297b52-5363-499d-a246-fdba4ab518d3
+  NodeType: 0
+  NodeName: Pivot
+  NodeDescription: 
+  InputPorts:
+  - NodeId: cc297b52-5363-499d-a246-fdba4ab518d3
+    PortId: 0e975f3a-3344-465c-ae79-cfea745dff8e
+    Direction: 0
+    Capacity: 1
+    Connections:
+    - a7df8331-f868-4367-8e93-33bc83bce88b
+    Value: 
+    ValueTypeQualifiedName: 
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  OutputPorts:
+  - NodeId: cc297b52-5363-499d-a246-fdba4ab518d3
+    PortId: d5c8b894-c3f0-4fd1-b1b0-6360db3b6bec
+    Direction: 1
+    Capacity: 0
+    Connections:
+    - 8f4efa85-d99a-431e-8f00-2b1331f706bc
+    Value: 
+    ValueTypeQualifiedName: 
+    CanBeDeleted: 0
+    CanBeReordered: 0
+  RunUpdate: 0
+  RunFixedUpdate: 0
+  RunLateUpdate: 0
+  NodeState: 0
+  CanBeDeleted: 1
+  Passthrough: 1
+  ClearGraphHistory: 0
+  Position: {x: 1401.03, y: -177.00005}
+  PivotOrientation: 3
 --- !u!114 &7245752271953188021
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -145,7 +579,7 @@ MonoBehaviour:
     Capacity: 1
     Connections:
     - 29757a01-6f53-4d32-bd32-9f31ee53dafd
-    Value: '{"CanGoBack":false}'
+    Value: '{"CanGoBack":true}'
     ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.GoBackInputPortData,
       Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     CanBeDeleted: 0
@@ -155,8 +589,9 @@ MonoBehaviour:
     PortId: 1b924f95-6127-4c7d-a2eb-a65b1688983f
     Direction: 1
     Capacity: 0
-    Connections: []
-    Value: '{"Trigger":0,"TimeDelay":3.0,"SignalPayload":{"StreamId":{"Category":"None","Name":"None","Custom":false},"SignalValueType":0,"IntegerValue":0,"BooleanValue":false,"FloatValue":0.0,"StringValue":"","ColorValue":{"r":0.0,"g":0.0,"b":0.0,"a":0.0},"Vector2Value":{"x":0.0,"y":0.0},"Vector3Value":{"x":0.0,"y":0.0,"z":0.0},"Vector4Value":{"x":0.0,"y":0.0,"z":0.0,"w":0.0}},"ButtonId":{"Category":"None","Name":"None","Custom":false},"ToggleId":{"Category":"None","Name":"None","Custom":false},"CommandToggle":2,"ViewId":{"Category":"None","Name":"None","Custom":false},"CommandShowHide":0}'
+    Connections:
+    - 8f4efa85-d99a-431e-8f00-2b1331f706bc
+    Value: '{"Trigger":3,"TimeDelay":3.0,"SignalPayload":{"StreamId":{"Category":"None","Name":"None","Custom":false},"SignalValueType":0,"IntegerValue":0,"BooleanValue":false,"FloatValue":0.0,"StringValue":"","ColorValue":{"r":0.0,"g":0.0,"b":0.0,"a":0.0},"Vector2Value":{"x":0.0,"y":0.0},"Vector3Value":{"x":0.0,"y":0.0,"z":0.0},"Vector4Value":{"x":0.0,"y":0.0,"z":0.0,"w":0.0}},"ButtonId":{"Category":"None","Name":"None","Custom":false},"ToggleId":{"Category":"HomeTab","Name":"Battle","Custom":false},"CommandToggle":2,"ViewId":{"Category":"None","Name":"None","Custom":false},"CommandShowHide":0}'
     ValueTypeQualifiedName: Doozy.Runtime.UIManager.Nodes.PortData.UIOutputPortData,
       Doozy, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null
     CanBeDeleted: 0
@@ -168,10 +603,20 @@ MonoBehaviour:
   CanBeDeleted: 1
   Passthrough: 0
   ClearGraphHistory: 0
-  Position: {x: 308.31003, y: -166.85448}
-  OnEnterShowViews: []
+  Position: {x: 503.87, y: -138.99998}
+  OnEnterShowViews:
+  - Id:
+      Category: Home
+      Name: UpgradeScreen
+      Custom: 0
+    Mode: 0
   OnEnterHideViews: []
   OnExitShowViews: []
-  OnExitHideViews: []
+  OnExitHideViews:
+  - Id:
+      Category: Home
+      Name: UpgradeScreen
+      Custom: 0
+    Mode: 0
   OnEnterHideAllViews: 0
   OnExitHideAllViews: 0

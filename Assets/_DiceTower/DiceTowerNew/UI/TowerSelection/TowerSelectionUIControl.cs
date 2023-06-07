@@ -28,10 +28,10 @@ namespace DiceTowerNew
 
         public void Init(ClientMsgSender netSender, GameAssetsManager assetManager)
         {
-            gameObject.SetActive(true);
-            _towerListUi.Init(OnTowerSelected);
-            _towerSelected.OnPlayTower = OnPlayTower;
-            ShowScreen(Screen.TowerList);
+            //gameObject.SetActive(true);
+            //_towerListUi.Init(OnTowerSelected);
+            //_towerSelected.OnPlayTower = OnPlayTower;
+            //ShowScreen(Screen.TowerList);
 
         }
 

@@ -35,32 +35,32 @@ namespace DiceTowerNew
 
 		public void Init(Action<ScreenCategory> onBeforeScreenChanged = null)
 		{
-			_onBeforeChange = onBeforeScreenChanged;
+			//_onBeforeChange = onBeforeScreenChanged;
 
-			for (int i = 0; i < _screenList.Count; i++)
-			{
-				_screenList[i].Obj.gameObject.SetActive(false);
-			}
+			//for (int i = 0; i < _screenList.Count; i++)
+			//{
+			//	_screenList[i].Obj.gameObject.SetActive(false);
+			//}
 		}
 
 		public void GoTo(ScreenCategory screen)
 		{
-			UnloadPrevScreen();
+			//UnloadPrevScreen();
 			 
-			if(_screenList.Count > 0 && _screenList.Exists(x => x.Screen == screen))
-			{
-				var target = _screenList.First(x => x.Screen == screen);
-				_onBeforeChange?.Invoke(target.Screen);
+			//if(_screenList.Count > 0 && _screenList.Exists(x => x.Screen == screen))
+			//{
+			//	var target = _screenList.First(x => x.Screen == screen);
+			//	_onBeforeChange?.Invoke(target.Screen);
 				
-				target.Obj.gameObject.SetActive(true);
-				target.Obj.OnInit();
-				_currentScreen = target.Obj;
+			//	target.Obj.gameObject.SetActive(true);
+			//	target.Obj.OnInit();
+			//	_currentScreen = target.Obj;
 
-			}
-			else 
-			{
-				Debug.LogError("This screen has't been implemented");
-			}
+			//}
+			//else 
+			//{
+			//	Debug.LogError("This screen has't been implemented");
+			//}
 		}
 
 		private void UnloadPrevScreen()
