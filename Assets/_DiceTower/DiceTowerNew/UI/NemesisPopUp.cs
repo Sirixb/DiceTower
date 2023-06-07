@@ -18,20 +18,20 @@ namespace DiceTowerNew
         [SerializeField] private UIButton _stealButton, _fightButton;
         [SerializeField] private NemesisEquipUI[] _nemesisEquipments;
 
-        public void Show(HumanEnemyData nemesisData, Bet bet, PoolManager poolManager, GameAssetsManager gameAssetsManager, Action onFight, Action onSteal)
+        public void Show(HumanEnemyData nemesisData, Bet bet, PoolManager poolManager, GameAssetsManager gameAssetsManager, Action<PVPPlayerDecision> onDeterminePlayerDecision)
         {
             _stealButton?.onClickEvent.RemoveAllListeners();
             _fightButton?.onClickEvent.RemoveAllListeners();
 
             _stealButton?.onClickEvent.AddListener(() =>
             {
-                onSteal?.Invoke();
+                onDeterminePlayerDecision?.Invoke(PVPPlayerDecision.Steal);
                 (this as IPopUp)?.Hide();
             });
 
             _fightButton?.onClickEvent.AddListener(() =>
             {
-                onFight?.Invoke();
+                onDeterminePlayerDecision?.Invoke(PVPPlayerDecision.Fight);
                 (this as IPopUp)?.Hide();
             });
 

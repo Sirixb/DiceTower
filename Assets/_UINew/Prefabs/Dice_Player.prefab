@@ -262,6 +262,9 @@ MonoBehaviour:
   _canvasGroup: {fileID: 6706796126446471133}
   _dieButton: {fileID: 5345992873088930650}
   _dieValueText: {fileID: 5524853571498932291}
+  _dieBackground: {fileID: 801501620945819557}
+  _colorAnimator: {fileID: 2993063989780470878}
+  _colorTarget: {fileID: 0}
   _isUsingDragNDrop: 0
   _diceDragTime: 0.15
   _diceDragReturnTime: 0.5
@@ -496,7 +499,7 @@ MonoBehaviour:
       AnimationType: 5
       StartPosition: {x: 0, y: 0, z: 0}
       FromReferenceValue: 1
-      ToReferenceValue: 0
+      ToReferenceValue: 1
       FromCustomValue: {x: 0, y: 0, z: 0}
       ToCustomValue: {x: 0, y: 0, z: 0}
       FromOffset: {x: 0, y: 0, z: 0}
@@ -559,7 +562,7 @@ MonoBehaviour:
       FromValue: {x: 0, y: 0, z: 0}
       ToValue: {x: 0, y: 0, z: 0}
       CurrentValue: {x: 0, y: 0, z: 0}
-      Enabled: 1
+      Enabled: 0
       StartRotation: {x: -0, y: 0, z: 0}
       FromReferenceValue: 1
       ToReferenceValue: 0
@@ -687,7 +690,7 @@ MonoBehaviour:
       FromValue: 1
       ToValue: 1
       CurrentValue: 1
-      Enabled: 1
+      Enabled: 0
       StartAlpha: 1
       FromReferenceValue: 1
       ToReferenceValue: 2
@@ -762,11 +765,11 @@ MonoBehaviour:
       FromValue: {x: 0, y: 0, z: 0}
       ToValue: {x: 0, y: 2, z: 0}
       CurrentValue: {x: 0, y: -0.000030518, z: 0}
-      Enabled: 0
+      Enabled: 1
       AnimationType: 6
       StartPosition: {x: 0, y: 0, z: 0}
-      FromReferenceValue: 0
-      ToReferenceValue: 0
+      FromReferenceValue: 1
+      ToReferenceValue: 1
       FromCustomValue: {x: 0, y: 0, z: 0}
       ToCustomValue: {x: 0, y: 0, z: 0}
       FromOffset: {x: 0, y: 0, z: 0}
@@ -1032,11 +1035,11 @@ MonoBehaviour:
       FromValue: {x: 0, y: 0, z: 0}
       ToValue: {x: 0, y: 8, z: 0}
       CurrentValue: {x: 0, y: -0.000030518, z: 0}
-      Enabled: 0
+      Enabled: 1
       AnimationType: 6
       StartPosition: {x: 0, y: 0, z: 0}
       FromReferenceValue: 1
-      ToReferenceValue: 0
+      ToReferenceValue: 1
       FromCustomValue: {x: 0, y: 0, z: 0}
       ToCustomValue: {x: 0, y: 0, z: 0}
       FromOffset: {x: 0, y: 0, z: 0}
@@ -1302,11 +1305,11 @@ MonoBehaviour:
       FromValue: {x: 0, y: 0, z: 0}
       ToValue: {x: 0, y: 2, z: 0}
       CurrentValue: {x: 0, y: 0, z: 0}
-      Enabled: 0
+      Enabled: 1
       AnimationType: 4
       StartPosition: {x: 0, y: 0, z: 0}
-      FromReferenceValue: 0
-      ToReferenceValue: 0
+      FromReferenceValue: 1
+      ToReferenceValue: 1
       FromCustomValue: {x: 0, y: 0, z: 0}
       ToCustomValue: {x: 0, y: 0, z: 0}
       FromOffset: {x: 0, y: 0, z: 0}
@@ -1576,7 +1579,7 @@ MonoBehaviour:
       AnimationType: 5
       StartPosition: {x: 0, y: 0, z: 0}
       FromReferenceValue: 1
-      ToReferenceValue: 0
+      ToReferenceValue: 1
       FromCustomValue: {x: 0, y: 0, z: 0}
       ToCustomValue: {x: 0, y: 0, z: 0}
       FromOffset: {x: 0, y: 0, z: 0}
@@ -1639,7 +1642,7 @@ MonoBehaviour:
       FromValue: {x: 0, y: 0, z: 0}
       ToValue: {x: 0, y: 0, z: 0}
       CurrentValue: {x: 0, y: 0, z: 0}
-      Enabled: 1
+      Enabled: 0
       StartRotation: {x: -0, y: 0, z: 0}
       FromReferenceValue: 1
       ToReferenceValue: 0

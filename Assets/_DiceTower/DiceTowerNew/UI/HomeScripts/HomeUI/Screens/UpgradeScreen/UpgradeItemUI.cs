@@ -19,6 +19,7 @@ namespace DiceTowerNew
         public Action OnClick { get; set; }
         [SerializeField] private UIButton _button;
 
+      
         public void SetInfo(Sprite icon, int level, bool enabled)
         {
             _icon.sprite = icon;
@@ -28,8 +29,7 @@ namespace DiceTowerNew
 
             _button.onClickEvent.RemoveAllListeners();
             _levelText.transform.parent.gameObject.SetActive(enabled);
-            _upgradeIconObject.SetActive(enabled);
-
+            SetUpgradeIconEnable(enabled);
 
             if (enabled)
             {
@@ -43,6 +43,13 @@ namespace DiceTowerNew
                 _containerImage.sprite = _yellowContainer;
             }
         }
+
+        public void SetUpgradeIconEnable(bool enabled)
+        {
+            _upgradeIconObject.SetActive(enabled);
+
+        }
+
 
         public void _OnClick()
         {

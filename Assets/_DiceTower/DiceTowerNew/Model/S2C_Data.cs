@@ -69,14 +69,6 @@ namespace DiceTowerNew {
 		public Bet Bet { get; set; }
 	}
 	
-	[Serializable]
-	public class S2C_ReqDoubleBet : S2C_ResponseBase
-	{
-		public Bet Bet { get; set; }
-        public EnemyBaseData[] Enemies { get; set; }
-
-    }
-
     [Serializable]
 	public class S2C_ReqTowerNextFloor : S2C_ResponseBase
 	{
@@ -153,12 +145,30 @@ namespace DiceTowerNew {
 	{
 		public EquipmentReward EquipmentReward{get;set;}
 		public Equipment CurrentEquipment{get;set;}
-		public List<Equipment> playerCurrentEquipment{get;set;}
+		public List<Equipment> CurrentPlayerEquipment{get;set;}
 		
 		public S2C_ReqEquipment()
 		{
-			playerCurrentEquipment = new List<Equipment>();
+			CurrentPlayerEquipment = new List<Equipment>();
 		}
 		
 	}
+	
+	
+	[Serializable]
+	public class S2C_ReqPVPStealRollDie : S2C_ResponseBase
+	{
+		public PVPStealResultType StealResultType { get; set; }
+		public int DieValue { get; set; }
+		public int AmountStolen { get; set; }
+        public HumanEnemyData NemesisData { get; set; }
+        public PlayerRunData RunData { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqDoubleBet : S2C_ResponseBase
+    {
+        public Bet Bet { get; set; }
+        public EnemyBaseData[] Enemies { get; set; }
+    }
 }

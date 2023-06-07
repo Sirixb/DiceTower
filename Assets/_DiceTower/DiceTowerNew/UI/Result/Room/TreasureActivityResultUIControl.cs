@@ -53,7 +53,7 @@ namespace DiceTowerNew
 								var rewardEquipmentName = EquipmentBDInfo.EquipmentReward.Value.Name.ToString();
 								var iconNewEquipment = _assetManager.LoadSprite(spriteContainer, rewardEquipmentType + "_" + rewardEquipmentName);
 
-								var playerCurrentEquipment = EquipmentBDInfo.playerCurrentEquipment;
+								var playerCurrentEquipment = EquipmentBDInfo.CurrentPlayerEquipment;
 
 
 								for (int i = 0; i < playerCurrentEquipment.Count; i++)
@@ -63,13 +63,7 @@ namespace DiceTowerNew
 									_resultUINewEquipment._Icons[i].sprite = _assetManager.LoadSprite(spriteContainer, equipmentType + "_" + equipmentName);
 									 _resultUINewEquipment._equipmentButtons[i].onClickEvent.AddListener(()=>
 									 {
-									 	Debug.Log(":::::: presiono:::::::::");
-										_resultUINewEquipment._toolTip.SetActive(true);
-									 });
-									 _resultUINewEquipment._equipmentButtons[i].AddBehaviour(Doozy.Runtime.UIManager.UIBehaviour.Name.PointerClick).Event.AddListener(()=>
-									 {
-									 	Debug.Log(":::::: presiono Behaviour:::::::::");
-										_resultUINewEquipment._toolTip.SetActive(true);
+										// _resultUINewEquipment._toolTip.SetActive(true);
 									 });
 								}
 
