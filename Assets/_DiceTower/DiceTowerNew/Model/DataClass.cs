@@ -22,9 +22,20 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class WarlockBossRoomData : CombatBaseData
+    public class BossRoomBaseData : CombatBaseData
     {
-        public WarlockBossEnemyData Boss { get; set; }
+        public virtual EnemyRaceType BossRace { get; set; }
+        public NonHumanEnemyData Boss { get; set; }
+        public override int CurrentDiceCount => -1;
+
+        public override int StartingDiceCount => 2;
+    }
+
+
+    [Serializable]
+    public class WarlockBossRoomData : BossRoomBaseData
+    {
+        public override EnemyRaceType BossRace => EnemyRaceType.WarlockBoss;
         public override int CurrentDiceCount => -1;
 
         public override int StartingDiceCount => 2;
@@ -324,8 +335,6 @@ namespace DiceTowerNew
 
         [Obsolete]
         // TODO: check value of dice
-        int[][] DiceValues { get; }
-
         public List<EnemyEquipment> EquipmentsToUse { get; set; }
 
         public int EquipmentsToUseQuantity { get; }
@@ -604,7 +613,7 @@ namespace DiceTowerNew
         Null,
         Goblin,
         Rat,
-        Boss
+        WarlockBoss
     }
 
 
