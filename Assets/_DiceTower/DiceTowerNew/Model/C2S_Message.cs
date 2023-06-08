@@ -56,4 +56,10 @@ namespace DiceTowerNew
         [JsonProperty] public int Amount { get; set; }
 
     }
+
+    [Serializable]
+    public class C2S_ReqPVPPlayerDecision : C2S_MessageBase
+    {
+        [JsonProperty] public PVPPlayerDecision Decision { get; set; }
+    }
 }

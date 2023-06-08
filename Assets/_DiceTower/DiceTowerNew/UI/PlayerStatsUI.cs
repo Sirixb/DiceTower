@@ -7,9 +7,9 @@ namespace DiceTowerNew
     {
         [SerializeField] private TextMeshProUGUI _coinsText;
 
-        public void SetCoinsValue(string text, int value)
+        public void SetCoinsValue(string text, int? value = null)
         {
-            _coinsText.text = $"{text} <sprite={Consts.IDs.CoinAssetBundleID}>{value}";
+            _coinsText.text = $"{text}{(value.HasValue ? $" <sprite={Consts.IDs.CoinAssetBundleID}>{value}" : string.Empty)}";
         }
     }
 }

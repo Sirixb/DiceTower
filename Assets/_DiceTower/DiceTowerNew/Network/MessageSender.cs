@@ -23,6 +23,9 @@ namespace DiceTowerNew
         void ReqUnlockedEquipments(Action<S2C_ReqUnlockedEquipments> onResult);
         void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> onResult);
         void ReqEquipmentUpgradeCost(C2S_EquipmentValue msg, Action<S2C_ReqEquipmentCost> onResult);
+        void ReqPVPPlayerDecision(C2S_ReqPVPPlayerDecision msg, Action<S2C_ResponseBase> onResult);
+        void ReqPVPStealRollDie(Action<S2C_ReqPVPStealRollDie> onResult);
+        void ReqPVPCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
         void GetPlayerCurrency(Action<S2C_ReqCurrency> onResult);
         void ReqNewEquipment(C2S_EquipmentValue msg, Action<S2C_ReqEquipment> onResult);
     }
@@ -67,15 +70,6 @@ namespace DiceTowerNew
             _server.ReqTowersInfo(onResult);
         }
 
-        public void ReqPVPDoubleBet(bool isDoublingBet, Action<S2C_ReqDoubleBet> onResult) 
-        {
-            var msg = new C2S_ReqDoubleBet()
-            {
-                IsBetDoubled = isDoublingBet
-            };
-
-            _server.ReqPVPDoubleBet(msg, onResult);
-        }
         
         public void ReqDoubleBet(bool isDoublingBet, Action<S2C_ReqDoubleBet> onResult) 
         {
@@ -116,7 +110,6 @@ namespace DiceTowerNew
         {
             _server?.ReqPlayerRunData(onResult);
         }
-
 
         /// <summary>'Amount's' negative values means substract.</summary>
         public void ReqAddCurrency(CurrencyType type, int amount, Action<S2C_ResponseBase> onResult)
@@ -177,7 +170,7 @@ namespace DiceTowerNew
         /// <param name="onResult">Callback invoked when the request has a result</param>
         public void ReqGetCurrency(Action<S2C_ReqCurrency> onResult) => _server?.GetPlayerCurrency(onResult);
       
-      public void ReqNewEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ReqEquipment> onResult)
+        public void ReqNewEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ReqEquipment> onResult)
 		  {
 		 	var msg = new C2S_EquipmentValue()
 			{
@@ -186,6 +179,39 @@ namespace DiceTowerNew
 			};
 
 			_server?.ReqNewEquipment(msg,onResult);
-		 }
+		}
+
+
+
+
+        public void ReqPVPPlayerDecision(PVPPlayerDecision decision, Action<S2C_ResponseBase> onResult)
+        {
+            var msg = new C2S_ReqPVPPlayerDecision()
+            {
+                Decision = decision,
+            };
+
+            _server.ReqPVPPlayerDecision(msg, onResult);
+        }
+
+        public void ReqPVPDoubleBet(bool isDoublingBet, Action<S2C_ReqDoubleBet> onResult)
+        {
+            var msg = new C2S_ReqDoubleBet()
+            {
+                IsBetDoubled = isDoublingBet
+            };
+
+            _server.ReqPVPDoubleBet(msg, onResult);
+        }
+        
+        public void ReqPVPStealRollDie(Action<S2C_ReqPVPStealRollDie> onResult)
+        {
+            _server.ReqPVPStealRollDie(onResult);
+        }
+
+        public void ReqPVPCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            _server.ReqPVPCombatRoomActivityResult(onResult);
+        }
     }
 }

@@ -377,7 +377,7 @@ namespace DiceTowerNew
             return new HumanEnemyData(equipmentToUseQuantity, equipments) 
             {
                 ID = "0000",
-                DisplayName = "Rodolfo de la Cruz de todos los Santos Alegres",
+                DisplayName = "Nemesis",
                 EnemyType = HeroType.Warrior,
             };
         }

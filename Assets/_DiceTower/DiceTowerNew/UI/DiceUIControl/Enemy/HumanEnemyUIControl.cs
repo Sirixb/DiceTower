@@ -5,16 +5,23 @@ namespace DiceTowerNew
 {
     public class HumanEnemyUIControl : EnemyUIControl
     {
+        private Action<EnemyDieUI, int, DiePairInfo> _onSelectDie;
+
         public override void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie)
         {
             base.Configure(enemy, pool, OnSelectDie);
+            _onSelectDie = OnSelectDie;
+        }
 
-            var data = enemy.EnemyData as HumanEnemyData;
+        public void SpawnNemesisDice()
+        {
+            var data = Enemy.EnemyData as HumanEnemyData;
             for (int i = 0; i < data.GetDiceAndThresholdBaseCount(); i++)
             {
-                SpawnDieAndThreshold(OnSelectDie, 0, new DiePairInfo(i, null));
+                SpawnDieAndThreshold(_onSelectDie, 0, new DiePairInfo(i, null));
             }
         }
+          
 
         /// <summary>
         /// When the bet is increased do nothing. The UI will be modified when the dice is paired

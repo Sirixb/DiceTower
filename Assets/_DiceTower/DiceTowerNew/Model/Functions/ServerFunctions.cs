@@ -1,11 +1,10 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 
 namespace DiceTowerNew
 {
-	public partial class ServerFunctions
+    public partial class ServerFunctions
 	{
 		private readonly IDBHandler _db;
 
@@ -61,7 +60,7 @@ namespace DiceTowerNew
 
 			var random = new Random();
 
-			var floorsCount = 2;// random.Next(3, 7);
+			var floorsCount = random.Next(3, 7);
 
 			var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -82,7 +81,7 @@ namespace DiceTowerNew
 					//if (i < towerInfo.Floors.Length - 1)
 					{
 						// fix, from 1 to 3
-						var roomsCount = 1;//random.Next(1, 3);
+						var roomsCount = random.Next(1, 3);
 
 						// remove the "+3"
 						var count = roomsCount /* + 3 */;
@@ -305,7 +304,7 @@ namespace DiceTowerNew
 						};
 
 						var pvpRoom = (PVPRoomData)(room = new PVPRoomData());
-						pvpRoom.PVPPlayerData = _db.FindPVPEnemyData(pvpRoom.StartingDiceCount);
+						pvpRoom.NemesisData = _db.FindPVPEnemyData(pvpRoom.StartingDiceCount);
 
 						break;
 					}
@@ -386,11 +385,11 @@ namespace DiceTowerNew
 							break;
 						
 						case PVPRoomData pvpRoomData:
-							enemies = new EnemyBaseData[] { pvpRoomData.PVPPlayerData };
-							pvpRoomData.PVPPlayerData.OnDoubleBet();
-							break;
-					}
-					_db.WriteCurrentRoomData(roomData);
+                            enemies = new EnemyBaseData[] { pvpRoomData.NemesisData };
+                            pvpRoomData.NemesisData.OnDoubleBet();
+                            break;
+                    }
+                    _db.WriteCurrentRoomData(roomData);
 
 					var currency = _db.GetCurrency();
 
@@ -416,18 +415,6 @@ namespace DiceTowerNew
 				ErrorMessage = "The initial bet was not set before. It's not possible double the bet",
 				Success = ErrorCode.Fail
 			};
-		}
-
-		public S2C_ReqDoubleBet SendPVPDoublingBetResult(C2S_ReqDoubleBet msg)
-		{
-			var rundata = _db.GetPlayerRunData();
-			var currency = _db.GetCurrency();
-
-			// Save the difference of the current coins and the initial bet
-			var coinsAmount = currency[CurrencyType.CO] - rundata.Bet.InitialBet;
-			_db.WriteCurrency(CurrencyType.CO, coinsAmount);
-
-			return SendDoublingBetResult(msg);
 		}
 
 		public S2C_ReqPairsComparison SendComparePair(C2S_ReqPairsComparison msg)
@@ -460,7 +447,7 @@ namespace DiceTowerNew
 					}
 					else if (currentRoom is PVPRoomData)
 					{
-						enemyData = (currentRoom as PVPRoomData).PVPPlayerData;
+						enemyData = (currentRoom as PVPRoomData).NemesisData;
 					}
 
 					// If the enemy is dead, ommit him
@@ -479,9 +466,12 @@ namespace DiceTowerNew
 						if (compare.IsWin)
 						{
 							// Register the enemy comparative values and decrease the health
-							compare.EnemyStartingLife = enemyData.Life;
-							compare.EnemyLifeOnCompare = (compare.Difference + 1);
-							enemyData.Life = Math.Clamp(enemyData.Life - compare.EnemyLifeOnCompare, 0, int.MaxValue);
+							compare.EnemyLifePairing = new LifePairing()
+							{
+								StartingLife = enemyData.Life,
+                                LifeOnCompare = compare.Difference,
+                                EndLife = enemyData.Life = Math.Clamp(enemyData.Life - (compare.Difference > 0 ? compare.Difference : 1), 0, int.MaxValue)
+                            };
 
 							// Check if the enemy is a nonhuman and if him has set the option to destroy the die
 							if (enemyData is NonHumanEnemyData)
@@ -506,9 +496,12 @@ namespace DiceTowerNew
 						else
 						{
 							// Register the player comparative values and decrease the health
-							compare.PlayerStartingLife = runData.Life;
-							compare.PlayerLifeOnCompare = compare.Difference;
-							runData.Life = Math.Clamp(runData.Life - compare.PlayerLifeOnCompare, 0, 30);
+							compare.PlayerLifePairing = new LifePairing()
+							{
+                                StartingLife = runData.Life,
+                                LifeOnCompare = compare.Difference,
+                                EndLife = runData.Life = Math.Clamp(runData.Life - compare.Difference, 0, 30)
+                            };
 
 							// If the player is dead, set this into the response
 							if (runData.Life <= 0)
@@ -555,7 +548,7 @@ namespace DiceTowerNew
 
 				case PVPRoomData pvpRoom:
 					pair.CompType = ComparisonType.Evenness;
-					pair.EnemyDiceAndThresholdValue = pvpRoom.PVPPlayerData.GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
+                    pair.EnemyDiceAndThresholdValue = pvpRoom.NemesisData.GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
 
 					break;
 
@@ -636,10 +629,10 @@ namespace DiceTowerNew
 
 					break;
 
-				case PVPRoomData pvpRoom:
-					if (pvpRoom.PVPPlayerData.IsAlive)
+                case PVPRoomData pvpRoom:
+					if (pvpRoom.NemesisData.IsAlive)
 					{ 
-						diceEnemies.Add(pvpRoom.PVPPlayerData);
+						diceEnemies.Add(pvpRoom.NemesisData);
 					}
 					break;
 			}
@@ -703,55 +696,41 @@ namespace DiceTowerNew
 
 			var playerRunData = _db.GetPlayerRunData();
 
-			var currentRoomData = _db.GetCurrentRoomData();
+			var currentRoomData = _db.GetCurrentRoomData() as CombatRoomData;
 			var currencyData = _db.GetCurrency();
 
 			var earnedCoins = 0;
 			var rewards = default(RewardInfo[]);
 
 			// Check if the player still alive and if the enemies are defeated
-			ActivityResultType isPlayerAlive = ActivityResultType.InProccess;
+			var PlayerActivityResult = ActivityResultType.InProccess;
 			if (playerRunData.Life > 0)
 			{
-				if (currentRoomData is CombatRoomData)
+				if (!currentRoomData.Enemies.Any(x => x.IsAlive))
 				{
-					var combatRoomData = (CombatRoomData)currentRoomData;
-
-					if (!combatRoomData.Enemies.Any(x => x.IsAlive))
-					{
-						isPlayerAlive = ActivityResultType.PlayerVictory;
-					}
-				}
-				else if (currentRoomData is PVPRoomData)
-				{
-					var pvpRoomData = (PVPRoomData)currentRoomData;
-
-					if (!pvpRoomData.PVPPlayerData.IsAlive)
-					{
-						isPlayerAlive = ActivityResultType.PlayerVictory;
-					}
+					PlayerActivityResult = ActivityResultType.PlayerVictory;
 				}
 			}
 			else
 			{ 
-				isPlayerAlive = ActivityResultType.PlayerLose;
-			}
+				PlayerActivityResult = ActivityResultType.PlayerLose;
+            }
 
 			// If the result still in progress, return only the status and register it
-			if (isPlayerAlive is ActivityResultType.InProccess)
+			if (PlayerActivityResult is ActivityResultType.InProccess)
 			{
 				response.Success = ErrorCode.Success;
-				response.ResultInfo = new CombatRoomResult()
-				{
-					ActivityResultType = isPlayerAlive
-				};
-				_db.WritePlayerRunData(playerRunData);
+                response.ResultInfo = new CombatRoomResult()
+                {
+                    ActivityResultType = PlayerActivityResult
+                };
+                _db.WritePlayerRunData(playerRunData);
 				return response;
 			}
 
-			// If the player still alive, recover the bet coins and get the same quantity (if the bet was not doubled) or
-			// a random reward according (if the bet was doubled)
-			if (isPlayerAlive is ActivityResultType.PlayerVictory)
+            // If the player still alive, recover the bet coins and get the same quantity (if the bet was not doubled) or
+            // a random reward according (if the bet was doubled)
+            if (PlayerActivityResult is ActivityResultType.PlayerVictory)
 			{
 				// If the bet is doubled, get a reward between equipment or the same bet quantity
 				if (playerRunData.Bet.IsBetDoubled) {
@@ -807,19 +786,19 @@ namespace DiceTowerNew
 			}
 			playerRunData.TotalEnemiesBeaten += defeatedEnemies;
 
-			response.ResultInfo = new CombatRoomResult()
-			{
-				ActivityResultType = isPlayerAlive,
-				TotalCoins = currencyData[CurrencyType.CO],
-				EnemiesBeaten = defeatedEnemies,
-				CoinsObtained = earnedCoins - playerRunData.Bet.GetBet, // Get the real coins obtened without consider the bet
-				LostCoins = -playerRunData.Bet.GetBet, // The quantity of lost coins is the bet in negative
-				TotalLife = playerRunData.Life,
-				RoomStartingLife = playerRunData.RoomStartingLife,
-				RoomStartingCoins = playerRunData.RoomStartingCoins,
-				Bet = playerRunData.Bet,
-				Rewards = rewards
-			};
+            response.ResultInfo = new CombatRoomResult()
+            {
+                ActivityResultType = PlayerActivityResult,
+                TotalCoins = currencyData[CurrencyType.CO],
+                EnemiesBeaten = defeatedEnemies,
+                CoinsObtained = earnedCoins - playerRunData.Bet.GetBet, // Get the real coins obtened without consider the bet
+                LostCoins = -playerRunData.Bet.GetBet, // The quantity of lost coins is the bet in negative
+                TotalLife = playerRunData.Life,
+                RoomStartingLife = playerRunData.RoomStartingLife,
+                RoomStartingCoins = playerRunData.RoomStartingCoins,
+                Bet = playerRunData.Bet,
+                Rewards = rewards
+            };
 
 			response.Success = ErrorCode.Success;
 
@@ -1024,5 +1003,219 @@ namespace DiceTowerNew
 			return response;
 		}
 
-	}
+
+        public S2C_ResponseBase SendPVPPlayerDecision(C2S_ReqPVPPlayerDecision msg) 
+        {
+            var pvpRoomData = _db.GetCurrentRoomData() as PVPRoomData;
+            pvpRoomData.PlayerDecision = msg.Decision;
+            _db.WriteCurrentRoomData(pvpRoomData);
+
+            return new S2C_ResponseBase() { Success = ErrorCode.Success };
+        }
+
+        public S2C_ReqDoubleBet SendPVPDoublingBetResult(C2S_ReqDoubleBet msg)
+        {
+            var rundata = _db.GetPlayerRunData();
+            var currency = _db.GetCurrency();
+
+            // Save the difference of the current coins and the initial bet
+            var coinsAmount = currency[CurrencyType.CO] - rundata.Bet.InitialBet;
+            _db.WriteCurrency(CurrencyType.CO, coinsAmount);
+
+            return SendDoublingBetResult(msg);
+        }
+
+        public S2C_ReqPVPStealRollDie SendPVPStealRollDie()
+        {
+            var pvpRoomData = _db.GetCurrentRoomData() as PVPRoomData;
+            var goldCurrency = _db.GetCurrency()[CurrencyType.CO];
+
+            // Check if tha player already rolled the die and return the result stored in the room data
+            if (pvpRoomData is not null and { PlayerDecision: not null } and { StealResultType: not null })
+            { 
+                return new S2C_ReqPVPStealRollDie()
+                {
+                    Success = ErrorCode.Success,
+                    DieValue = pvpRoomData.StealResultValue ?? 1,
+                    AmountStolen = 3,
+                    StealResultType = pvpRoomData.StealResultType ?? PVPStealResultType.FailAndFight
+                };
+            }
+
+            var random = new Random();
+            var randomValue = random.Next(1, 7);
+
+            var response = new S2C_ReqPVPStealRollDie()
+            {
+                Success = ErrorCode.Success,
+                DieValue = randomValue,
+                AmountStolen = 3,
+                NemesisData = pvpRoomData.NemesisData,
+                StealResultType = randomValue switch
+                {
+                    5 or 6 => PVPStealResultType.NemesisStolen,
+                    3 or 4 => PVPStealResultType.FailAndScape,
+                    1 or 2 => PVPStealResultType.FailAndFight,
+                    _ => PVPStealResultType.None,
+                }
+            };
+
+            pvpRoomData.StealResultType = response.StealResultType;
+            pvpRoomData.StealResultValue = response.DieValue;
+
+            // Only if the player fail to steal, modifiy the initial bet and register it
+            if (response.StealResultType is PVPStealResultType.FailAndFight)
+            { 
+                // Steal Three coins to the nemesis
+                response.RunData = _db.GetPlayerRunData();
+                response.RunData.Bet = new Bet() 
+                { 
+                    InitialBet = 5
+                };
+                _db.WriteCurrency(CurrencyType.CO, goldCurrency - response.RunData.Bet.InitialBet);
+
+                foreach (var equipment in pvpRoomData.NemesisData.BaseEquipments)
+                {
+                    // Minus one to each dice value of the nemesis
+                    var newDice = equipment.Dices.ToList();
+                    newDice.ForEach(x => x.DieValue -= 1);
+
+                    equipment.Dices = newDice.ToArray();
+                }
+                _db.WritePlayerRunData(response.RunData);
+            }
+
+            _db.WriteCurrentRoomData(pvpRoomData);
+            return response;
+        }
+
+        public S2C_ReqRoomResult SendPVPCombatRoomResult()
+        {
+            var response = new S2C_ReqRoomResult();
+            var rewards = default(RewardInfo[]);
+
+            var playerRunData = _db.GetPlayerRunData();
+            var goldCurrencyData = _db.GetCurrency()[CurrencyType.CO];
+            var pvpRoomData = _db.GetCurrentRoomData() as PVPRoomData;
+
+            var PlayerActivityResult = ActivityResultType.None;
+            response.Success = ErrorCode.Success;
+
+            // Check if the player still alive and if the enemies are defeated
+            if (playerRunData.Life > 0)
+            {
+                // If the player decided to steal and if the nemesis was stolen, check if the player is not in trouble
+                if (pvpRoomData.PlayerDecision is PVPPlayerDecision.Steal)
+                {
+                    PlayerActivityResult =
+                        // If the player selected steal to nemesis and the nemesis was stolen (or the player excape), the player won
+                        (pvpRoomData.StealResultType is PVPStealResultType.NemesisStolen or PVPStealResultType.FailAndScape) || 
+                        
+                        // If the player selected fight and the nemesis was defeated, the player won
+                        (pvpRoomData.StealResultType is PVPStealResultType.FailAndFight && !pvpRoomData.NemesisData.IsAlive)
+                            ? ActivityResultType.PlayerVictory 
+                            : ActivityResultType.InProccess;
+                }
+
+                // Or if the player decided to fight and there aren't any enemy alive and the player still alive, the player won
+                else if (pvpRoomData.PlayerDecision is PVPPlayerDecision.Fight)
+                { 
+                    PlayerActivityResult = pvpRoomData.NemesisData.IsAlive ? ActivityResultType.InProccess : ActivityResultType.PlayerVictory;
+                }
+            }
+            else
+            {
+                PlayerActivityResult = ActivityResultType.PlayerLose;
+            }
+
+            // If the result still in progress, return only the status and register it
+            if (PlayerActivityResult is ActivityResultType.InProccess)
+            {
+                response.ResultInfo = new CombatRoomResult()
+                {
+                    ActivityResultType = PlayerActivityResult
+                };
+                _db.WritePlayerRunData(playerRunData);
+                return response;
+            }
+            else
+            {
+                // If the player decided to fight at the begining and the nemesis was defeated, the player won the currency bet and the player don't escape
+                if (PlayerActivityResult is ActivityResultType.PlayerVictory)
+                {
+					var earnedCoins = 0;
+
+					if (pvpRoomData.PlayerDecision is PVPPlayerDecision.Fight)
+					{
+						// If the bet is doubled, get a reward between equipment or the same bet quantity
+						if (playerRunData.Bet.IsBetDoubled)
+						{
+							var randomReward = GetRandomReward();
+							rewards = new RewardInfo[] { randomReward };
+
+							// Recover the bet coins
+							earnedCoins = playerRunData.Bet.GetBet;
+
+							// If the random reward is currency, get the same quantity bet
+							if (randomReward is CurrencyReward)
+							{
+								earnedCoins += playerRunData.Bet.GetBet;
+							}
+							else
+							{
+								if (randomReward is EquipmentReward)
+								{
+									var equipment = randomReward as EquipmentReward;
+
+									UnityEngine.Debug.Log("Unlocks equipment!");
+									_db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
+								}
+
+								playerRunData.RewardsObtained.Add(randomReward);
+							}
+						}
+						else
+						{
+							// Recover the bet coins and get the same quantity too
+							earnedCoins = playerRunData.Bet.GetBet * 2;
+						}
+
+                        // Get back the bet coins and add the earned ones
+                        goldCurrencyData += earnedCoins;
+
+                        // Save every currency modification
+                        _db.WriteCurrency(CurrencyType.CO, goldCurrencyData);
+                    }
+					else if (pvpRoomData.PlayerDecision is PVPPlayerDecision.Steal && pvpRoomData.StealResultType is not PVPStealResultType.FailAndScape)
+					{
+						// If the player accepts the fight at start, the bet is double (recover the initial bet and win the same amount)
+						goldCurrencyData += playerRunData.Bet.GetBet;
+					}
+
+					playerRunData.TotalCoins = goldCurrencyData;
+                    _db.WriteCurrency(CurrencyType.CO, goldCurrencyData);
+                }
+
+                var enemyDefeated = PlayerActivityResult is ActivityResultType.PlayerVictory ? 1 : 0;
+                playerRunData.TotalEnemiesBeaten += enemyDefeated;
+                _db.WritePlayerRunData(playerRunData);
+
+                response.ResultInfo = new CombatRoomResult()
+                {
+                    ActivityResultType = PlayerActivityResult,
+                    TotalCoins = goldCurrencyData,
+                    EnemiesBeaten = enemyDefeated,
+                    CoinsObtained = playerRunData.TotalCoins - playerRunData.RoomStartingCoins, // Get the real coins obtened without consider the bet
+                    LostCoins = -playerRunData.Bet.GetBet, // The quantity of lost coins is the bet in negative
+                    TotalLife = playerRunData.Life,
+                    RoomStartingLife = playerRunData.RoomStartingLife,
+                    RoomStartingCoins = playerRunData.RoomStartingCoins,
+                    Bet = playerRunData.Bet,
+                    Rewards = rewards
+                };
+                return response;
+            }
+        }
+    }
+
 }

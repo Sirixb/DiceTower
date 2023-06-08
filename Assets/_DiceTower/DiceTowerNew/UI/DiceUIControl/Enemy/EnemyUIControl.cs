@@ -74,9 +74,12 @@ namespace DiceTowerNew
         
         public void HideEnemyDice(IDiceEnemyData diceEnemyData)
         {
-            for (int dieIndex = 0; dieIndex < diceEnemyData.EquipmentsToUse.Count; dieIndex++)
-            {
-                _dieInstances.ElementAtOrDefault(dieIndex).SetValue("?");
+            if (diceEnemyData.EquipmentsToUse is not null)
+            { 
+                for (int dieIndex = 0; dieIndex < diceEnemyData.EquipmentsToUse.Count; dieIndex++)
+                {
+                    _dieInstances.ElementAtOrDefault(dieIndex).SetValue("?");
+                }
             }
         }
 

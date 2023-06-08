@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -10,9 +7,12 @@ namespace DiceTowerNew
     public static class Consts
     {
         public const int MaxPlayerLife = 20;
+        public const int MaxEquipmentUpgradeLevel = 8;
         public const float WaitToShowBetDoubleScreen = 1f;
         public const float WaitToHideIncreaseBetScreen = 2f;
-        public const int MaxEquipmentUpgradeLevel = 8;
+        public const float WaitToShowStealDie = 1f;
+        public const float WaitToShowStealFailButEscape = 2f;
+        public const float WaitToShowStealcaught = 2f;
 
         public static class IDs
         {
