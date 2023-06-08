@@ -14,8 +14,9 @@ namespace DiceTowerNew
 		[SerializeField] private PersistentTopUIManager _topUIManager;
 		[SerializeField] private TowerMapController _towerMapController;
 		[SerializeField] private RunActivityResultUIControl _runUIControl;
+		[SerializeField] private TowerSelectionUIControl _towerSelectionUIControl;
 
-		[SerializeField] private Camera _mainCamera;
+        [SerializeField] private Camera _mainCamera;
 		[SerializeField] private Canvas _canvasRoom;
 
 		private RoomsControllersContainer _roomsContainer;
@@ -182,7 +183,12 @@ namespace DiceTowerNew
 			{
 				_currentRoom?.OnClosed();
 				ScreenManager.GoTo(ScreenCategory.Home);
-			});
+				
+				// TODO: remove this, 
+				_towerSelectionUIControl.gameObject.SetActive(true);
+
+
+            });
 			_topUIManager.Show();
 		}
 

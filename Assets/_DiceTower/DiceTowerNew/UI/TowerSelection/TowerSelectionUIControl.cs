@@ -23,6 +23,10 @@ namespace DiceTowerNew
         // Test, remove this method.
         private void Awake()
         {
+        }
+
+        private void OnEnable()
+        {
             Init(null, null);
         }
 
