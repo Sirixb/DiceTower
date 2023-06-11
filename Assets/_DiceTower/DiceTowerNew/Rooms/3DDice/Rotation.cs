@@ -19,19 +19,26 @@ public class Rotation : MonoBehaviour
 	private int startFrame;
 	private int currentFrame;
 	
-	private Vector3 initialTransformPosition;
-	private Quaternion initialTransformRotation;
+	public Vector3 initialTransformPosition;
+	public Quaternion initialTransformRotation;
+    public int count = 0;
 
-	private void Awake()
+    private void Awake()
+	{
+		InitialPosition();
+
+	}
+
+	public void InitialPosition()
 	{
 		initialTransformPosition = transform.position;
 		initialTransformRotation = transform.rotation;
-		
 	}
+
 	void Start()
 	{
 		// SetInitialState();
-		SimulatePhysics();
+		// SimulatePhysics();
 		 startFrame = Time.frameCount;
 	}
 
@@ -41,24 +48,29 @@ public class Rotation : MonoBehaviour
 		
 		if (CheckObjectHasStopped() == true)
 		{
-			Debug.Log("Frames transcurridos: " + currentFrame);
+			// Debug.Log("Frames transcurridos: " + currentFrame);
 			int indexResult = FindFaceResult();
-			Debug.Log("Resultado" + faceDetector[indexResult].name);
-			// RotateDice();
+			
+			if(count == 0)
+			{
+				// Debug.Log("Resultado: " + faceDetector[indexResult].name +"   Dice: "+ gameObject.name);
+				count++;
+			}
 		}else
 		{
 		 currentFrame = Time.frameCount - startFrame; // Calcular los frames transcurridos desde el inicio
 			
 		}
 		
-		if(Input.GetKeyDown(KeyCode.Space))
-		{
-			SceneManager.LoadScene("3DDice");
-		}
 		
 	}
+	
+	public GameObject[] GetFaceDetector()
+	{
+		return faceDetector;
+	}
 
-	private int FindFaceResult()
+	public int FindFaceResult()
 	{
 		int maxIndex = 0;
 		for (int i = 1; i < faceDetector.Length; i++)
@@ -127,8 +139,7 @@ public class Rotation : MonoBehaviour
 		Debug.Log("Prediccion: " + faceDetector[indexResult].name);
 		// RotateDice();
 		Physics.autoSimulation = true;
-		transform.position= initialTransformPosition;
-		transform.rotation= initialTransformRotation;
+		InitialPosition();
 		// Debug.Log("Simulacion terminada e inicia motor: "+transform.position);
 		SetNewState();
 
@@ -153,7 +164,7 @@ public class Rotation : MonoBehaviour
 		}
 	}
 
-	private void SetNewState()
+	public void SetNewState()
 	{
 		// Debug.Log("Resultado rotation " + rotation);
 		// Debug.Log("Resultado Force " + force);
