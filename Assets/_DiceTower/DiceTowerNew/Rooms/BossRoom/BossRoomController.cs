@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -8,8 +9,17 @@ namespace DiceTowerNew
 {
     public class BossRoomController : CombatControllerBase<WarlockBossRoomData, BossRoomUI>
     {
+        protected NonHumanEnemy _boss;
+
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
         {
+
+        }
+        protected override void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
+        {
+            base.OnInitialized(runData, roomData);
+            ShowBetPopUp(runData);
+
 
         }
 
@@ -20,12 +30,24 @@ namespace DiceTowerNew
 
         protected override void InstanceEnemy(WarlockBossRoomData roomData)
         {
-            var instantiateEnemy = RoomUI.InstantiateEnemy(roomData);
+            _boss = RoomUI.InstantiateEnemy(roomData);
 
+            ((IEnemyBase)_boss).Init(roomData.Boss, OnEnemyDieCliked, _camera, PoolManager);
+
+            _boss.InteractionEnabled(false);
+            _boss.EnemyUIControl.SetActiveDiceAndThreshold(false);
+
+        }
+
+        protected override void OnEnemyDieCliked(EnemyDieUI enemyDie, int enemyIndex, DiePairInfo dieInfo)
+        {
+
+            base.OnEnemyDieCliked(enemyDie, enemyIndex, dieInfo);
         }
 
         protected override void OnBetAccept(bool accepted)
         {
+            _netSender.ReqDoubleBet(accepted, S2C_ReqDoubleBet);
 
         }
 
@@ -36,6 +58,65 @@ namespace DiceTowerNew
 
         protected override void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res)
         {
+            var diceEnemies = res.EnemiesDiceAntThreshold.Select(x => x as IDiceEnemyData).ToArray();
+
+            // Update the local enemy data according the received data
+            _boss.UpdateData(res.EnemiesDiceAntThreshold[0] as NonHumanEnemyData);
+
+            RoomUI.RevealEnemiesDice(new IEnemyBase[] { _boss }, diceEnemies);
+            RoomUI.StartCoroutine(ShowResult());
+
+            IEnumerator ShowResult()
+            {
+                // Wait until the player could see the pairing dice
+                yield return new WaitForSeconds(1f);
+
+                _playerHealth = 0;
+
+                // Get the sound start life to less battle values since it
+                _netSender.ReqPlayerRunData(msg =>
+                {
+                    _playerHealth = msg.RunData.RoundStartLife;
+                });
+
+                for (int i = 0; i < res.Results.Length; i++)
+                {
+                    var comparisonResult = res.Results[i];
+                    var playerDie = RoomUI.DiceUI.GetDieUI(comparisonResult.PairCompare.PlayerDieIndex);
+                    var enemyDie = _boss.EnemyUIControl.GetDieUI(comparisonResult.PairCompare.EnemyDiceAndThresholdIndex);
+
+                    // If the Hero won the match, kill the enemy and show its damage feedback
+                    if (comparisonResult.IsWin)
+                    {
+                        RoomUI.SetEnemyDamageFeedback(
+                            _boss,
+                            comparisonResult.EnemyLifePairing.EndLife,
+                            $"{(comparisonResult.EnemyLifePairing.LifeOnCompare == 0 ? "" : "-")}{comparisonResult.EnemyLifePairing.LifeOnCompare}");
+                    }
+                    else // If not, show the hero damage feedback
+                    {
+                        RoomUI.SetPlayerDamageFeedback(_heroController, $"-{comparisonResult.PlayerLifePairing.LifeOnCompare}");
+                    }
+
+                    yield return ShowEnemyPairing(_boss, comparisonResult);
+
+                    // If someone died in this turn, check who is an break the loop
+                    if (comparisonResult.PairCompare.IsSomeoneDead && (!_boss.EnemyData.IsAlive || res.PlayerLife <= 0))
+                    {
+                        break;
+                    }
+                }
+
+                // Once the attacks end, restart some enemy values
+                _diceUIPairing.Clear();
+
+                ActiveAliveEnemy(_boss);
+
+                _netSender.ReqPlayerRunData(msg =>
+                {
+                    CheckRoomActivityStatus();
+                });
+            }
 
         }
 

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -12,19 +13,16 @@ namespace DiceTowerNew
         public override void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie)
         {
             base.Configure(enemy, pool, OnSelectDie);
-            _onSelectDie = OnSelectDie;
-        }
 
-        public void SpawnBossDice()
-        {
             var data = Enemy.EnemyData as WarlockBossEnemyData;
 
             for (int i = 0; i < data.GetDiceAndThresholdBaseCount(); i++)
             {
                 SpawnDieAndThreshold(_onSelectDie, 0, new DiePairInfo(i, null));
             }
-        }
 
+            _onSelectDie = OnSelectDie;
+        }
 
         public override void OnBetIncreased()
         {

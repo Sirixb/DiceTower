@@ -9,6 +9,7 @@ namespace DiceTowerNew
     {
         protected override void Init(EnemyBaseData data)
         {
+
         }
 
         public override void OnBetIncreased()

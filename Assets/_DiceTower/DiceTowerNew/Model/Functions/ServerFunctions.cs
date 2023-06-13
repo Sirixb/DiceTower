@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 
 namespace DiceTowerNew
@@ -24,6 +25,9 @@ namespace DiceTowerNew
 
 			// Randomizes the quipment order
 			var runEquipment = playerData.Equipment.GetAllEquipment().OrderBy(x => random.Next()).ToList();
+
+
+			UnityEngine.Debug.Log("Current dice count: " + combatRoomData.CurrentDiceCount);
 
 			// Determine the number of dices to roll according the number of enemies and their dices.
 			var diceData = new (Die, Effect)[combatRoomData.CurrentDiceCount];
@@ -60,7 +64,7 @@ namespace DiceTowerNew
 
 			var random = new Random();
 
-			var floorsCount = 8;//random.Next(3, 7);
+			var floorsCount = 1;//random.Next(3, 7);
 
 			var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -86,7 +90,7 @@ namespace DiceTowerNew
 				{
 					var floor = default(TowerFloorInfo);
 
-					//if (i < towerInfo.Floors.Length - 1)
+					if (i < towerInfo.Floors.Length - 1)
 					{
 						// fix, from 1 to 3
 						var roomsCount = /* 1;// */random.Next(1, 3);
@@ -130,12 +134,12 @@ namespace DiceTowerNew
 
 						floor = new TowerFloorInfo() { RoomTypes = roomsTypes };
 					}
-					// else
-					// {
-					// 	roomData[i] = new IRoomBaseData[1];
+					else
+					{
+						roomData[i] = new IRoomBaseData[1];
 
-					// 	floor = new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } };
-					// }
+						floor = new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } };
+					}
 
 					towerInfo.Floors[i] = floor;
 				}
