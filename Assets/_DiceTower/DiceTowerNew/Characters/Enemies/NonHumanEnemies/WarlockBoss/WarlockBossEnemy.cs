@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -14,6 +15,8 @@ namespace DiceTowerNew
 
         public override void OnBetIncreased()
         {
+            Debug.Log("Warlock Bet increased");
+
             EnemyUIControl.OnBetIncreased();
         }
     }

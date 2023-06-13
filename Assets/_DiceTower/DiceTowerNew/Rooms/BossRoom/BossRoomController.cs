@@ -51,6 +51,24 @@ namespace DiceTowerNew
 
         }
 
+        protected override void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
+        {
+            base.S2C_ReqDoubleBet(msg);
+
+            if (msg.Success == ErrorCode.Success)
+            {
+                if (msg.Bet.IsBetDoubled)
+                {
+                    var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == _boss.EnemyData.EnemyIndex);
+
+                    _boss.UpdateData(newEnemyData);
+                    _boss.OnBetIncreased();
+                }
+            }
+
+            base.S2C_ReqDoubleBet(msg);
+        }
+
         protected override void OnClosed()
         {
 
@@ -118,6 +136,18 @@ namespace DiceTowerNew
                 });
             }
 
+        }
+
+        protected override void CheckRoomActivityStatus()
+        {
+            // TODO
+            base.CheckRoomActivityStatus();
+
+
+            //_netSender.ReqCombatRoomActivityResult(msg =>
+            //{
+            //    OnGetCombatRoomActivityRequest(msg);
+            //});
         }
 
         protected override void SetEnemiesInteraction(bool enabled)

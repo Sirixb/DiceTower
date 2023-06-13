@@ -392,6 +392,9 @@ namespace DiceTowerNew
 							enemies = new EnemyBaseData[] { pvpRoomData.NemesisData };
 							pvpRoomData.NemesisData.OnDoubleBet();
 							break;
+						case WarlockBossRoomData warlockRoomData:
+							enemies = new EnemyBaseData[] { warlockRoomData.Boss };
+                            break;
 					}
 					_db.WriteCurrentRoomData(roomData);
 

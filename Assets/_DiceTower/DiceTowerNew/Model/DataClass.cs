@@ -22,13 +22,10 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class BossRoomBaseData : CombatBaseData
+    public abstract class BossRoomBaseData : CombatBaseData
     {
         public virtual EnemyRaceType BossRace { get; set; }
         public NonHumanEnemyData Boss { get; set; }
-        public override int CurrentDiceCount => -1;
-
-        public override int StartingDiceCount => 2;
     }
 
 
@@ -36,7 +33,7 @@ namespace DiceTowerNew
     public class WarlockBossRoomData : BossRoomBaseData
     {
         public override EnemyRaceType BossRace => EnemyRaceType.WarlockBoss;
-        public override int CurrentDiceCount => -1;
+        public override int CurrentDiceCount => 3;
 
         public override int StartingDiceCount => 2;
     }
