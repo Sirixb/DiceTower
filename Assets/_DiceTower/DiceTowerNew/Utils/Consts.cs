@@ -63,6 +63,7 @@ namespace DiceTowerNew
             public const string
                GoblinEnemy2DAssetBundleID = "Goblin_2D";
 
+            public const string WarlockBossEnemy2DAssetBundleID = "WarlockBoss_2D";
 
             // TODO: use scriptable to link sprites instead constants
             public const string
@@ -84,10 +85,10 @@ namespace DiceTowerNew
                 {
                     return "PVPRoomUIPrefab";
                 }
-                //else if (typeof(T) == typeof(BossRoomUI))
-                //{
-                //    return "Boss0RoomUIPrefab";
-                //}
+                else if (typeof(T) == typeof(BossRoomUI))
+                {
+                    return "BossRoomUIPrefab";
+                }
 
                 Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
 
@@ -138,7 +139,8 @@ namespace DiceTowerNew
                 {
                     case EnemyRaceType.Goblin:
                         return GoblinEnemy2DAssetBundleID;
-
+                    case EnemyRaceType.WarlockBoss:
+                        return WarlockBossEnemy2DAssetBundleID;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(enemyRaceType), enemyRaceType, null);
                 }

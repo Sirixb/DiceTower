@@ -20,6 +20,7 @@ namespace DiceTowerNew
 
         protected override void InstanceEnemy(WarlockBossRoomData roomData)
         {
+            var instantiateEnemy = RoomUI.InstantiateEnemy(roomData);
 
         }
 
