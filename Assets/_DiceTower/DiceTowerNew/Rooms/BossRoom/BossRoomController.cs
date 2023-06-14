@@ -31,6 +31,9 @@ namespace DiceTowerNew
             {
                 // When a comparison is finished move the stack.
                 Debug.Log("P: " + _currentComparison.PlayerDieValue + " vs, E:" + _currentComparison.EnemyDiceAndThresholdValue);
+
+                _currentComparison.CompType = ComparisonType.Odd; // TODO: change this
+
                 _pairing.Push(_currentComparison);
 
                 // Block dice Buttons
@@ -127,10 +130,12 @@ namespace DiceTowerNew
                     // If the Hero won the match, kill the enemy and show its damage feedback
                     if (comparisonResult.IsWin)
                     {
-                        RoomUI.SetEnemyDamageFeedback(
-                            _boss,
-                            comparisonResult.EnemyLifePairing.EndLife,
-                            $"{(comparisonResult.EnemyLifePairing.LifeOnCompare == 0 ? "" : "-")}{comparisonResult.EnemyLifePairing.LifeOnCompare}");
+                        if (comparisonResult.CanEnemyReceiveDamage)
+                        {
+                            RoomUI.SetEnemyDamageFeedback(_boss, comparisonResult.EnemyLifePairing.EndLife,
+                           $"{(comparisonResult.EnemyLifePairing.LifeOnCompare == 0 ? "" : "-")}{comparisonResult.EnemyLifePairing.LifeOnCompare}");
+                        }
+                       
                     }
                     else // If not, show the hero damage feedback
                     {

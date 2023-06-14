@@ -211,7 +211,9 @@ namespace DiceTowerNew
     public enum ComparisonType
     {
         Threshold,
-        Evenness,
+        DieNoWeakness,
+        Even,
+        Odd
     }
 
     [Serializable]
@@ -249,8 +251,9 @@ namespace DiceTowerNew
         /// <summary>The player got the same value as the enemy</summary>
         Equal = 0,
         /// <summary>The player got a smaller value than enemy</summary>
-        Less = 1,
+        Less = 1
         /// <summary>The player got a higher value than enemy</summary>
+        
     }
 
     [Serializable]
@@ -269,7 +272,7 @@ namespace DiceTowerNew
         //public int WeaknessAdvantage { get; set; }
         [JsonIgnore] public abstract bool IsWin { get; }
 
-
+        public bool CanEnemyReceiveDamage { get; set; } = true;
         // TODO: check with Reynardo why it's not here before
         public PairCompareResultType Result { get; set; }
     }
@@ -875,12 +878,6 @@ namespace DiceTowerNew
         public int RoomIndex { get; set; }
     }
 
-    public enum BossRaceType
-    {
-        Warlock,
-        Moth
-    }
-
     [Serializable]
     public class TowerInfo
     {
@@ -902,7 +899,7 @@ namespace DiceTowerNew
     {
         //[JsonProperty] public TowerType Type { get; set; }
         [JsonProperty] public EnemyRaceType[] EnemiesRaces { get; set; }
-        [JsonProperty] public BossRaceType Boss { get; set; }
+        [JsonProperty] public EnemyRaceType Boss { get; set; }
     }
 
     public enum TowerType

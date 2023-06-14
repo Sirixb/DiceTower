@@ -35,7 +35,9 @@ namespace DiceTowerNew
             
             _enemyWeakness = new Dictionary<EnemyRaceType, Effect>()
             {
-                { EnemyRaceType.Goblin, Effect.Poison }
+                { EnemyRaceType.Goblin, Effect.Poison },
+                { EnemyRaceType.WarlockBoss, Effect.Electricity },
+
             };
 
             var equipment = new PlayerEquipment();
@@ -89,7 +91,7 @@ namespace DiceTowerNew
 
             var classicTowerLayout = new TowerLayout() 
             {
-                Boss = BossRaceType.Warlock, 
+                Boss = EnemyRaceType.WarlockBoss, 
                 EnemiesRaces = new EnemyRaceType[]
                 {
                     EnemyRaceType.Goblin 

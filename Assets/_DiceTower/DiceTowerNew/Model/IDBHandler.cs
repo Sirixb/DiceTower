@@ -35,8 +35,6 @@ namespace DiceTowerNew
         void WriteUnlockedEquipment(EquipmentType type, AbstractEnum value);
         void WriteCurrentEnemiesInCombat(EnemyRaceType[] enemies);
         void WritePlayerCurrentDices((Die, Effect)[] dices);
-
-
         List<Equipment> GetRouletteData();
 
 
