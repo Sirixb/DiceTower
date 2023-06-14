@@ -104,7 +104,7 @@ namespace DiceTowerNew
             var diceEnemies = res.EnemiesDiceAntThreshold.Select(x => x as IDiceEnemyData).ToArray();
 
             // Update the local enemy data according the received data
-            _boss.UpdateData(res.EnemiesDiceAntThreshold[0] as NonHumanEnemyData);
+            _boss.UpdateData(res.EnemiesDiceAntThreshold[0] as WarlockBossEnemyData);
 
             RoomUI.RevealEnemiesDice(new IEnemyBase[] { _boss }, diceEnemies);
             RoomUI.StartCoroutine(ShowResult());
@@ -167,7 +167,7 @@ namespace DiceTowerNew
         {
             base.CheckRoomActivityStatus();
 
-            _netSender.ReqPVPCombatRoomActivityResult(msg =>
+            _netSender.ReqBossRoomActivityResult(msg =>
             {
                 OnGetCombatRoomActivityRequest(msg);
             });

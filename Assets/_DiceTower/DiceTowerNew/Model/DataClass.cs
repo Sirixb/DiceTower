@@ -25,7 +25,7 @@ namespace DiceTowerNew
     public abstract class BossRoomBaseData : CombatBaseData
     {
         public virtual EnemyRaceType BossRace { get; set; }
-        public NonHumanEnemyData Boss { get; set; }
+        public BossEnemyBaseData Boss { get; set; }
     }
 
 
@@ -36,8 +36,6 @@ namespace DiceTowerNew
         public override int CurrentDiceCount => 3;
 
         public override int StartingDiceCount => 3;
-
-
     }
 
     [Serializable]
@@ -308,7 +306,7 @@ namespace DiceTowerNew
         /// <summary>Get dice or threshold registered values </summary>
         /// <param name="diceAndThresholdIndex">The index of the dice or threshold to get the value</param>
         /// <returns></returns>
-        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex = 0);
+        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex);
     }
 
     /// <summary>Interface used for enemies that have thresholds. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
@@ -557,7 +555,7 @@ namespace DiceTowerNew
             DiceAndThresholdAvailableCount = GetDiceAndThresholdBaseCount();
         }
 
-        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex)
+        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
         {
             return (this as IThresholdEnemyData).TryGetValue(diceAndThresholdIndex);
         }

@@ -6,18 +6,33 @@ using System.Text;
 
 namespace DiceTowerNew
 {
-    public class WarlockBossEnemyData : NonHumanEnemyData, IDiceEnemyData
+    public abstract class BossEnemyBaseData : NonHumanEnemyData, IDiceEnemyData
+    {
+        protected BossEnemyBaseData(int enemyIndex) : base(enemyIndex)
+        {
+        }
+
+        public abstract List<EnemyEquipment> EquipmentsToUse { get; set; }
+
+        public abstract int EquipmentsToUseQuantity { get; }
+
+        public abstract int? GetDiceAndThresholdValue(int diceAndThresholdIndex);
+        public abstract void OnRevealDice();
+    }
+
+    public class WarlockBossEnemyData : BossEnemyBaseData
     {
         public override int StartingLife => 15;
         //public override int PlayerCoinsToBet => 4;
         public override EnemyRaceType Race => EnemyRaceType.WarlockBoss;
 
 
-        public override bool AreDiceAbleToBeDestroy => throw new NotImplementedException();
+        public override bool AreDiceAbleToBeDestroy => false;
 
-        public List<EnemyEquipment> EquipmentsToUse { get; set; }
+        public override List<EnemyEquipment> EquipmentsToUse { get; set; }
 
-        public int EquipmentsToUseQuantity => throw new NotImplementedException();
+        public override int EquipmentsToUseQuantity => 2;
+        public int CurrentGroupIndex { get; set; } = 0;
 
         public WarlockBossEnemyData() : base(0)
         {
@@ -53,10 +68,10 @@ namespace DiceTowerNew
         {
             return 3;
         }
-
-        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex = 0)
+     
+        public override int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
         {
-            return EquipmentsToUse[groupIndex].Dices[diceAndThresholdIndex].DieValue;
+            return EquipmentsToUse[CurrentGroupIndex].Dices[diceAndThresholdIndex].DieValue;
         }
 
         public override void OnDoubleBet()
@@ -64,9 +79,26 @@ namespace DiceTowerNew
             UnityEngine.Debug.LogError("Warlock double bet options");
         }
 
-        public void OnRevealDice()
+        public override void OnRevealDice()
         {
+            if (EquipmentsToUse is not null and { Count: > 0 })
+            {
+                // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
+                EquipmentsToUse = new List<EnemyEquipment>(EquipmentsToUse)
+                    ?.Take(EquipmentsToUseQuantity)
+                    ?.Select(x => (EnemyEquipment)x.Clone())
+                    ?.ToList();
 
+                // Set Die current value according the equipments that the enemy has
+                var random = new Random();
+                foreach (var item in EquipmentsToUse)
+                {
+                    var enemyEquipment = (item as IDiceAndThresholdEnemy);
+                    var randomDie = item.Dices[random.Next(0, item.Dices.Length)];
+
+                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet);
+                }
+            }
         }
     }
 }

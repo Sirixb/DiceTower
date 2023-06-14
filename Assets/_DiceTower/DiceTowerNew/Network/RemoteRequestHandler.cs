@@ -102,5 +102,10 @@ namespace DiceTowerNew {
         {
             throw new NotImplementedException();
         }
+
+        public void ReqBossRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

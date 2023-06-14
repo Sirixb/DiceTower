@@ -202,14 +202,19 @@ namespace DiceTowerNew
 				() => SetEnemyAbleToInteract(true));
 
 			// Set and Play the Enemy animation according if he won or not
-            enemy.StateMachineController.SetAndPlayAnimation(
+
+			if (enemy.StateMachineController)
+			{
+                enemy.StateMachineController.SetAndPlayAnimation(
                 comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack,
                 comparisonResult.IsWin
-                    ? comparisonResult.PairCompare.IsSomeoneDead && !enemy.EnemyData.IsAlive 
+                    ? comparisonResult.PairCompare.IsSomeoneDead && !enemy.EnemyData.IsAlive
                         ? new[] { StateMachineAnimationType.Death }
-                        : new[] { StateMachineAnimationType.Idle } 
+                        : new[] { StateMachineAnimationType.Idle }
                     : new[] { StateMachineAnimationType.Idle },
                 () => SetEnemyAbleToInteract(true));
+            }
+            
 		}
 
 		private void HidePairingFeedback(IEnemyBase enemy) 

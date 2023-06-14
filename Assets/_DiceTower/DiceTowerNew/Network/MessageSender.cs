@@ -28,6 +28,7 @@ namespace DiceTowerNew
         void ReqPVPCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
         void GetPlayerCurrency(Action<S2C_ReqCurrency> onResult);
         void ReqNewEquipment(C2S_EquipmentValue msg, Action<S2C_ReqEquipment> onResult);
+        void ReqBossRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
     }
 
     public class ClientMsgSender
@@ -212,6 +213,11 @@ namespace DiceTowerNew
         public void ReqPVPCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
         {
             _server.ReqPVPCombatRoomActivityResult(onResult);
+        }
+
+        public void ReqBossRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            _server.ReqBossRoomActivityResult(onResult);
         }
     }
 }
