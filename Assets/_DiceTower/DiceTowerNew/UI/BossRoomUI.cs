@@ -67,7 +67,7 @@ namespace DiceTowerNew
         //        onDeterminePlayerDecision);
         //}
 
-        public void SetNemesisLifeValue(int value, int? initialLife = null)
+        public void SetBossLifeValue(int value, int? initialLife = null)
         {
             // If is the first time that the life is set, show the life bar
             if (initialLife.HasValue)
@@ -83,7 +83,7 @@ namespace DiceTowerNew
         public void SetEnemyDamageFeedback(IEnemyBase enemyBase, int life, string damageFeedback)
         {
             enemyBase.ShowDamageFeedback(damageFeedback);
-            SetNemesisLifeValue(life);
+            SetBossLifeValue(life);
         }
     }
 }

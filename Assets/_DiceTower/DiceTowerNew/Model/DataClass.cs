@@ -35,7 +35,9 @@ namespace DiceTowerNew
         public override EnemyRaceType BossRace => EnemyRaceType.WarlockBoss;
         public override int CurrentDiceCount => 3;
 
-        public override int StartingDiceCount => 2;
+        public override int StartingDiceCount => 3;
+
+
     }
 
     [Serializable]

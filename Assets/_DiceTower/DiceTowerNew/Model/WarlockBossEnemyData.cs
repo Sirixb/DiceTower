@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 
@@ -56,6 +57,11 @@ namespace DiceTowerNew
         public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex = 0)
         {
             return EquipmentsToUse[groupIndex].Dices[diceAndThresholdIndex].DieValue;
+        }
+
+        public override void OnDoubleBet()
+        {
+            UnityEngine.Debug.LogError("Warlock double bet options");
         }
 
         public void OnRevealDice()

@@ -110,7 +110,7 @@ namespace DiceTowerNew
 						// remove this, testing only.
 						// roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
 						// roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
-						// roomsTypes[roomsTypes.Length - 3] = RoomType.PVP;
+						 roomsTypes[roomsTypes.Length - 1] = RoomType.PVP;
 						// roomsTypes[roomsTypes.Length - 4] = RoomType.NPC;
 						
 						RoomType GetRandomRoomType(Dictionary<RoomType, float> probabilities)
@@ -294,7 +294,7 @@ namespace DiceTowerNew
 							// Register the initial bet when the room is generated
 							rundata.Bet = new()
 							{
-								InitialBet = -1, // TODO: fix to set the initial value.
+								InitialBet = 4, 
 							};
 						}
 						break;
@@ -394,6 +394,7 @@ namespace DiceTowerNew
 							break;
 						case WarlockBossRoomData warlockRoomData:
 							enemies = new EnemyBaseData[] { warlockRoomData.Boss };
+							warlockRoomData.Boss.OnDoubleBet();
                             break;
 					}
 					_db.WriteCurrentRoomData(roomData);

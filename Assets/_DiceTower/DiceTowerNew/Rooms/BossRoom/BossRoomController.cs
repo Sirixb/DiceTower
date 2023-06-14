@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -15,9 +16,12 @@ namespace DiceTowerNew
         {
 
         }
-        protected override void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
+        protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
         {
             base.OnInitialized(runData, roomData);
+
+            await Task.Yield();
+
             ShowBetPopUp(runData);
 
 
@@ -25,7 +29,32 @@ namespace DiceTowerNew
 
         protected override void CheckPairsComparison()
         {
+            if (_currentComparison.IsValid)
+            {
+                // When a comparison is finished move the stack.
+                Debug.Log("P: " + _currentComparison.PlayerDieValue + " vs, E:" + _currentComparison.EnemyDiceAndThresholdValue);
+                _pairing.Push(_currentComparison);
 
+                // Block dice Buttons
+                _boss.InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
+                RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
+
+                CheckAndDisplacePlayerDice();
+            }
+
+            if (_pairing.Count == RoomData.CurrentDiceCount)
+            {
+                _netSender.ReqComparePairs(S2C_ReqPairsComparisonReceive, _pairing.ToArray());
+
+                _currentComparison = new PairCompare();
+
+                _pairing.Clear();
+            }
+        }
+
+        protected override void OnRollDice()
+        {
+            base.OnRollDice();
         }
 
         protected override void InstanceEnemy(WarlockBossRoomData roomData)
@@ -35,14 +64,10 @@ namespace DiceTowerNew
             ((IEnemyBase)_boss).Init(roomData.Boss, OnEnemyDieCliked, _camera, PoolManager);
 
             _boss.InteractionEnabled(false);
-            _boss.EnemyUIControl.SetActiveDiceAndThreshold(false);
+            
+            RoomUI.SetBossLifeValue(roomData.Boss.StartingLife, roomData.Boss.StartingLife);
 
-        }
-
-        protected override void OnEnemyDieCliked(EnemyDieUI enemyDie, int enemyIndex, DiePairInfo dieInfo)
-        {
-
-            base.OnEnemyDieCliked(enemyDie, enemyIndex, dieInfo);
+            Debug.Log("Boss starting life" + roomData.Boss.StartingLife);
         }
 
         protected override void OnBetAccept(bool accepted)
@@ -140,19 +165,19 @@ namespace DiceTowerNew
 
         protected override void CheckRoomActivityStatus()
         {
-            // TODO
             base.CheckRoomActivityStatus();
 
-
-            //_netSender.ReqCombatRoomActivityResult(msg =>
-            //{
-            //    OnGetCombatRoomActivityRequest(msg);
-            //});
+            _netSender.ReqPVPCombatRoomActivityResult(msg =>
+            {
+                OnGetCombatRoomActivityRequest(msg);
+            });
+            
+            //RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { _boss.EnemyData });
         }
 
         protected override void SetEnemiesInteraction(bool enabled)
         {
-
+            _boss.InteractionEnabled(enabled);
         }
     }
 }
