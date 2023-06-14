@@ -23,8 +23,6 @@ namespace DiceTowerNew
             await Task.Yield();
 
             ShowBetPopUp(runData);
-
-
         }
 
         protected override void CheckPairsComparison()
@@ -66,8 +64,6 @@ namespace DiceTowerNew
             _boss.InteractionEnabled(false);
             
             RoomUI.SetBossLifeValue(roomData.Boss.StartingLife, roomData.Boss.StartingLife);
-
-            Debug.Log("Boss starting life" + roomData.Boss.StartingLife);
         }
 
         protected override void OnBetAccept(bool accepted)
@@ -171,8 +167,8 @@ namespace DiceTowerNew
             {
                 OnGetCombatRoomActivityRequest(msg);
             });
-            
-            //RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { _boss.EnemyData });
+
+            RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
         }
 
         protected override void SetEnemiesInteraction(bool enabled)

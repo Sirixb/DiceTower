@@ -19,7 +19,7 @@ namespace DiceTowerNew
 
         private void Start()
         {
-            _bossHealthBar.gameObject.SetActive(false);
+            //_bossHealthBar.gameObject.SetActive(false);
         }
 
         public NonHumanEnemy InstantiateEnemy(BossRoomBaseData roomData)
