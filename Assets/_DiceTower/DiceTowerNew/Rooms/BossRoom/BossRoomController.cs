@@ -11,6 +11,7 @@ namespace DiceTowerNew
     public class BossRoomController : CombatControllerBase<WarlockBossRoomData, BossRoomUI>
     {
         protected NonHumanEnemy _boss;
+        private ComparisonType _comparisonType = ComparisonType.Even;
 
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
         {
@@ -22,6 +23,7 @@ namespace DiceTowerNew
 
             await Task.Yield();
 
+
             ShowBetPopUp(runData);
         }
 
@@ -32,7 +34,7 @@ namespace DiceTowerNew
                 // When a comparison is finished move the stack.
                 Debug.Log("P: " + _currentComparison.PlayerDieValue + " vs, E:" + _currentComparison.EnemyDiceAndThresholdValue);
 
-                _currentComparison.CompType = ComparisonType.Odd; // TODO: change this
+                _currentComparison.CompType = _comparisonType; //'-the boss should be able to change this' // TODO: change this
 
                 _pairing.Push(_currentComparison);
 
