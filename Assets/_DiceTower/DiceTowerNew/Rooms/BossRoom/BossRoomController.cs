@@ -132,10 +132,7 @@ namespace DiceTowerNew
                 for (int i = 0; i < res.Results.Length; i++)
                 {
                     var comparisonResult = res.Results[i];
-                    var playerDie = RoomUI.DiceUI.GetDieUI(comparisonResult.PairCompare.PlayerDieIndex);
-                    var enemyDie = _boss.EnemyUIControl.GetDieUI(comparisonResult.PairCompare.EnemyDiceAndThresholdIndex);
-
-                    // If the Hero won the match, kill the enemy and show its damage feedback
+                   
                     if (comparisonResult.IsWin)
                     {
                         if (comparisonResult.CanEnemyReceiveDamage)

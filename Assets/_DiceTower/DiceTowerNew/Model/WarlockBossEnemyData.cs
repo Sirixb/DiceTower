@@ -12,6 +12,8 @@ namespace DiceTowerNew
         {
         }
 
+        public virtual int DamageDiffIncreaseAmount { get; } = 0;
+
         public abstract List<EnemyEquipment> EquipmentsToUse { get; set; }
 
         public abstract int EquipmentsToUseQuantity { get; }
@@ -23,6 +25,8 @@ namespace DiceTowerNew
     public class WarlockBossEnemyData : BossEnemyBaseData
     {
         private int _startingLife = 15;
+        private int _damageDiffIncreaseAmount = 1;
+
         public override int StartingLife => _startingLife;
         //public override int PlayerCoinsToBet => 4;
         public override EnemyRaceType Race => EnemyRaceType.WarlockBoss;
@@ -31,10 +35,9 @@ namespace DiceTowerNew
         public override bool AreDiceAbleToBeDestroy => false;
 
         public override List<EnemyEquipment> EquipmentsToUse { get; set; }
-
+        public override int DamageDiffIncreaseAmount => _damageDiffIncreaseAmount;
         public override int EquipmentsToUseQuantity => 2;
         public int CurrentGroupIndex { get; set; } = 0;
-        public int DamageDiffAmount { get; set; } = 1;
 
         public WarlockBossEnemyData() : base(0)
         {
@@ -86,7 +89,7 @@ namespace DiceTowerNew
         public override void OnDoubleBet()
         {
             _startingLife += 5;
-            DamageDiffAmount += 2;
+            _damageDiffIncreaseAmount += 1;
             Life = _startingLife;
 
             for (int i = 0; i < EquipmentsToUse.Count; i++)

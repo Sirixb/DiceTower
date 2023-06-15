@@ -266,6 +266,7 @@ namespace DiceTowerNew
         public LifePairing PlayerLifePairing { get; set; }
         public LifePairing EnemyLifePairing { get; set; }
 
+        public int EnemyDamageIncreaseAmount { get; set; }
         public int WeaknessAdvantage { get; set; }
 
         // Commented because Human enemies don't have weakness

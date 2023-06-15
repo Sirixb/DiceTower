@@ -512,12 +512,13 @@ namespace DiceTowerNew
                         }
                         else
                         {
+                            compare.Difference += compare.EnemyDamageIncreaseAmount;
                             // Register the player comparative values and decrease the health
-                            compare.PlayerLifePairing = new LifePairing()
+                            compare.PlayerLifePairing = new LifePairing();
                             {
-                                StartingLife = runData.Life,
-                                LifeOnCompare = compare.Difference,
-                                EndLife = runData.Life = Math.Clamp(runData.Life - compare.Difference, 0, 30)
+                                compare.PlayerLifePairing.StartingLife = runData.Life;
+                                compare.PlayerLifePairing.LifeOnCompare = compare.Difference;
+                                compare.PlayerLifePairing.EndLife = runData.Life = Math.Clamp(runData.Life - compare.Difference, 0, 30);
                             };
 
                             // If the player is dead, set this into the response
@@ -545,6 +546,8 @@ namespace DiceTowerNew
 
         private PairCompareResultBase GetCompareResult(IRoomBaseData currentRoom, PairCompare pair)
         {
+            var enemyDamageIncreaseAmount = 0;
+
             switch (currentRoom)
             {
                 case CombatRoomData combatRoom:
@@ -569,25 +572,36 @@ namespace DiceTowerNew
 
                     break;
                 case WarlockBossRoomData bossRoom:
-                    pair.EnemyDiceAndThresholdValue = bossRoom.Boss.GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
+                    var dieValue = bossRoom.Boss.GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
+                    enemyDamageIncreaseAmount = bossRoom.Boss.DamageDiffIncreaseAmount;
+
+                    pair.EnemyDiceAndThresholdValue = dieValue;
                     break;
 
             }
 
+            var result = default(PairCompareResultBase);
+
             switch (pair.CompType)
             {
                 case ComparisonType.Threshold:
-                    return GetThresholdComp(pair);
-
+                    result = GetThresholdComp(pair);
+                    break;
                 case ComparisonType.DieNoWeakness:
-                    return GetDieNoWeaknessCompare(pair);
+                    result = GetDieNoWeaknessCompare(pair);
+                    break;
                 case ComparisonType.Even:
                 case ComparisonType.Odd:
-                    return GetEvennessComp(pair);
+                    result = GetEvennessComp(pair);
+                    break;
                 default:
                     UnityEngine.Debug.Log("Not comparison!");
                     return null;
             }
+
+            result.EnemyDamageIncreaseAmount = enemyDamageIncreaseAmount;
+
+            return result;
         }
 
         private PairCompareResultBase GetEvennessComp(PairCompare pair)
