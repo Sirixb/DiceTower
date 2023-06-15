@@ -8,13 +8,26 @@ namespace DiceTowerNew
 {
     public class WarlockBossEnemy : NonHumanEnemy
     {
+        private int _turn = 0;
+        private bool _isEven;
+        private const int _maxTurnsToChange = 1;
+
         protected override void Init(EnemyBaseData data)
         {
+            _isEven = UnityEngine.Random.Range(0, 2) == 0;
+
             ChangeDieValues();
         }
+
         public override void OnPairingFinish()
         {
-            ChangeDieValues();
+            if(_turn == _maxTurnsToChange)
+            {
+                _turn = 0;
+                ChangeDieValues();
+            }
+
+            _turn++;
         }
 
         private void ChangeDieValues()
@@ -23,22 +36,27 @@ namespace DiceTowerNew
             var uiControl = (EnemyUIControl as WarlockBossEnemyUIControl);
 
 
-            var value = UnityEngine.Random.Range(0, 2);
-
-            var isEven = value == 0;
-
-            CompType = isEven ? ComparisonType.Even : ComparisonType.Odd;
+            CompType = _isEven ? ComparisonType.Even : ComparisonType.Odd;
 
             // Change enemy color here.
             uiControl.ChangeColor(CompType);
 
-            data.CurrentGroupIndex = value;
+            var color = _isEven ? Color.red: Color.black;
+
+            for (int i = 0; i < uiControl.DieCount; i++)
+            {
+                uiControl.GetDieUI(i).SetDieColor(color);
+            }
+
+            data.CurrentGroupIndex = _isEven ? 0: 1;
+
+            _isEven = !_isEven;
         }
 
         public override void OnBetIncreased()
         {
             Debug.Log("Warlock Bet increased");
-
+            
             EnemyUIControl.OnBetIncreased();
         }
     }

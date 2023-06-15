@@ -22,7 +22,8 @@ namespace DiceTowerNew
 
     public class WarlockBossEnemyData : BossEnemyBaseData
     {
-        public override int StartingLife => 15;
+        private int _startingLife = 15;
+        public override int StartingLife => _startingLife;
         //public override int PlayerCoinsToBet => 4;
         public override EnemyRaceType Race => EnemyRaceType.WarlockBoss;
 
@@ -33,6 +34,7 @@ namespace DiceTowerNew
 
         public override int EquipmentsToUseQuantity => 2;
         public int CurrentGroupIndex { get; set; } = 0;
+        public int DamageDiffAmount { get; set; } = 1;
 
         public WarlockBossEnemyData() : base(0)
         {
@@ -69,14 +71,35 @@ namespace DiceTowerNew
             return 3;
         }
      
+        public void ShuffleDice()
+        {
+
+        }
+
         public override int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
         {
-            return EquipmentsToUse[CurrentGroupIndex].Dices[diceAndThresholdIndex].DieValue;
+            var dices = EquipmentsToUse[CurrentGroupIndex].Dices;
+
+            return dices[diceAndThresholdIndex].DieValue;
         }
 
         public override void OnDoubleBet()
         {
-            UnityEngine.Debug.LogError("Warlock double bet options");
+            _startingLife += 5;
+            DamageDiffAmount += 2;
+            Life = _startingLife;
+
+            for (int i = 0; i < EquipmentsToUse.Count; i++)
+            {
+                for (int j = 0; j < EquipmentsToUse[i].Dices.Length; j++)
+                {
+                    var dice = EquipmentsToUse[i].Dices[j];
+                    dice.DieValue += 2;
+
+                    EquipmentsToUse[i].Dices[j] = dice;
+                }
+            }
+
         }
 
         public override void OnRevealDice()

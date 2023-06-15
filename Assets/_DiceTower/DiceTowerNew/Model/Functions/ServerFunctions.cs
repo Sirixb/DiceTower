@@ -613,10 +613,7 @@ namespace DiceTowerNew
             canDealDamage = pair.CompType == ComparisonType.Even ? (float)playerDie.Item1.DieValue % 2 == 0:
                                                                    (float)playerDie.Item1.DieValue % 2 != 0;
 
-            if (canDealDamage)
-            {
-                diff = pair.EnemyDiceAndThresholdValue - (playerDie.Item1.DieValue + effectAdvantage);
-            }
+            diff = pair.EnemyDiceAndThresholdValue - (playerDie.Item1.DieValue + effectAdvantage);
 
             return new PairCompareThreshold()
             {

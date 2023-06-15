@@ -28,6 +28,7 @@ namespace DiceTowerNew
         public bool IsPaired { get; set; }
         protected IEnemyBase Enemy { get; private set; }
 
+        public int DieCount => _dieInstances?.Count ?? 0;
         public DieUI GetDieUI(int index) => _dieInstances?.ElementAtOrDefault(index);
 
         public virtual void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie) 

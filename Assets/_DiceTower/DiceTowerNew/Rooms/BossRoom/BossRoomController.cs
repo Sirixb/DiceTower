@@ -11,6 +11,7 @@ namespace DiceTowerNew
     public class BossRoomController : CombatControllerBase<WarlockBossRoomData, BossRoomUI>
     {
         protected NonHumanEnemy _boss;
+        protected WarlockBossRoomData _roomData;
 
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
         {
@@ -63,6 +64,7 @@ namespace DiceTowerNew
         protected override void InstanceEnemy(WarlockBossRoomData roomData)
         {
             _boss = RoomUI.InstantiateEnemy(roomData);
+            _roomData = roomData;
 
             ((IEnemyBase)_boss).Init(roomData.Boss, OnEnemyDieCliked, _camera, PoolManager);
 
@@ -89,8 +91,12 @@ namespace DiceTowerNew
 
                     _boss.UpdateData(newEnemyData);
                     _boss.OnBetIncreased();
+
+                    RoomUI.SetBossLifeValue(_roomData.Boss.StartingLife, _roomData.Boss.StartingLife);
+
                 }
             }
+
 
             base.S2C_ReqDoubleBet(msg);
         }
