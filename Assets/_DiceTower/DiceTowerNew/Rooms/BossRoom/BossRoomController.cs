@@ -11,7 +11,7 @@ namespace DiceTowerNew
     public class BossRoomController : CombatControllerBase<WarlockBossRoomData, BossRoomUI>
     {
         protected NonHumanEnemy _boss;
-        private ComparisonType _comparisonType = ComparisonType.Even;
+        private ComparisonType _comparisonType = ComparisonType.Odd;
 
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
         {
