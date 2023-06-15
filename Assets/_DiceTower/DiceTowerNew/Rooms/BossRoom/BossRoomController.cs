@@ -160,6 +160,8 @@ namespace DiceTowerNew
                 for (int i = 0; i < res.Results.Length; i++)
                 {
                     var comparisonResult = res.Results[i];
+                    Debug.Log(comparisonResult.CanEnemyReceiveDamage);
+
                     var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];
 
                     // Update the local enemy data according the received data
@@ -187,6 +189,12 @@ namespace DiceTowerNew
 
                     // Set enemy size as default
                     enemy.ModifyScale(false);
+
+                    //// If someone died in this turn, check who is an break the loop
+                    if (comparisonResult.PairCompare.IsSomeoneDead && (_enemiesInRoom.All(x => !x.EnemyData.IsAlive) || res.PlayerLife <= 0))
+                    {
+                        break;
+                    }
                 }
 
                 // Once the attacks end, restart some enemy values
@@ -216,17 +224,15 @@ namespace DiceTowerNew
 
             _boss.OnPairingFinish();
 
-            RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
+            //RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
         }
 
         protected override void SetEnemiesInteraction(bool enabled)
         {
             for (int i = 0; i < _enemiesInRoom.Count; i++)
             {
-
                 _enemiesInRoom[i].InteractionEnabled(enabled);
             }
-            //_boss.InteractionEnabled(enabled);
         }
     }
 }

@@ -8,8 +8,8 @@ namespace DiceTowerNew
 {
     public class WarlockBossEnemyUIControl : NonHumanEnemyUIControl
     {
-        [SerializeField] private Material[] _blackMats;
-        [SerializeField] private Material[] _redMats;
+        [SerializeField] private Texture2D[] _blackTexs;
+        [SerializeField] private Texture2D[] _redTexs;
         [SerializeField] private MeshRenderer _renderer;
 
         [SerializeField] private bool _changeColor;
@@ -42,13 +42,13 @@ namespace DiceTowerNew
             {
                 _changeColor = false;
 
-                var targetMat = _red ? _redMats : _blackMats;
+                var targetMat = _red ? _redTexs : _blackTexs;
                 _red = !_red;
 
                 var index = 0;
                 for (int i = 0; i < _renderer.sharedMaterials.Length; i++)
                 {
-                    _renderer.sharedMaterials[i] = null;// targetMat[index];
+                    _renderer.sharedMaterials[i].mainTexture = targetMat[index];
 
                     index++;
 

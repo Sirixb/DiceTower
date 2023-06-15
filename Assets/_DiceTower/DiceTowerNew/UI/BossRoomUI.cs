@@ -118,7 +118,11 @@ namespace DiceTowerNew
         public void SetEnemyDamageFeedback(IEnemyBase enemyBase, int life, string damageFeedback)
         {
             enemyBase.ShowDamageFeedback(damageFeedback);
-            SetBossLifeValue(life);
+
+            if(enemyBase is WarlockBossEnemy)
+            {
+                SetBossLifeValue(life);
+            }
         }
     }
 }
