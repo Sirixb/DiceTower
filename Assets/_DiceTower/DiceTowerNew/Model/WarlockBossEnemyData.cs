@@ -18,6 +18,7 @@ namespace DiceTowerNew
         public abstract List<EnemyEquipment> EquipmentsToUse { get; set; }
 
         public abstract int EquipmentsToUseQuantity { get; }
+        public int CompanionsInvoked { get; set; }
 
         public abstract int? GetDiceAndThresholdValue(int diceAndThresholdIndex);
         public abstract void OnRevealDice();
@@ -31,6 +32,7 @@ namespace DiceTowerNew
         public override int StartingLife => _startingLife;
         //public override int PlayerCoinsToBet => 4;
         public override EnemyRaceType Race => EnemyRaceType.WarlockBoss;
+        public ComparisonType CompType { get; set; }
 
 
         public override bool AreDiceAbleToBeDestroy => false;
@@ -97,6 +99,7 @@ namespace DiceTowerNew
             _startingLife += 5;
             _damageDiffIncreaseAmount += 1;
             Life = _startingLife;
+            CompanionsInvoked += EnemyCompanions.Length;
 
             for (int i = 0; i < EquipmentsToUse.Count; i++)
             {

@@ -278,13 +278,20 @@ namespace DiceTowerNew
                         {
                             var boss = default(NonHumanEnemyData);
 
+                            var weakness = _db.GetEnemyWeakness(EnemyRaceType.Goblin/*Rat*/);
+
                             // TODO: remove this if.
                             if (towerLayout.Boss == EnemyRaceType.WarlockBoss)
                             {
                                 boss = new WarlockBossEnemyData();
                                 room = new WarlockBossRoomData()
                                 {
-                                    Boss = (WarlockBossEnemyData)boss
+                                    Boss = (WarlockBossEnemyData)boss,
+                                    CompanionsData = new NonHumanEnemyData[]
+                                    {
+                                        new GoblinEnemyData(1) {  Weakness = weakness },
+                                        new GoblinEnemyData(2) {  Weakness = weakness },
+                                    }
                                 };
                             }
 
@@ -624,7 +631,7 @@ namespace DiceTowerNew
             var diff = 0;
             var canDealDamage = false;
             UnityEngine.Debug.Log($"player die: {playerDie.Item1.DieValue}, Comp: " + pair.CompType);
-            canDealDamage = pair.CompType == ComparisonType.Even ? (float)playerDie.Item1.DieValue % 2 == 0:
+            canDealDamage = pair.CompType == ComparisonType.Even ? (float)playerDie.Item1.DieValue % 2 == 0 :
                                                                    (float)playerDie.Item1.DieValue % 2 != 0;
 
             diff = pair.EnemyDiceAndThresholdValue - (playerDie.Item1.DieValue + effectAdvantage);
@@ -1298,6 +1305,25 @@ namespace DiceTowerNew
             }
         }
 
+        public S2C_ReqDoubleBet SendBossDoubleBetEquipment(C2S_ReqDoubleBet msg)
+        {
+            //var rundata = _db.GetPlayerRunData();
+            //var currency = _db.GetCurrency();
+
+            //// Save the difference of the current coins and the initial bet
+            //var coinsAmount = currency[CurrencyType.CO] - rundata.Bet.InitialBet;
+            //_db.WriteCurrency(CurrencyType.CO, coinsAmount);
+
+            var inCombat = _db.GetCurrentEnemiesInCombat();
+            var newEnemies = inCombat.ToList();
+            newEnemies.Add(EnemyRaceType.Goblin);
+            newEnemies.Add(EnemyRaceType.Goblin);
+
+            _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
+
+            return SendDoublingBetResult(msg);
+        }
+
         public S2C_ReqRoomResult SendBossRoomResult()
         {
             var response = new S2C_ReqRoomResult();
@@ -1400,6 +1426,8 @@ namespace DiceTowerNew
                 return response;
             }
         }
+
+
     }
 
 }

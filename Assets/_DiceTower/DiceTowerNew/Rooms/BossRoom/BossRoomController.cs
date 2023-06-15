@@ -12,10 +12,11 @@ namespace DiceTowerNew
     {
         protected NonHumanEnemy _boss;
         protected WarlockBossRoomData _roomData;
+        private List<NonHumanEnemy> _enemiesInRoom;
 
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
         {
-
+            _enemiesInRoom = new List<NonHumanEnemy>();
         }
 
         protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
@@ -35,12 +36,24 @@ namespace DiceTowerNew
                 // When a comparison is finished move the stack.
                 Debug.Log("P: " + _currentComparison.PlayerDieValue + " vs, E:" + _currentComparison.EnemyDiceAndThresholdValue);
 
-                _currentComparison.CompType = _boss.CompType; //'-the boss should be able to change this' // TODO: change this
+                var enemy = _enemiesInRoom[_currentComparison.EnemyIndex];
+
+                if (enemy is WarlockBossEnemy)
+                {
+                    _currentComparison.CompType = (enemy.EnemyData as WarlockBossEnemyData).CompType;
+                }
+                else
+                {
+                    _currentComparison.CompType = ComparisonType.Threshold;
+                }
 
                 _pairing.Push(_currentComparison);
 
                 // Block dice Buttons
-                _boss.InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
+                Debug.Log("Enemy index");
+                _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
+
+                //_boss.InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
                 RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
                 CheckAndDisplacePlayerDice();
@@ -69,13 +82,15 @@ namespace DiceTowerNew
             ((IEnemyBase)_boss).Init(roomData.Boss, OnEnemyDieCliked, _camera, PoolManager);
 
             _boss.InteractionEnabled(false);
-            
+
             RoomUI.SetBossLifeValue(roomData.Boss.StartingLife, roomData.Boss.StartingLife);
+
+            _enemiesInRoom.Add(_boss);
         }
 
         protected override void OnBetAccept(bool accepted)
         {
-            _netSender.ReqDoubleBet(accepted, S2C_ReqDoubleBet);
+            _netSender.ReqBossDoubleBet(accepted, S2C_ReqDoubleBet);
 
         }
 
@@ -94,7 +109,19 @@ namespace DiceTowerNew
 
                     RoomUI.SetBossLifeValue(_roomData.Boss.StartingLife, _roomData.Boss.StartingLife);
 
-                    RoomUI.InstantiateCompanions(_roomData);
+                    _enemiesInRoom.AddRange(RoomUI.InstantiateCompanions(_roomData).ToList());
+
+                    for (int i = 1; i < _enemiesInRoom.Count; i++)
+                    {
+                        var enemy = _enemiesInRoom[i];
+
+                        (enemy as IEnemyBase).Init(_roomData.CompanionsData[i - 1], OnEnemyDieCliked, _camera, PoolManager);
+                        enemy.InteractionEnabled(false);
+                    }
+
+                    Debug.Log("Total enemies: " + _enemiesInRoom.Count);
+
+                    RoomUI.DiceUI.SpawnDices(_enemiesInRoom.Count - 1 + _roomData.StartingDiceCount);
                 }
             }
 
@@ -133,25 +160,32 @@ namespace DiceTowerNew
                 for (int i = 0; i < res.Results.Length; i++)
                 {
                     var comparisonResult = res.Results[i];
-                   
+                    var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];
+
                     if (comparisonResult.IsWin)
                     {
                         if (comparisonResult.CanEnemyReceiveDamage)
                         {
-                            RoomUI.SetEnemyDamageFeedback(_boss, comparisonResult.EnemyLifePairing.EndLife,
+                            RoomUI.SetEnemyDamageFeedback(enemy, comparisonResult.EnemyLifePairing.EndLife,
                            $"{(comparisonResult.EnemyLifePairing.LifeOnCompare == 0 ? "" : "-")}{comparisonResult.EnemyLifePairing.LifeOnCompare}");
                         }
-                       
+
                     }
                     else // If not, show the hero damage feedback
                     {
                         RoomUI.SetPlayerDamageFeedback(_heroController, $"-{comparisonResult.PlayerLifePairing.LifeOnCompare}");
                     }
 
-                    yield return ShowEnemyPairing(_boss, comparisonResult);
+                    // Increase enemy size temporarily
+                    enemy.ModifyScale(true);
+
+                    yield return ShowEnemyPairing(enemy, comparisonResult);
+
+                    // Set enemy size as default
+                    enemy.ModifyScale(false);
 
                     // If someone died in this turn, check who is an break the loop
-                    if (comparisonResult.PairCompare.IsSomeoneDead && (!_boss.EnemyData.IsAlive || res.PlayerLife <= 0))
+                    if (comparisonResult.PairCompare.IsSomeoneDead && (!enemy.EnemyData.IsAlive || res.PlayerLife <= 0))
                     {
                         break;
                     }
@@ -160,7 +194,10 @@ namespace DiceTowerNew
                 // Once the attacks end, restart some enemy values
                 _diceUIPairing.Clear();
 
-                ActiveAliveEnemy(_boss);
+                _enemiesInRoom?.ForEach(x =>
+                {
+                    ActiveAliveEnemy(x);
+                });
 
                 _netSender.ReqPlayerRunData(msg =>
                 {
@@ -180,12 +217,18 @@ namespace DiceTowerNew
             });
 
             _boss.OnPairingFinish();
+
             RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
         }
 
         protected override void SetEnemiesInteraction(bool enabled)
         {
-            _boss.InteractionEnabled(enabled);
+            for (int i = 0; i < _enemiesInRoom.Count; i++)
+            {
+
+                _enemiesInRoom[i].InteractionEnabled(enabled);
+            }
+            //_boss.InteractionEnabled(enabled);
         }
     }
 }

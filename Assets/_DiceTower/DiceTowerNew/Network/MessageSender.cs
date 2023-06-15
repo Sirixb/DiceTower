@@ -29,6 +29,7 @@ namespace DiceTowerNew
         void GetPlayerCurrency(Action<S2C_ReqCurrency> onResult);
         void ReqNewEquipment(C2S_EquipmentValue msg, Action<S2C_ReqEquipment> onResult);
         void ReqBossRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
+        void ReqBossDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult);
     }
 
     public class ClientMsgSender
@@ -80,6 +81,16 @@ namespace DiceTowerNew
             };
 
             _server.ReqDoubleBet(msg, onResult);
+        }
+
+        public void ReqBossDoubleBet(bool isDoublingBet, Action<S2C_ReqDoubleBet> onResult)
+        {
+            var msg = new C2S_ReqDoubleBet()
+            {
+                IsBetDoubled = isDoublingBet
+            };
+
+            _server.ReqBossDoubleBet(msg, onResult);
         }
 
         public void ReqComparePairs(Action<S2C_ReqPairsComparison> onResult, params PairCompare[] comparisons)

@@ -36,10 +36,10 @@ namespace DiceTowerNew
             var uiControl = (EnemyUIControl as WarlockBossEnemyUIControl);
 
 
-            CompType = _isEven ? ComparisonType.Even : ComparisonType.Odd;
+            data.CompType = _isEven ? ComparisonType.Even : ComparisonType.Odd;
 
             // Change enemy color here.
-            uiControl.ChangeColor(CompType);
+            uiControl.ChangeColor(data.CompType);
 
             var color = _isEven ? Color.red: Color.black;
 
