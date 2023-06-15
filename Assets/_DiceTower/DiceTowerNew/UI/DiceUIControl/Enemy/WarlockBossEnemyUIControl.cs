@@ -31,6 +31,11 @@ namespace DiceTowerNew
             }
         }
 
+        public void ChangeColor(ComparisonType compType)
+        {
+            Debug.Log("Color: " + compType);
+        }
+
         private void Update()
         {
             if (_changeColor)
@@ -40,14 +45,14 @@ namespace DiceTowerNew
                 var targetMat = _red ? _redMats : _blackMats;
                 _red = !_red;
 
-                var mats = _renderer.materials;
-
                 var index = 0;
-                for (int i = 0; i < mats.Length; i++)
+                for (int i = 0; i < _renderer.sharedMaterials.Length; i++)
                 {
-                    _renderer.materials[i] = targetMat[index];
+                    _renderer.sharedMaterials[i] = null;// targetMat[index];
 
-                    if(index >= targetMat.Length)
+                    index++;
+
+                    if (index >= targetMat.Length)
                     {
                         index = 0;
                     }

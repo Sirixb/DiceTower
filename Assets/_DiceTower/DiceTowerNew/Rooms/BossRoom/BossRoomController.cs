@@ -11,12 +11,12 @@ namespace DiceTowerNew
     public class BossRoomController : CombatControllerBase<WarlockBossRoomData, BossRoomUI>
     {
         protected NonHumanEnemy _boss;
-        private ComparisonType _comparisonType = ComparisonType.Odd;
 
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
         {
 
         }
+
         protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
         {
             base.OnInitialized(runData, roomData);
@@ -34,7 +34,7 @@ namespace DiceTowerNew
                 // When a comparison is finished move the stack.
                 Debug.Log("P: " + _currentComparison.PlayerDieValue + " vs, E:" + _currentComparison.EnemyDiceAndThresholdValue);
 
-                _currentComparison.CompType = _comparisonType; //'-the boss should be able to change this' // TODO: change this
+                _currentComparison.CompType = _boss.CompType; //'-the boss should be able to change this' // TODO: change this
 
                 _pairing.Push(_currentComparison);
 
@@ -175,6 +175,7 @@ namespace DiceTowerNew
                 OnGetCombatRoomActivityRequest(msg);
             });
 
+            _boss.OnPairingFinish();
             RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
         }
 

@@ -10,6 +10,29 @@ namespace DiceTowerNew
     {
         protected override void Init(EnemyBaseData data)
         {
+            ChangeDieValues();
+        }
+        public override void OnPairingFinish()
+        {
+            ChangeDieValues();
+        }
+
+        private void ChangeDieValues()
+        {
+            var data = (EnemyData as WarlockBossEnemyData);
+            var uiControl = (EnemyUIControl as WarlockBossEnemyUIControl);
+
+
+            var value = UnityEngine.Random.Range(0, 2);
+
+            var isEven = value == 0;
+
+            CompType = isEven ? ComparisonType.Even : ComparisonType.Odd;
+
+            // Change enemy color here.
+            uiControl.ChangeColor(CompType);
+
+            data.CurrentGroupIndex = value;
         }
 
         public override void OnBetIncreased()

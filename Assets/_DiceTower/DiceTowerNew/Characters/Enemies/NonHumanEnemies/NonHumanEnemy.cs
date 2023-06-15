@@ -8,7 +8,7 @@ namespace DiceTowerNew
     {
         [field: SerializeField] public EnemyRaceType Type { get; protected set; }
         [field: SerializeField] public override NonHumanEnemyUIControl EnemyUIControl { get; set; }
-
+        public ComparisonType CompType { get; set; }
         /// <summary>Register the enemy scale once was instantiated and set its parent and position</summary>
         public void SetStartingScale() 
         {
