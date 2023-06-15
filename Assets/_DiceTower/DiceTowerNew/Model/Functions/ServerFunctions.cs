@@ -402,7 +402,7 @@ namespace DiceTowerNew
                             pvpRoomData.NemesisData.OnDoubleBet();
                             break;
                         case WarlockBossRoomData warlockRoomData:
-                            enemies = new EnemyBaseData[] { warlockRoomData.Boss };
+                            enemies = new EnemyBaseData[] { warlockRoomData.Boss, new GoblinEnemyData(1), new GoblinEnemyData(2) };
                             warlockRoomData.Boss.OnDoubleBet();
                             break;
                     }
@@ -468,7 +468,16 @@ namespace DiceTowerNew
                     }
                     else if (currentRoom is BossRoomBaseData)
                     {
-                        enemyData = (currentRoom as BossRoomBaseData).Boss;
+                        // TODO: Select the right enemy here!
+                        var bossRoom = (currentRoom as BossRoomBaseData);
+                        if (pair.EnemyIndex == 0)
+                        {
+                            enemyData = bossRoom.Boss;
+                        }
+                        else
+                        {
+                            enemyData = bossRoom.CompanionsData[pair.EnemyIndex - 1];
+                        }
                     }
 
                     // If the enemy is dead, ommit him
@@ -581,8 +590,10 @@ namespace DiceTowerNew
                 case WarlockBossRoomData bossRoom:
                     var dieValue = bossRoom.Boss.GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
                     enemyDamageIncreaseAmount = bossRoom.Boss.DamageDiffIncreaseAmount;
-
-                    pair.EnemyDiceAndThresholdValue = dieValue;
+                    if (pair.EnemyIndex == 0)
+                    {
+                        pair.EnemyDiceAndThresholdValue = dieValue;
+                    }
                     break;
 
             }
@@ -720,6 +731,14 @@ namespace DiceTowerNew
                     if (bossRoom.Boss.IsAlive)
                     {
                         diceEnemies.Add(bossRoom.Boss);
+
+                        if (bossRoom.CompanionsData != null && bossRoom.CompanionsData.Length > 0)
+                        {
+                            diceEnemies.AddRange(bossRoom.CompanionsData
+                                ?.Where(x => x is IDiceAndThresholdBaseEnemyData && x.IsAlive)
+                                ?.Select(x => x as IDiceAndThresholdBaseEnemyData)
+                                ?.ToArray());
+                        }
                     }
                     break;
             }
@@ -729,7 +748,7 @@ namespace DiceTowerNew
             {
                 foreach (var item in diceEnemies.Select(x => x as IDiceEnemyData))
                 {
-                    item.OnRevealDice();
+                    item?.OnRevealDice();
                 }
             }
 

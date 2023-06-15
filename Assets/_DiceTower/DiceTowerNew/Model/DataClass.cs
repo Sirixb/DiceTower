@@ -26,6 +26,7 @@ namespace DiceTowerNew
     {
         public virtual EnemyRaceType BossRace { get; set; }
         public BossEnemyBaseData Boss { get; set; }
+        public NonHumanEnemyData[] CompanionsData { get; set; }
     }
 
 
@@ -33,8 +34,7 @@ namespace DiceTowerNew
     public class WarlockBossRoomData : BossRoomBaseData
     {
         public override EnemyRaceType BossRace => EnemyRaceType.WarlockBoss;
-        public override int CurrentDiceCount => 3 + Boss.CompanionsInvoked;
-        public NonHumanEnemyData[] CompanionsData { get; set; }
+        public override int CurrentDiceCount => 3 + Boss.CompanionsInvoked - CompanionsData.Count(x => !x.IsAlive);
         public override int StartingDiceCount => 3;
     }
 

@@ -24,6 +24,7 @@ namespace DiceTowerNew
         public abstract void OnRevealDice();
     }
 
+    [Serializable]
     public class WarlockBossEnemyData : BossEnemyBaseData
     {
         private int _startingLife = 15;

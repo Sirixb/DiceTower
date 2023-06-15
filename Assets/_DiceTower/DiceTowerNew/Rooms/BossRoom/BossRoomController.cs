@@ -10,7 +10,7 @@ namespace DiceTowerNew
 {
     public class BossRoomController : CombatControllerBase<WarlockBossRoomData, BossRoomUI>
     {
-        protected NonHumanEnemy _boss;
+        private NonHumanEnemy _boss;
         protected WarlockBossRoomData _roomData;
         private List<NonHumanEnemy> _enemiesInRoom;
 
@@ -38,7 +38,7 @@ namespace DiceTowerNew
 
                 var enemy = _enemiesInRoom[_currentComparison.EnemyIndex];
 
-                if (enemy is WarlockBossEnemy)
+                if (enemy as WarlockBossEnemy != null)
                 {
                     _currentComparison.CompType = (enemy.EnemyData as WarlockBossEnemyData).CompType;
                 }
@@ -78,7 +78,7 @@ namespace DiceTowerNew
         {
             _boss = RoomUI.InstantiateEnemy(roomData);
             _roomData = roomData;
-
+            
             ((IEnemyBase)_boss).Init(roomData.Boss, OnEnemyDieCliked, _camera, PoolManager);
 
             _boss.InteractionEnabled(false);
@@ -102,11 +102,7 @@ namespace DiceTowerNew
             {
                 if (msg.Bet.IsBetDoubled)
                 {
-                    var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == _boss.EnemyData.EnemyIndex);
-
-                    _boss.UpdateData(newEnemyData);
-                    _boss.OnBetIncreased();
-
+                   
                     RoomUI.SetBossLifeValue(_roomData.Boss.StartingLife, _roomData.Boss.StartingLife);
 
                     _enemiesInRoom.AddRange(RoomUI.InstantiateCompanions(_roomData).ToList());
@@ -117,6 +113,12 @@ namespace DiceTowerNew
 
                         (enemy as IEnemyBase).Init(_roomData.CompanionsData[i - 1], OnEnemyDieCliked, _camera, PoolManager);
                         enemy.InteractionEnabled(false);
+
+                        var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == _boss.EnemyData.EnemyIndex);
+
+                        enemy.UpdateData(newEnemyData);
+                        enemy.OnBetIncreased();
+
                     }
 
                     Debug.Log("Total enemies: " + _enemiesInRoom.Count);
@@ -136,12 +138,10 @@ namespace DiceTowerNew
 
         protected override void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res)
         {
-            var diceEnemies = res.EnemiesDiceAntThreshold.Select(x => x as IDiceEnemyData).ToArray();
+            //var diceEnemies = res.EnemiesDiceAntThreshold.Select(x => x as IDiceEnemyData).ToArray();
 
-            // Update the local enemy data according the received data
-            _boss.UpdateData(res.EnemiesDiceAntThreshold[0] as WarlockBossEnemyData);
 
-            RoomUI.RevealEnemiesDice(new IEnemyBase[] { _boss }, diceEnemies);
+            //--RoomUI.RevealEnemiesDice(new IEnemyBase[] { _boss }, diceEnemies);
             RoomUI.StartCoroutine(ShowResult());
 
             IEnumerator ShowResult()
@@ -161,6 +161,10 @@ namespace DiceTowerNew
                 {
                     var comparisonResult = res.Results[i];
                     var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];
+
+                    // Update the local enemy data according the received data
+                    var newEnemyData = (NonHumanEnemyData)res.EnemiesDiceAntThreshold?.First(x => (x as NonHumanEnemyData).EnemyIndex == comparisonResult.PairCompare.EnemyIndex);
+                    enemy.UpdateData(newEnemyData);
 
                     if (comparisonResult.IsWin)
                     {
@@ -183,12 +187,6 @@ namespace DiceTowerNew
 
                     // Set enemy size as default
                     enemy.ModifyScale(false);
-
-                    // If someone died in this turn, check who is an break the loop
-                    if (comparisonResult.PairCompare.IsSomeoneDead && (!enemy.EnemyData.IsAlive || res.PlayerLife <= 0))
-                    {
-                        break;
-                    }
                 }
 
                 // Once the attacks end, restart some enemy values

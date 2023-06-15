@@ -46,6 +46,7 @@ namespace DiceTowerNew
             for (int i = 0; i < uiControl.DieCount; i++)
             {
                 uiControl.GetDieUI(i).SetDieColor(color);
+                uiControl.GetDieUI(i).SetDieTextColor(Color.white);
             }
 
             data.CurrentGroupIndex = _isEven ? 0: 1;
