@@ -224,7 +224,7 @@ namespace DiceTowerNew
 
             _boss.OnPairingFinish();
 
-            //RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
+            RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
         }
 
         protected override void SetEnemiesInteraction(bool enabled)

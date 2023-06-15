@@ -41,7 +41,7 @@ namespace DiceTowerNew
             // Change enemy color here.
             uiControl.ChangeColor(data.CompType);
 
-            var color = _isEven ? Color.red: Color.black;
+            var color = _isEven ? Color.red: new Color(0.4f, 0.4f, 0.4f, 1.0f);
 
             for (int i = 0; i < uiControl.DieCount; i++)
             {
