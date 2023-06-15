@@ -11,6 +11,7 @@ namespace DiceTowerNew
         protected BossEnemyBaseData(int enemyIndex) : base(enemyIndex)
         {
         }
+        public EnemyRaceType[] EnemyCompanions { get; set; }
 
         public virtual int DamageDiffIncreaseAmount { get; } = 0;
 
@@ -38,7 +39,7 @@ namespace DiceTowerNew
         public override int DamageDiffIncreaseAmount => _damageDiffIncreaseAmount;
         public override int EquipmentsToUseQuantity => 2;
         public int CurrentGroupIndex { get; set; } = 0;
-
+        
         public WarlockBossEnemyData() : base(0)
         {
             var dice1 = new Die[6]
@@ -66,8 +67,13 @@ namespace DiceTowerNew
                 new EnemyEquipment(0) { Dices = dice1 },
                 new EnemyEquipment(1) { Dices = dice2 },
             };
-        }
 
+            EnemyCompanions = new EnemyRaceType[2]
+            {
+                 EnemyRaceType.Goblin, // TODO: a rat instead
+                 EnemyRaceType.Goblin, // TODO: a rat instead
+            };
+        }
 
         public override int GetDiceAndThresholdBaseCount()
         {

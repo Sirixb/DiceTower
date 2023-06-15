@@ -13,6 +13,7 @@ namespace DiceTowerNew
         [SerializeField] protected TMPro.TMP_Text _enemyName;
         [SerializeField] protected Transform _enemyParent;
 
+        [SerializeField] private Transform[] _companionsParent;
 
         //[SerializeField] protected NemesisPopUp _nemesisPopUp;
         [SerializeField] protected LifeStatUI _bossHealthBar;
@@ -31,6 +32,40 @@ namespace DiceTowerNew
                 Consts.IDs.GetNonHumanEnemy2DAssetBundleID(roomData.BossRace),
                 _enemyParent.transform.position,
                 _enemyParent);
+        }
+
+        public NonHumanEnemy[] InstantiateCompanions(BossRoomBaseData roomData)
+        {
+            var boss = roomData.Boss;
+
+            if (boss.EnemyCompanions != null && boss.EnemyCompanions.Length > 0)
+            {
+                var length = boss.EnemyCompanions.Length;
+
+                var companions = new NonHumanEnemy[length];
+
+                for (int i = 0; i < length; i++)
+                {
+                    var enemyRace = boss.EnemyCompanions[i];
+
+                    var parent = _companionsParent[i];
+
+                    if (enemyRace == EnemyRaceType.Goblin)
+                    {
+                        companions[i] = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, Consts.IDs.GetNonHumanEnemy2DAssetBundleID(enemyRace),
+                                                       parent.transform.position,
+                                                       parent);
+                    }
+                    else
+                    {
+                        Debug.LogError($"Enemy companion race '{enemyRace}' is not implemented!");
+                    }
+                }
+
+                return companions;
+            }
+
+            return null;
         }
 
         public override void RevealEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas)

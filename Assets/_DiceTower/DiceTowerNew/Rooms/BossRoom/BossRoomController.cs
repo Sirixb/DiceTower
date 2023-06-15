@@ -94,6 +94,7 @@ namespace DiceTowerNew
 
                     RoomUI.SetBossLifeValue(_roomData.Boss.StartingLife, _roomData.Boss.StartingLife);
 
+                    RoomUI.InstantiateCompanions(_roomData);
                 }
             }
 
