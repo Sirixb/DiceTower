@@ -19,7 +19,6 @@ namespace DiceTowerNew
         private Dictionary<CurrencyType, int> _currencies;
         private List<Equipment> _unlockedEquipment;
         private List<Equipment> _unlockableEquipment;
-        private List<Equipment> _equipmentRoulette;
 
         private EquipmentUpgradeCost _defaultUpgradeCost;
 
@@ -140,39 +139,6 @@ namespace DiceTowerNew
             //	_unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
             //}
 
-            _equipmentRoulette = new List<Equipment>()
-            {
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Sword,
-                   EquipValue = SwordEquipment.Default,
-                   Effect = Effect.None,
-                   Dices = new Die[6]
-                   {
-                      new Die() { DieValue = 1, IsCritic = false  },
-                      new Die() { DieValue = 2, IsCritic = false  },
-                      new Die() { DieValue = 3, IsCritic = false  },
-                      new Die() { DieValue = 4, IsCritic = false  },
-                      new Die() { DieValue = 5, IsCritic = false  },
-                      new Die() { DieValue = 6, IsCritic = false  },
-                   },
-                },
-                new Equipment()
-                {
-                   EquipmentType = EquipmentType.Sword,
-                   EquipValue = SwordEquipment.ExtremeDice,
-                   Effect = Effect.None,
-                   Dices = new Die[6]
-                   {
-                      new Die() { DieValue = 7, IsCritic = false  },
-                      new Die() { DieValue = 9, IsCritic = false  },
-                      new Die() { DieValue = 12, IsCritic = false  },
-                      new Die() { DieValue = -8, IsCritic = false  },
-                      new Die() { DieValue = 26, IsCritic = false  },
-                      new Die() { DieValue = 61, IsCritic = false  },
-                   },
-                },
-            };
             /*
 			  Sword,
 		Helmet,
@@ -280,10 +246,7 @@ namespace DiceTowerNew
         {
             return _unlockedEquipment;
         }
-        public List<Equipment> GetRouletteData()
-        {
-            return _equipmentRoulette;
-        }
+       
         public void WriteUnlockedEquipment(EquipmentType type, AbstractEnum value)
         {
             var equipment = _equipmentDatabase[type][value.EnumValue];
