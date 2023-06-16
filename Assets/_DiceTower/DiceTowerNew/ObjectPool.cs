@@ -86,7 +86,10 @@ namespace DiceTowerNew
             var spawnedObject = GetPooledPobject<T>(id).Get();
             if (spawnedObject is not null)
             {
+                var localScale = spawnedObject.transform.localScale;
                 spawnedObject.transform.position = position ?? spawnedObject.transform.position;
+                spawnedObject.transform.SetParent(parent);
+                spawnedObject.transform.localScale = localScale;
             }
             else
             {
