@@ -22,6 +22,7 @@ namespace DiceTowerNew
         (Die, Effect)[] GetPlayerCurrentDices();
         Dictionary<CurrencyType, int> GetCurrency();
         List<Equipment> GetUnlockedEquipment();
+        List<Equipment> GetUnlockableEquipments();
         IRoomBaseData GetCurrentRoomData();
         HumanEnemyData FindPVPEnemyData(int equipmentToUseQuantity);
         TowerLayout GetTowerLayoutInfo(TowerType type);

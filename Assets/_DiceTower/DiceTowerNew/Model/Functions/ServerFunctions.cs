@@ -64,7 +64,7 @@ namespace DiceTowerNew
 
             var random = new Random();
 
-            var floorsCount = 2;//random.Next(3, 7);
+            var floorsCount = 1;//random.Next(3, 7);
 
             var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -108,7 +108,7 @@ namespace DiceTowerNew
                         }
 
                         // remove this, testing only.
-                         roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
+                        roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
                         // roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
                         //roomsTypes[roomsTypes.Length - 1] = RoomType.PVP;
                         // roomsTypes[roomsTypes.Length - 4] = RoomType.NPC;
@@ -757,21 +757,21 @@ namespace DiceTowerNew
             return diceEnemies.ToArray();
         }
 
-        public S2C_ReqRewards SendRewards(C2S_ReqRewards msg)
-        {
-            var response = new S2C_ReqRewards();
+        //public S2C_ReqRewards SendRewards(C2S_ReqRewards msg)
+        //{
+        //    var response = new S2C_ReqRewards();
 
-            for (int i = 0; i < msg.RewardsInfo.Length; i++)
-            {
-                // fix this.
-                response.Rewards.Add(msg.RewardsInfo[i]);
-            }
+        //    for (int i = 0; i < msg.RewardsInfo.Length; i++)
+        //    {
+        //        // fix this.
+        //        response.Rewards.Add(msg.RewardsInfo[i]);
+        //    }
 
 
-            response.Success = ErrorCode.Success;
+        //    response.Success = ErrorCode.Success;
 
-            return response;
-        }
+        //    return response;
+        //}
 
         public S2C_PlayerRunData SendPlayerRunData()
         {
@@ -936,20 +936,38 @@ namespace DiceTowerNew
 
             if (rewardType == RewardType.Equipment)
             {
-                var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
+                var equipments = _db.GetUnlockableEquipments().ToList();
 
-                var type = (EquipmentType)random.Next(0, equipmentLength);
-                var equipValue = Utils.GetEquipmentEnum(type);
-                var value = Utils.GetEquipmentValue(type, 1);
-                var level = _db.GetEquipmentsData()[type][value].Level;
+                var playerEquipment = _db.GetPlayerData().Equipment.GetAllEquipment();
+
+                for (int i = 0; i < playerEquipment.Length; i++)
+                {
+                    var type = playerEquipment[i].Key;
+                    var value = playerEquipment[i].Value;
+
+                    var index = equipments.FindIndex(x => (int)x.EquipValue == (int)value && type == x.EquipmentType);
+
+                    if(index >= 0)
+                    {
+                        equipments.RemoveAt(index);
+                    }
+                }
+
+                var equipment = equipments[random.Next(0, equipments.Count)];
 
                 reward = new EquipmentReward()
                 {
-                    Type = type,
-                    Value = value,
-                    Level = level,
-                    Name = value
+                    Type = equipment.EquipmentType,
+                    Value = equipment.EquipValue,
+                    Level = equipment.Level,
+                    Name = equipment.EquipValue
                 };
+
+                _db.WriteUnlockedEquipment(equipment.EquipmentType, equipment.EquipValue);
+
+                equipments = _db.GetUnlockableEquipments();
+
+                UnityEngine.Debug.Log("Locked equipments: " + equipments.Count);
             }
             else if (rewardType == RewardType.Currency)
             {
@@ -958,8 +976,7 @@ namespace DiceTowerNew
                 // for now let it be, coins
                 var type = CurrencyType.CO; //(CurrencyType)random.Next(1, length);
 
-                reward = new CurrencyReward() { Type = type };
-
+                reward = new CurrencyReward() { Type = type, Amount = 4 };
             }
 
             return reward;

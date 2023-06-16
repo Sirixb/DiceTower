@@ -552,7 +552,7 @@ namespace DiceTowerNew
         {
             Thresholds = new EnemyThreshold[]
             {
-                new EnemyThreshold(0, new Threshold(0,0) /*new Threshold(1,3)*/)
+                new EnemyThreshold(0, new Threshold(1,3))
             };
 
             DiceAndThresholdAvailableCount = GetDiceAndThresholdBaseCount();
@@ -840,15 +840,15 @@ namespace DiceTowerNew
             }
         }
 
-        public int GetEquipment(EquipmentType type)
-        {
-            return _bodyEquipment[type];
-        }
+        //public int GetEquipment(EquipmentType type)
+        //{
+        //    return _bodyEquipment[type];
+        //}
 
-        public int GetEquipment(int index)
-        {
-            return _bodyEquipment.Values.ElementAt(index);
-        }
+        //public int GetEquipment(int index)
+        //{
+        //    return _bodyEquipment.Values.ElementAt(index);
+        //}
 
         public KeyValuePair<EquipmentType, AbstractEnum>[] GetAllEquipment()
         {
