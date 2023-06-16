@@ -26,7 +26,7 @@ namespace DiceTowerNew
         public NonHumanEnemy InstantiateEnemy(BossRoomBaseData roomData)
         {
             _enemyParent.DestroyChildrenImmediate();
-            _enemyName.text = "Warlock Boss";
+            _enemyName.text = "Orcs Boss";
 
             return PoolManager.Spawn<WarlockBossEnemy>(PoolType.EnemyPool,
                 Consts.IDs.GetNonHumanEnemy2DAssetBundleID(roomData.BossRace),

@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
-    public class RewardUIInfo 
+    public class RewardUIInfo
     {
         public Sprite Sprite { get; set; }
         public RewardInfo Info { get; set; }
@@ -23,31 +23,12 @@ namespace DiceTowerNew
 
         private RunEquipmentCollectedUI[] _itemsObj;
 
-        private void OnEnable()
+        public IEnumerator SetItems(params RewardUIInfo[] items)
         {
-            StartCoroutine(EnableFitter());
-        }
+            yield return 0;
 
-        private IEnumerator EnableFitter()
-        {
-            yield return null;
+            Clear();
 
-            _fitter.enabled = true;
-        }
-
-        public void SetItems(params RewardUIInfo[] items)
-        {
-            _fitter.enabled = false;
-
-            if (_itemsObj != null)
-            {
-                for (int i = 0; i < _itemsObj.Length; i++)
-                {
-                    Destroy(_itemsObj[i].gameObject);
-                }
-                _itemsObj = null;
-            }
-            
             _itemsObj = new RunEquipmentCollectedUI[items.Length];
 
             for (int i = 0; i < items.Length; i++)
@@ -57,6 +38,29 @@ namespace DiceTowerNew
                 item.SetItemInfo(items[i]);
 
                 _itemsObj[i] = item;
+            }
+
+            StartCoroutine(EnableFitter());
+        }
+
+        private IEnumerator EnableFitter()
+        {
+            _fitter.enabled = false;
+
+            yield return null;
+
+            _fitter.enabled = true;
+        }
+
+        public void Clear()
+        {
+            if (_itemsObj != null)
+            {
+                for (int i = 0; i < _itemsObj.Length; i++)
+                {
+                    Destroy(_itemsObj[i].gameObject);
+                }
+                _itemsObj = null;
             }
         }
     }

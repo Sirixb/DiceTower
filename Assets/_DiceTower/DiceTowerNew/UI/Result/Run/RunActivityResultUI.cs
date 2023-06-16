@@ -66,13 +66,18 @@ namespace DiceTowerNew
             {
                 var sprite = assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, Consts.IDs.Sprite.GetRewardSpriteID(data[i]));
 
-                itemInfo[i] = new RewardUIInfo() { Sprite = sprite, Info = data[i]};
+                itemInfo[i] = new RewardUIInfo() { Sprite = sprite, Info = data[i] };
             }
 
             // Fix this
-            _rewardsListUI.SetItems(itemInfo);
+            StartCoroutine(_rewardsListUI.SetItems(itemInfo));
 
             _rewardsContainer.gameObject.SetActive(data != null && data.Length > 0);
+        }
+
+        public void Clear()
+        {
+            _rewardsListUI.Clear();
         }
     }
 }

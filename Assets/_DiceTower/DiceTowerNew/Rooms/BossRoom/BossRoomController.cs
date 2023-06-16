@@ -117,7 +117,11 @@ namespace DiceTowerNew
                         var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == _boss.EnemyData.EnemyIndex);
 
                         enemy.UpdateData(newEnemyData);
-                        enemy.OnBetIncreased();
+
+                        if(enemy is WarlockBossEnemy)
+                        {
+                            enemy.OnBetIncreased();
+                        }
 
                     }
 
@@ -133,7 +137,7 @@ namespace DiceTowerNew
 
         protected override void OnClosed()
         {
-
+            // Since this is the last room, the system will destroy it automatically.
         }
 
         protected override void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res)
@@ -191,7 +195,7 @@ namespace DiceTowerNew
                     enemy.ModifyScale(false);
 
                     //// If someone died in this turn, check who is an break the loop
-                    if (comparisonResult.PairCompare.IsSomeoneDead && (_enemiesInRoom.All(x => !x.EnemyData.IsAlive) || res.PlayerLife <= 0))
+                    if (comparisonResult.PairCompare.IsSomeoneDead && (res.PlayerLife <= 0 || !_boss.EnemyData.IsAlive || _enemiesInRoom.All(x => !x.EnemyData.IsAlive)))
                     {
                         break;
                     }

@@ -31,6 +31,8 @@ namespace DiceTowerNew
             {
                 //HideResults();
                 (this as IPopUp)?.Hide(_isInstant: true);
+                _ui.Clear();
+
                 onContinue();
             };
         }
