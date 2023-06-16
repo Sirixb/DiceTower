@@ -112,5 +112,10 @@ namespace DiceTowerNew {
         {
             throw new NotImplementedException();
         }
+
+        public void ReqOrcCompTypeChange(C2S_ReqOrcBossCompTypeChange msg, Action<S2C_ResponseBase> onResult)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

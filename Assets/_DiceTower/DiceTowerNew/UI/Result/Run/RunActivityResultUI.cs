@@ -69,10 +69,15 @@ namespace DiceTowerNew
                 itemInfo[i] = new RewardUIInfo() { Sprite = sprite, Info = data[i] };
             }
 
-            // Fix this
-            StartCoroutine(_rewardsListUI.SetItems(itemInfo));
+            var validItems = data != null && data.Length > 0;
 
-            _rewardsContainer.gameObject.SetActive(data != null && data.Length > 0);
+            if (validItems)
+            {
+                // Fix this
+                StartCoroutine(_rewardsListUI.SetItems(itemInfo));
+            }
+
+            _rewardsContainer.gameObject.SetActive(validItems);
         }
 
         public void Clear()

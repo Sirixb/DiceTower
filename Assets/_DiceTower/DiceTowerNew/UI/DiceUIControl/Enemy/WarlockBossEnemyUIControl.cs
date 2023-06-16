@@ -10,20 +10,13 @@ namespace DiceTowerNew
     {
         [SerializeField] private Texture2D[] _blackTexs;
         [SerializeField] private Texture2D[] _redTexs;
-        [SerializeField] private MeshRenderer _renderer;
+        [SerializeField] private Material[] _materials;
 
-        [SerializeField] private bool _changeColor;
-
-        private bool _red = true;
         public override void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie)
         {
             base.Configure(enemy, pool, OnSelectDie);
 
             var data = Enemy.EnemyData as WarlockBossEnemyData;
-
-            //_skeletonRendererCustomMaterials.enabled = true;
-
-            //_skeletonRendererCustomMaterials.skeletonRenderer.CustomMaterialOverride[0]
 
             for (int i = 0; i < data.GetDiceAndThresholdBaseCount(); i++)
             {
@@ -31,32 +24,13 @@ namespace DiceTowerNew
             }
         }
 
-        public void ChangeColor(ComparisonType compType)
+        public void ChangeEnemyColor(ComparisonType compType)
         {
-            Debug.Log("Color: " + compType);
-        }
+            var targetMat = compType == ComparisonType.Even ? _redTexs : _blackTexs;
 
-        private void Update()
-        {
-            if (_changeColor)
+            for (int i = 0; i < _materials.Length; i++)
             {
-                _changeColor = false;
-
-                var targetMat = _red ? _redTexs : _blackTexs;
-                _red = !_red;
-
-                var index = 0;
-                for (int i = 0; i < _renderer.sharedMaterials.Length; i++)
-                {
-                    _renderer.sharedMaterials[i].mainTexture = targetMat[index];
-
-                    index++;
-
-                    if (index >= targetMat.Length)
-                    {
-                        index = 0;
-                    }
-                }
+                _materials[i].mainTexture = targetMat[i];
             }
         }
 

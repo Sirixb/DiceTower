@@ -50,7 +50,7 @@ namespace DiceTowerNew
                 _pairing.Push(_currentComparison);
 
                 // Block dice Buttons
-                Debug.Log("Enemy index");
+
                 _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
 
                 //_boss.InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
@@ -78,10 +78,14 @@ namespace DiceTowerNew
         {
             _boss = RoomUI.InstantiateEnemy(roomData);
             _roomData = roomData;
-            
+
             ((IEnemyBase)_boss).Init(roomData.Boss, OnEnemyDieCliked, _camera, PoolManager);
 
             _boss.InteractionEnabled(false);
+
+            var boss = (_boss as WarlockBossEnemy);
+
+            boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
 
             RoomUI.SetBossLifeValue(roomData.Boss.StartingLife, roomData.Boss.StartingLife);
 
@@ -102,7 +106,7 @@ namespace DiceTowerNew
             {
                 if (msg.Bet.IsBetDoubled)
                 {
-                   
+
                     RoomUI.SetBossLifeValue(_roomData.Boss.StartingLife, _roomData.Boss.StartingLife);
 
                     _enemiesInRoom.AddRange(RoomUI.InstantiateCompanions(_roomData).ToList());
@@ -118,7 +122,7 @@ namespace DiceTowerNew
 
                         enemy.UpdateData(newEnemyData);
 
-                        if(enemy is WarlockBossEnemy)
+                        if (enemy is WarlockBossEnemy)
                         {
                             enemy.OnBetIncreased();
                         }
@@ -226,9 +230,15 @@ namespace DiceTowerNew
                 OnGetCombatRoomActivityRequest(msg);
             });
 
-            _boss.OnPairingFinish();
+            _netSender.ReqOrcCompTypeChange(false, default, (msg) =>
+            {
+                var boss = (_boss as WarlockBossEnemy);
 
-            RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
+                boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
+
+                RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
+            });
+
         }
 
         protected override void SetEnemiesInteraction(bool enabled)

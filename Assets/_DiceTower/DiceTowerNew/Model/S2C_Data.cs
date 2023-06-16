@@ -150,9 +150,7 @@ namespace DiceTowerNew {
 		{
 			CurrentPlayerEquipment = new List<Equipment>();
 		}
-		
 	}
-	
 	
 	[Serializable]
 	public class S2C_ReqPVPStealRollDie : S2C_ResponseBase

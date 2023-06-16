@@ -30,6 +30,7 @@ namespace DiceTowerNew
         private int _startingLife = 15;
         private int _damageDiffIncreaseAmount = 1;
 
+        public int TurnsLeftToChangeCompType { get; set; } = 2;
         public override int StartingLife => _startingLife;
         public override EnemyRaceType Race => EnemyRaceType.WarlockBoss;
         public ComparisonType CompType { get; set; }
@@ -75,6 +76,8 @@ namespace DiceTowerNew
                  EnemyRaceType.Goblin, // TODO: a rat instead
                  EnemyRaceType.Goblin, // TODO: a rat instead
             };
+
+            Weakness = Effect.Electricity;
         }
 
         public override int GetDiceAndThresholdBaseCount()

@@ -283,7 +283,9 @@ namespace DiceTowerNew
                             // TODO: remove this if.
                             if (towerLayout.Boss == EnemyRaceType.WarlockBoss)
                             {
-                                boss = new WarlockBossEnemyData();
+                                var compType = random.Next(0, 2) == 0 ? ComparisonType.Even : ComparisonType.Odd;
+
+                                boss = new WarlockBossEnemyData() { CompType = compType };
                                 room = new WarlockBossRoomData()
                                 {
                                     Boss = (WarlockBossEnemyData)boss,
@@ -291,7 +293,7 @@ namespace DiceTowerNew
                                     {
                                         new GoblinEnemyData(1) {  Weakness = weakness },
                                         new GoblinEnemyData(2) {  Weakness = weakness },
-                                    }
+                                    },
                                 };
                             }
 
@@ -732,7 +734,7 @@ namespace DiceTowerNew
                     {
                         diceEnemies.Add(bossRoom.Boss);
 
-                        if (bossRoom.CompanionsData != null && bossRoom.CompanionsData.Length > 0)
+                        if (bossRoom.CompanionsData != null && bossRoom.CompanionsData.Length > 0 && bossRoom.Boss.CompanionsInvoked > 0)
                         {
                             diceEnemies.AddRange(bossRoom.CompanionsData
                                 ?.Where(x => x is IDiceAndThresholdBaseEnemyData && x.IsAlive)
@@ -947,7 +949,7 @@ namespace DiceTowerNew
 
                     var index = equipments.FindIndex(x => (int)x.EquipValue == (int)value && type == x.EquipmentType);
 
-                    if(index >= 0)
+                    if (index >= 0)
                     {
                         equipments.RemoveAt(index);
                     }
@@ -1127,12 +1129,38 @@ namespace DiceTowerNew
             return response;
         }
 
-
         public S2C_ResponseBase SendPVPPlayerDecision(C2S_ReqPVPPlayerDecision msg)
         {
             var pvpRoomData = _db.GetCurrentRoomData() as PVPRoomData;
             pvpRoomData.PlayerDecision = msg.Decision;
             _db.WriteCurrentRoomData(pvpRoomData);
+
+            return new S2C_ResponseBase() { Success = ErrorCode.Success };
+        }
+
+        public S2C_ResponseBase SendOrcBossRoomCompType(C2S_ReqOrcBossCompTypeChange msg)
+        {
+            var bossRoom = _db.GetCurrentRoomData() as WarlockBossRoomData;
+            var bossData = (bossRoom.Boss as WarlockBossEnemyData);
+
+            if (msg.IsForceChange)
+            {
+                bossData.CompType = msg.ForcedCompType;
+                bossData.TurnsLeftToChangeCompType = 2;
+            }
+            else
+            {
+                if (bossData.TurnsLeftToChangeCompType == 0)
+                {
+                    bossData.CompType = bossData.CompType == ComparisonType.Even ? ComparisonType.Odd : ComparisonType.Even;
+
+                    bossData.TurnsLeftToChangeCompType = 2;
+                }
+            }
+
+            bossData.TurnsLeftToChangeCompType--;
+
+            _db.WriteCurrentRoomData(bossRoom);
 
             return new S2C_ResponseBase() { Success = ErrorCode.Success };
         }
