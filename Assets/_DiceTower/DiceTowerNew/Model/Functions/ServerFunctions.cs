@@ -276,8 +276,6 @@ namespace DiceTowerNew
                         break;
                     case RoomType.Boss:
                         {
-                            var boss = default(NonHumanEnemyData);
-
                             var weakness = _db.GetEnemyWeakness(EnemyRaceType.Goblin/*Rat*/);
 
                             // TODO: remove this if.
@@ -285,10 +283,12 @@ namespace DiceTowerNew
                             {
                                 var compType = random.Next(0, 2) == 0 ? ComparisonType.Even : ComparisonType.Odd;
 
-                                boss = new WarlockBossEnemyData() { CompType = compType };
+                                var orcBoss = new WarlockBossEnemyData() { CompType = compType };
+                                orcBoss.TurnsLeftToChangeCompType--;
+
                                 room = new WarlockBossRoomData()
                                 {
-                                    Boss = (WarlockBossEnemyData)boss,
+                                    Boss = orcBoss,
                                     CompanionsData = new NonHumanEnemyData[]
                                     {
                                         new GoblinEnemyData(1) {  Weakness = weakness },
