@@ -25,6 +25,8 @@ namespace DiceTowerNew
         IRoomBaseData GetCurrentRoomData();
         HumanEnemyData FindPVPEnemyData(int equipmentToUseQuantity);
         TowerLayout GetTowerLayoutInfo(TowerType type);
+        MinigameData GetRandomMinigame();
+        ConversationData GetRandomNPCConversation();
 
         void WritePlayerData(PlayerData data);
         void WriteCurrentTowerInfo(TowerInfo data);

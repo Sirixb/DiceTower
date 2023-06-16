@@ -16,6 +16,12 @@ namespace DiceTowerNew {
                 gameObject.SetActive(true);
             }
 
+            if (onShow is not null)
+            { 
+                UIContainer.OnHiddenCallback.Event.RemoveAllListeners();
+                UIContainer.OnHiddenCallback.Event.AddListener(() => onShow?.Invoke());
+            }
+
             BlackPanel?.gameObject.SetActive(true);
             UIContainer?.Show();
         }
@@ -27,7 +33,16 @@ namespace DiceTowerNew {
                 gameObject.SetActive(true);
             }
 
-            BlackPanel?.gameObject.SetActive(false);
+            if (onHide is not null)
+            {
+                UIContainer.OnHiddenCallback.Event.RemoveAllListeners();
+                UIContainer.OnHiddenCallback.Event.AddListener(() =>
+                {
+                    BlackPanel?.gameObject.SetActive(false);
+                    onHide?.Invoke();
+                });
+            }
+
             (_isInstant ? (Action)UIContainer.InstantHide : UIContainer.Hide)?.Invoke();
         }
     }

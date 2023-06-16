@@ -1,9 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace DiceTowerNew {
+namespace DiceTowerNew 
+{
     /// <summary>Remote version of the <see cref="IRequestHandler"/> that uses Azure as server database</summary>
-    public class RemoteRequestHandler : IRequestHandler {
+    public class RemoteRequestHandler : IRequestHandler 
+    {
         /// <summary>Make a request using a helper that will communicate with the GetCurrency CBS function</summary>
         /// <param name="s2c_ReqCurrency">Callback invoked when the request made process the data</param>
         public void GetPlayerCurrency(Action<S2C_ReqCurrency> s2c_ReqCurrency) => RemotePlayerDataHelper.GetPlayerCurrencyData(s2c_ReqCurrency);
@@ -99,6 +101,26 @@ namespace DiceTowerNew {
         }
 
         public void ReqPVPCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqNPCPlayerDecision(C2S_ReqNPCPlayerDecision msg, Action<S2C_ResponseBase> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqNPCPlayerDecision(C2S_ReqNPCPlayerDecision msg, Action<S2C_ReqNPCMinigame> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqMinigameRPSPlayerDecision(C2S_ReqMinigameRPSPlayerDecision msg, Action<S2C_ReqMinigameRPS> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqNPCRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
         {
             throw new NotImplementedException();
         }

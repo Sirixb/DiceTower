@@ -171,4 +171,26 @@ namespace DiceTowerNew {
         public Bet Bet { get; set; }
         public EnemyBaseData[] Enemies { get; set; }
     }
+	
+	[Serializable]
+    public class S2C_ReqNPCMinigame : S2C_ResponseBase
+    {
+        public MinigameData MinigameData { get; set; }
+		public RewardInfo RewardInfo { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqNPCChallengeBet : S2C_ResponseBase
+    {
+        public Bet Bet { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqMinigameRPS : S2C_ResponseBase
+    {
+        public RockPaperScissorType NPCResultType { get; set; }
+        public MinigameResult MinigameResult { get; set; }
+        public PlayerRunData RunData { get; set; }
+        public RewardInfo[] Rewards { get; set; }
+    }
 }

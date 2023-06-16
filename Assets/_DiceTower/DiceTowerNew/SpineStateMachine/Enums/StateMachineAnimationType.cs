@@ -10,5 +10,8 @@ namespace DiceTowerNew
 
         Attack = 10,
         GetHit = 20,
+
+        Angry = 40,
+        Happy = 50,
     }
 }

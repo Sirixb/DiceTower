@@ -116,12 +116,5 @@ namespace DiceTowerNew
                 entryState.Complete -= OnCompleteFirstLoop;
             }
         }
-
-        #region Testing
-        public StateMachineAnimationType stateMachineAnimationType;
-        public StateMachineAnimationType[] sequence;
-        public void SetAnimation() => SetAndPlayAnimation(stateMachineAnimationType, sequence);
-        public void AddAnimation() => AddAndPlayAnimation(stateMachineAnimationType, sequence);
-        #endregion Testing
     }
 }

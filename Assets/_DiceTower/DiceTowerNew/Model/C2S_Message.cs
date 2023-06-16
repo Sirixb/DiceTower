@@ -62,4 +62,16 @@ namespace DiceTowerNew
     {
         [JsonProperty] public PVPPlayerDecision Decision { get; set; }
     }
+    
+    [Serializable]
+    public class C2S_ReqNPCPlayerDecision : C2S_MessageBase
+    {
+        [JsonProperty] public NPCDecision Decision { get; set; }
+    }
+
+    [Serializable]
+    public class C2S_ReqMinigameRPSPlayerDecision : C2S_MessageBase
+    {
+        [JsonProperty] public RockPaperScissorType Decision { get; set; }
+    }
 }

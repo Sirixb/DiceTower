@@ -85,7 +85,7 @@ namespace DiceTowerNew
 		{
 			if (result.ActivityResultType is ActivityResultType.PlayerVictory)
 			{
-				if (result.Rewards != null)
+				if (result.Rewards is not null and { Length: > 0 })
 				{
 					if (result.Rewards[0] is EquipmentReward)
 					{

@@ -66,12 +66,12 @@ namespace DiceTowerNew
 
 			var roomTypeProbabilities = new Dictionary<RoomType, float>
 			{
-				{ RoomType.Combat, 0.7f },     
-				{ RoomType.PVP, 0.2f },
-				{ RoomType.Treasure, 0.1f },   
-				// { RoomType.NPC, 0.1f },        
+				//{ RoomType.Combat, 0.7f },
+				//{ RoomType.PVP, 0.2f },
+				//{ RoomType.Treasure, 0.1f },   
+				{ RoomType.NPC, 1f },        
 			};
-			
+
 			if (towerInfo == null)
 			{
 				towerInfo = new TowerInfo()
@@ -97,10 +97,10 @@ namespace DiceTowerNew
 						var roomsTypes = new RoomType[count];
 
 						roomData[i] = new IRoomBaseData[count];
-						
+
 						for (int j = 0; j < roomsCount; j++)
 						{
-							roomsTypes[j] =  GetRandomRoomType(roomTypeProbabilities);//(RoomType)random.Next(0, 3); // put this be the number of rooms (4)
+							roomsTypes[j] = GetRandomRoomType(roomTypeProbabilities);//(RoomType)random.Next(0, 3); // put this be the number of rooms (4)
 						}
 
 						// remove this, testing only.
@@ -108,7 +108,7 @@ namespace DiceTowerNew
 						// roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
 						// roomsTypes[roomsTypes.Length - 3] = RoomType.PVP;
 						// roomsTypes[roomsTypes.Length - 4] = RoomType.NPC;
-						
+
 						RoomType GetRandomRoomType(Dictionary<RoomType, float> probabilities)
 						{
 							float totalProbability = probabilities.Values.Sum();
@@ -124,7 +124,7 @@ namespace DiceTowerNew
 								}
 							}
 
-							return RoomType.Combat; 
+							return RoomType.Combat;
 						}
 
 
@@ -213,43 +213,43 @@ namespace DiceTowerNew
 				switch (roomType)
 				{
 					case RoomType.Combat:
+					{
+						var randomRooms = UnityEngine.Random.Range(1, 5);
+						var enemies = new NonHumanEnemyData[randomRooms];
+
+						for (int i = 0; i < randomRooms; i++)
 						{
-							var randomRooms = UnityEngine.Random.Range(1, 5);
-							var enemies = new NonHumanEnemyData[randomRooms];
+							var index = random.Next(0, towerLayout.EnemiesRaces.Length);
+							var race = towerLayout.EnemiesRaces[index];
 
-							for (int i = 0; i < randomRooms; i++)
+							var weakness = _db.GetEnemyWeakness(race);
+
+							// TODO: Remove this 'if', and get the enemyData from another method
+							if (race == EnemyRaceType.Goblin)
 							{
-								var index = random.Next(0, towerLayout.EnemiesRaces.Length);
-								var race = towerLayout.EnemiesRaces[index];
-
-								var weakness = _db.GetEnemyWeakness(race);
-
-								// TODO: Remove this 'if', and get the enemyData from another method
-								if (race == EnemyRaceType.Goblin)
-								{
-									enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
-								}
+								enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
 							}
-
-							// Register the initial bet when the room is generated
-							rundata.Bet = new()
-							{
-								InitialBet = enemies.Sum(x => x.GetDiceAndThresholdBaseCount())
-							};
-
-							// Register the starting coins quantity that the player has when enter to the room
-							rundata.TotalCoins -= rundata.Bet.InitialBet;
-							_db.WriteCurrency(CurrencyType.CO, rundata.TotalCoins);
-
-							// Save the difference of the current coins and the initial bet
-							room = new CombatRoomData()
-							{
-								Enemies = enemies
-							};
-
-							_db.WriteCurrentEnemiesInCombat(enemies.Select(x => x.Race).ToArray());
 						}
-						break;
+
+						// Register the initial bet when the room is generated
+						rundata.Bet = new()
+						{
+							InitialBet = enemies.Sum(x => x.GetDiceAndThresholdBaseCount())
+						};
+
+						// Register the starting coins quantity that the player has when enter to the room
+						rundata.TotalCoins -= rundata.Bet.InitialBet;
+						_db.WriteCurrency(CurrencyType.CO, rundata.TotalCoins);
+
+						// Save the difference of the current coins and the initial bet
+						room = new CombatRoomData()
+						{
+							Enemies = enemies
+						};
+
+						_db.WriteCurrentEnemiesInCombat(enemies.Select(x => x.Race).ToArray());
+					}
+					break;
 					case RoomType.Treasure:
 						room = new TreasureRoomData()
 						{
@@ -258,11 +258,7 @@ namespace DiceTowerNew
 						};
 						break;
 					case RoomType.NPC:
-						room = new NPCRoomData()
-						{
-
-
-						};
+						room = MakeNPCRoomData();
 						break;
 					case RoomType.Trap:
 						room = new TrapRoomData()
@@ -271,29 +267,29 @@ namespace DiceTowerNew
 						};
 						break;
 					case RoomType.Boss:
+					{
+						var boss = default(NonHumanEnemyData);
+
+						// TODO: remove this if.
+						if (towerLayout.Boss == BossRaceType.Warlock)
 						{
-							var boss = default(NonHumanEnemyData);
-
-							// TODO: remove this if.
-							if (towerLayout.Boss == BossRaceType.Warlock)
+							boss = new WarlockBossEnemyData();
+							room = new WarlockBossRoomData()
 							{
-								boss = new WarlockBossEnemyData();
-								room = new WarlockBossRoomData()
-								{
-									Boss = (WarlockBossEnemyData)boss
-								};
-							}
-
-							// Register the starting coins quantity that the player has when enter to the room
-							rundata.RoomStartingCoins = currency[CurrencyType.CO];
-
-							// Register the initial bet when the room is generated
-							rundata.Bet = new()
-							{
-								InitialBet = -1, // TODO: fix to set the initial value.
+								Boss = (WarlockBossEnemyData)boss
 							};
 						}
-						break;
+
+						// Register the starting coins quantity that the player has when enter to the room
+						rundata.RoomStartingCoins = currency[CurrencyType.CO];
+
+						// Register the initial bet when the room is generated
+						rundata.Bet = new()
+						{
+							InitialBet = -1, // TODO: fix to set the initial value.
+						};
+					}
+					break;
 					case RoomType.PVP:
 						// The PVP doesn't consume the currency of the initial bet, because the bet is comnsumed when the player
 						// decides to fight or its steal intention is discovered
@@ -307,11 +303,11 @@ namespace DiceTowerNew
 						pvpRoom.NemesisData = _db.FindPVPEnemyData(pvpRoom.StartingDiceCount);
 
 						break;
-					}
+				}
 
-				  rooms[floorIndex][roomIndex] = room;
-				
-				 _db.WriteRoomsData(rooms);
+				rooms[floorIndex][roomIndex] = room;
+
+				_db.WriteRoomsData(rooms);
 			}
 
 			//TODO: ---- Remove this, life should not be restarted!---------------
@@ -366,7 +362,7 @@ namespace DiceTowerNew
 			var runData = _db.GetPlayerRunData();
 
 			// Check if the runData or its Bet field have values before use them
-			if (runData is not null and { Bet: not null }) 
+			if (runData is not null and { Bet: not null })
 			{
 				EnemyBaseData[] enemies = null;
 
@@ -379,11 +375,11 @@ namespace DiceTowerNew
 
 					switch (roomData)
 					{
-						case CombatRoomData combatRoomData :
+						case CombatRoomData combatRoomData:
 							enemies = combatRoomData.Enemies;
 							Array.ForEach(enemies, x => x.OnDoubleBet());
 							break;
-						
+
 						case PVPRoomData pvpRoomData:
 							enemies = new EnemyBaseData[] { pvpRoomData.NemesisData };
 							pvpRoomData.NemesisData.OnDoubleBet();
@@ -528,9 +524,9 @@ namespace DiceTowerNew
 
 		private PairCompareResultBase GetCompareResult(IRoomBaseData currentRoom, PairCompare pair)
 		{
-			switch (currentRoom) 
-			{ 
-				case CombatRoomData combatRoom :
+			switch (currentRoom)
+			{
+				case CombatRoomData combatRoom:
 					var enemy = combatRoom?.Enemies?.FirstOrDefault(x => x.EnemyIndex == pair.EnemyIndex);
 
 					// If the enemy is not null and is an IDiceEnemyData, get the value of the die that before was hidden
@@ -540,7 +536,7 @@ namespace DiceTowerNew
 						pair.EnemyDiceAndThresholdValue = (enemy as IDiceAndThresholdBaseEnemyData).GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
 					}
 					else if (enemy is not null and IThresholdEnemyData)
-					{ 
+					{
 						pair.CompType = ComparisonType.Threshold;
 						pair.EnemyDiceAndThresholdValue = (enemy as IThresholdEnemyData).GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
 					}
@@ -594,12 +590,12 @@ namespace DiceTowerNew
 				WeaknessAdvantage = effectAdvantage
 			};
 		}
-		
+
 		private PairCompareResultBase GetEvennessComp(PairCompare pair)
 		{
 			var die = _db.GetPlayerCurrentDices()[pair.PlayerDieIndex];
 
-			if(die.Item1.DieValue != pair.PlayerDieValue)
+			if (die.Item1.DieValue != pair.PlayerDieValue)
 			{
 				throw new Exception("Fatal error, player dice is not the same!");
 			}
@@ -631,7 +627,7 @@ namespace DiceTowerNew
 
 				case PVPRoomData pvpRoom:
 					if (pvpRoom.NemesisData.IsAlive)
-					{ 
+					{
 						diceEnemies.Add(pvpRoom.NemesisData);
 					}
 					break;
@@ -712,7 +708,7 @@ namespace DiceTowerNew
 				}
 			}
 			else
-			{ 
+			{
 				PlayerActivityResult = ActivityResultType.PlayerLose;
 			}
 
@@ -818,31 +814,14 @@ namespace DiceTowerNew
 
 		private RewardInfo GetRandomReward()
 		{
-			var random = new Random();
-
-
 			var types = Enum.GetValues(typeof(RewardType));
-
 
 			var rewardType = RewardType.Equipment;// (RewardType)types.GetValue(random.Next(1, types.Length));
 			var reward = default(RewardInfo);
 
 			if (rewardType == RewardType.Equipment)
 			{
-				var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
-
-				var type = (EquipmentType)random.Next(0, equipmentLength);
-				var equipValue = Utils.GetEquipmentEnum(type);
-				var value = Utils.GetEquipmentValue(type, 1);
-				var level = _db.GetEquipmentsData()[type][value].Level;
-
-				reward = new EquipmentReward()
-				{
-					Type = type,
-					Value = value,
-					Level = level,
-					Name = value
-				};
+				reward = GetRandomEquipmentReward();
 			}
 			else if (rewardType == RewardType.Currency)
 			{
@@ -858,7 +837,25 @@ namespace DiceTowerNew
 			return reward;
 		}
 
-		public S2C_ReqUnlockedEquipments SendUnlockedEquipments()
+		private EquipmentReward GetRandomEquipmentReward()
+		{
+            var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
+
+            var type = (EquipmentType)new Random().Next(0, equipmentLength);
+            var equipValue = Utils.GetEquipmentEnum(type);
+            var value = Utils.GetEquipmentValue(type, 1);
+            var level = _db.GetEquipmentsData()[type][value].Level;
+
+            return new EquipmentReward()
+            {
+                Type = type,
+                Value = value,
+                Level = level,
+                Name = value
+            };
+        }
+
+        public S2C_ReqUnlockedEquipments SendUnlockedEquipments()
 		{
 			var equipment = _db.GetEquipmentsData();
 			var totalEquipment = new Dictionary<EquipmentType, int>();
@@ -973,8 +970,8 @@ namespace DiceTowerNew
 			for (int i = 0; i < allPlayerEquipment.Length; i++)
 			{
 				var equipment = equipmentsDB[allPlayerEquipment[i].Key][allPlayerEquipment[i].Value];
-				
-				if(equipment != currentEquipment)
+
+				if (equipment != currentEquipment)
 				{
 					orderedPlayerEquipments.Add(equipmentsDB[allPlayerEquipment[i].Key][allPlayerEquipment[i].Value]);
 				}
@@ -982,7 +979,7 @@ namespace DiceTowerNew
 
 			//EquipmentDBRoulette
 			//var equipmentDBRoulette = _db.GetRouletteData();
-			var equipmentReward =  equipmentsDB[msg.Type][msg.EquipValue];//equipmentDBRoulette[msg.EquipValue];
+			var equipmentReward = equipmentsDB[msg.Type][msg.EquipValue];//equipmentDBRoulette[msg.EquipValue];
 
 			var response = new S2C_ReqEquipment()
 			{
@@ -1004,7 +1001,7 @@ namespace DiceTowerNew
 		}
 
 
-		public S2C_ResponseBase SendPVPPlayerDecision(C2S_ReqPVPPlayerDecision msg) 
+		public S2C_ResponseBase SendPVPPlayerDecision(C2S_ReqPVPPlayerDecision msg)
 		{
 			var pvpRoomData = _db.GetCurrentRoomData() as PVPRoomData;
 			pvpRoomData.PlayerDecision = msg.Decision;
@@ -1032,7 +1029,7 @@ namespace DiceTowerNew
 
 			// Check if tha player already rolled the die and return the result stored in the room data
 			if (pvpRoomData is not null and { PlayerDecision: not null } and { StealResultType: not null })
-			{ 
+			{
 				return new S2C_ReqPVPStealRollDie()
 				{
 					Success = ErrorCode.Success,
@@ -1065,11 +1062,11 @@ namespace DiceTowerNew
 
 			// Only if the player fail to steal, modifiy the initial bet and register it
 			if (response.StealResultType is PVPStealResultType.FailAndFight)
-			{ 
+			{
 				// Steal Three coins to the nemesis
 				response.RunData = _db.GetPlayerRunData();
-				response.RunData.Bet = new Bet() 
-				{ 
+				response.RunData.Bet = new Bet()
+				{
 					InitialBet = 5
 				};
 				_db.WriteCurrency(CurrencyType.CO, goldCurrency - response.RunData.Bet.InitialBet);
@@ -1109,17 +1106,17 @@ namespace DiceTowerNew
 				{
 					PlayerActivityResult =
 						// If the player selected steal to nemesis and the nemesis was stolen (or the player excape), the player won
-						(pvpRoomData.StealResultType is PVPStealResultType.NemesisStolen or PVPStealResultType.FailAndScape) || 
-						
+						(pvpRoomData.StealResultType is PVPStealResultType.NemesisStolen or PVPStealResultType.FailAndScape) ||
+
 						// If the player selected fight and the nemesis was defeated, the player won
 						(pvpRoomData.StealResultType is PVPStealResultType.FailAndFight && !pvpRoomData.NemesisData.IsAlive)
-							? ActivityResultType.PlayerVictory 
+							? ActivityResultType.PlayerVictory
 							: ActivityResultType.InProccess;
 				}
 
 				// Or if the player decided to fight and there aren't any enemy alive and the player still alive, the player won
 				else if (pvpRoomData.PlayerDecision is PVPPlayerDecision.Fight)
-				{ 
+				{
 					PlayerActivityResult = pvpRoomData.NemesisData.IsAlive ? ActivityResultType.InProccess : ActivityResultType.PlayerVictory;
 				}
 			}
@@ -1216,6 +1213,6 @@ namespace DiceTowerNew
 				return response;
 			}
 		}
-	}
+    }
 
 }

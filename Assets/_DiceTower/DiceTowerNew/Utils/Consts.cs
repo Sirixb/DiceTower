@@ -13,6 +13,8 @@ namespace DiceTowerNew
         public const float WaitToShowStealDie = 1f;
         public const float WaitToShowStealFailButEscape = 2f;
         public const float WaitToShowStealcaught = 2f;
+        public const float WaitToShowNPCDialogue = 2f;
+        public const float WaitToShowRPSHand = 3f;
 
         public static class IDs
         {
@@ -62,6 +64,10 @@ namespace DiceTowerNew
             // Non-Human Enemies
             public const string
                GoblinEnemy2DAssetBundleID = "Goblin_2D";
+            
+            // NPCs
+            public const string
+               MonkUIAssetBundleID = "TheLostMonk_UI";
 
             public const string WarlockBossEnemy2DAssetBundleID = "WarlockBoss_2D";
 
@@ -88,6 +94,10 @@ namespace DiceTowerNew
                 else if (typeof(T) == typeof(BossRoomUI))
                 {
                     return "BossRoomUIPrefab";
+                }
+                else if (typeof(T) == typeof(NPCRoomUI))
+                {
+                    return "NPCRoomUIPrefab";
                 }
 
                 Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
@@ -143,6 +153,17 @@ namespace DiceTowerNew
                         return WarlockBossEnemy2DAssetBundleID;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(enemyRaceType), enemyRaceType, null);
+                }
+            }
+            
+            public static string GetNPCAssetBundleID(NPCType npcType)
+            {
+                switch (npcType)
+                {
+                    case NPCType.Monk:
+                        return MonkUIAssetBundleID;
+                    case NPCType.None or _:
+                        throw new ArgumentOutOfRangeException(nameof(npcType), npcType, null);
                 }
             }
         }
