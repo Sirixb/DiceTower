@@ -66,6 +66,8 @@ public class Rotation : MonoBehaviour
 
 	void Update()
 	{
+		Debug.Log("<color=red>Delete</color> this section only test::::::::::");
+		
 		var dicePosition = faceDetector[desiredNumber].transform.position;
 		var dicelocalPosition = faceDetector[desiredNumber].transform.localPosition;
 		direccion = faceDetector[desiredNumber].transform.localPosition - childTransform.position/* Vector3.zero */;
