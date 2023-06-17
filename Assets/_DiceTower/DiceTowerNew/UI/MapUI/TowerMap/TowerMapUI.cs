@@ -49,22 +49,17 @@ namespace DiceTowerNew
 
             gameObject.SetActive(true);
 
-            var floorSeparatorIndex = 0;
-
             var floorsLength = floorsData.Length;
+
+            var nodeDecoratorIndex = 0;
 
             for (int i = 0; i < floorsLength; i++)
             {
                 var separator = Instantiate(_floorSeparatorPrefab, _rowsParent);
 
-                if(floorSeparatorIndex == _T1FloorSeparatorSprites.Length)
-                {
-                    floorSeparatorIndex = 0;
-                }
+                var floorSeparatorIndex = UnityEngine.Random.Range(0, _T1FloorSeparatorSprites.Length);
 
                 separator.SetSprite(i == 0 ? _mainFloorSeparator : _T1FloorSeparatorSprites[floorSeparatorIndex]);
-
-                floorSeparatorIndex++;
 
                 _decorations.Add(separator.gameObject);
 
@@ -76,8 +71,11 @@ namespace DiceTowerNew
 
                 var roomCount = floorsData[i].RoomTypes.Length;
 
-                var nodeDecoratorIndex = UnityEngine.Random.Range(0, _T1NodePlaceHolderSprite.Length);
-
+                if(nodeDecoratorIndex == _T1NodePlaceHolderSprite.Length)
+                {
+                    nodeDecoratorIndex = 0;
+                }
+                
                 for (int j = 0; j < roomCount; j++)
                 {
                     if (roomCount <= 2 && j == 0 && i + 1 < floorsLength)
@@ -134,6 +132,8 @@ namespace DiceTowerNew
                         _decorations.Add(nodePlaceholder.gameObject);
                     }
                 }
+
+                nodeDecoratorIndex++;
             }
 
             _contentSizeFitter.gameObject.SetActive(false);
@@ -170,7 +170,8 @@ namespace DiceTowerNew
             }
         }
 
-        private void DestroyAllObjects()
+        // TODO: call this when the run ends, to destroy all objects.
+        public void DestroyAllObjects()
         {
             for (int i = 0; i < _floors.Count; i++)
             {
