@@ -12,6 +12,7 @@ GameObject:
   - component: {fileID: 6500000}
   - component: {fileID: 5400000}
   - component: {fileID: 780483092925677224}
+  - component: {fileID: -368484744528135136}
   m_Layer: 6
   m_Name: d6
   m_TagString: Untagged
@@ -84,6 +85,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidBody: {fileID: 5400000}
   colliderDice: {fileID: 6500000}
+  animator: {fileID: 0}
   faceDetector:
   - {fileID: 6358378781497764807}
   - {fileID: 7360221780009400889}
@@ -103,6 +105,26 @@ MonoBehaviour:
   distanceThreshod: 0.2
   rotationThreshod: 0
   maxTurnSpeed: 10
+--- !u!95 &-368484744528135136
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 100000}
+  m_Enabled: 0
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: d335eba57d8159545b15da56cdbffdfc, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
 --- !u!1 &1926794301702024157
 GameObject:
   m_ObjectHideFlags: 0

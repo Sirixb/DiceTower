@@ -1120,7 +1120,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1499259254}
   - component: {fileID: 1499259256}
-  - component: {fileID: 1499259255}
+  - component: {fileID: 1499259257}
   m_Layer: 0
   m_Name: GameplayCamera
   m_TagString: Untagged
@@ -1143,14 +1143,6 @@ Transform:
   m_Father: {fileID: 299313491}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!81 &1499259255
-AudioListener:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1499259253}
-  m_Enabled: 1
 --- !u!20 &1499259256
 Camera:
   m_ObjectHideFlags: 0
@@ -1194,6 +1186,14 @@ Camera:
   m_OcclusionCulling: 1
   m_StereoConvergence: 10
   m_StereoSeparation: 0.022
+--- !u!81 &1499259257
+AudioListener:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1499259253}
+  m_Enabled: 1
 --- !u!1 &1745642789
 GameObject:
   m_ObjectHideFlags: 0
@@ -1405,7 +1405,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1143700638, guid: 8bddaa50506a2b54b8274cb6ab1193eb, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -56.680088
+      value: -56.68014
       objectReference: {fileID: 0}
     - target: {fileID: 1241378623, guid: 8bddaa50506a2b54b8274cb6ab1193eb, type: 3}
       propertyPath: m_SizeDelta.x
