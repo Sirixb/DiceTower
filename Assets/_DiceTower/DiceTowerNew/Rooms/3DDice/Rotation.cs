@@ -65,7 +65,7 @@ namespace DiceTowerNew
 			startFrame = Time.frameCount;
 			// childTransform.localRotation = Quaternion.FromToRotation(Vector3.up, transform.forward);
 			Debug.LogWarning("Eliminar esto");
-			SetInitialState();
+			// SetInitialState();
 		}
 
 		void Update()
@@ -75,7 +75,7 @@ namespace DiceTowerNew
 			
 			if(Input.GetKeyDown(KeyCode.A))
 			{
-				AnimationSize();
+				// AnimationSizeOn();
 			}
 			
 			if (CheckObjectHasStopped() == true)
@@ -281,11 +281,12 @@ namespace DiceTowerNew
 			}
 			transform.rotation = targetRotation;
 			
-			AnimationSize();
+			AnimationSizeOn();
 			
 		}
-		public void /* IEnumerator */ AnimationSize()
+		public void /* IEnumerator */ AnimationSizeOn()
 		{
+			animator.enabled= true;
 			// animator.SetTrigger("sizeAnimation");
 			// yield return null;
 		}

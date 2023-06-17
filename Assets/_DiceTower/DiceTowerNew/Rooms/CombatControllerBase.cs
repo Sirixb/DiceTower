@@ -146,11 +146,11 @@ namespace DiceTowerNew
 			}
 		}
 
-		protected virtual void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
+		protected virtual async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
 		{
 			if (msg.Success == ErrorCode.Success)
 			{
-				RoomUI.DiceUI.ShowDice(msg.Dice);
+				await RoomUI.DiceUI.ShowDice(msg.Dice);
 
 				// Enable enemies interaction, so the dices can be paired.
 				SetEnemiesInteraction(true);

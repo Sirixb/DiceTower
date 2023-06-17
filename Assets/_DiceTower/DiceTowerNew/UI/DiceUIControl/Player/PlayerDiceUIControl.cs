@@ -31,8 +31,6 @@ namespace DiceTowerNew
 		private void Start()
 		{
 			_rollDiceButton.onClickEvent.AddListener(_OnRollDice);
-			_diceController3D = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
-			_3dDiceScene= _diceController3D.transform.parent.gameObject;
 		}
 
 		public void Init(int maxDices, PoolManager pool, Canvas canvas, Action<PlayerDieUI, DiePairInfo> onDieClicked)
@@ -43,6 +41,8 @@ namespace DiceTowerNew
 
 			_onDieClicked = onDieClicked;
 
+			_diceController3D = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
+			_3dDiceScene= _diceController3D.transform.parent.gameObject;
 			SpawnDices(maxDices);
 		}
 
@@ -72,19 +72,14 @@ namespace DiceTowerNew
 			_rollDiceButton.gameObject.SetActive(false);
 			_rollDiceButton.interactable = false;
 			LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
-			
-			 _diceController3D.StartCoroutine(RollDiceCoroutine());
+			OnRollDice?.Invoke();
+			//  _diceController3D.StartCoroutine(RollDiceCoroutine());
 		}
 		private IEnumerator RollDiceCoroutine()
 		{
-			// _diceController3D.transform.parent.gameObject.SetActive(true);
 			_diceController3D.RollDice(_dices.Count);
-			
 			yield return new WaitUntil(() => _diceController3D.IsDiceRolling == false);
-			
-			// _diceController3D.transform.parent.gameObject.SetActive(false);
-
-			OnRollDice?.Invoke();
+			// OnRollDice?.Invoke();
 		}
 		
 		public void SetActiveRollDiceButton(bool active) 
@@ -109,8 +104,14 @@ namespace DiceTowerNew
 			}
 		}
 
-		public async void ShowDice((Die, Effect)[] dice, bool interactable = true)
+		public async Task ShowDice((Die, Effect)[] dice, bool interactable = true)
 		{
+			_diceController3D.RollDice(dice.Length);
+			while (_diceController3D.IsDiceRolling)
+			{ 
+				await Task.Yield();
+			}
+			
 			for (int i = 0; i < _dices.Count; i++)
 			{
 				// copying the values to use it with the delegate object

@@ -16,7 +16,12 @@ namespace DiceTowerNew
 		public Transform[] spawn;
 
 		[Header("Grid Positions")]
-		[SerializeField] private Transform[] grid;
+		[SerializeField] private Transform[] grid1;
+		[SerializeField] private Transform[] grid2;
+		[SerializeField] private Transform[] grid3;
+		[SerializeField] private Transform[] grid4;
+		[SerializeField] private Transform[] grid5;
+		[SerializeField] private Transform[] grid6;
 
 		public Vector3[] angles = new Vector3[6];
 
@@ -29,19 +34,24 @@ namespace DiceTowerNew
 			Debug.Log(":::::::::<color=red>Delete</color> this section only test::::::::::");
 			if (Input.GetKeyDown(KeyCode.Space))
 			{
-				RollDice(requiredDice);
+				// RollDice(requiredDice);
 			}
 
 			if (Input.GetKeyDown(KeyCode.R))
 			{
 				// SceneManager.LoadScene("3DDice");
 
-				foreach (var dice in dices)
-				{
-					Destroy(dice.gameObject);
-				}
-				dices.Clear();
+				// ClearDices();
 			}
+		}
+
+		private void ClearDices()
+		{
+			foreach (var dice in dices)
+			{
+				Destroy(dice.gameObject);
+			}
+			dices.Clear();
 		}
 
 		public void RollDice(int dices)
@@ -112,18 +122,40 @@ namespace DiceTowerNew
 
 		private IEnumerator SetToGrid()
 		{
+				
 			yield return new WaitForSeconds(.2f);
 
 			List<Coroutine> moveCoroutines = new List<Coroutine>();
 
+			Transform[] gridSelected = new Transform[0];
+				switch (dices.Count)
+				{
+					case 1:
+						gridSelected = grid1;
+						break;
+					case 2:
+						gridSelected = grid2;
+						break;
+					case 3:
+						gridSelected = grid3;
+						break;
+					case 4:
+						gridSelected = grid4;
+						break;
+					case 5:
+						gridSelected = grid5;
+						break;
+					case 6:
+						gridSelected = grid6;
+						break;
+					default:
+						break;
+				}
+
 			for (int i = 0; i < dices.Count; i++)
 			{
 				Rotation dice = dices[i];
-				// while (dice.MoveDiceToGrid(grid[i].position))
-				// {
-				// 	yield return null;
-				// };
-				Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(grid[i].position, angles));
+				Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position, angles));
 				moveCoroutines.Add(moveCoroutine);
 			}
 
@@ -134,10 +166,11 @@ namespace DiceTowerNew
 
 			yield return new WaitForSeconds(1f);
 			Debug.Log("Show dices");
-			
+
 			// StartCoroutine(SetSizeToGrid());
 			yield return new WaitForSeconds(.5f);
 			IsDiceRolling = false;
-		}		
+			ClearDices();
+		}
 	}
 }
