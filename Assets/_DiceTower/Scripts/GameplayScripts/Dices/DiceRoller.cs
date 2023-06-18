@@ -1,6 +1,6 @@
 using System.Collections.Generic;
 using DiceTower;
-using DiceTower;
+// using Timba.Patterns;
 using UnityEngine;
 
 namespace DiceTower.Dices
@@ -14,14 +14,8 @@ namespace DiceTower.Dices
         /// </summary>
         void Awake()
         {
-            //_poolManager = ServiceLocator.Instance.GetService<PoolManager>();
+            // _poolManager = ServiceLocator.Instance.GetService<PoolManager>();
         }
-
-        public void InitDependencies(PoolManager poolManager)
-        {
-            _poolManager = poolManager;
-        }
-
         /// <summary>
         /// Initialize the dices.
         /// </summary>

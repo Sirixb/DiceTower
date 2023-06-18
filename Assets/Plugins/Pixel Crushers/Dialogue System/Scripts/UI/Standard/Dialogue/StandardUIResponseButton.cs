@@ -13,9 +13,11 @@ namespace PixelCrushers.DialogueSystem
     [AddComponentMenu("")] // Use wrapper.
     public class StandardUIResponseButton : MonoBehaviour, ISelectHandler
     {
-
+        #region Timba Change
         [HelpBox("If Button's OnClick() event is empty, this Standard UI Response Button component will automatically assign its OnClick method at runtime. If Button's OnClick() event has other elements, you *must* manually assign the StandardUIResponseButton.OnClick method to it.", HelpBoxMessageType.Info)]
-        public UnityEngine.UI.Button button;
+        //public UnityEngine.UI.Button button;
+        public Doozy.Runtime.UIManager.Components.UIButton button;
+        #endregion Timba Change
 
         [Tooltip("Text element to display response text.")]
         public UITextField label;
@@ -85,15 +87,22 @@ namespace PixelCrushers.DialogueSystem
 
         public virtual void Awake()
         {
-            if (button == null) button = GetComponent<UnityEngine.UI.Button>();
+            #region Timba Change
+            //if (button == null) button = GetComponent<UnityEngine.UI.Button>();
+            if (button == null) button = GetComponent<Doozy.Runtime.UIManager.Components.UIButton>();
+            #endregion Timba Change
             if (button == null) Debug.LogWarning("Dialogue System: Response button '" + name + "' is missing a Unity UI Button component!", this);
         }
 
         public virtual void Start()
         {
-            if (button != null && button.onClick.GetPersistentEventCount() == 0)
+            #region Timba Change
+            //if (button != null && button.onClick.GetPersistentEventCount() == 0)
+            if (button != null && button.onClickEvent.GetPersistentEventCount() == 0)
+            #endregion Timba Change
             {
-                button.onClick.AddListener(OnClick);
+                //button.onClick.AddListener(OnClick);
+                button.onClickEvent.AddListener(OnClick);
             }
         }
 

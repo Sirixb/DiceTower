@@ -116,7 +116,11 @@ namespace PixelCrushers.DialogueSystem
 
         protected List<GameObject> instantiatedButtonPool { get { return m_instantiatedButtonPool; } }
         private List<GameObject> m_instantiatedButtonPool = new List<GameObject>();
-        private string m_processedAutonumberFormat = string.Empty;
+
+        #region Timba Change
+        //private string m_processedAutonumberFormat = string.Empty;
+        protected string m_processedAutonumberFormat = string.Empty;
+        #endregion Timba Change
         protected const float WaitForCloseTimeoutDuration = 8f;
 
         protected StandardUITimer m_timer = null;
@@ -565,7 +569,8 @@ namespace PixelCrushers.DialogueSystem
             }
         }
 
-        public void DestroyInstantiatedButtons()
+        //public void DestroyInstantiatedButtons()
+        public virtual void DestroyInstantiatedButtons()
         {
             // Return buttons to pool:
             for (int i = 0; i < instantiatedButtons.Count; i++)

@@ -11,8 +11,10 @@ namespace DiceTowerNew
         PlayerDicePool,
         EnemyDicePool,
         RoomUIPool,
-        HeroPool,
-
+        HeroFrontPool,
+        HeroBackPool,
+        NPCPool,
+        MinigamePool,
     }
 
     /// <summary>
@@ -74,7 +76,7 @@ namespace DiceTowerNew
         /// <param name="parent">The Transform of the parent of the spawned object</param>
         /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
         /// <returns>A MonoBehaviour object</returns>
-        public T Spawn<T>(PoolType id, string objectID, Vector3 position, Transform parent) where T : MonoBehaviour
+        public T Spawn<T>(PoolType id, string objectID, Vector3? position = null, Transform parent = null) where T : MonoBehaviour
         {
             // Check if the pool exists
             if (!_poolDictionary.ContainsKey(id) || !_poolDictionary[id].ContainsKey(typeof(T)))
@@ -85,9 +87,8 @@ namespace DiceTowerNew
             var spawnedObject = GetPooledPobject<T>(id).Get();
             if (spawnedObject is not null)
             {
-                // Register the start scale to be able to reset it when the object is released
                 var localScale = spawnedObject.transform.localScale;
-                spawnedObject.transform.position = position;
+                spawnedObject.transform.position = position ?? spawnedObject.transform.position;
                 spawnedObject.transform.SetParent(parent);
                 spawnedObject.transform.localScale = localScale;
             }

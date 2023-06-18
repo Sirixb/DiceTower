@@ -23,13 +23,13 @@ namespace DiceTowerNew {
                 }
 
                 else
-                    (this as IPopUp)?.Hide();
+                    (this as IPopUp)?.Hide(isTurningOnUIContainer: false);
 
                 IEnumerator HIdeIncreasedView() 
                 {
                     yield return new WaitForSecondsRealtime(Consts.WaitToHideIncreaseBetScreen);
                     _increasedBetUIContainer.Hide();
-                    (this as IPopUp)?.Hide();
+                    (this as IPopUp)?.Hide(isTurningOnUIContainer: false);
                 }
             });
         }

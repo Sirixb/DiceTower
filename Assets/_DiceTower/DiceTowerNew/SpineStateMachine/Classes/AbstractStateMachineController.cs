@@ -25,14 +25,21 @@ namespace DiceTowerNew
             set 
             { 
                 skeletonAnimation = value;
-                m_currentState = skeletonAnimation?.AnimationState;
+                skeletonAnimation.OnAnimationRebuild += skeletonAnimation => m_currentState = SkeletonAnimation?.AnimationState;
             }
         }
 
-        protected virtual void Start() 
+        public AnimationState CurrentState
         {
-            m_currentState = SkeletonAnimation?.AnimationState;
-            skeletonAnimation.OnAnimationRebuild += skeletonAnimation => m_currentState = SkeletonAnimation?.AnimationState;
+            get 
+            {
+                if (m_currentState is null)
+                { 
+                    m_currentState = SkeletonAnimation?.AnimationState;
+
+                }
+                return m_currentState;  
+            }
         }
 
         /// <summary>
@@ -52,17 +59,19 @@ namespace DiceTowerNew
             { 
                 var stateAnimationModel = m_stateMachineDatabase?.GetStateAnimationModel(SkeletonAnimation.SkeletonDataAsset, stateMachineAnimationType);
                 if (stateAnimationModel is not null) 
-                    entryState = m_currentState?.SetAnimation(
+                    entryState = CurrentState?.SetAnimation(
                         stateAnimationModel.StateTrack,
                         stateAnimationModel.GetRandom(),
                         stateAnimationModel.IsLoop);
+
+                // Subscribe an event tha is invoked when the first loop is finished
+                entryState.Complete += OnCompleteFirstLoop;
             }
 
             // If not, stop every track and set to default one
-             else m_currentState.SetEmptyAnimations(0);
+             else CurrentState.SetEmptyAnimations(0);
 
-            // Subscribe an event tha is invoked when the first loop is finished
-            entryState.Complete += OnCompleteFirstLoop;
+            
 
             // Nested function that invoke Add function and unsubscribe this reference to Complete event to avoid call this more than once
             void OnCompleteFirstLoop(TrackEntry trackEntry) 
@@ -102,7 +111,7 @@ namespace DiceTowerNew
             {
                 var stateAnimationModel = m_stateMachineDatabase.GetStateAnimationModel(SkeletonAnimation.SkeletonDataAsset, spineStateMachineAnimationType);
                 if (stateAnimationModel is not null) 
-                    entryState = m_currentState?.AddAnimation(
+                    entryState = CurrentState?.AddAnimation(
                         stateAnimationModel.StateTrack,
                         stateAnimationModel.GetRandom(),
                         stateAnimationModel.IsLoop,
@@ -116,12 +125,5 @@ namespace DiceTowerNew
                 entryState.Complete -= OnCompleteFirstLoop;
             }
         }
-
-        #region Testing
-        public StateMachineAnimationType stateMachineAnimationType;
-        public StateMachineAnimationType[] sequence;
-        public void SetAnimation() => SetAndPlayAnimation(stateMachineAnimationType, sequence);
-        public void AddAnimation() => AddAndPlayAnimation(stateMachineAnimationType, sequence);
-        #endregion Testing
     }
 }
