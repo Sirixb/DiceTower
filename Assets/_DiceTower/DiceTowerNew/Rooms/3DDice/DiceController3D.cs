@@ -31,18 +31,18 @@ namespace DiceTowerNew
 
 		void Update()
 		{
-			Debug.Log(":::::::::<color=red>Delete</color> this section only test::::::::::");
-			if (Input.GetKeyDown(KeyCode.Space))
-			{
-				// RollDice(requiredDice);
-			}
+			//Debug.Log(":::::::::<color=red>Delete</color> this section only test::::::::::");
+			//if (Input.GetKeyDown(KeyCode.Space))
+			//{
+			//	// RollDice(requiredDice);
+			//}
 
-			if (Input.GetKeyDown(KeyCode.R))
-			{
-				// SceneManager.LoadScene("3DDice");
+			//if (Input.GetKeyDown(KeyCode.R))
+			//{
+			//	// SceneManager.LoadScene("3DDice");
 
-				// ClearDices();
-			}
+			//	// ClearDices();
+			//}
 		}
 
 		private void ClearDices()
