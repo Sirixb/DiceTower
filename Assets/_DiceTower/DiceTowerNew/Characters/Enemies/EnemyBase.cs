@@ -30,11 +30,16 @@ namespace DiceTowerNew
             Init(EnemyData);
         }
         protected abstract void Init(EnemyBaseData data);
+        public virtual void OnPairingFinish()
+        {
+
+        }
 
         public void UpdateData(EnemyBaseData data)
         {
             EnemyData = (Data)data;
         }
+
 
         public virtual void OnGameStarted() { }
 

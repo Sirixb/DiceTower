@@ -13,24 +13,59 @@ namespace DiceTowerNew
         [SerializeField] protected TMPro.TMP_Text _enemyName;
         [SerializeField] protected Transform _enemyParent;
 
+        [SerializeField] private Transform[] _companionsParent;
 
         //[SerializeField] protected NemesisPopUp _nemesisPopUp;
         [SerializeField] protected LifeStatUI _bossHealthBar;
 
         private void Start()
         {
-            _bossHealthBar.gameObject.SetActive(false);
+            //_bossHealthBar.gameObject.SetActive(false);
         }
 
         public NonHumanEnemy InstantiateEnemy(BossRoomBaseData roomData)
         {
             _enemyParent.DestroyChildrenImmediate();
-            _enemyName.text = "Warlock Boss";
+            _enemyName.text = "Orcs Boss";
 
             return PoolManager.Spawn<WarlockBossEnemy>(PoolType.EnemyPool,
                 Consts.IDs.GetNonHumanEnemy2DAssetBundleID(roomData.BossRace),
                 _enemyParent.transform.position,
                 _enemyParent);
+        }
+
+        public NonHumanEnemy[] InstantiateCompanions(BossRoomBaseData roomData)
+        {
+            var boss = roomData.Boss;
+
+            if (boss.EnemyCompanions != null && boss.EnemyCompanions.Length > 0)
+            {
+                var length = boss.EnemyCompanions.Length;
+
+                var companions = new NonHumanEnemy[length];
+
+                for (int i = 0; i < length; i++)
+                {
+                    var enemyRace = boss.EnemyCompanions[i];
+
+                    var parent = _companionsParent[i];
+
+                    if (enemyRace == EnemyRaceType.Goblin)
+                    {
+                        companions[i] = PoolManager.Spawn<GoblinEnemy>(PoolType.EnemyPool, Consts.IDs.GetNonHumanEnemy2DAssetBundleID(enemyRace),
+                                                       parent.transform.position,
+                                                       parent);
+                    }
+                    else
+                    {
+                        Debug.LogError($"Enemy companion race '{enemyRace}' is not implemented!");
+                    }
+                }
+
+                return companions;
+            }
+
+            return null;
         }
 
         public override void RevealEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas)
@@ -67,7 +102,7 @@ namespace DiceTowerNew
         //        onDeterminePlayerDecision);
         //}
 
-        public void SetNemesisLifeValue(int value, int? initialLife = null)
+        public void SetBossLifeValue(int value, int? initialLife = null)
         {
             // If is the first time that the life is set, show the life bar
             if (initialLife.HasValue)
@@ -83,7 +118,11 @@ namespace DiceTowerNew
         public void SetEnemyDamageFeedback(IEnemyBase enemyBase, int life, string damageFeedback)
         {
             enemyBase.ShowDamageFeedback(damageFeedback);
-            SetNemesisLifeValue(life);
+
+            if(enemyBase is WarlockBossEnemy)
+            {
+                SetBossLifeValue(life);
+            }
         }
     }
 }

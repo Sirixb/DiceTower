@@ -50,7 +50,7 @@ namespace DiceTowerNew
 				NetSender.ReqPlayerRunData(msg =>
 				{
 					_towerMapController.HideMap();
-					if (_currentRoom is CombatRoomController or PVPRoomController)
+					if (_currentRoom is CombatRoomController or PVPRoomController or BossRoomController)
 					{ 
 						_topUIManager.Hide();
 					}

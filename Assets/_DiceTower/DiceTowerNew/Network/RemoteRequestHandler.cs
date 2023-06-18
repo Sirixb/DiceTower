@@ -107,10 +107,20 @@ namespace DiceTowerNew
 
         public void ReqNPCPlayerDecision(C2S_ReqNPCPlayerDecision msg, Action<S2C_ResponseBase> onResult)
         {
+
+        }
+        public void ReqBossRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
             throw new NotImplementedException();
         }
 
+
         public void ReqNPCPlayerDecision(C2S_ReqNPCPlayerDecision msg, Action<S2C_ReqNPCMinigame> onResult)
+        {
+
+        }
+
+        public void ReqBossDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult)
         {
             throw new NotImplementedException();
         }
@@ -119,8 +129,13 @@ namespace DiceTowerNew
         {
             throw new NotImplementedException();
         }
-
+        
         public void ReqNPCRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+
+        }
+
+        public void ReqOrcCompTypeChange(C2S_ReqOrcBossCompTypeChange msg, Action<S2C_ResponseBase> onResult)
         {
             throw new NotImplementedException();
         }

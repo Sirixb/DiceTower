@@ -39,7 +39,6 @@ namespace DiceTowerNew {
 	[Serializable]
 	public class S2C_ReqPairsComparison : S2C_ResponseBase
 	{
-		// TODO: make this an array.
 		public PairCompareResultBase[] Results { get; protected set; }
         public int PlayerLife { get; set; }
         public IDiceAndThresholdBaseEnemyData[] EnemiesDiceAntThreshold { get; set; }
@@ -151,9 +150,7 @@ namespace DiceTowerNew {
 		{
 			CurrentPlayerEquipment = new List<Equipment>();
 		}
-		
 	}
-	
 	
 	[Serializable]
 	public class S2C_ReqPVPStealRollDie : S2C_ResponseBase

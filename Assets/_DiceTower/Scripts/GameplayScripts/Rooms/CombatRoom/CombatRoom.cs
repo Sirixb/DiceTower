@@ -43,7 +43,7 @@ namespace DiceTower
         {
             base.InitDependencies(poolManager, uiHandler, betController, requestHandler, assetManager, databaseManager);
 
-            diceRoller.InitDependencies(poolManager);
+            // diceRoller.InitDependencies(poolManager);
         }
         public override void SetRoom(RoomData roomData, PlayerData playerData, int floor, int roomIndex)
         {

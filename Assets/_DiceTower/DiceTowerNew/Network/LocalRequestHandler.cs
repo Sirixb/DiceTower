@@ -137,6 +137,23 @@ namespace DiceTowerNew
             SafeInvoke(ServerFunctions.SendMinigameRPSRequest, onResult, msg);
         }
 
+        public void ReqBossRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendBossRoomResult, onResult);
+        }
+
+        public void ReqBossDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendBossDoubleBetEquipment, onResult, msg);
+
+        }
+
+        public void ReqOrcCompTypeChange(C2S_ReqOrcBossCompTypeChange msg, Action<S2C_ResponseBase> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendOrcBossRoomCompType, onResult, msg);
+
+        }
+
         private void SafeInvoke<T1, T2>(Func<T1, T2> serverFunc, Action<T2> onResult, T1 msg) where T1 : C2S_MessageBase where T2 : S2C_ResponseBase
         {
             Invoke(serverFunc(msg), onResult);

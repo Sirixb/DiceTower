@@ -113,7 +113,7 @@ namespace DiceTowerNew
                 RoomUI.DiceUI.SetActiveRollDiceButton(false);
                 await Task.Yield();
 
-                RoomUI.DiceUI.ShowDice(
+                await RoomUI.DiceUI.ShowDice(
                     new (Die, Effect)[] 
                     { 
                         (new Die() { DieValue = msg.DieValue, IsCritic = false },

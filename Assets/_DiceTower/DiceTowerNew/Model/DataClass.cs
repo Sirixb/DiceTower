@@ -19,10 +19,8 @@ namespace DiceTowerNew
     public class BossRoomBaseData : CombatBaseData
     {
         public virtual EnemyRaceType BossRace { get; set; }
-        public NonHumanEnemyData Boss { get; set; }
-        public override int CurrentDiceCount => -1;
-
-        public override int StartingDiceCount => 2;
+        public BossEnemyBaseData Boss { get; set; }
+        public NonHumanEnemyData[] CompanionsData { get; set; }
     }
 
 
@@ -30,9 +28,8 @@ namespace DiceTowerNew
     public class WarlockBossRoomData : BossRoomBaseData
     {
         public override EnemyRaceType BossRace => EnemyRaceType.WarlockBoss;
-        public override int CurrentDiceCount => -1;
-
-        public override int StartingDiceCount => 2;
+        public override int CurrentDiceCount => 3 + Boss.CompanionsInvoked - CompanionsData.Count(x => !x.IsAlive);
+        public override int StartingDiceCount => 3;
     }
 
     [Serializable]
@@ -83,7 +80,7 @@ namespace DiceTowerNew
         public override int CurrentDiceCount => NemesisData.GetDiceAndThresholdBaseCount();
     }
 
-    public enum PVPPlayerDecision 
+    public enum PVPPlayerDecision
     {
         None = 0,
         Steal = 1,
@@ -208,7 +205,9 @@ namespace DiceTowerNew
     public enum ComparisonType
     {
         Threshold,
-        Evenness,
+        DieNoWeakness,
+        Even,
+        Odd
     }
 
     [Serializable]
@@ -246,8 +245,9 @@ namespace DiceTowerNew
         /// <summary>The player got the same value as the enemy</summary>
         Equal = 0,
         /// <summary>The player got a smaller value than enemy</summary>
-        Less = 1,
+        Less = 1
         /// <summary>The player got a higher value than enemy</summary>
+
     }
 
     [Serializable]
@@ -260,19 +260,20 @@ namespace DiceTowerNew
         public LifePairing PlayerLifePairing { get; set; }
         public LifePairing EnemyLifePairing { get; set; }
 
+        public int EnemyDamageIncreaseAmount { get; set; }
         public int WeaknessAdvantage { get; set; }
 
         // Commented because Human enemies don't have weakness
         //public int WeaknessAdvantage { get; set; }
         [JsonIgnore] public abstract bool IsWin { get; }
 
-
+        public bool CanEnemyReceiveDamage { get; set; } = true;
         // TODO: check with Reynardo why it's not here before
         public PairCompareResultType Result { get; set; }
     }
 
     [Serializable]
-    public class LifePairing 
+    public class LifePairing
     {
         public int StartingLife { get; set; }
         public int EndLife { get; set; }
@@ -285,9 +286,9 @@ namespace DiceTowerNew
         //public PairCompareResultType Result { get; set; }
         [JsonIgnore] public override bool IsWin => ((int)Result) <= 0;
 
-        
+
     }
-    
+
     [Serializable]
     public class PairCompareDice : PairCompareResultBase
     {
@@ -303,7 +304,7 @@ namespace DiceTowerNew
         /// <summary>Get dice or threshold registered values </summary>
         /// <param name="diceAndThresholdIndex">The index of the dice or threshold to get the value</param>
         /// <returns></returns>
-        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex = 0);
+        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex);
     }
 
     /// <summary>Interface used for enemies that have thresholds. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
@@ -421,7 +422,7 @@ namespace DiceTowerNew
         {
             CurrentDiceValueToAddOnDoubleBet = OnDoubleBetDiceValueToAdd;
         }
-        
+
         /// <summary> Get the base value registered for the number of dice available for the enemy</summary>
         public virtual int GetDiceAndThresholdBaseCount()
         {
@@ -456,7 +457,7 @@ namespace DiceTowerNew
         /// <summary>Contructor that set the enemy equipments and define the <see cref="EquipmentsToUseQuantity"/> based on the number of equipments to use"/></summary>
         /// <param name="equipmentToUseQuantity"></param>
         /// <param name="baseEquipments"></param>
-        public HumanEnemyData(int equipmentToUseQuantity, EnemyEquipment[] baseEquipments) 
+        public HumanEnemyData(int equipmentToUseQuantity, EnemyEquipment[] baseEquipments)
         {
             EquipmentsToUseQuantity = equipmentToUseQuantity;
             BaseEquipments = baseEquipments;
@@ -483,7 +484,7 @@ namespace DiceTowerNew
         public void OnRevealDice()
         {
             // Add another die to the enemy
-            if (BaseEquipments is not null and { Length: > 0})
+            if (BaseEquipments is not null and { Length: > 0 })
             {
                 // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
                 EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
@@ -537,7 +538,6 @@ namespace DiceTowerNew
     {
         public override int ConcealmentLevel { get; set; } = 4;
         public override EnemyRaceType Race => EnemyRaceType.Goblin;
-
         public EnemyThreshold[] Thresholds { get; }
 
         public override bool AreDiceAbleToBeDestroy => true;
@@ -552,7 +552,7 @@ namespace DiceTowerNew
             DiceAndThresholdAvailableCount = GetDiceAndThresholdBaseCount();
         }
 
-        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex)
+        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
         {
             return (this as IThresholdEnemyData).TryGetValue(diceAndThresholdIndex);
         }
@@ -701,7 +701,7 @@ namespace DiceTowerNew
         Default,
 
     }
-    
+
     public enum ActivityResultType
     {
         None = 0,
@@ -834,15 +834,15 @@ namespace DiceTowerNew
             }
         }
 
-        public int GetEquipment(EquipmentType type)
-        {
-            return _bodyEquipment[type];
-        }
+        //public int GetEquipment(EquipmentType type)
+        //{
+        //    return _bodyEquipment[type];
+        //}
 
-        public int GetEquipment(int index)
-        {
-            return _bodyEquipment.Values.ElementAt(index);
-        }
+        //public int GetEquipment(int index)
+        //{
+        //    return _bodyEquipment.Values.ElementAt(index);
+        //}
 
         public KeyValuePair<EquipmentType, AbstractEnum>[] GetAllEquipment()
         {
@@ -872,12 +872,6 @@ namespace DiceTowerNew
         public int RoomIndex { get; set; }
     }
 
-    public enum BossRaceType
-    {
-        Warlock,
-        Moth
-    }
-
     [Serializable]
     public class TowerInfo
     {
@@ -899,7 +893,7 @@ namespace DiceTowerNew
     {
         //[JsonProperty] public TowerType Type { get; set; }
         [JsonProperty] public EnemyRaceType[] EnemiesRaces { get; set; }
-        [JsonProperty] public BossRaceType Boss { get; set; }
+        [JsonProperty] public EnemyRaceType Boss { get; set; }
     }
 
     public enum TowerType
