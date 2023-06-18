@@ -64,7 +64,7 @@ namespace DiceTowerNew
 
             var random = new Random();
 
-            var floorsCount = 1;//random.Next(3, 7);
+            var floorsCount = 2;//random.Next(3, 7);
 
             var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -108,10 +108,10 @@ namespace DiceTowerNew
                         }
 
                         // remove this, testing only.
-                        roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
+                        //roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
                         // roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
                         //roomsTypes[roomsTypes.Length - 1] = RoomType.PVP;
-                        // roomsTypes[roomsTypes.Length - 4] = RoomType.NPC;
+                         roomsTypes[roomsTypes.Length - 1] = RoomType.NPC;
 
                         RoomType GetRandomRoomType(Dictionary<RoomType, float> probabilities)
                         {
@@ -1386,6 +1386,24 @@ namespace DiceTowerNew
             _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
 
             return SendDoublingBetResult(msg);
+        }
+
+        private EquipmentReward GetRandomEquipmentReward()
+        {
+            var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
+
+            var type = (EquipmentType)new Random().Next(0, equipmentLength);
+            var equipValue = Utils.GetEquipmentEnum(type);
+            var value = Utils.GetEquipmentValue(type, 1);
+            var level = _db.GetEquipmentsData()[type][value].Level;
+
+            return new EquipmentReward()
+            {
+                Type = type,
+                Value = value,
+                Level = level,
+                Name = value
+            };
         }
 
         public S2C_ReqRoomResult SendBossRoomResult()
