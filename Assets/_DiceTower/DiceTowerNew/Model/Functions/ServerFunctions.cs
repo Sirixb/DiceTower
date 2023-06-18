@@ -70,10 +70,10 @@ namespace DiceTowerNew
 
             var roomTypeProbabilities = new Dictionary<RoomType, float>
             {
-                { RoomType.Combat, 0.7f },
+                { RoomType.Combat, 0.6f },
                 { RoomType.PVP, 0.2f },
-                { RoomType.Treasure, 0.1f },   
-				{ RoomType.NPC, 0.1f },        
+                { RoomType.Treasure, 0.2f },   
+				{ RoomType.NPC, 0.2f },        
 			};
 
             if (towerInfo == null)
@@ -93,7 +93,7 @@ namespace DiceTowerNew
                     if (i < towerInfo.Floors.Length - 1)
                     {
                         // fix, from 1 to 3
-                        var roomsCount = /* 1;// */random.Next(1, 4);
+                        var roomsCount = random.Next(1, 4);
 
                         // remove the "+3"
                         var count = roomsCount /* + 3 */;
@@ -111,7 +111,7 @@ namespace DiceTowerNew
                         //roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
                         // roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
                         //roomsTypes[roomsTypes.Length - 1] = RoomType.PVP;
-                         roomsTypes[roomsTypes.Length - 1] = RoomType.NPC;
+                        //roomsTypes[roomsTypes.Length - 1] = RoomType.NPC;
 
                         RoomType GetRandomRoomType(Dictionary<RoomType, float> probabilities)
                         {
