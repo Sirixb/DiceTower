@@ -64,7 +64,7 @@ namespace DiceTowerNew
 
             var random = new Random();
 
-            var floorsCount = 2;//random.Next(3, 7);
+            var floorsCount = 8;//random.Next(3, 7);
 
             var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -93,7 +93,7 @@ namespace DiceTowerNew
                     if (i < towerInfo.Floors.Length - 1)
                     {
                         // fix, from 1 to 3
-                        var roomsCount = /* 1;// */random.Next(1, 3);
+                        var roomsCount = /* 1;// */random.Next(1, 4);
 
                         // remove the "+3"
                         var count = roomsCount /* + 3 */;
