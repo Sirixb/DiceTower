@@ -1,14 +1,10 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using UnityEngine;
-using static EasyMobile.AdMobClientImpl;
 
 namespace DiceTowerNew
 {
-	public class NPCActivityResultUIControl : ActivityResultUIControlBase<NPCRoomResult>
+    public class NPCActivityResultUIControl : ActivityResultUIControlBase<NPCRoomResult>
 	{
 		[SerializeField] private NPCRoomResultUI _resultUI;
 		[SerializeField] private NewEquipmentUI _resultUINewEquipment;
@@ -72,7 +68,7 @@ namespace DiceTowerNew
 
 			_resultUI.SetRoomResult(info.ActivityResultType, info.MinigameResult);
             _resultUI.SetBetCoins(info.Bet?.GetBet ?? info.RoomStartingCoins, info.Bet is not null);
-            _resultUI.SetCoinResult(info.CoinsUpdated, info.RoomStartingCoins, info.Rewards?.Select(x => x as EquipmentReward/*and { IsEquip: true }*/)?.FirstOrDefault()?.Type);
+            _resultUI.SetCoinResult(info.CoinsUpdated, info.RoomStartingCoins, info.CoinsPurse, info.Rewards?.Select(x => x as EquipmentReward/*and { IsEquip: true }*/)?.FirstOrDefault()?.Type);
             _resultUI.SetCoinPurseTotal(info.CoinsPurse);
             _resultUI.SetHealthValue(info.CurrentLife, info.PlayerMaxLife);
 			_resultUI.OnContinue = () =>

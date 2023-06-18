@@ -15,14 +15,14 @@ namespace DiceTowerNew {
             if (!gameObject.activeInHierarchy || !UIContainer.gameObject.activeInHierarchy)
             {
                 gameObject.SetActive(true);
-                UIContainer.gameObject.SetActive(true);
+                UIContainer?.gameObject.SetActive(true);
                 await Task.Yield();
             }
 
             if (onShow is not null)
             { 
-                UIContainer.OnShowCallback.Event.RemoveAllListeners();
-                UIContainer.OnShowCallback.Event.AddListener(() => onShow?.Invoke());
+                UIContainer?.OnShowCallback.Event.RemoveAllListeners();
+                UIContainer?.OnShowCallback.Event.AddListener(() => onShow?.Invoke());
             }
 
             BlackPanel?.gameObject.SetActive(true);
@@ -31,7 +31,7 @@ namespace DiceTowerNew {
 
         public async void Hide(Action onHide = null, bool _isInstant = false, bool isTurningOnUIContainer = true) 
         {
-            if (!gameObject.activeInHierarchy || !UIContainer.gameObject.activeInHierarchy)
+            if ((!gameObject?.activeInHierarchy ?? false) || (!UIContainer?.gameObject.activeInHierarchy ?? false))
             { 
                 gameObject.SetActive(true);
 
@@ -44,10 +44,10 @@ namespace DiceTowerNew {
             }
 
             // If the UIContainer is active, subscribe to the OnHiddenCallback event to execute the end of onHide action
-            if (UIContainer.gameObject.activeInHierarchy)
+            if (UIContainer?.gameObject.activeInHierarchy ?? false)
             {
-                UIContainer.OnHiddenCallback.Event.RemoveAllListeners();
-                UIContainer.OnHiddenCallback.Event.AddListener(() =>
+                UIContainer?.OnHiddenCallback.Event.RemoveAllListeners();
+                UIContainer?.OnHiddenCallback.Event.AddListener(() =>
                 {
                     BlackPanel?.gameObject.SetActive(false);
                     onHide?.Invoke();

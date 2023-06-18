@@ -11,6 +11,13 @@ namespace DiceTowerNew
         [field: SerializeField] public RockPaperScissorType RockPaperScissorsType { get; private set; }
         [SerializeField] private Image _choiseHandImage;
         [SerializeField] private UIButton _choiseHandButton;
+        private Vector2 _startingPosition, _startingPivot;
+
+        private void Awake()
+        {
+            _startingPivot = (transform as RectTransform).pivot;
+            _startingPosition = transform.position;
+        }
 
         public void Configure(Sprite choiseHandSprite, Action<RockPaperScissorType> choiseHandButton = null) 
         {
@@ -28,6 +35,12 @@ namespace DiceTowerNew
         public void SetState(UISelectionState state)
         {
             _choiseHandButton.SetState(state);
+        }
+
+        public void MoveToStartingPosition()
+        { 
+            (transform as RectTransform).pivot = _startingPivot;
+            transform.position = _startingPosition;
         }
     }
 }

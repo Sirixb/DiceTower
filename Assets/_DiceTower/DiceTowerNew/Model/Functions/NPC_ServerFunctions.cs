@@ -9,9 +9,7 @@ namespace DiceTowerNew
         /// <summary>Make a new NPCRoomData only with the conversation data</summary>
         private NPCRoomData MakeNPCRoomData() 
         {
-            var room = new NPCRoomData(_db.GetRandomNPCConversation());
-            _db.WriteCurrentRoomData(room);
-            return room;
+            return new NPCRoomData(_db.GetRandomNPCConversation(), _db.GetPlayerData().Hero.Hero);
         }
 
         public S2C_ReqNPCMinigame SendNPCPlayerDecision(C2S_ReqNPCPlayerDecision msg)
@@ -40,6 +38,9 @@ namespace DiceTowerNew
                 // Set the bet if the NPC decides to challenge the player
                 case NPCDecision.Challenge:
                     playerRunData.Bet = new Bet() { InitialBet = 3 };
+
+                    // Consume bet coins
+                    currencyData[CurrencyType.CO] = currencyData[CurrencyType.CO] - playerRunData.Bet.InitialBet;
                     break;
 
                 // Do nothing if the NPC decides to do nothing (the minigame will handle the rewards)
@@ -49,6 +50,8 @@ namespace DiceTowerNew
                     break;
             }
 
+            npcRoomData.IsBankrupt = currencyData[CurrencyType.CO] < 0;
+
             _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO]);
             _db.WriteCurrentRoomData(npcRoomData);
             _db.WritePlayerRunData(playerRunData);
@@ -57,7 +60,8 @@ namespace DiceTowerNew
             { 
                 Success = ErrorCode.Success ,
                 MinigameData = randomMinigameData,
-                RewardInfo = rewardInfo
+                RewardInfo = rewardInfo,
+                IsBankrupt = npcRoomData.IsBankrupt
             };
         }
 
@@ -73,7 +77,7 @@ namespace DiceTowerNew
                 ResultInfo = new NPCRoomResult()
                 {
                     MinigameResult = npcRoomData.MinigameData?.Result,
-                    ActivityResultType = ActivityResultType.PlayerVictory,
+                    ActivityResultType = !npcRoomData.IsBankrupt ? ActivityResultType.PlayerVictory : ActivityResultType.PlayerLose,
                     CoinsPurse = currencyData[CurrencyType.CO],
 				    CurrentLife = playerRunData.Life,
 				    CoinsUpdated = currencyData[CurrencyType.CO] - playerRunData.RoomStartingCoins, // Get the real coins updated
@@ -154,6 +158,7 @@ namespace DiceTowerNew
             {
                 Success = ErrorCode.Success,
                 MinigameResult = minigameResult,
+                PlayerResultType = currentMinigame.Decision,
                 NPCResultType = randomType,
                 Rewards = currentMinigame.Rewards
             });

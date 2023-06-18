@@ -15,6 +15,8 @@ namespace DiceTowerNew
         public const float WaitToShowStealcaught = 2f;
         public const float WaitToShowNPCDialogue = 2f;
         public const float WaitToShowRPSHand = 3f;
+        public const float WaitToAbleDialogueButtonInteract = 0.75f;
+        public const float WaitToShowDialogue = 1f;
 
         public static class IDs
         {
@@ -52,9 +54,13 @@ namespace DiceTowerNew
             public const string PlayerDieAssetBundleID = "Dice_Player";
             public const string EnemyDieAssetBundleID = "Dice_Enemy";
 
-            // Heroes
+            // Heroes Front
             public const string
                 WarriorPlayerFrontUIAssetBundleID = "WarriorFront_UI_Player";
+
+            // Heroes Back
+            public const string
+                WarriorPlayerBackUIAssetBundleID = "WarriorBack_UI_Player";
 
             // Human Enemies
             public const string
@@ -113,6 +119,18 @@ namespace DiceTowerNew
                 {
                     case HeroType.Warrior:
                         return WarriorPlayerFrontUIAssetBundleID;
+
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);
+                }
+            }
+            
+            public static string GetHeroBackUIAssetBundleID(HeroType heroType)
+            {
+                switch (heroType)
+                {
+                    case HeroType.Warrior:
+                        return WarriorPlayerBackUIAssetBundleID;
 
                     default:
                         throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);

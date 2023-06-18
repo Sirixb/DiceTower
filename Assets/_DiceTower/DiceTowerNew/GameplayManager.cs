@@ -23,7 +23,7 @@ namespace DiceTowerNew
 
 		public override void OnInit()
 		{
-			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager);
+			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager, DialogueSystemController);
 
 			_towerMapController.OnLoadRoom = OnLoadRoom;
 

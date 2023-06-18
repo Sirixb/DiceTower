@@ -177,6 +177,7 @@ namespace DiceTowerNew {
     {
         public MinigameData MinigameData { get; set; }
 		public RewardInfo RewardInfo { get; set; }
+		public bool IsBankrupt{ get; set; }
     }
 
     [Serializable]
@@ -188,6 +189,7 @@ namespace DiceTowerNew {
     [Serializable]
     public class S2C_ReqMinigameRPS : S2C_ResponseBase
     {
+        public RockPaperScissorType PlayerResultType { get; set; }
         public RockPaperScissorType NPCResultType { get; set; }
         public MinigameResult MinigameResult { get; set; }
         public PlayerRunData RunData { get; set; }

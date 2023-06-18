@@ -250,7 +250,7 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: 
+      userScript: OnSetGesture(false, 50)
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -305,7 +305,7 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: 
+      userScript: OnSetGesture(true, 10)
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -471,7 +471,9 @@ MonoBehaviour:
       conditionPriority: 2
       outgoingLinks: []
       conditionsString: 
-      userScript: OnTakeDecision(1)
+      userScript: 'OnTakeDecision(1);
+
+        OnSetGesture(true, 10)'
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -504,7 +506,8 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: "Well, I just came from that door behind me and I come from the outside.\r"
+        value: "Well, I just came from that door behind me and I come from the outside.\r\n\nSo
+          I guess if you go back there you will find the exit.\r"
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -522,7 +525,7 @@ MonoBehaviour:
       - originConversationID: 1
         originDialogueID: 16
         destinationConversationID: 1
-        destinationDialogueID: 20
+        destinationDialogueID: 17
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -575,14 +578,16 @@ MonoBehaviour:
       conditionPriority: 2
       outgoingLinks: []
       conditionsString: 
-      userScript: OnTakeDecision(2)
+      userScript: 'OnTakeDecision(2);
+
+        OnSetGesture(false, 50)'
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
         x: 683.2213
-        y: 528.9803
+        y: 477.4878
         width: 160
         height: 30
     - id: 18
@@ -638,61 +643,6 @@ MonoBehaviour:
         serializedVersion: 2
         x: 195.30612
         y: 280.92908
-        width: 160
-        height: 30
-    - id: 20
-      fields:
-      - title: Title
-        value: 
-        type: 0
-        typeString: CustomFieldType_Text
-      - title: Description
-        value: 
-        type: 0
-        typeString: CustomFieldType_Text
-      - title: Actor
-        value: 1
-        type: 5
-        typeString: CustomFieldType_Actor
-      - title: Conversant
-        value: 2
-        type: 5
-        typeString: CustomFieldType_Actor
-      - title: Menu Text
-        value: 
-        type: 0
-        typeString: CustomFieldType_Text
-      - title: Dialogue Text
-        value: "So I guess if you go back there you will find the exit.\r"
-        type: 0
-        typeString: CustomFieldType_Text
-      - title: Sequence
-        value: 
-        type: 0
-        typeString: CustomFieldType_Text
-      conversationID: 1
-      isRoot: 0
-      isGroup: 0
-      nodeColor: 
-      delaySimStatus: 0
-      falseConditionAction: Block
-      conditionPriority: 2
-      outgoingLinks:
-      - originConversationID: 1
-        originDialogueID: 20
-        destinationConversationID: 1
-        destinationDialogueID: 17
-        isConnector: 0
-        priority: 2
-      conditionsString: 
-      userScript: 
-      onExecute:
-        m_PersistentCalls:
-          m_Calls: []
-      canvasRect:
-        serializedVersion: 2
-        x: 685.94104
-        y: 462.74612
         width: 160
         height: 30
     - id: 22
@@ -790,7 +740,9 @@ MonoBehaviour:
       conditionPriority: 2
       outgoingLinks: []
       conditionsString: 
-      userScript: OnTakeDecision(4)
+      userScript: 'OnTakeDecision(4);
+
+        OnSetGesture(false, 40)'
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -801,8 +753,8 @@ MonoBehaviour:
         width: 160
         height: 30
     entryGroups: []
-    canvasScrollPosition: {x: 44.643677, y: 226.69641}
-    canvasZoom: 0.60999984
+    canvasScrollPosition: {x: 127.69765, y: 79.311035}
+    canvasZoom: 0.66999984
   syncInfo:
     syncActors: 0
     syncItems: 0

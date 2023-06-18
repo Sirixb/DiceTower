@@ -28,11 +28,14 @@ namespace DiceTowerNew
         {
             ClientSender.ReqMinigameRPSPlayerDecision(result, _rpsResponse => 
             {
-                StartCoroutine(rockPaperScissorUI.DisplayNPCChoise(_rpsResponse.NPCResultType, () =>
+                if (_rpsResponse.Success is ErrorCode.Success)
                 {
-                    rockPaperScissorUI.DebugResult(_rpsResponse.MinigameResult);
-                    ShowRewards(_rpsResponse);
-                }));
+                    rockPaperScissorUI.DisplayNPCChoise(_rpsResponse, () =>
+                    {
+                        rockPaperScissorUI.DebugResult(_rpsResponse.MinigameResult);
+                        ShowRewards(_rpsResponse);
+                    });
+                }
             });
         }
 

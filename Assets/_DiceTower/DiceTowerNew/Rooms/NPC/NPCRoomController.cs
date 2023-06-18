@@ -16,8 +16,10 @@ namespace DiceTowerNew
     public class NPCRoomController : RoomBase<NPCRoomData, NPCRoomUI> 
     {
         private NPCController _npcInstance;
+        private UICharacterController _heroInstance;
         private ClientMsgSender _clientSender;
         private GameAssetsManager _assetManager;
+        private DialogueSystemController _dialogueSystemController;
 
         /// <summary>Data of the minigame used by the controller to set the necessaries to play </summary>
         public MinigameData MinigameData { get; private set; }
@@ -25,10 +27,11 @@ namespace DiceTowerNew
         /// <summary>Controller used to play the minigame according controller rules and parameters </summary>
         MinigameController MinigameController { get; set; }
 
-        public NPCRoomController(ClientMsgSender clientSender, GameAssetsManager assetManager) 
+        public NPCRoomController(ClientMsgSender clientSender, GameAssetsManager assetManager, DialogueSystemController dialogueSystemController) 
         {
             _clientSender = clientSender;
             _assetManager = assetManager;
+            _dialogueSystemController = dialogueSystemController;
         }
 
         protected override async void OnInitialized(PlayerRunData runData, NPCRoomData data)
@@ -41,10 +44,17 @@ namespace DiceTowerNew
                 nameof(RoomUI.OnTakeDecision),
                 RoomUI,
                 SymbolExtensions.GetMethodInfo(() => RoomUI.OnTakeDecision(0)));
+            
+            // Register the function to be used by the Conversation like a event (referenced into a asset not gameObject)
+            Lua.RegisterFunction(
+                nameof(RoomUI.OnSetGesture),
+                RoomUI,
+                SymbolExtensions.GetMethodInfo(() => RoomUI.OnSetGesture(false, 0)));
 
             // Spawn the NPC character
-            RoomUI.Configure(PoolManager, OnTakeDecision);
+            RoomUI.Configure(data, _assetManager, _clientSender, PoolManager, _dialogueSystemController, OnTakeDecision);
             _npcInstance = RoomUI.SpawnNPC(data);
+            _heroInstance = RoomUI.SpawnHero(data);
 
             // Start the conversation when the data is received
             var conversationTitle = RoomData.ConversationsModel.Title;
@@ -74,62 +84,74 @@ namespace DiceTowerNew
                     {
                         if (_npcResponse.Success == ErrorCode.Success)
                         {
-                            // Subscribe a callback when the DialogueSystem is closed
-                            DialogueManager.conversationController.OnClose += () =>
+                            // If the result was sent early because the player lose, then show the result
+                            if (_npcResponse.IsBankrupt)
                             {
-                                switch (npcDecision)
+                                // Subscribe a callback when the DialogueSystem is closed
+                                DialogueManager.conversationController.OnClose += () =>
                                 {
-                                   // Only show the results
-                                    case NPCDecision.Leave:
-                                        CheckRoomActivityStatus();
-                                        break;
+                                    CheckRoomActivityStatus();
+                                };
+                            }
+                            else
+                            { 
+                                // Subscribe a callback when the DialogueSystem is closed
+                                DialogueManager.conversationController.OnClose += () =>
+                                {
+                                    switch (npcDecision)
+                                    {
+                                       // Only show the results
+                                        case NPCDecision.Leave:
+                                            CheckRoomActivityStatus();
+                                            break;
 
-                                    // If the NPC decision is a help or hurt, then show the alert
-                                    case NPCDecision.Help or NPCDecision.Hurt:
-                                        // Show the alert with the reward info
-                                        if (_npcResponse.RewardInfo is not null)
-                                        {
-                                            switch (_npcResponse.RewardInfo)
+                                        // If the NPC decision is a help or hurt, then show the alert
+                                        case NPCDecision.Help or NPCDecision.Hurt:
+                                            // Show the alert with the reward info
+                                            if (_npcResponse.RewardInfo is not null)
                                             {
-                                                case CurrencyReward currencyReward:
-                                                    DialogueManager.ShowAlert($"<b>{(currencyReward.Amount > 0 ? "+" : "-")}{currencyReward.Amount}</b> coins", 3);
-                                                    break;
+                                                switch (_npcResponse.RewardInfo)
+                                                {
+                                                    case CurrencyReward currencyReward:
+                                                        DialogueManager.ShowAlert($"<b>{(currencyReward.Amount > 0 ? "+" : "-")}{currencyReward.Amount}</b> coins", 3);
+                                                        break;
 
-                                                case EquipmentReward equipmentReward:
-                                                    DialogueManager.ShowAlert(equipmentReward.Name, 3);
-                                                    break;
+                                                    case EquipmentReward equipmentReward:
+                                                        DialogueManager.ShowAlert(equipmentReward.Name, 3);
+                                                        break;
 
-                                                default:
-                                                    break;
+                                                    default:
+                                                        break;
+                                                }
                                             }
-                                        }
-                                        CheckRoomActivityStatus();
-                                        break;
+                                            CheckRoomActivityStatus();
+                                            break;
 
-                                    // If the NPC decision is a challenge, then show the minigame
-                                    case NPCDecision.Challenge:
-                                        MinigameData = _npcResponse.MinigameData;
-                                        MinigameController = RoomUI.SearchMinigame(MinigameData.MinigameType);
+                                        // If the NPC decision is a challenge, then show the minigame
+                                        case NPCDecision.Challenge:
+                                            MinigameData = _npcResponse.MinigameData;
+                                            MinigameController = RoomUI.SearchMinigame(MinigameData.MinigameType);
 
-                                        MinigameController?.Configure(
-                                            _assetManager, 
-                                            _clientSender, 
-                                            _minigameResult =>
-                                            {
-                                                CheckRoomActivityStatus();
-                                            },
-                                            null);
+                                            MinigameController?.Configure(
+                                                _assetManager, 
+                                                _clientSender, 
+                                                _minigameResult =>
+                                                {
+                                                    CheckRoomActivityStatus();
+                                                },
+                                                null);
 
-                                        MinigameController.SetMinigame(MinigameData);
-                                        RoomUI.ShowMinigame(MinigameData.MinigameType);
+                                            MinigameController.SetMinigame(MinigameData);
+                                            RoomUI.ShowMinigame(MinigameData.MinigameType);
 
-                                        StartMinigame();
-                                        break;
+                                            StartMinigame();
+                                            break;
 
-                                    case NPCDecision.None or _:
-                                        break;
-                                }
-                            };
+                                        case NPCDecision.None or _:
+                                            break;
+                                    }
+                                };
+                            }
                         }
                         else
                         {
@@ -165,12 +187,9 @@ namespace DiceTowerNew
             });
         }
 
+
         protected override void OnClosed()
         {
-            if (_npcInstance != null)
-            {
-                _npcInstance.Release();
-            }
         }
     }
 }

@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PixelCrushers.DialogueSystem;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -11,7 +12,7 @@ namespace DiceTowerNew
     {
         private Dictionary<Type, IRoomBase> _rooms;
 
-        public RoomsControllersContainer(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager)
+        public RoomsControllersContainer(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, DialogueSystemController dialogueSystemController)
         {
             _rooms = new Dictionary<Type, IRoomBase>()
             {
@@ -19,7 +20,7 @@ namespace DiceTowerNew
                 { typeof(TreasureRoomData), new TreasureRoomController(clientSender, camera, assetManager) },
                 { typeof(WarlockBossRoomData), new BossRoomController(clientSender, camera, assetManager) },
                 { typeof(PVPRoomData), new PVPRoomController(clientSender, camera, assetManager) },
-                { typeof(NPCRoomData), new NPCRoomController(clientSender, assetManager) }
+                { typeof(NPCRoomData), new NPCRoomController(clientSender, assetManager, dialogueSystemController) }
             }; 
         }
 

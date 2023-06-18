@@ -1,8 +1,10 @@
+using DG.Tweening;
 using Doozy.Runtime.UIManager;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -18,13 +20,14 @@ namespace DiceTowerNew
         public HorizontalLayoutGroup layoutGroup;
         public RPS_ChoiceHand[] playerChoises;
 
-        public RPS_ChoiceHand npcChoiseHand;
         public Image confrontImage;
+
+        public RPS_ChoiceHand playerFacingHand, enemyFacingHand;
+        public RectTransform choiseHandFacingParent;
 
         private Dictionary<RockPaperScissorType, Sprite> m_gameSprites;
         private Action<RockPaperScissorType> _onDontAnswer;
         private Coroutine _timerCoroutine;
-        private RockPaperScissorType _selectedPlayerHand;
 
         protected override string SPRITE_CONTAINER_ADDRESSABLE_KEY => "RockPaperScissorSprites";
 
@@ -52,17 +55,20 @@ namespace DiceTowerNew
         private void ResetValues()
         {
             _timerCoroutine = null;
-            timerObject.gameObject.SetActive(false);
-            npcChoiseHand.gameObject.SetActive(false);
-            layoutGroup.gameObject.SetActive(false);
-            confrontImage.gameObject.SetActive(false);
+            timerObject?.gameObject.SetActive(false);
+            layoutGroup?.gameObject.SetActive(false);
+            confrontImage?.gameObject.SetActive(false);
+            choiseHandFacingParent?.gameObject.SetActive(false);
 
             SetMinigameInteractable(false);
-            Array.ForEach(playerChoises, x =>
-            {
-                x.gameObject.SetActive(true);
-                x.SetState(UISelectionState.Disabled);
-            });
+            if (playerChoises is not null and { Length: > 0 })
+            { 
+                Array.ForEach(playerChoises, x =>
+                {
+                    x.gameObject.SetActive(true);
+                    x.SetState(UISelectionState.Disabled);
+                });
+            }
         }
 
         public void PlayGame()
@@ -100,16 +106,10 @@ namespace DiceTowerNew
             _onDontAnswer?.Invoke(rpsTypes.MixUp()?.FirstOrDefault() ?? RockPaperScissorType.rock);
         }
 
-        public IEnumerator DisplayNPCChoise(RockPaperScissorType rockPaperScissorType, Action onComplete) 
+        public async void DisplayNPCChoise(S2C_ReqMinigameRPS msg, Action onComplete) 
         {
-            playerChoises
-                ?.Where(x => x.RockPaperScissorsType != _selectedPlayerHand)
-                ?.ToList()
-                ?.ForEach(x => x.gameObject.SetActive(false));
-
             SetMinigameInteractable(false);
-
-            LayoutRebuilder.ForceRebuildLayoutImmediate(layoutGroup.GetComponent<RectTransform>());
+            layoutGroup.gameObject.SetActive(false);
 
             if (_timerCoroutine is not null)
             {
@@ -119,19 +119,78 @@ namespace DiceTowerNew
 
             timerObject.gameObject.SetActive(false);
             confrontImage.gameObject.SetActive(true);
-            SetNPCSResult(rockPaperScissorType);
 
-            yield return new WaitForSeconds(1);
-            confrontImage.gameObject.SetActive(false);
-            
+            await ShowHandFacing(msg.MinigameResult is MinigameResult.Win, msg.PlayerResultType, msg.NPCResultType);
+            await Task.Delay(2000);
+
+            ResetValues();
             onComplete?.Invoke();
         }
 
-        private void SetNPCSResult(RockPaperScissorType _type)
-        { 
+        public async Task ShowHandFacing(bool playerWon, RockPaperScissorType playerHandType, RockPaperScissorType npcHandType)
+        {
+            choiseHandFacingParent.gameObject.SetActive(true);
+
+            playerFacingHand.MoveToStartingPosition();
+            enemyFacingHand.MoveToStartingPosition();
+
+            playerFacingHand.gameObject.SetActive(true);
+            enemyFacingHand.gameObject.SetActive(true);
+
+            playerFacingHand.Configure(m_gameSprites[playerHandType]);
+            enemyFacingHand.Configure(m_gameSprites[npcHandType]);
+
+            await Task.Delay(1000);
+
             confrontImage.gameObject.SetActive(false);
-            npcChoiseHand.gameObject.SetActive(true);
-            npcChoiseHand.Configure(m_gameSprites[_type]);
+
+            var playerDieRectTransform = (RectTransform)playerFacingHand.transform;
+            var enemyDieRectTransform = (RectTransform)enemyFacingHand.transform;
+
+            playerDieRectTransform.pivot = enemyDieRectTransform.pivot = Vector2.one * 0.5f;
+
+            await Task.Delay(1000);
+
+            var playerMove = playerDieRectTransform.DOMove(choiseHandFacingParent.position, 0.25f);
+            var enemyMove = enemyDieRectTransform.DOMove(choiseHandFacingParent.position, 0.25f);
+
+            playerMove.onComplete += () =>
+            {
+                if (playerWon)
+                {
+                    playerDieRectTransform.DOShakeScale(1f);
+                }
+                else
+                {
+                    playerDieRectTransform.gameObject.SetActive(false);
+                }
+            };
+
+            enemyMove.onComplete += () =>
+            {
+                if (!playerWon)
+                {
+                    enemyDieRectTransform.DOShakeScale(1f);
+                }
+                else
+                {
+                    enemyDieRectTransform.gameObject.SetActive(false);
+                }
+            };
+
+            // TODO: Upgrade awaiter
+            // Wait until the completation event is finish
+            while (playerMove.IsActive() && !playerMove.IsComplete())
+            {
+                await Task.Yield();
+            }
+        }
+
+        public void HideDiceFacing()
+        {
+            choiseHandFacingParent.gameObject.SetActive(false);
+            playerFacingHand.gameObject.SetActive(false);
+            enemyFacingHand.gameObject.SetActive(false);
         }
     }
 }

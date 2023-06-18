@@ -16,9 +16,13 @@ namespace DiceTowerNew
         /// <summary>The minigames directly associated with tihs NPCData </summary>
         public MinigameData MinigameData { get; private set; }
 
-        public NPCRoomData(ConversationData conversationsModel)
+        public HeroType HeroType { get; private set; }
+        public bool IsBankrupt { get; set; }
+
+        public NPCRoomData(ConversationData conversationsModel, HeroType heroType)
         {
             ConversationsModel = conversationsModel;
+            HeroType = heroType;
         }
         
         /// <summary>

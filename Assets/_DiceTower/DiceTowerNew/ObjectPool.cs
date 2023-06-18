@@ -11,7 +11,8 @@ namespace DiceTowerNew
         PlayerDicePool,
         EnemyDicePool,
         RoomUIPool,
-        HeroPool,
+        HeroFrontPool,
+        HeroBackPool,
         NPCPool,
         MinigamePool,
     }

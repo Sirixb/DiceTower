@@ -18,7 +18,7 @@ namespace DiceTowerNew {
             _healthCountText;
 
         [SerializeField] private Image _backgroundImage;
-        [SerializeField] private Sprite _backgroundImage_win, _backgroundImage_lose, _backgroundImage_tie;
+        [SerializeField] private Sprite _backgroundImage_win, _backgroundImage_lose, _backgroundImage_loseMinigame, _backgroundImage_tie;
         [SerializeField] private UIButton _onContinueButton;
 
         public Action OnContinue { get; set; }
@@ -46,9 +46,9 @@ namespace DiceTowerNew {
             _totalCoinsBagText.text = value.ToString();
         }
         
-        public void SetCoinResult(int value, int roomStartingCoins, EquipmentType? equipmentWon = null)
+        public void SetCoinResult(int value, int roomStartingCoins, int coinPurse, EquipmentType? equipmentWon = null)
         {
-            _descriptionText.text = roomStartingCoins > value && value > 0 
+            _descriptionText.text = roomStartingCoins > coinPurse && value > 0 
                 ? $"You recovered {value} coin{(value > 1 ? "s" : "")}"
                 : $"You have {(value > 0 ? $"won {value}" : value < 0 ? $"lost {Math.Abs(value)} " : "no granted ")} gold coins.";
 
@@ -60,13 +60,14 @@ namespace DiceTowerNew {
 
         public void SetRoomResult(ActivityResultType activityResultType, MinigameResult? minigameResult = null)
         {
-            if (minigameResult.HasValue)
-            {
+            // If hte player won and he was playing a minigame, show the result of the minigame
+            if (activityResultType is ActivityResultType.PlayerVictory && minigameResult.HasValue)
+            { 
                 _backgroundImage.sprite = minigameResult switch
                 {
                     MinigameResult.Win or _=> _backgroundImage_win, // Dummy
                     //MinigameResult.Win => _backgroundImage_win,
-                    //MinigameResult.Lose => _backgroundImage_lose,
+                    //MinigameResult.Lose => _backgroundImage_loseMinigame,
                     //MinigameResult.Tie or _=> _backgroundImage_tie,
                 };
 
@@ -75,8 +76,9 @@ namespace DiceTowerNew {
                     MinigameResult.Win => "Congratulations",
                     MinigameResult.Tie or MinigameResult.Lose => "Room Completed",
                     _ => "Room Finished",
-                }; 
+                };
 
+                _continueButtonText.text = "Continue";
             }
             else
             { 

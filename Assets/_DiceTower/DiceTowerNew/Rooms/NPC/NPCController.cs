@@ -5,8 +5,11 @@ namespace DiceTowerNew
 {
     public class NPCController : MonoBehaviour, IPoolObject
     {
+        [SerializeField] private UIStateMachineController _UIStateMachineController;
         private IObjectPool<MonoBehaviour> _myPool;
+
         IObjectPool<MonoBehaviour> IPoolObject.MyPool => _myPool;
+        public IStateMachine StateMachineController => _UIStateMachineController;
 
         /// <summary> Sets the pool of the NPCController </summary>
         /// <param name="pool"> The pool of the NPCController </param>
