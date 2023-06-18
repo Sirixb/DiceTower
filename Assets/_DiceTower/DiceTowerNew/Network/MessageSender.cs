@@ -26,6 +26,9 @@ namespace DiceTowerNew
         void ReqPVPPlayerDecision(C2S_ReqPVPPlayerDecision msg, Action<S2C_ResponseBase> onResult);
         void ReqPVPStealRollDie(Action<S2C_ReqPVPStealRollDie> onResult);
         void ReqPVPCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
+        void ReqNPCPlayerDecision(C2S_ReqNPCPlayerDecision msg, Action<S2C_ReqNPCMinigame> onResult);
+        void ReqNPCRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
+        void ReqMinigameRPSPlayerDecision(C2S_ReqMinigameRPSPlayerDecision msg, Action<S2C_ReqMinigameRPS> onResult);
         void GetPlayerCurrency(Action<S2C_ReqCurrency> onResult);
         void ReqNewEquipment(C2S_EquipmentValue msg, Action<S2C_ReqEquipment> onResult);
         void ReqBossRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
@@ -236,11 +239,34 @@ namespace DiceTowerNew
             _server.ReqPVPCombatRoomActivityResult(onResult);
         }
 
+        public void ReqNPCPlayerDecision(NPCDecision decision, Action<S2C_ReqNPCMinigame> onResult)
+        {
+            var msg = new C2S_ReqNPCPlayerDecision()
+            {
+                Decision = decision,
+            };
+
+            _server.ReqNPCPlayerDecision(msg, onResult);
+        }
+        
+        public void ReqNPCRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            _server.ReqNPCRoomActivityResult(onResult);
+        }
+        
+        public void ReqMinigameRPSPlayerDecision(RockPaperScissorType decision, Action<S2C_ReqMinigameRPS> onResult)
+        {
+            var msg = new C2S_ReqMinigameRPSPlayerDecision()
+            {
+                Decision = decision,
+            };
+
+            _server.ReqMinigameRPSPlayerDecision(msg, onResult);
+        }
+        
         public void ReqBossRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
         {
             _server.ReqBossRoomActivityResult(onResult);
         }
-
-
     }
 }

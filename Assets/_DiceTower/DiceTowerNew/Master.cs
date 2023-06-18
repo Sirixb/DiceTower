@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PixelCrushers.DialogueSystem;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -12,6 +13,7 @@ namespace DiceTowerNew
 		[SerializeField] private bool _isUsingRemoteRequests;
 		[SerializeField] private ScreenManager _screen;
 		[SerializeField] private PersistentTopUIManager _topUIManager;
+		[SerializeField] private DialogueSystemController _dialogueSystemController;
 
 		private GameAssetsManager _assetDatabase;
 		private ClientMsgSender _clientSender;
@@ -38,7 +40,7 @@ namespace DiceTowerNew
 		{
 			for (int i = 0; i < _gameSystems.Count; i++)
 			{
-				(_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _assetDatabase, _poolManager);
+				(_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _assetDatabase, _poolManager, _dialogueSystemController);
 			}
 
 			_screen.Init();

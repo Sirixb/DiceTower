@@ -46,7 +46,7 @@ namespace DiceTowerNew
         {
             HeroContainer.DestroyChildrenImmediate();
             var _heroController = PoolManager.Spawn<UICharacterController>(
-                PoolType.HeroPool, 
+                PoolType.HeroFrontPool, 
                 Consts.IDs.GetHeroUIAssetBundleID(playerRunData.HeroType), 
                 HeroContainer.transform.position, 
                 HeroContainer.transform);

@@ -13,6 +13,10 @@ namespace DiceTowerNew
         public const float WaitToShowStealDie = 1f;
         public const float WaitToShowStealFailButEscape = 2f;
         public const float WaitToShowStealcaught = 2f;
+        public const float WaitToShowNPCDialogue = 2f;
+        public const float WaitToShowRPSHand = 3f;
+        public const float WaitToAbleDialogueButtonInteract = 0.75f;
+        public const float WaitToShowDialogue = 1f;
 
         public static class IDs
         {
@@ -50,9 +54,13 @@ namespace DiceTowerNew
             public const string PlayerDieAssetBundleID = "Dice_Player";
             public const string EnemyDieAssetBundleID = "Dice_Enemy";
 
-            // Heroes
+            // Heroes Front
             public const string
                 WarriorPlayerFrontUIAssetBundleID = "WarriorFront_UI_Player";
+
+            // Heroes Back
+            public const string
+                WarriorPlayerBackUIAssetBundleID = "WarriorBack_UI_Player";
 
             // Human Enemies
             public const string
@@ -62,6 +70,10 @@ namespace DiceTowerNew
             // Non-Human Enemies
             public const string
                GoblinEnemy2DAssetBundleID = "Goblin_2D";
+            
+            // NPCs
+            public const string
+               MonkUIAssetBundleID = "TheLostMonk_UI";
 
             public const string WarlockBossEnemy2DAssetBundleID = "WarlockBoss_2D";
 
@@ -89,6 +101,10 @@ namespace DiceTowerNew
                 {
                     return "BossRoomUIPrefab";
                 }
+                else if (typeof(T) == typeof(NPCRoomUI))
+                {
+                    return "NPCRoomUIPrefab";
+                }
 
                 Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
 
@@ -103,6 +119,18 @@ namespace DiceTowerNew
                 {
                     case HeroType.Warrior:
                         return WarriorPlayerFrontUIAssetBundleID;
+
+                    default:
+                        throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);
+                }
+            }
+            
+            public static string GetHeroBackUIAssetBundleID(HeroType heroType)
+            {
+                switch (heroType)
+                {
+                    case HeroType.Warrior:
+                        return WarriorPlayerBackUIAssetBundleID;
 
                     default:
                         throw new ArgumentOutOfRangeException(nameof(heroType), heroType, null);
@@ -143,6 +171,17 @@ namespace DiceTowerNew
                         return WarlockBossEnemy2DAssetBundleID;
                     default:
                         throw new ArgumentOutOfRangeException(nameof(enemyRaceType), enemyRaceType, null);
+                }
+            }
+            
+            public static string GetNPCAssetBundleID(NPCType npcType)
+            {
+                switch (npcType)
+                {
+                    case NPCType.Monk:
+                        return MonkUIAssetBundleID;
+                    case NPCType.None or _:
+                        throw new ArgumentOutOfRangeException(nameof(npcType), npcType, null);
                 }
             }
         }

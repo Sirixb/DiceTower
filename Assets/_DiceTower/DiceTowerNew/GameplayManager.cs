@@ -23,7 +23,7 @@ namespace DiceTowerNew
 
 		public override void OnInit()
 		{
-			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager);
+			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager, DialogueSystemController);
 
 			_towerMapController.OnLoadRoom = OnLoadRoom;
 
@@ -85,7 +85,7 @@ namespace DiceTowerNew
 		{
 			if (result.ActivityResultType is ActivityResultType.PlayerVictory)
 			{
-				if (result.Rewards != null)
+				if (result.Rewards is not null and { Length: > 0 })
 				{
 					if (result.Rewards[0] is EquipmentReward)
 					{
