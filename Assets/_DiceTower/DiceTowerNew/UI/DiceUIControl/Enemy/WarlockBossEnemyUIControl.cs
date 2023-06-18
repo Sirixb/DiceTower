@@ -2,32 +2,41 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
     public class WarlockBossEnemyUIControl : NonHumanEnemyUIControl
     {
-        private Action<EnemyDieUI, int, DiePairInfo> _onSelectDie;
+        [SerializeField] private Texture2D[] _blackTexs;
+        [SerializeField] private Texture2D[] _redTexs;
+        [SerializeField] private Material[] _materials;
 
         public override void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie)
         {
             base.Configure(enemy, pool, OnSelectDie);
-            _onSelectDie = OnSelectDie;
-        }
 
-        public void SpawnBossDice()
-        {
             var data = Enemy.EnemyData as WarlockBossEnemyData;
 
             for (int i = 0; i < data.GetDiceAndThresholdBaseCount(); i++)
             {
-                SpawnDieAndThreshold(_onSelectDie, 0, new DiePairInfo(i, null));
+                SpawnDieAndThreshold(OnSelectDie, 0, new DiePairInfo(i, null));
             }
         }
 
+        public void ChangeEnemyColor(ComparisonType compType)
+        {
+            var targetMat = compType == ComparisonType.Even ? _redTexs : _blackTexs;
+
+            for (int i = 0; i < _materials.Length; i++)
+            {
+                _materials[i].mainTexture = targetMat[i];
+            }
+        }
 
         public override void OnBetIncreased()
         {
+            
         }
     }
 }

@@ -42,6 +42,12 @@ namespace DiceTowerNew
             _dieBackground.color = color;
         }
 
+
+        public void SetDieTextColor(Color32 color)
+        {
+            _dieValueText.color = color;
+        }
+
         private void Start()
         {
             _dieButton.onClickEvent.AddListener(() => OnDieCliked?.Invoke());

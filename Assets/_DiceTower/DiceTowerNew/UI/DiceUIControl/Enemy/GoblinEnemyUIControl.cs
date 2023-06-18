@@ -13,13 +13,13 @@ namespace DiceTowerNew
             _goblinDie = SpawnDieAndThreshold(
                 OnSelectDie, 
                 goblinData.EnemyIndex,
-                new DiePairInfo(goblinData.Thresholds[0].DiceAndThresholdIndex, goblinData.GetDiceAndThresholdValue(0, 0)));
+                new DiePairInfo(goblinData.Thresholds[0].DiceAndThresholdIndex, goblinData.GetDiceAndThresholdValue(0)));
         }
 
         public override void OnBetIncreased() 
         {
             var goblinData = Enemy.EnemyData as GoblinEnemyData;
-            _goblinDie?.SetValue(goblinData?.GetDiceAndThresholdValue(0, 0)?.ToString() ?? "?");
+            _goblinDie?.SetValue(goblinData?.GetDiceAndThresholdValue(0)?.ToString() ?? "?");
         }
     }
 }

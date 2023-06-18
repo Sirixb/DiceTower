@@ -90,7 +90,7 @@ namespace DiceTowerNew
                 case Effect.Poison:
                     return new Color32(40, 158, 13, 255);
                 case Effect.Electricity:
-                    return new Color32(200, 38, 38, 255);
+                    return new Color32(16 + 60, 34 + 60, 122 + 60, 255);
                 case Effect.Curse:
                     return new Color32(97, 38, 200, 255);
                 case Effect.Ice:

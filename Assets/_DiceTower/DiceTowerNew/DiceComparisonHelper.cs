@@ -16,7 +16,7 @@ namespace DiceTowerNew
     {
         public static DiceComparisonResult CompareGoblin(GoblinEnemyData data, Die playerDie)
         {
-            var result = data.GetDiceAndThresholdValue(0, 0) - playerDie.DieValue;
+            var result = data.GetDiceAndThresholdValue(0) - playerDie.DieValue;
 
             return new DiceComparisonResult()
             {

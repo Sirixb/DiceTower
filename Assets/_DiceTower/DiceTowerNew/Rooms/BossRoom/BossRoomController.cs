@@ -1,47 +1,252 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
 {
     public class BossRoomController : CombatControllerBase<WarlockBossRoomData, BossRoomUI>
     {
+        private NonHumanEnemy _boss;
+        protected WarlockBossRoomData _roomData;
+        private List<NonHumanEnemy> _enemiesInRoom;
+
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
         {
+            _enemiesInRoom = new List<NonHumanEnemy>();
+        }
 
+        protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
+        {
+            base.OnInitialized(runData, roomData);
+
+            await Task.Yield();
+
+
+            ShowBetPopUp(runData);
         }
 
         protected override void CheckPairsComparison()
         {
+            if (_currentComparison.IsValid)
+            {
+                // When a comparison is finished move the stack.
+                Debug.Log("P: " + _currentComparison.PlayerDieValue + " vs, E:" + _currentComparison.EnemyDiceAndThresholdValue);
 
+                var enemy = _enemiesInRoom[_currentComparison.EnemyIndex];
+
+                if (enemy as WarlockBossEnemy != null)
+                {
+                    _currentComparison.CompType = (enemy.EnemyData as WarlockBossEnemyData).CompType;
+                }
+                else
+                {
+                    _currentComparison.CompType = ComparisonType.Threshold;
+                }
+
+                _pairing.Push(_currentComparison);
+
+                // Block dice Buttons
+
+                _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
+
+                //_boss.InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
+                RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
+
+                CheckAndDisplacePlayerDice();
+            }
+
+            if (_pairing.Count == RoomData.CurrentDiceCount)
+            {
+                _netSender.ReqComparePairs(S2C_ReqPairsComparisonReceive, _pairing.ToArray());
+
+                _currentComparison = new PairCompare();
+
+                _pairing.Clear();
+            }
+        }
+
+        protected override void OnRollDice()
+        {
+            base.OnRollDice();
         }
 
         protected override void InstanceEnemy(WarlockBossRoomData roomData)
         {
-            var instantiateEnemy = RoomUI.InstantiateEnemy(roomData);
+            _boss = RoomUI.InstantiateEnemy(roomData);
+            _roomData = roomData;
 
+            ((IEnemyBase)_boss).Init(roomData.Boss, OnEnemyDieCliked, _camera, PoolManager);
+
+            _boss.InteractionEnabled(false);
+
+            var boss = (_boss as WarlockBossEnemy);
+
+            boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
+
+            RoomUI.SetBossLifeValue(roomData.Boss.StartingLife, roomData.Boss.StartingLife);
+
+            _enemiesInRoom.Add(_boss);
         }
 
         protected override void OnBetAccept(bool accepted)
         {
+            _netSender.ReqBossDoubleBet(accepted, S2C_ReqDoubleBet);
 
+        }
+
+        protected override void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
+        {
+            base.S2C_ReqDoubleBet(msg);
+
+            if (msg.Success == ErrorCode.Success)
+            {
+                if (msg.Bet.IsBetDoubled)
+                {
+
+                    RoomUI.SetBossLifeValue(_roomData.Boss.StartingLife, _roomData.Boss.StartingLife);
+
+                    _enemiesInRoom.AddRange(RoomUI.InstantiateCompanions(_roomData).ToList());
+
+                    for (int i = 1; i < _enemiesInRoom.Count; i++)
+                    {
+                        var enemy = _enemiesInRoom[i];
+
+                        (enemy as IEnemyBase).Init(_roomData.CompanionsData[i - 1], OnEnemyDieCliked, _camera, PoolManager);
+                        enemy.InteractionEnabled(false);
+
+                        var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == _boss.EnemyData.EnemyIndex);
+
+                        enemy.UpdateData(newEnemyData);
+
+                        if (enemy is WarlockBossEnemy)
+                        {
+                            enemy.OnBetIncreased();
+                        }
+
+                    }
+
+                    Debug.Log("Total enemies: " + _enemiesInRoom.Count);
+
+                    RoomUI.DiceUI.SpawnDices(_enemiesInRoom.Count - 1 + _roomData.StartingDiceCount);
+                }
+            }
+
+
+            base.S2C_ReqDoubleBet(msg);
         }
 
         protected override void OnClosed()
         {
-
+            // Since this is the last room, the system will destroy it automatically.
         }
 
         protected override void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res)
         {
+            //var diceEnemies = res.EnemiesDiceAntThreshold.Select(x => x as IDiceEnemyData).ToArray();
+
+
+            //--RoomUI.RevealEnemiesDice(new IEnemyBase[] { _boss }, diceEnemies);
+            RoomUI.StartCoroutine(ShowResult());
+
+            IEnumerator ShowResult()
+            {
+                // Wait until the player could see the pairing dice
+                yield return new WaitForSeconds(1f);
+
+                _playerHealth = 0;
+
+                // Get the sound start life to less battle values since it
+                _netSender.ReqPlayerRunData(msg =>
+                {
+                    _playerHealth = msg.RunData.RoundStartLife;
+                });
+
+                for (int i = 0; i < res.Results.Length; i++)
+                {
+                    var comparisonResult = res.Results[i];
+                    Debug.Log(comparisonResult.CanEnemyReceiveDamage);
+
+                    var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];
+
+                    // Update the local enemy data according the received data
+                    var newEnemyData = (NonHumanEnemyData)res.EnemiesDiceAntThreshold?.First(x => (x as NonHumanEnemyData).EnemyIndex == comparisonResult.PairCompare.EnemyIndex);
+                    enemy.UpdateData(newEnemyData);
+
+                    if (comparisonResult.IsWin)
+                    {
+                        if (comparisonResult.CanEnemyReceiveDamage)
+                        {
+                            RoomUI.SetEnemyDamageFeedback(enemy, comparisonResult.EnemyLifePairing.EndLife,
+                           $"{(comparisonResult.EnemyLifePairing.LifeOnCompare == 0 ? "" : "-")}{comparisonResult.EnemyLifePairing.LifeOnCompare}");
+                        }
+
+                    }
+                    else // If not, show the hero damage feedback
+                    {
+                        RoomUI.SetPlayerDamageFeedback(_heroController, $"-{comparisonResult.PlayerLifePairing.LifeOnCompare}");
+                    }
+
+                    // Increase enemy size temporarily
+                    enemy.ModifyScale(true);
+
+                    yield return ShowEnemyPairing(enemy, comparisonResult);
+
+                    // Set enemy size as default
+                    enemy.ModifyScale(false);
+
+                    //// If someone died in this turn, check who is an break the loop
+                    if (comparisonResult.PairCompare.IsSomeoneDead && (res.PlayerLife <= 0 || !_boss.EnemyData.IsAlive || _enemiesInRoom.All(x => !x.EnemyData.IsAlive)))
+                    {
+                        break;
+                    }
+                }
+
+                // Once the attacks end, restart some enemy values
+                _diceUIPairing.Clear();
+
+                _enemiesInRoom?.ForEach(x =>
+                {
+                    ActiveAliveEnemy(x);
+                });
+
+                _netSender.ReqPlayerRunData(msg =>
+                {
+                    CheckRoomActivityStatus();
+                });
+            }
+
+        }
+
+        protected override void CheckRoomActivityStatus()
+        {
+            base.CheckRoomActivityStatus();
+
+            _netSender.ReqBossRoomActivityResult(msg =>
+            {
+                OnGetCombatRoomActivityRequest(msg);
+            });
+
+            _netSender.ReqOrcCompTypeChange(false, default, (msg) =>
+            {
+                var boss = (_boss as WarlockBossEnemy);
+
+                boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
+
+                RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
+            });
 
         }
 
         protected override void SetEnemiesInteraction(bool enabled)
         {
-
+            for (int i = 0; i < _enemiesInRoom.Count; i++)
+            {
+                _enemiesInRoom[i].InteractionEnabled(enabled);
+            }
         }
     }
 }
