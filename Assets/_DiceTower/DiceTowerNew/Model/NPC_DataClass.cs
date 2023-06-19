@@ -16,6 +16,9 @@ namespace DiceTowerNew
         /// <summary>The minigames directly associated with tihs NPCData </summary>
         public MinigameData MinigameData { get; private set; }
 
+        /// <summary>The reward obtained according the decision taken by the player in the conversation </summary>
+        public RewardInfo RewardInfo { get; private set; }
+
         public HeroType HeroType { get; private set; }
         public bool IsBankrupt { get; set; }
 
@@ -39,6 +42,15 @@ namespace DiceTowerNew
                 MinigameData = minigameData;
             }
         }
+
+        /// <summary>
+        /// Register the reward obtained according the decision taken by the player in the conversation
+        /// </summary>
+        /// <param name="rewardInfo"></param>
+        public void RegisterReward(RewardInfo rewardInfo)
+        {
+            RewardInfo = rewardInfo;
+        }
     }
 
     [Serializable]
@@ -50,6 +62,7 @@ namespace DiceTowerNew
         public int CoinsUpdated { get; set; }
         public int CurrentLife { get; set; }
         public int PlayerMaxLife { get; set; }
+        public bool IsBankrupt { get; set; }
         public Bet Bet { get; set; }
     }
 
