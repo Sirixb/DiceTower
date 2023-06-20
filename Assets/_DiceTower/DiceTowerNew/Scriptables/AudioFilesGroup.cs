@@ -32,7 +32,11 @@ namespace DiceTowerNew
             {
                 UnityEditor.Undo.RecordObject(_target, "AudioGroupA");
                 UnityEditor.EditorUtility.SetDirty(_target);
-                _target._audioFiles[_target._audioFiles.Count - 1] = new AudioInfo();
+
+                if(_target._audioFiles.Count > 0)
+                {
+                    _target._audioFiles[_target._audioFiles.Count - 1] = new AudioInfo();
+                }
             }
 
         }
@@ -52,10 +56,10 @@ namespace DiceTowerNew
         public bool PlayOnAwake;
         public bool Loop;
 
-        [Range(0, 256)] public int Priority = 128;
-        [Range(0f, 1.0f)] public float Volume = 1;
-        [Range(0f, 3.0f)] public float Pitch = 1;
-        [Range(0f, 1.0f)] public float StereoPan;
-        [Range(0f, 1.1f)] public float ReverbZoneMix = 1;
+        [SerializeField][Range(0, 256)] public int Priority = 128;
+        [SerializeField][Range(0f, 1.0f)] public float Volume = 1;
+        [SerializeField][Range(0f, 3.0f)] public float Pitch = 1;
+        [SerializeField][Range(0f, 1.0f)] public float StereoPan;
+        [SerializeField][Range(0f, 1.1f)] public float ReverbZoneMix = 1;
     }
 }
