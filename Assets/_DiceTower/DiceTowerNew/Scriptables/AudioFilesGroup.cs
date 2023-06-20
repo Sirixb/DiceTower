@@ -10,12 +10,38 @@ namespace DiceTowerNew
     [CreateAssetMenu]
     public class AudioFilesGroup : ScriptableObject
     {
-        [SerializeField] List<AudioInfo> _audioFiles;
+        [SerializeField] public List<AudioInfo> _audioFiles;
     }
+
+#if UNITY_EDITOR
+    [UnityEditor.CustomEditor(typeof(AudioFilesGroup))]
+    public class AudioFilesGroupEditor : UnityEditor.Editor
+    {
+        private AudioFilesGroup _target;
+
+        private void OnEnable()
+        {
+            _target = target as AudioFilesGroup;
+        }
+
+        public override void OnInspectorGUI()
+        {
+            base.OnInspectorGUI();
+
+            if (GUILayout.Button("Reset last"))
+            {
+                UnityEditor.Undo.RecordObject(_target, "AudioGroupA");
+                UnityEditor.EditorUtility.SetDirty(_target);
+                _target._audioFiles[_target._audioFiles.Count - 1] = new AudioInfo();
+            }
+
+        }
+    }
+#endif
 
     [Serializable]
     public class AudioInfo
-    { 
+    {
         public string Name;
         public AudioClip Clip;
         public AudioMixerGroup Output;
@@ -26,10 +52,10 @@ namespace DiceTowerNew
         public bool PlayOnAwake;
         public bool Loop;
 
-        [Range(0, 256)] public int Priority;
-        [Range(0f, 1.0f)] public float Volume;
-        [Range(0f, 3.0f)] public float Pitch;
+        [Range(0, 256)] public int Priority = 128;
+        [Range(0f, 1.0f)] public float Volume = 1;
+        [Range(0f, 3.0f)] public float Pitch = 1;
         [Range(0f, 1.0f)] public float StereoPan;
-        [Range(0f, 1.1f)] public float ReverbZoneMix;
+        [Range(0f, 1.1f)] public float ReverbZoneMix = 1;
     }
 }
