@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using DiceTower.Dices;
 using DiceTower.Minigames;
-using DiceTowerNew;
 using UnityEngine;
 using Random = System.Random;
 using AbstractCharacterController = DiceTowerNew.AbstractCharacterController;
@@ -12,15 +11,15 @@ namespace DiceTower
 {
     public class GameplayManager_Old : MonoBehaviour
     {
-        private Dictionary<RoomType, RoomBase> rooms;
+        private Dictionary<RoomType, RoomBase_old> rooms;
         private List<MinigameController> minigames;
-        private RoomBase _currentRoom;
+        private RoomBase_old _currentRoom;
         private MinigameController _minigameController;
         private DataBaseManager _dataBaseManager;
 
         [SerializeField] private MapManager mapManager;
         [SerializeField] private UIHandler uiHandler;
-        [SerializeField] private BetUIControl betController;
+        [SerializeField] private DiceTowerNew.BetUIControl betController;
         [SerializeField] private CombatUI combatUI;
         [SerializeField] private DiceRoller diceRoller;
         [SerializeField] private PlayerData playerData;
@@ -163,11 +162,11 @@ namespace DiceTower
             _currentRoom.PlayRoom();
         }
 
-        private RoomBase GetRoom(RoomType roomType)
+        private RoomBase_old GetRoom(RoomType roomType)
         {
             if (rooms == null)
             {
-                rooms = new Dictionary<RoomType, RoomBase>();
+                rooms = new Dictionary<RoomType, RoomBase_old>();
             }
 
             if (rooms.ContainsKey(roomType))
@@ -176,11 +175,11 @@ namespace DiceTower
             }
             else
             {
-                RoomBase room = null;
+                RoomBase_old room = null;
                 switch (roomType)
                 {
                     case RoomType.Combat:
-                        room = GetComponentInChildren<CombatRoom>();
+                        room = GetComponentInChildren<CombatRoom_old>();
                         break;
                     case RoomType.NPC:
                         room = GetComponentInChildren<NPCRoom>();
@@ -195,7 +194,7 @@ namespace DiceTower
                         room = GetComponentInChildren<PvPRoom>();
                         break;
                     case RoomType.Boss:
-                        room = GetComponentInChildren<CombatRoom>();
+                        room = GetComponentInChildren<CombatRoom_old>();
                         break;
                 }
 
@@ -220,7 +219,7 @@ namespace DiceTower
             var roomMinigame = _currentRoom.GetComponent<IMinigame>();
 
             if (roomMinigame != null) roomMinigame.SetController(GetMinigameController());
-            else Debug.LogWarning($"<color=red>Couldn't get the {nameof(RoomBase)} the current room ({_currentRoom.name})</color>");
+            else Debug.LogWarning($"<color=red>Couldn't get the {nameof(RoomBase_old)} the current room ({_currentRoom.name})</color>");
 
             return roomMinigame;
 

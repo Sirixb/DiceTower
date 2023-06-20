@@ -1,4 +1,5 @@
 ﻿using DiceTower;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -63,7 +64,7 @@ namespace DiceTowerNew
                 return null;
             }
 
-           return spriteContainer.GetSprite(spriteID);
+            return spriteContainer.GetSprite(spriteID);
 
             //spriteContainer.CreateDictionary();
             //if (spriteContainer.SpriteDictionary.ContainsKey(spriteID))
@@ -81,6 +82,14 @@ namespace DiceTowerNew
 
             //return null;
         }
+
+        public string LoadTextFile(string name)
+        {
+            var file = Addressables.LoadAssetAsync<TextAsset>(name).WaitForCompletion();
+
+            return file.text;
+        }
+
         /// <summary>
         /// Loads a container with the given object ID.
         /// </summary>
@@ -122,5 +131,7 @@ namespace DiceTowerNew
         {
             return true;
         }
+
+
     }
 }

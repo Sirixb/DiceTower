@@ -14,21 +14,20 @@ namespace DiceTowerNew
 		[SerializeField] private PersistentTopUIManager _topUIManager;
 		[SerializeField] private TowerMapController _towerMapController;
 		[SerializeField] private RunActivityResultUIControl _runUIControl;
+		[SerializeField] private TowerSelectionUIControl _towerSelectionUIControl;
 
-		[SerializeField] private Camera _mainCamera;
+        [SerializeField] private Camera _mainCamera;
 		[SerializeField] private Canvas _canvasRoom;
 
 		private RoomsControllersContainer _roomsContainer;
 
-		[SerializeField] private EquipModalUIControl _equipModalUIControl;
-
 		public override void OnInit()
 		{
-			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera);
+			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager, DialogueSystemController);
 
 			_towerMapController.OnLoadRoom = OnLoadRoom;
 
-			NetSender.ReqTower(0, S2C_ReqTower);
+			NetSender.ReqTower(TowerType.Classic, S2C_ReqTower);
 
 			// _topUIManager?.Configure(NetSender);
 		}
@@ -51,8 +50,10 @@ namespace DiceTowerNew
 				NetSender.ReqPlayerRunData(msg =>
 				{
 					_towerMapController.HideMap();
-					if(_currentRoom is CombatRoomController)
-					_topUIManager.Hide();
+					if (_currentRoom is CombatRoomController or PVPRoomController or BossRoomController)
+					{ 
+						_topUIManager.Hide();
+					}
 										
 					_currentRoom.OnInitialized(msg.RunData, response.Room, PoolManager, _canvasRoom, OnRoomActivityFinished);
 				});
@@ -65,7 +66,7 @@ namespace DiceTowerNew
 
 		private void OnRoomActivityFinished(ActivityResult result)
 		{
-			_currentRoom.UI.ResultControl.ShowResult(result, () => CheckRewards(result));
+			_currentRoom.UI.ResultControl.ShowResult(AssetManager, result, () => CheckRewards(result));
 			//if (result.IsPlayerWin)
 			//{
 			//    _currentRoom.UI.ResultControl.ShowResult(result, () => CheckRewards(result));
@@ -82,21 +83,23 @@ namespace DiceTowerNew
 		// Test method, remove
 		private void CheckRewards(ActivityResult result)
 		{
-			if (result.IsPlayerWin)
+			if (result.ActivityResultType is ActivityResultType.PlayerVictory)
 			{
-				if (result.Rewards != null)
+				if (result.Rewards is not null and { Length: > 0 })
 				{
 					if (result.Rewards[0] is EquipmentReward)
 					{
 						var reward = (EquipmentReward)result.Rewards[0];
 
-						NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
+						if(reward.IsEquip)
 						{
-							Debug.Log("replace equipment: " + reward.Value.Name);
-							OnWinResult(result);
-						});
-
-						return;
+							NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
+							{
+								Debug.Log("replace equipment: " + reward.Value.Name);
+								OnWinResult(result);
+							});
+							return;
+						}
 					}
 					else if (result.Rewards[0] is CurrencyReward)
 					{
@@ -119,7 +122,7 @@ namespace DiceTowerNew
 
 				OnWinResult(result);
 			}
-			else
+			else if (result.ActivityResultType is ActivityResultType.PlayerLose)
 			{
 				NetSender.ReqEndRun((msg) =>
 				{
@@ -176,11 +179,16 @@ namespace DiceTowerNew
 
 		private void ShowRunSummaryUI(RunResult result)
 		{
-			_runUIControl.ShowResult(result, () =>
+			_runUIControl.ShowResult(AssetManager, result, () =>
 			{
 				_currentRoom?.OnClosed();
 				ScreenManager.GoTo(ScreenCategory.Home);
-			});
+				
+				// TODO: remove this, 
+				_towerSelectionUIControl.gameObject.SetActive(true);
+
+
+            });
 			_topUIManager.Show();
 		}
 

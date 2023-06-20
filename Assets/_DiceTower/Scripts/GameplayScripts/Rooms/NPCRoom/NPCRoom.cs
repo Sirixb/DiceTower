@@ -16,7 +16,7 @@ namespace DiceTower {
     /// Room that contains an NPC character, which presents you with various dialogues 
     /// that will affect your progress in one way or another
     /// </summary>
-    public class NPCRoom : RoomBase, IMinigame {
+    public class NPCRoom : RoomBase_old, IMinigame {
         [SerializeField] private Transform npcParent;
         [SerializeField] private NPCUI npcUI;
         private NPCController m_npcInstance;

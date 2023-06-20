@@ -10,9 +10,9 @@ namespace DiceTowerNew
     {
         private ServerFunctions ServerFunctions { get; }
 
-        public LocalRequestHandler()
+        public LocalRequestHandler(GameAssetsManager assetDatabase)
         {
-            ServerFunctions = new ServerFunctions(new LocalDB());
+            ServerFunctions = new ServerFunctions(new LocalDB(assetDatabase));
         }
 
         /// <summary>
@@ -25,6 +25,11 @@ namespace DiceTowerNew
             SafeInvoke(ServerFunctions.SendReqPlayerCurrency, onResult);
         }
 
+        public void ReqPVPDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendPVPDoublingBetResult, onResult, msg);
+        }
+        
         public void ReqDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult)
         {
             SafeInvoke(ServerFunctions.SendDoublingBetResult, onResult, msg);
@@ -102,6 +107,53 @@ namespace DiceTowerNew
             SafeInvoke(ServerFunctions.SendEquipmentCost, onResult, msg);
         }
 
+        public void ReqPVPPlayerDecision(C2S_ReqPVPPlayerDecision msg, Action<S2C_ResponseBase> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendPVPPlayerDecision, onResult, msg);
+        }
+        
+        public void ReqPVPStealRollDie(Action<S2C_ReqPVPStealRollDie> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendPVPStealRollDie, onResult);
+        }
+
+        public void ReqPVPCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendPVPCombatRoomResult, onResult);
+        }
+
+        public void ReqNPCPlayerDecision(C2S_ReqNPCPlayerDecision msg, Action<S2C_ReqNPCMinigame> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendNPCPlayerDecision, onResult, msg);
+        }
+
+        public void ReqNPCRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendNPCRoomActivityResult, onResult);
+        }
+
+        public void ReqMinigameRPSPlayerDecision(C2S_ReqMinigameRPSPlayerDecision msg, Action<S2C_ReqMinigameRPS> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendMinigameRPSRequest, onResult, msg);
+        }
+
+        public void ReqBossRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendBossRoomResult, onResult);
+        }
+
+        public void ReqBossDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendBossDoubleBetEquipment, onResult, msg);
+
+        }
+
+        public void ReqOrcCompTypeChange(C2S_ReqOrcBossCompTypeChange msg, Action<S2C_ResponseBase> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendOrcBossRoomCompType, onResult, msg);
+
+        }
+
         private void SafeInvoke<T1, T2>(Func<T1, T2> serverFunc, Action<T2> onResult, T1 msg) where T1 : C2S_MessageBase where T2 : S2C_ResponseBase
         {
             Invoke(serverFunc(msg), onResult);
@@ -125,5 +177,9 @@ namespace DiceTowerNew
             }
         }
 
+        public void ReqNewEquipment(C2S_EquipmentValue msg, Action<S2C_ReqEquipment> onResult)
+        {
+             SafeInvoke(ServerFunctions.SendNewEquipment, onResult, msg);
+        }
     }
 }

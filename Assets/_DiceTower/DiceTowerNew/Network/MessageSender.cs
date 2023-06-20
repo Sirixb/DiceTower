@@ -12,6 +12,7 @@ namespace DiceTowerNew
         void ReqTower(C2S_ReqTower msg, Action<S2C_ReqTower> onResult);
         void ReqTowersInfo(Action<S2C_ResponseBase> onResult);
         void ReqEndRun(Action<S2C_RunSummary> onResult);
+        void ReqPVPDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult);
         void ReqDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult);
         void ReqComparePairs(C2S_ReqPairsComparison msg, Action<S2C_ReqPairsComparison> onResult);
         void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult);
@@ -22,7 +23,17 @@ namespace DiceTowerNew
         void ReqUnlockedEquipments(Action<S2C_ReqUnlockedEquipments> onResult);
         void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> onResult);
         void ReqEquipmentUpgradeCost(C2S_EquipmentValue msg, Action<S2C_ReqEquipmentCost> onResult);
+        void ReqPVPPlayerDecision(C2S_ReqPVPPlayerDecision msg, Action<S2C_ResponseBase> onResult);
+        void ReqPVPStealRollDie(Action<S2C_ReqPVPStealRollDie> onResult);
+        void ReqPVPCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
+        void ReqNPCPlayerDecision(C2S_ReqNPCPlayerDecision msg, Action<S2C_ReqNPCMinigame> onResult);
+        void ReqNPCRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
+        void ReqMinigameRPSPlayerDecision(C2S_ReqMinigameRPSPlayerDecision msg, Action<S2C_ReqMinigameRPS> onResult);
         void GetPlayerCurrency(Action<S2C_ReqCurrency> onResult);
+        void ReqNewEquipment(C2S_EquipmentValue msg, Action<S2C_ReqEquipment> onResult);
+        void ReqBossRoomActivityResult(Action<S2C_ReqRoomResult> onResult);
+        void ReqBossDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult);
+        void ReqOrcCompTypeChange(C2S_ReqOrcBossCompTypeChange msg, Action<S2C_ResponseBase> onResult);
     }
 
     public class ClientMsgSender
@@ -44,11 +55,11 @@ namespace DiceTowerNew
             _server.ReqDiceRoll(msg, onResult);
         }
 
-        public void ReqTower(int index, Action<S2C_ReqTower> onResult)
+        public void ReqTower(TowerType type, Action<S2C_ReqTower> onResult)
         {
             var msg = new C2S_ReqTower()
             {
-                TowerIndex = index,
+                Type = type,
             };
 
             _server.ReqTower(msg, onResult);
@@ -65,7 +76,8 @@ namespace DiceTowerNew
             _server.ReqTowersInfo(onResult);
         }
 
-        public void ReqDoubleBet(bool isDoublingBet, Action<S2C_ReqDoubleBet> onResult) 
+
+        public void ReqDoubleBet(bool isDoublingBet, Action<S2C_ReqDoubleBet> onResult)
         {
             var msg = new C2S_ReqDoubleBet()
             {
@@ -73,7 +85,16 @@ namespace DiceTowerNew
             };
 
             _server.ReqDoubleBet(msg, onResult);
+        }
 
+        public void ReqBossDoubleBet(bool isDoublingBet, Action<S2C_ReqDoubleBet> onResult)
+        {
+            var msg = new C2S_ReqDoubleBet()
+            {
+                IsBetDoubled = isDoublingBet
+            };
+
+            _server.ReqBossDoubleBet(msg, onResult);
         }
 
         public void ReqComparePairs(Action<S2C_ReqPairsComparison> onResult, params PairCompare[] comparisons)
@@ -105,7 +126,6 @@ namespace DiceTowerNew
         {
             _server?.ReqPlayerRunData(onResult);
         }
-
 
         /// <summary>'Amount's' negative values means substract.</summary>
         public void ReqAddCurrency(CurrencyType type, int amount, Action<S2C_ResponseBase> onResult)
@@ -165,5 +185,88 @@ namespace DiceTowerNew
         /// <summary>Get the currency of the player according the <see cref="IRequestHandler"/> source</summary>
         /// <param name="onResult">Callback invoked when the request has a result</param>
         public void ReqGetCurrency(Action<S2C_ReqCurrency> onResult) => _server?.GetPlayerCurrency(onResult);
+
+        public void ReqNewEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ReqEquipment> onResult)
+        {
+            var msg = new C2S_EquipmentValue()
+            {
+                Type = type,
+                EquipValue = equipValue,
+            };
+
+            _server?.ReqNewEquipment(msg, onResult);
+        }
+
+        public void ReqOrcCompTypeChange(bool isForce, ComparisonType forcedCompType, Action<S2C_ResponseBase> onResult)
+        {
+            var msg = new C2S_ReqOrcBossCompTypeChange()
+            {
+                IsForceChange = isForce,
+                ForcedCompType = forcedCompType,
+            };
+
+            _server.ReqOrcCompTypeChange(msg, onResult);
+
+        }
+
+        public void ReqPVPPlayerDecision(PVPPlayerDecision decision, Action<S2C_ResponseBase> onResult)
+        {
+            var msg = new C2S_ReqPVPPlayerDecision()
+            {
+                Decision = decision,
+            };
+
+            _server.ReqPVPPlayerDecision(msg, onResult);
+        }
+
+        public void ReqPVPDoubleBet(bool isDoublingBet, Action<S2C_ReqDoubleBet> onResult)
+        {
+            var msg = new C2S_ReqDoubleBet()
+            {
+                IsBetDoubled = isDoublingBet
+            };
+
+            _server.ReqPVPDoubleBet(msg, onResult);
+        }
+
+        public void ReqPVPStealRollDie(Action<S2C_ReqPVPStealRollDie> onResult)
+        {
+            _server.ReqPVPStealRollDie(onResult);
+        }
+
+        public void ReqPVPCombatRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            _server.ReqPVPCombatRoomActivityResult(onResult);
+        }
+
+        public void ReqNPCPlayerDecision(NPCDecision decision, Action<S2C_ReqNPCMinigame> onResult)
+        {
+            var msg = new C2S_ReqNPCPlayerDecision()
+            {
+                Decision = decision,
+            };
+
+            _server.ReqNPCPlayerDecision(msg, onResult);
+        }
+        
+        public void ReqNPCRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            _server.ReqNPCRoomActivityResult(onResult);
+        }
+        
+        public void ReqMinigameRPSPlayerDecision(RockPaperScissorType decision, Action<S2C_ReqMinigameRPS> onResult)
+        {
+            var msg = new C2S_ReqMinigameRPSPlayerDecision()
+            {
+                Decision = decision,
+            };
+
+            _server.ReqMinigameRPSPlayerDecision(msg, onResult);
+        }
+        
+        public void ReqBossRoomActivityResult(Action<S2C_ReqRoomResult> onResult)
+        {
+            _server.ReqBossRoomActivityResult(onResult);
+        }
     }
 }

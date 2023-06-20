@@ -1,8 +1,5 @@
-﻿using Doozy.Runtime.Mody.Actions;
-using System;
-using System.Collections;
+﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -12,9 +9,12 @@ namespace DiceTowerNew
     {
         EnemyPool,
         PlayerDicePool,
+        EnemyDicePool,
         RoomUIPool,
-        HeroPool,
-
+        HeroFrontPool,
+        HeroBackPool,
+        NPCPool,
+        MinigamePool,
     }
 
     /// <summary>
@@ -33,23 +33,6 @@ namespace DiceTowerNew
         {
             _assetsManager = assetDatabase;
             _poolDictionary = new Dictionary<PoolType, Dictionary<Type, IObjectPool<MonoBehaviour>>>();
-        }
-
-
-        /// <summary>
-        /// Spawns an object from the pool.
-        /// </summary>
-        /// <param name="id">The identifier of the object pool</param>
-        /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
-        /// <returns>A MonoBehaviour object</returns>
-        public T Spawn<T>(PoolType id, string objectID) where T : MonoBehaviour
-        {
-            if (!_poolDictionary.ContainsKey(id))
-            {
-                CreatePool<T>(id, objectID, null);
-            }
-
-            return (T)_poolDictionary[id][typeof(T)].Get();
         }
 
         /// <summary>
@@ -93,18 +76,26 @@ namespace DiceTowerNew
         /// <param name="parent">The Transform of the parent of the spawned object</param>
         /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
         /// <returns>A MonoBehaviour object</returns>
-        public T Spawn<T>(PoolType id, string objectID, Vector3 position, Transform parent) where T : MonoBehaviour
+        public T Spawn<T>(PoolType id, string objectID, Vector3? position = null, Transform parent = null) where T : MonoBehaviour
         {
+            // Check if the pool exists
             if (!_poolDictionary.ContainsKey(id) || !_poolDictionary[id].ContainsKey(typeof(T)))
             {
                 CreatePool<T>(id, objectID, parent);
             }
 
-            //_poolDictionary[id].Get(out MonoBehaviour spawnedObject);
             var spawnedObject = GetPooledPobject<T>(id).Get();
-
-            spawnedObject.transform.position = position;
-            spawnedObject.transform.parent = parent;
+            if (spawnedObject is not null)
+            {
+                var localScale = spawnedObject.transform.localScale;
+                spawnedObject.transform.position = position ?? spawnedObject.transform.position;
+                spawnedObject.transform.SetParent(parent);
+                spawnedObject.transform.localScale = localScale;
+            }
+            else
+            {
+                Debug.LogWarning($"<color=red>Was not possible get {objectID} addressable</color>");
+            }
 
             return (T)spawnedObject;
         }
@@ -118,6 +109,12 @@ namespace DiceTowerNew
         private MonoBehaviour IntializePool<T>(PoolType id, string objectID, Transform parent) where T : MonoBehaviour
         {
             MonoBehaviour prefab = _assetsManager.LoadPrefab<T>(objectID);
+            if (prefab is null) 
+            {
+                Debug.LogWarning($"<color=red>Is not possible instantiate {id}</color>\n\n<color=yellow>There isn't any addressable with key {objectID} with component {typeof(T).Name}</color>");
+                return null;
+            }
+
             MonoBehaviour objectBase = UnityEngine.Object.Instantiate(prefab, parent);
 
             if (objectBase.GetComponent<IPoolObject>() != null)
@@ -143,7 +140,7 @@ namespace DiceTowerNew
         /// <param name="objectBase">The MonoBehaviour object to take from the pool</param>
         private void TakeFromPool(MonoBehaviour objectBase)
         {
-            objectBase.gameObject.SetActive(true);
+            objectBase?.gameObject.SetActive(true);
         }
 
         /// <summary>
@@ -152,12 +149,15 @@ namespace DiceTowerNew
         /// <param name="objectBase">The MonoBehaviour object to remove from the pool</param>
         private void RemoveFromPool(MonoBehaviour objectBase)
         {
-            objectBase.gameObject.SetActive(false);
+            objectBase?.gameObject.SetActive(false);
         }
 
         private void OnDestroyObject(MonoBehaviour obj)
         {
-            UnityEngine.Object.Destroy(obj.gameObject);
+            if (obj is not null and { gameObject: not null }) 
+            {
+                UnityEngine.Object.Destroy(obj.gameObject);
+            }
         }
 
         public void DestroyPools()

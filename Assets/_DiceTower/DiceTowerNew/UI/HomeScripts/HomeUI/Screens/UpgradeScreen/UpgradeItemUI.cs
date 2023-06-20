@@ -9,22 +9,47 @@ using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
-    public class UpgradeItemUI : MonoBehaviour
+    public class UpgradeItemUI : EquipmentUI
     {
-        [SerializeField] private Image _icon;
-        [SerializeField] private TextMeshProUGUI _levelText;
+        [SerializeField] private Image _containerImage;
+        [SerializeField] private Sprite _redContainer;
+        [SerializeField] private Sprite _yellowContainer;
+        [SerializeField] private GameObject _upgradeIconObject;
 
         public Action OnClick { get; set; }
         [SerializeField] private UIButton _button;
 
-        public void SetInfo(Sprite icon, string level)
+      
+        public void SetInfo(Sprite icon, int level, bool enabled)
         {
             _icon.sprite = icon;
-            _levelText.text = level;
+            _levelText.text = level.ToString();
+
+            _button.enabled = enabled;
 
             _button.onClickEvent.RemoveAllListeners();
-            _button.onClickEvent.AddListener(_OnClick);
+            _levelText.transform.parent.gameObject.SetActive(enabled);
+            SetUpgradeIconEnable(enabled);
+
+            if (enabled)
+            {
+                _icon.color = Color.white;
+                _containerImage.sprite = _redContainer;
+                _button.onClickEvent.AddListener(_OnClick);
+            }
+            else
+            {
+                _icon.color = Color.black;
+                _containerImage.sprite = _yellowContainer;
+            }
         }
+
+        public void SetUpgradeIconEnable(bool enabled)
+        {
+            _upgradeIconObject.SetActive(enabled);
+
+        }
+
 
         public void _OnClick()
         {

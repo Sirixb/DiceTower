@@ -20,12 +20,8 @@ namespace DiceTowerNew {
 	[Serializable]
 	public class S2C_ReqDiceRoll : S2C_ResponseBase
 	{
-		public List<Die> Dice { get; private set; }
+		public (Die, Effect)[] Dice { get; set; }
 		public SetType Set { get; set; }
-		public S2C_ReqDiceRoll()
-		{
-			Dice = new List<Die>();
-		}
 	}
 
 	[Serializable]
@@ -43,11 +39,12 @@ namespace DiceTowerNew {
 	[Serializable]
 	public class S2C_ReqPairsComparison : S2C_ResponseBase
 	{
-		// TODO: make this an array.
 		public PairCompareResultBase[] Results { get; protected set; }
+        public int PlayerLife { get; set; }
+        public IDiceAndThresholdBaseEnemyData[] EnemiesDiceAntThreshold { get; set; }
 
-		// A deserializer might need this
-		protected S2C_ReqPairsComparison() { }
+        // A deserializer might need this
+        protected S2C_ReqPairsComparison() { }
 
 		public S2C_ReqPairsComparison(int arraySize)
 		{
@@ -65,12 +62,13 @@ namespace DiceTowerNew {
 	}
 	
 	[Serializable]
-	public class S2C_ReqDoubleBet : S2C_ResponseBase
+	public class S2C_ReqPVPBet : S2C_ResponseBase
 	{
+		public bool IsBet { get; set; }
 		public Bet Bet { get; set; }
 	}
-
-	[Serializable]
+	
+    [Serializable]
 	public class S2C_ReqTowerNextFloor : S2C_ResponseBase
 	{
 		public int FloorIndex { get; set; }
@@ -123,20 +121,75 @@ namespace DiceTowerNew {
 	[Serializable]
 	public class S2C_ReqUnlockedEquipments : S2C_ResponseBase
 	{
-		public List<Equipment> Equipment { get; set; }
+		public Equipment[] UnlockedEquipment { get; set; }
+		public Dictionary<EquipmentType, int> AllEquipmentCount { get; set; }
 
 		public S2C_ReqUnlockedEquipments()
 		{
-			Equipment = new List<Equipment>();
+			AllEquipmentCount = new Dictionary<EquipmentType, int>();
 		}
+	}
+
+	[Serializable]
+	public class S2C_ReqEquipmentCost : S2C_ResponseBase
+	{
+		public EquipmentType EquipmentType { get; set; }
+		public AbstractEnum Value { get; set; }
+		public EquipmentUpgradeCost Cost { get; set; }
+		public int PlayerCoins { get; set; }
+	}
+   
+	[Serializable]
+	public class S2C_ReqEquipment : S2C_ResponseBase
+	{
+		public EquipmentReward EquipmentReward{get;set;}
+		public Equipment CurrentEquipment{get;set;}
+		public List<Equipment> CurrentPlayerEquipment{get;set;}
+		
+		public S2C_ReqEquipment()
+		{
+			CurrentPlayerEquipment = new List<Equipment>();
+		}
+	}
+	
+	[Serializable]
+	public class S2C_ReqPVPStealRollDie : S2C_ResponseBase
+	{
+		public PVPStealResultType StealResultType { get; set; }
+		public int DieValue { get; set; }
+		public int AmountStolen { get; set; }
+        public HumanEnemyData NemesisData { get; set; }
+        public PlayerRunData RunData { get; set; }
     }
 
     [Serializable]
-    public class S2C_ReqEquipmentCost : S2C_ResponseBase
+    public class S2C_ReqDoubleBet : S2C_ResponseBase
     {
-        public EquipmentType EquipmentType { get; set; }
-        public AbstractEnum Value { get; set; }
-        public EquipmentUpgradeCost Cost { get; set; }
-		public int PlayerCoins { get; set; }
-	}
+        public Bet Bet { get; set; }
+        public EnemyBaseData[] Enemies { get; set; }
+    }
+	
+	[Serializable]
+    public class S2C_ReqNPCMinigame : S2C_ResponseBase
+    {
+        public MinigameData MinigameData { get; set; }
+		public RewardInfo RewardInfo { get; set; }
+		public bool IsBankrupt{ get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqNPCChallengeBet : S2C_ResponseBase
+    {
+        public Bet Bet { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqMinigameRPS : S2C_ResponseBase
+    {
+        public RockPaperScissorType PlayerResultType { get; set; }
+        public RockPaperScissorType NPCResultType { get; set; }
+        public MinigameResult MinigameResult { get; set; }
+        public PlayerRunData RunData { get; set; }
+        public RewardInfo[] Rewards { get; set; }
+    }
 }

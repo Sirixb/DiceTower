@@ -1,0 +1,435 @@
+﻿using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
+
+namespace DiceTowerNew
+{
+    public class LocalDB : IDBHandler
+    {
+        private PlayerRunData _playerRunData;
+        private TowerInfo _towerData;
+        private PlayerData _playerData;
+
+        private FloorInfo _currentFloorInfo;
+
+        private IRoomBaseData[][] _currentRoomsData;
+        private Dictionary<EquipmentType, List<Equipment>> _equipmentDatabase;
+        private Dictionary<CurrencyType, int> _currencies;
+        private List<Equipment> _unlockedEquipment;
+        private List<Equipment> _unlockableEquipment;
+
+        private EquipmentUpgradeCost _defaultUpgradeCost;
+
+        private Dictionary<EquipmentType, Dictionary<int, EquipmentUpgradeCost>> _equipUpgradeCostByValue;
+        private List<EnemyRaceType> _enemiesInCombat;
+        private Dictionary<EnemyRaceType, Effect> _enemyWeakness;
+        private (Die, Effect)[] _playerCurrentDices;
+
+        private Dictionary<TowerType, TowerLayout> _towerLayouts;
+		private NPCRoomTitleData _minigameDatabase;
+
+        public LocalDB(GameAssetsManager assetDatabase)
+        {
+            InitEquipmentDatabase(assetDatabase);
+
+            _enemyWeakness = new Dictionary<EnemyRaceType, Effect>()
+            {
+                { EnemyRaceType.Goblin, Effect.Poison },
+                { EnemyRaceType.WarlockBoss, Effect.Electricity },
+
+            };
+
+            var equipment = new PlayerEquipment();
+
+            equipment.SetEquipment(EquipmentType.Sword, SwordEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Helmet, HelmetEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Armor, ArmorEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Gloves, GlovesEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Belt, BeltEquipment.Default);
+            equipment.SetEquipment(EquipmentType.Boots, BootsEquipment.Default);
+
+            _defaultUpgradeCost = new EquipmentUpgradeCost()
+            {
+                Currencies = { (CurrencyType.CO, 5) },
+                Resources = { /*Maybe nothing?*/ }
+            };
+
+            var helmetsUpgradeCost = new Dictionary<int, EquipmentUpgradeCost>()
+            {
+                { (int)HelmetEquipment.Default, new EquipmentUpgradeCost() { Currencies = { (CurrencyType.CO, 5) } } },
+                //{ (int)HelmetEquipment.PoisonousHelmet, new EquipmentUpgradeCost() { Currencies = { (CurrencyType.CO, 10) } } },
+            };
+
+            // TODO: add the other equipments
+            _equipUpgradeCostByValue = new Dictionary<EquipmentType, Dictionary<int, EquipmentUpgradeCost>>()
+            {
+                { EquipmentType.Helmet, helmetsUpgradeCost }
+            };
+
+            _currencies = new Dictionary<CurrencyType, int>()
+            {
+                { CurrencyType.CO, 12 },
+                { CurrencyType.DM, 0 },
+                { CurrencyType.HC, 0 },
+                { CurrencyType.IR, 0 },
+                { CurrencyType.KY, 0 },
+                { CurrencyType.LT, 0 },
+
+            };
+
+            _playerData = new PlayerData()
+            {
+                Life = 10,
+                Equipment = equipment,
+                Hero = new HeroData() { Hero = HeroType.Warrior },
+                Intuition = 0
+            };
+
+            _playerRunData = new PlayerRunData() { Life = _playerData.Life, Equipment = _playerData.Equipment };
+
+
+            var classicTowerLayout = new TowerLayout()
+            {
+                Boss = EnemyRaceType.WarlockBoss,
+                EnemiesRaces = new EnemyRaceType[]
+                {
+                    EnemyRaceType.Goblin
+                }
+            };
+
+            _towerLayouts = new Dictionary<TowerType, TowerLayout>()
+            {
+                { TowerType.Classic, classicTowerLayout }
+            };
+
+            UnityEngine.Debug.Log("Init db");
+
+			_minigameDatabase = new NPCRoomTitleData()
+			{
+				minigameDatas = new MinigameData[] 
+				{
+					new RockPaperScissorData(),
+				},
+				conversationModels = new ConversationData[]
+				{ 
+					new ConversationData("The distracted buddhist monk who is lost in the tower", NPCType.Monk)
+				}
+			};
+        }
+
+
+        private void InitEquipmentDatabase(GameAssetsManager assetDatabase)
+        {
+            _unlockedEquipment = new List<Equipment>();
+            _unlockableEquipment = new List<Equipment>();
+
+
+            var str = assetDatabase.LoadTextFile(Consts.IDs.EquipmentData);
+
+            _equipmentDatabase = JsonConvert.DeserializeObject<Dictionary<EquipmentType, List<Equipment>>>(str);
+
+            var total = 0;
+            foreach (var item in _equipmentDatabase)
+            {
+                foreach (var equipment in item.Value)
+                {
+                    total++;
+                    if (equipment.EquipValue != 0)
+                    {
+                        _unlockableEquipment.Add(equipment);
+                    }
+                }
+            }
+            UnityEngine.Debug.Log("Total: " + total + ", Locked: " + _unlockableEquipment.Count);
+            //         // REMOVE THIS!
+            //WriteUnlockedEquipment(EquipmentType.Belt, BeltEquipment.MiddleComfort);
+
+
+            //for (int i = 0; i < _equipmentDatabase.Count; i++)
+            //{
+            //	_unlockedEquipment.Add(_equipmentDatabase.ElementAt(i).Value[0]);
+            //}
+
+            /*
+			  Sword,
+		Helmet,
+		Armor,
+		Gloves,
+		Belt,
+		Boots*/
+        }
+
+        // This will act like playfab
+        public PlayerData GetPlayerData()
+        {
+            return _playerData;
+        }
+
+        public PlayerRunData GetPlayerRunData()
+        {
+            return _playerRunData;
+        }
+
+        public FloorInfo GetCurrentFloorInfo()
+        {
+            return _currentFloorInfo;
+        }
+
+        public void WriteFloorInfo(int floor, int roomIndex)
+        {
+            _currentFloorInfo.FloorIndex = floor;
+            _currentFloorInfo.RoomIndex = roomIndex;
+        }
+
+        public void WritePlayerData(PlayerData data)
+        {
+            _playerData = data;
+        }
+
+        public void WritePlayerRunData(PlayerRunData runData)
+        {
+            _playerRunData = runData;
+        }
+
+        public TowerInfo GetCurrentTowerInfo()
+        {
+            return _towerData;
+        }
+
+        public void WriteCurrentTowerInfo(TowerInfo data)
+        {
+            _towerData = data;
+        }
+
+        public IRoomBaseData[][] GetCurrentRooms()
+        {
+            return _currentRoomsData;
+        }
+
+
+        public void WriteRoomsData(IRoomBaseData[][] rooms)
+        {
+            _currentRoomsData = rooms;
+        }
+
+        public Dictionary<EquipmentType, List<Equipment>> GetEquipmentsData()
+        {
+            return _equipmentDatabase;
+        }
+
+        public void RestartRunData()
+        {
+            _currentRoomsData = null;
+
+            _towerData = null;
+
+            _currentFloorInfo = default;
+
+            _playerRunData = new PlayerRunData()
+            {
+                Life = _playerData.Life,
+                TotalCoins = _currencies[CurrencyType.CO],
+                Equipment = _playerData.Equipment,
+            };
+        }
+
+        public IRoomBaseData GetCurrentRoomData()
+        {
+            return _currentRoomsData[_currentFloorInfo.FloorIndex][_currentFloorInfo.RoomIndex];
+        }
+
+        public void WriteCurrentRoomData(IRoomBaseData roomBaseData)
+        {
+            _currentRoomsData[_currentFloorInfo.FloorIndex][_currentFloorInfo.RoomIndex] = roomBaseData;
+        }
+
+        public void WriteCurrency(CurrencyType type, int amount)
+        {
+            _currencies[type] = amount;
+        }
+
+        public Dictionary<CurrencyType, int> GetCurrency()
+        {
+            return _currencies;
+        }
+
+        public List<Equipment> GetUnlockedEquipment()
+        {
+            return _unlockedEquipment;
+        }
+       
+        public void WriteUnlockedEquipment(EquipmentType type, AbstractEnum value)
+        {
+            var equipment = _equipmentDatabase[type][value.EnumValue];
+
+            if (!_unlockedEquipment.Contains(equipment))
+            {
+                _unlockedEquipment.Add(equipment);
+            }
+        }
+
+        public void WriteUpgradeEquipment(EquipmentType type, AbstractEnum equipValue)
+        {
+            var equipment = _equipmentDatabase[type].First(x => x.EquipValue.EnumValue == equipValue.EnumValue);
+
+            // for test only increase the level and dices value.
+            equipment.Level++;
+
+            for (int i = 0; i < equipment.Dices.Length; i++)
+            {
+                var dieFace = equipment.Dices[i];
+                dieFace.DieValue++;
+
+                equipment.Dices[i] = dieFace;
+            }
+        }
+
+        public EquipmentUpgradeCost GetEquipUpgradeCost(EquipmentType type, AbstractEnum value)
+        {
+            var cost = _defaultUpgradeCost;
+
+            if (_equipUpgradeCostByValue.TryGetValue(type, out var values))
+            {
+                if (values.TryGetValue(value.EnumValue, out var upgradeCost))
+                {
+                    cost = upgradeCost;
+                }
+            }
+
+            return cost;
+        }
+
+        public HumanEnemyData FindPVPEnemyData(int equipmentToUseQuantity)
+        {
+            var equipments = new EnemyEquipment[6]
+            {
+                new EnemyEquipment(0)
+                {
+                    EquipmentType = EquipmentType.Sword,
+                    EquipValue = SwordEquipment.Default,
+                    Dices = new Die[] {
+                        new Die() { DieValue = 1, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 5, IsCritic = false  }
+                    }
+                },
+                new EnemyEquipment(1)
+                {
+                    EquipmentType = EquipmentType.Armor,
+                    EquipValue = ArmorEquipment.Default,
+                    Dices = new Die[] {
+                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = 2, IsCritic = false  },
+                        new Die() { DieValue = 4, IsCritic = false  }
+                    }
+                },
+                new EnemyEquipment(2)
+                {
+                    EquipmentType = EquipmentType.Gloves,
+                    EquipValue = GlovesEquipment.Default,
+                    Dices = new Die[]{
+                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = 4, IsCritic = false  },
+                        new Die() { DieValue = 5, IsCritic = false  }
+                    }
+                },
+                new EnemyEquipment(3)
+                {
+                    EquipmentType = EquipmentType.Helmet,
+                    EquipValue = HelmetEquipment.Default,
+                    Dices = new Die[] {
+                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  }
+                    }
+                },
+                new EnemyEquipment(4)
+                {
+                    EquipmentType = EquipmentType.Boots,
+                    EquipValue = BootsEquipment.Default,
+                    Dices = new Die[] {
+                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = -2, IsCritic = false  },
+                        new Die() { DieValue = 5, IsCritic = false  }
+                    }
+                },
+                new EnemyEquipment(5)
+                {
+                    EquipmentType = EquipmentType.Belt,
+                    EquipValue = BeltEquipment.Default,
+                    Dices = new Die[]{
+                        new Die() { DieValue = -3, IsCritic = false  },
+                        new Die() { DieValue = -3, IsCritic = false  },
+                        new Die() { DieValue = 7, IsCritic = false  }
+                    }
+                }
+            };
+
+            return new HumanEnemyData(equipmentToUseQuantity, equipments)
+            {
+                ID = "0000",
+                DisplayName = "Nemesis",
+                EnemyType = HeroType.Warrior,
+            };
+        }
+
+        public EnemyRaceType[] GetCurrentEnemiesInCombat()
+        {
+            return _enemiesInCombat.ToArray();
+        }
+
+        public void WriteCurrentEnemiesInCombat(EnemyRaceType[] enemies)
+        {
+            _enemiesInCombat = enemies.ToList();
+        }
+
+        public Effect GetEnemyWeakness(EnemyRaceType raceType)
+        {
+            return _enemyWeakness[raceType];
+        }
+
+        public (Die, Effect)[] GetPlayerCurrentDices()
+        {
+            return _playerCurrentDices;
+        }
+
+        public void WritePlayerCurrentDices((Die, Effect)[] dices)
+        {
+            _playerCurrentDices = dices.ToArray();
+        }
+
+        public TowerLayout GetTowerLayoutInfo(TowerType type)
+        {
+            if (_towerLayouts.TryGetValue(type, out var layout))
+            {
+                return layout;
+            }
+
+            UnityEngine.Debug.LogError($"Cannot find layout of tower {type}, maybe is not added.");
+
+            return null;
+        }
+
+        public MinigameData GetRandomMinigame()
+        {
+            return _minigameDatabase?.minigameDatas
+				?.ToList()
+				?.MixUp()
+				?.FirstOrDefault();
+        }
+
+        public ConversationData GetRandomNPCConversation()
+        {
+            return _minigameDatabase?.conversationModels
+                ?.ToList()
+                ?.MixUp()
+                ?.FirstOrDefault();
+}
+        public List<Equipment> GetUnlockableEquipments()
+        {
+            return _unlockableEquipment.ToList();
+        }
+    }
+}

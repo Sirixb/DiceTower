@@ -15,7 +15,7 @@ namespace DiceTowerNew
     [Serializable]
     public class C2S_ReqTower : C2S_MessageBase
     {
-        public int TowerIndex { get; set; }
+        public TowerType Type { get; set; }
     }
 
     [Serializable]
@@ -56,4 +56,30 @@ namespace DiceTowerNew
         [JsonProperty] public int Amount { get; set; }
 
     }
+
+    [Serializable]
+    public class C2S_ReqPVPPlayerDecision : C2S_MessageBase
+    {
+        [JsonProperty] public PVPPlayerDecision Decision { get; set; }
+    }
+    
+    [Serializable]
+    public class C2S_ReqNPCPlayerDecision : C2S_MessageBase
+    {
+        [JsonProperty] public NPCDecision Decision { get; set; }
+    }
+
+    [Serializable]
+    public class C2S_ReqMinigameRPSPlayerDecision : C2S_MessageBase
+    {
+        [JsonProperty] public RockPaperScissorType Decision { get; set; }
+    }
+
+    [Serializable]
+    public class C2S_ReqOrcBossCompTypeChange : C2S_MessageBase
+    {
+        [JsonProperty] public bool IsForceChange { get; set; }
+        [JsonProperty] public ComparisonType ForcedCompType { get; set; } = ComparisonType.Even;
+    }
+    
 }

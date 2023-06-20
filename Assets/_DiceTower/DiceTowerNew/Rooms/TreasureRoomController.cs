@@ -8,13 +8,15 @@ namespace DiceTowerNew
 	{
 		private ClientMsgSender clientSender;
 		private Camera camera;
+		private GameAssetsManager _assetManager;
 
 		private PlayerRunData _playerRunData;
 		private UnityAction<WheelPiece> onSpinEndEventInController;
-		public TreasureRoomController(ClientMsgSender clientSender, Camera camera)
+		public TreasureRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager)
 		{
 			this.clientSender = clientSender;
 			this.camera = camera;
+			this._assetManager = assetManager;
 		}
 
 		protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data)
@@ -24,6 +26,7 @@ namespace DiceTowerNew
 			_playerRunData = playerRunData;
 
 			RoomUI.RouletteController.onSpinEndEventResult += CheckRoomActivityStatus;
+			RoomUI.TreasureResult.Init(clientSender,_assetManager);
 
 		}
 
@@ -39,12 +42,12 @@ namespace DiceTowerNew
 			}
 			else
 			{
-				reward = new EquipmentReward() { Type = EquipmentType.Sword, Value = SwordEquipment.MasterSword };
+				reward = new EquipmentReward() { Type = EquipmentType.Sword, Value = (SwordEquipment)2 };
 			}
 
 			OnRoomActivityFinished.Invoke(new TreasureRoomActivityResult()
 			{
-				IsPlayerWin = true,
+				ActivityResultType = ActivityResultType.PlayerVictory,
 				Rewards = new RewardInfo[] { reward },
 				Label = prize.Label,
 				Icon = prize.Icon
