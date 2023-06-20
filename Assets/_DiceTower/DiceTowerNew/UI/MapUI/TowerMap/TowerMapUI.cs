@@ -8,116 +8,183 @@ using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
-	public class TowerMapUI : MonoBehaviour
-	{
-		[SerializeField] private ScrollRect _scroll;
-		[SerializeField] private RectTransform _rowsParent;
+    public class TowerMapUI : MonoBehaviour
+    {
+        [SerializeField] private ScrollRect _scroll;
+        [SerializeField] private RectTransform _rowsParent;
 
-		// Delete this two
-		[SerializeField] private RectTransform _levelNode_TEST;
-		[SerializeField] private Sprite[] _Icons_Test;
-		[SerializeField] private TowerMapFloorUI _rowPrefab_TEST;
-		[SerializeField] private ContentSizeFitter _contentSizeFitter;
+        [SerializeField] private RectTransform _levelNode_TEST;
+        [SerializeField] private TowerMapDecoratorUI _floorSeparatorPrefab;
+        [SerializeField] private TowerMapDecoratorUI _nodePlaceholderPrefab;
 
-		private List<TowerMapFloorUI> _floors;
-		[SerializeField] private bool _hasQuestionMark;
+        [SerializeField] private Sprite[] _Icons_Test;
+        [SerializeField] private TowerMapFloorUI _rowPrefab_TEST;
+        [SerializeField] private ContentSizeFitter _contentSizeFitter;
+        [SerializeField] private RectTransform _scrollContent;
 
-		private void DestroyNodes()
-		{
-			for (int i = 0; i < _floors.Count; i++)
-			{
-				Destroy(_floors[i].gameObject);
-			}
+        private List<TowerMapFloorUI> _floors;
+        [SerializeField] private bool _hasQuestionMark;
 
-			_floors.Clear();
-		}
 
-		public void Init(TowerFloorInfo[] floorsData, Action<int, int> onRoomNodeClickCallback)
-		{
-			if (_floors == null)
-			{
-				_floors = new List<TowerMapFloorUI>();
-			}
-			
-			#if !UNITY_EDITOR
+        [SerializeField] private Sprite _mainFloorSeparator;
+
+        [SerializeField] private Sprite[] _T1NodePlaceHolderSprite;
+        [SerializeField] private Sprite[] _T1FloorSeparatorSprites;
+
+        private List<GameObject> _decorations;
+
+        public void Init(TowerFloorInfo[] floorsData, Action<int, int> onRoomNodeClickCallback)
+        {
+            if (_floors == null)
+            {
+                _decorations = new List<GameObject>();
+                _floors = new List<TowerMapFloorUI>();
+            }
+
+#if !UNITY_EDITOR
 			_hasQuestionMark = true;
-			#endif
-			
-			DestroyNodes();
+#endif
 
-			gameObject.SetActive(true);
-			for (int i = 0; i < floorsData.Length; i++)
-			{
-				var row = Instantiate(_rowPrefab_TEST, _rowsParent).GetComponent<TowerMapFloorUI>();
+            DestroyAllObjects();
 
-				row.name = "Row: " + (i + 1);
+            gameObject.SetActive(true);
 
-				_floors.Add(row);
+            var floorsLength = floorsData.Length;
 
-				for (int j = 0; j < floorsData[i].RoomTypes.Length; j++)
-				{
-					var room = floorsData[i].RoomTypes[j];
+            var nodeDecoratorIndex = 0;
 
-					var nodeTest = Instantiate(_levelNode_TEST).GetComponent<TowerRoomNodeUI>();
-					row.AddNode(nodeTest);
+            for (int i = 0; i < floorsLength; i++)
+            {
+                var separator = Instantiate(_floorSeparatorPrefab, _rowsParent);
 
+                var floorSeparatorIndex = UnityEngine.Random.Range(0, _T1FloorSeparatorSprites.Length);
 
-					var rowIndex = i;
-					var roomIndex = j;
+                separator.SetSprite(i == 0 ? _mainFloorSeparator : _T1FloorSeparatorSprites[floorSeparatorIndex]);
 
-					nodeTest.OnClick = () =>
-					{
-						onRoomNodeClickCallback(rowIndex, roomIndex);
-					};
+                _decorations.Add(separator.gameObject);
 
-					// testing, please remove this.
-					if (room == RoomType.Combat)
-					{
-						nodeTest.SetIcon(_Icons_Test[0], TowerNodeSize.Normal, false);
-					}
-					else if (room == RoomType.Treasure)
-					{
-						nodeTest.SetIcon(_Icons_Test[1], TowerNodeSize.Normal, _hasQuestionMark);
-					}
-					else if (room == RoomType.NPC)
-					{
-						nodeTest.SetIcon(_Icons_Test[2], TowerNodeSize.Normal, _hasQuestionMark);
-					}
-					else if (room == RoomType.PVP)
-					{
-						nodeTest.SetIcon(_Icons_Test[3], TowerNodeSize.Normal, _hasQuestionMark);
-					}
-					else if (room == RoomType.Boss)
-					{
-						nodeTest.SetIcon(_Icons_Test[4], TowerNodeSize.Big, false);
-					}
-				}
-			}
+                var row = Instantiate(_rowPrefab_TEST, _rowsParent).GetComponent<TowerMapFloorUI>();
 
-			_contentSizeFitter.gameObject.SetActive(false);
+                row.name = "Row: " + (i + 1);
+
+                _floors.Add(row);
+
+                var roomCount = floorsData[i].RoomTypes.Length;
+
+                if(nodeDecoratorIndex == _T1NodePlaceHolderSprite.Length)
+                {
+                    nodeDecoratorIndex = 0;
+                }
+                
+                for (int j = 0; j < roomCount; j++)
+                {
+                    if (roomCount <= 2 && j == 0 && i + 1 < floorsLength)
+                    {
+                        var nodePlaceholder = Instantiate(_nodePlaceholderPrefab, row.transform);
+
+                        nodePlaceholder.SetSprite(_T1NodePlaceHolderSprite[nodeDecoratorIndex]);
+
+                        _decorations.Add(nodePlaceholder.gameObject);
+                    }
+
+                    var room = floorsData[i].RoomTypes[j];
+
+                    var nodeTest = Instantiate(_levelNode_TEST).GetComponent<TowerRoomNodeUI>();
+                    row.AddNode(nodeTest);
 
 
-			StartCoroutine(UpdateFitter());
-		}
+                    var rowIndex = i;
+                    var roomIndex = j;
 
-		private IEnumerator UpdateFitter()
-		{
-			yield return null;
-			_contentSizeFitter.gameObject.SetActive(true);
-		}
+                    nodeTest.OnClick = () =>
+                    {
+                        onRoomNodeClickCallback(rowIndex, roomIndex);
+                    };
 
-		public void UpdateNodeLockState(TowerFloorInfo[] floorsData, int currentFloorIndex)
-		{
-			for (int i = 0; i < floorsData.Length; i++)
-			{
-				for (int j = 0; j < floorsData[i].RoomTypes.Length; j++)
-				{
-					var node = _floors[i].GetNode(j);
-					node.SetUnlockState(currentFloorIndex == i);
+                    // testing, please remove this.
+                    if (room == RoomType.Combat)
+                    {
+                        nodeTest.SetIcon(_Icons_Test[0], TowerNodeSize.Normal, false);
+                    }
+                    else if (room == RoomType.Treasure)
+                    {
+                        nodeTest.SetIcon(_Icons_Test[1], TowerNodeSize.Normal, _hasQuestionMark);
+                    }
+                    else if (room == RoomType.NPC)
+                    {
+                        nodeTest.SetIcon(_Icons_Test[2], TowerNodeSize.Normal, _hasQuestionMark);
+                    }
+                    else if (room == RoomType.PVP)
+                    {
+                        nodeTest.SetIcon(_Icons_Test[3], TowerNodeSize.Normal, _hasQuestionMark);
+                    }
+                    else if (room == RoomType.Boss)
+                    {
+                        nodeTest.SetIcon(_Icons_Test[4], TowerNodeSize.Big, false);
+                    }
 
-				}
 
-			}
-		}
-	}
+                    if (roomCount <= 2 && j + 1 == roomCount && i + 1 < floorsLength)
+                    {
+                        var nodePlaceholder = Instantiate(_nodePlaceholderPrefab, row.transform);
+                        nodePlaceholder.SetSprite(_T1NodePlaceHolderSprite[nodeDecoratorIndex]);
+
+                        _decorations.Add(nodePlaceholder.gameObject);
+                    }
+                }
+
+                nodeDecoratorIndex++;
+            }
+
+            _contentSizeFitter.gameObject.SetActive(false);
+
+
+            StartCoroutine(UpdateFitter());
+        }
+
+        private IEnumerator UpdateFitter()
+        {
+            yield return null;
+
+            _contentSizeFitter.gameObject.SetActive(true);
+
+            yield return null;
+
+            var sizeDelta = _rowsParent.sizeDelta;
+
+            sizeDelta.y = sizeDelta.y / 2;
+            _scrollContent.sizeDelta = sizeDelta;
+        }
+
+        public void UpdateNodeLockState(TowerFloorInfo[] floorsData, int currentFloorIndex)
+        {
+            for (int i = 0; i < floorsData.Length; i++)
+            {
+                for (int j = 0; j < floorsData[i].RoomTypes.Length; j++)
+                {
+                    var node = _floors[i].GetNode(j);
+                    node.SetUnlockState(currentFloorIndex == i);
+
+                }
+
+            }
+        }
+
+        // TODO: call this when the run ends, to destroy all objects.
+        public void DestroyAllObjects()
+        {
+            for (int i = 0; i < _floors.Count; i++)
+            {
+                Destroy(_floors[i].gameObject);
+            }
+
+            for (int i = 0; i < _decorations.Count; i++)
+            {
+                Destroy(_decorations[i]);
+            }
+
+            _decorations.Clear();
+            _floors.Clear();
+        }
+    }
 }

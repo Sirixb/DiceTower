@@ -28,6 +28,7 @@ namespace DiceTowerNew
         private (Die, Effect)[] _playerCurrentDices;
 
         private Dictionary<TowerType, TowerLayout> _towerLayouts;
+		private NPCRoomTitleData _minigameDatabase;
 
         public LocalDB(GameAssetsManager assetDatabase)
         {
@@ -104,6 +105,18 @@ namespace DiceTowerNew
             };
 
             UnityEngine.Debug.Log("Init db");
+
+			_minigameDatabase = new NPCRoomTitleData()
+			{
+				minigameDatas = new MinigameData[] 
+				{
+					new RockPaperScissorData(),
+				},
+				conversationModels = new ConversationData[]
+				{ 
+					new ConversationData("The distracted buddhist monk who is lost in the tower", NPCType.Monk)
+				}
+			};
         }
 
 
@@ -399,6 +412,21 @@ namespace DiceTowerNew
             return null;
         }
 
+        public MinigameData GetRandomMinigame()
+        {
+            return _minigameDatabase?.minigameDatas
+				?.ToList()
+				?.MixUp()
+				?.FirstOrDefault();
+        }
+
+        public ConversationData GetRandomNPCConversation()
+        {
+            return _minigameDatabase?.conversationModels
+                ?.ToList()
+                ?.MixUp()
+                ?.FirstOrDefault();
+}
         public List<Equipment> GetUnlockableEquipments()
         {
             return _unlockableEquipment.ToList();

@@ -16,12 +16,6 @@ namespace DiceTowerNew
     public interface IRoomBaseData { }
 
     [Serializable]
-    public class NPCRoomData : IRoomBaseData
-    {
-
-    }
-
-    [Serializable]
     public abstract class BossRoomBaseData : CombatBaseData
     {
         public virtual EnemyRaceType BossRace { get; set; }
