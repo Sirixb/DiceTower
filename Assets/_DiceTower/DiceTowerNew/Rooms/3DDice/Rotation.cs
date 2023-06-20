@@ -70,13 +70,13 @@ namespace DiceTowerNew
 
 		void Update()
 		{
-			Debug.Log("<color=red>Delete</color> this section only test::::::::::");
-			// TestRotation();  
+			//Debug.Log("<color=red>Delete</color> this section only test::::::::::");
+			//// TestRotation();  
 			
-			if(Input.GetKeyDown(KeyCode.A))
-			{
-				// AnimationSizeOn();
-			}
+			//if(Input.GetKeyDown(KeyCode.A))
+			//{
+			//	// AnimationSizeOn();
+			//}
 			
 			if (CheckObjectHasStopped() == true)
 			{

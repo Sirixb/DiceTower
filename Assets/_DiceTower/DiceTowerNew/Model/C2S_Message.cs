@@ -62,4 +62,12 @@ namespace DiceTowerNew
     {
         [JsonProperty] public PVPPlayerDecision Decision { get; set; }
     }
+
+    [Serializable]
+    public class C2S_ReqOrcBossCompTypeChange : C2S_MessageBase
+    {
+        [JsonProperty] public bool IsForceChange { get; set; }
+        [JsonProperty] public ComparisonType ForcedCompType { get; set; } = ComparisonType.Even;
+    }
+    
 }
