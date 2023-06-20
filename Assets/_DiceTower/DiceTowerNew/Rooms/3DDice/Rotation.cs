@@ -64,14 +64,16 @@ namespace DiceTowerNew
 		{
 			startFrame = Time.frameCount;
 			// childTransform.localRotation = Quaternion.FromToRotation(Vector3.up, transform.forward);
-			Debug.LogWarning("Eliminar esto");
+			
+			// Debug.LogWarning("<color=red>Delete</color> this section only test::::::::::");
+			// diceController = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
 			// SetInitialState();
 		}
 
 		void Update()
 		{
-			//Debug.Log("<color=red>Delete</color> this section only test::::::::::");
-			//// TestRotation();  
+			// Debug.Log("<color=red>Delete</color> this section only test::::::::::");
+			// TestRotation();  
 			
 			//if(Input.GetKeyDown(KeyCode.A))
 			//{
@@ -300,42 +302,42 @@ namespace DiceTowerNew
 			// Debug.DrawRay(dicePosition,dicelocalPosition/* Vector3.up */ ,Color.black);
 			// Debug.DrawLine(dicePosition, direccion);
 			// Debug.DrawRay(dicePosition,dicelocalPosition,Color.black);
-			// if (Input.GetKey(KeyCode.Alpha1))
-			// {
-			//     Quaternion target = Quaternion.Euler(diceController.angles[0]);
-			//     transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
-			//     Debug.Log("1 presionado");
-			// }
-			// if (Input.GetKey(KeyCode.Alpha2))
-			// {
-			//     Quaternion target = Quaternion.Euler(diceController.angles[1]);
-			//     transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
-			//     Debug.Log("2 presionado");
-			// }
-			// if (Input.GetKey(KeyCode.Alpha3))
-			// {
-			//     Quaternion target = Quaternion.Euler(diceController.angles[2]);
-			//     transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
-			//     Debug.Log("3 presionado");
-			// }
-			// if (Input.GetKey(KeyCode.Alpha4))
-			// {
-			//     Quaternion target = Quaternion.Euler(diceController.angles[3]);
-			//     transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
-			//     Debug.Log("4 presionado");
-			// }
-			// if (Input.GetKey(KeyCode.Alpha5))
-			// {
-			//     Quaternion target = Quaternion.Euler(diceController.angles[4]);
-			//     transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
-			//     Debug.Log("5 presionado");
-			// }
-			// if (Input.GetKey(KeyCode.Alpha6))
-			// {
-			//     Quaternion target = Quaternion.Euler(diceController.angles[5]);
-			//     transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
-			//     Debug.Log("6 presionado");
-			// }
+			if (Input.GetKey(KeyCode.Alpha1))
+			{
+				Quaternion target = Quaternion.Euler(diceController.angles[0]);
+				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
+				Debug.Log("1 presionado");
+			}
+			if (Input.GetKey(KeyCode.Alpha2))
+			{
+				Quaternion target = Quaternion.Euler(diceController.angles[1]);
+				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
+				Debug.Log("2 presionado");
+			}
+			if (Input.GetKey(KeyCode.Alpha3))
+			{
+				Quaternion target = Quaternion.Euler(diceController.angles[2]);
+				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
+				Debug.Log("3 presionado");
+			}
+			if (Input.GetKey(KeyCode.Alpha4))
+			{
+				Quaternion target = Quaternion.Euler(diceController.angles[3]);
+				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
+				Debug.Log("4 presionado");
+			}
+			if (Input.GetKey(KeyCode.Alpha5))
+			{
+				Quaternion target = Quaternion.Euler(diceController.angles[4]);
+				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
+				Debug.Log("5 presionado");
+			}
+			if (Input.GetKey(KeyCode.Alpha6))
+			{
+				Quaternion target = Quaternion.Euler(diceController.angles[5]);
+				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
+				Debug.Log("6 presionado");
+			}
 
 
 			// if (Input.GetKey(KeyCode.G))
