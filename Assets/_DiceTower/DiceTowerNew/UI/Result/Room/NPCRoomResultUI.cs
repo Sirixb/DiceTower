@@ -46,15 +46,22 @@ namespace DiceTowerNew {
             _totalCoinsBagText.text = value.ToString();
         }
         
-        public void SetCoinResult(int value, int roomStartingCoins, int coinPurse, EquipmentType? equipmentWon = null)
+        public void SetCoinResult(int value, int roomStartingCoins, int coinPurse, EquipmentType? equipmentWon = null, bool isBankrupt = false)
         {
-            _descriptionText.text = roomStartingCoins > coinPurse && value > 0 
-                ? $"You recovered {value} coin{(value > 1 ? "s" : "")}"
-                : $"You have {(value > 0 ? $"won {value}" : value < 0 ? $"lost {Math.Abs(value)} " : "no granted ")} gold coins.";
-
-            if (equipmentWon.HasValue)
+            if (!isBankrupt)
             {
-                _descriptionText.text += $"\nYou have won one {equipmentWon.ToString()}";
+                _descriptionText.text = roomStartingCoins > coinPurse && value > 0
+                    ? $"You recovered {value} coin{(value > 1 ? "s" : "")}"
+                    : $"You have {(value > 0 ? $"won {value}" : value < 0 ? $"lost {Math.Abs(value)} " : "no granted ")} gold coins.";
+
+                if (equipmentWon.HasValue)
+                {
+                    _descriptionText.text += $"\nYou have won one {equipmentWon.ToString()}";
+                }
+            }
+            else 
+            {
+                _descriptionText.text = $"With the initial bet, you have lost more coins than all ones in your coin purse. \n\nNow you are bankrupt.";
             }
         }
 

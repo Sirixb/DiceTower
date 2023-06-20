@@ -26,8 +26,9 @@ namespace DiceTowerNew
             {
                 // Get a random equipment reward if the NPC decides to help the player
                 case NPCDecision.Help:
-                    playerRunData.RewardsObtained = new List<RewardInfo>() { GetRandomEquipmentReward() };
-                    rewardInfo = playerRunData.RewardsObtained[0] as EquipmentReward;
+                    rewardInfo = GetRandomEquipmentReward();
+                    npcRoomData.RegisterReward(rewardInfo);
+                    playerRunData.RewardsObtained.Add(rewardInfo);
                     break;
 
                 // Lose 2-4 CO if the NPC decides to hurt the player
@@ -50,9 +51,10 @@ namespace DiceTowerNew
                     break;
             }
 
+            // Check if tha player is bankrupt after the make the initial bet
             npcRoomData.IsBankrupt = currencyData[CurrencyType.CO] < 0;
 
-            _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO]);
+            _db.WriteCurrency(CurrencyType.CO, Math.Clamp(currencyData[CurrencyType.CO], 0, int.MaxValue));
             _db.WriteCurrentRoomData(npcRoomData);
             _db.WritePlayerRunData(playerRunData);
 
@@ -84,7 +86,8 @@ namespace DiceTowerNew
                     PlayerMaxLife = playerRunData.RoomStartingLife,
                     RoomStartingCoins = playerRunData.RoomStartingCoins,
 				    Bet = playerRunData.Bet,
-                    Rewards = _db.GetPlayerRunData().RewardsObtained?.ToArray()
+                    Rewards = npcRoomData.RewardInfo is not null ? new RewardInfo[] { npcRoomData.RewardInfo } : null,
+                    IsBankrupt = npcRoomData.IsBankrupt
                 }
             };
         }
@@ -134,6 +137,7 @@ namespace DiceTowerNew
 
                         currentMinigame.SetRewards(new RewardInfo[] { randomReward });
                     }
+                    currentRoom.RegisterReward(randomReward);
                     playerRunData.RewardsObtained.Add(randomReward);
                     break;
 

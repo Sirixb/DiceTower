@@ -68,7 +68,7 @@ namespace DiceTowerNew
 
 			_resultUI.SetRoomResult(info.ActivityResultType, info.MinigameResult);
             _resultUI.SetBetCoins(info.Bet?.GetBet ?? info.RoomStartingCoins, info.Bet is not null);
-            _resultUI.SetCoinResult(info.CoinsUpdated, info.RoomStartingCoins, info.CoinsPurse, info.Rewards?.Select(x => x as EquipmentReward/*and { IsEquip: true }*/)?.FirstOrDefault()?.Type);
+            _resultUI.SetCoinResult(info.CoinsUpdated, info.RoomStartingCoins, info.CoinsPurse, info.Rewards?.Select(x => x as EquipmentReward/*and { IsEquip: true }*/)?.FirstOrDefault()?.Type, info.IsBankrupt);
             _resultUI.SetCoinPurseTotal(info.CoinsPurse);
             _resultUI.SetHealthValue(info.CurrentLife, info.PlayerMaxLife);
 			_resultUI.OnContinue = () =>
