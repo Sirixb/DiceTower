@@ -19,7 +19,7 @@ namespace DiceTowerNew {
         [SerializeField] private TMProWarpText _warpText;
 
         [SerializeField] private Image _backgroundImage;
-        [SerializeField] private Sprite _backgroundImage_win, _backgroundImage_lose;
+        [SerializeField] private Sprite _backgroundImage_win, _backgroundImage_lose, _background_middle;
         [SerializeField] private UIButton _onContinueButton;
 
         public Action OnContinue { get; set; }
