@@ -71,12 +71,12 @@ namespace DiceTowerNew {
             }
         }
 
-        public void SetWin(bool isPlayerWin, int value)
+        public void SetWin(bool isPlayerWin, int value, bool wonRewards)
         {
-            _backgroundImage.sprite = isPlayerWin ? (value > 0 ? _backgroundImage_win : _background_middle) : _backgroundImage_lose;
+            _backgroundImage.sprite = isPlayerWin ? (value > 0 || wonRewards ? _backgroundImage_win : _background_middle) : _backgroundImage_lose;
 
             _continueButtonText.text = isPlayerWin ? "Continue" : "Continue";
-            _titleText.text = isPlayerWin ? (value > 0? "Congratulations" : "Room completed") : "Defeat";
+            _titleText.text = isPlayerWin ? (value > 0 || wonRewards ? "Congratulations" : "Room completed") : "Defeat";
             _warpText.yCurveScaling = isPlayerWin ? 30 : 52;
             _warpText.WarpText();
         }
