@@ -17,8 +17,9 @@ namespace DiceTowerNew {
             _healthCountText;
 
         [SerializeField] private TMProWarpText _warpText;
+        [SerializeField] private GameObject _iconBag, _iconItem;
 
-        [SerializeField] private Image _backgroundImage;
+        [SerializeField] private Image _backgroundImage, _iconImage;
         [SerializeField] private Sprite _backgroundImage_win, _backgroundImage_lose, _background_middle;
         [SerializeField] private UIButton _onContinueButton;
 
@@ -48,23 +49,34 @@ namespace DiceTowerNew {
             _totalCoinsBagText.text = $"{(value > 0 ? $"+":value < 0 ? $"-":"")}{value}";
         }
         
-        public void SetCoinResult(int value, bool wonRewards = false)
+        public void SetCoinResult(int value, bool wonRewards = false, RewardInfo[] rewards = null ,GameAssetsManager gameAssetsManager = null)
         {
             //_descriptionText.text = $"You have {(value > 0 ? $"won {value}" : value < 0 ? $"lost {Math.Abs(value)} " : "no granted ")} gold coins.";
             _descriptionText.text = $"{(value > 0 ? $"These are your Rewards!" : value < 0 ? $"You lost your whole life" : "no granted")}";
 
             if (wonRewards)
             {
-                _descriptionText.text += $"\nYou have won equipment";
+                //_descriptionText.text += $"\nYou have won equipment";
+                if (gameAssetsManager != null)
+                {
+                    _iconImage.sprite = gameAssetsManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, Consts.IDs.Sprite.GetRewardSpriteID(rewards[0]));
+                }
+                _iconBag.SetActive(false);
+                _iconItem.SetActive(true);
+            }
+            else
+            {
+                _iconBag.SetActive(true);
+                _iconItem.SetActive(false);
             }
         }
 
-        public void SetWin(bool isPlayerWin)
+        public void SetWin(bool isPlayerWin, int value)
         {
-            _backgroundImage.sprite = isPlayerWin ? _backgroundImage_win : _backgroundImage_lose;
+            _backgroundImage.sprite = isPlayerWin ? (value > 0 ? _backgroundImage_win : _background_middle) : _backgroundImage_lose;
 
             _continueButtonText.text = isPlayerWin ? "Continue" : "Continue";
-            _titleText.text = isPlayerWin ? "Congratulations" : "Defeat";
+            _titleText.text = isPlayerWin ? (value > 0? "Congratulations" : "Room completed") : "Defeat";
             _warpText.yCurveScaling = isPlayerWin ? 30 : 52;
             _warpText.WarpText();
         }
