@@ -106,8 +106,11 @@ namespace DiceTowerNew
 
 		public async Task ShowDice((Die, Effect)[] dice, bool interactable = true)
 		{
-			_diceController3D.RollDice(dice.Length);
-			while (_diceController3D.IsDiceRolling)
+            //_diceController3D.RollDice(dice.Length);
+            _diceController3D.RollDiceDynamic(dice.Length, dice);
+
+
+            while (_diceController3D.IsDiceRolling)
 			{ 
 				await Task.Yield();
 			}

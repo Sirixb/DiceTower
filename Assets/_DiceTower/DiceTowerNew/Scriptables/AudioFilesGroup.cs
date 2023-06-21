@@ -14,7 +14,7 @@ namespace DiceTowerNew
     }
 
 #if UNITY_EDITOR
-    [UnityEditor.CustomEditor(typeof(AudioFilesGroup))]
+    //[UnityEditor.CustomEditor(typeof(AudioFilesGroup))]
     public class AudioFilesGroupEditor : UnityEditor.Editor
     {
         private AudioFilesGroup _target;
