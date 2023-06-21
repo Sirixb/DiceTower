@@ -16,6 +16,8 @@ namespace DiceTowerNew {
             _totalCoinsBagText,
             _healthCountText;
 
+        [SerializeField] private TMProWarpText _warpText;
+
         [SerializeField] private Image _backgroundImage;
         [SerializeField] private Sprite _backgroundImage_win, _backgroundImage_lose;
         [SerializeField] private UIButton _onContinueButton;
@@ -37,17 +39,19 @@ namespace DiceTowerNew {
 
         public void SetBetCoins(int value, bool isUsingBet = true)
         {
-            _coinPurseText.text = $"Current {(isUsingBet ? "bet" : "purse")} <sprite={Consts.IDs.CoinAssetBundleID}>{value}";
+            //_coinPurseText.text = $"Current {(isUsingBet ? "bet" : "purse")} <sprite={Consts.IDs.CoinAssetBundleID}>{value}";
+            _coinPurseText.text = $"{(value > 0 ? $"These are your Rewards!" : $"You lost your whole life")}";
         }
-        
+
         public void SetCoinPurseTotal(int value)
         {
-            _totalCoinsBagText.text = value.ToString();
+            _totalCoinsBagText.text = $"{(value > 0 ? $"+":value < 0 ? $"-":"")}{value}";
         }
         
         public void SetCoinResult(int value, bool wonRewards = false)
         {
-            _descriptionText.text = $"You have {(value > 0 ? $"won {value}" : value < 0 ? $"lost {Math.Abs(value)} " : "no granted ")} gold coins.";
+            //_descriptionText.text = $"You have {(value > 0 ? $"won {value}" : value < 0 ? $"lost {Math.Abs(value)} " : "no granted ")} gold coins.";
+            _descriptionText.text = $"{(value > 0 ? $"These are your Rewards!" : value < 0 ? $"You lost your whole life" : "no granted")}";
 
             if (wonRewards)
             {
@@ -59,8 +63,10 @@ namespace DiceTowerNew {
         {
             _backgroundImage.sprite = isPlayerWin ? _backgroundImage_win : _backgroundImage_lose;
 
-            _continueButtonText.text = isPlayerWin ? "Continue" : "Run Summary";
+            _continueButtonText.text = isPlayerWin ? "Continue" : "Continue";
             _titleText.text = isPlayerWin ? "Congratulations" : "Defeat";
+            _warpText.yCurveScaling = isPlayerWin ? 30 : 52;
+            _warpText.WarpText();
         }
     }
 }
