@@ -10,7 +10,7 @@ namespace DiceTowerNew
 	{
 		[SerializeField] private int requiredDice = 1;
 		public GameObject dicePrefab;
-		public List<Rotation> dices;
+		public List<Dice3D> dices;
 
 		[Header("Spawn Positions")]
 		public Transform[] spawn;
@@ -29,6 +29,11 @@ namespace DiceTowerNew
 
 		public bool IsDiceRolling { get; set; }
 
+		private EquipmentFace[] equipmentDiceFace;
+
+		[Header("Face Icons")]
+		[SerializeField] private IconEquipmentDB diceIcons;
+
 		void Update()
 		{
 			// Debug.Log(":::::::::<color=red>Delete</color> this section only test::::::::::");
@@ -44,31 +49,48 @@ namespace DiceTowerNew
 			// 	ClearDices();
 			// }
 		}
-
-		private void ClearDices()
+		public void RollDice(int dices, EquipmentFace[] equipmentFace)
 		{
-			foreach (var dice in dices)
-			{
-				Destroy(dice.gameObject);
-			}
-			dices.Clear();
-		}
-
-		public void RollDice(int dices)
-		{
-			requiredDice = dices;
 			IsDiceRolling = true;
+			requiredDice = dices;
+			equipmentDiceFace = equipmentFace;
+
 			CreateDice();
 			SimulatePhysics();
+
+			ShowEquipmentValues();//Delete
+		}
+
+		//Test
+		private void ShowEquipmentValues()
+		{
+			for (int i = 0; i < equipmentDiceFace.Length; i++)
+			{
+				EquipmentFace item = equipmentDiceFace[i];
+
+				for (int o = 0; o < item.Dices.Length; o++)
+				{
+					Debug.Log("Equipment Faces: " + item.Dices[o].DieValue + " " + item.EquipmentType);
+
+				}
+			}
 		}
 
 		private void CreateDice()
 		{
 			for (int i = 0; i < requiredDice; i++)
 			{
-				Rotation diceRotation = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Rotation>();
-				diceRotation.name += (i + 1).ToString();
-				dices.Add(diceRotation);
+				Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
+				dice3d.name += (i + 1).ToString();
+
+				// Assign icon and face number
+				for (int o = 0; o < dice3d.faceValue.Length; o++)
+				{
+					dice3d.faceValue[o].text = equipmentDiceFace[i].Dices[o].DieValue.ToString();
+					dice3d.faceIcon[o].sprite = diceIcons.GetSpriteById(equipmentDiceFace[i].EquipmentType.ToString());
+				}
+
+				dices.Add(dice3d);
 			}
 		}
 
@@ -77,7 +99,7 @@ namespace DiceTowerNew
 			Physics.autoSimulation = false;
 			foreach (var dice in dices)
 			{
-				dice.SetInitialState();
+				dice.SetDiceState();
 			}
 
 			for (int i = 0; i < 800; i++)
@@ -87,7 +109,7 @@ namespace DiceTowerNew
 
 			for (int i = 0; i < dices.Count; i++)
 			{
-				Rotation dice = dices[i];
+				Dice3D dice = dices[i];
 				var index = dice.FindFaceResult();
 				Debug.Log("Prediccion: " + dice.GetFaceDetector()[index].name + "   Dice: " + dices[i].name);
 			}
@@ -98,15 +120,15 @@ namespace DiceTowerNew
 			foreach (var dice in dices)
 			{
 				// dice.RotateDice();
-				dice.SetPreviousState();
+				dice.SetInitialDiceState();
 				dice.OnStop = CountStoppedDice;
 			}
 		}
 
+		//Call by each dice
 		private void CountStoppedDice(int count)
 		{
 			countStoppedDice += count;
-			Debug.Log("One dices Stop: " + countStoppedDice);
 			AllDicesStop();
 		}
 
@@ -114,47 +136,46 @@ namespace DiceTowerNew
 		{
 			if (countStoppedDice == dices.Count)
 			{
-				Debug.Log("All dices Stop");
-				StartCoroutine(SetToGrid());
+				StartCoroutine(SetDiceToGrid());
 				countStoppedDice = 0;
 			}
 		}
 
-		private IEnumerator SetToGrid()
+		private IEnumerator SetDiceToGrid()
 		{
-				
+
 			yield return new WaitForSeconds(.2f);
 
 			List<Coroutine> moveCoroutines = new List<Coroutine>();
 
 			Transform[] gridSelected = new Transform[0];
-				switch (dices.Count)
-				{
-					case 1:
-						gridSelected = grid1;
-						break;
-					case 2:
-						gridSelected = grid2;
-						break;
-					case 3:
-						gridSelected = grid3;
-						break;
-					case 4:
-						gridSelected = grid4;
-						break;
-					case 5:
-						gridSelected = grid5;
-						break;
-					case 6:
-						gridSelected = grid6;
-						break;
-					default:
-						break;
-				}
+			switch (dices.Count)
+			{
+				case 1:
+					gridSelected = grid1;
+					break;
+				case 2:
+					gridSelected = grid2;
+					break;
+				case 3:
+					gridSelected = grid3;
+					break;
+				case 4:
+					gridSelected = grid4;
+					break;
+				case 5:
+					gridSelected = grid5;
+					break;
+				case 6:
+					gridSelected = grid6;
+					break;
+				default:
+					break;
+			}
 
 			for (int i = 0; i < dices.Count; i++)
 			{
-				Rotation dice = dices[i];
+				Dice3D dice = dices[i];
 				Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position, angles));
 				moveCoroutines.Add(moveCoroutine);
 			}
@@ -165,12 +186,19 @@ namespace DiceTowerNew
 			}
 
 			yield return new WaitForSeconds(1f);
-			Debug.Log("Show dices");
 
 			// StartCoroutine(SetSizeToGrid());
 			yield return new WaitForSeconds(.5f);
 			IsDiceRolling = false;
 			ClearDices();
+		}
+		private void ClearDices()
+		{
+			foreach (var dice in dices)
+			{
+				Destroy(dice.gameObject);
+			}
+			dices.Clear();
 		}
 	}
 }

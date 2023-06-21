@@ -1,17 +1,21 @@
 using System.Collections;
 using System.Collections.Generic;
 using DiceTowerNew;
+using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
-	public class Rotation : MonoBehaviour
+	public class Dice3D : MonoBehaviour
 	{
 		[SerializeField] private Rigidbody rigidBody;
 		[SerializeField] private Collider colliderDice;
 		[SerializeField] private Animator animator;
 		[SerializeField] private GameObject[] faceDetector;
+		public TextMeshProUGUI[] faceValue;
+		public Image[] faceIcon;
 		[SerializeField] private Transform childTransform;
 		private Vector3 initialRotation;
 		private Quaternion rotation;
@@ -46,7 +50,10 @@ namespace DiceTowerNew
 		private float y;
 
 		private DiceController3D diceController;
+		
 		[SerializeField] private float maxTurnSpeed = 200f;
+		
+
 
 		private void Awake()
 		{
@@ -67,7 +74,7 @@ namespace DiceTowerNew
 			
 			// Debug.LogWarning("<color=red>Delete</color> this section only test::::::::::");
 			// diceController = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
-			// SetInitialState();
+			// SetDiceState();
 		}
 
 		void Update()
@@ -80,7 +87,7 @@ namespace DiceTowerNew
 			//	// AnimationSizeOn();
 			//}
 			
-			if (CheckObjectHasStopped() == true)
+			if (CheckDiceHasStopped() == true)
 			{
 				// Debug.Log("Frames transcurridos: " + currentFrame);
 				indexResult = FindFaceResult();
@@ -96,7 +103,6 @@ namespace DiceTowerNew
 			else
 			{
 				currentFrame = Time.frameCount - startFrame; // Calcular los frames transcurridos desde el inicio
-
 			}
 		}
 
@@ -119,7 +125,7 @@ namespace DiceTowerNew
 			return maxIndex;
 		}
 
-		private bool CheckObjectHasStopped()
+		private bool CheckDiceHasStopped()
 		{
 			if (rigidBody.velocity == Vector3.zero && rigidBody.angularVelocity == Vector3.zero)
 			{
@@ -128,7 +134,7 @@ namespace DiceTowerNew
 			else return false;
 		}
 
-		public void SetInitialState()
+		public void SetDiceState()
 		{
 
 			int x = Random.Range(0, 360);
@@ -164,14 +170,14 @@ namespace DiceTowerNew
 		public void SimulatePhysics()
 		{
 			Physics.autoSimulation = false;
-			SetInitialState();
+			SetDiceState();
 
 			for (int i = 0; i < 800; i++)
 			{
 				Physics.Simulate(Time.fixedDeltaTime);
 			}
 
-			if (CheckObjectHasStopped() == true)
+			if (CheckDiceHasStopped() == true)
 			{
 				int indexResult = FindFaceResult();
 			}
@@ -184,7 +190,7 @@ namespace DiceTowerNew
 			// Debug.Log("Simulacion terminada e inicia motor: "+transform.position);
 
 			// RotateDice();
-			SetPreviousState();
+			SetInitialDiceState();
 
 		}
 
@@ -233,7 +239,7 @@ namespace DiceTowerNew
 			}
 		}
 
-		public void SetPreviousState()
+		public void SetInitialDiceState()
 		{
 			transform.position = initialTransformPosition;
 			transform.rotation = initialTransformRotation;

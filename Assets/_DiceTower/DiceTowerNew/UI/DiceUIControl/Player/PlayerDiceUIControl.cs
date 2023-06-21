@@ -77,7 +77,7 @@ namespace DiceTowerNew
 		}
 		private IEnumerator RollDiceCoroutine()
 		{
-			_diceController3D.RollDice(_dices.Count);
+			// _diceController3D.RollDice(_dices.Count);
 			yield return new WaitUntil(() => _diceController3D.IsDiceRolling == false);
 			// OnRollDice?.Invoke();
 		}
@@ -104,9 +104,11 @@ namespace DiceTowerNew
 			}
 		}
 
-		public async Task ShowDice((Die, Effect)[] dice, bool interactable = true)
+		public async Task ShowDice((Die, Effect)[] dice, EquipmentFace[] equipmentFaces, bool interactable = true)
 		{
-			_diceController3D.RollDice(dice.Length);
+			
+			_diceController3D.RollDice(dice.Length, equipmentFaces);
+	
 			while (_diceController3D.IsDiceRolling)
 			{ 
 				await Task.Yield();
@@ -169,5 +171,7 @@ namespace DiceTowerNew
 		{
 			_dices[index].EnabledButton(enabled);
 		}
+
+
 	}
 }
