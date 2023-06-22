@@ -76,13 +76,13 @@ namespace DiceTowerNew
 			_glowImage.color = new Color(originalColor.r,originalColor.g,originalColor.b,opacity);
         }
 
-		public void SetUnlockState(bool unlocked)
+		public void SetUnlockState(bool unlocked, bool isOld)
 		{
 			_button.interactable = unlocked;
 
 			if (!_selected)
 			{
-				_background_Off.gameObject.SetActive(!unlocked);
+				_background_Off.gameObject.SetActive(!unlocked && !isOld);
 			}
 		}
 	}
