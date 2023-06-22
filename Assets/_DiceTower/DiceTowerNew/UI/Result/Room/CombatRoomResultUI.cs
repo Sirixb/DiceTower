@@ -46,7 +46,7 @@ namespace DiceTowerNew {
 
         public void SetCoinPurseTotal(int value)
         {
-            _totalCoinsBagText.text = $"{(value > 0 ? $"+":value < 0 ? $"-":"")}{value}";
+            _totalCoinsBagText.text = $"{(value > 0 ? $"+":value < 0 ? $"":"")}{value}";
         }
         
         public void SetCoinResult(int value, bool wonRewards = false, RewardInfo[] rewards = null ,GameAssetsManager gameAssetsManager = null)
