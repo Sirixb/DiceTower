@@ -41,7 +41,6 @@ namespace DiceTowerNew {
         {
             //_coinPurseText.text = $"Current {(isUsingBet ? "bet" : "purse")} <sprite={Consts.IDs.CoinAssetBundleID}>{value}";
             _coinPurseText.text = $"{(value > 0 ? $"These are your Rewards!" : value < 0 ? $"You have lost your {MathF.Abs(value)} gold coin bet" : "Your neither won \n nor lost coins")}";
-            Debug.LogError($"from bet coins {value}");
 
         }
         
@@ -78,7 +77,6 @@ namespace DiceTowerNew {
 
             if (!isBankrupt)
             {
-                Debug.LogError($"from coin result {value}");
                 _descriptionText.text = roomStartingCoins > coinPurse && value > 0
                     ? $"You recovered {value} coin{(value > 1 ? "s" : "")}"
                     : $"You have {(value > 0 ? $"won {value}" : value < 0 ? $"lost {Math.Abs(value)} " : "no granted ")} gold coins.";
