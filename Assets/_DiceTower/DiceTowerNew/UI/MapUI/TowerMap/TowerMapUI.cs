@@ -164,7 +164,8 @@ namespace DiceTowerNew
                 {
                     var node = _floors[i].GetNode(j);
                     node.SetUnlockState(currentFloorIndex == i);
-
+                    node.SetGlowOpacity(currentFloorIndex == i ? 1 : 0);
+                    node.SetIconOpacity(currentFloorIndex > i ? 0.5f : 1);
                 }
 
             }
