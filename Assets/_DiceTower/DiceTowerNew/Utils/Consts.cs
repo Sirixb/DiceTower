@@ -1,5 +1,4 @@
 ﻿using System;
-using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -22,29 +21,61 @@ namespace DiceTowerNew
         {
             public class Sprite
             {
-                public const string UpgradeIconsContainer = "UpgradeIcons";
+                public const string RewardIconsContainer = "RewardIcons";
 
-                public static string GetRewardSpriteID(RewardInfo rewardInfo)
+                public static string GetRewardSpriteID(RewardInfo rewardInfo, int amount = 1)
                 {
                     if (rewardInfo is EquipmentReward)
                     {
                         var equipmentReward = (rewardInfo as EquipmentReward);
 
-                        Debug.Log("Value: " + equipmentReward.Value);
+                        UnityEngine.Debug.Log("Value: " + equipmentReward.Value);
 
                         return Utils.GetEquipmentIconName(equipmentReward.Type, equipmentReward.Value);
                     }
                     else if (rewardInfo is CurrencyReward)
                     {
-                        return (rewardInfo as CurrencyReward).Type.ToString();
+                        if(amount > 10)
+                        {
+                            return (rewardInfo as CurrencyReward).Type.ToString() + "_Big";
+                        }
+                        else
+                        {
+                            return (rewardInfo as CurrencyReward).Type.ToString();
+                        }
                     }
                     else
                     {
-                        Debug.LogError("Cannot find Sprite ID for reward");
+                        UnityEngine.Debug.LogError("Cannot find Sprite ID for reward");
                     }
 
                     return null;
                 }
+
+                //public static string GetRewardSpriteID(RewardType type, AbstractEnum value, int amount = 1)
+                //{
+                //    if (type == RewardType.Equipment)
+                //    {
+                //        return Utils.GetEquipmentIconName(type, value);
+                //    }
+                //    else if (type == RewardType.Currency)
+                //    {
+                //        if (amount > 10)
+                //        {
+                //            return value.ToString() + "_Big";
+                //        }
+                //        else
+                //        {
+                //            return value.ToString();
+                //        }
+                //    }
+                //    else
+                //    {
+                //        UnityEngine.Debug.LogError("Cannot find Sprite ID for reward");
+                //    }
+
+                //    return null;
+                //}
             }
 
             public const int StartingPlayerLife = 10;
@@ -106,7 +137,7 @@ namespace DiceTowerNew
                     return "NPCRoomUIPrefab";
                 }
 
-                Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
+                UnityEngine.Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
 
                 return null;
             }

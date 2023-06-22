@@ -70,10 +70,10 @@ namespace DiceTowerNew
 
             var roomTypeProbabilities = new Dictionary<RoomType, float>
             {
-                { RoomType.Combat, 0.7f },
-                { RoomType.PVP, 0.2f },
+    //            { RoomType.Combat, 0.7f },
+    //            { RoomType.PVP, 0.2f },
                 { RoomType.Treasure, 0.1f },   
-				{ RoomType.NPC, 0.1f },        
+				//{ RoomType.NPC, 0.1f },        
 			};
 
             if (towerInfo == null)
@@ -111,7 +111,7 @@ namespace DiceTowerNew
                         //roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
                         // roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
                         //roomsTypes[roomsTypes.Length - 1] = RoomType.PVP;
-                         roomsTypes[roomsTypes.Length - 1] = RoomType.NPC;
+                        roomsTypes[roomsTypes.Length - 1] = RoomType.Treasure;
 
                         RoomType GetRandomRoomType(Dictionary<RoomType, float> probabilities)
                         {
@@ -925,7 +925,16 @@ namespace DiceTowerNew
             return new S2C_ResponseBase() { Success = ErrorCode.Success };
         }
 
-        private RewardInfo GetRandomReward()
+        public S2C_ReqRandomReward SendRandomReward(C2S_ReqRandomReward msg)
+        {
+            return new S2C_ReqRandomReward()
+            {
+                Reward = GetRandomReward(msg.Type, msg.Amount),
+                Success = ErrorCode.Success
+            };
+        }
+
+        private RewardInfo GetRandomReward(RewardType rewardType = RewardType.None, int amount = 4)
         {
             var random = new Random();
 
@@ -933,7 +942,12 @@ namespace DiceTowerNew
             var types = Enum.GetValues(typeof(RewardType));
 
 
-            var rewardType = RewardType.Equipment;// (RewardType)types.GetValue(random.Next(1, types.Length));
+            if (rewardType == RewardType.None)
+            {
+                //TODO : Random
+                rewardType = RewardType.Equipment;// (RewardType)types.GetValue(random.Next(1, types.Length));
+            }
+
             var reward = default(RewardInfo);
 
             if (rewardType == RewardType.Equipment)
@@ -978,7 +992,7 @@ namespace DiceTowerNew
                 // for now let it be, coins
                 var type = CurrencyType.CO; //(CurrencyType)random.Next(1, length);
 
-                reward = new CurrencyReward() { Type = type, Amount = 4 };
+                reward = new CurrencyReward() { Type = type, Amount = amount };
             }
 
             return reward;
@@ -1509,7 +1523,35 @@ namespace DiceTowerNew
             }
         }
 
+        // TODO: the wheel should be deterministic.
+        public S2C_ReqTreasureWheelPieces SendTresureRoomPieces()
+        {
+            var totalPieces = 6;
 
+            var pieces = new WheelPieceData[totalPieces];
+
+            var response = new S2C_ReqTreasureWheelPieces()
+            {
+                Pieces = pieces,
+                Success = ErrorCode.Success
+            };
+
+            var chance = 1f / pieces.Length;
+
+            for (int i = 0; i < totalPieces; i++)
+            {
+                var rewardType = RewardType.Equipment;
+                var amount = 1;
+
+                pieces[i] = new WheelPieceData()
+                {
+                    RewardType = rewardType,
+                    Amount = amount,
+                    Chance = chance
+                };
+            }
+
+            return response;
+        }
     }
-
 }

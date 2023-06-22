@@ -40,6 +40,16 @@ namespace DiceTowerNew
     }
 
     [Serializable]
+    public class WheelPieceData
+    {
+        public RewardType RewardType { get; set; }
+
+        public int Amount { get; set; }
+        public float Chance { get; set; } = 100f;
+    }
+
+   
+    [Serializable]
     public class TrapRoomData : IRoomBaseData
     {
 

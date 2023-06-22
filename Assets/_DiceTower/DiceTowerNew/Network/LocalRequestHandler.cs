@@ -181,5 +181,16 @@ namespace DiceTowerNew
         {
              SafeInvoke(ServerFunctions.SendNewEquipment, onResult, msg);
         }
+
+        public void ReqRandomReward(C2S_ReqRandomReward msg, Action<S2C_ReqRandomReward> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendRandomReward, onResult, msg);
+
+        }
+
+        public void ReqTreasureRoomWheelPieces(Action<S2C_ReqTreasureWheelPieces> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendTresureRoomPieces, onResult);
+        }
     }
 }
