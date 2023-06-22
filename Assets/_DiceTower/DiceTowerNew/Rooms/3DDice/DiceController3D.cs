@@ -24,6 +24,7 @@ namespace DiceTowerNew
 		[SerializeField] private Transform[] grid6;
 
 		public Vector3[] angles = new Vector3[6];
+		public Vector3[] localAngles = new Vector3[6];
 
 		[SerializeField] private int countStoppedDice;
 
@@ -36,18 +37,18 @@ namespace DiceTowerNew
 
 		void Update()
 		{
-			// Debug.Log(":::::::::<color=red>Delete</color> this section only test::::::::::");
-			// if (Input.GetKeyDown(KeyCode.Space))
-			// {
-			// 	RollDice(requiredDice);
-			// }
+			Debug.Log(":::::::::<color=red>Delete</color> this section only test::::::::::");
+			if (Input.GetKeyDown(KeyCode.Space))
+			{
+				RollDice(requiredDice,null);
+			}
 
-			// if (Input.GetKeyDown(KeyCode.R))
-			// {
-			// 	SceneManager.LoadScene("3DDice");
+			if (Input.GetKeyDown(KeyCode.R))
+			{
+				SceneManager.LoadScene("3DDice");
 
-			// 	ClearDices();
-			// }
+				ClearDices();
+			}
 		}
 		public void RollDice(int dices, EquipmentFace[] equipmentFace)
 		{
@@ -58,7 +59,7 @@ namespace DiceTowerNew
 			CreateDice();
 			SimulatePhysics();
 
-			ShowEquipmentValues();//Delete
+			// ShowEquipmentValues();//Delete
 		}
 
 		//Test
@@ -83,12 +84,12 @@ namespace DiceTowerNew
 				Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
 				dice3d.name += (i + 1).ToString();
 
-				// Assign icon and face number
-				for (int o = 0; o < dice3d.faceValue.Length; o++)
-				{
-					dice3d.faceValue[o].text = equipmentDiceFace[i].Dices[o].DieValue.ToString();
-					dice3d.faceIcon[o].sprite = diceIcons.GetSpriteById(equipmentDiceFace[i].EquipmentType.ToString());
-				}
+				// // Assign icon and face number
+				// for (int o = 0; o < dice3d.faceValue.Length; o++)
+				// {
+				// 	dice3d.faceValue[o].text = equipmentDiceFace[i].Dices[o].DieValue.ToString();
+				// 	dice3d.faceIcon[o].sprite = diceIcons.GetSpriteById(equipmentDiceFace[i].EquipmentType.ToString());
+				// }
 
 				dices.Add(dice3d);
 			}
@@ -120,6 +121,7 @@ namespace DiceTowerNew
 			foreach (var dice in dices)
 			{
 				// dice.RotateDice();
+				dice.Rotate(dice.desiredFace);
 				dice.SetInitialDiceState();
 				dice.OnStop = CountStoppedDice;
 			}
@@ -176,8 +178,8 @@ namespace DiceTowerNew
 			for (int i = 0; i < dices.Count; i++)
 			{
 				Dice3D dice = dices[i];
-				Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position, angles));
-				moveCoroutines.Add(moveCoroutine);
+				// Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position, angles));
+				// moveCoroutines.Add(moveCoroutine);
 			}
 
 			foreach (var coroutine in moveCoroutines)
@@ -190,7 +192,7 @@ namespace DiceTowerNew
 			// StartCoroutine(SetSizeToGrid());
 			yield return new WaitForSeconds(.5f);
 			IsDiceRolling = false;
-			ClearDices();
+			// ClearDices();
 		}
 		private void ClearDices()
 		{

@@ -17,7 +17,6 @@ namespace DiceTowerNew
 		public TextMeshProUGUI[] faceValue;
 		public Image[] faceIcon;
 		[SerializeField] private Transform childTransform;
-		private Vector3 initialRotation;
 		private Quaternion rotation;
 		private Vector3 force;
 		private Vector3 torque;
@@ -37,56 +36,51 @@ namespace DiceTowerNew
 		private Quaternion initialChildTransformRotation;
 		[HideInInspector]
 		public int count = 0;
-		public int desiredNumber;
+		public int desiredFace;
 		private Vector3 faceDesired;
 		private Vector3 direccion;
 
 		[Header("On Stop and go to Grid")]
-		public System.Action<int> OnStop;
 		[SerializeField] private float smoothTime = .5f;
 		private Vector3 currentVelocity;
-		[SerializeField] private float distanceThreshod = 0.2f;
-		[SerializeField] private float rotationThreshod = 0.2f;
+		[SerializeField] private float distanceThreshold = 0.2f;
+		[SerializeField] private float rotationThreshold = 0f;
 		private float y;
+		public System.Action<int> OnStop;
 
-		private DiceController3D diceController;
-		
-		[SerializeField] private float maxTurnSpeed = 200f;
-		
+		[SerializeField] private DiceController3D diceController;
 
+		[SerializeField] private float maxTurnSpeed = 10f;
+		private int indexResult2;
 
 		private void Awake()
 		{
 			InitialPosition();
+
+			Debug.LogWarning("<color=red>Delete</color> this section only test::::::::::");
+			diceController = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
 		}
 
 		public void InitialPosition()
 		{
 			initialTransformPosition = transform.position;
 			initialTransformRotation = transform.rotation;
-			initialChildTransformRotation = childTransform.localRotation;
+			initialChildTransformRotation = childTransform.rotation;
 		}
 
 		void Start()
 		{
 			startFrame = Time.frameCount;
-			// childTransform.localRotation = Quaternion.FromToRotation(Vector3.up, transform.forward);
-			
-			// Debug.LogWarning("<color=red>Delete</color> this section only test::::::::::");
-			// diceController = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
-			// SetDiceState();
+			// SimulatePhysics();//delete
 		}
 
 		void Update()
 		{
-			// Debug.Log("<color=red>Delete</color> this section only test::::::::::");
-			// TestRotation();  
-			
-			//if(Input.GetKeyDown(KeyCode.A))
-			//{
-			//	// AnimationSizeOn();
-			//}
-			
+			Debug.Log("<color=red>Delete</color> this section only test::::::::::");
+			TestRotation();
+
+
+
 			if (CheckDiceHasStopped() == true)
 			{
 				// Debug.Log("Frames transcurridos: " + currentFrame);
@@ -96,7 +90,7 @@ namespace DiceTowerNew
 				if (count == 0)
 				{
 					OnStop?.Invoke(1);
-					// Debug.Log("Resultado: " + faceDetector[indexResult].name + "   Dice: " + gameObject.name);
+					Debug.Log("Resultado: " + faceDetector[indexResult].name + "   Dice: " + gameObject.name);
 					count++;
 				}
 			}
@@ -141,8 +135,6 @@ namespace DiceTowerNew
 			int y = Random.Range(0, 360);
 			int z = Random.Range(0, 360);
 
-			initialRotation = new Vector3(x, y, z);
-			// Debug.Log("Initial Rotation: " + initialRotation);
 			rotation = Quaternion.Euler(x, y, z);
 			// Debug.Log("Rotation: " + rotation);
 
@@ -167,6 +159,7 @@ namespace DiceTowerNew
 			rigidBody.AddTorque(torque, ForceMode.VelocityChange);
 		}
 
+		//Test should be call by DiceController3D only
 		public void SimulatePhysics()
 		{
 			Physics.autoSimulation = false;
@@ -179,7 +172,8 @@ namespace DiceTowerNew
 
 			if (CheckDiceHasStopped() == true)
 			{
-				int indexResult = FindFaceResult();
+				indexResult2 = FindFaceResult();
+				Debug.Log("Prediccion Indivi: " + faceDetector[indexResult2].name + "   Dice: " + transform.name);
 			}
 			else
 			{
@@ -188,6 +182,7 @@ namespace DiceTowerNew
 
 			Physics.autoSimulation = true;
 			// Debug.Log("Simulacion terminada e inicia motor: "+transform.position);
+			Rotate(desiredFace);
 
 			// RotateDice();
 			SetInitialDiceState();
@@ -205,9 +200,9 @@ namespace DiceTowerNew
 					//Find Angle
 					for (int o = 0; o < scriptableObject.faceDetector[i].angles.Length; o++)
 					{
-						if (o == desiredNumber/*  indexResult */)
+						if (o == desiredFace/*  indexResult */)
 						{
-							Debug.Log("Desired face: " + desiredNumber);
+							Debug.Log("Desired face: " + desiredFace);
 							faceDesired = scriptableObject.faceDetector[i].angles[o];
 							Debug.Log("Angle to euler: " + faceDesired);
 
@@ -242,7 +237,7 @@ namespace DiceTowerNew
 		public void SetInitialDiceState()
 		{
 			transform.position = initialTransformPosition;
-			transform.rotation = initialTransformRotation;
+			// transform.rotation = initialTransformRotation;
 			transform.rotation = rotation;
 			rigidBody.velocity = force;
 
@@ -268,19 +263,19 @@ namespace DiceTowerNew
 			colliderDice.isTrigger = true;
 
 			//Move Dice
-			while (Vector3.Distance(transform.position, target) > distanceThreshod)
+			while (Vector3.Distance(transform.position, target) > distanceThreshold)
 			{
 				transform.position = Vector3.SmoothDamp(transform.position, target, ref currentVelocity, smoothTime);
-
 				yield return null;
 			}
 			transform.position = target;
 
+			// childTransform.rotation = Quaternion.RotateTowards(childTransform.rotation, Quaternion.identity, maxTurnSpeed);
 			//Rotate Dice
 			Quaternion targetRotation = Quaternion.Euler(angles[indexResult]);
 			float angleDifference = Quaternion.Angle(transform.rotation, targetRotation);
 
-			while (angleDifference > rotationThreshod)
+			while (angleDifference > rotationThreshold)
 			{
 				angleDifference = Quaternion.Angle(transform.rotation, targetRotation);
 				transform.rotation = Quaternion.RotateTowards(transform.rotation, targetRotation, maxTurnSpeed);
@@ -288,19 +283,43 @@ namespace DiceTowerNew
 				yield return null;
 			}
 			transform.rotation = targetRotation;
-			
+
+			//Rotate Dice childMeshrenderer
+			print(childTransform.localEulerAngles);
+			print(initialChildTransformRotation);
+			float angleDifferenceChild = Quaternion.Angle(childTransform.localRotation, initialChildTransformRotation);
+			while (angleDifferenceChild > 0)
+			{
+				angleDifferenceChild = Quaternion.Angle(childTransform.localRotation, initialChildTransformRotation);
+				childTransform.rotation = Quaternion.RotateTowards(childTransform.localRotation, initialChildTransformRotation, maxTurnSpeed);
+				yield return null;
+			}
+			childTransform.localRotation = initialChildTransformRotation;
+			print(childTransform.localEulerAngles);
+
 			AnimationSizeOn();
-			
+
 		}
 		public void /* IEnumerator */ AnimationSizeOn()
 		{
-			animator.enabled= true;
+			animator.enabled = true;
 			// animator.SetTrigger("sizeAnimation");
 			// yield return null;
 		}
+
+		public void Rotate(int indexResult)
+		{
+			// Quaternion target = Quaternion.Euler(diceController.angles[indexResult]);
+			// transform.GetChild(0).localRotation *= target;
+			// childTransform.rotation = target;
+
+			Vector3 desiredRotation = diceController.angles[indexResult];
+			childTransform.eulerAngles = new Vector3(desiredRotation.x, childTransform.eulerAngles.y - desiredRotation.y, desiredRotation.z);
+			Debug.Log("Girando hacia la cara deseada");
+		}
 		public void TestRotation()
 		{
-			
+
 			// var dicePosition = faceDetector[desiredNumber].transform.position;
 			// var dicelocalPosition = faceDetector[desiredNumber].transform.localPosition;
 			// direccion = faceDetector[desiredNumber].transform.localPosition - childTransform.position/* Vector3.zero */;
@@ -308,6 +327,40 @@ namespace DiceTowerNew
 			// Debug.DrawRay(dicePosition,dicelocalPosition/* Vector3.up */ ,Color.black);
 			// Debug.DrawLine(dicePosition, direccion);
 			// Debug.DrawRay(dicePosition,dicelocalPosition,Color.black);
+			//Rotate Dice childMeshrenderer
+			if (Input.GetKey(KeyCode.V))
+			{
+				print(childTransform.localEulerAngles);
+				print(initialChildTransformRotation);
+				float angleDifferenceChild = Quaternion.Angle(childTransform.localRotation, initialChildTransformRotation);
+				// while (angleDifferenceChild > 0)
+				// {
+					// angleDifferenceChild = Quaternion.Angle(childTransform.localRotation, initialChildTransformRotation);
+					print(angleDifferenceChild);
+					Quaternion currentRotation = childTransform.localRotation;
+					Quaternion targetRotation = Quaternion.RotateTowards(currentRotation, initialChildTransformRotation, maxTurnSpeed);
+					childTransform.localRotation = targetRotation;
+					// yield return null;
+				// }
+				// childTransform.localRotation = initialChildTransformRotation;
+			}
+
+			Vector3 faceDirectio = childTransform.TransformDirection(Vector3.up);
+			Debug.DrawRay(childTransform.position, faceDirectio * 4, Color.black);
+			if (Input.GetKeyDown(KeyCode.F))
+			{
+				Transform faceTransform = childTransform;
+				Vector3 worldUp = Vector3.up; // Eje Z del mundo
+
+				// Obtener la dirección de la cara en el espacio mundial
+				Vector3 faceDirection = faceTransform.TransformDirection(Vector3.up);
+
+				// Obtener la rotación para alinear la dirección de la cara con el eje Z del mundo
+				Quaternion targetRotation = Quaternion.LookRotation(faceDirection, worldUp);
+
+				// Aplicar la rotación al objeto
+				faceTransform.rotation = targetRotation;
+			}
 			if (Input.GetKey(KeyCode.Alpha1))
 			{
 				Quaternion target = Quaternion.Euler(diceController.angles[0]);
@@ -344,50 +397,6 @@ namespace DiceTowerNew
 				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
 				Debug.Log("6 presionado");
 			}
-
-
-			// if (Input.GetKey(KeyCode.G))
-			// {
-				// direccion = faceDetector[desiredNumber].transform.localPosition - childTransform.position/* Vector3.zero */;
-
-				// childTransform.localRotation =/* *= */ Quaternion.FromToRotation(dicelocalPosition, transform.up);
-
-				// Quaternion desiredRotation = Quaternion.Euler(90, 0, 0);
-				// Quaternion relativeRotation = Quaternion.Inverse(transform.rotation) * desiredRotation;
-				// childTransform.localRotation = transform.rotation * relativeRotation;
-
-				// RotateDice();
-
-				// transform.rotation = Quaternion.FromToRotation(Vector3.up, transform.forward);
-				// Debug.Log(faceDetector[desiredNumber].name);
-
-				// Quaternion desiredRotation = Quaternion.Euler(0f, 180f, 0f); // Rotación deseada para la cara 6
-				// Quaternion desiredRotation = Quaternion.Euler(diceController.angles[desiredNumber]); // Rotación deseada para la cara 6
-				// Quaternion currentRotation = transform.rotation; // Rotación actual del dado
-
-				// Calcular la diferencia entre la rotación actual y la rotación deseada
-				// Quaternion rotationDifference = Quaternion.Inverse(currentRotation) * desiredRotation;
-
-				// Obtener el ángulo de rotación en el eje Y de la diferencia
-				// float rotationAngle = rotationDifference.eulerAngles.y;
-				// Debug.Log(rotation);
-
-				// Rotar el dado alrededor del eje Y
-				// transform.Rotate(0f, rotationAngle, 0f);
-
-
-				// Quaternion desiredRotation = Quaternion.FromToRotation(transform.up, transform.forward);
-				// float angle = Quaternion.Angle(transform.rotation, faceDetector[desiredNumber].transform.rotation);
-				// transform.rotation = desiredRotation;
-
-				// transform.Rotate(0, 10 * Time.deltaTime, 0);
-				// transform.Rotate(0, 10 * Time.deltaTime, 0, Space.World);
-				// transform.Rotate(Vector3.up,90);
-
-				// Vector3 direccion= Vector3.up;
-				// transform.rotation= Quaternion.RotateTowards(transform.rotation,Quaternion.LookRotation(direccion),50 * Time.deltaTime);
-			//     Debug.Log("Rotado");
-			// }
 		}
 	}
 }
