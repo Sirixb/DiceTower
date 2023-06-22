@@ -41,7 +41,7 @@ namespace DiceTowerNew {
         public void SetBetCoins(int value, bool isUsingBet = true)
         {
             //_coinPurseText.text = $"Current {(isUsingBet ? "bet" : "purse")} <sprite={Consts.IDs.CoinAssetBundleID}>{value}";
-            _coinPurseText.text = $"{(value > 0 ? $"These are your Rewards!" : $"You lost your whole life")}";
+            //_coinPurseText.text = $"{(value > 0 ? $"These are your Rewards!" : $"You lost your whole life")}";
         }
 
         public void SetCoinPurseTotal(int value)
@@ -52,7 +52,7 @@ namespace DiceTowerNew {
         public void SetCoinResult(int value, bool wonRewards = false, RewardInfo[] rewards = null ,GameAssetsManager gameAssetsManager = null)
         {
             //_descriptionText.text = $"You have {(value > 0 ? $"won {value}" : value < 0 ? $"lost {Math.Abs(value)} " : "no granted ")} gold coins.";
-            _descriptionText.text = $"{(value > 0 ? $"These are your Rewards!" : value < 0 ? $"You lost your whole life" : "no granted")}";
+            _coinPurseText.text = $"{(value > 0 || wonRewards ? $"These are your Rewards!" : value < 0 ? $"You lost your whole life" : "no granted")}";
 
             if (wonRewards)
             {
