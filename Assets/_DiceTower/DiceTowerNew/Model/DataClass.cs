@@ -43,6 +43,8 @@ namespace DiceTowerNew
     public class WheelPieceData
     {
         public RewardType RewardType { get; set; }
+        public AbstractEnum RewardTypeInfo { get; set; }
+        public AbstractEnum RewardValue { get; set; }
 
         public int Amount { get; set; }
         public float Chance { get; set; } = 100f;

@@ -38,11 +38,11 @@ namespace DiceTowerNew
                 {
                     var pieceData = result.Pieces[i];
 
-                    var label = "str";
+                    var label = pieceData.RewardTypeInfo.Name;
 
-                    var spriteID = "";  //Consts.IDs.Sprite.GetRewardSpriteID(x.Reward, prize.Data.Amount);
+                    var spriteID = Consts.IDs.Sprite.GetRewardSpriteID(pieceData.RewardType, pieceData.RewardTypeInfo, pieceData.RewardValue, pieceData.Amount);
 
-                    var icon = default(Sprite); //_assetManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, spriteID);
+                    var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, spriteID);
                  
                     pieces[i] = new WheelPiece 
                     { 
@@ -63,30 +63,31 @@ namespace DiceTowerNew
         {
             Debug.Log("Check Result" + prize.Label + prize.Data.Amount);
 
-            //RewardInfo reward = null;
-            //if (prize.rewardType == RewardType.Currency)
-            //{
-            //    reward = new CurrencyReward() { Amount = prize.Amount, Type = CurrencyType.CO };
-            //}
-            //else
-            //{
-            //    var typeIndex = UnityEngine.Random.Range(0, Enum.GetNames(typeof(EquipmentType)).Length);
-            //    var value = Utils.GetEquipmentValue((EquipmentType)typeIndex, );
+            RewardInfo reward = null;
 
+            if (prize.Data.RewardType == RewardType.Currency)
+            {
+                reward = new CurrencyReward() { Amount = prize.Data.Amount, Type = CurrencyType.CO };
+            }
+            else
+            {
+                reward = new EquipmentReward()
+                { 
+                    Type = (EquipmentType)prize.Data.RewardTypeInfo.EnumValue,
+                    Value = (SwordEquipment)prize.Data.RewardValue.EnumValue 
+                };
+            }
 
-            //    reward = new EquipmentReward() { Type = (EquipmentType)typeIndex, Value = (SwordEquipment)2 };
-            //}
-
-            _netSender.ReqRandomReward(prize.Data.RewardType, prize.Data.Amount, (x) =>
+            //_netSender.ReqRandomReward(prize.Data.RewardType, prize.Data.Amount, (x) =>
             {
                 OnRoomActivityFinished.Invoke(new TreasureRoomActivityResult()
                 {
                     ActivityResultType = ActivityResultType.PlayerVictory,
-                    Rewards = new RewardInfo[] { x.Reward },
+                    Rewards = new RewardInfo[] { reward },
                     Label = prize.Label,
                     Icon = prize.Icon 
                 });
-            });
+            }//);
         }
 
         protected override void OnClosed()

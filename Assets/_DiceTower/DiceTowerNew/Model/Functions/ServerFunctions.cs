@@ -1526,7 +1526,7 @@ namespace DiceTowerNew
         // TODO: the wheel should be deterministic.
         public S2C_ReqTreasureWheelPieces SendTresureRoomPieces()
         {
-            var totalPieces = 6;
+            var totalPieces = 6; // min 2, max 12
 
             var pieces = new WheelPieceData[totalPieces];
 
@@ -1537,18 +1537,93 @@ namespace DiceTowerNew
             };
 
             var chance = 1f / pieces.Length;
+            var random = new Random();
+
+            var hasAnyEquipmentReward = false;
+            var hasAnyCoinReward = false;
 
             for (int i = 0; i < totalPieces; i++)
             {
-                var rewardType = RewardType.Equipment;
-                var amount = 1;
+                var rewardType = (RewardType)random.Next(1, 3);
+
+                AbstractEnum type = 0;
+                AbstractEnum rewardValue = 0;
+                var amount = 4;
+
+                if (rewardType == RewardType.Currency)
+                {
+                    hasAnyCoinReward = true;
+
+                    var currency = GetRandomCurrencyReward();
+                    type = currency.Item1;
+                    rewardValue = currency.Item2;
+                    amount = currency.Item3;
+                }
+                else
+                {
+                    hasAnyEquipmentReward = true;
+
+                    var reward = GetRandomEquipmentReward();
+
+                    type = reward.Item1;
+                    rewardValue = reward.Item2;
+                }
 
                 pieces[i] = new WheelPieceData()
                 {
                     RewardType = rewardType,
+                    RewardTypeInfo = type,
+                    RewardValue = rewardValue,
                     Amount = amount,
                     Chance = chance
                 };
+            }
+
+            if (!hasAnyCoinReward)
+            {
+                var currency = GetRandomCurrencyReward();
+
+                pieces[random.Next(0, pieces.Length)] = new WheelPieceData()
+                {
+                    RewardType = RewardType.Currency,
+                    RewardTypeInfo = currency.Item1,
+                    RewardValue = currency.Item2,
+                    Amount = currency.Item3,
+                    Chance = chance
+                };
+            }
+            else if (!hasAnyEquipmentReward)
+            {
+                var equipment = GetRandomEquipmentReward();
+
+                pieces[random.Next(0, pieces.Length)] = new WheelPieceData()
+                {
+                    RewardType = RewardType.Equipment,
+                    RewardTypeInfo = equipment.Item1,
+                    RewardValue = equipment.Item2,
+                    Amount = 1,
+                    Chance = chance
+                };
+            }
+
+            (AbstractEnum, AbstractEnum) GetRandomEquipmentReward()
+            {
+                var equipments = _db.GetAllUnlockableEquipmentNotEquiped();
+
+                var equipment = equipments[random.Next(0, equipments.Count)];
+
+                return (equipment.EquipmentType, equipment.EquipValue);
+            }
+
+
+            (AbstractEnum, AbstractEnum, int) GetRandomCurrencyReward()
+            {
+                hasAnyEquipmentReward = true;
+                var type = CurrencyType.CO;
+                var rewardValue = CurrencyType.CO;
+                var amount = random.Next(1, 15);
+
+                return (type, rewardValue, amount);
             }
 
             return response;

@@ -242,8 +242,8 @@ namespace EasyUI.PickerWheelUI
 			if (PickerWheelTransform != null)
 				PickerWheelTransform.localScale = new Vector3(wheelSize, wheelSize, 1f);
 
-			if (_wheelPieces.Length > piecesMax || _wheelPieces.Length < piecesMin)
-				Debug.LogError("[ PickerWheelwheel ]  pieces length must be between " + piecesMin + " and " + piecesMax);
+			//if (_wheelPieces.Length > piecesMax || _wheelPieces.Length < piecesMin)
+			//	Debug.LogError("[ PickerWheelwheel ]  pieces length must be between " + piecesMin + " and " + piecesMax);
 		}
 	}
 }

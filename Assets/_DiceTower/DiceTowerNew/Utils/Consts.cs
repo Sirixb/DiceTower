@@ -52,30 +52,30 @@ namespace DiceTowerNew
                     return null;
                 }
 
-                //public static string GetRewardSpriteID(RewardType type, AbstractEnum value, int amount = 1)
-                //{
-                //    if (type == RewardType.Equipment)
-                //    {
-                //        return Utils.GetEquipmentIconName(type, value);
-                //    }
-                //    else if (type == RewardType.Currency)
-                //    {
-                //        if (amount > 10)
-                //        {
-                //            return value.ToString() + "_Big";
-                //        }
-                //        else
-                //        {
-                //            return value.ToString();
-                //        }
-                //    }
-                //    else
-                //    {
-                //        UnityEngine.Debug.LogError("Cannot find Sprite ID for reward");
-                //    }
+                public static string GetRewardSpriteID(RewardType rewardType, AbstractEnum typeInfo, AbstractEnum value, int amount = 1)
+                {
+                    if (rewardType == RewardType.Equipment)
+                    {
+                        return Utils.GetEquipmentIconName((EquipmentType)typeInfo.EnumValue, value);
+                    }
+                    else if (rewardType == RewardType.Currency)
+                    {
+                        if (amount >= 10)
+                        {
+                            return value.Name.ToString() + "_Big";
+                        }
+                        else
+                        {
+                            return value.Name.ToString();
+                        }
+                    }
+                    else
+                    {
+                        UnityEngine.Debug.LogError("Cannot find Sprite ID for reward");
+                    }
 
-                //    return null;
-                //}
+                    return null;
+                }
             }
 
             public const int StartingPlayerLife = 10;
