@@ -1055,10 +1055,10 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1497301086}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 1127260703}
+        m_TargetAssemblyTypeName: DiceTowerNew.TowerMapController, Assembly-CSharp
+        m_MethodName: BackFromHere
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -2032,36 +2032,6 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 105
       objectReference: {fileID: 0}
-    - target: {fileID: 2350969559254722005, guid: dfb4391aa7a5a8f478249939f194cc82,
-        type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2350969559254722005, guid: dfb4391aa7a5a8f478249939f194cc82,
-        type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 2350969559254722005, guid: dfb4391aa7a5a8f478249939f194cc82,
-        type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 333.66486
-      objectReference: {fileID: 0}
-    - target: {fileID: 2350969559254722005, guid: dfb4391aa7a5a8f478249939f194cc82,
-        type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 163
-      objectReference: {fileID: 0}
-    - target: {fileID: 2350969559254722005, guid: dfb4391aa7a5a8f478249939f194cc82,
-        type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 186.83243
-      objectReference: {fileID: 0}
-    - target: {fileID: 2350969559254722005, guid: dfb4391aa7a5a8f478249939f194cc82,
-        type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -81.5
-      objectReference: {fileID: 0}
     - target: {fileID: 3739230227486128886, guid: dfb4391aa7a5a8f478249939f194cc82,
         type: 3}
       propertyPath: m_SizeDelta.y
@@ -2187,36 +2157,6 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 508.00507
       objectReference: {fileID: 0}
-    - target: {fileID: 7463731320933923913, guid: dfb4391aa7a5a8f478249939f194cc82,
-        type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7463731320933923913, guid: dfb4391aa7a5a8f478249939f194cc82,
-        type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7463731320933923913, guid: dfb4391aa7a5a8f478249939f194cc82,
-        type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 333.66486
-      objectReference: {fileID: 0}
-    - target: {fileID: 7463731320933923913, guid: dfb4391aa7a5a8f478249939f194cc82,
-        type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 163
-      objectReference: {fileID: 0}
-    - target: {fileID: 7463731320933923913, guid: dfb4391aa7a5a8f478249939f194cc82,
-        type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 568.8373
-      objectReference: {fileID: 0}
-    - target: {fileID: 7463731320933923913, guid: dfb4391aa7a5a8f478249939f194cc82,
-        type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: -81.5
-      objectReference: {fileID: 0}
     - target: {fileID: 7531198886224089382, guid: dfb4391aa7a5a8f478249939f194cc82,
         type: 3}
       propertyPath: m_Pivot.x
@@ -2327,7 +2267,8 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 105
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 8584304482759161114, guid: dfb4391aa7a5a8f478249939f194cc82, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: dfb4391aa7a5a8f478249939f194cc82, type: 3}
 --- !u!1001 &1154251319590532238
 PrefabInstance:
@@ -2346,7 +2287,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1143700638, guid: 8bddaa50506a2b54b8274cb6ab1193eb, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -56.680023
+      value: -56.65567
       objectReference: {fileID: 0}
     - target: {fileID: 1241378623, guid: 8bddaa50506a2b54b8274cb6ab1193eb, type: 3}
       propertyPath: m_SizeDelta.x
@@ -3232,6 +3173,141 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 2600265}
     m_Modifications:
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1497301086}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithProgress.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithoutProgress.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithProgress.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithProgress.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithProgress.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1497301086}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithoutProgress.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithProgress.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithProgress.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithoutProgress.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1369768270}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithProgress.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithoutProgress.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithoutProgress.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: _TowerSelection
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithProgress.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithProgress.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: UnityEngine.GameObject, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithProgress.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithProgress.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_BoolArgument
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithoutProgress.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: DiceTowerNew.HomeController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithProgress.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 6384922506137490112, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
+        type: 3}
+      propertyPath: backEventWithoutProgress.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 6384922506137490113, guid: 4a86ee32ed5cf784e9c1c1c96529a868,
         type: 3}
       propertyPath: backButton
