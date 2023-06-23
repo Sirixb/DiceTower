@@ -59,7 +59,7 @@ namespace DiceTowerNew {
                 //_descriptionText.text += $"\nYou have won equipment";
                 if (gameAssetsManager != null)
                 {
-                    _iconImage.sprite = gameAssetsManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, Consts.IDs.Sprite.GetRewardSpriteID(rewards[0]));
+                    _iconImage.sprite = gameAssetsManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, Consts.IDs.Sprite.GetRewardSpriteID(rewards[0]));
                 }
                 _iconBag.SetActive(false);
                 _iconItem.SetActive(true);
