@@ -42,7 +42,7 @@ namespace DiceTowerNew
 							{
 								// Debug.Log("Equipment type: " + EquipmentBDInfo.CurrentSwordEquipment.EquipmentType + " Equipment value: " + EquipmentBDInfo.CurrentSwordEquipment.EquipValue.Name);
 
-								var spriteContainer = Consts.IDs.Sprite.UpgradeIconsContainer;
+								var spriteContainer = Consts.IDs.Sprite.RewardIconsContainer;
 
 								var currentEquipmentType = EquipmentBDInfo.CurrentEquipment.EquipmentType.ToString();
 								var currentEquipmentName = EquipmentBDInfo.CurrentEquipment.EquipValue.Name.ToString();

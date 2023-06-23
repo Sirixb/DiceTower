@@ -1,22 +1,16 @@
-﻿using UnityEngine ;
-using DiceTowerNew;
+﻿using UnityEngine;
+using System;
 
-namespace EasyUI.PickerWheelUI {
-	[System.Serializable]
-	public class WheelPiece {
-		public UnityEngine.Sprite Icon ;
-		public string Label;
+namespace DiceTowerNew
+{
+    [Serializable]
+    public class WheelPiece
+    {
+        public string Label { get; set; }
+        public Sprite Icon { get; set; }
+        public WheelPieceData Data { get; set; }
+        public double Weight { get; set; }
+        public int Index { get; set; }
+    }
 
-		public RewardType rewardType;
-		
-		public int rewardIndex;
-		[Tooltip ("Reward amount")] public int Amount ;
-
-		[Tooltip ("Probability in %")] 
-		[Range (0f, 100f)] 
-		public float Chance = 100f ;
-
-		[HideInInspector] public int Index ;
-		[HideInInspector] public double _weight = 0f ;
-	}
 }

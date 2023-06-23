@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 
 namespace DiceTowerNew
 {
-	public class DiceController3D : MonoBehaviour
+	public partial class DiceController3D : MonoBehaviour
 	{
 		[SerializeField] private int requiredDice = 1;
 		public GameObject dicePrefab;
@@ -163,6 +163,16 @@ namespace DiceTowerNew
 			{
 				yield return coroutine;
 			}
+
+			for (int i = 0; i < dices.Count; i++)
+			{
+				var dynamic = dices[i].GetComponent<DiceDynamicFace>();
+
+				if(dynamic != null)
+				{
+					dynamic.SetFaceValueDynamic(_diceNumbers[dices.Count - 1 - i].Item1.DieValue.ToString());
+                }
+            }
 
 			yield return new WaitForSeconds(1f);
 			Debug.Log("Show dices");

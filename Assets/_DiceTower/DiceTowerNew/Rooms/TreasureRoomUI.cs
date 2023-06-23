@@ -16,6 +16,6 @@ namespace DiceTowerNew
 		public override void OnInitialize()
 		{
 			 _treasureResult.gameObject.SetActive(false);
-		}
+        }
 	}
 }

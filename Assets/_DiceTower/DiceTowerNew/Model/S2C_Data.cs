@@ -193,4 +193,16 @@ namespace DiceTowerNew {
         public PlayerRunData RunData { get; set; }
         public RewardInfo[] Rewards { get; set; }
     }
+
+    [Serializable]
+    public class S2C_ReqRandomReward : S2C_ResponseBase
+    {
+		public RewardInfo Reward { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqTreasureWheelPieces : S2C_ResponseBase
+    {
+		public WheelPieceData[] Pieces { get; set; }
+	}
 }

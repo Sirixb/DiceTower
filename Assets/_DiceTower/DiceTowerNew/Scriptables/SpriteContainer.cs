@@ -9,6 +9,7 @@ namespace DiceTowerNew
     [Serializable]
     public class StringBySpriteDictionary : SerializableDictionary<string, Sprite> { }
 
+    [CreateAssetMenu]
     public class SpriteContainer : ScriptableObject
     {
         [SerializeField] protected StringBySpriteDictionary _sprites;

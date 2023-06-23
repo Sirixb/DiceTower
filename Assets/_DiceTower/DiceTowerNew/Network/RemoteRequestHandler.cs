@@ -139,5 +139,15 @@ namespace DiceTowerNew
         {
             throw new NotImplementedException();
         }
+
+        public void ReqRandomReward(C2S_ReqRandomReward msg, Action<S2C_ReqRandomReward> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqTreasureRoomWheelPieces(Action<S2C_ReqTreasureWheelPieces> onResult)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

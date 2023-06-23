@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using CBS.UI;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -430,6 +431,27 @@ namespace DiceTowerNew
         public List<Equipment> GetUnlockableEquipments()
         {
             return _unlockableEquipment.ToList();
+        }
+
+        public List<Equipment> GetAllUnlockableEquipmentNotEquiped()
+        {
+            var playerEquipment = GetPlayerData().Equipment.GetAllEquipment();
+            var equipments = GetUnlockableEquipments().ToList();
+
+            for (int i = 0; i < playerEquipment.Length; i++)
+            {
+                var type = playerEquipment[i].Key;
+                var value = playerEquipment[i].Value;
+
+                var index = equipments.FindIndex(x => (int)x.EquipValue == (int)value && type == x.EquipmentType);
+
+                if (index >= 0)
+                {
+                    equipments.RemoveAt(index);
+                }
+            }
+
+            return equipments;
         }
     }
 }
