@@ -56,7 +56,7 @@ namespace DiceTowerNew
 
 		private void Update()
 		{
-
-		}
+			_audioManager.Update();
+        }
 	}
 }

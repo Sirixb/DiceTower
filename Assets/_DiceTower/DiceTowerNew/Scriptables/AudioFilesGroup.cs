@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using UnityEditor;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -94,7 +93,7 @@ namespace DiceTowerNew
                     str.AppendLine($"public const string {nameClean} = \"{name}\";");
                 }
 
-                EditorGUIUtility.systemCopyBuffer = str.ToString();
+                UnityEditor.EditorGUIUtility.systemCopyBuffer = str.ToString();
             }
 
             //if (GUILayout.Button("Reset last"))

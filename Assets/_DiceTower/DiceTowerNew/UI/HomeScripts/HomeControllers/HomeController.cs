@@ -49,7 +49,11 @@ namespace DiceTowerNew
 
         public void _TowerSelection() // This Method is called from the editor
         {
-            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.GoblinAttack);
+            var test_Remove = Utils.GetArray(Consts.IDs.Audio.VoClip.DragonBossAttack_001, 
+                                             Consts.IDs.Audio.VoClip.DragonBossAttack_002, 
+                                             Consts.IDs.Audio.VoClip.DragonBossAttack_003);
+
+            //AudioManager.PlaySound(Consts.IDs.Audio.VoClip.);
 
             ScreenManager.GoTo(ScreenCategory.Gameplay);
         }

@@ -8,13 +8,11 @@ namespace DiceTowerNew
 {
     public class AudioManager
     {
-        private Dictionary<string, AudioFilesGroup> _audioGroups;
+        private static Dictionary<string, AudioFilesGroup> _audioGroups;
+        private static Dictionary<string, List<AudioSource>> _audioSourcesPool;
 
-        private Dictionary<string, List<AudioSource>> _audioSourcesPool;
-
-
-        private Transform _sfxAudioSourceParent;
-        private Transform _voAudioSourceParent;
+        private static Transform _sfxAudioSourceParent;
+        private static Transform _voAudioSourceParent;
 
         public AudioManager(GameAssetsManager assetManager, Transform parent)
         {
@@ -30,20 +28,17 @@ namespace DiceTowerNew
                 { Consts.IDs.Audio.VoCode, assetManager.LoadContainer<AudioFilesGroup>(Consts.IDs.Audio.Container.VOContainer) }
             };
 
-
             var audioObjParent = new GameObject("Audio");
             audioObjParent.transform.parent = parent;
 
-
             _sfxAudioSourceParent = new GameObject("SFX").transform;
             _sfxAudioSourceParent.parent = audioObjParent.transform;
-
 
             _voAudioSourceParent = new GameObject("VO").transform;
             _voAudioSourceParent.parent = audioObjParent.transform;
         }
 
-        public void PlaySound(string soundClip)
+        public static void PlaySound(string soundClip)
         {
             var groupCode = soundClip.Substring(0, 3);
 
@@ -79,7 +74,42 @@ namespace DiceTowerNew
             }
         }
 
-        private AudioSource GetFreeAudioSource(string groupCode)
+        public static void PlayLoop(string soundClip)
+        {
+            // TODO:
+        }
+
+        public static void StopLoop(string soundClip)
+        {
+            // TODO:
+        }
+
+        public static void PlayCrossFadeLoop(string soundClip, float seconds)
+        {
+            // TODO:
+        }
+
+        public void Update()
+        {
+
+        }
+
+        /// <summary>Removes all the sfx audio sources (ideal after exiting a tower).</summary>
+        /// <param name="group"></param>
+        public static void ClearSFXGroup()
+        {
+            DestroyGroup(_sfxAudioSourceParent);
+        }
+
+        private static void DestroyGroup(Transform group)
+        {
+            while (group.childCount > 0)
+            {
+                GameObject.Destroy(group.GetChild(0).gameObject);
+            }
+        }
+
+        private static AudioSource GetFreeAudioSource(string groupCode)
         {
             var audioSources = _audioSourcesPool[groupCode];
             var audioSourceOut = default(AudioSource);
@@ -107,7 +137,7 @@ namespace DiceTowerNew
             return audioSourceOut;
         }
 
-        private AudioSource InstanceAudioSource(string groupCode, List<AudioSource> audioSources)
+        private static AudioSource InstanceAudioSource(string groupCode, List<AudioSource> audioSources)
         {
             if (audioSources.Count < Consts.IDs.Audio.MaxAudioSourcesPerGroup)
             {
