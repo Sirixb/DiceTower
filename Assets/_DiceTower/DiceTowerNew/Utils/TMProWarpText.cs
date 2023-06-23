@@ -64,7 +64,7 @@ public class TMProWarpText : MonoBehaviour {
     }
 
     /// <summary> Method to curve text along a Unity animation curve. </summary>
-    private void WarpText() {
+    public void WarpText() {
         if (!text) return;
         isForceUpdatingMesh = true;
         vertexCurve.preWrapMode = WrapMode.Clamp;
