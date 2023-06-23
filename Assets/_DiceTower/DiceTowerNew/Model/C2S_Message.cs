@@ -23,7 +23,7 @@ namespace DiceTowerNew
     {
         public bool IsBetDoubled { get; set; }
     }
-    
+
     [Serializable]
     public class C2S_ReqPairsComparison : C2S_MessageBase
     {
@@ -62,7 +62,7 @@ namespace DiceTowerNew
     {
         [JsonProperty] public PVPPlayerDecision Decision { get; set; }
     }
-    
+
     [Serializable]
     public class C2S_ReqNPCPlayerDecision : C2S_MessageBase
     {
@@ -81,5 +81,12 @@ namespace DiceTowerNew
         [JsonProperty] public bool IsForceChange { get; set; }
         [JsonProperty] public ComparisonType ForcedCompType { get; set; } = ComparisonType.Even;
     }
-    
+
+    [Serializable]
+    public class C2S_ReqRandomReward : C2S_MessageBase
+    {
+        [JsonProperty] public int Amount { get; set; }
+        [JsonProperty] public RewardType Type { get; set; }
+    }
+
 }

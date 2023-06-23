@@ -28,6 +28,7 @@ namespace DiceTowerNew
         TowerLayout GetTowerLayoutInfo(TowerType type);
         MinigameData GetRandomMinigame();
         ConversationData GetRandomNPCConversation();
+        List<Equipment> GetAllUnlockableEquipmentNotEquiped();
 
         void WritePlayerData(PlayerData data);
         void WriteCurrentTowerInfo(TowerInfo data);

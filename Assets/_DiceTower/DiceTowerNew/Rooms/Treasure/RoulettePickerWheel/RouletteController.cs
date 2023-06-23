@@ -13,18 +13,14 @@ namespace DiceTowerNew
 		[SerializeField] private GameObject tittleRoulette;
 		[SerializeField] private GameObject Roulette;
 
-
-		private GameplayManager gameplayManager;
-
 		public UnityAction<WheelPiece> onSpinEndEventResult;
-		private WheelPiece wheelPieceResult;
-
 		
-		private void Start()
+		public void Init(WheelPiece[] wheelPieces)
 		{
-			uiSpinButton.onClick.AddListener(() =>
-			{
+            pickerWheel.Init(wheelPieces);
 
+            uiSpinButton.onClick.AddListener(() =>
+			{
 				uiSpinButton.interactable = false;
 				uiSpinButton.gameObject.SetActive(false);
 				tittleRoulette.SetActive(false);
@@ -35,7 +31,7 @@ namespace DiceTowerNew
 							 
 							 Debug.Log(
 											  @" <b>Index:</b> " + wheelPiece.Index + "           <b>Label:</b> " + wheelPiece.Label
-											  + "\n <b>Amount:</b> " + wheelPiece.Amount + "      <b>Chance:</b> " + wheelPiece.Chance + "%"
+											  + "\n <b>Amount:</b> " + wheelPiece.Data.Amount + "      <b>Chance:</b> " + wheelPiece.Data.Chance + "%"
 									  );
 							
 
@@ -53,6 +49,6 @@ namespace DiceTowerNew
 				pickerWheel.Spin();
 
 			});
-		}
+        }
 	}
 }
