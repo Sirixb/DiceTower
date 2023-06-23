@@ -15,6 +15,7 @@ namespace DiceTowerNew
 		[SerializeField] private TowerMapController _towerMapController;
 		[SerializeField] private RunActivityResultUIControl _runUIControl;
 		[SerializeField] private TowerSelectionUIControl _towerSelectionUIControl;
+		[SerializeField] private GameObject backButton;
 
         [SerializeField] private Camera _mainCamera;
 		[SerializeField] private Canvas _canvasRoom;
@@ -28,6 +29,8 @@ namespace DiceTowerNew
 			_towerMapController.OnLoadRoom = OnLoadRoom;
 
 			NetSender.ReqTower(TowerType.Classic, S2C_ReqTower);
+
+			backButton?.SetActive(true);
 
 			// _topUIManager?.Configure(NetSender);
 		}
@@ -197,7 +200,13 @@ namespace DiceTowerNew
 
 		}
 
-		public void Update()
+        public void OnDisable()
+        {
+			backButton.SetActive(false);
+			_towerSelectionUIControl.gameObject.SetActive(true);
+		}
+
+        public void Update()
 		{
 			_currentRoom?.Update();
 		}
