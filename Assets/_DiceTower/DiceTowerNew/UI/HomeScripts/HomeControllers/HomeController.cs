@@ -21,6 +21,7 @@ namespace DiceTowerNew
             if (_currentScreen != selectedScreen)
             {
                 Debug.Log(index);
+                AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.GoblinAttack);
 
                 _currentScreen?.OnScreenExit();
                 _currentScreen = selectedScreen;
@@ -44,16 +45,23 @@ namespace DiceTowerNew
                     OnScreenSelected(index);
                 });
             }
-
         }
 
         public void _TowerSelection() // This Method is called from the editor
         {
+            var test_Remove = Utils.GetArray(Consts.IDs.Audio.VoClip.DragonBossAttack_001, 
+                                             Consts.IDs.Audio.VoClip.DragonBossAttack_002, 
+                                             Consts.IDs.Audio.VoClip.DragonBossAttack_003);
+
+            //AudioManager.PlaySound(Consts.IDs.Audio.VoClip.);
+
             ScreenManager.GoTo(ScreenCategory.Gameplay);
         }
 
         public void _GoToUpgrade()// This Method is called from the editor
         {
+            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.WarriorAttack);
+
             ScreenManager.GoTo(ScreenCategory.Upgrade);
         }
 

@@ -102,5 +102,10 @@ namespace DiceTowerNew
 
             return Color.black;
         }
+
+        public static T[] GetArray<T>(params T[] clips)
+        {
+            return clips;
+        }
     }
 }
