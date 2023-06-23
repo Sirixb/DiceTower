@@ -25,6 +25,7 @@ namespace DiceTowerNew
         private List<TowerMapFloorUI> _floors;
         [SerializeField] private bool _hasQuestionMark;
 
+        [SerializeField] private GameObject backButton;
 
         [SerializeField] private Sprite _mainFloorSeparator;
 
@@ -169,6 +170,16 @@ namespace DiceTowerNew
                 }
 
             }
+        }
+
+        private void OnEnable()
+        {
+            backButton?.SetActive(true);
+        }
+
+        private void OnDisable()
+        {
+            backButton?.SetActive(false);
         }
 
         // TODO: call this when the run ends, to destroy all objects.

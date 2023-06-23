@@ -30,8 +30,6 @@ namespace DiceTowerNew
 
 			NetSender.ReqTower(TowerType.Classic, S2C_ReqTower);
 
-			backButton?.SetActive(true);
-
 			// _topUIManager?.Configure(NetSender);
 		}
 
@@ -202,7 +200,7 @@ namespace DiceTowerNew
 
         public void OnDisable()
         {
-			backButton.SetActive(false);
+			backButton?.SetActive(false);
 			_towerSelectionUIControl.gameObject.SetActive(true);
 		}
 
