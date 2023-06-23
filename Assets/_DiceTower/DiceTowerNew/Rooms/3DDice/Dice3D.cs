@@ -1,10 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using DiceTowerNew;
 using TMPro;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using Random = UnityEngine.Random;
 
 namespace DiceTowerNew
 {
@@ -48,6 +49,9 @@ namespace DiceTowerNew
 		public System.Action<int> OnStop;
 
 		private DiceController3D diceController;
+		
+		
+		internal bool isContacWithArena;
 
 		private void Awake()
 		{
@@ -66,33 +70,34 @@ namespace DiceTowerNew
 			initialChildTransformRotation = childTransform.rotation;
 		}
 
-		void Start()
-		{
-			startFrame = Time.frameCount;
-		}
+        void Start() => startFrame = Time.frameCount;
 
-		void Update()
-		{
-			if (CheckDiceHasStopped() == true)
-			{
-				// Debug.Log("Frames transcurridos: " + currentFrame);
-				indexResult = FindFaceResult();
+        // void Update()
+        // {
+        //     CheckDiceState();
+        // }
 
-				if (count == 0)
-				{
-					OnStop?.Invoke(1);
-					Debug.Log("Resultado: " + faceDetector[indexResult].name + "   Dice: " + gameObject.name);
-					count++;
-				}
-			}
-			else
-			{
-				currentFrame = Time.frameCount - startFrame; // Calcular los frames transcurridos desde el inicio
-			}
-		}
+        public void CheckDiceState()
+        {
+            if (CheckDiceHasStopped() == true)
+            {
+                // Debug.Log("Frames transcurridos: " + currentFrame);
+                indexResult = FindFaceResult();
 
+                if (count == 0)
+                {
+                    OnStop?.Invoke(1);
+                    Debug.Log("Resultado: " + faceDetector[indexResult].name + "   Dice: " + gameObject.name);
+                    count++;
+                }
+            }
+            else
+            {
+                currentFrame = Time.frameCount - startFrame; // Calcular los frames transcurridos desde el inicio
+            }
+        }
 
-		public GameObject[] GetFaceDetector()
+        public GameObject[] GetFaceDetector()
 		{
 			return faceDetector;
 		}
@@ -110,7 +115,7 @@ namespace DiceTowerNew
 			return maxIndex;
 		}
 
-		private bool CheckDiceHasStopped()
+		public bool CheckDiceHasStopped()
 		{
 			if (rigidBody.velocity == Vector3.zero && rigidBody.angularVelocity == Vector3.zero)
 			{
@@ -157,8 +162,6 @@ namespace DiceTowerNew
 
 		public IEnumerator MoveDiceToGrid(Vector3 target, Vector3[] angles)
 		{
-			rigidBody.isKinematic = true;
-			colliderDice.isTrigger = true;
 
 			//Move Dice
 			while (Vector3.Distance(transform.position, target) > distanceThreshold)
@@ -183,17 +186,24 @@ namespace DiceTowerNew
 
 			//Rotate Dice childMeshrenderer
 			float angleDifferenceChild = Quaternion.Angle(childTransform.localRotation, initialChildTransformRotation);
-				while (angleDifferenceChild > 0)
-				{
-					angleDifferenceChild = Quaternion.Angle(childTransform.localRotation, initialChildTransformRotation);
-					Quaternion currentRotation = childTransform.localRotation;
-					Quaternion targetRotationChild = Quaternion.RotateTowards(currentRotation, initialChildTransformRotation, maxTurnSpeed);
-					childTransform.localRotation = targetRotationChild;
-					yield return null;
-				}
+			while (angleDifferenceChild > 0)
+			{
+				angleDifferenceChild = Quaternion.Angle(childTransform.localRotation, initialChildTransformRotation);
+				Quaternion currentRotation = childTransform.localRotation;
+				Quaternion targetRotationChild = Quaternion.RotateTowards(currentRotation, initialChildTransformRotation, maxTurnSpeed);
+				childTransform.localRotation = targetRotationChild;
+				yield return null;
+			}
 
 			AnimationSizeOn();
 		}
+
+		public void DisablePhysics()
+		{
+			rigidBody.isKinematic = true;
+			colliderDice.isTrigger = true;
+		}
+
 		public void AnimationSizeOn()
 		{
 			animator.enabled = true;

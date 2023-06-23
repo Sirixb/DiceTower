@@ -4689,7 +4689,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f9426e702d16301489fb0ede240441a9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  requiredDice: 6
+  requiredDice: 1
   dicePrefab: {fileID: 4709895779432248232, guid: 8d16aee649193ad4dbe65b0c6e91915b,
     type: 3}
   dices: []
@@ -4700,6 +4700,13 @@ MonoBehaviour:
   - {fileID: 8316242693848288432}
   - {fileID: 8316242693827884775}
   - {fileID: 8316242693461700119}
+  angles:
+  - {x: 270, y: 0, z: 0}
+  - {x: -180, y: 90, z: 0}
+  - {x: 0, y: 0, z: -90}
+  - {x: 0, y: 0, z: 90}
+  - {x: 0, y: 180, z: 0}
+  - {x: 90, y: 270, z: 0}
   grid1:
   - {fileID: 133823487}
   grid2:
@@ -4727,15 +4734,11 @@ MonoBehaviour:
   - {fileID: 8316242693178563659}
   - {fileID: 8316242694747747156}
   - {fileID: 8316242695119235862}
-  angles:
-  - {x: 270, y: 0, z: 0}
-  - {x: -180, y: 90, z: 0}
-  - {x: 0, y: 0, z: -90}
-  - {x: 0, y: 0, z: 90}
-  - {x: 0, y: 180, z: 0}
-  - {x: 90, y: 270, z: 0}
-  countStoppedDice: 0
   diceIcons: {fileID: 11400000, guid: 831ca197195b1c648984662f5fcc81ed, type: 2}
+  recordingFrameLeght: 800
+  recordingDataList: []
+  diceDataList: []
+  objectsToRecord: []
 --- !u!1 &8316242694745651775
 GameObject:
   m_ObjectHideFlags: 0
