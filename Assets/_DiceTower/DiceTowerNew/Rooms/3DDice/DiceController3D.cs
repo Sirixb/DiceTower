@@ -8,48 +8,50 @@ namespace DiceTowerNew
 {
 	public class DiceController3D : MonoBehaviour
 	{
+		[Range(1,6)]
 		[SerializeField] private int requiredDice = 1;
 		public GameObject dicePrefab;
+		[HideInInspector]
 		public List<Dice3D> dices;
 
-		[Header("Spawn Positions")]
+		[Space(5)]
+		[Header("Spawn dice Positions")]
 		public Transform[] spawn;
 
-		[Header("Grid Positions")]
+		[Header("Angles to aling dice in grid")]
+		public Vector3[] angles = new Vector3[6];
+
+		[Header("Grid dice positions")]
 		[SerializeField] private Transform[] grid1;
 		[SerializeField] private Transform[] grid2;
 		[SerializeField] private Transform[] grid3;
 		[SerializeField] private Transform[] grid4;
 		[SerializeField] private Transform[] grid5;
 		[SerializeField] private Transform[] grid6;
-
-		public Vector3[] angles = new Vector3[6];
-		public Vector3[] localAngles = new Vector3[6];
-
-		[SerializeField] private int countStoppedDice;
-
-		public bool IsDiceRolling { get; set; }
-
-		private EquipmentFace[] equipmentDiceFace;
-
+		
 		[Header("Face Icons")]
 		[SerializeField] private IconEquipmentDB diceIcons;
+		
+		private int countStoppedDice;
+		public bool IsDiceRolling { get; set; }
+		private EquipmentFace[] equipmentDiceFace;
+
 
 		void Update()
 		{
-			Debug.Log(":::::::::<color=red>Delete</color> this section only test::::::::::");
-			if (Input.GetKeyDown(KeyCode.Space))
-			{
-				RollDice(requiredDice,null);
-			}
+			// Debug.Log(":::::::::<color=red>Delete</color> this section only test::::::::::");
+			// if (Input.GetKeyDown(KeyCode.Space))
+			// {
+			// 	RollDice(requiredDice,null);
+			// }
 
-			if (Input.GetKeyDown(KeyCode.R))
-			{
-				SceneManager.LoadScene("3DDice");
-
-				ClearDices();
-			}
+			// if (Input.GetKeyDown(KeyCode.R))
+			// {
+			// 	SceneManager.LoadScene("3DDice");
+			// }
 		}
+		
+		//Main method
 		public void RollDice(int dices, EquipmentFace[] equipmentFace)
 		{
 			IsDiceRolling = true;
@@ -58,11 +60,9 @@ namespace DiceTowerNew
 
 			CreateDice();
 			SimulatePhysics();
-
-			// ShowEquipmentValues();//Delete
 		}
 
-		//Test
+		//Test 
 		private void ShowEquipmentValues()
 		{
 			for (int i = 0; i < equipmentDiceFace.Length; i++)
@@ -83,13 +83,14 @@ namespace DiceTowerNew
 			{
 				Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
 				dice3d.name += (i + 1).ToString();
+				dice3d.Config(this);
 
-				// // Assign icon and face number
-				// for (int o = 0; o < dice3d.faceValue.Length; o++)
-				// {
-				// 	dice3d.faceValue[o].text = equipmentDiceFace[i].Dices[o].DieValue.ToString();
-				// 	dice3d.faceIcon[o].sprite = diceIcons.GetSpriteById(equipmentDiceFace[i].EquipmentType.ToString());
-				// }
+				// Assign icon and face number
+				for (int o = 0; o < dice3d.faceValue.Length; o++)
+				{
+					dice3d.faceValue[o].text = equipmentDiceFace[i].Dices[o].DieValue.ToString();
+					dice3d.faceIcon[o].sprite = diceIcons.GetSpriteById(equipmentDiceFace[i].EquipmentType.ToString());
+				}
 
 				dices.Add(dice3d);
 			}
@@ -115,12 +116,10 @@ namespace DiceTowerNew
 				Debug.Log("Prediccion: " + dice.GetFaceDetector()[index].name + "   Dice: " + dices[i].name);
 			}
 
-			// RotateDice();
 			Physics.autoSimulation = true;
 
 			foreach (var dice in dices)
 			{
-				// dice.RotateDice();
 				dice.Rotate(dice.desiredFace);
 				dice.SetInitialDiceState();
 				dice.OnStop = CountStoppedDice;
@@ -175,11 +174,12 @@ namespace DiceTowerNew
 					break;
 			}
 
+			//Move and show dice result
 			for (int i = 0; i < dices.Count; i++)
 			{
 				Dice3D dice = dices[i];
-				// Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position, angles));
-				// moveCoroutines.Add(moveCoroutine);
+				Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position, angles));
+				moveCoroutines.Add(moveCoroutine);
 			}
 
 			foreach (var coroutine in moveCoroutines)
@@ -187,13 +187,12 @@ namespace DiceTowerNew
 				yield return coroutine;
 			}
 
-			yield return new WaitForSeconds(1f);
+			yield return new WaitForSeconds(1.5f);
 
-			// StartCoroutine(SetSizeToGrid());
-			yield return new WaitForSeconds(.5f);
 			IsDiceRolling = false;
-			// ClearDices();
+			ClearDices();
 		}
+		
 		private void ClearDices()
 		{
 			foreach (var dice in dices)
