@@ -17,14 +17,16 @@ namespace DiceTowerNew
 
 		private GameAssetsManager _assetDatabase;
 		private ClientMsgSender _clientSender;
-		private PoolManager _poolManager;
+        private AudioManager _audioManager;
+        private PoolManager _poolManager;
 
-		[SerializeField] private ScreenCategory _startScreen;
+        [SerializeField] private ScreenCategory _startScreen;
 
 		private void Awake()
 		{
             _assetDatabase = new GameAssetsManager();
             _poolManager = new PoolManager(_assetDatabase);
+			_audioManager = new AudioManager(_assetDatabase, transform);
 
             _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler(_assetDatabase));
 
@@ -40,7 +42,7 @@ namespace DiceTowerNew
 		{
 			for (int i = 0; i < _gameSystems.Count; i++)
 			{
-				(_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _assetDatabase, _poolManager, _dialogueSystemController);
+				(_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _assetDatabase, _poolManager, _audioManager, _dialogueSystemController);
 			}
 
 			_screen.Init();

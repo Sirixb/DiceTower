@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using UnityEditor;
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -10,7 +11,45 @@ namespace DiceTowerNew
     [CreateAssetMenu]
     public class AudioFilesGroup : ScriptableObject
     {
-        [SerializeField] public List<AudioInfo> _audioFiles;
+        [SerializeField] private List<AudioInfo> _audioFiles;
+        private Dictionary<string, AudioInfo> _audioFilesDict;
+
+        private void OnEnable()
+        {
+            if (Application.isPlaying)
+            {
+                Init();
+            }
+        }
+
+        private void Init()
+        {
+            _audioFilesDict = new Dictionary<string, AudioInfo>();
+
+            for (int i = 0; i < _audioFiles.Count; i++)
+            {
+                var file = _audioFiles[i];
+
+                _audioFilesDict.Add(file.Name, file);
+            }
+        }
+
+        public AudioInfo GetAudioInfo(string soundClip)
+        {
+            if(_audioFilesDict == null)
+            {
+                Init();
+            }
+
+            if (_audioFilesDict.TryGetValue(soundClip, out AudioInfo audioInfo))
+            {
+                return audioInfo;
+            }
+
+            Debug.LogError($"Cannot find audio '{soundClip}' in the '{name}' scriptableObject group.");
+
+            return null;
+        }
     }
 
 #if UNITY_EDITOR
@@ -19,26 +58,55 @@ namespace DiceTowerNew
     {
         private AudioFilesGroup _target;
 
+        private List<AudioInfo> _audioFiles;
+
         private void OnEnable()
         {
             _target = target as AudioFilesGroup;
+
+            _audioFiles = (List<AudioInfo>)_target.GetType().GetField("_audioFiles", System.Reflection.BindingFlags.Instance | System.Reflection.BindingFlags.NonPublic).GetValue(_target);
         }
 
         public override void OnInspectorGUI()
         {
             base.OnInspectorGUI();
 
-            if (GUILayout.Button("Reset last"))
+            if (GUILayout.Button("Copy consts names to clipboad"))
             {
-                UnityEditor.Undo.RecordObject(_target, "AudioGroupA");
-                UnityEditor.EditorUtility.SetDirty(_target);
+                var str = new StringBuilder();
 
-                if(_target._audioFiles.Count > 0)
+                for (int i = 0; i < _audioFiles.Count; i++)
                 {
-                    _target._audioFiles[_target._audioFiles.Count - 1] = new AudioInfo();
+                    var name = _audioFiles[i].Name;
+
+                    //var index = 0;
+                    //for (int j = name.Length-1; j > 0; j--)
+                    //{
+                    //    if (name[j] == '_')
+                    //    {
+                    //        index = j;
+                    //        break;
+                    //    }
+                    //}
+
+                    var nameClean = name;// name.Substring(index+1, name.Length - index-1);
+
+                    str.AppendLine($"public const string {nameClean} = \"{name}\";");
                 }
+
+                EditorGUIUtility.systemCopyBuffer = str.ToString();
             }
 
+            //if (GUILayout.Button("Reset last"))
+            //{
+            //    UnityEditor.Undo.RecordObject(_target, "AudioGroupA");
+            //    UnityEditor.EditorUtility.SetDirty(_target);
+
+            //    if (_audioFiles.Count > 0)
+            //    {
+            //        _audioFiles[_audioFiles.Count - 1] = new AudioInfo();
+            //    }
+            //}
         }
     }
 #endif

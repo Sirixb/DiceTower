@@ -102,5 +102,10 @@ namespace DiceTowerNew
 
             return Color.black;
         }
+
+        public static string[] GetCombinedAudioClips(params string[] clips)
+        {
+            return clips;
+        }
     }
 }

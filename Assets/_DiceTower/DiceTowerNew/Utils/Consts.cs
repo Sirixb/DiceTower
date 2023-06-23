@@ -3,7 +3,7 @@
 namespace DiceTowerNew
 {
     /// <summary>Contains all the constants used in Dice Tower.</summary>
-    public static class Consts
+    public static partial class Consts
     {
         public const int MaxPlayerLife = 20;
         public const int MaxEquipmentUpgradeLevel = 8;
@@ -17,9 +17,9 @@ namespace DiceTowerNew
         public const float WaitToAbleDialogueButtonInteract = 0.75f;
         public const float WaitToShowDialogue = 1f;
 
-        public static class IDs
+        public static partial class IDs
         {
-            public class Sprite
+            public partial class  Sprite
             {
                 public const string RewardIconsContainer = "RewardIcons";
 
