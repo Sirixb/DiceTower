@@ -23,6 +23,12 @@ namespace DiceTowerNew
             var combatRoomData = _db.GetCurrentRoomData() as CombatBaseData;
             var equipments = _db.GetEquipmentsData();
 
+
+            #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
+            var enemies = UpdateEnemyEquipment(combatRoomData, false);
+            _db.WriteCurrentRoomData(combatRoomData);
+            #endregion No-intuition implementation
+
             // Randomizes the quipment order
             var runEquipment = playerData.Equipment.GetAllEquipment().OrderBy(x => random.Next()).ToList();
 
@@ -46,6 +52,7 @@ namespace DiceTowerNew
 
             diceResponse.Dice = diceData;
             diceResponse.Set = GetHighestPossibleValidSet(diceResponse.Dice);
+            diceResponse.Enemies = enemies;
             diceResponse.Success = ErrorCode.Success;
 
             return diceResponse;
@@ -56,6 +63,26 @@ namespace DiceTowerNew
             // do the calculations for the possible set,
             return SetType.None;
         }
+
+        #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
+        private EnemyBaseData[] UpdateEnemyEquipment(CombatBaseData combatBaseData, bool isDoublingBet)
+        {
+            EnemyBaseData[] enemies = combatBaseData switch
+            {
+                CombatRoomData combatData => combatData.Enemies,
+                PVPRoomData pvpData => new HumanEnemyData[] { pvpData.NemesisData },
+                BossRoomBaseData bossRoomData => new List<EnemyBaseData> { bossRoomData.Boss }.Concat(bossRoomData.CompanionsData)?.ToArray(),
+                _ => throw new NotImplementedException(),
+            };
+
+            enemies
+                ?.Where(x => x is IDiceEnemyData)
+                ?.Select(x => x as IDiceEnemyData)?.ToList()
+                ?.ForEach(x => x.ModifyDice(isDoublingBet));
+
+            return enemies;
+        }
+        #endregion No-intuition implementation.
 
         public S2C_ReqTower SendTower(C2S_ReqTower msg)
         {
@@ -70,10 +97,10 @@ namespace DiceTowerNew
 
             var roomTypeProbabilities = new Dictionary<RoomType, float>
             {
-                { RoomType.Combat, 0.7f },
+                //{ RoomType.Combat, 0.7f },
                 { RoomType.PVP, 0.2f },
-                { RoomType.Treasure, 0.1f },   
-				{ RoomType.NPC, 0.1f },        
+                //{ RoomType.Treasure, 0.1f },   
+				//{ RoomType.NPC, 0.1f },        
 			};
 
             if (towerInfo == null)
@@ -708,19 +735,15 @@ namespace DiceTowerNew
             };
         }
 
-        private IDiceAndThresholdBaseEnemyData[] SetEnemiesDiceAndThreshold()
+        private EnemyBaseData[] SetEnemiesDiceAndThreshold()
         {
             var currentRoom = _db.GetCurrentRoomData();
-            var diceEnemies = new List<IDiceAndThresholdBaseEnemyData>();
+            var diceEnemies = new List<EnemyBaseData>();
 
             switch (currentRoom)
             {
                 case CombatRoomData combatRoom:
-                    diceEnemies.AddRange(combatRoom.Enemies
-                        ?.Where(x => x is IDiceAndThresholdBaseEnemyData && x.IsAlive)
-                        ?.Select(x => x as IDiceAndThresholdBaseEnemyData)
-                        ?.ToArray());
-
+                    diceEnemies.AddRange(combatRoom.Enemies?.Where(x => x.IsAlive)?.ToArray());
                     break;
 
                 case PVPRoomData pvpRoom:
@@ -736,23 +759,23 @@ namespace DiceTowerNew
 
                         if (bossRoom.CompanionsData != null && bossRoom.CompanionsData.Length > 0 && bossRoom.Boss.CompanionsInvoked > 0)
                         {
-                            diceEnemies.AddRange(bossRoom.CompanionsData
-                                ?.Where(x => x is IDiceAndThresholdBaseEnemyData && x.IsAlive)
-                                ?.Select(x => x as IDiceAndThresholdBaseEnemyData)
-                                ?.ToArray());
+                            diceEnemies.AddRange(bossRoom.CompanionsData?.Where(x =>  x.IsAlive)?.ToArray());
                         }
                     }
                     break;
             }
 
+            #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
+            // TODO: commented until intuition is implemented
             // If there are enemies that use dice, reveal their values
-            if (diceEnemies is not null && diceEnemies.Any(x => x is IDiceEnemyData))
-            {
-                foreach (var item in diceEnemies.Select(x => x as IDiceEnemyData))
-                {
-                    item?.OnRevealDice();
-                }
-            }
+            //if (diceEnemies is not null && diceEnemies.Any(x => x is IDiceEnemyData))
+            //{
+            //    foreach (var item in diceEnemies.Select(x => x as IDiceEnemyData))
+            //    {
+            //        item?.OnRevealDice();
+            //    }
+            //}
+            #endregion No-intuition implementation.
 
             _db.WriteCurrentRoomData(currentRoom);
 

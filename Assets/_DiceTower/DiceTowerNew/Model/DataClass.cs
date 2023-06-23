@@ -301,6 +301,12 @@ namespace DiceTowerNew
     /// <summary>Used for all enemies. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
     public interface IDiceAndThresholdBaseEnemyData
     {
+        public int EnemyIndex { get; }
+        public IDiceAndThresholdEnemy[] EnemyDiceAndThresholds { get; }
+
+        // The current bet value to add in each enemy die
+        public int CurrentDiceValueToAddOnDoubleBet { get; }
+
         /// <summary>Get dice or threshold registered values </summary>
         /// <param name="diceAndThresholdIndex">The index of the dice or threshold to get the value</param>
         /// <returns></returns>
@@ -327,13 +333,27 @@ namespace DiceTowerNew
     /// <summary>Interface used for enemies that have dice. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
     public interface IDiceEnemyData : IDiceAndThresholdBaseEnemyData
     {
-
-        [Obsolete]
-        // TODO: check value of dice
+        public EnemyEquipment[] BaseEquipments { get; set; }
         public List<EnemyEquipment> EquipmentsToUse { get; set; }
 
         public int EquipmentsToUseQuantity { get; }
         public abstract void OnRevealDice();
+
+
+        #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
+        public void ModifyDice(bool isDoublingBet)
+        {
+            OnRevealDice();
+            if (isDoublingBet)
+            {
+                foreach (var item in EquipmentsToUse)
+                {
+                    var enemyEquipment = (item as IDiceAndThresholdEnemy);
+                    enemyEquipment.SetValue(item.CurrentValue + CurrentDiceValueToAddOnDoubleBet);
+                }
+            }
+        }
+        #endregion No-intuition implementation.
     }
 
     /// <summary>Used for each DiceAndThreshold (<see cref="EnemyEquipment"/> or <see cref="EnemyThreshold"/>) of the enemy. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>
@@ -388,8 +408,9 @@ namespace DiceTowerNew
 
     /// <summary>This is the base class of any type of enemy, even a boss</summary>
     [Serializable]
-    public abstract class EnemyBaseData : ICloneable
+    public abstract class EnemyBaseData : ICloneable, IDiceAndThresholdBaseEnemyData
     {
+        public int EnemyIndex { get; protected set; } = -1;
         public bool IsCompanion { get; set; }
         public int Life { get; set; }
         public virtual int Power { get; set; } = 0;
@@ -404,6 +425,7 @@ namespace DiceTowerNew
         // The current bet value to add in each enemy die
         public int CurrentDiceValueToAddOnDoubleBet { get; private set; }
         public Effect Weakness { get; set; }
+        public abstract IDiceAndThresholdEnemy[] EnemyDiceAndThresholds { get; }
 
         public EnemyBaseData()
         {
@@ -434,6 +456,8 @@ namespace DiceTowerNew
         {
             IsAlive = false;
         }
+
+        public abstract int? GetDiceAndThresholdValue(int diceAndThresholdIndex);
     }
 
     /// <summary>Class used for each enemy that don't share caracteristics with other enemies. This class is used for PVP enemies</summary>
@@ -443,16 +467,13 @@ namespace DiceTowerNew
         public string ID { get; set; }
         public string DisplayName { get; set; }
         public HeroType EnemyType { get; set; }
-        public EnemyEquipment[] BaseEquipments { get; private set; }
+        public EnemyEquipment[] BaseEquipments { get; set; }
         public List<EnemyEquipment> EquipmentsToUse { get; set; }
 
         public override int StartingLife { get; } = 8;
 
         public int EquipmentsToUseQuantity { get; private set; }
-
-        [Obsolete]
-        public int[][] DiceValues => throw new NotImplementedException();
-
+        public override IDiceAndThresholdEnemy[] EnemyDiceAndThresholds => EquipmentsToUse?.Select(x => x as IDiceAndThresholdEnemy)?.ToArray();
 
         /// <summary>Contructor that set the enemy equipments and define the <see cref="EquipmentsToUseQuantity"/> based on the number of equipments to use"/></summary>
         /// <param name="equipmentToUseQuantity"></param>
@@ -463,7 +484,7 @@ namespace DiceTowerNew
             BaseEquipments = baseEquipments;
         }
 
-        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
+        public override int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
         {
             return EquipmentsToUse?.ElementAtOrDefault(diceAndThresholdIndex)?.CurrentValue;
         }
@@ -475,6 +496,7 @@ namespace DiceTowerNew
 
         public override void OnDoubleBet()
         {
+            base.OnDoubleBet();
             Life += 6;
             ConcealmentLevel += 1;
             EquipmentsToUseQuantity += 1;
@@ -504,10 +526,6 @@ namespace DiceTowerNew
             }
         }
 
-        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex, int groupIndex = 0)
-        {
-            throw new NotImplementedException();
-        }
     }
 
     /// <summary>Class used for each enemy that share caracteristics with other enemies. This class is used for PVE enemies</summary>
@@ -515,7 +533,6 @@ namespace DiceTowerNew
     public abstract class NonHumanEnemyData : EnemyBaseData
     {
         public abstract EnemyRaceType Race { get; }
-        public int EnemyIndex { get; } = -1;
         public int? DiceAndThresholdAvailableCount { get; protected set; }
 
         public abstract bool AreDiceAbleToBeDestroy { get; }
@@ -541,6 +558,7 @@ namespace DiceTowerNew
         public EnemyThreshold[] Thresholds { get; }
 
         public override bool AreDiceAbleToBeDestroy => true;
+        public override IDiceAndThresholdEnemy[] EnemyDiceAndThresholds => Thresholds?.Select(x => x as IDiceAndThresholdEnemy)?.ToArray();
 
         public GoblinEnemyData(int enemyIndex) : base(enemyIndex)
         {
@@ -552,13 +570,15 @@ namespace DiceTowerNew
             DiceAndThresholdAvailableCount = GetDiceAndThresholdBaseCount();
         }
 
-        public int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
+        public override int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
         {
             return (this as IThresholdEnemyData).TryGetValue(diceAndThresholdIndex);
         }
 
         public override void OnDoubleBet()
         {
+            base.OnDoubleBet();
+
             // Add 2 to each threshold value
             Array.ForEach(Thresholds, x => (x as IDiceAndThresholdEnemy).SetValue(x.CurrentValue + 2));
         }

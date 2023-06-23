@@ -6,6 +6,7 @@ namespace DiceTowerNew
     /// <summary>Contains all the constants used in Dice Tower.</summary>
     public static class Consts
     {
+        public const bool IsAutobattleOn = true;
         public const int MaxPlayerLife = 20;
         public const int MaxEquipmentUpgradeLevel = 8;
         public const float WaitToShowBetDoubleScreen = 1f;
@@ -15,6 +16,8 @@ namespace DiceTowerNew
         public const float WaitToShowStealcaught = 2f;
         public const float WaitToShowNPCDialogue = 2f;
         public const float WaitToShowRPSHand = 3f;
+        public const float WaitToAbleRollButtonInteract = 2f;
+        public const float WaitToAbleEnemyInteract = 2f;
         public const float WaitToAbleDialogueButtonInteract = 0.75f;
         public const float WaitToShowDialogue = 1f;
 

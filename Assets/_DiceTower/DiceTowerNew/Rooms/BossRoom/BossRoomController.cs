@@ -14,6 +14,8 @@ namespace DiceTowerNew
         protected WarlockBossRoomData _roomData;
         private List<NonHumanEnemy> _enemiesInRoom;
 
+        protected override List<IEnemyBase> Enemies => _enemiesInRoom?.Select(x => x as IEnemyBase)?.ToList();
+
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
         {
             _enemiesInRoom = new List<NonHumanEnemy>();
@@ -100,8 +102,6 @@ namespace DiceTowerNew
 
         protected override void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
         {
-            base.S2C_ReqDoubleBet(msg);
-
             if (msg.Success == ErrorCode.Success)
             {
                 if (msg.Bet.IsBetDoubled)
@@ -227,18 +227,17 @@ namespace DiceTowerNew
 
             _netSender.ReqBossRoomActivityResult(msg =>
             {
-                OnGetCombatRoomActivityRequest(msg);
+                _netSender.ReqOrcCompTypeChange(false, default, (rlt) =>
+                {
+                    var boss = (_boss as WarlockBossEnemy);
+
+                    boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
+
+                    RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
+
+                    OnGetCombatRoomActivityRequest(msg);
+                });
             });
-
-            _netSender.ReqOrcCompTypeChange(false, default, (msg) =>
-            {
-                var boss = (_boss as WarlockBossEnemy);
-
-                boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
-
-                RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
-            });
-
         }
 
         protected override void SetEnemiesInteraction(bool enabled)

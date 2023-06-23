@@ -22,6 +22,7 @@ namespace DiceTowerNew {
 	{
 		public (Die, Effect)[] Dice { get; set; }
 		public SetType Set { get; set; }
+		public EnemyBaseData[] Enemies { get; set; }
 	}
 
 	[Serializable]
@@ -41,7 +42,7 @@ namespace DiceTowerNew {
 	{
 		public PairCompareResultBase[] Results { get; protected set; }
         public int PlayerLife { get; set; }
-        public IDiceAndThresholdBaseEnemyData[] EnemiesDiceAntThreshold { get; set; }
+        public EnemyBaseData[] EnemiesDiceAntThreshold { get; set; }
 
         // A deserializer might need this
         protected S2C_ReqPairsComparison() { }

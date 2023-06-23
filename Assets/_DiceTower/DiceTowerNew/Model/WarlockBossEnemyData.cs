@@ -15,12 +15,16 @@ namespace DiceTowerNew
 
         public virtual int DamageDiffIncreaseAmount { get; } = 0;
 
+        public EnemyEquipment[] BaseEquipments { get; set; }
         public abstract List<EnemyEquipment> EquipmentsToUse { get; set; }
 
         public abstract int EquipmentsToUseQuantity { get; }
         public int CompanionsInvoked { get; set; }
 
-        public abstract int? GetDiceAndThresholdValue(int diceAndThresholdIndex);
+        public override IDiceAndThresholdEnemy[] EnemyDiceAndThresholds => EquipmentsToUse?.Select(x => x as IDiceAndThresholdEnemy)?.ToArray();
+
+
+        public override abstract int? GetDiceAndThresholdValue(int diceAndThresholdIndex);
         public abstract void OnRevealDice();
     }
 
@@ -65,11 +69,13 @@ namespace DiceTowerNew
                 new Die { DieValue = 5 },
             };
 
-            EquipmentsToUse = new List<EnemyEquipment>()
+            BaseEquipments = new EnemyEquipment[]
             {
                 new EnemyEquipment(0) { Dices = dice1 },
                 new EnemyEquipment(1) { Dices = dice2 },
             };
+
+            EquipmentsToUse = BaseEquipments.ToList();
 
             EnemyCompanions = new EnemyRaceType[2]
             {

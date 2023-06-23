@@ -61,7 +61,35 @@ namespace DiceTowerNew
             return _heroController;
         }
 
-        public abstract void RevealEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas);
+        /// <summary>
+        /// Funciton used to reveal the dice of the enemies
+        /// </summary>
+        /// <param name="enemies"></param>
+        /// <param name="diceEnemyDatas"></param>
+        public virtual void RevealEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas)
+        {
+            if (enemies is not null and { Length: > 0 } && diceEnemyDatas is not null and { Length: > 0 })
+            {
+                foreach (var enemy in enemies)
+                {
+                    // Check if the enemy is a dice enemy. If not, continue to the next enemy
+                    if (enemy.EnemyData is not IDiceEnemyData)
+                    {
+                        continue;
+                    }
+
+                    var dieEnemyData = diceEnemyDatas.FirstOrDefault(x => x.EnemyIndex == enemy.EnemyData.EnemyIndex);
+                    if (dieEnemyData is not null)
+                    { 
+                        enemy.EnemyUIControl.RevealEnemyDice(dieEnemyData);
+                    }
+                }
+            }
+            else
+            {
+                Debug.LogWarning($"<color=red>The enemy which we tried to reveal theirs dice is null or their data is empty</color>");
+            }
+        }
 
         public abstract void HideEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas);
 
