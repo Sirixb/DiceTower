@@ -14,7 +14,7 @@ namespace DiceTowerNew
     }
 
 #if UNITY_EDITOR
-    //[UnityEditor.CustomEditor(typeof(AudioFilesGroup))]
+    [UnityEditor.CustomEditor(typeof(AudioFilesGroup))]
     public class AudioFilesGroupEditor : UnityEditor.Editor
     {
         private AudioFilesGroup _target;
@@ -32,7 +32,11 @@ namespace DiceTowerNew
             {
                 UnityEditor.Undo.RecordObject(_target, "AudioGroupA");
                 UnityEditor.EditorUtility.SetDirty(_target);
-                _target._audioFiles[_target._audioFiles.Count - 1] = new AudioInfo();
+
+                if(_target._audioFiles.Count > 0)
+                {
+                    _target._audioFiles[_target._audioFiles.Count - 1] = new AudioInfo();
+                }
             }
 
         }
