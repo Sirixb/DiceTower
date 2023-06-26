@@ -21,9 +21,11 @@ namespace DiceTowerNew
 
                 towerUI.Init(null);
 
+                int towerId = i;
                 towerUI.OnClick = () =>
                 {
                     callback(index);
+                    PlayerPrefs.SetInt("Dungeon", towerId);
                 };
             }
         }
