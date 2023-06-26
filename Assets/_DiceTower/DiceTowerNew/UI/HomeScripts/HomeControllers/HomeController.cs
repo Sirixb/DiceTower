@@ -65,6 +65,11 @@ namespace DiceTowerNew
             ScreenManager.GoTo(ScreenCategory.Upgrade);
         }
 
+        public void _Back()
+        {
+            ScreenManager.GoTo(ScreenCategory.Home);
+        }
+
         public override void OnExit()
         {
 
