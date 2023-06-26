@@ -40,7 +40,17 @@ namespace DiceTowerNew
 
         public static void PlaySound(string soundClip)
         {
-            var groupCode = soundClip.Substring(0, 3);
+            var groupCode = default(string);
+
+            if (soundClip.StartsWith(Consts.IDs.Audio.SfxCode))
+            {
+                groupCode = Consts.IDs.Audio.SfxCode;
+            }
+            else if (soundClip.StartsWith(Consts.IDs.Audio.VoCode))
+            {
+                groupCode = Consts.IDs.Audio.VoCode;
+
+            }
 
             if (_audioGroups.TryGetValue(groupCode, out var audioGroup))
             {

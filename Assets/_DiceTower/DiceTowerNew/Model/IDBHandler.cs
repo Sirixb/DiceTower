@@ -29,6 +29,7 @@ namespace DiceTowerNew
         MinigameData GetRandomMinigame();
         ConversationData GetRandomNPCConversation();
         List<Equipment> GetAllUnlockableEquipmentNotEquiped();
+        bool GetFTUEIsCompletedValue();
 
         void WritePlayerData(PlayerData data);
         void WriteCurrentTowerInfo(TowerInfo data);
@@ -39,7 +40,7 @@ namespace DiceTowerNew
         void WriteUnlockedEquipment(EquipmentType type, AbstractEnum value);
         void WriteCurrentEnemiesInCombat(EnemyRaceType[] enemies);
         void WritePlayerCurrentDices((Die, Effect)[] dices);
-        
+        void WriteFTUEValue(bool isCompleted);
 
 
 

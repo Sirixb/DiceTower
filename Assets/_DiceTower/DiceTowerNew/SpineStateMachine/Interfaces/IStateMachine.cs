@@ -11,7 +11,7 @@ namespace DiceTowerNew {
         /// </summary>
         /// <param name="stateMachineAnimationType">Animation state to reproduce</param>
         /// <param name="chainedStateAdditions">[Optional] States array used to play in index chain once the first state (<paramref name="stateMachineAnimationType"/>) is complete its first loop)</param>
-        void SetAndPlayAnimation(StateMachineAnimationType stateMachineAnimationType, StateMachineAnimationType[] chainedStateAdditions = null, Action onCompleteAnimations = null);
+        void SetAndPlayAnimation(StateMachineAnimationType stateMachineAnimationType, StateMachineAnimationType[] chainedStateAdditions = null, Action onCompleteAnimations = null, Action<StateMachineAnimationType> onStartAnimations = null);
 
         /// <summary>
         /// Add animation to the state queue that will invoked once the current state is finish.<br></br><br></br>
@@ -20,6 +20,6 @@ namespace DiceTowerNew {
         /// </summary>
         /// <param name="stateMachineAnimationType">Animation state to reproduce once the current state ends</param>
         /// <param name="chainedStateAdditions">[Optional] States array used to play in index chain</param>
-        void AddAndPlayAnimation(StateMachineAnimationType stateMachineAnimationType, StateMachineAnimationType[] chainedStateAdditions = null, Action onEndAnimations = null);
+        void AddAndPlayAnimation(StateMachineAnimationType stateMachineAnimationType, StateMachineAnimationType[] chainedStateAdditions = null, Action onEndAnimations = null, Action<StateMachineAnimationType> onStartAnimations = null);
     }
 }
