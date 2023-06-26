@@ -10,7 +10,6 @@ namespace DiceTowerNew
     {
         [SerializeField] private TowerUI[] _towersButtons;
 
-
         public void Init(Action<int> callback)
         {
             for (int i = 0; i < _towersButtons.Length; i++)
