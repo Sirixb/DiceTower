@@ -596,6 +596,41 @@ namespace DiceTowerNew
         }
     }
 
+    /// <summary>Specific class for the Goblin enemy</summary>
+    [Serializable]
+    public class GoblinArcherEnemyData : NonHumanEnemyData, IThresholdEnemyData
+    {
+        public override int ConcealmentLevel { get; set; } = 4;
+        public override EnemyRaceType Race => EnemyRaceType.Rat;
+        public EnemyThreshold[] Thresholds { get; }
+
+        public override bool AreDiceAbleToBeDestroy => true;
+        public override IDiceAndThresholdEnemy[] EnemyDiceAndThresholds => Thresholds?.Select(x => x as IDiceAndThresholdEnemy)?.ToArray();
+
+        public GoblinArcherEnemyData(int enemyIndex) : base(enemyIndex)
+        {
+            Thresholds = new EnemyThreshold[]
+            {
+                new EnemyThreshold(0, new Threshold(0,5))
+            };
+
+            DiceAndThresholdAvailableCount = GetDiceAndThresholdBaseCount();
+        }
+
+        public override int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
+        {
+            return (this as IThresholdEnemyData).TryGetValue(diceAndThresholdIndex);
+        }
+
+        public override void OnDoubleBet()
+        {
+            base.OnDoubleBet();
+
+            // Add 2 to each threshold value
+            Array.ForEach(Thresholds, x => (x as IDiceAndThresholdEnemy).SetValue(x.CurrentValue + 1));
+        }
+    }
+
     // One will be choosed depending the bet level index.
     public class EnemyBetUpdagradeRulesBase
     {

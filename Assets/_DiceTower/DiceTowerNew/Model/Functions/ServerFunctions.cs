@@ -260,6 +260,10 @@ namespace DiceTowerNew
                                 {
                                     enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
                                 }
+                                else if (race == EnemyRaceType.Rat)
+                                {
+                                    enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
+                                }
                             }
 
                             // Register the initial bet when the room is generated
