@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 5290953893930272498}
   - component: {fileID: 3793342467760794857}
   - component: {fileID: 4812330693732319932}
+  - component: {fileID: 1951351396698812531}
   m_Layer: 5
   m_Name: Player_Dice_Container
   m_TagString: Untagged
@@ -55,6 +56,8 @@ MonoBehaviour:
   _parent: {fileID: 2838049059287051455}
   _layoutGroup: {fileID: 2602969092686146999}
   _rollDiceButton: {fileID: 1651797281410294164}
+  _diceController3D: {fileID: 0}
+  _3dDiceScene: {fileID: 0}
 --- !u!114 &4812330693732319932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -69,6 +72,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_AspectMode: 1
   m_AspectRatio: 1.2607143
+--- !u!225 &1951351396698812531
+CanvasGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 114983871021185326}
+  m_Enabled: 1
+  m_Alpha: 1
+  m_Interactable: 1
+  m_BlocksRaycasts: 1
+  m_IgnoreParentGroups: 0
 --- !u!1 &6591689032721748951
 GameObject:
   m_ObjectHideFlags: 0

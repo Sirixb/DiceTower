@@ -48,6 +48,7 @@ namespace DiceTowerNew
             InstanceEnemy(roomData);
 
             UpdateStats(runData.Life, "Coin purse", runData.RoomStartingCoins, runData.RoomStartingLife);
+            TrySetCanvasInteractable(true);
 
             // Dice UI
             RoomUI.DiceUI.Init(roomData.StartingDiceCount, PoolManager, CanvasRoom, OnPlayerDieClicked);
@@ -89,6 +90,8 @@ namespace DiceTowerNew
 
         protected virtual void OnRollDice()
         {
+            TrySetCanvasInteractable(false);
+
             // req server to roll the dices
             _netSender.ReqDiceRoll(RoomData.CurrentDiceCount, S2C_ReqDiceRollReceive);
         }
@@ -332,7 +335,7 @@ namespace DiceTowerNew
         {
             // If isAutobattleOn is enabled, it will start the autoplay switch case selection
             if (Consts.IsAutobattleOn)
-            { 
+            {
                 switch (autoCombatState)
                 {
                     // If autoplay is in the state to roll dice, it will roll the dice
@@ -361,6 +364,11 @@ namespace DiceTowerNew
                         if (enemyDiceAndThresholds is not null and { Count: > 0 }
                             && playerDiceAndThresholds is not null and { Count: > 0 })
                         {
+                            if (enemyDiceAndThresholds.Count.Equals(playerDiceAndThresholds.Count))
+                            {
+                                Debug.LogWarning($"<color=red>The enemy dice coutn don't match with the player dice count</color>");
+                            }
+
                             // Iterate for the minimum between the enemy dice and thresholds and the player dice and thresholds
                             // This count is calculated in each iteration to avoid use non existing iterations
                             for (int i = 0; i < Mathf.Min(enemyDiceAndThresholds.Count, playerDiceAndThresholds.Count); )
@@ -408,6 +416,15 @@ namespace DiceTowerNew
             }
         }
 
+        private void TrySetCanvasInteractable(bool isInteractable)
+        {
+            // If isAutobattleOn is enabled, it will start the autoplay switch case selection
+            if (Consts.IsAutobattleOn)
+            {
+                RoomUI.SetCanvasInteractable(isInteractable);
+            }
+        }
+
         protected virtual void CheckRoomActivityStatus()
         {
             SetEnemiesInteraction(false);
@@ -419,6 +436,7 @@ namespace DiceTowerNew
         {
             if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
             {
+                TrySetCanvasInteractable(true);
                 if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
                 {
                     Debug.Log("Room is clear, player wins!");

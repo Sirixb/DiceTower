@@ -118,9 +118,9 @@ namespace DiceTowerNew
                         (enemy as IEnemyBase).Init(_roomData.CompanionsData[i - 1], OnEnemyDieCliked, _camera, PoolManager);
                         enemy.InteractionEnabled(false);
 
-                        var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == _boss.EnemyData.EnemyIndex);
-
-                        enemy.UpdateData(newEnemyData);
+                        // Commented because it was update the enemy data with the data of the Boss and make issues with the dice instance count.
+                        //var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == _boss.EnemyData.EnemyIndex);
+                        //enemy.UpdateData(newEnemyData);
 
                         if (enemy is WarlockBossEnemy)
                         {
@@ -169,6 +169,13 @@ namespace DiceTowerNew
                 {
                     var comparisonResult = res.Results[i];
                     Debug.Log(comparisonResult.CanEnemyReceiveDamage);
+                    Debug.Log(
+                        $"Comparison Result: {(comparisonResult.IsWin ? "<color=blue>Win</color>": "<color=red>Lose</color>")}" +
+                        $"\n\n<color=cyan>Player Die Index: {comparisonResult.PairCompare.PlayerDieIndex}</color>" +
+                        $"\n<color=cyan>Player Die Value: {comparisonResult.PairCompare.PlayerDieValue}</color>" +
+                        $"\n\n<color=magenta>Enemy Index: {comparisonResult.PairCompare.EnemyIndex}</color>" +
+                        $"\n<color=magenta>Enemy Die Index: {comparisonResult.PairCompare.EnemyDiceAndThresholdIndex}</color>" +
+                        $"\n<color=magenta>Enemy Die alue: {comparisonResult.PairCompare.EnemyDiceAndThresholdValue}</color>");
 
                     var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];
 
@@ -199,7 +206,9 @@ namespace DiceTowerNew
                     enemy.ModifyScale(false);
 
                     //// If someone died in this turn, check who is an break the loop
-                    if (comparisonResult.PairCompare.IsSomeoneDead && (res.PlayerLife <= 0 || !_boss.EnemyData.IsAlive || _enemiesInRoom.All(x => !x.EnemyData.IsAlive)))
+                    if (comparisonResult.PairCompare.IsSomeoneDead && 
+                        ((!comparisonResult.IsWin && res.PlayerLife <= 0) || 
+                        (comparisonResult.IsWin && _enemiesInRoom.All(x => !x.EnemyData.IsAlive))))
                     {
                         break;
                     }

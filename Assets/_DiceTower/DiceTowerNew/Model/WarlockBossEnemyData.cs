@@ -44,7 +44,7 @@ namespace DiceTowerNew
 
         public override List<EnemyEquipment> EquipmentsToUse { get; set; }
         public override int DamageDiffIncreaseAmount => _damageDiffIncreaseAmount;
-        public override int EquipmentsToUseQuantity => 2;
+        public override int EquipmentsToUseQuantity => 3;
         public int CurrentGroupIndex { get; set; } = 0;
         
         public WarlockBossEnemyData() : base(0)
@@ -73,6 +73,7 @@ namespace DiceTowerNew
             {
                 new EnemyEquipment(0) { Dices = dice1 },
                 new EnemyEquipment(1) { Dices = dice2 },
+                new EnemyEquipment(2) { Dices = dice1 }
             };
 
             EquipmentsToUse = BaseEquipments.ToList();
@@ -88,7 +89,7 @@ namespace DiceTowerNew
 
         public override int GetDiceAndThresholdBaseCount()
         {
-            return 3;
+            return EquipmentsToUseQuantity;
         }
      
         public void ShuffleDice()
@@ -98,9 +99,10 @@ namespace DiceTowerNew
 
         public override int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
         {
-            var dices = EquipmentsToUse[CurrentGroupIndex].Dices;
+            //var dices = EquipmentsToUse[CurrentGroupIndex].Dices;
 
-            return dices[diceAndThresholdIndex].DieValue;
+            //return dices[diceAndThresholdIndex].DieValue;
+            return EquipmentsToUse?.ElementAtOrDefault(diceAndThresholdIndex)?.CurrentValue;
         }
 
         public override void OnDoubleBet()

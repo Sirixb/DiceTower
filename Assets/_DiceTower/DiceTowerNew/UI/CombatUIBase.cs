@@ -16,6 +16,7 @@ namespace DiceTowerNew
         [SerializeField] protected BetUIControl _betController;
         [SerializeField] protected CombatActivityResultUIControl _combatResult;
         [SerializeField] protected UIAnimator _feedbackUIAnimator;
+        [SerializeField] protected CanvasGroup playerDiceCanvasGroup;
 
         [SerializeField] protected PlayerDieUI dieFacingPrefab;
         [SerializeField] protected Transform dieFacingParent;
@@ -24,6 +25,7 @@ namespace DiceTowerNew
         [field: SerializeField] public Transform HeroContainer { get; protected set; }
         private Coroutine _waitForFeedbackEnds;
 
+        protected CanvasGroup CanvasGroup { get; private set; }
         protected PoolManager PoolManager { get; private set; }
         public IEnemyBase[] Enemies { get; private set; }
         public PlayerStatsUI StatsUI => _statsUI;
@@ -40,6 +42,14 @@ namespace DiceTowerNew
         public void RegisterPoolManager(PoolManager poolManager) 
         {
             PoolManager = poolManager;
+        }
+
+        public void SetCanvasInteractable(bool isInteractable)
+        {
+            if (playerDiceCanvasGroup != null && playerDiceCanvasGroup.interactable != isInteractable)
+            {
+                playerDiceCanvasGroup.interactable = isInteractable;
+            }
         }
 
         public UICharacterController InstantiateHero(PlayerRunData playerRunData) 
