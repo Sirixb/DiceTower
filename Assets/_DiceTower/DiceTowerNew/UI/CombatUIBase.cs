@@ -16,6 +16,7 @@ namespace DiceTowerNew
         [SerializeField] protected BetUIControl _betController;
         [SerializeField] protected CombatActivityResultUIControl _combatResult;
         [SerializeField] protected UIAnimator _feedbackUIAnimator;
+        [SerializeField] protected CanvasGroup playerDiceCanvasGroup;
 
         [SerializeField] protected PlayerDieUI dieFacingPrefab;
         [SerializeField] protected Transform dieFacingParent;
@@ -24,6 +25,7 @@ namespace DiceTowerNew
         [field: SerializeField] public Transform HeroContainer { get; protected set; }
         private Coroutine _waitForFeedbackEnds;
 
+        protected CanvasGroup CanvasGroup { get; private set; }
         protected PoolManager PoolManager { get; private set; }
         public IEnemyBase[] Enemies { get; private set; }
         public PlayerStatsUI StatsUI => _statsUI;
@@ -40,6 +42,14 @@ namespace DiceTowerNew
         public void RegisterPoolManager(PoolManager poolManager) 
         {
             PoolManager = poolManager;
+        }
+
+        public void SetCanvasInteractable(bool isInteractable)
+        {
+            if (playerDiceCanvasGroup != null && playerDiceCanvasGroup.interactable != isInteractable)
+            {
+                playerDiceCanvasGroup.interactable = isInteractable;
+            }
         }
 
         public UICharacterController InstantiateHero(PlayerRunData playerRunData) 
@@ -61,7 +71,35 @@ namespace DiceTowerNew
             return _heroController;
         }
 
-        public abstract void RevealEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas);
+        /// <summary>
+        /// Funciton used to reveal the dice of the enemies
+        /// </summary>
+        /// <param name="enemies"></param>
+        /// <param name="diceEnemyDatas"></param>
+        public virtual void RevealEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas)
+        {
+            if (enemies is not null and { Length: > 0 } && diceEnemyDatas is not null and { Length: > 0 })
+            {
+                foreach (var enemy in enemies)
+                {
+                    // Check if the enemy is a dice enemy. If not, continue to the next enemy
+                    if (enemy.EnemyData is not IDiceEnemyData)
+                    {
+                        continue;
+                    }
+
+                    var dieEnemyData = diceEnemyDatas.FirstOrDefault(x => x.EnemyIndex == enemy.EnemyData.EnemyIndex);
+                    if (dieEnemyData is not null)
+                    { 
+                        enemy.EnemyUIControl.RevealEnemyDice(dieEnemyData);
+                    }
+                }
+            }
+            else
+            {
+                Debug.LogWarning($"<color=red>The enemy which we tried to reveal theirs dice is null or their data is empty</color>");
+            }
+        }
 
         public abstract void HideEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas);
 
