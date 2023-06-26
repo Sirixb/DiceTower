@@ -20,6 +20,7 @@ namespace DiceTowerNew
         [SerializeField] private TowerSelectedUI _towerSelected;
         [SerializeField] private TowerMapUI _towerMapUI;
         [SerializeField] private GameObject backButton;
+        [SerializeField] private GameObject popUpRejected;
 
         // Test, remove this method.
         private void Awake()

@@ -9,6 +9,7 @@ namespace DiceTowerNew
 	public enum ScreenCategory
 	{
 		Home,
+		TowerSelection,
 		Gameplay,
 		Upgrade
 	}
