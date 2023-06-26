@@ -199,7 +199,7 @@ namespace DiceTowerNew
             _heroController.StateMachineController.SetAndPlayAnimation(
                 comparisonResult.IsWin ? StateMachineAnimationType.Attack : StateMachineAnimationType.GetHit,
                 new[] { StateMachineAnimationType.Idle },
-                () => SetEnemyAbleToInteract(true));
+                () => SetEnemyAbleToInteract(true), PlayHitSound);
 
             // Set and Play the Enemy animation according if he won or not
 
@@ -234,9 +234,15 @@ namespace DiceTowerNew
 
                 }
 
-                enemy.StateMachineController.SetAndPlayAnimation(anim, routine, () => SetEnemyAbleToInteract(true));
+                enemy.StateMachineController.SetAndPlayAnimation(anim, routine, () => SetEnemyAbleToInteract(true), PlayHitSound);
             }
 
+        }
+
+        protected void PlayHitSound(StateMachineAnimationType anim)
+        {
+            AudioManager.PlaySound(Consts.IDs.Audio.VoClip.GoblinAttack_001);
+            Debug.Log($"{anim} sound");
         }
 
         private void HidePairingFeedback(IEnemyBase enemy)

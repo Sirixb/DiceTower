@@ -29,7 +29,9 @@ namespace DiceTowerNew
         private (Die, Effect)[] _playerCurrentDices;
 
         private Dictionary<TowerType, TowerLayout> _towerLayouts;
-		private NPCRoomTitleData _minigameDatabase;
+        private NPCRoomTitleData _minigameDatabase;
+
+        private bool _isFTUECompleted;
 
         public LocalDB(GameAssetsManager assetDatabase)
         {
@@ -107,17 +109,17 @@ namespace DiceTowerNew
 
             UnityEngine.Debug.Log("Init db");
 
-			_minigameDatabase = new NPCRoomTitleData()
-			{
-				minigameDatas = new MinigameData[] 
-				{
-					new RockPaperScissorData(),
-				},
-				conversationModels = new ConversationData[]
-				{ 
-					new ConversationData("The distracted buddhist monk who is lost in the tower", NPCType.Monk)
-				}
-			};
+            _minigameDatabase = new NPCRoomTitleData()
+            {
+                minigameDatas = new MinigameData[]
+                {
+                    new RockPaperScissorData(),
+                },
+                conversationModels = new ConversationData[]
+                {
+                    new ConversationData("The distracted buddhist monk who is lost in the tower", NPCType.Monk)
+                }
+            };
         }
 
 
@@ -260,7 +262,7 @@ namespace DiceTowerNew
         {
             return _unlockedEquipment;
         }
-       
+
         public void WriteUnlockedEquipment(EquipmentType type, AbstractEnum value)
         {
             var equipment = _equipmentDatabase[type][value.EnumValue];
@@ -416,9 +418,9 @@ namespace DiceTowerNew
         public MinigameData GetRandomMinigame()
         {
             return _minigameDatabase?.minigameDatas
-				?.ToList()
-				?.MixUp()
-				?.FirstOrDefault();
+                ?.ToList()
+                ?.MixUp()
+                ?.FirstOrDefault();
         }
 
         public ConversationData GetRandomNPCConversation()
@@ -427,7 +429,7 @@ namespace DiceTowerNew
                 ?.ToList()
                 ?.MixUp()
                 ?.FirstOrDefault();
-}
+        }
         public List<Equipment> GetUnlockableEquipments()
         {
             return _unlockableEquipment.ToList();
@@ -452,6 +454,16 @@ namespace DiceTowerNew
             }
 
             return equipments;
+        }
+
+        public bool GetFTUEIsCompletedValue()
+        {
+            return _isFTUECompleted;
+        }
+
+        public void WriteFTUEValue(bool isCompleted)
+        {
+            _isFTUECompleted = isCompleted;
         }
     }
 }
