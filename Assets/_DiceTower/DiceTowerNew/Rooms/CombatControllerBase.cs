@@ -170,7 +170,11 @@ namespace DiceTowerNew
                 }
 
                 // Get enemies that use dice and update their values on UI
-                var diceEnemies = msg.Enemies.Select(x => x as IDiceEnemyData).ToArray();
+                var diceEnemies = msg.Enemies
+                    ?.Select(x => x as IDiceEnemyData)
+                    ?.Where(x => x is not null)
+                    ?.ToArray();
+
                 RoomUI.RevealEnemiesDice(Enemies.ToArray(), diceEnemies);
                 #endregion No-intuition implementation
 

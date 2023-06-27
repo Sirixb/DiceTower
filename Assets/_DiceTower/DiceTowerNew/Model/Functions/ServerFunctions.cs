@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 
 namespace DiceTowerNew
@@ -118,6 +117,7 @@ namespace DiceTowerNew
                     var floor = default(TowerFloorInfo);
 
                     if (i < towerInfo.Floors.Length - 1)
+                    //if (i < 0)
                     {
                         // fix, from 1 to 3
                         var roomsCount = /* 1;// */random.Next(1, 4);
@@ -763,7 +763,7 @@ namespace DiceTowerNew
 
                         if (bossRoom.CompanionsData != null && bossRoom.CompanionsData.Length > 0 && bossRoom.Boss.CompanionsInvoked > 0)
                         {
-                            diceEnemies.AddRange(bossRoom.CompanionsData?.Where(x =>  x.IsAlive)?.ToArray());
+                            diceEnemies.AddRange(bossRoom.CompanionsData?.Where(x => x.IsAlive)?.ToArray());
                         }
                     }
                     break;
