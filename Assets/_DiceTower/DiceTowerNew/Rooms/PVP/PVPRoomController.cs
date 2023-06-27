@@ -13,15 +13,15 @@ namespace DiceTowerNew
 		private PVPPlayerDecision _playerDecision;
 		private PVPStealResultType _stealResult;
 
-        protected override List<IEnemyBase> Enemies => new List<IEnemyBase>() { _enemy };
+		protected override List<IEnemyBase> Enemies => new List<IEnemyBase>() { _enemy };
 
-        public PVPRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager) : base(clientSender, camera, assetManager)
-        {
-            _assetManager = assetManager;
-            _enemy = null;
-            _playerDecision = PVPPlayerDecision.None;
-            _stealResult = PVPStealResultType.None;
-        }
+		public PVPRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager) : base(clientSender, camera, assetManager)
+		{
+			_assetManager = assetManager;
+			_enemy = null;
+			_playerDecision = PVPPlayerDecision.None;
+			_stealResult = PVPStealResultType.None;
+		}
 
 		protected override async void OnInitialized(PlayerRunData runData, PVPRoomData roomData) 
 		{
@@ -122,7 +122,8 @@ namespace DiceTowerNew
 						new EquipmentFace()
 						{
 							Dices = msg.Equipment.Dices,
-							EquipmentType = msg.Equipment.EquipmentType
+							EquipmentType = msg.Equipment.EquipmentType,
+							RandomFacePosition = msg.DieValue-1,
 						}
 					},
 					false);
@@ -239,18 +240,18 @@ namespace DiceTowerNew
 			}
 		}
 
-        protected override void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res) 
-        {
+		protected override void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res) 
+		{
 
-            // Update the local enemy data according the received data
-            _enemy.UpdateData(res.EnemiesDiceAntThreshold[0] as HumanEnemyData);
+			// Update the local enemy data according the received data
+			_enemy.UpdateData(res.EnemiesDiceAntThreshold[0] as HumanEnemyData);
 
-            #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
-            //var diceEnemies = res.EnemiesDiceAntThreshold.Select(x => x as IDiceEnemyData).ToArray();
-            //RoomUI.RevealEnemiesDice(new IEnemyBase[] { _enemy }, diceEnemies);
-            #endregion No-intuition implementation.
+			#region No-intuition implementation. This implementation is used because intuition is not implemented yet.
+			//var diceEnemies = res.EnemiesDiceAntThreshold.Select(x => x as IDiceEnemyData).ToArray();
+			//RoomUI.RevealEnemiesDice(new IEnemyBase[] { _enemy }, diceEnemies);
+			#endregion No-intuition implementation.
 
-            RoomUI.StartCoroutine(ShowResult());
+			RoomUI.StartCoroutine(ShowResult());
 
 			IEnumerator ShowResult() {
 				// Wait until the player could see the pairing dice
@@ -304,16 +305,16 @@ namespace DiceTowerNew
 			}
 		}
 
-        protected override void CheckRoomActivityStatus()
-        {
-            base.CheckRoomActivityStatus();
-            RoomUI.HideEnemiesDice(new IEnemyBase[] { _enemy }, new IDiceEnemyData[] { _enemy.EnemyData });
+		protected override void CheckRoomActivityStatus()
+		{
+			base.CheckRoomActivityStatus();
+			RoomUI.HideEnemiesDice(new IEnemyBase[] { _enemy }, new IDiceEnemyData[] { _enemy.EnemyData });
 
-            _netSender.ReqPVPCombatRoomActivityResult(msg =>
-            {
-                OnGetCombatRoomActivityRequest(msg);
-            });
-        }
+			_netSender.ReqPVPCombatRoomActivityResult(msg =>
+			{
+				OnGetCombatRoomActivityRequest(msg);
+			});
+		}
 
 		protected override void OnClosed() 
 		{

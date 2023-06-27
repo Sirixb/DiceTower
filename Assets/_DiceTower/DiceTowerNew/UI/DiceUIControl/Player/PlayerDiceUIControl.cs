@@ -79,12 +79,6 @@ namespace DiceTowerNew
 			OnRollDice?.Invoke();
 			//  _diceController3D.StartCoroutine(RollDiceCoroutine());
 		}
-		private IEnumerator RollDiceCoroutine()
-		{
-			// _diceController3D.RollDice(_dices.Count);
-			yield return new WaitUntil(() => _diceController3D.IsDiceRolling == false);
-			// OnRollDice?.Invoke();
-		}
 		
 		public void SetActiveRollDiceButton(bool active) 
 		{
