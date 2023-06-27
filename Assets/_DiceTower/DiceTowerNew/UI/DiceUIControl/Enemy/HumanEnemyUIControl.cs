@@ -18,7 +18,7 @@ namespace DiceTowerNew
             var data = Enemy.EnemyData as HumanEnemyData;
             for (int i = 0; i < data.GetDiceAndThresholdBaseCount(); i++)
             {
-                SpawnDieAndThreshold(_onSelectDie, 0, new DiePairInfo(i, null));
+                SpawnDieAndThreshold(_onSelectDie, 0, new DiePairInfo(i, data.EquipmentsToUse?[i]?.CurrentValue));
             }
         }
           

@@ -1242,6 +1242,7 @@ GameObject:
   - component: {fileID: 1545450520178029430}
   - component: {fileID: 32280516544629611}
   - component: {fileID: 5351708802051450086}
+  - component: {fileID: 9188053023285612398}
   m_Layer: 0
   m_Name: Background
   m_TagString: Untagged
@@ -1321,6 +1322,24 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_AspectMode: 2
   m_AspectRatio: 0.5083008
+--- !u!114 &9188053023285612398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6629315493955260569}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c35d904698bec74b99386d6e7d7c7d9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  id: Dungeon
+  sprites:
+  - {fileID: 21300000, guid: fcd1306d978446243b6263f58fd6485c, type: 3}
+  - {fileID: 21300000, guid: 1dc7fdba63379474193b5f9c882f11f0, type: 3}
+  - {fileID: 21300000, guid: 8c37369339d6c684587560dafcaea41d, type: 3}
+  backgroundImage: {fileID: 32280516544629611}
 --- !u!1 &7019319567142045682
 GameObject:
   m_ObjectHideFlags: 0
@@ -1529,6 +1548,7 @@ MonoBehaviour:
   _betController: {fileID: 6654736890646258009}
   _combatResult: {fileID: 2642560779167045310}
   _feedbackUIAnimator: {fileID: 7876057898649981306}
+  playerDiceCanvasGroup: {fileID: 4966302972510065877}
   dieFacingPrefab: {fileID: 3285515599927083907, guid: 4203e34c7e562f94898d0182748e40a0,
     type: 3}
   dieFacingParent: {fileID: 2667893872280627160}
@@ -3938,6 +3958,12 @@ PrefabInstance:
 --- !u!224 &1626489360473072212 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 5290953893930272498, guid: a90dcd897d8d130489590306e2272b33,
+    type: 3}
+  m_PrefabInstance: {fileID: 6917333297850492070}
+  m_PrefabAsset: {fileID: 0}
+--- !u!225 &4966302972510065877 stripped
+CanvasGroup:
+  m_CorrespondingSourceObject: {fileID: 1951351396698812531, guid: a90dcd897d8d130489590306e2272b33,
     type: 3}
   m_PrefabInstance: {fileID: 6917333297850492070}
   m_PrefabAsset: {fileID: 0}

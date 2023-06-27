@@ -303,13 +303,29 @@ MonoBehaviour:
   _contentSizeFitter: {fileID: 6384922505289089565}
   _scrollContent: {fileID: 4930523827951453817}
   _hasQuestionMark: 0
-  _mainFloorSeparator: {fileID: 21300000, guid: 140fe0d25e29a5b4c99b6d8253780250,
-    type: 3}
-  _T1NodePlaceHolderSprite:
-  - {fileID: 21300000, guid: ed3cd1670013ea94eacbf282a2fcfe3c, type: 3}
-  - {fileID: 21300000, guid: c7078013caff2d045bae985312d0c7c9, type: 3}
-  _T1FloorSeparatorSprites:
-  - {fileID: 21300000, guid: 8a398df21bb811a419c56d4c0a57c3f4, type: 3}
+  backButton: {fileID: 0}
+  towerSkins:
+  - _mainFloorSeparator: {fileID: 21300000, guid: 140fe0d25e29a5b4c99b6d8253780250,
+      type: 3}
+    _T1NodePlaceHolderSprite:
+    - {fileID: 21300000, guid: ed3cd1670013ea94eacbf282a2fcfe3c, type: 3}
+    - {fileID: 21300000, guid: c7078013caff2d045bae985312d0c7c9, type: 3}
+    _T1FloorSeparatorSprites:
+    - {fileID: 21300000, guid: 8a398df21bb811a419c56d4c0a57c3f4, type: 3}
+  - _mainFloorSeparator: {fileID: 21300000, guid: 303f4b6f7b40af740b36a2b0927aef65,
+      type: 3}
+    _T1NodePlaceHolderSprite:
+    - {fileID: 21300000, guid: f59e452386260984ca97302ad26935e8, type: 3}
+    - {fileID: 21300000, guid: d94a37d7d9a05b44e8ba65d69115a296, type: 3}
+    _T1FloorSeparatorSprites:
+    - {fileID: 21300000, guid: 5fbcc6903f8543748b668ba1a25ad8f3, type: 3}
+  - _mainFloorSeparator: {fileID: 21300000, guid: 96af4de5c75d0a44394087d8064a3576,
+      type: 3}
+    _T1NodePlaceHolderSprite:
+    - {fileID: 21300000, guid: 1ce7a34fbca280a4a9ea47c313003ba1, type: 3}
+    - {fileID: 21300000, guid: 08e94f5d2c0a22542951dc9c24fffcc4, type: 3}
+    _T1FloorSeparatorSprites:
+    - {fileID: 21300000, guid: 1cd4f9b6d794c1043815169c0b9975d0, type: 3}
 --- !u!114 &6384922506137490112
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -323,6 +339,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _mapUI: {fileID: 6384922506137490113}
+  _lastFloor: 0
+  backEventWithProgress:
+    m_PersistentCalls:
+      m_Calls: []
+  backEventWithoutProgress:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &6384922506903645251
 GameObject:
   m_ObjectHideFlags: 0
@@ -682,6 +705,11 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 6384922506137490114}
     m_Modifications:
+    - target: {fileID: 5486737690275919759, guid: 312c181072a34364189a58c9c7a0d489,
+        type: 3}
+      propertyPath: ColorTarget
+      value: 
+      objectReference: {fileID: 582948595810235609}
     - target: {fileID: 8164838893331741603, guid: 312c181072a34364189a58c9c7a0d489,
         type: 3}
       propertyPath: m_Name
@@ -820,6 +848,18 @@ PrefabInstance:
       objectReference: {fileID: 3014201753762200711}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 312c181072a34364189a58c9c7a0d489, type: 3}
+--- !u!114 &582948595810235609 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5804226880309228541, guid: 312c181072a34364189a58c9c7a0d489,
+    type: 3}
+  m_PrefabInstance: {fileID: 6384922505773975332}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3014201753762200711}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e3af1f82fc2e48368b588587f1e87ccf, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3014201753762200711 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8164838893331741603, guid: 312c181072a34364189a58c9c7a0d489,

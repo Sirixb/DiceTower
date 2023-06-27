@@ -96,6 +96,7 @@ namespace DiceTowerNew
                     public const string SlimeDeath_002 = "VO_SlimeDeath_002";
                     public const string SlimeDeath_003 = "VO_SlimeDeath_003";
                     public const string SlimeDeath_004 = "VO_SlimeDeath_004";
+
                 }
             }
         }

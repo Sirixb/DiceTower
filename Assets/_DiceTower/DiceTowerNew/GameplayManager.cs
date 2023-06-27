@@ -208,5 +208,6 @@ namespace DiceTowerNew
 		{
 			_currentRoom?.Update();
 		}
-	}
+
+    }
 }
