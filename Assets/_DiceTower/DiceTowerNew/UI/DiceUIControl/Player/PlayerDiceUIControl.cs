@@ -16,6 +16,7 @@ namespace DiceTowerNew
 		[SerializeField] private RectTransform _parent;
 		[SerializeField] private LayoutGroup _layoutGroup;
 		[SerializeField] private UIButton _rollDiceButton;
+		[SerializeField] private UISlider _rollDiceSlider;
 
 		public Action OnRollDice;
 
@@ -26,12 +27,14 @@ namespace DiceTowerNew
 		private Action<PlayerDieUI, DiePairInfo> _onDieClicked;
 		
 		[SerializeField] private DiceController3D _diceController3D;
+		[SerializeField] private DiceSlider _diceSlider;
 
-        public Dictionary<PlayerDieUI, DiePairInfo> Dices { get; private set; }
+		public Dictionary<PlayerDieUI, DiePairInfo> Dices { get; private set; }
 
-        private void Start()
+		private void Start()
 		{
 			_rollDiceButton.onClickEvent.AddListener(_OnRollDice);
+			_diceSlider.onThresholdReached.AddListener(_OnRollDice);
 		}
 
 		public void Init(int maxDices, PoolManager pool, Canvas canvas, Action<PlayerDieUI, DiePairInfo> onDieClicked)
@@ -114,9 +117,9 @@ namespace DiceTowerNew
 			{ 
 				await Task.Yield();
 			}
-            Dices.Clear();
+			Dices.Clear();
 
-            for (int i = 0; i < _dices.Count; i++)
+			for (int i = 0; i < _dices.Count; i++)
 			{
 				// copying the values to use it with the delegate object
 
@@ -141,7 +144,7 @@ namespace DiceTowerNew
 				var value = dice[index].Item1.DieValue;
 				Dices.Add(die, new DiePairInfo(index, value));
 
-                die.SetOnDieClickEvent(() =>
+				die.SetOnDieClickEvent(() =>
 				{
 					_onDieClicked?.Invoke(die, new(index, value));
 				});
