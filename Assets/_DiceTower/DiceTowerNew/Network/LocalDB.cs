@@ -99,6 +99,7 @@ namespace DiceTowerNew
                 Boss = EnemyRaceType.WarlockBoss,
                 EnemiesRaces = new EnemyRaceType[]
                 {
+                    EnemyRaceType.Goblin,
                     EnemyRaceType.Rat
                 }
             };
