@@ -27,7 +27,9 @@ namespace DiceTowerNew
 		
 		[SerializeField] private DiceController3D _diceController3D;
 
-		private void Start()
+        public Dictionary<PlayerDieUI, DiePairInfo> Dices { get; private set; }
+
+        private void Start()
 		{
 			_rollDiceButton.onClickEvent.AddListener(_OnRollDice);
 		}
@@ -39,6 +41,7 @@ namespace DiceTowerNew
 			_canvas = canvas;
 
 			_onDieClicked = onDieClicked;
+			Dices = new Dictionary<PlayerDieUI, DiePairInfo>();
 
 			_diceController3D = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
 			SpawnDices(maxDices);
@@ -92,7 +95,7 @@ namespace DiceTowerNew
 
 		public void Restart(bool interactableRollButton = true)
 		{
-			SetActiveRollDiceButton(interactableRollButton);
+			SetActiveRollDiceButton(!Consts.IsAutobattleOn ? interactableRollButton : false);
 			InteractableRollDiceButton(interactableRollButton);
 
 			for (int i = 0; i < _dices.Count; i++)
@@ -111,8 +114,9 @@ namespace DiceTowerNew
 			{ 
 				await Task.Yield();
 			}
-			
-			for (int i = 0; i < _dices.Count; i++)
+            Dices.Clear();
+
+            for (int i = 0; i < _dices.Count; i++)
 			{
 				// copying the values to use it with the delegate object
 
@@ -135,8 +139,9 @@ namespace DiceTowerNew
 
 				var index = i;
 				var value = dice[index].Item1.DieValue;
+				Dices.Add(die, new DiePairInfo(index, value));
 
-				die.SetOnDieClickEvent(() =>
+                die.SetOnDieClickEvent(() =>
 				{
 					_onDieClicked?.Invoke(die, new(index, value));
 				});
@@ -163,6 +168,10 @@ namespace DiceTowerNew
 		public PlayerDieUI GetDieUI(int index)
 		{
 			return _dices[index];
+		}
+		public PlayerDieUI[] GetDiceUI()
+		{
+			return _dices?.ToArray();
 		}
 
 		public void DieInteraction(int index, bool enabled)

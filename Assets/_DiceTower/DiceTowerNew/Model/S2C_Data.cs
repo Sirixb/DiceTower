@@ -22,9 +22,9 @@ namespace DiceTowerNew {
 	{
 		public (Die, Effect)[] Dice { get; set; }
 		public SetType Set { get; set; }
-		
 		public (EquipmentType?, Die[], int, Die)[] DicesInfo { get; set; }
 		public Equipment[] Equipment{get; set;}
+		public EnemyBaseData[] Enemies { get; set; }
 	}
 
 	[Serializable]
@@ -43,8 +43,8 @@ namespace DiceTowerNew {
 	public class S2C_ReqPairsComparison : S2C_ResponseBase
 	{
 		public PairCompareResultBase[] Results { get; protected set; }
-		public int PlayerLife { get; set; }
-		public IDiceAndThresholdBaseEnemyData[] EnemiesDiceAntThreshold { get; set; }
+        public int PlayerLife { get; set; }
+        public EnemyBaseData[] EnemiesDiceAntThreshold { get; set; }
 
 		// A deserializer might need this
 		protected S2C_ReqPairsComparison() { }
@@ -203,13 +203,25 @@ namespace DiceTowerNew {
 		public Bet Bet { get; set; }
 	}
 
-	[Serializable]
-	public class S2C_ReqMinigameRPS : S2C_ResponseBase
-	{
-		public RockPaperScissorType PlayerResultType { get; set; }
-		public RockPaperScissorType NPCResultType { get; set; }
-		public MinigameResult MinigameResult { get; set; }
-		public PlayerRunData RunData { get; set; }
-		public RewardInfo[] Rewards { get; set; }
+    [Serializable]
+    public class S2C_ReqMinigameRPS : S2C_ResponseBase
+    {
+        public RockPaperScissorType PlayerResultType { get; set; }
+        public RockPaperScissorType NPCResultType { get; set; }
+        public MinigameResult MinigameResult { get; set; }
+        public PlayerRunData RunData { get; set; }
+        public RewardInfo[] Rewards { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqRandomReward : S2C_ResponseBase
+    {
+		public RewardInfo Reward { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqTreasureWheelPieces : S2C_ResponseBase
+    {
+		public WheelPieceData[] Pieces { get; set; }
 	}
 }

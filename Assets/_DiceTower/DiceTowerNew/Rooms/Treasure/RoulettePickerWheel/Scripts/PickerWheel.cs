@@ -3,6 +3,7 @@ using UnityEngine.UI;
 using DG.Tweening;
 using UnityEngine.Events;
 using System.Collections.Generic;
+using DiceTowerNew;
 
 namespace EasyUI.PickerWheelUI
 {
@@ -32,9 +33,7 @@ namespace EasyUI.PickerWheelUI
 		[Range(1, 20)] public int spinDuration = 8;
 		[SerializeField][Range(.2f, 2f)] private float wheelSize = 1f;
 
-		[Space]
-		[Header("Picker wheel pieces :")]
-		public WheelPiece[] wheelPieces;
+		private WheelPiece[] _wheelPieces;
 
 		// Events
 		private UnityAction onSpinStartEvent;
@@ -61,9 +60,11 @@ namespace EasyUI.PickerWheelUI
 
 		private List<int> nonZeroChancesIndices = new List<int>();
 
-		private void Start()
+        public void Init(WheelPiece[] wheelPieces)
 		{
-			pieceAngle = 360 / wheelPieces.Length;
+			_wheelPieces = wheelPieces;
+
+            pieceAngle = 360 / _wheelPieces.Length;
 			halfPieceAngle = pieceAngle / 2f;
 			halfPieceAngleWithPaddings = halfPieceAngle - (halfPieceAngle / 4f);
 
@@ -90,25 +91,27 @@ namespace EasyUI.PickerWheelUI
 			wheelPiecePrefab = InstantiatePiece();
 
 			RectTransform rt = wheelPiecePrefab.transform.GetChild(0).GetComponent<RectTransform>();
-			float pieceWidth = Mathf.Lerp(pieceMinSize.x, pieceMaxSize.x, 1f - Mathf.InverseLerp(piecesMin, piecesMax, wheelPieces.Length));
-			float pieceHeight = Mathf.Lerp(pieceMinSize.y, pieceMaxSize.y, 1f - Mathf.InverseLerp(piecesMin, piecesMax, wheelPieces.Length));
+			float pieceWidth = Mathf.Lerp(pieceMinSize.x, pieceMaxSize.x, 1f - Mathf.InverseLerp(piecesMin, piecesMax, _wheelPieces.Length));
+			float pieceHeight = Mathf.Lerp(pieceMinSize.y, pieceMaxSize.y, 1f - Mathf.InverseLerp(piecesMin, piecesMax, _wheelPieces.Length));
 			rt.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, pieceWidth);
 			rt.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, pieceHeight);
 
-			for (int i = 0; i < wheelPieces.Length; i++)
-				DrawPiece(i);
+			for (int i = 0; i < _wheelPieces.Length; i++)
+			{
+                DrawPiece(i);
+            }
 
-			Destroy(wheelPiecePrefab);
+            Destroy(wheelPiecePrefab);
 		}
 
 		private void DrawPiece(int index)
 		{
-			WheelPiece piece = wheelPieces[index];
+			WheelPiece piece = _wheelPieces[index];
 			Transform pieceTrns = InstantiatePiece().transform.GetChild(0);
 
 			pieceTrns.GetChild(0).GetComponent<Image>().sprite = piece.Icon;
 			pieceTrns.GetChild(1).GetComponent<Text>().text = piece.Label;
-			pieceTrns.GetChild(2).GetComponent<Text>().text = piece.Amount.ToString();
+			pieceTrns.GetChild(2).GetComponent<Text>().text = piece.Data.Amount.ToString();
 
 			//Line
 			Transform lineTrns = Instantiate(linePrefab, linesParent.position, Quaternion.identity, linesParent).transform;
@@ -132,12 +135,12 @@ namespace EasyUI.PickerWheelUI
 					onSpinStartEvent.Invoke();
 
 				int index = GetRandomPieceIndex();
-				WheelPiece piece = wheelPieces[index];
+				WheelPiece piece = _wheelPieces[index];
 
-				if (piece.Chance == 0 && nonZeroChancesIndices.Count != 0)
+				if (piece.Data.Chance == 0 && nonZeroChancesIndices.Count != 0)
 				{
 					index = nonZeroChancesIndices[Random.Range(0, nonZeroChancesIndices.Count)];
-					piece = wheelPieces[index];
+					piece = _wheelPieces[index];
 				}
 
 				float angle = -(pieceAngle * index);
@@ -205,8 +208,8 @@ namespace EasyUI.PickerWheelUI
 		{
 			double r = rand.NextDouble() * accumulatedWeight;
 
-			for (int i = 0; i < wheelPieces.Length; i++)
-				if (wheelPieces[i]._weight >= r)
+			for (int i = 0; i < _wheelPieces.Length; i++)
+				if (_wheelPieces[i].Weight >= r)
 					return i;
 
 			return 0;
@@ -214,19 +217,19 @@ namespace EasyUI.PickerWheelUI
 
 		private void CalculateWeightsAndIndices()
 		{
-			for (int i = 0; i < wheelPieces.Length; i++)
+			for (int i = 0; i < _wheelPieces.Length; i++)
 			{
-				WheelPiece piece = wheelPieces[i];
+				WheelPiece piece = _wheelPieces[i];
 
 				//add weights:
-				accumulatedWeight += piece.Chance;
-				piece._weight = accumulatedWeight;
+				accumulatedWeight += piece.Data.Chance;
+				piece.Weight = accumulatedWeight;
 
 				//add index :
 				piece.Index = i;
 
 				//save non zero chance indices:
-				if (piece.Chance > 0)
+				if (piece.Data.Chance > 0)
 					nonZeroChancesIndices.Add(i);
 			}
 		}
@@ -239,8 +242,8 @@ namespace EasyUI.PickerWheelUI
 			if (PickerWheelTransform != null)
 				PickerWheelTransform.localScale = new Vector3(wheelSize, wheelSize, 1f);
 
-			if (wheelPieces.Length > piecesMax || wheelPieces.Length < piecesMin)
-				Debug.LogError("[ PickerWheelwheel ]  pieces length must be between " + piecesMin + " and " + piecesMax);
+			//if (_wheelPieces.Length > piecesMax || _wheelPieces.Length < piecesMin)
+			//	Debug.LogError("[ PickerWheelwheel ]  pieces length must be between " + piecesMin + " and " + piecesMax);
 		}
 	}
 }

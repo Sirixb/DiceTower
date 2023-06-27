@@ -64,7 +64,7 @@ namespace DiceTowerNew
 
             for (int i = 0; i < itemInfo.Length; i++)
             {
-                var sprite = assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, Consts.IDs.Sprite.GetRewardSpriteID(data[i]));
+                var sprite = assetManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, Consts.IDs.Sprite.GetRewardSpriteID(data[i]));
 
                 itemInfo[i] = new RewardUIInfo() { Sprite = sprite, Info = data[i] };
             }

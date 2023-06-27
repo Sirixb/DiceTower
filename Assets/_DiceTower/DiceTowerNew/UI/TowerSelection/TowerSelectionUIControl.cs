@@ -19,6 +19,8 @@ namespace DiceTowerNew
         [SerializeField] private TowerListUIControl _towerListUi;
         [SerializeField] private TowerSelectedUI _towerSelected;
         [SerializeField] private TowerMapUI _towerMapUI;
+        [SerializeField] private GameObject backButton;
+        [SerializeField] private GameObject popUpRejected;
 
         // Test, remove this method.
         private void Awake()
@@ -28,6 +30,12 @@ namespace DiceTowerNew
         private void OnEnable()
         {
             Init(null, null);
+            backButton.SetActive(true);
+        }
+
+        private void OnDisable()
+        {
+            backButton.SetActive(false);
         }
 
         public void Init(ClientMsgSender netSender, GameAssetsManager assetManager)

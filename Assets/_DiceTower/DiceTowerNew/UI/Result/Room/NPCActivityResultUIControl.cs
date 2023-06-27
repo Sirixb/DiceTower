@@ -40,7 +40,7 @@ namespace DiceTowerNew
 					{
 						Debug.Log("Equipment type: " + responseEquipment.CurrentEquipment.EquipmentType + " Equipment value: " + responseEquipment.CurrentEquipment.EquipValue.Name);
 
-						var spriteContainer = Consts.IDs.Sprite.UpgradeIconsContainer;
+						var spriteContainer = Consts.IDs.Sprite.RewardIconsContainer;
 
 						var currentEquipmentType = responseEquipment.CurrentEquipment.EquipmentType.ToString();
 						var currentEquipmentName = responseEquipment.CurrentEquipment.EquipValue.Name.ToString();
@@ -66,10 +66,14 @@ namespace DiceTowerNew
 				ShowFinalResult(info, onContinue);
 			}
 
-			_resultUI.SetRoomResult(info.ActivityResultType, info.MinigameResult);
-            _resultUI.SetBetCoins(info.Bet?.GetBet ?? info.RoomStartingCoins, info.Bet is not null);
-            _resultUI.SetCoinResult(info.CoinsUpdated, info.RoomStartingCoins, info.CoinsPurse, info.Rewards?.Select(x => x as EquipmentReward/*and { IsEquip: true }*/)?.FirstOrDefault()?.Type, info.IsBankrupt);
-            _resultUI.SetCoinPurseTotal(info.CoinsPurse);
+			_resultUI.SetRoomResult(info.ActivityResultType, info.CoinsUpdated, info.MinigameResult);
+            _resultUI.SetBetCoins(info.CoinsUpdated, info.Bet is not null);
+			//_resultUI.SetCoinResult(info.CoinsUpdated, info.RoomStartingCoins, info.CoinsPurse, info.Rewards?.Select(x => x as EquipmentReward/*and { IsEquip: true }*/)?.FirstOrDefault()?.Type, info.IsBankrupt);
+			_resultUI.SetCoinResult(
+				info.CoinsUpdated, info.RoomStartingCoins,info.CoinsPurse, info.Rewards?.Select(x => x as EquipmentReward/*and { IsEquip: true }*/)?.FirstOrDefault()?.Type, info.IsBankrupt,
+				info.Rewards,
+				_assetManager);
+			_resultUI.SetCoinPurseTotal(info.CoinsUpdated);
             _resultUI.SetHealthValue(info.CurrentLife, info.PlayerMaxLife);
 			_resultUI.OnContinue = () =>
 			{

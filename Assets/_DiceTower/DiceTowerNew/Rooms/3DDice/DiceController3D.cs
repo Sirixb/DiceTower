@@ -6,13 +6,11 @@ using UnityEngine.SceneManagement;
 
 namespace DiceTowerNew
 {
-    public class DiceController3D : MonoBehaviour
+    public partial class DiceController3D : MonoBehaviour
     {
-        [Range(1, 6)]
-        [SerializeField] private int requiredDice = 1;
+        [Range(1, 6)][SerializeField] private int requiredDice = 1;
         public GameObject dicePrefab;
-        [HideInInspector]
-        public List<Dice3D> dices;
+        [HideInInspector] public List<Dice3D> dices;
 
         [Space(5)]
         [Header("Spawn dice Positions")]
@@ -132,6 +130,7 @@ namespace DiceTowerNew
                 Physics.Simulate(Time.fixedDeltaTime);
             }
 
+
             //Face predicction
             for (int i = 0; i < dices.Count; i++)
             {
@@ -139,6 +138,19 @@ namespace DiceTowerNew
                 var index = dice.FindFaceResult();
                 Debug.Log("Prediccion: " + dice.GetFaceDetector()[index].name + "   Dice: " + dices[i].name);
             }
+
+			for (int i = 0; i < dices.Count; i++)
+			{
+				var dynamic = dices[i].GetComponent<DiceDynamicFace>();
+
+				if(dynamic != null)
+				{
+					dynamic.SetFaceValueDynamic(_diceNumbers[dices.Count - 1 - i].Item1.DieValue.ToString());
+                }
+            }
+
+			yield return new WaitForSeconds(1f);
+			Debug.Log("Show dices");
 
             Physics.autoSimulation = true;
 

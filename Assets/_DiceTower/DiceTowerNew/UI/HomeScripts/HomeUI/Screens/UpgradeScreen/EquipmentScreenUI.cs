@@ -59,7 +59,7 @@ namespace DiceTowerNew
 
                     var equipment = equipments[i];
 
-                    var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, Utils.GetEquipmentIconName(equipment.EquipmentType, equipment.EquipValue));
+                    var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, Utils.GetEquipmentIconName(equipment.EquipmentType, equipment.EquipValue));
 
                     upgradeUiItem.SetInfo(icon, equipments[i].Level, true);
                     upgradeUiItem.SetUpgradeIconEnable(equipments[i].Level < Consts.MaxEquipmentUpgradeLevel);
@@ -77,7 +77,7 @@ namespace DiceTowerNew
                 }
                 else
                 {
-                    var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.UpgradeIconsContainer, "Locked");
+                    var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, "Locked");
 
                     upgradeUiItem = Instantiate(_upgradeitemUIprefab, _equipmentParent);
 

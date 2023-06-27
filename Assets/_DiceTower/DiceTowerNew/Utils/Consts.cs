@@ -1,11 +1,11 @@
 ﻿using System;
-using UnityEngine;
 
 namespace DiceTowerNew
 {
     /// <summary>Contains all the constants used in Dice Tower.</summary>
-    public static class Consts
+    public static partial class Consts
     {
+        public const bool IsAutobattleOn = true;
         public const int MaxPlayerLife = 20;
         public const int MaxEquipmentUpgradeLevel = 8;
         public const float WaitToShowBetDoubleScreen = 1f;
@@ -15,32 +15,66 @@ namespace DiceTowerNew
         public const float WaitToShowStealcaught = 2f;
         public const float WaitToShowNPCDialogue = 2f;
         public const float WaitToShowRPSHand = 3f;
+        public const float WaitToAbleRollButtonInteract = 2f;
+        public const float WaitToAbleEnemyInteract = 2f;
         public const float WaitToAbleDialogueButtonInteract = 0.75f;
         public const float WaitToShowDialogue = 1f;
 
-        public static class IDs
+        public static partial class IDs
         {
-            public class Sprite
+            public partial class  Sprite
             {
-                public const string UpgradeIconsContainer = "UpgradeIcons";
+                public const string RewardIconsContainer = "RewardIcons";
 
-                public static string GetRewardSpriteID(RewardInfo rewardInfo)
+                public static string GetRewardSpriteID(RewardInfo rewardInfo, int amount = 1)
                 {
                     if (rewardInfo is EquipmentReward)
                     {
                         var equipmentReward = (rewardInfo as EquipmentReward);
 
-                        Debug.Log("Value: " + equipmentReward.Value);
+                        UnityEngine.Debug.Log("Value: " + equipmentReward.Value);
 
                         return Utils.GetEquipmentIconName(equipmentReward.Type, equipmentReward.Value);
                     }
                     else if (rewardInfo is CurrencyReward)
                     {
-                        return (rewardInfo as CurrencyReward).Type.ToString();
+                        if(amount > 10)
+                        {
+                            return (rewardInfo as CurrencyReward).Type.ToString() + "_Big";
+                        }
+                        else
+                        {
+                            return (rewardInfo as CurrencyReward).Type.ToString();
+                        }
                     }
                     else
                     {
-                        Debug.LogError("Cannot find Sprite ID for reward");
+                        UnityEngine.Debug.LogError("Cannot find Sprite ID for reward");
+                    }
+
+                    return null;
+                }
+
+                public static string GetRewardSpriteID(RewardType rewardType, AbstractEnum typeInfo, AbstractEnum value, int amount = 1)
+                {
+                    if (rewardType == RewardType.Equipment)
+                    {
+                        return Utils.GetEquipmentIconName((EquipmentType)typeInfo.EnumValue, value);
+                    }
+                    else if (rewardType == RewardType.Currency)
+                    {
+                        if (amount >= 10)
+                        {
+                            return value.Name.ToString() + "_Big";
+                        }
+                        else
+                        {
+                            return value.Name.ToString();
+                        }
+                    }
+                    else
+                    {
+                        UnityEngine.Debug.LogError("Cannot find Sprite ID for reward");
                     }
 
                     return null;
@@ -106,7 +140,7 @@ namespace DiceTowerNew
                     return "NPCRoomUIPrefab";
                 }
 
-                Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
+                UnityEngine.Debug.Log($"Object ID for type '{typeof(T).Name}' was not found.");
 
                 return null;
             }

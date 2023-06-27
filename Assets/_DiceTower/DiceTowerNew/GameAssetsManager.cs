@@ -96,7 +96,7 @@ namespace DiceTowerNew
         /// <param name="objectID">The object ID of the container.</param>
         /// <typeparam name="T">The type of ScriptableObject of the container.</typeparam>
         /// <returns>Returns a container of type T.</returns>
-        private T LoadContainer<T>(string objectID) where T : ScriptableObject
+        public T LoadContainer<T>(string objectID) where T : ScriptableObject
         {
             if (!_addressableContainerDictionary.ContainsKey(objectID))
             {
