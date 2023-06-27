@@ -603,6 +603,91 @@ namespace DiceTowerNew
         }
     }
 
+    /// <summary>Specific class for the Goblin enemy</summary>
+    [Serializable]
+    public class GoblinArcherEnemyData : NonHumanEnemyData, IDiceEnemyData
+    {
+        public override int ConcealmentLevel { get; set; } = 4;
+        public override EnemyRaceType Race => EnemyRaceType.Rat;
+        public EnemyThreshold[] Thresholds { get; }
+
+        public override bool AreDiceAbleToBeDestroy => true;
+
+        public EnemyEquipment[] BaseEquipments { get; set; }
+        public List<EnemyEquipment> EquipmentsToUse { get; set; }
+        public override IDiceAndThresholdEnemy[] EnemyDiceAndThresholds => EquipmentsToUse?.Select(x => x as IDiceAndThresholdEnemy)?.ToArray();
+        public int EquipmentsToUseQuantity => 1;
+
+        public GoblinArcherEnemyData(int enemyIndex) : base(enemyIndex)
+        {
+            var dice1 = new Die[6]
+            {
+                new Die { DieValue = 0 },
+                new Die { DieValue = 1 },
+                new Die { DieValue = 2 },
+                new Die { DieValue = 3 },
+                new Die { DieValue = 4 },
+                new Die { DieValue = 5 },
+            };
+
+            BaseEquipments = new EnemyEquipment[]
+            {
+                new EnemyEquipment(0) { Dices = dice1 },
+            };
+
+            EquipmentsToUse = BaseEquipments.ToList();
+
+            Weakness = Effect.Electricity;
+        }
+
+        public override int GetDiceAndThresholdBaseCount()
+        {
+            return EquipmentsToUseQuantity;
+        }
+
+        public override void OnDoubleBet()
+        {
+            base.OnDoubleBet();
+            //for (int i = 0; i < EquipmentsToUse.Count; i++)
+            //{
+            //    for (int j = 0; j < EquipmentsToUse[i].Dices.Length; j++)
+            //    {
+            //        var dice = EquipmentsToUse[i].Dices[j];
+            //        dice.DieValue += 1;
+
+            //        EquipmentsToUse[i].Dices[j] = dice;
+            //    }
+            //}
+        }
+
+        void IDiceEnemyData.OnRevealDice()
+        {
+            if (EquipmentsToUse is not null and { Count: > 0 })
+            {
+                // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
+                EquipmentsToUse = new List<EnemyEquipment>(EquipmentsToUse)
+                    ?.Take(EquipmentsToUseQuantity)
+                    ?.Select(x => (EnemyEquipment)x.Clone())
+                    ?.ToList();
+
+                // Set Die current value according the equipments that the enemy has
+                var random = new Random();
+                foreach (var item in EquipmentsToUse)
+                {
+                    var enemyEquipment = (item as IDiceAndThresholdEnemy);
+                    var randomDie = item.Dices[random.Next(0, item.Dices.Length)];
+
+                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet);
+                }
+            }
+        }
+
+        public override int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
+        {
+            return EquipmentsToUse?.ElementAtOrDefault(diceAndThresholdIndex)?.CurrentValue;
+        }
+    }
+
     // One will be choosed depending the bet level index.
     public class EnemyBetUpdagradeRulesBase
     {

@@ -82,12 +82,11 @@ namespace DiceTowerNew
             {
                 foreach (var enemy in enemies)
                 {
-                    // Check if the enemy is a dice enemy. If not, continue to the next enemy
                     if (enemy.EnemyData is not IDiceEnemyData)
                     {
                         continue;
                     }
-
+                    
                     var dieEnemyData = diceEnemyDatas.FirstOrDefault(x => x.EnemyIndex == enemy.EnemyData.EnemyIndex);
                     if (dieEnemyData is not null)
                     { 

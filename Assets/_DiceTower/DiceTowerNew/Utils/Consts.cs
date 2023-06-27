@@ -104,7 +104,10 @@ namespace DiceTowerNew
             // Non-Human Enemies
             public const string
                GoblinEnemy2DAssetBundleID = "Goblin_2D";
-            
+
+            public const string
+               GoblinEnemyArcher2DAssetBundleID = "GoblinArcher_2D";
+
             // NPCs
             public const string
                MonkUIAssetBundleID = "TheLostMonk_UI";
@@ -201,6 +204,8 @@ namespace DiceTowerNew
                 {
                     case EnemyRaceType.Goblin:
                         return GoblinEnemy2DAssetBundleID;
+                    case EnemyRaceType.Rat:
+                        return GoblinEnemyArcher2DAssetBundleID;
                     case EnemyRaceType.WarlockBoss:
                         return WarlockBossEnemy2DAssetBundleID;
                     default:
