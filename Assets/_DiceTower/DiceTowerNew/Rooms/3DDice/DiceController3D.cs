@@ -139,18 +139,18 @@ namespace DiceTowerNew
                 Debug.Log("Prediccion: " + dice.GetFaceDetector()[index].name + "   Dice: " + dices[i].name);
             }
 
-			for (int i = 0; i < dices.Count; i++)
-			{
-				var dynamic = dices[i].GetComponent<DiceDynamicFace>();
+			//for (int i = 0; i < dices.Count; i++)
+			//{
+			//	var dynamic = dices[i].GetComponent<DiceDynamicFace>();
 
-				if(dynamic != null)
-				{
-					dynamic.SetFaceValueDynamic(_diceNumbers[dices.Count - 1 - i].Item1.DieValue.ToString());
-                }
-            }
+			//	if(dynamic != null)
+			//	{
+			//		dynamic.SetFaceValueDynamic(_diceNumbers[dices.Count - 1 - i].Item1.DieValue.ToString());
+   //             }
+   //         }
 
-			yield return new WaitForSeconds(1f);
-			Debug.Log("Show dices");
+			//yield return new WaitForSeconds(1f);
+			//Debug.Log("Show dices");
 
             Physics.autoSimulation = true;
 
