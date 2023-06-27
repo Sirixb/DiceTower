@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
 
+
 namespace DiceTowerNew
 {
 	public partial class ServerFunctions
@@ -32,20 +33,25 @@ namespace DiceTowerNew
 			// Determine the number of dices to roll according the number of enemies and their dices.
 			var diceData = new (Die, Effect)[combatRoomData.CurrentDiceCount];
 			List<Equipment> equipmentTurn = new();
+			int randomFacePosition = 0;
+			var extraDiceData = new(EquipmentType?,Die[],int,Die)[combatRoomData.CurrentDiceCount];
 			for (int i = 0; i < diceData.Length; i++)
 			{
 				var item = runEquipment.ElementAt(i);
 				UnityEngine.Debug.Log(item);
 
 				var equipment = equipments[item.Key][item.Value];
+				randomFacePosition = random.Next(0, 6);
+				var dieValue = equipment.Dices[randomFacePosition];
 				equipmentTurn.Add(equipment);
-				var die = equipment.Dices[random.Next(0, 6)];
-
-				diceData[i] = (die, equipment.Effect);	
+			
+				extraDiceData[i] = (equipment.EquipmentType,equipment.Dices,randomFacePosition,dieValue);
+				diceData[i] = (dieValue, equipment.Effect);	
 			}
 			_db.WritePlayerCurrentDices(diceData);
 
 			diceResponse.Equipment = equipmentTurn.ToArray();
+			diceResponse.DicesInfo = extraDiceData;
 			diceResponse.Dice = diceData;
 			diceResponse.Set = GetHighestPossibleValidSet(diceResponse.Dice);
 			diceResponse.Success = ErrorCode.Success;
@@ -113,7 +119,7 @@ namespace DiceTowerNew
 						//roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
 						// roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
 						//roomsTypes[roomsTypes.Length - 1] = RoomType.PVP;
-						 roomsTypes[roomsTypes.Length - 1] = RoomType.NPC;
+						//  roomsTypes[roomsTypes.Length - 1] = RoomType.NPC;
 
 						RoomType GetRandomRoomType(Dictionary<RoomType, float> probabilities)
 						{

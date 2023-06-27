@@ -26,7 +26,6 @@ namespace DiceTowerNew
 		private Action<PlayerDieUI, DiePairInfo> _onDieClicked;
 		
 		[SerializeField] private DiceController3D _diceController3D;
-		[SerializeField] private GameObject _3dDiceScene;
 
 		private void Start()
 		{
@@ -42,7 +41,6 @@ namespace DiceTowerNew
 			_onDieClicked = onDieClicked;
 
 			_diceController3D = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
-			_3dDiceScene= _diceController3D.transform.parent.gameObject;
 			SpawnDices(maxDices);
 		}
 
@@ -104,7 +102,7 @@ namespace DiceTowerNew
 			}
 		}
 
-		public async Task ShowDice((Die, Effect)[] dice, EquipmentFace[] equipmentFaces, bool interactable = true)
+		public async Task ShowDice((Die, Effect)[] dice,EquipmentFace[] equipmentFaces , bool interactable = true)
 		{
 			
 			_diceController3D.RollDice(dice.Length, equipmentFaces);

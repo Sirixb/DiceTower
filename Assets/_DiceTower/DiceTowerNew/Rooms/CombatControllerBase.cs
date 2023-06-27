@@ -150,15 +150,25 @@ namespace DiceTowerNew
 		{
 			if (msg.Success == ErrorCode.Success)
 			{
-				var equipmentFaces = msg.Equipment
-					?.Select(x => 
-						new EquipmentFace()
-						{
-							EquipmentType = x.EquipmentType,
-							Dices = x.Dices,
-						})
-					?.ToArray();	
-				await RoomUI.DiceUI.ShowDice(msg.Dice,equipmentFaces);
+				var diceInfo = msg.DicesInfo?.Select(x => new EquipmentFace()
+				{
+					EquipmentType = x.Item1,
+					Dices = x.Item2,
+					RandomFacePosition = x.Item3,
+					FaceValue = x.Item4,
+				})?.ToArray();
+
+
+				// var equipmentFaces = msg.Equipment
+				// 	?.Select(x => 
+				// 		new EquipmentFace()
+				// 		{
+				// 			EquipmentType = x.EquipmentType,
+				// 			Dices = x.Dices,
+				// 		})
+				// 	?.ToArray();	
+					
+				await RoomUI.DiceUI.ShowDice(msg.Dice,diceInfo/* equipmentFaces */);
 
 				// Enable enemies interaction, so the dices can be paired.
 				SetEnemiesInteraction(true);

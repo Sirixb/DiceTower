@@ -217,7 +217,7 @@ namespace DiceTowerNew
 
 			Vector3 desiredRotation = diceController.angles[indexResult];
 			childTransform.eulerAngles = new Vector3(desiredRotation.x, childTransform.eulerAngles.y - desiredRotation.y, desiredRotation.z);
-			Debug.Log("Girando hacia la cara deseada");
+			// Debug.Log("Girando hacia la cara deseada");
 		}
 		
 		//Test controlled by DiceController3D only

@@ -546,7 +546,7 @@ namespace DiceTowerNew
 		{
 			Thresholds = new EnemyThreshold[]
 			{
-				 new EnemyThreshold(0, new Threshold(1,3))
+				 new EnemyThreshold(0, new Threshold( 1 , 3 ))
 			};
 
 			DiceAndThresholdAvailableCount = GetDiceAndThresholdBaseCount();
@@ -743,6 +743,8 @@ namespace DiceTowerNew
 	{
 		public EquipmentType? EquipmentType { get; set; }
 		public Die[] Dices { get; set; }
+		public int RandomFacePosition { get; set; }
+		public Die FaceValue{ get; set; }		
 	}
 
 	[Serializable]

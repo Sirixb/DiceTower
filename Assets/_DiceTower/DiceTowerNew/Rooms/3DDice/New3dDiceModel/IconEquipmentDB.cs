@@ -13,7 +13,7 @@ public class IconEquipmentDB : ScriptableObject
 
 	private void OnEnable()
 	{
-		Debug.Log("onEnable");
+		// Debug.Log("onEnable");
 		if (idIcon.Length != faceIcon.Length)
 		{
 			Debug.LogError("Los arrays idIcon y faceIcon no tienen la misma longitud.");
