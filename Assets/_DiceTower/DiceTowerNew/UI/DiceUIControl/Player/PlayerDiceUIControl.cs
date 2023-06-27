@@ -26,7 +26,6 @@ namespace DiceTowerNew
 		private Action<PlayerDieUI, DiePairInfo> _onDieClicked;
 		
 		[SerializeField] private DiceController3D _diceController3D;
-		[SerializeField] private GameObject _3dDiceScene;
 
         public Dictionary<PlayerDieUI, DiePairInfo> Dices { get; private set; }
 
@@ -44,8 +43,7 @@ namespace DiceTowerNew
 			_onDieClicked = onDieClicked;
 			Dices = new Dictionary<PlayerDieUI, DiePairInfo>();
 
-            _diceController3D = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
-			_3dDiceScene= _diceController3D.transform.parent.gameObject;
+			_diceController3D = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
 			SpawnDices(maxDices);
 		}
 
@@ -80,7 +78,7 @@ namespace DiceTowerNew
 		}
 		private IEnumerator RollDiceCoroutine()
 		{
-			_diceController3D.RollDice(_dices.Count);
+			// _diceController3D.RollDice(_dices.Count);
 			yield return new WaitUntil(() => _diceController3D.IsDiceRolling == false);
 			// OnRollDice?.Invoke();
 		}
@@ -107,13 +105,12 @@ namespace DiceTowerNew
 			}
 		}
 
-		public async Task ShowDice((Die, Effect)[] dice, bool interactable = true)
+		public async Task ShowDice((Die, Effect)[] dice,EquipmentFace[] equipmentFaces , bool interactable = true)
 		{
-            //_diceController3D.RollDice(dice.Length);
-            _diceController3D.RollDiceDynamic(dice.Length, dice);
-
-
-            while (_diceController3D.IsDiceRolling)
+			
+			_diceController3D.RollDice(dice.Length, equipmentFaces);
+	
+			while (_diceController3D.IsDiceRolling)
 			{ 
 				await Task.Yield();
 			}
@@ -181,5 +178,7 @@ namespace DiceTowerNew
 		{
 			_dices[index].EnabledButton(enabled);
 		}
+
+
 	}
 }
