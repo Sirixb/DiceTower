@@ -23,6 +23,13 @@ namespace DiceTowerNew
         public NonHumanEnemyData[] CompanionsData { get; set; }
     }
 
+    public struct EquipmentFace
+	{
+		public EquipmentType? EquipmentType { get; set; }
+		public Die[] Dices { get; set; }
+		public int RandomFacePosition { get; set; }
+		public Die FaceValue{ get; set; }		
+	}
 
     [Serializable]
     public class WarlockBossRoomData : BossRoomBaseData

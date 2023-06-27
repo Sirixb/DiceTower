@@ -6,6 +6,7 @@ using UnityEngine.SceneManagement;
 
 namespace DiceTowerNew
 {
+    //--[Obsolete]
     public partial class DiceController3D : MonoBehaviour
     {
         private (Die, Effect)[] _diceNumbers;
@@ -22,16 +23,16 @@ namespace DiceTowerNew
 
         private void CreateDiceDynamic()
         {
-            for (int i = 0; i < requiredDice; i++)
-            {
-                Rotation diceRotation = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Rotation>();
-                var dynamicFace = diceRotation.GetComponent<DiceDynamicFace>();
+            //for (int i = 0; i < requiredDice; i++)
+            //{
+            //    Rotation diceRotation = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Rotation>();
+            //    var dynamicFace = diceRotation.GetComponent<DiceDynamicFace>();
 
-                dynamicFace.SetIncognito();
+            //    dynamicFace.SetIncognito();
 
-                diceRotation.name += (i + 1).ToString();
-                dices.Add(diceRotation);
-            }
+            //    diceRotation.name += (i + 1).ToString();
+            //    dices.Add(diceRotation);
+            //}
         }
     }
 }

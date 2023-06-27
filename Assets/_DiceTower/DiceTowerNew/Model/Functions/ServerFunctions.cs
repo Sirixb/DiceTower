@@ -37,19 +37,26 @@ namespace DiceTowerNew
 
             // Determine the number of dices to roll according the number of enemies and their dices.
             var diceData = new (Die, Effect)[combatRoomData.CurrentDiceCount];
-
+            List<Equipment> equipmentTurn = new();
+            int randomFacePosition = 0;
+            var extraDiceData = new(EquipmentType?,Die[],int,Die)[combatRoomData.CurrentDiceCount];
             for (int i = 0; i < diceData.Length; i++)
             {
                 var item = runEquipment.ElementAt(i);
                 UnityEngine.Debug.Log(item);
 
                 var equipment = equipments[item.Key][item.Value];
-                var die = equipment.Dices[random.Next(0, 6)];
+                randomFacePosition = random.Next(0, 6);
+                var dieValue = equipment.Dices[randomFacePosition];
+                equipmentTurn.Add(equipment);
 
-                diceData[i] = (die, equipment.Effect);
+                extraDiceData[i] = (equipment.EquipmentType,equipment.Dices,randomFacePosition,dieValue);
+                diceData[i] = (dieValue, equipment.Effect);
             }
             _db.WritePlayerCurrentDices(diceData);
 
+            diceResponse.Equipment = equipmentTurn.ToArray();
+            diceResponse.DicesInfo = extraDiceData;
             diceResponse.Dice = diceData;
             diceResponse.Set = GetHighestPossibleValidSet(diceResponse.Dice);
             diceResponse.Enemies = enemies;
