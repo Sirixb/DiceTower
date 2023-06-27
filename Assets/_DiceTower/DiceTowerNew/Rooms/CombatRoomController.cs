@@ -1,8 +1,6 @@
-﻿using System;
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -10,6 +8,8 @@ namespace DiceTowerNew
     public class CombatRoomController : CombatControllerBase<CombatRoomData, CombatRoomUI>
     {
         protected List<NonHumanEnemy> _enemiesInRoom;
+
+        protected override List<IEnemyBase> Enemies => _enemiesInRoom?.Select(x => x as IEnemyBase)?.ToList();
 
 
         // If another room needs any of these please abstract.
