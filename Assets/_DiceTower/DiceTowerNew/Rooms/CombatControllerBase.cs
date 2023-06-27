@@ -161,6 +161,14 @@ namespace DiceTowerNew
         {
             if (msg.Success == ErrorCode.Success)
             {
+			    var diceInfo = msg.DicesInfo?.Select(x => new EquipmentFace()
+				{
+					EquipmentType = x.Item1,
+					Dices = x.Item2,
+					RandomFacePosition = x.Item3,
+					FaceValue = x.Item4,
+				})?.ToArray();
+
                 #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
                 // Update the enemy data with the new values
                 foreach (var enemy in Enemies)
@@ -174,7 +182,7 @@ namespace DiceTowerNew
                 RoomUI.RevealEnemiesDice(Enemies.ToArray(), diceEnemies);
                 #endregion No-intuition implementation
 
-                await RoomUI.DiceUI.ShowDice(msg.Dice);
+                await RoomUI.DiceUI.ShowDice(msg.Dice, diceInfo);
 
                 // Wait a little bit to enable the roll button (this tiem is used to show properly the dices)
                 await Task.Delay((int)(Consts.WaitToAbleEnemyInteract * 1000));
