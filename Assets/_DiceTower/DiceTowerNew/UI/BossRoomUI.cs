@@ -56,6 +56,12 @@ namespace DiceTowerNew
                                                        parent.transform.position,
                                                        parent);
                     }
+                    else if (enemyRace == EnemyRaceType.Rat)
+                    {
+                        companions[i] = PoolManager.Spawn<GoblinEnemyArcher>(PoolType.EnemyPool, Consts.IDs.GetNonHumanEnemy2DAssetBundleID(enemyRace),
+                                                       parent.transform.position,
+                                                       parent);
+                    }
                     else
                     {
                         Debug.LogError($"Enemy companion race '{enemyRace}' is not implemented!");

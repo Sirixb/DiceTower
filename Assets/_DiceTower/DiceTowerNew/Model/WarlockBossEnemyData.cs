@@ -42,6 +42,8 @@ namespace DiceTowerNew
 
         public override bool AreDiceAbleToBeDestroy => false;
 
+        public override int OnDoubleBetDiceValueToAdd => 2;
+
         public override List<EnemyEquipment> EquipmentsToUse { get; set; }
         public override int DamageDiffIncreaseAmount => _damageDiffIncreaseAmount;
         public override int EquipmentsToUseQuantity => 3;
@@ -107,22 +109,22 @@ namespace DiceTowerNew
 
         public override void OnDoubleBet()
         {
+            base.OnDoubleBet();
             _startingLife += 5;
             _damageDiffIncreaseAmount += 1;
             Life = _startingLife;
             CompanionsInvoked += EnemyCompanions.Length;
 
-            for (int i = 0; i < EquipmentsToUse.Count; i++)
-            {
-                for (int j = 0; j < EquipmentsToUse[i].Dices.Length; j++)
-                {
-                    var dice = EquipmentsToUse[i].Dices[j];
-                    dice.DieValue += 2;
+            //for (int i = 0; i < EquipmentsToUse.Count; i++)
+            //{
+            //    for (int j = 0; j < EquipmentsToUse[i].Dices.Length; j++)
+            //    {
+            //        var dice = EquipmentsToUse[i].Dices[j];
+            //        dice.DieValue += 2;
 
-                    EquipmentsToUse[i].Dices[j] = dice;
-                }
-            }
-
+            //        EquipmentsToUse[i].Dices[j] = dice;
+            //    }
+            //}
         }
 
         public override void OnRevealDice()

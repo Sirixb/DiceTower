@@ -159,6 +159,13 @@ namespace DiceTowerNew
                 _enemiesInRoom?.ForEach(x => 
                 {
                     ActiveAliveEnemy(x);
+                    //GoblinEnemyArcher archerEnemy = x as GoblinEnemyArcher;
+                    //if (archerEnemy != null && archerEnemy.EnemyData.IsAlive)
+                    //{
+                    //    var goblinData = archerEnemy.EnemyData as GoblinArcherEnemyData;
+                    //    var goblinUi = archerEnemy.EnemyUIControl as GoblinEnemyArcherUIControl;
+                    //    goblinUi.UpdateValue();
+                    //}
                 });
 
                 _netSender.ReqPlayerRunData(msg =>

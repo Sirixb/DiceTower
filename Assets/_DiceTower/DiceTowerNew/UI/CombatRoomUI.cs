@@ -17,16 +17,29 @@ namespace DiceTowerNew
             {
                 var enemyParent = _enemiesGrid[i];
                 enemyParent.DestroyChildrenImmediate();
-
+                NonHumanEnemy enemy;
                 // Instantiate the enemy using the Spawn method of the PoolManager
-                var enemy = PoolManager.Spawn<NonHumanEnemy>
-                (
-                    PoolType.EnemyPool,
-                    Consts.IDs.GetNonHumanEnemy2DAssetBundleID(roomData.Enemies[i].Race),
-                    enemyParent.transform.position,
-                    enemyParent
-                );
-
+                if (roomData.Enemies[i].Race == EnemyRaceType.Goblin)
+                {
+                    enemy = PoolManager.Spawn<GoblinEnemy>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(roomData.Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
+                else
+                {
+                    enemy = PoolManager.Spawn<GoblinEnemyArcher>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(roomData.Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
+                
                 enemy?.SetStartingScale();
                 enemiesToUse?.Add(enemy);
             }
