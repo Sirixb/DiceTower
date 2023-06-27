@@ -50,7 +50,7 @@ namespace DiceTowerNew
             if (value > threshold && !isDragging)
             {
                 onThresholdReached.Invoke();
-                this.gameObject.SetActive(false);
+                // this.gameObject.SetActive(false);
             }
         }
 

@@ -111,6 +111,7 @@ namespace DiceTowerNew
 				RoomUI.DiceUI.SpawnDices(1);
 				RoomUI.DiceUI.SetActiveRollDiceButton(false);
 				await Task.Yield();
+			
 
 				await RoomUI.DiceUI.ShowDice(
 					new (Die, Effect)[] 

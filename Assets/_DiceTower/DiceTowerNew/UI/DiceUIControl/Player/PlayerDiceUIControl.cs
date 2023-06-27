@@ -74,25 +74,27 @@ namespace DiceTowerNew
 		public void _OnRollDice()
 		{
 			_rollDiceButton.gameObject.SetActive(false);
+			_rollDiceSlider.gameObject.SetActive(false);
 			_rollDiceButton.interactable = false;
 			LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
 			OnRollDice?.Invoke();
-			//  _diceController3D.StartCoroutine(RollDiceCoroutine());
 		}
 		
 		public void SetActiveRollDiceButton(bool active) 
 		{
 			_rollDiceButton.gameObject.SetActive(active);
+			_rollDiceSlider.gameObject.SetActive(active);
 		}
 		
 		public void InteractableRollDiceButton(bool active) 
 		{
 			_rollDiceButton.interactable = active;
+			_rollDiceSlider.interactable = active;
 		}
 
 		public void Restart(bool interactableRollButton = true)
 		{
-			SetActiveRollDiceButton(!Consts.IsAutobattleOn ? interactableRollButton : false);
+			SetActiveRollDiceButton(interactableRollButton);
 			InteractableRollDiceButton(interactableRollButton);
 
 			for (int i = 0; i < _dices.Count; i++)
