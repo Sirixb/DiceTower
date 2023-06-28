@@ -617,6 +617,7 @@ namespace DiceTowerNew
         public List<EnemyEquipment> EquipmentsToUse { get; set; }
         public override IDiceAndThresholdEnemy[] EnemyDiceAndThresholds => EquipmentsToUse?.Select(x => x as IDiceAndThresholdEnemy)?.ToArray();
         public int EquipmentsToUseQuantity => 1;
+        public override int OnDoubleBetDiceValueToAdd => 2;
 
         public GoblinArcherEnemyData(int enemyIndex) : base(enemyIndex)
         {
@@ -688,6 +689,85 @@ namespace DiceTowerNew
         }
     }
 
+    public class OrcEnemyData : NonHumanEnemyData, IDiceEnemyData
+    {
+        public override int ConcealmentLevel { get; set; } = 4;
+        public override EnemyRaceType Race => EnemyRaceType.Orc;
+        public EnemyThreshold[] Thresholds { get; }
+
+        public override bool AreDiceAbleToBeDestroy => true;
+
+        public EnemyEquipment[] BaseEquipments { get; set; }
+        public List<EnemyEquipment> EquipmentsToUse { get; set; }
+        public override IDiceAndThresholdEnemy[] EnemyDiceAndThresholds => EquipmentsToUse?.Select(x => x as IDiceAndThresholdEnemy)?.ToArray();
+        public int EquipmentsToUseQuantity => 1;
+
+        public override int OnDoubleBetDiceValueToAdd => 3;
+
+        public OrcEnemyData(int enemyIndex) : base(enemyIndex)
+        {
+            var dice1 = new Die[10]
+            {
+                new Die { DieValue = 1 },
+                new Die { DieValue = 2 },
+                new Die { DieValue = 3 },
+                new Die { DieValue = 4 },
+                new Die { DieValue = 5 },
+                new Die { DieValue = 6 },
+                new Die { DieValue = 7 },
+                new Die { DieValue = 8 },
+                new Die { DieValue = 9 },
+                new Die { DieValue = 10 },
+            };
+
+            BaseEquipments = new EnemyEquipment[]
+            {
+                new EnemyEquipment(0) { Dices = dice1 },
+            };
+
+            EquipmentsToUse = BaseEquipments.ToList();
+
+            Weakness = Effect.Curse;
+        }
+
+        public override int GetDiceAndThresholdBaseCount()
+        {
+            return 2;
+        }
+
+        public override void OnDoubleBet()
+        {
+            base.OnDoubleBet();
+        }
+
+        void IDiceEnemyData.OnRevealDice()
+        {
+            if (EquipmentsToUse is not null and { Count: > 0 })
+            {
+                // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
+                EquipmentsToUse = new List<EnemyEquipment>(EquipmentsToUse)
+                    ?.Take(EquipmentsToUseQuantity)
+                    ?.Select(x => (EnemyEquipment)x.Clone())
+                    ?.ToList();
+
+                // Set Die current value according the equipments that the enemy has
+                var random = new Random();
+                foreach (var item in EquipmentsToUse)
+                {
+                    var enemyEquipment = (item as IDiceAndThresholdEnemy);
+                    var randomDie = item.Dices[random.Next(0, item.Dices.Length)];
+
+                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet);
+                }
+            }
+        }
+
+        public override int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
+        {
+            return EquipmentsToUse?.ElementAtOrDefault(diceAndThresholdIndex)?.CurrentValue;
+        }
+    }
+
     // One will be choosed depending the bet level index.
     public class EnemyBetUpdagradeRulesBase
     {
@@ -729,6 +809,7 @@ namespace DiceTowerNew
     public enum EnemyRaceType
     {
         Null,
+        Orc,
         Goblin,
         Rat,
         WarlockBoss

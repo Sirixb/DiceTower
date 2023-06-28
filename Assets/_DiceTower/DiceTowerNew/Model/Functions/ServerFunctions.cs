@@ -255,23 +255,36 @@ namespace DiceTowerNew
                             var randomRooms = UnityEngine.Random.Range(1, 5);
                             var enemies = new NonHumanEnemyData[randomRooms];
 
-                            for (int i = 0; i < randomRooms; i++)
+                            //OrcEncounters
+                            int orcProbability = random.Next(0, 10);
+                            if (orcProbability >= 0)
                             {
-                                var index = random.Next(0, towerLayout.EnemiesRaces.Length);
-                                var race = towerLayout.EnemiesRaces[index];
-
-                                var weakness = _db.GetEnemyWeakness(race);
-
-                                // TODO: Remove this 'if', and get the enemyData from another method
-                                if (race == EnemyRaceType.Goblin)
-                                {
-                                    enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
-                                }
-                                else if (race == EnemyRaceType.Rat)
-                                {
-                                    enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
-                                }
+                                enemies = new NonHumanEnemyData[1];
+                                enemies[0] = new OrcEnemyData(0) { Weakness = Effect.Curse };
                             }
+                            else
+                                //Mix Encounters
+                                for (int i = 0; i < randomRooms; i++)
+                                {
+                                    var index = random.Next(0, towerLayout.EnemiesRaces.Length - 1);
+                                    var race = towerLayout.EnemiesRaces[index];
+
+                                    var weakness = _db.GetEnemyWeakness(race);
+
+                                    // TODO: Remove this 'if', and get the enemyData from another method
+                                    if (race == EnemyRaceType.Goblin)
+                                    {
+                                        enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
+                                    }
+                                    else if (race == EnemyRaceType.Rat)
+                                    {
+                                        enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
+                                    }
+                                    else if (race == EnemyRaceType.Orc)
+                                    {
+                                        enemies[i] = new OrcEnemyData(i) { Weakness = weakness };
+                                    }
+                                }
 
                             // Register the initial bet when the room is generated
                             rundata.Bet = new()

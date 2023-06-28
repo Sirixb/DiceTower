@@ -29,6 +29,16 @@ namespace DiceTowerNew
                         enemyParent
                     );
                 }
+                else if (roomData.Enemies[i].Race == EnemyRaceType.Orc)
+                {
+                    enemy = PoolManager.Spawn<OrcEnemy>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(roomData.Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
                 else
                 {
                     enemy = PoolManager.Spawn<GoblinEnemyArcher>

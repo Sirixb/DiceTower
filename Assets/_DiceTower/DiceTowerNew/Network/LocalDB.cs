@@ -41,6 +41,7 @@ namespace DiceTowerNew
             {
                 { EnemyRaceType.Goblin, Effect.Poison },
                 { EnemyRaceType.Rat, Effect.Electricity },
+                { EnemyRaceType.Orc, Effect.Curse },
                 { EnemyRaceType.WarlockBoss, Effect.Electricity },
 
             };
@@ -100,7 +101,8 @@ namespace DiceTowerNew
                 EnemiesRaces = new EnemyRaceType[]
                 {
                     EnemyRaceType.Goblin,
-                    EnemyRaceType.Rat
+                    EnemyRaceType.Rat,
+                    EnemyRaceType.Orc
                 }
             };
 
