@@ -148,6 +148,12 @@ namespace DiceTowerNew
 
         }
 
+        public void ReqOrcDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendOrcDoubleBetEquipment, onResult, msg);
+
+        }
+
         public void ReqOrcCompTypeChange(C2S_ReqOrcBossCompTypeChange msg, Action<S2C_ResponseBase> onResult)
         {
             SafeInvoke(ServerFunctions.SendOrcBossRoomCompType, onResult, msg);

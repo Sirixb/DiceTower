@@ -446,7 +446,13 @@ namespace DiceTowerNew
                     switch (roomData)
                     {
                         case CombatRoomData combatRoomData:
-                            enemies = combatRoomData.Enemies;
+                            if (combatRoomData.Enemies.Length == 1)
+                            {
+                                if (combatRoomData.Enemies[0].Race == EnemyRaceType.Orc)
+                                    enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                            }
+                            else
+                                enemies = combatRoomData.Enemies;
                             Array.ForEach(enemies, x => x.OnDoubleBet());
                             break;
 
@@ -1446,6 +1452,17 @@ namespace DiceTowerNew
 
             _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
 
+            return SendDoublingBetResult(msg);
+        }
+
+        public S2C_ReqDoubleBet SendOrcDoubleBetEquipment(C2S_ReqDoubleBet msg)
+        {
+            var inCombat = _db.GetCurrentEnemiesInCombat();
+            var newEnemies = inCombat.ToList();
+            newEnemies.Add(EnemyRaceType.Goblin);
+            newEnemies.Add(EnemyRaceType.Goblin);
+
+            _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
             return SendDoublingBetResult(msg);
         }
 
