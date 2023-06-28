@@ -276,7 +276,7 @@ namespace DiceTowerNew
                                     {
                                         enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
                                     }
-                                    else if (race == EnemyRaceType.Rat)
+                                    else if (race == EnemyRaceType.GoblinArcher)
                                     {
                                         enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
                                     }

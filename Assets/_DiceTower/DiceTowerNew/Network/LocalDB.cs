@@ -40,7 +40,7 @@ namespace DiceTowerNew
             _enemyWeakness = new Dictionary<EnemyRaceType, Effect>()
             {
                 { EnemyRaceType.Goblin, Effect.Poison },
-                { EnemyRaceType.Rat, Effect.Electricity },
+                { EnemyRaceType.GoblinArcher, Effect.Electricity },
                 { EnemyRaceType.Orc, Effect.Curse },
                 { EnemyRaceType.WarlockBoss, Effect.Electricity },
 
@@ -101,7 +101,7 @@ namespace DiceTowerNew
                 EnemiesRaces = new EnemyRaceType[]
                 {
                     EnemyRaceType.Goblin,
-                    EnemyRaceType.Rat,
+                    EnemyRaceType.GoblinArcher,
                     EnemyRaceType.Orc
                 }
             };

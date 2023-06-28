@@ -608,7 +608,7 @@ namespace DiceTowerNew
     public class GoblinArcherEnemyData : NonHumanEnemyData, IDiceEnemyData
     {
         public override int ConcealmentLevel { get; set; } = 4;
-        public override EnemyRaceType Race => EnemyRaceType.Rat;
+        public override EnemyRaceType Race => EnemyRaceType.GoblinArcher;
         public EnemyThreshold[] Thresholds { get; }
 
         public override bool AreDiceAbleToBeDestroy => true;
@@ -811,7 +811,7 @@ namespace DiceTowerNew
         Null,
         Orc,
         Goblin,
-        Rat,
+        GoblinArcher,
         WarlockBoss
     }
 

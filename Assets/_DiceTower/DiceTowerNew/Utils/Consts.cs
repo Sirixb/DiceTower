@@ -207,7 +207,7 @@ namespace DiceTowerNew
                 {
                     case EnemyRaceType.Goblin:
                         return GoblinEnemy2DAssetBundleID;
-                    case EnemyRaceType.Rat:
+                    case EnemyRaceType.GoblinArcher:
                         return GoblinEnemyArcher2DAssetBundleID;
                     case EnemyRaceType.Orc:
                         return OrcEnemy2DAssetBundleID;
