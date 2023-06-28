@@ -16,6 +16,7 @@ namespace DiceTowerNew
 		[SerializeField] private RectTransform _parent;
 		[SerializeField] private LayoutGroup _layoutGroup;
 		[SerializeField] private UIButton _rollDiceButton;
+		[SerializeField] private UISlider _rollDiceSlider;
 
 		public Action OnRollDice;
 
@@ -26,12 +27,14 @@ namespace DiceTowerNew
 		private Action<PlayerDieUI, DiePairInfo> _onDieClicked;
 		
 		[SerializeField] private DiceController3D _diceController3D;
+		[SerializeField] private DiceSlider _diceSlider;
 
-        public Dictionary<PlayerDieUI, DiePairInfo> Dices { get; private set; }
+		public Dictionary<PlayerDieUI, DiePairInfo> Dices { get; private set; }
 
-        private void Start()
+		private void Start()
 		{
 			_rollDiceButton.onClickEvent.AddListener(_OnRollDice);
+			_diceSlider.onThresholdReached.AddListener(_OnRollDice);
 		}
 
 		public void Init(int maxDices, PoolManager pool, Canvas canvas, Action<PlayerDieUI, DiePairInfo> onDieClicked)
@@ -71,31 +74,27 @@ namespace DiceTowerNew
 		public void _OnRollDice()
 		{
 			_rollDiceButton.gameObject.SetActive(false);
+			_rollDiceSlider.gameObject.SetActive(false);
 			_rollDiceButton.interactable = false;
 			LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
 			OnRollDice?.Invoke();
-			//  _diceController3D.StartCoroutine(RollDiceCoroutine());
-		}
-		private IEnumerator RollDiceCoroutine()
-		{
-			// _diceController3D.RollDice(_dices.Count);
-			yield return new WaitUntil(() => _diceController3D.IsDiceRolling == false);
-			// OnRollDice?.Invoke();
 		}
 		
 		public void SetActiveRollDiceButton(bool active) 
 		{
 			_rollDiceButton.gameObject.SetActive(active);
+			_rollDiceSlider.gameObject.SetActive(active);
 		}
 		
 		public void InteractableRollDiceButton(bool active) 
 		{
 			_rollDiceButton.interactable = active;
+			_rollDiceSlider.interactable = active;
 		}
 
 		public void Restart(bool interactableRollButton = true)
 		{
-			SetActiveRollDiceButton(!Consts.IsAutobattleOn ? interactableRollButton : false);
+			SetActiveRollDiceButton(interactableRollButton);
 			InteractableRollDiceButton(interactableRollButton);
 
 			for (int i = 0; i < _dices.Count; i++)
@@ -114,9 +113,9 @@ namespace DiceTowerNew
 			{ 
 				await Task.Yield();
 			}
-            Dices.Clear();
+			Dices.Clear();
 
-            for (int i = 0; i < _dices.Count; i++)
+			for (int i = 0; i < _dices.Count; i++)
 			{
 				// copying the values to use it with the delegate object
 
@@ -141,7 +140,7 @@ namespace DiceTowerNew
 				var value = dice[index].Item1.DieValue;
 				Dices.Add(die, new DiePairInfo(index, value));
 
-                die.SetOnDieClickEvent(() =>
+				die.SetOnDieClickEvent(() =>
 				{
 					_onDieClicked?.Invoke(die, new(index, value));
 				});
