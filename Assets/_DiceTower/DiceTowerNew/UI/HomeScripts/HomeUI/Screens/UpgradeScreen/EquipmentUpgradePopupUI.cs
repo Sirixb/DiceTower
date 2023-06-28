@@ -21,8 +21,9 @@ namespace DiceTowerNew
         [SerializeField] private TextMeshProUGUI _upgradeDetailsText;
         [SerializeField] private TextMeshProUGUI _priceAmountText;
         [SerializeField] private TextMeshProUGUI _equipNameText;
+        [SerializeField] private TextMeshProUGUI _equipTypeText;
+
         [SerializeField] private TextMeshProUGUI _maxLevelText;
-        [SerializeField] private TextMeshProUGUI _effectNameText;
 
         private Equipment _currentEquipment;
         public Action<EquipmentType, AbstractEnum> OnReqUpgrade;
@@ -55,7 +56,10 @@ namespace DiceTowerNew
                 _levelPregressionAndEffectText.text = "Max Level";
             }
 
-            _equipNameText.text = equipment.EquipmentType + ": " + equipment.EquipValue.Name;
+            _equipTypeText.text = equipment.EquipmentType.ToString();
+            //_equipNameText.text = equipment.EquipmentType + ": " + equipment.EquipValue.Name;
+            _equipNameText.text = equipment.EquipValue.Name;
+
             _levelPregressionAndEffectText.text += "\nEffect: " + equipment.Effect.ToString() + "\n";
 
             for (int i = 0; i < _dicesText.Length; i++)

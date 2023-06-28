@@ -42,41 +42,42 @@ namespace DiceTowerNew
         {
             // Test
 
-            var dices = new Die[]
-            {
-                new Die() { DieValue = 2 },
-                new Die() { DieValue = 1 },
-                new Die() { DieValue = 4 },
-                new Die() { DieValue = 0 },
-                new Die() { DieValue = 5 },
-                new Die() { DieValue = 5 },
-            };
+           // var dices = new Die[]
+           // {
+           //     new Die() { DieValue = 2 },
+           //     new Die() { DieValue = 1 },
+           //     new Die() { DieValue = 4 },
+           //     new Die() { DieValue = 0 },
+           //     new Die() { DieValue = 5 },
+           //     new Die() { DieValue = 5 },
+           // };
 
-            var dices2 = new Die[]
-           {
-                new Die() { DieValue = -5 },
-                new Die() { DieValue = 4 },
-                new Die() { DieValue = 11 },
-                new Die() { DieValue = 0 },
-                new Die() { DieValue = 6 },
-                new Die() { DieValue = 9 },
-           };
+           // var dices2 = new Die[]
+           //{
+           //     new Die() { DieValue = -5 },
+           //     new Die() { DieValue = 4 },
+           //     new Die() { DieValue = 11 },
+           //     new Die() { DieValue = 0 },
+           //     new Die() { DieValue = 6 },
+           //     new Die() { DieValue = 9 },
+           //};
 
-            var dices3 = new Die[]
-           {
-                new Die() { DieValue = 12 },
-                new Die() { DieValue = 8 },
-                new Die() { DieValue = 1 },
-                new Die() { DieValue = 7 },
-                new Die() { DieValue = 4 },
-                new Die() { DieValue = 1 },
-           };
-            equipments = new Equipment[]
-            {
-                new Equipment() { EquipmentType = EquipmentType.Gloves, EquipValue = GlovesEquipment.BigEnd, Level = 1, Dices = dices },
-                new Equipment() { EquipmentType = EquipmentType.Belt, EquipValue = BeltEquipment.MiddleComfort, Level = 1, Dices = dices2 },
-                new Equipment() { EquipmentType = EquipmentType.Armor, EquipValue = ArmorEquipment.LowerNumbers, Level = 1, Dices = dices3 },
-            };
+           // var dices3 = new Die[]
+           //{
+           //     new Die() { DieValue = 12 },
+           //     new Die() { DieValue = 8 },
+           //     new Die() { DieValue = 1 },
+           //     new Die() { DieValue = 7 },
+           //     new Die() { DieValue = 4 },
+           //     new Die() { DieValue = 1 },
+           //};
+           // equipments = new Equipment[]
+           // {
+           //     new Equipment() { EquipmentType = EquipmentType.Gloves, EquipValue = GlovesEquipment.BigEnd, Level = 1, Dices = dices },
+           //     new Equipment() { EquipmentType = EquipmentType.Belt, EquipValue = BeltEquipment.MiddleComfort, Level = 1, Dices = dices2 },
+           //     new Equipment() { EquipmentType = EquipmentType.Armor, EquipValue = ArmorEquipment.LowerNumbers, Level = 1, Dices = dices3 },
+           //     new Equipment() { EquipmentType = EquipmentType.Armor, EquipValue = ArmorEquipment.StrangeOdds, Level = 1, Dices = dices2 },
+           // };
 
             _popup.OnReqUpgrade = onUnlockCallback;
 
@@ -99,10 +100,9 @@ namespace DiceTowerNew
                     _equipments.Add(type, new Equipment[0]);
                 }
             }
-            // TODO: the count should be dependant of the equipment type
 
-            //var countREMOVE = totalEquipment.Sum(x => x.Value) - defaultEquipmentCount;
-
+            // choose the first category by default
+            _categorySidebar.OpenCategory(EquipmentType.Sword);
         }
 
         private void OnCategorySelected(EquipmentType type)

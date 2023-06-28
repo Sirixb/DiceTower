@@ -4195,10 +4195,12 @@ MonoBehaviour:
   - {fileID: 2915467298055642080}
   - {fileID: 7691064662073883733}
   - {fileID: 2258092176039328794}
-  _levelText: {fileID: 8284070574797851864}
+  _levelPregressionAndEffectText: {fileID: 0}
+  _currentLevelText: {fileID: 0}
   _upgradeDetailsText: {fileID: 5929890763259249699}
   _priceAmountText: {fileID: 1931250952429392919}
   _equipNameText: {fileID: 5929890763259249699}
+  _equipTypeText: {fileID: 0}
   _maxLevelText: {fileID: 4327306648401120253}
 --- !u!1 &5162024498667082192
 GameObject:
@@ -5002,6 +5004,7 @@ MonoBehaviour:
   - {fileID: 4413975081075707238}
   - {fileID: 276700975227103482}
   - {fileID: 1263286226207712653}
+  _categoryName: {fileID: 6852773813744946232}
 --- !u!1 &6652082397950395888
 GameObject:
   m_ObjectHideFlags: 0
@@ -11258,18 +11261,6 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 2074713133719100975}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &8284070574797851864 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7943279738875646711, guid: 4cad01fdea1e1a5468d2005841665cb1,
-    type: 3}
-  m_PrefabInstance: {fileID: 2074713133719100975}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &2081467097902245347
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11410,6 +11401,18 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 2081467097902245347}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &6852773813744946232 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4898555430986164699, guid: a30d5440ff3a985438bcd95aa46afba4,
+    type: 3}
+  m_PrefabInstance: {fileID: 2081467097902245347}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2110638945937939993
 PrefabInstance:
   m_ObjectHideFlags: 0
