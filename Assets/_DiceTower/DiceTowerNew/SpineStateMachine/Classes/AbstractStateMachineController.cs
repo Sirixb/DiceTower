@@ -64,6 +64,8 @@ namespace DiceTowerNew
                         stateAnimationModel.GetRandom(),
                         stateAnimationModel.IsLoop);
 
+                entryState.Start += (x) => onStartAnimations?.Invoke(stateMachineAnimationType);
+
                 // Subscribe an event tha is invoked when the first loop is finished
                 entryState.Complete += OnCompleteFirstLoop;
             }
@@ -71,17 +73,12 @@ namespace DiceTowerNew
             // If not, stop every track and set to default one
             else CurrentState.SetEmptyAnimations(0);
 
-            void OnStart(StateMachineAnimationType stateMachineAnimationType)
-            {
-                onStartAnimations?.Invoke(stateMachineAnimationType);
-            }
-
             // Nested function that invoke Add function and unsubscribe this reference to Complete event to avoid call this more than once
             void OnCompleteFirstLoop(TrackEntry trackEntry)
             {
                 if (chainedStateAdditions is not null and { Length: > 0 })
                 {
-                    AddAndPlayAnimation(StateMachineAnimationType.None, chainedStateAdditions, onCompleteAnimations, OnStart);
+                    AddAndPlayAnimation(StateMachineAnimationType.None, chainedStateAdditions, onCompleteAnimations, onStartAnimations);
                 }
                 else
                 {
@@ -107,41 +104,38 @@ namespace DiceTowerNew
 
             // Check if the chained arg is not null and have value. If so, add animation to queue forach type in animation state array
             if (chainedStateAdditions is not null and { Length: > 0 })
+            {
                 for (int i = 0; i < chainedStateAdditions.Length; i++)
+                {
                     SpineAddAnimation(chainedStateAdditions[i]);
+                }
+            }
 
             if (entryState is not null)
             {
-                entryState.Start += OnStart;
                 entryState.Complete += OnCompleteFirstLoop;
-
             }
 
             // Function use to add an animation using spine tools. It exist because it's call twice in this function
             void SpineAddAnimation(StateMachineAnimationType spineStateMachineAnimationType)
             {
                 var stateAnimationModel = m_stateMachineDatabase.GetStateAnimationModel(SkeletonAnimation.SkeletonDataAsset, spineStateMachineAnimationType);
+
                 if (stateAnimationModel is not null)
+                {
                     entryState = CurrentState?.AddAnimation(
                         stateAnimationModel.StateTrack,
                         stateAnimationModel.GetRandom(),
                         stateAnimationModel.IsLoop,
                         stateAnimationModel.StateDelay);
 
-            }
-
-            void OnStart(TrackEntry trackEntry)
-            {
-                
-                onStartAnimations?.Invoke(stateMachineAnimationType);
-
-                entryState.Start -= OnStart;
+                    entryState.Start += (x) => onStartAnimations?.Invoke(spineStateMachineAnimationType);
+                }
             }
 
             // Nested function that invoke Add function and unsubscribe this reference to Complete event to avoid call this more than once
             void OnCompleteFirstLoop(TrackEntry trackEntry)
             {
-                
                 onEndAnimations?.Invoke();
                 entryState.Complete -= OnCompleteFirstLoop;
             }

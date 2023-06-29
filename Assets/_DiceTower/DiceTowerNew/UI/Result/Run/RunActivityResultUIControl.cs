@@ -19,6 +19,14 @@ namespace DiceTowerNew
         {
             (this as IPopUp)?.Show();
 
+            if(result.ActivityResultType == ActivityResultType.PlayerVictory)
+            {
+                AudioManager.PlaySound(Consts.IDs.Audio.UIClip.BigPopupWindow);
+            }
+            else if(result.ActivityResultType == ActivityResultType.PlayerLose)
+            {
+
+            }
             _ui.SetTotalCoinsObtained(result.TotalCoins);
             _ui.SetTotalEnemiesBeaten(result.TotalEnemiesBeaten);
 

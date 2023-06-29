@@ -987,7 +987,7 @@ namespace Spine {
 		internal void OnInterrupt () { if (Interrupt != null) Interrupt(this); }
 		internal void OnEnd () { if (End != null) End(this); }
 		internal void OnDispose () { if (Dispose != null) Dispose(this); }
-		internal void OnComplete () { if (Complete != null) Complete(this); }
+		internal void OnComplete () { if (Complete != null) Complete(this); /* RPH added this start*/Start = null; }
 		internal void OnEvent (Event e) { if (Event != null) Event(this, e); }
 
 		internal int trackIndex;

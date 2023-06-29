@@ -127,7 +127,7 @@ namespace DiceTowerNew
                     //if (i < 0)
                     {
                         // fix, from 1 to 3
-                        var roomsCount = /* 1;// */random.Next(1, 4);
+                        var roomsCount = random.Next(1, 4);
 
                         // remove the "+3"
                         var count = roomsCount /* + 3 */;

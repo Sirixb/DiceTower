@@ -68,6 +68,16 @@ namespace DiceTowerNew
             if (prize.Data.RewardType == RewardType.Currency)
             {
                 reward = new CurrencyReward() { Amount = prize.Data.Amount, Type = CurrencyType.CO };
+
+                if (prize.Data.Amount <= 2)
+                {
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Treasure_NormalReward);
+                }
+                else
+                {
+                    // TODO: here goes big reward.
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Treasure_NormalReward);
+                }
             }
             else
             {
@@ -76,6 +86,9 @@ namespace DiceTowerNew
                     Type = (EquipmentType)prize.Data.RewardTypeInfo.EnumValue,
                     Value = (SwordEquipment)prize.Data.RewardValue.EnumValue 
                 };
+
+                // TODO: here goes big reward.
+                AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Treasure_NormalReward);
             }
 
             //_netSender.ReqRandomReward(prize.Data.RewardType, prize.Data.Amount, (x) =>

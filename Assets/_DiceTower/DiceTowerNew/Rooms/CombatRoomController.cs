@@ -21,6 +21,7 @@ namespace DiceTowerNew
         protected override void OnInitialized(PlayerRunData runData, CombatRoomData roomData) 
         {
             _enemiesInRoom.Clear();
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.Combat);
 
             base.OnInitialized(runData, roomData);
             ShowBetPopUp(runData);
