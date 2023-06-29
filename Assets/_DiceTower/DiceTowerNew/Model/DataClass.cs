@@ -28,7 +28,14 @@ namespace DiceTowerNew
 		public EquipmentType? EquipmentType { get; set; }
 		public Die[] Dices { get; set; }
 		public int RandomFacePosition { get; set; }
-		public Die FaceValue{ get; set; }		
+		public Die FaceValue{ get; set; }	
+		public EntityDiceType EntityDiceType { get; set; }	
+	}
+	
+	public enum EntityDiceType
+	{
+		Enemy,
+		Player
 	}
 
     [Serializable]
