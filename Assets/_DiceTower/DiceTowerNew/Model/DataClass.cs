@@ -224,7 +224,7 @@ namespace DiceTowerNew
     public enum ComparisonType
     {
         Threshold,
-        DieNoWeakness,
+        Die,
         Even,
         Odd
     }
@@ -258,6 +258,12 @@ namespace DiceTowerNew
                                             /*EnemyDieValue != int.MaxValue && */EnemyIndex != int.MaxValue;
     }
 
+    public class OrcPairCompare : PairCompare
+    {
+        public int SecondPlayerDieIndex { get; set; } = int.MaxValue;
+        public int SecondPlayerDieValue { get; set; } = int.MaxValue;
+    }
+
     public enum PairCompareResultType
     {
         Greater = -1,
@@ -270,28 +276,6 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public abstract class PairCompareResultBase
-    {
-        /// <summary>This value is always positive.</summary>
-        public int Difference { get; set; }
-        public PairCompare PairCompare { get; set; }
-
-        public LifePairing PlayerLifePairing { get; set; }
-        public LifePairing EnemyLifePairing { get; set; }
-
-        public int EnemyDamageIncreaseAmount { get; set; }
-        public int WeaknessAdvantage { get; set; }
-
-        // Commented because Human enemies don't have weakness
-        //public int WeaknessAdvantage { get; set; }
-        [JsonIgnore] public abstract bool IsWin { get; }
-
-        public bool CanEnemyReceiveDamage { get; set; } = true;
-        // TODO: check with Reynardo why it's not here before
-        public PairCompareResultType Result { get; set; }
-    }
-
-    [Serializable]
     public class LifePairing
     {
         public int StartingLife { get; set; }
@@ -300,21 +284,42 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class PairCompareThreshold : PairCompareResultBase
+    public class PairCompareResult
     {
-        //public PairCompareResultType Result { get; set; }
-        [JsonIgnore] public override bool IsWin => ((int)Result) <= 0;
+        /// <summary>This value is always positive.</summary>
+        public int Difference { get; set; }
+        public PairCompare PairCompare { get; set; }
 
+        public LifePairing PlayerLifePairing { get; set; }
+        public LifePairing EnemyLifePairing { get; set; }
 
+        public PairCompareResultType Result { get; set; }
+        [JsonIgnore] public virtual bool IsWin => ((int)Result) <= 0;
     }
 
     [Serializable]
-    public class PairCompareDice : PairCompareResultBase
+    public class PairCompareNonHumanResult : PairCompareResult
     {
-        //public PairCompareResultType Result { get; set; }
-        [JsonIgnore] public override bool IsWin => ((int)Result) <= 0;
+        public bool CanEnemyReceiveDamage { get; set; } = true;
+        public int WeaknessAdvantage { get; set; }
     }
-
+    
+    /// <summary>
+    /// <see cref="PairCompareResult"/> sub-class used to store the result of a pair compare between a player and a boss
+    /// Actually, the properties are focused in Warlock boss, then it's possible that some properties are not used in other bosses (check if is necessary to create a new class for each boss)
+    /// </summary>
+    [Serializable]
+    public class PairCompareBossResult : PairCompareNonHumanResult
+    {
+        public int EnemyDamageIncreaseAmount { get; set; }
+    }
+    
+    [Serializable]
+    public class PairCompareOrcResult : PairCompareNonHumanResult
+    {
+        public int EnemyDiceAndThresholdIndex { get; set; } = int.MaxValue;
+        public int EnemyDiceAndThresholdValue { get; set; } = int.MaxValue;
+    }
 
     #region EnemyData
     /// <summary>Used for all enemies. Allow to get the value of the enemy for a specific DiceAndThreshold</summary>

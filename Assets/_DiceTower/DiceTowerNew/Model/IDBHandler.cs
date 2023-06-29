@@ -17,9 +17,9 @@ namespace DiceTowerNew
         TowerInfo GetCurrentTowerInfo();
         Dictionary<EquipmentType, List<Equipment>> GetEquipmentsData();
         EquipmentUpgradeCost GetEquipUpgradeCost(EquipmentType type, AbstractEnum value);
-        EnemyRaceType[] GetCurrentEnemiesInCombat();
+        EnemyBaseData[] GetCurrentEnemiesInCombat();
         Effect GetEnemyWeakness(EnemyRaceType raceType);
-        (Die, Effect)[] GetPlayerCurrentDices();
+        (Die die, Effect effect)[] GetPlayerCurrentDices();
         Dictionary<CurrencyType, int> GetCurrency();
         List<Equipment> GetUnlockedEquipment();
         List<Equipment> GetUnlockableEquipments();
@@ -30,6 +30,7 @@ namespace DiceTowerNew
         ConversationData GetRandomNPCConversation();
         List<Equipment> GetAllUnlockableEquipmentNotEquiped();
         bool GetFTUEIsCompletedValue();
+        int GetWeaknessAdventageValue();
 
         void WritePlayerData(PlayerData data);
         void WriteCurrentTowerInfo(TowerInfo data);
@@ -38,7 +39,7 @@ namespace DiceTowerNew
         void WriteRoomsData(IRoomBaseData[][] rooms);
         void WriteCurrency(CurrencyType type, int amount);
         void WriteUnlockedEquipment(EquipmentType type, AbstractEnum value);
-        void WriteCurrentEnemiesInCombat(EnemyRaceType[] enemies);
+        void WriteCurrentEnemiesInCombat(EnemyBaseData[] enemies);
         void WritePlayerCurrentDices((Die, Effect)[] dices);
         void WriteFTUEValue(bool isCompleted);
 

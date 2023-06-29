@@ -59,6 +59,7 @@ namespace DiceTowerNew
             diceResponse.Dice = diceData;
             diceResponse.Set = GetHighestPossibleValidSet(diceResponse.Dice);
             diceResponse.Enemies = enemies;
+            diceResponse.WeaknessAdventageValue = _db.GetWeaknessAdventageValue();
             diceResponse.Success = ErrorCode.Success;
 
             return diceResponse;
@@ -97,7 +98,7 @@ namespace DiceTowerNew
 
             var random = new Random();
 
-            var floorsCount = 1;//random.Next(3, 7);
+            var floorsCount = 8;//random.Next(3, 7);
 
             var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -302,7 +303,7 @@ namespace DiceTowerNew
                                 Enemies = enemies
                             };
 
-                            _db.WriteCurrentEnemiesInCombat(enemies.Select(x => x.Race).ToArray());
+                            _db.WriteCurrentEnemiesInCombat(enemies);
                         }
                         break;
                     case RoomType.Treasure:
@@ -346,6 +347,8 @@ namespace DiceTowerNew
                                         new GoblinEnemyData(2) {  Weakness = weakness },
                                     },
                                 };
+
+                                _db.WriteCurrentEnemiesInCombat(new EnemyBaseData[] { (room as WarlockBossRoomData).Boss });
                             }
 
                             // Register the starting coins quantity that the player has when enter to the room
@@ -356,8 +359,6 @@ namespace DiceTowerNew
                             {
                                 InitialBet = 4,
                             };
-
-                            _db.WriteCurrentEnemiesInCombat(new EnemyRaceType[] { towerLayout.Boss });
                         }
                         break;
                     case RoomType.PVP:
@@ -371,6 +372,7 @@ namespace DiceTowerNew
 
                         var pvpRoom = (PVPRoomData)(room = new PVPRoomData());
                         pvpRoom.NemesisData = _db.FindPVPEnemyData(pvpRoom.StartingDiceCount);
+                        _db.WriteCurrentEnemiesInCombat(new EnemyBaseData[] { pvpRoom.NemesisData });
 
                         break;
                 }
@@ -446,14 +448,15 @@ namespace DiceTowerNew
                     switch (roomData)
                     {
                         case CombatRoomData combatRoomData:
-                            if (combatRoomData.Enemies.Length == 1)
+                            if (combatRoomData.Enemies.Length == 1 && combatRoomData.Enemies[0].Race == EnemyRaceType.Orc)
                             {
-                                if (combatRoomData.Enemies[0].Race == EnemyRaceType.Orc)
-                                    enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                                enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
                                 combatRoomData.Enemies = new NonHumanEnemyData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
                             }
                             else
+                            { 
                                 enemies = combatRoomData.Enemies;
+                            }
                             Array.ForEach(enemies, x => x.OnDoubleBet());
                             break;
 
@@ -555,40 +558,46 @@ namespace DiceTowerNew
 
                         if (compare.IsWin)
                         {
-                            if (compare.CanEnemyReceiveDamage)
+                            // Register the enemy comparative values and decrease the health
+                            compare.EnemyLifePairing = new LifePairing()
                             {
-                                // Register the enemy comparative values and decrease the health
-                                compare.EnemyLifePairing = new LifePairing()
-                                {
-                                    StartingLife = enemyData.Life,
-                                    LifeOnCompare = compare.Difference,
-                                    EndLife = enemyData.Life = Math.Clamp(enemyData.Life - (compare.Difference > 0 ? compare.Difference : 1), 0, int.MaxValue)
-                                };
+                                StartingLife = enemyData.Life,
+                                LifeOnCompare = compare.Difference,
 
-                                // Check if the enemy is a nonhuman and if him has set the option to destroy the die
-                                if (enemyData is NonHumanEnemyData)
+                                // Try to decrease enemy life only if the enemy is not a nonhuman or if the nonhuman can receive damage
+                                EndLife = enemyData.Life = compare is not PairCompareNonHumanResult || (compare as PairCompareNonHumanResult).CanEnemyReceiveDamage 
+                                    ? Math.Clamp(enemyData.Life - (compare.Difference > 0 ? compare.Difference : 1), 0, int.MaxValue)
+                                    : enemyData.Life
+                            };
+
+                            // Check if the enemy is a nonhuman and if him has set the option to destroy the die
+                            if (enemyData is NonHumanEnemyData)
+                            {
+                                var nonHumanData = (NonHumanEnemyData)enemyData;
+                                if (nonHumanData.AreDiceAbleToBeDestroy)
                                 {
-                                    var nonHumanData = (NonHumanEnemyData)enemyData;
-                                    if (nonHumanData.AreDiceAbleToBeDestroy)
-                                    {
-                                        nonHumanData.DestroyDie();
-                                    }
+                                    nonHumanData.DestroyDie();
                                 }
-
-                                // Try to kill the enemy (he couldn't still alive if the enemy required a special condition to be defeated)
-                                if (enemyData.Life <= 0)
-                                {
-                                    pair.IsSomeoneDead = true;
-                                    enemyData.TryToKillEnemy();
-                                }
-
-                                // Override the enemy data in each comparison
-                                _db.WriteCurrentRoomData(currentRoom);
                             }
+
+                            // Try to kill the enemy (he couldn't still alive if the enemy required a special condition to be defeated)
+                            if (enemyData.Life <= 0)
+                            {
+                                pair.IsSomeoneDead = true;
+                                enemyData.TryToKillEnemy();
+                            }
+
+                            // Override the enemy data in each comparison
+                            _db.WriteCurrentRoomData(currentRoom);
                         }
                         else
                         {
-                            compare.Difference += compare.EnemyDamageIncreaseAmount;
+                            // If the enemy is a boss, increase the damage if is the case
+                            if (compare is PairCompareBossResult)
+                            { 
+                                compare.Difference += (compare as PairCompareBossResult).EnemyDamageIncreaseAmount;
+                            }
+
                             // Register the player comparative values and decrease the health
                             compare.PlayerLifePairing = new LifePairing();
                             {
@@ -620,9 +629,10 @@ namespace DiceTowerNew
             return response;
         }
 
-        private PairCompareResultBase GetCompareResult(IRoomBaseData currentRoom, PairCompare pair)
+        private PairCompareResult GetCompareResult(IRoomBaseData currentRoom, PairCompare pair)
         {
             var enemyDamageIncreaseAmount = 0;
+            PairCompareResult result = null;
 
             switch (currentRoom)
             {
@@ -630,23 +640,18 @@ namespace DiceTowerNew
                     var enemy = combatRoom?.Enemies?.FirstOrDefault(x => x.EnemyIndex == pair.EnemyIndex);
 
                     // If the enemy is not null and is an IDiceEnemyData, get the value of the die that before was hidden
-                    if (enemy is not null and IDiceEnemyData)
+                    if (enemy is not null and IDiceEnemyData or IThresholdEnemyData)
                     {
-                        pair.CompType = ComparisonType.DieNoWeakness;
+                        pair.CompType = enemy is IDiceEnemyData ? ComparisonType.Die : ComparisonType.Threshold;
                         pair.EnemyDiceAndThresholdValue = (enemy as IDiceAndThresholdBaseEnemyData).GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
-                    }
-                    else if (enemy is not null and IThresholdEnemyData)
-                    {
-                        pair.CompType = ComparisonType.Threshold;
-                        pair.EnemyDiceAndThresholdValue = (enemy as IThresholdEnemyData).GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
                     }
                     break;
 
                 case PVPRoomData pvpRoom:
-                    pair.CompType = ComparisonType.DieNoWeakness;
+                    pair.CompType = ComparisonType.Die;
                     pair.EnemyDiceAndThresholdValue = pvpRoom.NemesisData.GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
-
                     break;
+
                 case WarlockBossRoomData bossRoom:
                     var dieValue = bossRoom.Boss.GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
                     enemyDamageIncreaseAmount = bossRoom.Boss.DamageDiffIncreaseAmount;
@@ -655,115 +660,86 @@ namespace DiceTowerNew
                         pair.EnemyDiceAndThresholdValue = dieValue;
                     }
                     break;
-
             }
+            result = GetDiceAndThresholdComp(pair);
 
-            var result = default(PairCompareResultBase);
-
-            switch (pair.CompType)
+            // At the end, if the result is a PairCompareBossResult, set the enemy damage increase amount
+            if (result is PairCompareBossResult)
             {
-                case ComparisonType.Threshold:
-                    result = GetThresholdComp(pair);
-                    break;
-                case ComparisonType.DieNoWeakness:
-                    result = GetDieNoWeaknessCompare(pair);
-                    break;
-                case ComparisonType.Even:
-                case ComparisonType.Odd:
-                    result = GetEvennessComp(pair);
-                    break;
-                default:
-                    UnityEngine.Debug.Log("Not comparison!");
-                    return null;
+                (result as PairCompareBossResult).EnemyDamageIncreaseAmount = enemyDamageIncreaseAmount;
             }
-
-            result.EnemyDamageIncreaseAmount = enemyDamageIncreaseAmount;
 
             return result;
         }
 
-        private PairCompareResultBase GetEvennessComp(PairCompare pair)
+        private PairCompareResult GetDiceAndThresholdComp(PairCompare pair)
         {
-            var enemy = _db.GetCurrentEnemiesInCombat()[pair.EnemyIndex];
-            var weakness = _db.GetEnemyWeakness(enemy);
+            var playerDieTuple = _db.GetPlayerCurrentDices()[pair.PlayerDieIndex];
+            var enemyData = _db.GetCurrentEnemiesInCombat()[pair.EnemyIndex];
+            var playerDieEffect = playerDieTuple.effect;
+            PairCompareResult pairCompareResult = null;
 
-            var playerDie = _db.GetPlayerCurrentDices()[pair.PlayerDieIndex];
+            // Create weakness variables but set them only if the enemy is a nonhuman
+            var diff = pair.EnemyDiceAndThresholdValue - playerDieTuple.die.DieValue;
 
-            if (playerDie.Item1.DieValue != pair.PlayerDieValue)
+            if (playerDieTuple.die.DieValue != pair.PlayerDieValue)
             {
                 throw new Exception("Fatal error, player dice is not the same!");
             }
 
-            var playerDieEffect = playerDie.Item2;
-
-            UnityEngine.Debug.Log("player Die effect: " + playerDieEffect);
-            var effectAdvantage = weakness == playerDieEffect ? 1 : 0;
-
-            var diff = 0;
-            var canDealDamage = false;
-            UnityEngine.Debug.Log($"player die: {playerDie.Item1.DieValue}, Comp: " + pair.CompType);
-            canDealDamage = pair.CompType == ComparisonType.Even ? (float)playerDie.Item1.DieValue % 2 == 0 :
-                                                                   (float)playerDie.Item1.DieValue % 2 != 0;
-
-            diff = pair.EnemyDiceAndThresholdValue - (playerDie.Item1.DieValue + effectAdvantage);
-
-            return new PairCompareThreshold()
+            // If the enemy is a nonhuman, get the weakness and check if the player die effect is the same
+            if (enemyData is NonHumanEnemyData)
             {
-                Difference = Math.Abs(diff),
-                Result = (PairCompareResultType)Math.Sign(diff),
-                PairCompare = pair,
-                WeaknessAdvantage = effectAdvantage,
-                CanEnemyReceiveDamage = canDealDamage
-            };
+                // If the enemy is th Warlock boss, create a boss result only if the comparison is even or odd
+                if (enemyData is WarlockBossEnemyData && pair.CompType is ComparisonType.Even or ComparisonType.Odd)
+                {
+                    pairCompareResult = CreateWarlockBossPairingResult(playerDieTuple, pair);
+                }
+                else if (enemyData is OrcEnemyData) 
+                { 
+                    pairCompareResult = new PairCompareOrcResult();
+                    diff += (pair as OrcPairCompare)?.SecondPlayerDieValue ?? 0;
+                }
+                else
+                {
+                    pairCompareResult = new PairCompareNonHumanResult();
+                }
+
+                var nonHumanEnemy = enemyData as NonHumanEnemyData;
+                var nonHumanPairCompare = pairCompareResult as PairCompareNonHumanResult;
+                var weakness = _db.GetEnemyWeakness(nonHumanEnemy.Race);
+
+                // If the player die effect is the same as the weakness, set the advantage to 1
+                nonHumanPairCompare.WeaknessAdvantage = weakness == playerDieEffect ? _db.GetWeaknessAdventageValue() : 0;
+                diff -= nonHumanPairCompare.WeaknessAdvantage;
+            }
+
+            // If any option was selected, create a normal result
+            else
+            {
+                pairCompareResult = new();
+            }
+
+            // Set base values
+            pairCompareResult.Difference = Math.Abs(diff);
+            pairCompareResult.Result = (PairCompareResultType)Math.Sign(diff);
+            pairCompareResult.PairCompare = pair;
+
+            return pairCompareResult;
         }
 
-
-
-        private PairCompareResultBase GetThresholdComp(PairCompare pair)
+        /// <summary>Function that creates a PairCompareBossResult for the Warlock boss</summary>
+        /// <param name="playerDieTuple"></param>
+        /// <param name="pair"></param>
+        /// <returns></returns>
+        private PairCompareBossResult CreateWarlockBossPairingResult((Die die, Effect effect) playerDieTuple, PairCompare pair)
         {
-            var enemy = _db.GetCurrentEnemiesInCombat()[pair.EnemyIndex];
-            var weakness = _db.GetEnemyWeakness(enemy);
+            var pairingResult = new PairCompareBossResult();
+            pairingResult.CanEnemyReceiveDamage = pair.CompType == ComparisonType.Even
+                ? (float)playerDieTuple.die.DieValue % 2 == 0
+                : (float)playerDieTuple.die.DieValue % 2 != 0;
 
-            var die = _db.GetPlayerCurrentDices()[pair.PlayerDieIndex];
-
-            if (die.Item1.DieValue != pair.PlayerDieValue)
-            {
-                throw new Exception("Fatal error, player dice is not the same!");
-            }
-
-            var playerDieEffect = die.Item2;
-
-            UnityEngine.Debug.Log("player Die effect: " + playerDieEffect);
-            var effectAdvantage = weakness == playerDieEffect ? 1 : 0;
-
-            var diff = pair.EnemyDiceAndThresholdValue - (die.Item1.DieValue + effectAdvantage);
-
-            return new PairCompareThreshold()
-            {
-                Difference = Math.Abs(diff),
-                Result = (PairCompareResultType)Math.Sign(diff),
-                PairCompare = pair,
-                WeaknessAdvantage = effectAdvantage
-            };
-        }
-
-        private PairCompareResultBase GetDieNoWeaknessCompare(PairCompare pair)
-        {
-            var die = _db.GetPlayerCurrentDices()[pair.PlayerDieIndex];
-
-            if (die.Item1.DieValue != pair.PlayerDieValue)
-            {
-                throw new Exception("Fatal error, player dice is not the same!");
-            }
-
-            var diff = pair.EnemyDiceAndThresholdValue - die.Item1.DieValue;
-
-            return new PairCompareDice()
-            {
-                Difference = Math.Abs(diff),
-                Result = (PairCompareResultType)Math.Sign(diff),
-                PairCompare = pair,
-            };
+            return pairingResult;
         }
 
         private EnemyBaseData[] SetEnemiesDiceAndThreshold()
@@ -1447,9 +1423,14 @@ namespace DiceTowerNew
             //_db.WriteCurrency(CurrencyType.CO, coinsAmount);
 
             var inCombat = _db.GetCurrentEnemiesInCombat();
+            var bossRoomCombat = _db.GetCurrentRoomData() as BossRoomBaseData;
             var newEnemies = inCombat.ToList();
-            newEnemies.Add(EnemyRaceType.Goblin);
-            newEnemies.Add(EnemyRaceType.Goblin);
+
+            var bossEnemyData = inCombat?.FirstOrDefault(x => x is BossEnemyBaseData);
+            if (bossEnemyData is not null)
+            {
+                newEnemies = new List<EnemyBaseData> { bossRoomCombat.Boss }.Concat(bossRoomCombat.CompanionsData)?.ToList();
+            }
 
             _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
 
@@ -1460,8 +1441,8 @@ namespace DiceTowerNew
         {
             var inCombat = _db.GetCurrentEnemiesInCombat();
             var newEnemies = inCombat.ToList();
-            newEnemies.Add(EnemyRaceType.Goblin);
-            newEnemies.Add(EnemyRaceType.Goblin);
+            newEnemies.Add(new GoblinEnemyData(1));
+            newEnemies.Add(new GoblinEnemyData(2));
 
             _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
             return SendDoublingBetResult(msg);
