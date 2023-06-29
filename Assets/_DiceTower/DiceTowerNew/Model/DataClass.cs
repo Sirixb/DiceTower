@@ -30,6 +30,7 @@ namespace DiceTowerNew
 		public int RandomFacePosition { get; set; }
 		public Die FaceValue{ get; set; }	
 		public EntityDiceType EntityDiceType { get; set; }	
+		public Effect effect { get; set; }	
 	}
 	
 	public enum EntityDiceType

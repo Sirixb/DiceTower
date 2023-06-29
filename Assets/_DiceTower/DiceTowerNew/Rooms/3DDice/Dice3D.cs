@@ -20,10 +20,12 @@ namespace DiceTowerNew
 		[SerializeField] private Collider colliderDice;
 		[SerializeField] private Animator animator;
 		[SerializeField] private Transform childTransform;
+		[SerializeField] private Material diceMaterial;
 
 		[Range(0, 5)]
 		public int desiredFace = 0;
 		public EntityDiceType entityType;
+		public Effect effect;
 
 		[Header("Dice faces")]
 		[SerializeField] private GameObject[] faceDetector;
@@ -54,7 +56,7 @@ namespace DiceTowerNew
 
 		[Header("Angles to aling dice in grid")]
 		public Vector3[] angles = new Vector3[6];
-		
+
 		public System.Action<int> OnStop;
 
 		private DiceController3D diceController;
@@ -68,14 +70,74 @@ namespace DiceTowerNew
 
 		public void Config(EntityDiceType entityDiceType)
 		{
-			this.entityType =entityDiceType;
-			
+			this.entityType = entityDiceType;
+
 			InitialPosition();
-			
+
 			if (entityType == EntityDiceType.Player)
 				PlayerRigidbodyConfig();
 			else if (entityType == EntityDiceType.Enemy)
 				EnemyRigidbodyConfig();
+
+			SetColorHex();
+		}
+
+		private void SetColorHex()
+		{
+			switch (effect)
+			{
+				case Effect.None:
+					ConvertColorHex("#B1D9E3","#000000");
+					break;
+				case Effect.Electricity:
+					ConvertColorHex("#FFE707","#5E5500");
+					break;
+				case Effect.Curse:
+					ConvertColorHex("#42107A","#100021");
+					break;
+				case Effect.Fire:
+					ConvertColorHex("#7A1010","#1C0000");
+					break;
+				case Effect.Poison:
+					ConvertColorHex("#107A14","#002401");
+					break;
+				case Effect.Ice:
+					ConvertColorHex("#10687A","#001E24");
+					break;
+
+				default:
+					break;
+			}
+		}
+
+		private void ConvertColorHex(string targetColorHexDice, string targetColorHexText)
+		{
+			Color targetColor;
+			if (ColorUtility.TryParseHtmlString(targetColorHexDice, out targetColor))
+			{
+				diceMaterial.color = targetColor;
+			}
+			else
+			{
+				Debug.LogError("Invalid color hexadecimal code " + targetColorHexDice);
+			}
+
+			Color targetColorText;
+			if (ColorUtility.TryParseHtmlString(targetColorHexText, out targetColorText))
+			{
+				for (int i = 0; i < faceValue.Length; i++)
+				{
+					TextMeshProUGUI item = faceValue[i];
+					item.color = targetColorText;
+					Image icon = faceIcon[i];
+                    icon.color = targetColorText;
+				
+				}
+			}
+			else
+			{
+				Debug.LogError("Invalid color hexadecimal code " + targetColorHexText);
+			}
 		}
 
 		public void PlayerRigidbodyConfig()
