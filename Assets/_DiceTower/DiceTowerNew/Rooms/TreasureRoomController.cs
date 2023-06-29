@@ -1,64 +1,112 @@
 using UnityEngine;
 using UnityEngine.Events;
 using EasyUI.PickerWheelUI;
+using System;
+using DiceTower;
 
 namespace DiceTowerNew
 {
-	public class TreasureRoomController : RoomBase<TreasureRoomData, TreasureRoomUI>
-	{
-		private ClientMsgSender clientSender;
-		private Camera camera;
-		private GameAssetsManager _assetManager;
+    public class TreasureRoomController : RoomBase<TreasureRoomData, TreasureRoomUI>
+    {
+        private ClientMsgSender _netSender;
+        private Camera camera;
+        private GameAssetsManager _assetManager;
 
-		private PlayerRunData _playerRunData;
-		private UnityAction<WheelPiece> onSpinEndEventInController;
-		public TreasureRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager)
-		{
-			this.clientSender = clientSender;
-			this.camera = camera;
-			this._assetManager = assetManager;
-		}
+        private PlayerRunData _playerRunData;
+        private UnityAction<WheelPieceData> onSpinEndEventInController;
 
-		protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data)
-		{
-			Debug.Log("Treasure Room");
+        public TreasureRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager)
+        {
+            _netSender = clientSender;
+            this.camera = camera;
+            _assetManager = assetManager;
+        }
 
-			_playerRunData = playerRunData;
+        protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data)
+        {
+            Debug.Log("Treasure Room");
 
-			RoomUI.RouletteController.onSpinEndEventResult += CheckRoomActivityStatus;
-			RoomUI.TreasureResult.Init(clientSender,_assetManager);
+            _playerRunData = playerRunData;
 
-		}
+            RoomUI.RouletteController.onSpinEndEventResult += CheckRoomActivityStatus;
 
-		private void CheckRoomActivityStatus(WheelPiece prize)
-		{
+            _netSender.ReqTreasureRoomWheelPieces((result) =>
+            {
+                var pieces = new WheelPiece[result.Pieces.Length];
 
-			Debug.Log("Check Result" + prize.Label + prize.Amount);
+                for (int i = 0; i < result.Pieces.Length; i++)
+                {
+                    var pieceData = result.Pieces[i];
 
-			RewardInfo reward = null;
-			if (prize.rewardType == RewardType.Currency)
-			{
-				reward = new CurrencyReward() { Amount= prize.Amount, Type = CurrencyType.CO };
-			}
-			else
-			{
-				reward = new EquipmentReward() { Type = EquipmentType.Sword, Value = (SwordEquipment)2 };
-			}
+                    var label = pieceData.RewardTypeInfo.Name;
 
-			OnRoomActivityFinished.Invoke(new TreasureRoomActivityResult()
-			{
-				ActivityResultType = ActivityResultType.PlayerVictory,
-				Rewards = new RewardInfo[] { reward },
-				Label = prize.Label,
-				Icon = prize.Icon
-			});
+                    var spriteID = Consts.IDs.Sprite.GetRewardSpriteID(pieceData.RewardType, pieceData.RewardTypeInfo, pieceData.RewardValue, pieceData.Amount);
 
-		}
+                    var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, spriteID);
+                 
+                    pieces[i] = new WheelPiece 
+                    { 
+                        Data = pieceData,
+                        Icon = icon,
+                        Label = label,
+                        Index = 0,
+                        Weight = 0
+                    };
+                }
 
-		protected override void OnClosed()
-		{
-			Debug.Log("Treasure Room Close");
-			RoomUI.RouletteController.onSpinEndEventResult -= CheckRoomActivityStatus;
-		}
-	}
+                RoomUI.RouletteController.Init(pieces); // 6 pieces
+                RoomUI.TreasureResult.Init(_netSender, _assetManager);
+            });
+        }
+
+        private void CheckRoomActivityStatus(WheelPiece prize)
+        {
+            Debug.Log("Check Result" + prize.Label + prize.Data.Amount);
+
+            RewardInfo reward = null;
+
+            if (prize.Data.RewardType == RewardType.Currency)
+            {
+                reward = new CurrencyReward() { Amount = prize.Data.Amount, Type = CurrencyType.CO };
+
+                if (prize.Data.Amount <= 2)
+                {
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Treasure_NormalReward);
+                }
+                else
+                {
+                    // TODO: here goes big reward.
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Treasure_NormalReward);
+                }
+            }
+            else
+            {
+                reward = new EquipmentReward()
+                { 
+                    Type = (EquipmentType)prize.Data.RewardTypeInfo.EnumValue,
+                    Value = (SwordEquipment)prize.Data.RewardValue.EnumValue 
+                };
+
+                // TODO: here goes big reward.
+                AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Treasure_NormalReward);
+            }
+
+            //_netSender.ReqRandomReward(prize.Data.RewardType, prize.Data.Amount, (x) =>
+            {
+                OnRoomActivityFinished.Invoke(new TreasureRoomActivityResult()
+                {
+                    ActivityResultType = ActivityResultType.PlayerVictory,
+                    Rewards = new RewardInfo[] { reward },
+                    Label = prize.Label,
+                    Icon = prize.Icon 
+                });
+            }//);
+        }
+
+        protected override void OnClosed()
+        {
+            Debug.Log("Treasure Room Close");
+            RoomUI.RouletteController.onSpinEndEventResult -= CheckRoomActivityStatus;
+        }
+    }
 }

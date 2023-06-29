@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 using System.Linq;
 
 namespace DiceTowerNew
@@ -23,6 +22,12 @@ namespace DiceTowerNew
             var combatRoomData = _db.GetCurrentRoomData() as CombatBaseData;
             var equipments = _db.GetEquipmentsData();
 
+
+            #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
+            var enemies = UpdateEnemyEquipment(combatRoomData, false);
+            _db.WriteCurrentRoomData(combatRoomData);
+            #endregion No-intuition implementation
+
             // Randomizes the quipment order
             var runEquipment = playerData.Equipment.GetAllEquipment().OrderBy(x => random.Next()).ToList();
 
@@ -31,21 +36,29 @@ namespace DiceTowerNew
 
             // Determine the number of dices to roll according the number of enemies and their dices.
             var diceData = new (Die, Effect)[combatRoomData.CurrentDiceCount];
-
+            List<Equipment> equipmentTurn = new();
+            int randomFacePosition = 0;
+            var extraDiceData = new(EquipmentType?,Die[],int,Die)[combatRoomData.CurrentDiceCount];
             for (int i = 0; i < diceData.Length; i++)
             {
                 var item = runEquipment.ElementAt(i);
                 UnityEngine.Debug.Log(item);
 
                 var equipment = equipments[item.Key][item.Value];
-                var die = equipment.Dices[random.Next(0, 6)];
+                randomFacePosition = random.Next(0, 6);
+                var dieValue = equipment.Dices[randomFacePosition];
+                equipmentTurn.Add(equipment);
 
-                diceData[i] = (die, equipment.Effect);
+                extraDiceData[i] = (equipment.EquipmentType,equipment.Dices,randomFacePosition,dieValue);
+                diceData[i] = (dieValue, equipment.Effect);
             }
             _db.WritePlayerCurrentDices(diceData);
 
+            diceResponse.Equipment = equipmentTurn.ToArray();
+            diceResponse.DicesInfo = extraDiceData;
             diceResponse.Dice = diceData;
             diceResponse.Set = GetHighestPossibleValidSet(diceResponse.Dice);
+            diceResponse.Enemies = enemies;
             diceResponse.Success = ErrorCode.Success;
 
             return diceResponse;
@@ -57,6 +70,26 @@ namespace DiceTowerNew
             return SetType.None;
         }
 
+        #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
+        private EnemyBaseData[] UpdateEnemyEquipment(CombatBaseData combatBaseData, bool isDoublingBet)
+        {
+            EnemyBaseData[] enemies = combatBaseData switch
+            {
+                CombatRoomData combatData => combatData.Enemies,
+                PVPRoomData pvpData => new HumanEnemyData[] { pvpData.NemesisData },
+                BossRoomBaseData bossRoomData => new List<EnemyBaseData> { bossRoomData.Boss }.Concat(bossRoomData.CompanionsData)?.ToArray(),
+                _ => throw new NotImplementedException(),
+            };
+
+            enemies
+                ?.Where(x => x is IDiceEnemyData)
+                ?.Select(x => x as IDiceEnemyData)?.ToList()
+                ?.ForEach(x => x.ModifyDice(isDoublingBet));
+
+            return enemies;
+        }
+        #endregion No-intuition implementation.
+
         public S2C_ReqTower SendTower(C2S_ReqTower msg)
         {
             // TODO: the real behavior is: if the tower doesn't exist, generate one, if exist get that data from playfab and return it.
@@ -64,7 +97,7 @@ namespace DiceTowerNew
 
             var random = new Random();
 
-            var floorsCount = 8;//random.Next(3, 7);
+            var floorsCount = 1;//random.Next(3, 7);
 
             var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -72,9 +105,9 @@ namespace DiceTowerNew
             {
                 { RoomType.Combat, 0.7f },
                 { RoomType.PVP, 0.2f },
-                { RoomType.Treasure, 0.1f },   
-				{ RoomType.NPC, 0.1f },        
-			};
+                { RoomType.Treasure, 0.1f },
+                { RoomType.NPC, 0.1f },
+            };
 
             if (towerInfo == null)
             {
@@ -91,9 +124,10 @@ namespace DiceTowerNew
                     var floor = default(TowerFloorInfo);
 
                     if (i < towerInfo.Floors.Length - 1)
+                    //if (i < 0)
                     {
                         // fix, from 1 to 3
-                        var roomsCount = /* 1;// */random.Next(1, 4);
+                        var roomsCount = random.Next(1, 4);
 
                         // remove the "+3"
                         var count = roomsCount /* + 3 */;
@@ -111,7 +145,7 @@ namespace DiceTowerNew
                         //roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
                         // roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
                         //roomsTypes[roomsTypes.Length - 1] = RoomType.PVP;
-                         roomsTypes[roomsTypes.Length - 1] = RoomType.NPC;
+                        //roomsTypes[roomsTypes.Length - 1] = RoomType.Treasure;
 
                         RoomType GetRandomRoomType(Dictionary<RoomType, float> probabilities)
                         {
@@ -221,19 +255,36 @@ namespace DiceTowerNew
                             var randomRooms = UnityEngine.Random.Range(1, 5);
                             var enemies = new NonHumanEnemyData[randomRooms];
 
-                            for (int i = 0; i < randomRooms; i++)
+                            //OrcEncounters
+                            int orcProbability = random.Next(0, 10);
+                            if (orcProbability >= 11)
                             {
-                                var index = random.Next(0, towerLayout.EnemiesRaces.Length);
-                                var race = towerLayout.EnemiesRaces[index];
-
-                                var weakness = _db.GetEnemyWeakness(race);
-
-                                // TODO: Remove this 'if', and get the enemyData from another method
-                                if (race == EnemyRaceType.Goblin)
-                                {
-                                    enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
-                                }
+                                enemies = new NonHumanEnemyData[1];
+                                enemies[0] = new OrcEnemyData(0) { Weakness = Effect.Curse };
                             }
+                            else
+                                //Mix Encounters
+                                for (int i = 0; i < randomRooms; i++)
+                                {
+                                    var index = random.Next(0, towerLayout.EnemiesRaces.Length - 1);
+                                    var race = towerLayout.EnemiesRaces[index];
+
+                                    var weakness = _db.GetEnemyWeakness(race);
+
+                                    // TODO: Remove this 'if', and get the enemyData from another method
+                                    if (race == EnemyRaceType.Goblin)
+                                    {
+                                        enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
+                                    }
+                                    else if (race == EnemyRaceType.GoblinArcher)
+                                    {
+                                        enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
+                                    }
+                                    else if (race == EnemyRaceType.Orc)
+                                    {
+                                        enemies[i] = new OrcEnemyData(i) { Weakness = weakness };
+                                    }
+                                }
 
                             // Register the initial bet when the room is generated
                             rundata.Bet = new()
@@ -395,7 +446,14 @@ namespace DiceTowerNew
                     switch (roomData)
                     {
                         case CombatRoomData combatRoomData:
-                            enemies = combatRoomData.Enemies;
+                            if (combatRoomData.Enemies.Length == 1)
+                            {
+                                if (combatRoomData.Enemies[0].Race == EnemyRaceType.Orc)
+                                    enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                                combatRoomData.Enemies = new NonHumanEnemyData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                            }
+                            else
+                                enemies = combatRoomData.Enemies;
                             Array.ForEach(enemies, x => x.OnDoubleBet());
                             break;
 
@@ -708,19 +766,15 @@ namespace DiceTowerNew
             };
         }
 
-        private IDiceAndThresholdBaseEnemyData[] SetEnemiesDiceAndThreshold()
+        private EnemyBaseData[] SetEnemiesDiceAndThreshold()
         {
             var currentRoom = _db.GetCurrentRoomData();
-            var diceEnemies = new List<IDiceAndThresholdBaseEnemyData>();
+            var diceEnemies = new List<EnemyBaseData>();
 
             switch (currentRoom)
             {
                 case CombatRoomData combatRoom:
-                    diceEnemies.AddRange(combatRoom.Enemies
-                        ?.Where(x => x is IDiceAndThresholdBaseEnemyData && x.IsAlive)
-                        ?.Select(x => x as IDiceAndThresholdBaseEnemyData)
-                        ?.ToArray());
-
+                    diceEnemies.AddRange(combatRoom.Enemies?.Where(x => x.IsAlive)?.ToArray());
                     break;
 
                 case PVPRoomData pvpRoom:
@@ -736,23 +790,23 @@ namespace DiceTowerNew
 
                         if (bossRoom.CompanionsData != null && bossRoom.CompanionsData.Length > 0 && bossRoom.Boss.CompanionsInvoked > 0)
                         {
-                            diceEnemies.AddRange(bossRoom.CompanionsData
-                                ?.Where(x => x is IDiceAndThresholdBaseEnemyData && x.IsAlive)
-                                ?.Select(x => x as IDiceAndThresholdBaseEnemyData)
-                                ?.ToArray());
+                            diceEnemies.AddRange(bossRoom.CompanionsData?.Where(x => x.IsAlive)?.ToArray());
                         }
                     }
                     break;
             }
 
+            #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
+            // TODO: commented until intuition is implemented
             // If there are enemies that use dice, reveal their values
-            if (diceEnemies is not null && diceEnemies.Any(x => x is IDiceEnemyData))
-            {
-                foreach (var item in diceEnemies.Select(x => x as IDiceEnemyData))
-                {
-                    item?.OnRevealDice();
-                }
-            }
+            //if (diceEnemies is not null && diceEnemies.Any(x => x is IDiceEnemyData))
+            //{
+            //    foreach (var item in diceEnemies.Select(x => x as IDiceEnemyData))
+            //    {
+            //        item?.OnRevealDice();
+            //    }
+            //}
+            #endregion No-intuition implementation.
 
             _db.WriteCurrentRoomData(currentRoom);
 
@@ -925,7 +979,16 @@ namespace DiceTowerNew
             return new S2C_ResponseBase() { Success = ErrorCode.Success };
         }
 
-        private RewardInfo GetRandomReward()
+        public S2C_ReqRandomReward SendRandomReward(C2S_ReqRandomReward msg)
+        {
+            return new S2C_ReqRandomReward()
+            {
+                Reward = GetRandomReward(msg.Type, msg.Amount),
+                Success = ErrorCode.Success
+            };
+        }
+
+        private RewardInfo GetRandomReward(RewardType rewardType = RewardType.None, int amount = 4)
         {
             var random = new Random();
 
@@ -933,7 +996,12 @@ namespace DiceTowerNew
             var types = Enum.GetValues(typeof(RewardType));
 
 
-            var rewardType = RewardType.Equipment;// (RewardType)types.GetValue(random.Next(1, types.Length));
+            if (rewardType == RewardType.None)
+            {
+                //TODO : Random
+                rewardType = RewardType.Equipment;// (RewardType)types.GetValue(random.Next(1, types.Length));
+            }
+
             var reward = default(RewardInfo);
 
             if (rewardType == RewardType.Equipment)
@@ -978,7 +1046,7 @@ namespace DiceTowerNew
                 // for now let it be, coins
                 var type = CurrencyType.CO; //(CurrencyType)random.Next(1, length);
 
-                reward = new CurrencyReward() { Type = type, Amount = 4 };
+                reward = new CurrencyReward() { Type = type, Amount = amount };
             }
 
             return reward;
@@ -1388,6 +1456,17 @@ namespace DiceTowerNew
             return SendDoublingBetResult(msg);
         }
 
+        public S2C_ReqDoubleBet SendOrcDoubleBetEquipment(C2S_ReqDoubleBet msg)
+        {
+            var inCombat = _db.GetCurrentEnemiesInCombat();
+            var newEnemies = inCombat.ToList();
+            newEnemies.Add(EnemyRaceType.Goblin);
+            newEnemies.Add(EnemyRaceType.Goblin);
+
+            _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
+            return SendDoublingBetResult(msg);
+        }
+
         private EquipmentReward GetRandomEquipmentReward()
         {
             var equipmentLength = Enum.GetValues(typeof(EquipmentType)).Length;
@@ -1509,7 +1588,110 @@ namespace DiceTowerNew
             }
         }
 
+        // TODO: the wheel should be deterministic.
+        public S2C_ReqTreasureWheelPieces SendTresureRoomPieces()
+        {
+            var totalPieces = 6; // min 2, max 12
 
+            var pieces = new WheelPieceData[totalPieces];
+
+            var response = new S2C_ReqTreasureWheelPieces()
+            {
+                Pieces = pieces,
+                Success = ErrorCode.Success
+            };
+
+            var chance = 1f / pieces.Length;
+            var random = new Random();
+
+            var hasAnyEquipmentReward = false;
+            var hasAnyCoinReward = false;
+
+            for (int i = 0; i < totalPieces; i++)
+            {
+                var rewardType = (RewardType)random.Next(1, 3);
+
+                AbstractEnum type = 0;
+                AbstractEnum rewardValue = 0;
+                var amount = 4;
+
+                if (rewardType == RewardType.Currency)
+                {
+                    hasAnyCoinReward = true;
+
+                    var currency = GetRandomCurrencyReward();
+                    type = currency.Item1;
+                    rewardValue = currency.Item2;
+                    amount = currency.Item3;
+                }
+                else
+                {
+                    hasAnyEquipmentReward = true;
+
+                    var reward = GetRandomEquipmentReward();
+
+                    type = reward.Item1;
+                    rewardValue = reward.Item2;
+                }
+
+                pieces[i] = new WheelPieceData()
+                {
+                    RewardType = rewardType,
+                    RewardTypeInfo = type,
+                    RewardValue = rewardValue,
+                    Amount = amount,
+                    Chance = chance
+                };
+            }
+
+            if (!hasAnyCoinReward)
+            {
+                var currency = GetRandomCurrencyReward();
+
+                pieces[random.Next(0, pieces.Length)] = new WheelPieceData()
+                {
+                    RewardType = RewardType.Currency,
+                    RewardTypeInfo = currency.Item1,
+                    RewardValue = currency.Item2,
+                    Amount = currency.Item3,
+                    Chance = chance
+                };
+            }
+            else if (!hasAnyEquipmentReward)
+            {
+                var equipment = GetRandomEquipmentReward();
+
+                pieces[random.Next(0, pieces.Length)] = new WheelPieceData()
+                {
+                    RewardType = RewardType.Equipment,
+                    RewardTypeInfo = equipment.Item1,
+                    RewardValue = equipment.Item2,
+                    Amount = 1,
+                    Chance = chance
+                };
+            }
+
+            (AbstractEnum, AbstractEnum) GetRandomEquipmentReward()
+            {
+                var equipments = _db.GetAllUnlockableEquipmentNotEquiped();
+
+                var equipment = equipments[random.Next(0, equipments.Count)];
+
+                return (equipment.EquipmentType, equipment.EquipValue);
+            }
+
+
+            (AbstractEnum, AbstractEnum, int) GetRandomCurrencyReward()
+            {
+                hasAnyEquipmentReward = true;
+                var type = CurrencyType.CO;
+                var rewardValue = CurrencyType.CO;
+                var amount = random.Next(1, 15);
+
+                return (type, rewardValue, amount);
+            }
+
+            return response;
+        }
     }
-
 }

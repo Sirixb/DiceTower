@@ -56,6 +56,12 @@ namespace DiceTowerNew
                                                        parent.transform.position,
                                                        parent);
                     }
+                    else if (enemyRace == EnemyRaceType.GoblinArcher)
+                    {
+                        companions[i] = PoolManager.Spawn<GoblinEnemyArcher>(PoolType.EnemyPool, Consts.IDs.GetNonHumanEnemy2DAssetBundleID(enemyRace),
+                                                       parent.transform.position,
+                                                       parent);
+                    }
                     else
                     {
                         Debug.LogError($"Enemy companion race '{enemyRace}' is not implemented!");
@@ -66,18 +72,6 @@ namespace DiceTowerNew
             }
 
             return null;
-        }
-
-        public override void RevealEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas)
-        {
-            if (enemies is not null and { Length: > 0 } && diceEnemyDatas is not null and { Length: > 0 })
-            {
-                enemies[0].EnemyUIControl.RevealEnemyDice(diceEnemyDatas[0]);
-            }
-            else
-            {
-                Debug.LogWarning($"<color=red>The enemy which we tried to reveal theirs dice is null or their data is empty</color>");
-            }
         }
 
         public override void HideEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas)

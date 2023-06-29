@@ -18,6 +18,21 @@ namespace DiceTowerNew
                 uiControl.GetDieUI(i).SetDieColor(Utils.GetDieEffectColor(EnemyData.Weakness));
                 //uiControl.GetDieUI(i).SetDieTextColor(Color.white);
             }
+
+            CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.OrcBossAttack_001,
+                                                            Consts.IDs.Audio.VoClip.OrcBossAttack_002,
+                                                            Consts.IDs.Audio.VoClip.OrcBossAttack_003,
+                                                            Consts.IDs.Audio.VoClip.OrcBossAttack_004);
+
+            CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.OrcBossGetHit_001,
+                                                            Consts.IDs.Audio.VoClip.OrcBossGetHit_002,
+                                                            Consts.IDs.Audio.VoClip.OrcBossGetHit_003,
+                                                            Consts.IDs.Audio.VoClip.OrcBossGetHit_004);
+
+            CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.OrcBossDeath_001,
+                                                           Consts.IDs.Audio.VoClip.OrcBossDeath_002,
+                                                           Consts.IDs.Audio.VoClip.OrcBossDeath_003,
+                                                           Consts.IDs.Audio.VoClip.OrcBossDeath_004);
         }
 
         public void ChangeDieValues(ComparisonType compType)

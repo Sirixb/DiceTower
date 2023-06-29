@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
+using UnityEngine.Events;
 
 namespace DiceTowerNew
 {
@@ -22,8 +23,20 @@ namespace DiceTowerNew
             UpdateRoomTowerNodes(towerData.TowerInfo.CurrentFloor);
         }
 
+        [SerializeField] int _lastFloor;
+        public UnityEvent backEventWithProgress, backEventWithoutProgress;
+
+        public void BackFromHere()
+        {
+            if (_lastFloor > 0)
+                backEventWithProgress?.Invoke();
+            else
+                backEventWithoutProgress?.Invoke();
+        }
+
         public void UpdateRoomTowerNodes(int currentFloor)
         {
+            _lastFloor = currentFloor;
             _mapUI.UpdateNodeLockState(_roomsData, currentFloor);
         }
 

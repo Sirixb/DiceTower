@@ -1,0 +1,1515 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4147de1f45498dd4a818456f01657966, type: 3}
+  m_Name: VO
+  m_EditorClassIdentifier: 
+  _audioFiles:
+  - Name: VO_DragonBossAttack_001
+    Clip: {fileID: 8300000, guid: 363cf1ab09221ea43b4f3727ab9b21ea, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_DragonBossAttack_002
+    Clip: {fileID: 8300000, guid: b36b064e871f7f44eae5754f7f80164e, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_DragonBossAttack_003
+    Clip: {fileID: 8300000, guid: 8a9ef1aa25eda2c48a04cb6d1b61af80, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_DragonBossAttack_004
+    Clip: {fileID: 8300000, guid: bb1f03e948732644eae9b50790b180b5, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_GoblinAttack_001
+    Clip: {fileID: 8300000, guid: c91b4b5d3aaa20c439fecc02dd1e3527, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_GoblinAttack_002
+    Clip: {fileID: 8300000, guid: aa24df1e4688fc34eac014977a9a3f5a, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_GoblinAttack_003
+    Clip: {fileID: 8300000, guid: 84ca459e5749bfe4aaf6ae40cb7436e4, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_GoblinAttack_004
+    Clip: {fileID: 8300000, guid: a14bc86388358204e9fa1478234504a0, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_GoblinDeath_001
+    Clip: {fileID: 8300000, guid: f837fcc5de9dbae4abaf4856151a8ea1, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_GoblinDeath_002
+    Clip: {fileID: 8300000, guid: 278353ed11ab7b841a9642a4d033df8e, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_GoblinDeath_003
+    Clip: {fileID: 8300000, guid: 1b11c3deeb139ee49838fa78021369f7, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_GoblinDeath_004
+    Clip: {fileID: 8300000, guid: 647cdce51a2e7c04891c3f2a1f0f4ccf, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_GoblinGetHit_001
+    Clip: {fileID: 8300000, guid: b3ac3b15b0dab0743939045e95855ff0, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_GoblinGetHit_002
+    Clip: {fileID: 8300000, guid: cb0762521b438174a86d6ce8505155d2, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_GoblinGetHit_003
+    Clip: {fileID: 8300000, guid: c258b5fe1b6a33a4f80248e91634fb44, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_GoblinGetHit_004
+    Clip: {fileID: 8300000, guid: fde74c98d9888cf438de9372c74ac113, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_MothBossAttack_001
+    Clip: {fileID: 8300000, guid: 87f28d23a7e7b934cb6ee6b426f677f3, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_MothBossAttack_002
+    Clip: {fileID: 8300000, guid: a3ebf812ce562f74b897548250bce0e0, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_MothBossAttack_003
+    Clip: {fileID: 8300000, guid: 959acad3c4e698f4bbfd0fedc3ded73f, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_MothBossAttack_004
+    Clip: {fileID: 8300000, guid: 484405a29bf3d6f4fab49d81b5e41eee, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_MothBossDeath_001
+    Clip: {fileID: 8300000, guid: b345af10ee014c54a868f179340c195b, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_MothBossDeath_002
+    Clip: {fileID: 8300000, guid: b42a9d660535f77438c4f33c64244da5, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_MothBossDeath_003
+    Clip: {fileID: 8300000, guid: 7d85aab24a9d1054b8205b857059131b, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_MothBossDeath_004
+    Clip: {fileID: 8300000, guid: d1a07630ae8c1ee41a4b7a41fec0d124, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_MothBossGetHit_001
+    Clip: {fileID: 8300000, guid: a9f24f33147d4254086039c188a78104, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_MothBossGetHit_002
+    Clip: {fileID: 8300000, guid: e0d0cf9365c56cc46b8f26a4d3405b4e, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_MothBossGetHit_003
+    Clip: {fileID: 8300000, guid: e4a6aa07dfeb3724d8af3d767f3bf54e, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_MothBossGetHit_004
+    Clip: {fileID: 8300000, guid: 393df6f7d628fe1409e6e2d1d6b7f92b, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcAttack_001
+    Clip: {fileID: 8300000, guid: 2a9d8f26a6b045446af247f9ea400162, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcAttack_002
+    Clip: {fileID: 8300000, guid: 2c4a308f49a2a034e8288942049c60ce, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcAttack_003
+    Clip: {fileID: 8300000, guid: 31b40671bd52330409732403d093874a, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcAttack_004
+    Clip: {fileID: 8300000, guid: 0f373bd4491558d43a9d392b157a8f28, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcBossAttack_001
+    Clip: {fileID: 8300000, guid: b468249dab90e4642b7da0f42b4ecb56, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcBossAttack_002
+    Clip: {fileID: 8300000, guid: e329b797325744c409ad5212f6b03a34, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcBossAttack_003
+    Clip: {fileID: 8300000, guid: fdc106264d00e8142b1cedcff5bd90d8, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcBossAttack_004
+    Clip: {fileID: 8300000, guid: a82812497f8243e4dba8a1eac3b48321, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcBossDeath_001
+    Clip: {fileID: 8300000, guid: 53b056ecd1268c44485fc5f1b03da362, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcBossDeath_002
+    Clip: {fileID: 8300000, guid: c5e73cd85c1d4864e87d7cdfc3d3fc36, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcBossDeath_003
+    Clip: {fileID: 8300000, guid: c579e6a144489264c8783d97fd5ed137, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcBossDeath_004
+    Clip: {fileID: 8300000, guid: ad2b2f8d01d47574ba8bc25e0c07fbd4, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcBossGetHit_001
+    Clip: {fileID: 8300000, guid: 2f0e98b10d02a724f847550aab614590, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcBossGetHit_002
+    Clip: {fileID: 8300000, guid: f28a3404a82cfe648bc03935add5c745, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcBossGetHit_003
+    Clip: {fileID: 8300000, guid: 844460aa2b433214391a954105ee8f82, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcBossGetHit_004
+    Clip: {fileID: 8300000, guid: 02f6e17499fa82d4fab2ac0891069f69, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcDeath_001
+    Clip: {fileID: 8300000, guid: 2ff412c9c21d731438570beefaf6cbe5, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcDeath_002
+    Clip: {fileID: 8300000, guid: e840ecacebe257f4e9fe6e3375704ea1, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcDeath_003
+    Clip: {fileID: 8300000, guid: 124f698ac3720624180b34fdfc4f8e3a, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcDeath_004
+    Clip: {fileID: 8300000, guid: 84c59ce240128264e9e1edfbee3bc262, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcGetHit_001
+    Clip: {fileID: 8300000, guid: fd0f3f2ab8d9959498986cdd913980c1, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcGetHit_002
+    Clip: {fileID: 8300000, guid: 155a15a32eee6ac4a87ceda029c4bd92, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcGetHit_003
+    Clip: {fileID: 8300000, guid: e60a8ae4c4a5cc84a827e8ef5558d081, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_OrcGetHit_004
+    Clip: {fileID: 8300000, guid: eb417b947fcc5284e94d6f04475f3368, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_SlimeDeath_001
+    Clip: {fileID: 8300000, guid: 7002591e58606aa489b9e8347909a02f, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_SlimeDeath_002
+    Clip: {fileID: 8300000, guid: cb801b33562c59a44bcf4b06b400d200, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_SlimeDeath_003
+    Clip: {fileID: 8300000, guid: 5246ae038530b4a488d7e8504dc6746e, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_SlimeDeath_004
+    Clip: {fileID: 8300000, guid: 490659615e94a0149a867f9bf9321c83, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WarriorAttack_001
+    Clip: {fileID: 8300000, guid: 1cbff65ef473d3441aa0523f35e00629, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WarriorAttack_002
+    Clip: {fileID: 8300000, guid: 5b2a15d56994d7d44add340dc45721b4, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WarriorAttack_003
+    Clip: {fileID: 8300000, guid: 2af7f32f0574f25478adfd559c055596, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WarriorAttack_004
+    Clip: {fileID: 8300000, guid: 717316eea56f84645959bdbe440b30d2, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WarriorDeath_001
+    Clip: {fileID: 8300000, guid: deb5c726ad8c944408222125e6055035, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WarriorDeath_002
+    Clip: {fileID: 8300000, guid: 235aba8a1faa394478b501277372f57d, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WarriorDeath_003
+    Clip: {fileID: 8300000, guid: 689ea7d2d4bb34a4ea260bc94c96f975, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WarriorDeath_004
+    Clip: {fileID: 8300000, guid: 1cbff65ef473d3441aa0523f35e00629, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WarriorGetHit_001
+    Clip: {fileID: 8300000, guid: 71bf4ef9d41551d45bfc96edf432ec07, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WarriorGetHit_002
+    Clip: {fileID: 8300000, guid: 22443f73de61c854391970d9a3cf8b3a, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WarriorGetHit_003
+    Clip: {fileID: 8300000, guid: 8fa0adb6f9eb79745b2580dee4a19f62, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WarriorGetHit_004
+    Clip: {fileID: 8300000, guid: 7765b2cf0375fde40b58db286cbf999f, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental1Attack_001
+    Clip: {fileID: 8300000, guid: a2875088f7ce30841989cb48794ead94, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental1Attack_002
+    Clip: {fileID: 8300000, guid: a3f96e4c1e53cfa4891edac4197c46f8, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental1Attack_003
+    Clip: {fileID: 8300000, guid: ad75b2c98ab3e6a48b3c9bf154fd414c, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental1Attack_004
+    Clip: {fileID: 8300000, guid: 264e90dc66741f74da3a761a492f38ff, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental1Death_001
+    Clip: {fileID: 8300000, guid: 62d6a1d288ee7d8418fa7ac9fe943c04, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental1Death_002
+    Clip: {fileID: 8300000, guid: c640f37d37e821f4cbc3fe65b35130da, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental1Death_003
+    Clip: {fileID: 8300000, guid: b29f13db38e8a424dbc15a48d2f3b547, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental1Death_004
+    Clip: {fileID: 8300000, guid: 0d0f287a22dfc754b89ad2197a47e9a3, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental1GetHit_001
+    Clip: {fileID: 8300000, guid: d53743d66e37fe1409514eb0ade51f05, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental1GetHit_002
+    Clip: {fileID: 8300000, guid: 2ac3ddc893af9ff44a7372cad9b353f8, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental1GetHit_003
+    Clip: {fileID: 8300000, guid: 3b4896ff4088726438a84cfcd7c0a626, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental1GetHit_004
+    Clip: {fileID: 8300000, guid: 20d6db92ce3a12f4490d2d7afd3e844d, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental2Attack_001
+    Clip: {fileID: 8300000, guid: e016a63f0f09514429b9324c7ce9fbe2, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental2Attack_002
+    Clip: {fileID: 8300000, guid: e6452efcec244ea4689e1ecb2800fd6d, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental2Attack_003
+    Clip: {fileID: 8300000, guid: 8ba1a48eb91878f48a952ffb2a131e81, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental2Attack_004
+    Clip: {fileID: 8300000, guid: 608ce4e1e70e86047bb7ee5e405f9134, type: 3}
+    Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental2Death_001
+    Clip: {fileID: 8300000, guid: 66e12b2182fe4cb49ad7c4cb6af1b02f, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental2Death_002
+    Clip: {fileID: 8300000, guid: fd14f93563975db469d0caabcffe0048, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental2Death_003
+    Clip: {fileID: 8300000, guid: bfc46c06f986bd74e84f544c24369501, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental2Death_004
+    Clip: {fileID: 8300000, guid: 9b039035ac3a0e14b855d77ca3eb75d3, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental2GetHit_001
+    Clip: {fileID: 8300000, guid: 08183556ea473e34cb36741a854cfba9, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental2GetHit_002
+    Clip: {fileID: 8300000, guid: 0248570d97bccad48bff8d8263c70f55, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental2GetHit_003
+    Clip: {fileID: 8300000, guid: 2581163f14eeeca43a89a2c7f14a2d6f, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_FireElemental2GetHit_004
+    Clip: {fileID: 8300000, guid: 795a30a63b0691e44b09fbeec61c0a88, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WormDeath_001
+    Clip: {fileID: 8300000, guid: 67c084e1eaa0f0c45a7f653c042d7a53, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WormDeath_002
+    Clip: {fileID: 8300000, guid: 859552efd5e92db43ab8d823771ac7a8, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WormDeath_003
+    Clip: {fileID: 8300000, guid: 8128dc6bcc8ac2d4b8b34c47716297c0, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WormDeath_004
+    Clip: {fileID: 8300000, guid: bfc7d1807dcca5f45918c3f3e081dd69, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WormGetHit_001
+    Clip: {fileID: 8300000, guid: 4ee11d145c23b8140b4536a0f9ff1ede, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WormGetHit_002
+    Clip: {fileID: 8300000, guid: d87d637255f4792429590d17f27be0f9, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WormGetHit_003
+    Clip: {fileID: 8300000, guid: 09a71acb9e73df74ea20fb32998439ca, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: VO_WormGetHit_004
+    Clip: {fileID: 8300000, guid: 975386ab80b37e2439f2c6c9625e45bc, type: 3}
+    Output: {fileID: 2960005885475598591, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1

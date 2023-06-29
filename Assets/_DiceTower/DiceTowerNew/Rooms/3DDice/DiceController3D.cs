@@ -6,171 +6,288 @@ using UnityEngine.SceneManagement;
 
 namespace DiceTowerNew
 {
-	public class DiceController3D : MonoBehaviour
-	{
-		[SerializeField] private int requiredDice = 1;
-		public GameObject dicePrefab;
-		public List<Rotation> dices;
+    public partial class DiceController3D : MonoBehaviour
+    {
+        [Range(1, 6)][SerializeField] private int requiredDice = 1;
+        public GameObject dicePrefab;
+        [HideInInspector] public List<Dice3D> dices;
 
-		[Header("Spawn Positions")]
-		public Transform[] spawn;
+        [Space(5)]
+        [Header("Spawn dice Positions")]
+        public Transform[] spawn;
 
-		[Header("Grid Positions")]
-		[SerializeField] private Transform[] grid1;
-		[SerializeField] private Transform[] grid2;
-		[SerializeField] private Transform[] grid3;
-		[SerializeField] private Transform[] grid4;
-		[SerializeField] private Transform[] grid5;
-		[SerializeField] private Transform[] grid6;
+        [Header("Angles to aling dice in grid")]
+        public Vector3[] angles = new Vector3[6];
 
-		public Vector3[] angles = new Vector3[6];
+        [Header("Grid dice positions")]
+        [SerializeField] private Transform[] grid1;
+        [SerializeField] private Transform[] grid2;
+        [SerializeField] private Transform[] grid3;
+        [SerializeField] private Transform[] grid4;
+        [SerializeField] private Transform[] grid5;
+        [SerializeField] private Transform[] grid6;
 
-		[SerializeField] private int countStoppedDice;
+        [Header("Face Icons")]
+        [SerializeField] private IconEquipmentDB diceIcons;
 
-		public bool IsDiceRolling { get; set; }
+        private int countStoppedDice;
+        public bool IsDiceRolling { get; set; }
+        private EquipmentFace[] equipmentDiceFace;
 
-		void Update()
-		{
-			//Debug.Log(":::::::::<color=red>Delete</color> this section only test::::::::::");
-			//if (Input.GetKeyDown(KeyCode.Space))
+
+        [Header("Recording animation dice")]
+        [SerializeField] private int recordingFrameLeght = 800;
+        [SerializeField] private List<RecordedAnimation> recordingData;
+
+        // void Update()
+        // {
+        //     Debug.Log(":::::::::<color=red>Delete</color> this section only test::::::::::");
+        //     if (Input.GetKeyDown(KeyCode.Space))
+        //     {
+        //         RollDice(requiredDice, null);
+        //     }
+
+        //     if (Input.GetKeyDown(KeyCode.R))
+        //     {
+
+        //         SceneManager.LoadScene("3DDice");
+        //     }
+        // }
+
+        //Main method
+        public void RollDice(int dices, EquipmentFace[] equipmentFace)
+        {
+            IsDiceRolling = true;
+            requiredDice = dices;
+            equipmentDiceFace = equipmentFace;
+            for (int i = 0; i < requiredDice; i++)
+            {
+                recordingData.Add(new RecordedAnimation());
+            }
+
+            CreateDice();
+            SimulatePhysics();
+        }
+
+        //Test 
+        private void ShowEquipmentValues()
+        {
+            for (int i = 0; i < equipmentDiceFace.Length; i++)
+            {
+                EquipmentFace item = equipmentDiceFace[i];
+
+                for (int o = 0; o < item.Dices.Length; o++)
+                {
+                    Debug.Log("Equipment Faces: " + item.Dices[o].DieValue + " " + item.EquipmentType + " Position " + item.RandomFacePosition + " Value " + item.FaceValue.DieValue);
+
+                }
+            }
+        }
+
+        private void CreateDice()
+        {
+            for (int i = 0; i < requiredDice; i++)
+            {
+                Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
+                dice3d.name += (i + 1).ToString();
+                dice3d.Config(this);
+
+                // Assign icon and face number
+                for (int o = 0; o < dice3d.faceValue.Length; o++)
+                {
+                    dice3d.faceValue[o].text = equipmentDiceFace[i].Dices[o].DieValue.ToString();
+                    dice3d.faceIcon[o].sprite = diceIcons.GetSpriteById(equipmentDiceFace[i].EquipmentType.ToString());
+                    dice3d.desiredFace = equipmentDiceFace[i].RandomFacePosition;
+                }
+
+                dices.Add(dice3d);
+            }
+        }
+
+        public void SimulatePhysics()
+        {
+
+            Physics.autoSimulation = false;
+
+            foreach (var dice in dices)
+            {
+                dice.SetDiceState();
+            }
+
+            //Record Dice Simulation
+            for (int i = 0; i < recordingFrameLeght; i++)
+            {
+                for (int j = 0; j < dices.Count; j++)
+                {
+                    Vector3 position = dices[j].transform.position;
+                    Quaternion rotation = dices[j].transform.rotation;
+                    bool hasStopped = dices[j].CheckDiceHasStopped();
+                    // print(dices[j].name + hasStopped);
+                    RecordedFrame frame = new RecordedFrame(position, rotation, hasStopped);
+                    recordingData[j].recordedAnimation.Add(frame);
+                }
+
+                Physics.Simulate(Time.fixedDeltaTime);
+            }
+
+
+            //Face predicction
+            for (int i = 0; i < dices.Count; i++)
+            {
+                Dice3D dice = dices[i];
+                var index = dice.FindFaceResult();
+                Debug.Log("Prediccion: " + dice.GetFaceDetector()[index].name + "   Dice: " + dices[i].name);
+            }
+
+			//for (int i = 0; i < dices.Count; i++)
 			//{
-			//	// RollDice(requiredDice);
-			//}
+			//	var dynamic = dices[i].GetComponent<DiceDynamicFace>();
 
-			//if (Input.GetKeyDown(KeyCode.R))
-			//{
-			//	// SceneManager.LoadScene("3DDice");
+			//	if(dynamic != null)
+			//	{
+			//		dynamic.SetFaceValueDynamic(_diceNumbers[dices.Count - 1 - i].Item1.DieValue.ToString());
+   //             }
+   //         }
 
-			//	// ClearDices();
-			//}
-		}
+			//yield return new WaitForSeconds(1f);
+			//Debug.Log("Show dices");
 
-		private void ClearDices()
-		{
-			foreach (var dice in dices)
-			{
-				Destroy(dice.gameObject);
-			}
-			dices.Clear();
-		}
+            Physics.autoSimulation = true;
 
-		public void RollDice(int dices)
-		{
-			requiredDice = dices;
-			IsDiceRolling = true;
-			CreateDice();
-			SimulatePhysics();
-		}
+            //Replay Dice Simulation
+            foreach (var dice in dices)
+            {
+                dice.Rotate(dice.desiredFace);
+                dice.DisablePhysics();
+                dice.SetInitialDiceState();
+                dice.OnStop = CountStoppedDice;
+            }
 
-		private void CreateDice()
-		{
-			for (int i = 0; i < requiredDice; i++)
-			{
-				Rotation diceRotation = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Rotation>();
-				diceRotation.name += (i + 1).ToString();
-				dices.Add(diceRotation);
-			}
-		}
+            StartCoroutine(PlayDiceAnimations());
+        }
 
-		public void SimulatePhysics()
-		{
-			Physics.autoSimulation = false;
-			foreach (var dice in dices)
-			{
-				dice.SetInitialState();
-			}
+        private IEnumerator PlayDiceAnimations()
+        {
 
-			for (int i = 0; i < 800; i++)
-			{
-				Physics.Simulate(Time.fixedDeltaTime);
-			}
+            for (int i = 0; i < recordingFrameLeght; i++)
+            {
+                for (int j = 0; j < recordingData.Count; j++)
+                {
+                    Vector3 position = recordingData[j].recordedAnimation[i].position;
+                    Quaternion rotation = recordingData[j].recordedAnimation[i].rotation;
+                    dices[j].transform.position = position;
+                    dices[j].transform.rotation = rotation;
 
-			for (int i = 0; i < dices.Count; i++)
-			{
-				Rotation dice = dices[i];
-				var index = dice.FindFaceResult();
-				Debug.Log("Prediccion: " + dice.GetFaceDetector()[index].name + "   Dice: " + dices[i].name);
-			}
+                    if (recordingData[j].recordedAnimation[i].isNotMoving == true)
+                    {
+                        // Debug.Log("Dado quieto: " + dices[j].name);
+                        dices[j].CheckDiceState();
+                        continue;
+                    }
+                }
+                //All dices stopped?
+                if (countStoppedDice == dices.Count)
+                {
+                    AllDicesStop();
+                    break;
+                }
 
-			// RotateDice();
-			Physics.autoSimulation = true;
+                yield return new WaitForFixedUpdate();
+            }
+        }
 
-			foreach (var dice in dices)
-			{
-				// dice.RotateDice();
-				dice.SetPreviousState();
-				dice.OnStop = CountStoppedDice;
-			}
-		}
+        //Call by each dice
+        private void CountStoppedDice(int count)
+        {
+            countStoppedDice += count;
+        }
 
-		private void CountStoppedDice(int count)
-		{
-			countStoppedDice += count;
-			Debug.Log("One dices Stop: " + countStoppedDice);
-			AllDicesStop();
-		}
+        private void AllDicesStop()
+        {
+            StartCoroutine(SetDiceToGrid());
+            countStoppedDice = 0;
+            recordingData.Clear();
+        }
 
-		private void AllDicesStop()
-		{
-			if (countStoppedDice == dices.Count)
-			{
-				Debug.Log("All dices Stop");
-				StartCoroutine(SetToGrid());
-				countStoppedDice = 0;
-			}
-		}
+        private IEnumerator SetDiceToGrid()
+        {
 
-		private IEnumerator SetToGrid()
-		{
-				
-			yield return new WaitForSeconds(.2f);
+            yield return new WaitForSeconds(.2f);
 
-			List<Coroutine> moveCoroutines = new List<Coroutine>();
+            List<Coroutine> moveCoroutines = new List<Coroutine>();
 
-			Transform[] gridSelected = new Transform[0];
-				switch (dices.Count)
-				{
-					case 1:
-						gridSelected = grid1;
-						break;
-					case 2:
-						gridSelected = grid2;
-						break;
-					case 3:
-						gridSelected = grid3;
-						break;
-					case 4:
-						gridSelected = grid4;
-						break;
-					case 5:
-						gridSelected = grid5;
-						break;
-					case 6:
-						gridSelected = grid6;
-						break;
-					default:
-						break;
-				}
+            Transform[] gridSelected = new Transform[0];
+            switch (dices.Count)
+            {
+                case 1:
+                    gridSelected = grid1;
+                    break;
+                case 2:
+                    gridSelected = grid2;
+                    break;
+                case 3:
+                    gridSelected = grid3;
+                    break;
+                case 4:
+                    gridSelected = grid4;
+                    break;
+                case 5:
+                    gridSelected = grid5;
+                    break;
+                case 6:
+                    gridSelected = grid6;
+                    break;
+                default:
+                    break;
+            }
 
-			for (int i = 0; i < dices.Count; i++)
-			{
-				Rotation dice = dices[i];
-				Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position, angles));
-				moveCoroutines.Add(moveCoroutine);
-			}
+            //Move and show dice result
+            for (int i = 0; i < dices.Count; i++)
+            {
+                Dice3D dice = dices[i];
+                Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position, angles));
+                moveCoroutines.Add(moveCoroutine);
+            }
 
-			foreach (var coroutine in moveCoroutines)
-			{
-				yield return coroutine;
-			}
+            foreach (var coroutine in moveCoroutines)
+            {
+                yield return coroutine;
+            }
 
-			yield return new WaitForSeconds(1f);
-			Debug.Log("Show dices");
+            yield return new WaitForSeconds(1.5f);
 
-			// StartCoroutine(SetSizeToGrid());
-			yield return new WaitForSeconds(.5f);
-			IsDiceRolling = false;
-			ClearDices();
-		}
-	}
+            IsDiceRolling = false;
+            ClearDices();
+        }
+
+        private void ClearDices()
+        {
+            foreach (var dice in dices)
+            {
+                Destroy(dice.gameObject);
+            }
+            dices.Clear();
+        }
+
+        [Serializable]
+        public class RecordedAnimation
+        {
+            public List<RecordedFrame> recordedAnimation = new List<RecordedFrame>();
+            public RecordedAnimation() { }
+        }
+
+        [Serializable]
+        public class RecordedFrame
+        {
+            public Vector3 position;
+            public Quaternion rotation;
+            public bool isNotMoving;
+            public RecordedFrame(Vector3 position, Quaternion rotation, bool isContactWithArena)
+            {
+                this.position = position;
+                this.rotation = rotation;
+                this.isNotMoving = isContactWithArena;
+            }
+        }
+    }
 }

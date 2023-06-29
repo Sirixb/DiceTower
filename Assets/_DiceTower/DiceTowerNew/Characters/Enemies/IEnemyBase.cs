@@ -2,8 +2,9 @@ using System;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace DiceTowerNew {
-    public interface IEnemyBase
+namespace DiceTowerNew 
+{
+    public interface IEnemyBase : ICombatActor
     {
         GameObject gameObject { get; }
 

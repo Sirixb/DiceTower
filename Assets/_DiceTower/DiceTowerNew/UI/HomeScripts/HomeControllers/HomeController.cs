@@ -21,6 +21,7 @@ namespace DiceTowerNew
             if (_currentScreen != selectedScreen)
             {
                 Debug.Log(index);
+                AudioManager.PlaySound(Consts.IDs.Audio.UIClip.SwapScreen);
 
                 _currentScreen?.OnScreenExit();
                 _currentScreen = selectedScreen;
@@ -30,6 +31,9 @@ namespace DiceTowerNew
 
         public override void OnInit()
         {
+            // This should be home menu.
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.DailyMenu);
+
             for (int i = 0; i < _toggles.Count; i++)
             {
                 _screens[i]?.OnInit(NetSender, AssetManager);
@@ -44,17 +48,31 @@ namespace DiceTowerNew
                     OnScreenSelected(index);
                 });
             }
+        }
 
+        public void _Game() // This Method is called from the editor
+        {
+            //AudioManager.PlaySound(Consts.IDs.Audio.VoClip.);
+
+            ScreenManager.GoTo(ScreenCategory.Gameplay);
         }
 
         public void _TowerSelection() // This Method is called from the editor
         {
-            ScreenManager.GoTo(ScreenCategory.Gameplay);
+            
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Homepage_PlayButton);
+
+            ScreenManager.GoTo(ScreenCategory.TowerSelection);
         }
 
         public void _GoToUpgrade()// This Method is called from the editor
         {
             ScreenManager.GoTo(ScreenCategory.Upgrade);
+        }
+
+        public void _Back()
+        {
+            ScreenManager.GoTo(ScreenCategory.Home);
         }
 
         public override void OnExit()

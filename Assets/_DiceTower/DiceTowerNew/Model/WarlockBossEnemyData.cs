@@ -15,12 +15,16 @@ namespace DiceTowerNew
 
         public virtual int DamageDiffIncreaseAmount { get; } = 0;
 
+        public EnemyEquipment[] BaseEquipments { get; set; }
         public abstract List<EnemyEquipment> EquipmentsToUse { get; set; }
 
         public abstract int EquipmentsToUseQuantity { get; }
         public int CompanionsInvoked { get; set; }
 
-        public abstract int? GetDiceAndThresholdValue(int diceAndThresholdIndex);
+        public override IDiceAndThresholdEnemy[] EnemyDiceAndThresholds => EquipmentsToUse?.Select(x => x as IDiceAndThresholdEnemy)?.ToArray();
+
+
+        public override abstract int? GetDiceAndThresholdValue(int diceAndThresholdIndex);
         public abstract void OnRevealDice();
     }
 
@@ -38,9 +42,11 @@ namespace DiceTowerNew
 
         public override bool AreDiceAbleToBeDestroy => false;
 
+        public override int OnDoubleBetDiceValueToAdd => 2;
+
         public override List<EnemyEquipment> EquipmentsToUse { get; set; }
         public override int DamageDiffIncreaseAmount => _damageDiffIncreaseAmount;
-        public override int EquipmentsToUseQuantity => 2;
+        public override int EquipmentsToUseQuantity => 3;
         public int CurrentGroupIndex { get; set; } = 0;
         
         public WarlockBossEnemyData() : base(0)
@@ -65,11 +71,14 @@ namespace DiceTowerNew
                 new Die { DieValue = 5 },
             };
 
-            EquipmentsToUse = new List<EnemyEquipment>()
+            BaseEquipments = new EnemyEquipment[]
             {
                 new EnemyEquipment(0) { Dices = dice1 },
                 new EnemyEquipment(1) { Dices = dice2 },
+                new EnemyEquipment(2) { Dices = dice1 }
             };
+
+            EquipmentsToUse = BaseEquipments.ToList();
 
             EnemyCompanions = new EnemyRaceType[2]
             {
@@ -82,7 +91,7 @@ namespace DiceTowerNew
 
         public override int GetDiceAndThresholdBaseCount()
         {
-            return 3;
+            return EquipmentsToUseQuantity;
         }
      
         public void ShuffleDice()
@@ -92,29 +101,30 @@ namespace DiceTowerNew
 
         public override int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
         {
-            var dices = EquipmentsToUse[CurrentGroupIndex].Dices;
+            //var dices = EquipmentsToUse[CurrentGroupIndex].Dices;
 
-            return dices[diceAndThresholdIndex].DieValue;
+            //return dices[diceAndThresholdIndex].DieValue;
+            return EquipmentsToUse?.ElementAtOrDefault(diceAndThresholdIndex)?.CurrentValue;
         }
 
         public override void OnDoubleBet()
         {
+            base.OnDoubleBet();
             _startingLife += 5;
             _damageDiffIncreaseAmount += 1;
             Life = _startingLife;
             CompanionsInvoked += EnemyCompanions.Length;
 
-            for (int i = 0; i < EquipmentsToUse.Count; i++)
-            {
-                for (int j = 0; j < EquipmentsToUse[i].Dices.Length; j++)
-                {
-                    var dice = EquipmentsToUse[i].Dices[j];
-                    dice.DieValue += 2;
+            //for (int i = 0; i < EquipmentsToUse.Count; i++)
+            //{
+            //    for (int j = 0; j < EquipmentsToUse[i].Dices.Length; j++)
+            //    {
+            //        var dice = EquipmentsToUse[i].Dices[j];
+            //        dice.DieValue += 2;
 
-                    EquipmentsToUse[i].Dices[j] = dice;
-                }
-            }
-
+            //        EquipmentsToUse[i].Dices[j] = dice;
+            //    }
+            //}
         }
 
         public override void OnRevealDice()

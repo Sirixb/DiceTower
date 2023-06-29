@@ -25,13 +25,20 @@ namespace DiceTowerNew
         private List<TowerMapFloorUI> _floors;
         [SerializeField] private bool _hasQuestionMark;
 
+        [SerializeField] private GameObject backButton;
 
-        [SerializeField] private Sprite _mainFloorSeparator;
-
-        [SerializeField] private Sprite[] _T1NodePlaceHolderSprite;
-        [SerializeField] private Sprite[] _T1FloorSeparatorSprites;
+        [SerializeField] List<TowerSkin> towerSkins = new List<TowerSkin>();
 
         private List<GameObject> _decorations;
+
+        [System.Serializable]
+        public class TowerSkin
+        {
+            public Sprite _mainFloorSeparator;
+
+            public Sprite[] _T1NodePlaceHolderSprite;
+            public Sprite[] _T1FloorSeparatorSprites;
+        }
 
         public void Init(TowerFloorInfo[] floorsData, Action<int, int> onRoomNodeClickCallback)
         {
@@ -53,13 +60,15 @@ namespace DiceTowerNew
 
             var nodeDecoratorIndex = 0;
 
+            int towerIndex = PlayerPrefs.GetInt("Dungeon", 0);
+
             for (int i = 0; i < floorsLength; i++)
             {
                 var separator = Instantiate(_floorSeparatorPrefab, _rowsParent);
 
-                var floorSeparatorIndex = UnityEngine.Random.Range(0, _T1FloorSeparatorSprites.Length);
+                var floorSeparatorIndex = UnityEngine.Random.Range(0, towerSkins[towerIndex]._T1FloorSeparatorSprites.Length);
 
-                separator.SetSprite(i == 0 ? _mainFloorSeparator : _T1FloorSeparatorSprites[floorSeparatorIndex]);
+                separator.SetSprite(i == 0 ? towerSkins[towerIndex]._mainFloorSeparator : towerSkins[towerIndex]._T1FloorSeparatorSprites[floorSeparatorIndex]);
 
                 _decorations.Add(separator.gameObject);
 
@@ -71,7 +80,7 @@ namespace DiceTowerNew
 
                 var roomCount = floorsData[i].RoomTypes.Length;
 
-                if(nodeDecoratorIndex == _T1NodePlaceHolderSprite.Length)
+                if(nodeDecoratorIndex == towerSkins[towerIndex]._T1NodePlaceHolderSprite.Length)
                 {
                     nodeDecoratorIndex = 0;
                 }
@@ -82,7 +91,7 @@ namespace DiceTowerNew
                     {
                         var nodePlaceholder = Instantiate(_nodePlaceholderPrefab, row.transform);
 
-                        nodePlaceholder.SetSprite(_T1NodePlaceHolderSprite[nodeDecoratorIndex]);
+                        nodePlaceholder.SetSprite(towerSkins[towerIndex]._T1NodePlaceHolderSprite[nodeDecoratorIndex]);
 
                         _decorations.Add(nodePlaceholder.gameObject);
                     }
@@ -127,7 +136,7 @@ namespace DiceTowerNew
                     if (roomCount <= 2 && j + 1 == roomCount && i + 1 < floorsLength)
                     {
                         var nodePlaceholder = Instantiate(_nodePlaceholderPrefab, row.transform);
-                        nodePlaceholder.SetSprite(_T1NodePlaceHolderSprite[nodeDecoratorIndex]);
+                        nodePlaceholder.SetSprite(towerSkins[towerIndex]._T1NodePlaceHolderSprite[nodeDecoratorIndex]);
 
                         _decorations.Add(nodePlaceholder.gameObject);
                     }
@@ -163,11 +172,22 @@ namespace DiceTowerNew
                 for (int j = 0; j < floorsData[i].RoomTypes.Length; j++)
                 {
                     var node = _floors[i].GetNode(j);
-                    node.SetUnlockState(currentFloorIndex == i);
-
+                    node.SetUnlockState(currentFloorIndex == i,currentFloorIndex > i);
+                    node.SetGlowOpacity(currentFloorIndex == i ? 1 : 0);
+                    node.SetIconOpacity(currentFloorIndex > i ? 0.6f : 1);
                 }
 
             }
+        }
+
+        private void OnEnable()
+        {
+            backButton?.SetActive(true);
+        }
+
+        private void OnDisable()
+        {
+            backButton?.SetActive(false);
         }
 
         // TODO: call this when the run ends, to destroy all objects.

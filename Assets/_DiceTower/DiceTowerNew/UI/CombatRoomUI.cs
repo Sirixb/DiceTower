@@ -17,34 +17,89 @@ namespace DiceTowerNew
             {
                 var enemyParent = _enemiesGrid[i];
                 enemyParent.DestroyChildrenImmediate();
-
+                NonHumanEnemy enemy;
                 // Instantiate the enemy using the Spawn method of the PoolManager
-                var enemy = PoolManager.Spawn<NonHumanEnemy>
-                (
-                    PoolType.EnemyPool,
-                    Consts.IDs.GetNonHumanEnemy2DAssetBundleID(roomData.Enemies[i].Race),
-                    enemyParent.transform.position,
-                    enemyParent
-                );
-
+                if (roomData.Enemies[i].Race == EnemyRaceType.Goblin)
+                {
+                    enemy = PoolManager.Spawn<GoblinEnemy>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(roomData.Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
+                else if (roomData.Enemies[i].Race == EnemyRaceType.Orc)
+                {
+                    enemy = PoolManager.Spawn<OrcEnemy>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(roomData.Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
+                else
+                {
+                    enemy = PoolManager.Spawn<GoblinEnemyArcher>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(roomData.Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
+                
                 enemy?.SetStartingScale();
                 enemiesToUse?.Add(enemy);
             }
             return enemiesToUse;
         }
 
-        public override void RevealEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas)
+        public List<NonHumanEnemy> InstantiateOrcEnemies(NonHumanEnemyData[] Enemies)
         {
-            var enemiesWithDice = enemies
-                ?.Where(x => x.EnemyData is IDiceEnemyData)
-                ?.ToList();
+            var enemiesToUse = new List<NonHumanEnemy>();
 
-            foreach (var item in diceEnemyDatas)
+            for (var i = 0; i < Enemies.Length; i++)
             {
-                var enemy = enemiesWithDice.FirstOrDefault(x => (x.EnemyData as NonHumanEnemyData).EnemyIndex == (item as NonHumanEnemyData).EnemyIndex);
-                var enemyUI = enemy.EnemyUIControl;
-                enemyUI.RevealEnemyDice(enemy.EnemyData as IDiceEnemyData);
+                var enemyParent = _enemiesGrid[i+1];
+                NonHumanEnemy enemy;
+                // Instantiate the enemy using the Spawn method of the PoolManager
+                if (Enemies[i].Race == EnemyRaceType.Goblin)
+                {
+                    enemy = PoolManager.Spawn<GoblinEnemy>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
+                else if (Enemies[i].Race == EnemyRaceType.Orc)
+                {
+                    enemy = PoolManager.Spawn<OrcEnemy>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
+                else
+                {
+                    enemy = PoolManager.Spawn<GoblinEnemyArcher>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
+
+                enemy?.SetStartingScale();
+                enemiesToUse?.Add(enemy);
             }
+            return enemiesToUse;
         }
 
         public override void HideEnemiesDice(IEnemyBase[] enemies, IDiceEnemyData[] diceEnemyDatas)

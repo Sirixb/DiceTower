@@ -4,14 +4,14 @@ using System;
 using UnityEngine;
 using AnimationState = Spine.AnimationState;
 
-namespace DiceTowerNew 
+namespace DiceTowerNew
 {
     /// <summary>
     /// Abstract Manager that manages the animations of the character using Spine as tool.
     /// Its sublclasses could being the UI class <see cref="SkeletonGraphic"/> or 2D class <see cref="Spine.Unity.SkeletonAnimation"/>
     /// </summary>
-    public abstract class AbstractStateMachineController<T> : MonoBehaviour, IStateMachine 
-        where T: ISkeletonComponent, ISkeletonAnimation, IAnimationStateComponent 
+    public abstract class AbstractStateMachineController<T> : MonoBehaviour, IStateMachine
+        where T : ISkeletonComponent, ISkeletonAnimation, IAnimationStateComponent
     {
         [SerializeField] protected T skeletonAnimation;
         [SerializeField] protected StateMachineDatabase m_stateMachineDatabase;
@@ -19,11 +19,11 @@ namespace DiceTowerNew
         protected AnimationState m_currentState;
 
         /// <summary>The Skeleton get property. When this property is set, modify automatically the <see cref="m_currentState"/> field</summary>
-        public T SkeletonAnimation 
-        { 
-            get => skeletonAnimation; 
-            set 
-            { 
+        public T SkeletonAnimation
+        {
+            get => skeletonAnimation;
+            set
+            {
                 skeletonAnimation = value;
                 skeletonAnimation.OnAnimationRebuild += skeletonAnimation => m_currentState = SkeletonAnimation?.AnimationState;
             }
@@ -31,14 +31,14 @@ namespace DiceTowerNew
 
         public AnimationState CurrentState
         {
-            get 
+            get
             {
                 if (m_currentState is null)
-                { 
+                {
                     m_currentState = SkeletonAnimation?.AnimationState;
 
                 }
-                return m_currentState;  
+                return m_currentState;
             }
         }
 
@@ -50,36 +50,40 @@ namespace DiceTowerNew
         /// </summary>
         /// <param name="stateMachineAnimationType">Animation state to reproduce</param>
         /// <param name="chainedStateAdditions">[Optional] States array used to play in index chain once the first state (<paramref name="stateMachineAnimationType"/>) is complete its first loop)</param>
-        public void SetAndPlayAnimation(StateMachineAnimationType stateMachineAnimationType, StateMachineAnimationType[] chainedStateAdditions = null, Action onCompleteAnimations = null) 
+        public void SetAndPlayAnimation(StateMachineAnimationType stateMachineAnimationType, StateMachineAnimationType[] chainedStateAdditions = null, Action onCompleteAnimations = null, Action<StateMachineAnimationType> onStartAnimations = null)
         {
             TrackEntry entryState = null;
 
             // If the state has value, use it to get the animation from database
-            if (stateMachineAnimationType is not StateMachineAnimationType.None) 
-            { 
+            if (stateMachineAnimationType is not StateMachineAnimationType.None)
+            {
                 var stateAnimationModel = m_stateMachineDatabase?.GetStateAnimationModel(SkeletonAnimation.SkeletonDataAsset, stateMachineAnimationType);
-                if (stateAnimationModel is not null) 
+                if (stateAnimationModel is not null)
                     entryState = CurrentState?.SetAnimation(
                         stateAnimationModel.StateTrack,
                         stateAnimationModel.GetRandom(),
                         stateAnimationModel.IsLoop);
+
+                entryState.Start += (x) => onStartAnimations?.Invoke(stateMachineAnimationType);
 
                 // Subscribe an event tha is invoked when the first loop is finished
                 entryState.Complete += OnCompleteFirstLoop;
             }
 
             // If not, stop every track and set to default one
-             else CurrentState.SetEmptyAnimations(0);
-
-            
+            else CurrentState.SetEmptyAnimations(0);
 
             // Nested function that invoke Add function and unsubscribe this reference to Complete event to avoid call this more than once
-            void OnCompleteFirstLoop(TrackEntry trackEntry) 
+            void OnCompleteFirstLoop(TrackEntry trackEntry)
             {
                 if (chainedStateAdditions is not null and { Length: > 0 })
-                    AddAndPlayAnimation(StateMachineAnimationType.None, chainedStateAdditions, onCompleteAnimations);
+                {
+                    AddAndPlayAnimation(StateMachineAnimationType.None, chainedStateAdditions, onCompleteAnimations, onStartAnimations);
+                }
                 else
+                {
                     onCompleteAnimations?.Invoke();
+                }
 
                 entryState.Complete -= OnCompleteFirstLoop;
             }
@@ -92,34 +96,45 @@ namespace DiceTowerNew
         /// </summary>
         /// <param name="stateMachineAnimationType">Animation state to reproduce once the current state ends</param>
         /// <param name="chainedStateAdditions">[Optional] States array used to play in index chain</param>
-        public void AddAndPlayAnimation(StateMachineAnimationType stateMachineAnimationType, StateMachineAnimationType[] chainedStateAdditions = null, Action onEndAnimations = null) 
+        public void AddAndPlayAnimation(StateMachineAnimationType stateMachineAnimationType, StateMachineAnimationType[] chainedStateAdditions = null, Action onEndAnimations = null, Action<StateMachineAnimationType> onStartAnimations = null)
         {
             TrackEntry entryState = null;
 
             SpineAddAnimation(stateMachineAnimationType);
 
             // Check if the chained arg is not null and have value. If so, add animation to queue forach type in animation state array
-            if (chainedStateAdditions is not null and { Length: > 0 }) 
-                for (int i = 0; i < chainedStateAdditions.Length; i++) 
+            if (chainedStateAdditions is not null and { Length: > 0 })
+            {
+                for (int i = 0; i < chainedStateAdditions.Length; i++)
+                {
                     SpineAddAnimation(chainedStateAdditions[i]);
+                }
+            }
 
             if (entryState is not null)
+            {
                 entryState.Complete += OnCompleteFirstLoop;
+            }
 
             // Function use to add an animation using spine tools. It exist because it's call twice in this function
-            void SpineAddAnimation(StateMachineAnimationType spineStateMachineAnimationType) 
+            void SpineAddAnimation(StateMachineAnimationType spineStateMachineAnimationType)
             {
                 var stateAnimationModel = m_stateMachineDatabase.GetStateAnimationModel(SkeletonAnimation.SkeletonDataAsset, spineStateMachineAnimationType);
-                if (stateAnimationModel is not null) 
+
+                if (stateAnimationModel is not null)
+                {
                     entryState = CurrentState?.AddAnimation(
                         stateAnimationModel.StateTrack,
                         stateAnimationModel.GetRandom(),
                         stateAnimationModel.IsLoop,
                         stateAnimationModel.StateDelay);
+
+                    entryState.Start += (x) => onStartAnimations?.Invoke(spineStateMachineAnimationType);
+                }
             }
 
             // Nested function that invoke Add function and unsubscribe this reference to Complete event to avoid call this more than once
-            void OnCompleteFirstLoop(TrackEntry trackEntry) 
+            void OnCompleteFirstLoop(TrackEntry trackEntry)
             {
                 onEndAnimations?.Invoke();
                 entryState.Complete -= OnCompleteFirstLoop;

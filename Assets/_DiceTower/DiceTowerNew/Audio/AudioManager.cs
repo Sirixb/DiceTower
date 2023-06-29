@@ -1,0 +1,253 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics.Contracts;
+using System.Linq;
+using System.Runtime.InteropServices;
+using System.Text;
+using UnityEngine;
+
+namespace DiceTowerNew
+{
+    public class AudioManager
+    {
+        private static Dictionary<string, AudioFilesGroup> _audioGroups;
+        private static Dictionary<string, List<AudioSource>> _audioSourcesPool;
+
+        private static Transform _sfxAudioSourceParent;
+        private static Transform _musicAudioSourceParent;
+        private static Transform _voAudioSourceParent;
+
+        public AudioManager(GameAssetsManager assetManager, Transform parent)
+        {
+            _audioSourcesPool = new Dictionary<string, List<AudioSource>>()
+            {
+                { Consts.IDs.Audio.SfxCode, new List<AudioSource>() },
+                { Consts.IDs.Audio.VoCode, new List<AudioSource>() },
+                { Consts.IDs.Audio.UICode, new List<AudioSource>() },
+                { Consts.IDs.Audio.MusicCode, new List<AudioSource>() },
+            };
+
+            _audioGroups = new Dictionary<string, AudioFilesGroup>()
+            {
+                { Consts.IDs.Audio.SfxCode, assetManager.LoadContainer<AudioFilesGroup>(Consts.IDs.Audio.Container.SFXContainer) },
+                { Consts.IDs.Audio.VoCode, assetManager.LoadContainer<AudioFilesGroup>(Consts.IDs.Audio.Container.VOContainer) },
+                { Consts.IDs.Audio.UICode, assetManager.LoadContainer<AudioFilesGroup>(Consts.IDs.Audio.Container.UIContainer) },
+                { Consts.IDs.Audio.MusicCode, assetManager.LoadContainer<AudioFilesGroup>(Consts.IDs.Audio.Container.MusicContainer) }
+            };
+
+            var audioObjParent = new GameObject("Audio");
+            audioObjParent.transform.parent = parent;
+
+            _sfxAudioSourceParent = new GameObject("SFX").transform;
+            _sfxAudioSourceParent.parent = audioObjParent.transform;
+
+            _musicAudioSourceParent = new GameObject("Music").transform;
+            _musicAudioSourceParent.parent = audioObjParent.transform;
+
+            _voAudioSourceParent = new GameObject("VO").transform;
+            _voAudioSourceParent.parent = audioObjParent.transform;
+        }
+
+        public static void PlayRandomSound(string[] sounds)
+        {
+            var sound = sounds[UnityEngine.Random.Range(0, sounds.Length)];
+
+            PlaySound(sound);
+        }
+
+        private static string ParseGroupCode(string id)
+        {
+            var groupCode = default(string);
+
+            if (id.StartsWith(Consts.IDs.Audio.SfxCode))
+            {
+                groupCode = Consts.IDs.Audio.SfxCode;
+            }
+            else if (id.StartsWith(Consts.IDs.Audio.VoCode))
+            {
+                groupCode = Consts.IDs.Audio.VoCode;
+
+            }
+            else if (id.StartsWith(Consts.IDs.Audio.UICode))
+            {
+                groupCode = Consts.IDs.Audio.UICode;
+            }
+            else if (id.StartsWith(Consts.IDs.Audio.MusicCode))
+            {
+                groupCode = Consts.IDs.Audio.MusicCode;
+            }
+
+            return groupCode;
+        }
+
+        public static void PlaySound(string id)
+        {
+            var groupCode = ParseGroupCode(id);
+
+            if (_audioGroups.TryGetValue(groupCode, out var audioGroup))
+            {
+                var audioSource = GetFreeAudioSource(groupCode);
+
+                if (audioSource != null)
+                {
+                    var audioInfo = audioGroup.GetAudioInfo(id);
+
+                    SetAudioData(audioSource, audioInfo);
+
+                    audioSource.PlayOneShot(audioInfo.Clip);
+
+                    Debug.Log($"Sound: '{id}', group: {groupCode}");
+                }
+            }
+            else
+            {
+                Debug.LogError($"Group code {groupCode} not implemented yet!");
+            }
+        }
+
+        private static void SetAudioData(AudioSource audioSource, AudioInfo audioInfo)
+        {
+            audioSource.outputAudioMixerGroup = audioInfo.Output;
+            audioSource.mute = audioInfo.Mute;
+            audioSource.bypassEffects = audioInfo.ByPassEffects;
+            audioSource.bypassListenerEffects = audioInfo.ByPassListenerEffects;
+            audioSource.bypassReverbZones = audioInfo.ByPassReverbZones;
+            audioSource.playOnAwake = audioInfo.PlayOnAwake;
+            audioSource.loop = audioInfo.Loop;
+            audioSource.priority = audioInfo.Priority;
+            audioSource.volume = audioInfo.Volume;
+            audioSource.pitch = audioInfo.Pitch;
+            audioSource.panStereo = audioInfo.StereoPan;
+            audioSource.reverbZoneMix = audioInfo.ReverbZoneMix;
+        }
+
+        public static void StopLoop(string soundClip)
+        {
+            // TODO:
+        }
+
+        public static void PlayCrossFadeLoop(string soundClip, float seconds)
+        {
+            // TODO:
+        }
+
+        public void Update()
+        {
+
+        }
+
+        public static void PlayMusic(string id)
+        {
+            var groupCode = ParseGroupCode(id);
+
+            if (_audioGroups.TryGetValue(groupCode, out var audioGroup))
+            {
+                var audioSource = GetFreeAudioSource(groupCode);
+
+                if (audioSource != null)
+                {
+                    var audioInfo = audioGroup.GetAudioInfo(id);
+                    audioSource.Stop();
+                    SetAudioData(audioSource, audioInfo);
+                    audioSource.clip = audioInfo.Clip;
+                    audioSource.Play();
+
+                    Debug.Log($"Sound: '{id}', group: {groupCode}");
+                }
+            }
+            else
+            {
+                Debug.LogError($"Group code {groupCode} not implemented yet!");
+            }
+        }
+
+        /// <summary>Removes all the sfx audio sources (ideal after exiting a tower).</summary>
+        /// <param name="group"></param>
+        public static void ClearSFXGroup()
+        {
+            DestroyGroup(_sfxAudioSourceParent);
+        }
+
+        private static void DestroyGroup(Transform group)
+        {
+            while (group.childCount > 0)
+            {
+                GameObject.Destroy(group.GetChild(0).gameObject);
+            }
+        }
+
+        private static AudioSource GetFreeAudioSource(string groupCode)
+        {
+            var audioSources = _audioSourcesPool[groupCode];
+            var audioSourceOut = default(AudioSource);
+
+            if (audioSources.Count == 0)
+            {
+                audioSourceOut = InstanceAudioSource(groupCode, audioSources);
+            }
+
+            for (int i = 0; i < audioSources.Count; i++)
+            {
+                var audioSource = audioSources[i];
+
+                if (!audioSource.isPlaying)
+                {
+                    audioSourceOut = audioSource;
+                }
+            }
+
+            if (audioSourceOut == null)
+            {
+                audioSourceOut = InstanceAudioSource(groupCode, audioSources);
+            }
+
+            return audioSourceOut;
+        }
+
+        private static AudioSource InstanceAudioSource(string groupCode, List<AudioSource> audioSources)
+        {
+            if (audioSources.Count < Consts.IDs.Audio.MaxAudioSourcesPerGroup)
+            {
+                var audioSource = new GameObject(groupCode + "_" + audioSources.Count).AddComponent<AudioSource>();
+
+                if (groupCode.Equals(Consts.IDs.Audio.SfxCode) || groupCode.Equals(Consts.IDs.Audio.UICode))
+                {
+                    audioSource.transform.parent = _sfxAudioSourceParent.transform;
+                    audioSources.Add(audioSource);
+                }
+                else if (groupCode.Equals(Consts.IDs.Audio.VoCode))
+                {
+                    audioSource.transform.parent = _voAudioSourceParent.transform;
+                    audioSources.Add(audioSource);
+                }
+                else if (groupCode.Equals(Consts.IDs.Audio.MusicCode))
+                {
+                    if (audioSources.Count >= 1)
+                    {
+                        GameObject.Destroy(audioSource);
+
+                        return audioSources[0];
+                    }
+                    else
+                    {
+                        audioSources.Add(audioSource);
+                        audioSource.transform.parent = _musicAudioSourceParent;
+
+                    }
+                }
+                else
+                {
+                    Debug.LogError($"Group code {groupCode} not implemented yet!");
+                }
+
+                return audioSource;
+            }
+            else
+            {
+                Debug.Log($"Max audio sources for group code '{groupCode}' reached!");
+            }
+
+            return null;
+        }
+    }
+}

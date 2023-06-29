@@ -14,6 +14,8 @@ namespace DiceTowerNew
         protected WarlockBossRoomData _roomData;
         private List<NonHumanEnemy> _enemiesInRoom;
 
+        protected override List<IEnemyBase> Enemies => _enemiesInRoom?.Select(x => x as IEnemyBase)?.ToList();
+
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
         {
             _enemiesInRoom = new List<NonHumanEnemy>();
@@ -22,6 +24,7 @@ namespace DiceTowerNew
         protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
         {
             base.OnInitialized(runData, roomData);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.Combat);
 
             await Task.Yield();
 
@@ -95,13 +98,10 @@ namespace DiceTowerNew
         protected override void OnBetAccept(bool accepted)
         {
             _netSender.ReqBossDoubleBet(accepted, S2C_ReqDoubleBet);
-
         }
 
         protected override void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
         {
-            base.S2C_ReqDoubleBet(msg);
-
             if (msg.Success == ErrorCode.Success)
             {
                 if (msg.Bet.IsBetDoubled)
@@ -118,9 +118,9 @@ namespace DiceTowerNew
                         (enemy as IEnemyBase).Init(_roomData.CompanionsData[i - 1], OnEnemyDieCliked, _camera, PoolManager);
                         enemy.InteractionEnabled(false);
 
-                        var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == _boss.EnemyData.EnemyIndex);
-
-                        enemy.UpdateData(newEnemyData);
+                        // Commented because it was update the enemy data with the data of the Boss and make issues with the dice instance count.
+                        //var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == _boss.EnemyData.EnemyIndex);
+                        //enemy.UpdateData(newEnemyData);
 
                         if (enemy is WarlockBossEnemy)
                         {
@@ -169,6 +169,13 @@ namespace DiceTowerNew
                 {
                     var comparisonResult = res.Results[i];
                     Debug.Log(comparisonResult.CanEnemyReceiveDamage);
+                    Debug.Log(
+                        $"Comparison Result: {(comparisonResult.IsWin ? "<color=blue>Win</color>": "<color=red>Lose</color>")}" +
+                        $"\n\n<color=cyan>Player Die Index: {comparisonResult.PairCompare.PlayerDieIndex}</color>" +
+                        $"\n<color=cyan>Player Die Value: {comparisonResult.PairCompare.PlayerDieValue}</color>" +
+                        $"\n\n<color=magenta>Enemy Index: {comparisonResult.PairCompare.EnemyIndex}</color>" +
+                        $"\n<color=magenta>Enemy Die Index: {comparisonResult.PairCompare.EnemyDiceAndThresholdIndex}</color>" +
+                        $"\n<color=magenta>Enemy Die alue: {comparisonResult.PairCompare.EnemyDiceAndThresholdValue}</color>");
 
                     var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];
 
@@ -199,7 +206,9 @@ namespace DiceTowerNew
                     enemy.ModifyScale(false);
 
                     //// If someone died in this turn, check who is an break the loop
-                    if (comparisonResult.PairCompare.IsSomeoneDead && (res.PlayerLife <= 0 || !_boss.EnemyData.IsAlive || _enemiesInRoom.All(x => !x.EnemyData.IsAlive)))
+                    if (comparisonResult.PairCompare.IsSomeoneDead && 
+                        ((!comparisonResult.IsWin && res.PlayerLife <= 0) || 
+                        (comparisonResult.IsWin && _enemiesInRoom.All(x => !x.EnemyData.IsAlive))))
                     {
                         break;
                     }
@@ -227,18 +236,17 @@ namespace DiceTowerNew
 
             _netSender.ReqBossRoomActivityResult(msg =>
             {
-                OnGetCombatRoomActivityRequest(msg);
+                _netSender.ReqOrcCompTypeChange(false, default, (rlt) =>
+                {
+                    var boss = (_boss as WarlockBossEnemy);
+
+                    boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
+
+                    RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
+
+                    OnGetCombatRoomActivityRequest(msg);
+                });
             });
-
-            _netSender.ReqOrcCompTypeChange(false, default, (msg) =>
-            {
-                var boss = (_boss as WarlockBossEnemy);
-
-                boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
-
-                RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
-            });
-
         }
 
         protected override void SetEnemiesInteraction(bool enabled)

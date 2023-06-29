@@ -15,6 +15,7 @@ namespace DiceTowerNew
 		[SerializeField] private TowerMapController _towerMapController;
 		[SerializeField] private RunActivityResultUIControl _runUIControl;
 		[SerializeField] private TowerSelectionUIControl _towerSelectionUIControl;
+		[SerializeField] private GameObject backButton;
 
         [SerializeField] private Camera _mainCamera;
 		[SerializeField] private Canvas _canvasRoom;
@@ -85,7 +86,7 @@ namespace DiceTowerNew
 		{
 			if (result.ActivityResultType is ActivityResultType.PlayerVictory)
 			{
-				if (result.Rewards is not null and { Length: > 0 })
+                if (result.Rewards is not null and { Length: > 0 })
 				{
 					if (result.Rewards[0] is EquipmentReward)
 					{
@@ -197,9 +198,16 @@ namespace DiceTowerNew
 
 		}
 
-		public void Update()
+        public void OnDisable()
+        {
+			backButton?.SetActive(false);
+			_towerSelectionUIControl.gameObject.SetActive(true);
+		}
+
+        public void Update()
 		{
 			_currentRoom?.Update();
 		}
-	}
+
+    }
 }

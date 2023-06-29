@@ -1,4 +1,5 @@
-﻿using Newtonsoft.Json;
+﻿using CBS.UI;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -28,7 +29,9 @@ namespace DiceTowerNew
         private (Die, Effect)[] _playerCurrentDices;
 
         private Dictionary<TowerType, TowerLayout> _towerLayouts;
-		private NPCRoomTitleData _minigameDatabase;
+        private NPCRoomTitleData _minigameDatabase;
+
+        private bool _isFTUECompleted;
 
         public LocalDB(GameAssetsManager assetDatabase)
         {
@@ -37,6 +40,8 @@ namespace DiceTowerNew
             _enemyWeakness = new Dictionary<EnemyRaceType, Effect>()
             {
                 { EnemyRaceType.Goblin, Effect.Poison },
+                { EnemyRaceType.GoblinArcher, Effect.Electricity },
+                { EnemyRaceType.Orc, Effect.Curse },
                 { EnemyRaceType.WarlockBoss, Effect.Electricity },
 
             };
@@ -95,7 +100,9 @@ namespace DiceTowerNew
                 Boss = EnemyRaceType.WarlockBoss,
                 EnemiesRaces = new EnemyRaceType[]
                 {
-                    EnemyRaceType.Goblin
+                    EnemyRaceType.Goblin,
+                    EnemyRaceType.GoblinArcher,
+                    EnemyRaceType.Orc
                 }
             };
 
@@ -106,17 +113,17 @@ namespace DiceTowerNew
 
             UnityEngine.Debug.Log("Init db");
 
-			_minigameDatabase = new NPCRoomTitleData()
-			{
-				minigameDatas = new MinigameData[] 
-				{
-					new RockPaperScissorData(),
-				},
-				conversationModels = new ConversationData[]
-				{ 
-					new ConversationData("The distracted buddhist monk who is lost in the tower", NPCType.Monk)
-				}
-			};
+            _minigameDatabase = new NPCRoomTitleData()
+            {
+                minigameDatas = new MinigameData[]
+                {
+                    new RockPaperScissorData(),
+                },
+                conversationModels = new ConversationData[]
+                {
+                    new ConversationData("The distracted buddhist monk who is lost in the tower", NPCType.Monk)
+                }
+            };
         }
 
 
@@ -259,7 +266,7 @@ namespace DiceTowerNew
         {
             return _unlockedEquipment;
         }
-       
+
         public void WriteUnlockedEquipment(EquipmentType type, AbstractEnum value)
         {
             var equipment = _equipmentDatabase[type][value.EnumValue];
@@ -330,7 +337,7 @@ namespace DiceTowerNew
                     EquipmentType = EquipmentType.Gloves,
                     EquipValue = GlovesEquipment.Default,
                     Dices = new Die[]{
-                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
                         new Die() { DieValue = 4, IsCritic = false  },
                         new Die() { DieValue = 5, IsCritic = false  }
                     }
@@ -350,7 +357,7 @@ namespace DiceTowerNew
                     EquipmentType = EquipmentType.Boots,
                     EquipValue = BootsEquipment.Default,
                     Dices = new Die[] {
-                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = 1, IsCritic = false  },
                         new Die() { DieValue = -2, IsCritic = false  },
                         new Die() { DieValue = 5, IsCritic = false  }
                     }
@@ -415,9 +422,9 @@ namespace DiceTowerNew
         public MinigameData GetRandomMinigame()
         {
             return _minigameDatabase?.minigameDatas
-				?.ToList()
-				?.MixUp()
-				?.FirstOrDefault();
+                ?.ToList()
+                ?.MixUp()
+                ?.FirstOrDefault();
         }
 
         public ConversationData GetRandomNPCConversation()
@@ -426,10 +433,41 @@ namespace DiceTowerNew
                 ?.ToList()
                 ?.MixUp()
                 ?.FirstOrDefault();
-}
+        }
         public List<Equipment> GetUnlockableEquipments()
         {
             return _unlockableEquipment.ToList();
+        }
+
+        public List<Equipment> GetAllUnlockableEquipmentNotEquiped()
+        {
+            var playerEquipment = GetPlayerData().Equipment.GetAllEquipment();
+            var equipments = GetUnlockableEquipments().ToList();
+
+            for (int i = 0; i < playerEquipment.Length; i++)
+            {
+                var type = playerEquipment[i].Key;
+                var value = playerEquipment[i].Value;
+
+                var index = equipments.FindIndex(x => (int)x.EquipValue == (int)value && type == x.EquipmentType);
+
+                if (index >= 0)
+                {
+                    equipments.RemoveAt(index);
+                }
+            }
+
+            return equipments;
+        }
+
+        public bool GetFTUEIsCompletedValue()
+        {
+            return _isFTUECompleted;
+        }
+
+        public void WriteFTUEValue(bool isCompleted)
+        {
+            _isFTUECompleted = isCompleted;
         }
     }
 }
