@@ -15,53 +15,83 @@ namespace DiceTowerNew
 		[SerializeField] private Collider colliderDice;
 		[SerializeField] private Animator animator;
 		[SerializeField] private Transform childTransform;
-		
-		[Range(0,5)]
+
+		[Range(0, 5)]
 		public int desiredFace = 0;
-		
+		public EntityType entityType;
+
 		[Header("Dice faces")]
 		[SerializeField] private GameObject[] faceDetector;
 		public TextMeshProUGUI[] faceValue;
 		public Image[] faceIcon;
-		
+
 		[Space(5)]
-		
+
 		private Vector3 initialTransformPosition;
 		private Quaternion initialTransformRotation;
 		private Quaternion initialChildTransformRotation;
-	
+
 		private Quaternion rotation;
 		private Vector3 force;
 		private Vector3 torque;
-		
+
 		private int indexResult;
 		private int count = 0;
-		
+
 		private int startFrame;
 		private int currentFrame;
-		
+
 		[Header("Dice stop and go to Grid")]
 		[SerializeField] private float smoothTimeSpeed = .2f;
 		private Vector3 currentVelocity;
 		[SerializeField] private float distanceThreshold = 0.2f;
 		[SerializeField] private float maxTurnSpeed = 20f;
-		
+
 		public System.Action<int> OnStop;
 
 		private DiceController3D diceController;
-		
-		
+
+
 		internal bool isContacWithArena;
 
+		public enum EntityType
+		{
+			Enemy,
+			Player
+		}
 		private void Awake()
 		{
 			InitialPosition();
+			if(entityType == EntityType.Player)
+			PlayerRigidbodyConfig();
+			else if(entityType == EntityType.Enemy)
+			EnemyRigidbodyConfig();
 		}
-		
+
+		void Start() 
+		{ 
+			startFrame = Time.frameCount;
+			
+		}
+
 		public void Config(DiceController3D diceController3D)
 		{
 			diceController = diceController3D;
 		}
+
+		public void PlayerRigidbodyConfig()
+		{
+			rigidBody.drag = 0.3f;//.12f;
+			rigidBody.angularDrag = .05f;//.20f;
+			rigidBody.useGravity = true;
+		}
+		public void EnemyRigidbodyConfig()
+		{
+			rigidBody.drag = .3f;
+			rigidBody.angularDrag = 3f;
+			rigidBody.useGravity = false;
+		}
+
 
 		public void InitialPosition()
 		{
@@ -70,34 +100,33 @@ namespace DiceTowerNew
 			initialChildTransformRotation = childTransform.rotation;
 		}
 
-        void Start() => startFrame = Time.frameCount;
 
-        // void Update()
-        // {
-        //     CheckDiceState();
-        // }
+		// void Update()
+		// {
+		//     CheckDiceState();
+		// }
 
-        public void CheckDiceState()
-        {
-            if (CheckDiceHasStopped() == true)
-            {
-                // Debug.Log("Frames transcurridos: " + currentFrame);
-                indexResult = FindFaceResult();
+		public void CheckDiceState()
+		{
+			if (CheckDiceHasStopped() == true)
+			{
+				// Debug.Log("Frames transcurridos: " + currentFrame);
+				indexResult = FindFaceResult();
 
-                if (count == 0)
-                {
-                    OnStop?.Invoke(1);
-                    Debug.Log("Resultado: " + faceDetector[indexResult].name + "   Dice: " + gameObject.name);
-                    count++;
-                }
-            }
-            else
-            {
-                currentFrame = Time.frameCount - startFrame; // Calcular los frames transcurridos desde el inicio
-            }
-        }
+				if (count == 0)
+				{
+					OnStop?.Invoke(1);
+					Debug.Log("Resultado: " + faceDetector[indexResult].name + "   Dice: " + gameObject.name);
+					count++;
+				}
+			}
+			else
+			{
+				currentFrame = Time.frameCount - startFrame; // Calcular los frames transcurridos desde el inicio
+			}
+		}
 
-        public GameObject[] GetFaceDetector()
+		public GameObject[] GetFaceDetector()
 		{
 			return faceDetector;
 		}
@@ -143,8 +172,10 @@ namespace DiceTowerNew
 			torque = new Vector3(x, y, z);
 
 			transform.rotation = rotation;
-			rigidBody.velocity = force;
-
+			
+			if(entityType == EntityType.Player)
+				rigidBody.velocity = force;
+			
 			this.rigidBody.maxAngularVelocity = 1000;
 			rigidBody.AddTorque(torque, ForceMode.VelocityChange);
 		}
@@ -219,7 +250,7 @@ namespace DiceTowerNew
 			childTransform.eulerAngles = new Vector3(desiredRotation.x, childTransform.eulerAngles.y - desiredRotation.y, desiredRotation.z);
 			// Debug.Log("Girando hacia la cara deseada");
 		}
-		
+
 		//Test controlled by DiceController3D only
 		private void SimulatePhysics()
 		{
@@ -233,7 +264,7 @@ namespace DiceTowerNew
 
 			if (CheckDiceHasStopped() == true)
 			{
-				 var indexResult2 = FindFaceResult();
+				var indexResult2 = FindFaceResult();
 				Debug.Log("Prediccion Indivi: " + faceDetector[indexResult2].name + "   Dice: " + transform.name);
 			}
 			else
@@ -246,7 +277,7 @@ namespace DiceTowerNew
 
 			SetInitialDiceState();
 		}
-		
+
 		//Test
 		private void TestRotation()
 		{
