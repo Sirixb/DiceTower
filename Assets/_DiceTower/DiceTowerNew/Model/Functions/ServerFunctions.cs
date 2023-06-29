@@ -450,6 +450,7 @@ namespace DiceTowerNew
                             {
                                 if (combatRoomData.Enemies[0].Race == EnemyRaceType.Orc)
                                     enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                                combatRoomData.Enemies = new NonHumanEnemyData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
                             }
                             else
                                 enemies = combatRoomData.Enemies;
