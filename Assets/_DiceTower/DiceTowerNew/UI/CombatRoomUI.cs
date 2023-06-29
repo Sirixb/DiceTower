@@ -29,6 +29,16 @@ namespace DiceTowerNew
                         enemyParent
                     );
                 }
+                else if (roomData.Enemies[i].Race == EnemyRaceType.Orc)
+                {
+                    enemy = PoolManager.Spawn<OrcEnemy>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(roomData.Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
                 else
                 {
                     enemy = PoolManager.Spawn<GoblinEnemyArcher>
@@ -40,6 +50,52 @@ namespace DiceTowerNew
                     );
                 }
                 
+                enemy?.SetStartingScale();
+                enemiesToUse?.Add(enemy);
+            }
+            return enemiesToUse;
+        }
+
+        public List<NonHumanEnemy> InstantiateOrcEnemies(NonHumanEnemyData[] Enemies)
+        {
+            var enemiesToUse = new List<NonHumanEnemy>();
+
+            for (var i = 0; i < Enemies.Length; i++)
+            {
+                var enemyParent = _enemiesGrid[i+1];
+                NonHumanEnemy enemy;
+                // Instantiate the enemy using the Spawn method of the PoolManager
+                if (Enemies[i].Race == EnemyRaceType.Goblin)
+                {
+                    enemy = PoolManager.Spawn<GoblinEnemy>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
+                else if (Enemies[i].Race == EnemyRaceType.Orc)
+                {
+                    enemy = PoolManager.Spawn<OrcEnemy>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
+                else
+                {
+                    enemy = PoolManager.Spawn<GoblinEnemyArcher>
+                    (
+                        PoolType.EnemyPool,
+                        Consts.IDs.GetNonHumanEnemy2DAssetBundleID(Enemies[i].Race),
+                        enemyParent.transform.position,
+                        enemyParent
+                    );
+                }
+
                 enemy?.SetStartingScale();
                 enemiesToUse?.Add(enemy);
             }

@@ -92,6 +92,35 @@ namespace DiceTowerNew
         {
             if (msg.Success == ErrorCode.Success) 
             {
+                Debug.Log("each call this");
+                if (_enemiesInRoom.Count == 1 && msg.Bet.IsBetDoubled)
+                {
+                    if (_enemiesInRoom[0].EnemyData.Race == EnemyRaceType.Orc)
+                        _netSender.ReqOrcDoubleBet(msg.Bet.IsBetDoubled, (msg) => {
+                            // Instantiate the enemies from the room data
+                            
+
+                            CombatRoomData combatRoomData = new CombatRoomData();
+
+                            NonHumanEnemyData[] enemiesData = { new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                            combatRoomData.Enemies = enemiesData;
+
+                            _enemiesInRoom = RoomUI.InstantiateOrcEnemies(enemiesData);
+
+                            for (int i = 0; i < _enemiesInRoom.Count; i++)
+                            {
+                                // Initialize the enemies from the interface and set the callback for when they are clicked
+                                ((IEnemyBase)_enemiesInRoom[i]).Init(
+                                    combatRoomData.Enemies[i],
+                                    OnEnemyDieCliked,
+                                    _camera,
+                                    PoolManager);
+
+                                // Enemies cannot be clicked before the player rolls the dices
+                                _enemiesInRoom[i].InteractionEnabled(false);
+                            }
+                        });
+                }
                 if (msg.Bet.IsBetDoubled) 
                 {
                     for (int i = 0; i < _enemiesInRoom.Count; i++) 
