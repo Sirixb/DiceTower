@@ -16,12 +16,14 @@ namespace DiceTowerNew
         [SerializeField] private UIButton _onUpgrade;
 
         [SerializeField] private TextMeshProUGUI[] _dicesText;
-        [SerializeField] private TextMeshProUGUI _levelText;
+        [SerializeField] private TextMeshProUGUI _levelPregressionAndEffectText;
+        [SerializeField] private TextMeshProUGUI _currentLevelText;
         [SerializeField] private TextMeshProUGUI _upgradeDetailsText;
         [SerializeField] private TextMeshProUGUI _priceAmountText;
         [SerializeField] private TextMeshProUGUI _equipNameText;
+        [SerializeField] private TextMeshProUGUI _equipTypeText;
+
         [SerializeField] private TextMeshProUGUI _maxLevelText;
-        [SerializeField] private TextMeshProUGUI _effectNameText;
 
         private Equipment _currentEquipment;
         public Action<EquipmentType, AbstractEnum> OnReqUpgrade;
@@ -47,22 +49,26 @@ namespace DiceTowerNew
 
             if (!isMaxLevel)
             {
-                _levelText.text = $"Level {equipment.Level} of {Consts.MaxEquipmentUpgradeLevel}";
+                _levelPregressionAndEffectText.text = $"Level {equipment.Level} of {Consts.MaxEquipmentUpgradeLevel}";
             }
             else
             {
-                _levelText.text = "Max Level";
+                _levelPregressionAndEffectText.text = "Max Level";
             }
 
-            _equipNameText.text = equipment.EquipmentType + ": " + equipment.EquipValue.Name;
-            _effectNameText.text = "Effect: " + equipment.Effect.ToString() + "\n";
+            _equipTypeText.text = equipment.EquipmentType.ToString();
+            //_equipNameText.text = equipment.EquipmentType + ": " + equipment.EquipValue.Name;
+            _equipNameText.text = equipment.EquipValue.Name;
+
+            _levelPregressionAndEffectText.text += "\nEffect: " + equipment.Effect.ToString() + "\n";
 
             for (int i = 0; i < _dicesText.Length; i++)
             {
                 _dicesText[i].text = equipment.Dices[i].DieValue.ToString();
             }
+            _currentLevelText.text = equipment.Level.ToString();
 
-           
+
             if (!isMaxLevel)
             {
                 var costAmount = cost.Currencies[0].Item2;
@@ -89,6 +95,8 @@ namespace DiceTowerNew
 
         public void _OnUpgradeClick()
         {
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Upgrade_UpgradeButton);
+
             if (_currentEquipment.Level < Consts.MaxEquipmentUpgradeLevel)
             {
                 OnReqUpgrade?.Invoke(_currentEquipment.EquipmentType, _currentEquipment.EquipValue);

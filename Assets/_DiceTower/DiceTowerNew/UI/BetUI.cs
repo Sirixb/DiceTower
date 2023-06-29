@@ -54,6 +54,8 @@ namespace DiceTowerNew
 
         private void Accept()
         {
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Combat_IncreasedDifficulty);
+
             gameObject.SetActive(false);
             OnDetermineBet?.Invoke(true);
         }

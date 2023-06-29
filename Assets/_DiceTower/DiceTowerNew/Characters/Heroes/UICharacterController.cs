@@ -7,7 +7,8 @@ using UnityEngine;
 
 namespace DiceTowerNew {
     /// <summary>Class that manages UI character object behaviour</summary>
-    public class UICharacterController : AbstractCharacterController {
+    public class UICharacterController : AbstractCharacterController, ICombatActor
+    {
         [SerializeField] private UIStateMachineController _UIStateMachineController;
         [SerializeField] private OutlineSkeletonGraphic _outlineSkeletonGraphic;
         [SerializeField] private UIAnimator _uiAnimator;
@@ -17,6 +18,28 @@ namespace DiceTowerNew {
 
         /// <summary><see cref="UIStateMachineController}"/> spine animation machine controller reference</summary>
         public override IStateMachine StateMachineController => _UIStateMachineController;
+
+        // this should not be here
+        private CombatActorSounds _combatActorSounds = new CombatActorSounds() 
+        {
+           AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.WarriorAttack_001, 
+                                         Consts.IDs.Audio.VoClip.WarriorAttack_002, 
+                                         Consts.IDs.Audio.VoClip.WarriorAttack_003, 
+                                         Consts.IDs.Audio.VoClip.WarriorAttack_004), 
+
+           GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.WarriorGetHit_001,
+                                         Consts.IDs.Audio.VoClip.WarriorGetHit_002,
+                                         Consts.IDs.Audio.VoClip.WarriorGetHit_003,
+                                         Consts.IDs.Audio.VoClip.WarriorGetHit_004),
+
+           DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.WarriorDeath_001,
+                                        Consts.IDs.Audio.VoClip.WarriorDeath_002,
+                                        Consts.IDs.Audio.VoClip.WarriorDeath_003,
+                                        Consts.IDs.Audio.VoClip.WarriorDeath_004),
+        };
+
+        public CombatActorSounds CombatActorSounds => _combatActorSounds;
+      
 
         /// <summary>Define if the character will active or deactive the outline rendering</summary>
         /// <param name="showOutline">Is is true active the outline</param>

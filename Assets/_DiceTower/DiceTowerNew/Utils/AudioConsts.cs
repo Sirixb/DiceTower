@@ -13,29 +13,60 @@ namespace DiceTowerNew
             {
                 public const string SfxCode = "SFX";
                 public const string VoCode = "VO";
+                public const string UICode = "UI";
+                public const string MusicCode = "M";
+                
                 public const int MaxAudioSourcesPerGroup = 10;
 
                 public static class Container
                 {
                     public const string SFXContainer = "Audio_SFX_VFX";
                     public const string VOContainer = "Audio_VO";
+                    public const string UIContainer = "Audio_UI";
+                    public const string MusicContainer = "Audio_Music";
+                }
+
+                public static class MusicClip
+                {
+                    public const string BattleMenu = "M_BattleMenu";
+                    public const string Combat = "M_Combat";
+                    public const string DailyMenu = "M_DailyMenu";
+                    public const string StoreMenu = "M_StoreMenu";
+                    public const string UpgradeMenu = "M_UpgradeMenu";
+                }
+
+                public static class UIClip
+                {
+                    public const string BigPopupWindow = "UI_BigPopupWindow";
+                    public const string Combat_IncreasedDifficulty = "UI_Combat_IncreasedDifficulty";
+                    public const string Homepage_PlayButton = "UI_Homepage_PlayButton";
+                    public const string SwapScreen = "UI_SwapScreen";
+                    public const string Upgrade_UpgradeButton = "UI_Upgrade_UpgradeButton";
                 }
 
                 public static class SFXClip
                 {
-                    public const string ArcherAttack = "SFX_VFX_BA_ArcherAttack";
-                    public const string FireElemental1Attack = "SFX_VFX_BA_FireElemental1Attack";
-                    public const string FireElemental2Attack = "SFX_VFX_BA_FireElemental2Attack";
-                    public const string GoblinAttack = "SFX_VFX_BA_GoblinAttack";
-                    public const string MothBossAttack = "SFX_VFX_BA_MothBossAttack";
-                    public const string OrcAttack = "SFX_VFX_BA_OrcAttack";
-                    public const string OrcBossAttack = "SFX_VFX_BA_OrcBossAttack";
-                    public const string PlantAttack = "SFX_VFX_BA_PlantAttack";
-                    public const string SlimeAttack = "SFX_VFX_BA_SlimeAttack";
-                    public const string SpiderAttack = "SFX_VFX_BA_SpiderAttack";
-                    public const string StoneElementalAttack = "SFX_VFX_BA_StoneElementalAttack";
-                    public const string WarriorAttack = "SFX_VFX_BA_WarriorAttack";
-                    public const string WormAttack = "SFX_VFX_BA_WormAttack";
+                    public const string BA_ArcherAttack = "SFX_VFX_BA_ArcherAttack";
+                    public const string BA_FireElemental1Attack = "SFX_VFX_BA_FireElemental1Attack";
+                    public const string BA_FireElemental2Attack = "SFX_VFX_BA_FireElemental2Attack";
+                    public const string BA_GoblinAttack = "SFX_VFX_BA_GoblinAttack";
+                    public const string BA_MothBossAttack = "SFX_VFX_BA_MothBossAttack";
+                    public const string BA_OrcAttack = "SFX_VFX_BA_OrcAttack";
+                    public const string BA_OrcBossAttack = "SFX_VFX_BA_OrcBossAttack";
+                    public const string BA_PlantAttack = "SFX_VFX_BA_PlantAttack";
+                    public const string BA_SlimeAttack = "SFX_VFX_BA_SlimeAttack";
+                    public const string BA_SpiderAttack = "SFX_VFX_BA_SpiderAttack";
+                    public const string BA_StoneElementalAttack = "SFX_VFX_BA_StoneElementalAttack";
+                    public const string BA_WarriorAttack = "SFX_VFX_BA_WarriorAttack";
+                    public const string BA_WormAttack = "SFX_VFX_BA_WormAttack";
+                    public const string BA_CursedDice = "SFX_VFX_BA_CursedDice";
+                    public const string BA_ElectricDice = "SFX_VFX_BA_ElectricDice";
+                    public const string BA_FireDice = "SFX_VFX_BA_FireDice";
+                    public const string BA_IceDice = "SFX_VFX_BA_IceDice";
+                    public const string Combat_DiceAssign = "SFX_VFX_Combat_DiceAssign";
+                    public const string Combat_DiceRoll = "SFX_VFX_Combat_DiceRoll";
+                    public const string Treasure_NormalReward = "SFX_VFX_Treasure_NormalReward";
+
                 }
 
                 public static class VoClip
@@ -96,6 +127,51 @@ namespace DiceTowerNew
                     public const string SlimeDeath_002 = "VO_SlimeDeath_002";
                     public const string SlimeDeath_003 = "VO_SlimeDeath_003";
                     public const string SlimeDeath_004 = "VO_SlimeDeath_004";
+                    public const string WarriorAttack_001 = "VO_WarriorAttack_001";
+                    public const string WarriorAttack_002 = "VO_WarriorAttack_002";
+                    public const string WarriorAttack_003 = "VO_WarriorAttack_003";
+                    public const string WarriorAttack_004 = "VO_WarriorAttack_004";
+                    public const string WarriorDeath_001 = "VO_WarriorDeath_001";
+                    public const string WarriorDeath_002 = "VO_WarriorDeath_002";
+                    public const string WarriorDeath_003 = "VO_WarriorDeath_003";
+                    public const string WarriorDeath_004 = "VO_WarriorDeath_004";
+                    public const string WarriorGetHit_001 = "VO_WarriorGetHit_001";
+                    public const string WarriorGetHit_002 = "VO_WarriorGetHit_002";
+                    public const string WarriorGetHit_003 = "VO_WarriorGetHit_003";
+                    public const string WarriorGetHit_004 = "VO_WarriorGetHit_004";
+                    public const string FireElemental1Attack_001 = "VO_FireElemental1Attack_001";
+                    public const string FireElemental1Attack_002 = "VO_FireElemental1Attack_002";
+                    public const string FireElemental1Attack_003 = "VO_FireElemental1Attack_003";
+                    public const string FireElemental1Attack_004 = "VO_FireElemental1Attack_004";
+                    public const string FireElemental1Death_001 = "VO_FireElemental1Death_001";
+                    public const string FireElemental1Death_002 = "VO_FireElemental1Death_002";
+                    public const string FireElemental1Death_003 = "VO_FireElemental1Death_003";
+                    public const string FireElemental1Death_004 = "VO_FireElemental1Death_004";
+                    public const string FireElemental1GetHit_001 = "VO_FireElemental1GetHit_001";
+                    public const string FireElemental1GetHit_002 = "VO_FireElemental1GetHit_002";
+                    public const string FireElemental1GetHit_003 = "VO_FireElemental1GetHit_003";
+                    public const string FireElemental1GetHit_004 = "VO_FireElemental1GetHit_004";
+                    public const string FireElemental2Attack_001 = "VO_FireElemental2Attack_001";
+                    public const string FireElemental2Attack_002 = "VO_FireElemental2Attack_002";
+                    public const string FireElemental2Attack_003 = "VO_FireElemental2Attack_003";
+                    public const string FireElemental2Attack_004 = "VO_FireElemental2Attack_004";
+                    public const string FireElemental2Death_001 = "VO_FireElemental2Death_001";
+                    public const string FireElemental2Death_002 = "VO_FireElemental2Death_002";
+                    public const string FireElemental2Death_003 = "VO_FireElemental2Death_003";
+                    public const string FireElemental2Death_004 = "VO_FireElemental2Death_004";
+                    public const string FireElemental2GetHit_001 = "VO_FireElemental2GetHit_001";
+                    public const string FireElemental2GetHit_002 = "VO_FireElemental2GetHit_002";
+                    public const string FireElemental2GetHit_003 = "VO_FireElemental2GetHit_003";
+                    public const string FireElemental2GetHit_004 = "VO_FireElemental2GetHit_004";
+                    public const string WormDeath_001 = "VO_WormDeath_001";
+                    public const string WormDeath_002 = "VO_WormDeath_002";
+                    public const string WormDeath_003 = "VO_WormDeath_003";
+                    public const string WormDeath_004 = "VO_WormDeath_004";
+                    public const string WormGetHit_001 = "VO_WormGetHit_001";
+                    public const string WormGetHit_002 = "VO_WormGetHit_002";
+                    public const string WormGetHit_003 = "VO_WormGetHit_003";
+                    public const string WormGetHit_004 = "VO_WormGetHit_004";
+
 
                 }
             }

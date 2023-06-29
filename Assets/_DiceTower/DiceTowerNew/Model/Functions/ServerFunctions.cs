@@ -97,7 +97,7 @@ namespace DiceTowerNew
 
             var random = new Random();
 
-            var floorsCount = 8;//random.Next(3, 7);
+            var floorsCount = 1;//random.Next(3, 7);
 
             var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -127,7 +127,7 @@ namespace DiceTowerNew
                     //if (i < 0)
                     {
                         // fix, from 1 to 3
-                        var roomsCount = /* 1;// */random.Next(1, 4);
+                        var roomsCount = random.Next(1, 4);
 
                         // remove the "+3"
                         var count = roomsCount /* + 3 */;
@@ -255,23 +255,36 @@ namespace DiceTowerNew
                             var randomRooms = UnityEngine.Random.Range(1, 5);
                             var enemies = new NonHumanEnemyData[randomRooms];
 
-                            for (int i = 0; i < randomRooms; i++)
+                            //OrcEncounters
+                            int orcProbability = random.Next(0, 10);
+                            if (orcProbability >= 11)
                             {
-                                var index = random.Next(0, towerLayout.EnemiesRaces.Length);
-                                var race = towerLayout.EnemiesRaces[index];
-
-                                var weakness = _db.GetEnemyWeakness(race);
-
-                                // TODO: Remove this 'if', and get the enemyData from another method
-                                if (race == EnemyRaceType.Goblin)
-                                {
-                                    enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
-                                }
-                                else if (race == EnemyRaceType.Rat)
-                                {
-                                    enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
-                                }
+                                enemies = new NonHumanEnemyData[1];
+                                enemies[0] = new OrcEnemyData(0) { Weakness = Effect.Curse };
                             }
+                            else
+                                //Mix Encounters
+                                for (int i = 0; i < randomRooms; i++)
+                                {
+                                    var index = random.Next(0, towerLayout.EnemiesRaces.Length - 1);
+                                    var race = towerLayout.EnemiesRaces[index];
+
+                                    var weakness = _db.GetEnemyWeakness(race);
+
+                                    // TODO: Remove this 'if', and get the enemyData from another method
+                                    if (race == EnemyRaceType.Goblin)
+                                    {
+                                        enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
+                                    }
+                                    else if (race == EnemyRaceType.GoblinArcher)
+                                    {
+                                        enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
+                                    }
+                                    else if (race == EnemyRaceType.Orc)
+                                    {
+                                        enemies[i] = new OrcEnemyData(i) { Weakness = weakness };
+                                    }
+                                }
 
                             // Register the initial bet when the room is generated
                             rundata.Bet = new()
@@ -433,7 +446,14 @@ namespace DiceTowerNew
                     switch (roomData)
                     {
                         case CombatRoomData combatRoomData:
-                            enemies = combatRoomData.Enemies;
+                            if (combatRoomData.Enemies.Length == 1)
+                            {
+                                if (combatRoomData.Enemies[0].Race == EnemyRaceType.Orc)
+                                    enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                                combatRoomData.Enemies = new NonHumanEnemyData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                            }
+                            else
+                                enemies = combatRoomData.Enemies;
                             Array.ForEach(enemies, x => x.OnDoubleBet());
                             break;
 
@@ -1433,6 +1453,17 @@ namespace DiceTowerNew
 
             _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
 
+            return SendDoublingBetResult(msg);
+        }
+
+        public S2C_ReqDoubleBet SendOrcDoubleBetEquipment(C2S_ReqDoubleBet msg)
+        {
+            var inCombat = _db.GetCurrentEnemiesInCombat();
+            var newEnemies = inCombat.ToList();
+            newEnemies.Add(EnemyRaceType.Goblin);
+            newEnemies.Add(EnemyRaceType.Goblin);
+
+            _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
             return SendDoublingBetResult(msg);
         }
 

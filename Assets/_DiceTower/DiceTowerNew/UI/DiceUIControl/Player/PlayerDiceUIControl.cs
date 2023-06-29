@@ -73,7 +73,9 @@ namespace DiceTowerNew
 
 		public void _OnRollDice()
 		{
-			_rollDiceButton.gameObject.SetActive(false);
+            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Combat_DiceRoll);
+
+            _rollDiceButton.gameObject.SetActive(false);
 			_rollDiceSlider.gameObject.SetActive(false);
 			_rollDiceButton.interactable = false;
 			LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
