@@ -1114,5 +1114,11 @@ namespace DiceTowerNew
         public RoomType[] RoomTypes { get; set; }
     }
 
-
+    [Serializable]
+    public class CombatActorSounds
+    {
+        public string[] GetHitSounds { get; set; }
+        public string[] AttackSounds { get; set; }
+        public string[] DeathSounds { get; set; }
+    }
 }
