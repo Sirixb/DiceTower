@@ -13,13 +13,11 @@ namespace DiceTowerNew
 		[HideInInspector] public List<Dice3D> dices;
 
 		[Space(5)]
-		[Header("Spawn dice Positions")]
+		[Header("Spawn player dice Positions")]
 		public Transform[] spawn;
 
-		[Header("Angles to aling dice in grid")]
-		public Vector3[] angles = new Vector3[6];
-
-		[Header("Grid dice positions")]
+	
+		[Header("Grid player dice positions")]
 		[SerializeField] private Transform[] grid1;
 		[SerializeField] private Transform[] grid2;
 		[SerializeField] private Transform[] grid3;
@@ -42,26 +40,16 @@ namespace DiceTowerNew
 		[Header("Testing")]
 		[SerializeField] private bool testingDice = false;
 
-		DiceController3D enemy;
-		private void Start()
-		{
-			DiceController3D enemy = new DiceController3D();
-
-		}
 		void Update()
 		{
 #if UNITY_EDITOR
 			// testingDice = true;
-			Debug.Log(":::::::::<color=red>Delete</color> this section and turn off testingDice only test::::::::::");
+			Debug.Log(":::::::::<color=red>Delete</color> this section and turn False testingDice: " + testingDice);
 			if (testingDice)
 			{
 				if (Input.GetKeyDown(KeyCode.Space))
 				{
 					RollDice(requiredDice, null);
-				}
-				if (Input.GetKeyDown(KeyCode.E))
-				{
-					enemy.RollDice(2,null);
 				}
 
 				if (Input.GetKeyDown(KeyCode.R))
@@ -110,7 +98,7 @@ namespace DiceTowerNew
 			{
 				Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
 				dice3d.name += (i + 1).ToString();
-				dice3d.Config(this);
+				dice3d.Config(EntityDiceType.Player/* equipmentDiceFace[i].EntityDiceType */);
 
 				// Assign icon and face number
 				for (int o = 0; o < dice3d.faceValue.Length; o++)
@@ -269,7 +257,7 @@ namespace DiceTowerNew
 			for (int i = 0; i < dices.Count; i++)
 			{
 				Dice3D dice = dices[i];
-				Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position, angles));
+				Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position));
 				moveCoroutines.Add(moveCoroutine);
 			}
 
@@ -296,6 +284,7 @@ namespace DiceTowerNew
 		[Serializable]
 		public class RecordedAnimation
 		{
+			public EntityDiceType entityDiceType;
 			public List<RecordedFrame> recordedAnimation = new List<RecordedFrame>();
 			public RecordedAnimation() { }
 		}

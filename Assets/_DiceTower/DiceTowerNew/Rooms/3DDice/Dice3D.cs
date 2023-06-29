@@ -9,6 +9,11 @@ using Random = UnityEngine.Random;
 
 namespace DiceTowerNew
 {
+	// public enum EntityDiceType
+	// {
+	//     Enemy,
+	//     Player
+	// }
 	public class Dice3D : MonoBehaviour
 	{
 		[SerializeField] private Rigidbody rigidBody;
@@ -18,7 +23,7 @@ namespace DiceTowerNew
 
 		[Range(0, 5)]
 		public int desiredFace = 0;
-		public EntityType entityType;
+		public EntityDiceType entityType;
 
 		[Header("Dice faces")]
 		[SerializeField] private GameObject[] faceDetector;
@@ -47,36 +52,30 @@ namespace DiceTowerNew
 		[SerializeField] private float distanceThreshold = 0.2f;
 		[SerializeField] private float maxTurnSpeed = 20f;
 
+		[Header("Angles to aling dice in grid")]
+		public Vector3[] angles = new Vector3[6];
+		
 		public System.Action<int> OnStop;
 
 		private DiceController3D diceController;
 
-
 		internal bool isContacWithArena;
 
-		public enum EntityType
+		void Start()
 		{
-			Enemy,
-			Player
-		}
-		private void Awake()
-		{
-			InitialPosition();
-			if(entityType == EntityType.Player)
-			PlayerRigidbodyConfig();
-			else if(entityType == EntityType.Enemy)
-			EnemyRigidbodyConfig();
-		}
-
-		void Start() 
-		{ 
 			startFrame = Time.frameCount;
-			
 		}
 
-		public void Config(DiceController3D diceController3D)
+		public void Config(EntityDiceType entityDiceType)
 		{
-			diceController = diceController3D;
+			this.entityType =entityDiceType;
+			
+			InitialPosition();
+			
+			if (entityType == EntityDiceType.Player)
+				PlayerRigidbodyConfig();
+			else if (entityType == EntityDiceType.Enemy)
+				EnemyRigidbodyConfig();
 		}
 
 		public void PlayerRigidbodyConfig()
@@ -172,10 +171,10 @@ namespace DiceTowerNew
 			torque = new Vector3(x, y, z);
 
 			transform.rotation = rotation;
-			
-			if(entityType == EntityType.Player)
+
+			if (entityType == EntityDiceType.Player)
 				rigidBody.velocity = force;
-			
+
 			this.rigidBody.maxAngularVelocity = 1000;
 			rigidBody.AddTorque(torque, ForceMode.VelocityChange);
 		}
@@ -191,7 +190,7 @@ namespace DiceTowerNew
 			rigidBody.AddTorque(torque, ForceMode.VelocityChange);
 		}
 
-		public IEnumerator MoveDiceToGrid(Vector3 target, Vector3[] angles)
+		public IEnumerator MoveDiceToGrid(Vector3 target)
 		{
 
 			//Move Dice
@@ -246,7 +245,7 @@ namespace DiceTowerNew
 			// Quaternion target = Quaternion.Euler(diceController.angles[indexResult]);
 			// childTransform.rotation = target;
 
-			Vector3 desiredRotation = diceController.angles[indexResult];
+			Vector3 desiredRotation = angles[indexResult];
 			childTransform.eulerAngles = new Vector3(desiredRotation.x, childTransform.eulerAngles.y - desiredRotation.y, desiredRotation.z);
 			// Debug.Log("Girando hacia la cara deseada");
 		}
@@ -284,37 +283,37 @@ namespace DiceTowerNew
 
 			if (Input.GetKey(KeyCode.Alpha1))
 			{
-				Quaternion target = Quaternion.Euler(diceController.angles[0]);
+				Quaternion target = Quaternion.Euler(angles[0]);
 				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
 				Debug.Log("1 presionado");
 			}
 			if (Input.GetKey(KeyCode.Alpha2))
 			{
-				Quaternion target = Quaternion.Euler(diceController.angles[1]);
+				Quaternion target = Quaternion.Euler(angles[1]);
 				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
 				Debug.Log("2 presionado");
 			}
 			if (Input.GetKey(KeyCode.Alpha3))
 			{
-				Quaternion target = Quaternion.Euler(diceController.angles[2]);
+				Quaternion target = Quaternion.Euler(angles[2]);
 				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
 				Debug.Log("3 presionado");
 			}
 			if (Input.GetKey(KeyCode.Alpha4))
 			{
-				Quaternion target = Quaternion.Euler(diceController.angles[3]);
+				Quaternion target = Quaternion.Euler(angles[3]);
 				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
 				Debug.Log("4 presionado");
 			}
 			if (Input.GetKey(KeyCode.Alpha5))
 			{
-				Quaternion target = Quaternion.Euler(diceController.angles[4]);
+				Quaternion target = Quaternion.Euler(angles[4]);
 				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
 				Debug.Log("5 presionado");
 			}
 			if (Input.GetKey(KeyCode.Alpha6))
 			{
-				Quaternion target = Quaternion.Euler(diceController.angles[5]);
+				Quaternion target = Quaternion.Euler(angles[5]);
 				transform.rotation = Quaternion.RotateTowards(transform.rotation, target, maxTurnSpeed);
 				Debug.Log("6 presionado");
 			}
