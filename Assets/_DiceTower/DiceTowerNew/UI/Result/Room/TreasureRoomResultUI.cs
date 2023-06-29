@@ -17,6 +17,7 @@ namespace DiceTowerNew
         [SerializeField] private TextMeshProUGUI _amount;
 
         [SerializeField] private Button _onContinueButton;
+        [SerializeField] private GameObject levelGameObject;
 
         public Action OnContinue { get; set; }
 
@@ -28,6 +29,10 @@ namespace DiceTowerNew
         }
         public void SetLabel(string label)
         {
+            if (label.Contains("CO"))
+            {
+                levelGameObject.SetActive(false);
+            }
           _label.text = label;
         }
         public void SetAmount(int amount)

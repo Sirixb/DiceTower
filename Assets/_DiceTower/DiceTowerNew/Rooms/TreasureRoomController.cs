@@ -42,6 +42,12 @@ namespace DiceTowerNew
 
                     var spriteID = Consts.IDs.Sprite.GetRewardSpriteID(pieceData.RewardType, pieceData.RewardTypeInfo, pieceData.RewardValue, pieceData.Amount);
 
+                    if (spriteID == "CO")
+                    {
+                        if (pieceData.Amount > 1)
+                            spriteID = "CO_Double";
+                    }
+
                     var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, spriteID);
                  
                     pieces[i] = new WheelPiece 
@@ -56,6 +62,8 @@ namespace DiceTowerNew
 
                 RoomUI.RouletteController.Init(pieces); // 6 pieces
                 RoomUI.TreasureResult.Init(_netSender, _assetManager);
+
+                RoomUI.ChangeTitle("Treasure Roulette");
             });
         }
 
@@ -106,6 +114,7 @@ namespace DiceTowerNew
         protected override void OnClosed()
         {
             Debug.Log("Treasure Room Close");
+            RoomUI?.ChangeTitle("Dice Tower");
             RoomUI.RouletteController.onSpinEndEventResult -= CheckRoomActivityStatus;
         }
     }

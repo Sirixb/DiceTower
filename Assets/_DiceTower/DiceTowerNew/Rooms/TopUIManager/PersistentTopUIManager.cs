@@ -8,6 +8,7 @@ public class PersistentTopUIManager : MonoBehaviour
 {
 	[SerializeField] private TextMeshProUGUI coinsValue;
 	[SerializeField] private TextMeshProUGUI healthValue;
+	[SerializeField] private TextMeshProUGUI titleText;
 
 	private ClientMsgSender NetSender;
 	public void Config(ClientMsgSender clientMsgSender)
@@ -35,6 +36,11 @@ public class PersistentTopUIManager : MonoBehaviour
 	{
 		healthValue.text = health.ToString();
 	}
+
+	public void ChangeTitle(string name)
+    {
+		titleText.text = name;
+    }
 
 	public void Show()
 	{
