@@ -98,7 +98,6 @@ namespace DiceTowerNew
         protected override void OnBetAccept(bool accepted)
         {
             _netSender.ReqBossDoubleBet(accepted, S2C_ReqDoubleBet);
-
         }
 
         protected override void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)

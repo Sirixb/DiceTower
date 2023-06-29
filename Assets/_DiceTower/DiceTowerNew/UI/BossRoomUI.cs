@@ -56,7 +56,7 @@ namespace DiceTowerNew
                                                        parent.transform.position,
                                                        parent);
                     }
-                    else if (enemyRace == EnemyRaceType.Rat)
+                    else if (enemyRace == EnemyRaceType.GoblinArcher)
                     {
                         companions[i] = PoolManager.Spawn<GoblinEnemyArcher>(PoolType.EnemyPool, Consts.IDs.GetNonHumanEnemy2DAssetBundleID(enemyRace),
                                                        parent.transform.position,
