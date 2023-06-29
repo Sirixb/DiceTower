@@ -21,7 +21,7 @@ namespace DiceTowerNew
             if (_currentScreen != selectedScreen)
             {
                 Debug.Log(index);
-                AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.GoblinAttack);
+                AudioManager.PlaySound(Consts.IDs.Audio.UIClip.SwapScreen);
 
                 _currentScreen?.OnScreenExit();
                 _currentScreen = selectedScreen;
@@ -31,6 +31,9 @@ namespace DiceTowerNew
 
         public override void OnInit()
         {
+            // This should be home menu.
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.DailyMenu);
+
             for (int i = 0; i < _toggles.Count; i++)
             {
                 _screens[i]?.OnInit(NetSender, AssetManager);
@@ -60,19 +63,14 @@ namespace DiceTowerNew
 
         public void _TowerSelection() // This Method is called from the editor
         {
-            var test_Remove = Utils.GetArray(Consts.IDs.Audio.VoClip.DragonBossAttack_001, 
-                                             Consts.IDs.Audio.VoClip.DragonBossAttack_002, 
-                                             Consts.IDs.Audio.VoClip.DragonBossAttack_003);
-
-            //AudioManager.PlaySound(Consts.IDs.Audio.VoClip.);
+            
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Homepage_PlayButton);
 
             ScreenManager.GoTo(ScreenCategory.TowerSelection);
         }
 
         public void _GoToUpgrade()// This Method is called from the editor
         {
-            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.WarriorAttack);
-
             ScreenManager.GoTo(ScreenCategory.Upgrade);
         }
 

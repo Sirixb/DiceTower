@@ -20,16 +20,19 @@ namespace DiceTowerNew
         // According this, i create a dummy dinamically property that will pass the data to the interface base class
         EnemyBaseData IEnemyBase.EnemyData { get => this.EnemyData; }
         EnemyUIControl IEnemyBase.EnemyUIControl { get => EnemyUIControl; }
+        public CombatActorSounds CombatActorSounds { get; private set; }
 
         void IEnemyBase.Init(EnemyBaseData data, Action<EnemyDieUI, int, DiePairInfo> OnPairing, Camera camera, PoolManager poolManager)
         {
             EnemyData = (Data)data.Clone();
+            CombatActorSounds = new CombatActorSounds();
 
             EnemyUIControl.Configure(this, poolManager, OnPairing);
             EnemyUIControl.SetEventCamera(camera);
             Init(EnemyData);
         }
         protected abstract void Init(EnemyBaseData data);
+
         public virtual void OnPairingFinish()
         {
 

@@ -237,23 +237,22 @@ namespace DiceTowerNew
             RoomUI.SetEnemyOutline(enemy, true);
 
             // Set and Play the Hero animation according if he won or not
-            _heroController.StateMachineController.SetAndPlayAnimation(
-                comparisonResult.IsWin ? StateMachineAnimationType.Attack : StateMachineAnimationType.GetHit,
-                new[] { StateMachineAnimationType.Idle },
-                () => SetEnemyAbleToInteract(true), PlayHitSound);
+            var anim1 = comparisonResult.IsWin ? StateMachineAnimationType.Attack : StateMachineAnimationType.GetHit;
 
+            _heroController.StateMachineController.SetAndPlayAnimation(anim1,
+                new[] { StateMachineAnimationType.Idle },
+                () => SetEnemyAbleToInteract(true));
+
+            PlaySound(_heroController, anim1);
             // Set and Play the Enemy animation according if he won or not
 
             if (enemy.StateMachineController)
             {
                 var anim = comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack;
 
-                var routine = default(StateMachineAnimationType[]);
+                PlaySound(enemy, anim);
 
-                //var routine = comparisonResult.IsWin ? comparisonResult.PairCompare.IsSomeoneDead && !enemy.EnemyData.IsAlive
-                //		? new[] { StateMachineAnimationType.Death }
-                //		: new[] { StateMachineAnimationType.Idle }
-                //	    : new[] { StateMachineAnimationType.Idle };
+                var routine = default(StateMachineAnimationType[]);
 
                 if (comparisonResult.IsWin)
                 {
@@ -263,6 +262,8 @@ namespace DiceTowerNew
                     if (isSomeoneDead && isEnemyDead)
                     {
                         routine = new[] { StateMachineAnimationType.Death };
+
+                        PlaySound(enemy, StateMachineAnimationType.Death);
                     }
                     else
                     {
@@ -275,15 +276,31 @@ namespace DiceTowerNew
 
                 }
 
-                enemy.StateMachineController.SetAndPlayAnimation(anim, routine, () => SetEnemyAbleToInteract(true), PlayHitSound);
+                enemy.StateMachineController.SetAndPlayAnimation(anim, routine, () => SetEnemyAbleToInteract(true));
             }
-
         }
 
-        protected void PlayHitSound(StateMachineAnimationType anim)
+        protected void PlaySound(ICombatActor actor, StateMachineAnimationType anim)
         {
-            AudioManager.PlaySound(Consts.IDs.Audio.VoClip.GoblinAttack_001);
-            Debug.Log($"{anim} sound");
+            var sounds = default(string[]);
+
+            if (anim == StateMachineAnimationType.GetHit)
+            {
+                sounds = actor.CombatActorSounds.GetHitSounds;
+            }
+            else if (anim == StateMachineAnimationType.Attack)
+            {
+                sounds = actor.CombatActorSounds.AttackSounds;
+            }
+            else if (anim == StateMachineAnimationType.Death)
+            {
+                sounds = actor.CombatActorSounds.DeathSounds;
+            }
+
+            if(sounds != null)
+            {
+                AudioManager.PlayRandomSound(sounds);
+            }
         }
 
         private void HidePairingFeedback(IEnemyBase enemy)
@@ -419,6 +436,7 @@ namespace DiceTowerNew
                                 OnPlayerDieClicked(playerIteration.Player, playerIteration.DieAndThreshold);
                             }
                         }
+                        AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Combat_DiceAssign);
                         break;
 
                     case AutoCombatState.None:

@@ -24,11 +24,13 @@ namespace DiceTowerNew
 
 		protected override void ShowResult(CombatRoomResult info, Action onContinue)
 		{
-			if (info.Rewards != null)
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.BigPopupWindow);
+
+            if (info.Rewards != null)
 			{
 				var reward = info.Rewards.ElementAt(0);
 
-				if (reward is CurrencyReward)
+                if (reward is CurrencyReward)
 				{
 					var currency = (reward as CurrencyReward);
 					Debug.Log("Reward: (Currency)" + currency.Type + ", Amount: " + currency.Amount);

@@ -24,6 +24,7 @@ namespace DiceTowerNew
         protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
         {
             base.OnInitialized(runData, roomData);
+            AudioManager.PlaySound(Consts.IDs.Audio.MusicClip.Combat);
 
             await Task.Yield();
 

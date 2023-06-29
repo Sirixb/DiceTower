@@ -22,6 +22,8 @@ namespace DiceTowerNew
 
         public override void OnScreenEnter()
         {
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.UpgradeMenu);
+
             _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
         }
 

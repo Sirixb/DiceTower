@@ -95,6 +95,8 @@ namespace DiceTowerNew
 
         public void _OnUpgradeClick()
         {
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Upgrade_UpgradeButton);
+
             if (_currentEquipment.Level < Consts.MaxEquipmentUpgradeLevel)
             {
                 OnReqUpgrade?.Invoke(_currentEquipment.EquipmentType, _currentEquipment.EquipValue);
