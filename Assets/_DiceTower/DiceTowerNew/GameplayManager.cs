@@ -40,7 +40,9 @@ namespace DiceTowerNew
 
 		private void S2C_ReqTower(S2C_ReqTower msg)
 		{
-			_towerMapController.BuildTower(msg);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.BattleMenu);
+
+            _towerMapController.BuildTower(msg);
 		}
 
 		private void S2C_ReqGeneratedRoom(S2C_ReqGeneratedRoom response)
@@ -148,6 +150,8 @@ namespace DiceTowerNew
 							_topUIManager.Show();
 							_currentRoom?.OnClosed();
 							_towerMapController.ShowMap();
+
+							AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.BattleMenu);
 						}
 						else
 						{

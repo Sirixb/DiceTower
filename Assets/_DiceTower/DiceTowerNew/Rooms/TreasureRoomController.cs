@@ -20,6 +20,8 @@ namespace DiceTowerNew
             _netSender = clientSender;
             this.camera = camera;
             _assetManager = assetManager;
+
+			RoomMusic = Consts.IDs.Audio.MusicClip.StoreMenu;
         }
 
         protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data)
@@ -27,7 +29,7 @@ namespace DiceTowerNew
             Debug.Log("Treasure Room");
 
             _playerRunData = playerRunData;
-
+            
             RoomUI.RouletteController.onSpinEndEventResult += CheckRoomActivityStatus;
 
             _netSender.ReqTreasureRoomWheelPieces((result) =>
