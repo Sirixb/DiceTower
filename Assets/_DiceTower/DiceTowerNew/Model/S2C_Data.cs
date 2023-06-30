@@ -22,10 +22,13 @@ namespace DiceTowerNew {
 	{
 		public (Die, Effect)[] Dice { get; set; }
 		public SetType Set { get; set; }
+
 		public (EquipmentType?, Die[], int, Die)[] DicesInfo { get; set; }
-		public Equipment[] Equipment{get; set;}
+		public Equipment[] Equipment { get; set; }
 		public EnemyBaseData[] Enemies { get; set; }
-	}
+
+		public int WeaknessAdventageValue { get; set; }
+    }
 
 	[Serializable]
 	public class S2C_ReqTower : S2C_ResponseBase
@@ -42,7 +45,7 @@ namespace DiceTowerNew {
 	[Serializable]
 	public class S2C_ReqPairsComparison : S2C_ResponseBase
 	{
-		public PairCompareResultBase[] Results { get; protected set; }
+		public PairCompareResult[] Results { get; protected set; }
         public int PlayerLife { get; set; }
         public EnemyBaseData[] EnemiesDiceAntThreshold { get; set; }
 
@@ -53,7 +56,7 @@ namespace DiceTowerNew {
 		{
 			if (arraySize > 0)
 			{
-				Results = new PairCompareResultBase[arraySize];
+				Results = new PairCompareResult[arraySize];
 			}
 		}
 	}

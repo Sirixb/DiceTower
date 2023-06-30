@@ -1,17 +1,14 @@
-﻿using DiceTower;
-using Doozy.Runtime.UIManager.Components;
+﻿using Doozy.Runtime.UIManager.Components;
 using System;
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
-	public class PlayerDiceUIControl : MonoBehaviour
+    public class PlayerDiceUIControl : MonoBehaviour
 	{
 		[SerializeField] private RectTransform _parent;
 		[SerializeField] private LayoutGroup _layoutGroup;
@@ -29,7 +26,7 @@ namespace DiceTowerNew
 		[SerializeField] private DiceController3D _diceController3D;
 		[SerializeField] private DiceSlider _diceSlider;
 
-		public Dictionary<PlayerDieUI, DiePairInfo> Dices { get; private set; }
+		public Dictionary<PlayerDieUI, (DiePairInfo dieParInfo, Effect dieEffect)> Dices { get; private set; }
 
 		private void Start()
 		{
@@ -44,13 +41,13 @@ namespace DiceTowerNew
 			_canvas = canvas;
 
 			_onDieClicked = onDieClicked;
-			Dices = new Dictionary<PlayerDieUI, DiePairInfo>();
+			Dices = new();
 
 			_diceController3D = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
 			SpawnDices(maxDices);
 		}
 
-		public void SpawnDices(int maxDices)
+		public void SpawnDices(int maxDices, bool isRollButtonInteractable = true)
 		{
 			_dices = new List<PlayerDieUI>();
 			_parent?.DestroyChildren();
@@ -68,17 +65,17 @@ namespace DiceTowerNew
 				}
 			}
 
-			Restart();
+			Restart(isRollButtonInteractable);
 		}
 
 		public void _OnRollDice()
 		{
             AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Combat_DiceRoll);
 
-            _rollDiceButton.gameObject.SetActive(false);
+			Restart(false);
 			_rollDiceSlider.gameObject.SetActive(false);
-			_rollDiceButton.interactable = false;
 			LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
+
 			OnRollDice?.Invoke();
 		}
 		
@@ -106,7 +103,7 @@ namespace DiceTowerNew
 			}
 		}
 
-		public async Task ShowDice((Die, Effect)[] dice,EquipmentFace[] equipmentFaces , bool interactable = true)
+		public async Task ShowDice((Die die, Effect effect)[] dice,EquipmentFace[] equipmentFaces , bool interactable = true)
 		{
 			
 			_diceController3D.RollDice(dice.Length, equipmentFaces);
@@ -135,12 +132,13 @@ namespace DiceTowerNew
 				die.SetValue(dice[i].Item1.DieValue.ToString());
 				die.SetActiveDie(true);
 
-				die.SetDieColor(Utils.GetDieEffectColor(dice[i].Item2));
+				die.SetDieColor(Utils.GetDieEffectColor(dice[i].effect));
 				DieInteraction(i, interactable);
 
 				var index = i;
-				var value = dice[index].Item1.DieValue;
-				Dices.Add(die, new DiePairInfo(index, value));
+				var value = dice[index].die.DieValue;
+				var effect = dice[index].effect;
+				Dices.Add(die, (new DiePairInfo(index, value), effect));
 
 				die.SetOnDieClickEvent(() =>
 				{

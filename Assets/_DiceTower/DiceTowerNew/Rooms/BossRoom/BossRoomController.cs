@@ -167,48 +167,42 @@ namespace DiceTowerNew
 
                 for (int i = 0; i < res.Results.Length; i++)
                 {
-                    var comparisonResult = res.Results[i];
-                    Debug.Log(comparisonResult.CanEnemyReceiveDamage);
-                    Debug.Log(
-                        $"Comparison Result: {(comparisonResult.IsWin ? "<color=blue>Win</color>": "<color=red>Lose</color>")}" +
-                        $"\n\n<color=cyan>Player Die Index: {comparisonResult.PairCompare.PlayerDieIndex}</color>" +
-                        $"\n<color=cyan>Player Die Value: {comparisonResult.PairCompare.PlayerDieValue}</color>" +
-                        $"\n\n<color=magenta>Enemy Index: {comparisonResult.PairCompare.EnemyIndex}</color>" +
-                        $"\n<color=magenta>Enemy Die Index: {comparisonResult.PairCompare.EnemyDiceAndThresholdIndex}</color>" +
-                        $"\n<color=magenta>Enemy Die alue: {comparisonResult.PairCompare.EnemyDiceAndThresholdValue}</color>");
+                    var bossComparisonResult = res.Results[i] as PairCompareBossResult;
+                    Debug.Log(bossComparisonResult.CanEnemyReceiveDamage);
+                    Debug.Log(GetComparisonLog(bossComparisonResult));
 
-                    var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];
+                    var enemy = _enemiesInRoom[bossComparisonResult.PairCompare.EnemyIndex];
 
                     // Update the local enemy data according the received data
-                    var newEnemyData = (NonHumanEnemyData)res.EnemiesDiceAntThreshold?.First(x => (x as NonHumanEnemyData).EnemyIndex == comparisonResult.PairCompare.EnemyIndex);
+                    var newEnemyData = (NonHumanEnemyData)res.EnemiesDiceAntThreshold?.First(x => (x as NonHumanEnemyData).EnemyIndex == bossComparisonResult.PairCompare.EnemyIndex);
                     enemy.UpdateData(newEnemyData);
 
-                    if (comparisonResult.IsWin)
+                    if (bossComparisonResult.IsWin)
                     {
-                        if (comparisonResult.CanEnemyReceiveDamage)
+                        if (bossComparisonResult.CanEnemyReceiveDamage)
                         {
-                            RoomUI.SetEnemyDamageFeedback(enemy, comparisonResult.EnemyLifePairing.EndLife,
-                           $"{(comparisonResult.EnemyLifePairing.LifeOnCompare == 0 ? "" : "-")}{comparisonResult.EnemyLifePairing.LifeOnCompare}");
+                            RoomUI.SetEnemyDamageFeedback(enemy, bossComparisonResult.EnemyLifePairing.EndLife,
+                           $"{(bossComparisonResult.EnemyLifePairing.LifeOnCompare == 0 ? "" : "-")}{bossComparisonResult.EnemyLifePairing.LifeOnCompare}");
                         }
 
                     }
                     else // If not, show the hero damage feedback
                     {
-                        RoomUI.SetPlayerDamageFeedback(_heroController, $"-{comparisonResult.PlayerLifePairing.LifeOnCompare}");
+                        RoomUI.SetPlayerDamageFeedback(_heroController, $"-{bossComparisonResult.PlayerLifePairing.LifeOnCompare}");
                     }
 
                     // Increase enemy size temporarily
                     enemy.ModifyScale(true);
 
-                    yield return ShowEnemyPairing(enemy, comparisonResult);
+                    yield return ShowEnemyPairing(enemy, bossComparisonResult);
 
                     // Set enemy size as default
                     enemy.ModifyScale(false);
 
                     //// If someone died in this turn, check who is an break the loop
-                    if (comparisonResult.PairCompare.IsSomeoneDead && 
-                        ((!comparisonResult.IsWin && res.PlayerLife <= 0) || 
-                        (comparisonResult.IsWin && _enemiesInRoom.All(x => !x.EnemyData.IsAlive))))
+                    if (bossComparisonResult.PairCompare.IsSomeoneDead && 
+                        ((!bossComparisonResult.IsWin && res.PlayerLife <= 0) || 
+                        (bossComparisonResult.IsWin && _enemiesInRoom.All(x => !x.EnemyData.IsAlive))))
                     {
                         break;
                     }
