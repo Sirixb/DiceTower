@@ -26,7 +26,7 @@ namespace DiceTowerNew
 		{
             _assetDatabase = new GameAssetsManager();
             _poolManager = new PoolManager(_assetDatabase);
-			_audioManager = new AudioManager(_assetDatabase, transform);
+			_audioManager = new AudioManager(this, _assetDatabase, transform);
 
             _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler(_assetDatabase));
 

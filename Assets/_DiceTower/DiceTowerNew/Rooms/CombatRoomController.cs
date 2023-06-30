@@ -14,14 +14,15 @@ namespace DiceTowerNew
 
         // If another room needs any of these please abstract.
         public CombatRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager) : base(clientSender, camera, assetManager) 
-        { 
+        {
+            RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
+
             _enemiesInRoom = new();
         }
 
         protected override void OnInitialized(PlayerRunData runData, CombatRoomData roomData) 
         {
             _enemiesInRoom.Clear();
-            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.Combat);
 
             base.OnInitialized(runData, roomData);
             ShowBetPopUp(runData);
