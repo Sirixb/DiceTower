@@ -188,7 +188,7 @@ namespace DiceTowerNew
                 #endregion No-intuition implementation
 
                 (Die, Effect)[] originalDice = msg.Dice;
-                if (Consts.IsAutobattleOn && Enemies[0].EnemyData as OrcEnemyData != null)
+                if (Consts.IsAutobattleOn && Enemies[0].EnemyData as OrcEnemyData != null && Enemies[0].EnemyData.IsAlive)
                 {
                     (Die, Effect)[] diePriorityOrder = originalDice;
                     diePriorityOrder = diePriorityOrder.OrderByDescending(x => x.Item1.DieValue).ToArray();
@@ -235,8 +235,14 @@ namespace DiceTowerNew
                             secondIndex = 3;
                         }
                     }
+                    //1
                     firstIndex = originalDice.ToList().IndexOf(diePriorityOrder[firstIndex]);
+                    //1
                     secondIndex = originalDice.ToList().IndexOf(diePriorityOrder[secondIndex]);
+
+                    if (firstIndex == secondIndex)
+                        secondIndex += 1;
+
                     (Die, Effect)[] dieCopy = MergeUIDie(msg.Dice, firstIndex, secondIndex);
                     msg.Dice = dieCopy;
                     _netSender.MergeDices(firstIndex, secondIndex);
