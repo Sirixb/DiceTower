@@ -17,5 +17,16 @@ namespace DiceTowerNew
 		{
 			 _treasureResult.gameObject.SetActive(false);
         }
+
+		[SerializeField] PersistentTopUIManager persistentTopUIManager;
+
+		public void ChangeTitle(string name)
+        {
+            if (persistentTopUIManager == null)
+            {
+				persistentTopUIManager = FindObjectOfType<PersistentTopUIManager>(true);
+            }
+			persistentTopUIManager?.ChangeTitle(name);
+		}
 	}
 }
