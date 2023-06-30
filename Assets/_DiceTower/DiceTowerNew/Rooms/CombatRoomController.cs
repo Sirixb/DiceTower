@@ -157,6 +157,7 @@ namespace DiceTowerNew
                 for (int i = 0; i < res.Results.Length; i++) 
                 {
                     var comparisonResult = res.Results[i];
+                    Debug.Log(GetComparisonLog(comparisonResult));
 
                     // Get a reference of the current enemy
                     var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];

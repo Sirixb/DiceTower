@@ -26,12 +26,13 @@ namespace DiceTowerNew
 		protected override async void OnInitialized(PlayerRunData runData, PVPRoomData roomData) 
 		{
 			base.OnInitialized(runData, roomData);
+            RoomUI.DiceUI.InteractableRollDiceButton(false);
 
-			// Yield necessary to wait monobehaviour Start functions complete their calls
-			await Task.Yield();
+            // Yield necessary to wait monobehaviour Start functions complete their calls
+            await Task.Yield();
 
-			// Show the necemesis popUp and subscribe events to the buttons of the popUp
-			RoomUI.ShowNemesisPopUp(
+            // Show the necemesis popUp and subscribe events to the buttons of the popUp
+            RoomUI.ShowNemesisPopUp(
 				roomData.NemesisData,
 				runData.Bet,
 				_assetManager, 
@@ -108,8 +109,7 @@ namespace DiceTowerNew
 			{
 				_stealResult = msg.StealResultType;
 
-				RoomUI.DiceUI.SpawnDices(1);
-				RoomUI.DiceUI.SetActiveRollDiceButton(false);
+				RoomUI.DiceUI.SpawnDices(1, false);
 				await Task.Yield();
 			
 
@@ -273,8 +273,10 @@ namespace DiceTowerNew
 					var playerDie = RoomUI.DiceUI.GetDieUI(comparisonResult.PairCompare.PlayerDieIndex);
 					var enemyDie = _enemy.EnemyUIControl.GetDieUI(comparisonResult.PairCompare.EnemyDiceAndThresholdIndex);
 
-					// If the Hero won the match, kill the enemy and show its damage feedback
-					if (comparisonResult.IsWin)
+                    Debug.Log(GetComparisonLog(comparisonResult));
+
+                    // If the Hero won the match, kill the enemy and show its damage feedback
+                    if (comparisonResult.IsWin)
 					{
 						RoomUI.SetEnemyDamageFeedback(
 							_enemy, 

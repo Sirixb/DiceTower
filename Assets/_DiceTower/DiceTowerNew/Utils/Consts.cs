@@ -6,6 +6,7 @@ namespace DiceTowerNew
     public static partial class Consts
     {
         public const bool IsAutobattleOn = true;
+        public const bool IsAutoThrownDiceOn = false;
         public const int MaxPlayerLife = 20;
         public const int MaxEquipmentUpgradeLevel = 8;
         public const float WaitToShowBetDoubleScreen = 1f;
@@ -15,7 +16,6 @@ namespace DiceTowerNew
         public const float WaitToShowStealcaught = 2f;
         public const float WaitToShowNPCDialogue = 2f;
         public const float WaitToShowRPSHand = 3f;
-        public const float WaitToAbleRollButtonInteract = 2f;
         public const float WaitToAbleEnemyInteract = 2f;
         public const float WaitToAbleDialogueButtonInteract = 0.75f;
         public const float WaitToShowDialogue = 1f;

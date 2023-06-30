@@ -24,7 +24,7 @@ namespace DiceTowerNew
         private EquipmentUpgradeCost _defaultUpgradeCost;
 
         private Dictionary<EquipmentType, Dictionary<int, EquipmentUpgradeCost>> _equipUpgradeCostByValue;
-        private List<EnemyRaceType> _enemiesInCombat;
+        private List<EnemyBaseData> _enemiesInCombat;
         private Dictionary<EnemyRaceType, Effect> _enemyWeakness;
         private (Die, Effect)[] _playerCurrentDices;
 
@@ -32,6 +32,12 @@ namespace DiceTowerNew
         private NPCRoomTitleData _minigameDatabase;
 
         private bool _isFTUECompleted;
+
+        /// <summary>
+        /// This property contains only information about how many values are added to die when it has effect adventage<br></br>
+        /// NOTE: This value required to be use in a general config. This information will be in TitleData.
+        /// </summary>
+        public const int WeaknessAdventageValue = 1;
 
         public LocalDB(GameAssetsManager assetDatabase)
         {
@@ -382,12 +388,12 @@ namespace DiceTowerNew
             };
         }
 
-        public EnemyRaceType[] GetCurrentEnemiesInCombat()
+        public EnemyBaseData[] GetCurrentEnemiesInCombat()
         {
-            return _enemiesInCombat.ToArray();
+            return _enemiesInCombat?.ToArray();
         }
 
-        public void WriteCurrentEnemiesInCombat(EnemyRaceType[] enemies)
+        public void WriteCurrentEnemiesInCombat(EnemyBaseData[] enemies)
         {
             _enemiesInCombat = enemies.ToList();
         }
@@ -468,6 +474,11 @@ namespace DiceTowerNew
         public void WriteFTUEValue(bool isCompleted)
         {
             _isFTUECompleted = isCompleted;
+        }
+
+        public int GetWeaknessAdventageValue()
+        {
+            return WeaknessAdventageValue;
         }
     }
 }
