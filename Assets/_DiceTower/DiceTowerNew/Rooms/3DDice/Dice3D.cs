@@ -68,9 +68,10 @@ namespace DiceTowerNew
 			startFrame = Time.frameCount;
 		}
 
-		public void Config(EntityDiceType entityDiceType)
+		public void Config(EntityDiceType entityDiceType, Effect effect)
 		{
 			this.entityType = entityDiceType;
+			this.effect =  effect;
 
 			InitialPosition();
 
@@ -130,7 +131,7 @@ namespace DiceTowerNew
 					TextMeshProUGUI item = faceValue[i];
 					item.color = targetColorText;
 					Image icon = faceIcon[i];
-                    icon.color = targetColorText;
+					icon.color = targetColorText;
 				
 				}
 			}

@@ -98,7 +98,7 @@ namespace DiceTowerNew
 			{
 				Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
 				dice3d.name += (i + 1).ToString();
-				dice3d.Config(EntityDiceType.Player/* equipmentDiceFace[i].EntityDiceType */);
+				dice3d.Config(EntityDiceType.Player/* equipmentDiceFace[i].EntityDiceType */,equipmentDiceFace[i].Effect);
 
 				// Assign icon and face number
 				for (int o = 0; o < dice3d.faceValue.Length; o++)

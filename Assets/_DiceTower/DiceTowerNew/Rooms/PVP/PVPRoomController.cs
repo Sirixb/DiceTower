@@ -125,6 +125,7 @@ namespace DiceTowerNew
 							Dices = msg.Equipment.Dices,
 							EquipmentType = msg.Equipment.EquipmentType,
 							RandomFacePosition = msg.DieValue-1,
+							Effect = msg.Equipment.Effect
 						}
 					},
 					false);
