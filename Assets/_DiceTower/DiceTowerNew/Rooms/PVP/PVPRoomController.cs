@@ -21,11 +21,13 @@ namespace DiceTowerNew
 			_enemy = null;
 			_playerDecision = PVPPlayerDecision.None;
 			_stealResult = PVPStealResultType.None;
-		}
+
+			RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
+        }
 
 		protected override async void OnInitialized(PlayerRunData runData, PVPRoomData roomData) 
 		{
-			base.OnInitialized(runData, roomData);
+            base.OnInitialized(runData, roomData);
             RoomUI.DiceUI.InteractableRollDiceButton(false);
 
             // Yield necessary to wait monobehaviour Start functions complete their calls
