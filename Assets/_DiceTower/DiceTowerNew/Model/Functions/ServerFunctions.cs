@@ -128,7 +128,7 @@ namespace DiceTowerNew
                     //if (i < 0)
                     {
                         // fix, from 1 to 3
-                        var roomsCount = random.Next(2, 4);
+                        var roomsCount = random.Next(1, 4);
 
                         // remove the "+3"
                         var count = roomsCount /* + 3 */;
@@ -144,7 +144,7 @@ namespace DiceTowerNew
 
                         // remove this, testing only.
                         //roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
-                         roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
+                        // roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
                         //roomsTypes[roomsTypes.Length - 1] = RoomType.PVP;
                         //roomsTypes[roomsTypes.Length - 1] = RoomType.Treasure;
 
