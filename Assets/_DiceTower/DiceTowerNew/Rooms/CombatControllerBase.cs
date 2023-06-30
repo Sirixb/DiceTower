@@ -150,6 +150,14 @@ namespace DiceTowerNew
             }
         }
 
+        public (Die,Effect)[] MergeUIDie((Die, Effect)[] dieCopy, int firstDieIndex, int secondDieIndex)
+        {
+            dieCopy[firstDieIndex].Item1.DieValue += dieCopy[secondDieIndex].Item1.DieValue;
+            List<(Die, Effect)> dieList = dieCopy.ToList();
+            dieList.RemoveAt(secondDieIndex);
+            return dieList.ToArray();
+        }
+
         protected virtual async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
         {
             if (msg.Success == ErrorCode.Success)
@@ -179,7 +187,76 @@ namespace DiceTowerNew
                 RoomUI.RevealEnemiesDice(Enemies.ToArray(), diceEnemies);
                 #endregion No-intuition implementation
 
-                await RoomUI.DiceUI.ShowDice(msg.Dice, diceInfo);
+                (Die, Effect)[] originalDice = msg.Dice;
+                if (Consts.IsAutobattleOn && Enemies[0].EnemyData as OrcEnemyData != null)
+                {
+                    (Die, Effect)[] diePriorityOrder = originalDice;
+                    diePriorityOrder = diePriorityOrder.OrderByDescending(x => x.Item1.DieValue).ToArray();
+
+                    var enemyDiceAndThresholds = Enemies
+                            ?.Where(x => x.EnemyData.IsAlive)
+                            ?.Where(x => x.EnemyData is IDiceAndThresholdBaseEnemyData)
+                            ?.SelectMany(x => (x.EnemyData as IDiceAndThresholdBaseEnemyData).EnemyDiceAndThresholds
+                                ?.Select(y => (Enemy: x, DieAndThreshold: y))
+                                ?.ToArray())
+                            ?.OrderByDescending(x => x.DieAndThreshold.CurrentValue)
+                            ?.ToList();
+
+                    int firstIndex = 0, secondIndex = 1;
+
+                    if (diePriorityOrder.Length > 3)
+                    {
+                        if (diePriorityOrder[2].Item1.DieValue + diePriorityOrder[1].Item1.DieValue > enemyDiceAndThresholds[2].DieAndThreshold.CurrentValue)
+                        {
+                            firstIndex = 1;
+                            secondIndex = 2;
+                        }
+                        else if (diePriorityOrder[1].Item1.DieValue + diePriorityOrder[0].Item1.DieValue > enemyDiceAndThresholds[2].DieAndThreshold.CurrentValue)
+                        {
+                            firstIndex = 0;
+                            secondIndex = 1;
+                        }
+                        else
+                        {
+                            firstIndex = 2;
+                            secondIndex = 3;
+                        }
+                    }
+                    else if (diePriorityOrder.Length > 2)
+                    {
+                        if (diePriorityOrder[1].Item1.DieValue + diePriorityOrder[0].Item1.DieValue > enemyDiceAndThresholds[2].DieAndThreshold.CurrentValue)
+                        {
+                            firstIndex = 0;
+                            secondIndex = 1;
+                        }
+                        else
+                        {
+                            firstIndex = 2;
+                            secondIndex = 3;
+                        }
+                    }
+                    firstIndex = originalDice.ToList().IndexOf(diePriorityOrder[firstIndex]);
+                    secondIndex = originalDice.ToList().IndexOf(diePriorityOrder[secondIndex]);
+                    (Die, Effect)[] dieCopy = MergeUIDie(msg.Dice, firstIndex, secondIndex);
+                    msg.Dice = dieCopy;
+                    _netSender.MergeDices(firstIndex, secondIndex);
+                }
+
+                //List<EquipmentFace> Equipments = new List<EquipmentFace>();
+                //Equipments.Add(new EquipmentFace()
+                //{
+                //    EquipmentType = diceInfo[0].EquipmentType,
+                //    Dices = diceInfo[0].Dices,
+                //    RandomFacePosition = diceInfo[0].RandomFacePosition,
+                //    FaceValue = new Die() { DieValue = diceInfo[0].FaceValue.DieValue + diceInfo[1].FaceValue.DieValue},
+                //});
+                //for (int i = 2; i < diceInfo.Length ; i++)
+                //{
+                //    Equipments.Add(diceInfo[i]);
+                //}
+                //diceInfo = Equipments.ToArray();
+
+                await RoomUI.DiceUI.ShowDice(msg.Dice, diceInfo, originalDice);
 
                 // Wait a little bit to enable the roll button (this tiem is used to show properly the dices)
                 await Task.Delay((int)(Consts.WaitToAbleEnemyInteract * 1000));

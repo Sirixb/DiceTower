@@ -154,5 +154,10 @@ namespace DiceTowerNew
         {
             throw new NotImplementedException();
         }
+
+        public void ReqMergeDices(int firstDiceIndex, int secondDiceIndex)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

@@ -38,6 +38,8 @@ namespace DiceTowerNew
         void ReqOrcCompTypeChange(C2S_ReqOrcBossCompTypeChange msg, Action<S2C_ResponseBase> onResult);
         void ReqRandomReward(C2S_ReqRandomReward msg, Action<S2C_ReqRandomReward> onResult);
         void ReqTreasureRoomWheelPieces(Action<S2C_ReqTreasureWheelPieces> onResult);
+
+        void ReqMergeDices(int firstDiceIndex, int secondDiceIndex);
     }
 
     public class ClientMsgSender
@@ -47,6 +49,11 @@ namespace DiceTowerNew
         public ClientMsgSender(IRequestHandler server)
         {
             _server = server;
+        }
+
+        public void MergeDices(int firstIndex, int secondIndex)
+        {
+            _server.ReqMergeDices(firstIndex, secondIndex);
         }
 
         public void ReqDiceRoll(int diceCount, Action<S2C_ReqDiceRoll> onResult)
