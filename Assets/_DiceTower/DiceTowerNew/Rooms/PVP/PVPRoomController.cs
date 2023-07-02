@@ -23,7 +23,9 @@ namespace DiceTowerNew
 			_enemy = null;
 			_playerDecision = PVPPlayerDecision.None;
 			_stealResult = PVPStealResultType.None;
-		}
+
+			RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
+        }
 
 		protected override void OnInitialized(PlayerRunData runData, PVPRoomData roomData, Action onInitializeFinish) 
 		{

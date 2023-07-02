@@ -18,6 +18,8 @@ namespace DiceTowerNew
 
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
         {
+            RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
+
             _enemiesInRoom = new List<NonHumanEnemy>();
         }
 

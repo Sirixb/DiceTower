@@ -9,6 +9,7 @@ namespace DiceTowerNew
 {
     public interface IRoomBase
     {
+        string RoomMusic { get; }
         RoomUIBase UI { get; }
         void OnClosed();
         public void OnInitialized(PlayerRunData runData, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<ActivityResult> onRoomActivityFinish);
@@ -30,6 +31,8 @@ namespace DiceTowerNew
         protected PoolManager PoolManager => _poolManager;
         RoomUIBase IRoomBase.UI => _roomUI;
 
+        public string RoomMusic { get; protected set; }
+
         /// <summary>
         /// </summary>
 
@@ -48,6 +51,7 @@ namespace DiceTowerNew
 
         public T RoomData => _roomData;
 
+
         public virtual void Update() { }
 
         void IRoomBase.OnInitialized(PlayerRunData runData, IRoomBaseData data, PoolManager poolManager, Canvas canvasRoom, Action<ActivityResult> onRoomActivityFinish)
@@ -59,6 +63,11 @@ namespace DiceTowerNew
             _poolManager = poolManager;
 
             RoomUI.OnInitialize();
+
+            if (!string.IsNullOrEmpty(RoomMusic))
+            {
+                AudioManager.PlayMusic(RoomMusic, true);
+            }
 
             OnInitialized(runData, (T)data);
         }
