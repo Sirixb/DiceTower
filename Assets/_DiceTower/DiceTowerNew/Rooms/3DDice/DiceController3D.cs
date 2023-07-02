@@ -30,7 +30,7 @@ namespace DiceTowerNew
 
 		private int countStoppedDice;
 		public bool IsDiceRolling { get; set; }
-		private EquipmentFace[] equipmentDiceFace;
+		private Equipment3D[] equipmentDiceFace;
 
 
 		[Header("Recording animation dice")]
@@ -40,31 +40,33 @@ namespace DiceTowerNew
 		[Header("Testing")]
 		[SerializeField] private bool testingDice = false;
 
-		void Update()
-		{
-#if UNITY_EDITOR
-			// testingDice = true;
-			Debug.Log(":::::::::<color=red>Delete</color> this section and turn False testingDice: " + testingDice);
-			if (testingDice)
-			{
-				if (Input.GetKeyDown(KeyCode.Space))
-				{
-					RollDice(requiredDice, null);
-				}
+//		void Update()
+//		{
+//#if UNITY_EDITOR
+//			// testingDice = true;
+//			Debug.Log(":::::::::<color=red>Delete</color> this section and turn False testingDice: " + testingDice);
+//			if (testingDice)
+//			{
+//				if (Input.GetKeyDown(KeyCode.Space))
+//				{
+//					RollDice(requiredDice, null);
+//				}
 
-				if (Input.GetKeyDown(KeyCode.R))
-				{
+//				if (Input.GetKeyDown(KeyCode.R))
+//				{
 
-					SceneManager.LoadScene("3DDice");
-				}
-			}
-#endif
-		}
+//					SceneManager.LoadScene("3DDice");
+//				}
+//			}
+//#endif
+//		}
 
 		//Main method
-		public void RollDice(int dices, EquipmentFace[] equipmentFace)
+		public void RollDice(int dices, Equipment3D[] equipmentFace)
 		{
-			IsDiceRolling = true;
+			ClearDices();
+
+            IsDiceRolling = true;
 			requiredDice = dices;
 			equipmentDiceFace = equipmentFace;
 
@@ -82,11 +84,11 @@ namespace DiceTowerNew
 		{
 			for (int i = 0; i < equipmentDiceFace.Length; i++)
 			{
-				EquipmentFace item = equipmentDiceFace[i];
+				Equipment3D item = equipmentDiceFace[i];
 
-				for (int o = 0; o < item.Dices.Length; o++)
+				for (int o = 0; o < item.Faces.Length; o++)
 				{
-					Debug.Log("Equipment Faces: " + item.Dices[o].DieValue + " " + item.EquipmentType + " Position " + item.RandomFacePosition + " Value " + item.FaceValue.DieValue);
+					Debug.Log("Equipment Faces: " + item.Faces[o].DieValue + " " + item.EquipmentType + " Position " + item.RandomFacePosition + " Value " + item.FaceValue.DieValue);
 
 				}
 			}
@@ -98,7 +100,7 @@ namespace DiceTowerNew
 			{
 				Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
 				dice3d.name += (i + 1).ToString();
-				dice3d.Config(EntityDiceType.Player/* equipmentDiceFace[i].EntityDiceType */,equipmentDiceFace[i].Effect);
+				dice3d.Config(EntityDiceType.Player, i/* equipmentDiceFace[i].EntityDiceType *//*,equipmentDiceFace[i].Effect*/);
 
 				// Assign icon and face number
 				for (int o = 0; o < dice3d.faceValue.Length; o++)
@@ -107,7 +109,7 @@ namespace DiceTowerNew
 					if (testingDice)
 						break;
 #endif
-					dice3d.faceValue[o].text = equipmentDiceFace[i].Dices[o].DieValue.ToString();
+					dice3d.faceValue[o].text = equipmentDiceFace[i].Faces[o].DieValue.ToString();
 					dice3d.faceIcon[o].sprite = diceIcons.GetSpriteById(equipmentDiceFace[i].EquipmentType.ToString());
 					dice3d.desiredFace = equipmentDiceFace[i].RandomFacePosition;
 				}
@@ -269,14 +271,14 @@ namespace DiceTowerNew
 			yield return new WaitForSeconds(1.5f);
 
 			IsDiceRolling = false;
-			ClearDices();
+			//ClearDices();
 		}
 
 		private void ClearDices()
 		{
 			foreach (var dice in dices)
 			{
-				Destroy(dice.gameObject);
+				DestroyImmediate(dice.gameObject);
 			}
 			dices.Clear();
 		}

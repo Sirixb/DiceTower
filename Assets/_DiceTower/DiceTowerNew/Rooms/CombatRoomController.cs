@@ -1,6 +1,8 @@
-﻿using System.Collections;
+﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -18,17 +20,27 @@ namespace DiceTowerNew
             _enemiesInRoom = new();
         }
 
-        protected override void OnInitialized(PlayerRunData runData, CombatRoomData roomData) 
+        protected override async void OnInitialized(PlayerRunData runData, CombatRoomData roomData, Action onInitializeFinish = null) 
         {
             _enemiesInRoom.Clear();
             AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.Combat);
 
-            base.OnInitialized(runData, roomData);
-            ShowBetPopUp(runData);
+            base.OnInitialized(
+                runData, 
+                roomData, 
+                () => 
+                { 
+                    ShowBetPopUp(runData);
+                    onInitializeFinish?.Invoke();
+                });
+
+            await InstantiateEnemyDice(roomData);
         }
 
         protected override void OnBetAccept(bool accepted)
         {
+			base.OnBetAccept(accepted);
+
             Debug.Log("Accept: " + accepted);
             _netSender.ReqDoubleBet(accepted, S2C_ReqDoubleBet);
         }
@@ -52,7 +64,13 @@ namespace DiceTowerNew
             }
         }
 
-        protected override void OnEnemyDieCliked(EnemyDieUI enemyDie, int enemyIndex, DiePairInfo dieInfo)
+        //protected override void OnEnemyDieCliked(EnemyDieUI enemyDie, int enemyIndex, DiePairInfo dieInfo)
+        //{
+        //    _currentComparison.CompType = ComparisonType.Threshold;
+        //    base.OnEnemyDieCliked(enemyDie, enemyIndex, dieInfo);
+        //}
+        
+        protected override void OnEnemyDieCliked(Dice3D enemyDie, int enemyIndex, DiePairInfo dieInfo)
         {
             _currentComparison.CompType = ComparisonType.Threshold;
             base.OnEnemyDieCliked(enemyDie, enemyIndex, dieInfo);
@@ -68,7 +86,7 @@ namespace DiceTowerNew
 
                 // Block dice Buttons
                 _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
-                RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
+                //RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
                 CheckAndDisplacePlayerDice();
             }

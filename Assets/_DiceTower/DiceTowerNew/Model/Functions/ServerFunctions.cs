@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine.UIElements;
 
 namespace DiceTowerNew
 {
@@ -22,10 +23,18 @@ namespace DiceTowerNew
             var combatRoomData = _db.GetCurrentRoomData() as CombatBaseData;
             var equipments = _db.GetEquipmentsData();
 
-
             #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
-            var enemies = UpdateEnemyEquipment(combatRoomData, false);
-            _db.WriteCurrentRoomData(combatRoomData);
+            EnemyBaseData[] enemies = null;
+            if (combatRoomData.IsUsingGenerateRoomDice)
+            {
+                combatRoomData.UseOnRollDiceValues();
+                enemies = _db.GetCurrentEnemiesInCombat();
+            }
+            else
+            { 
+                enemies = UpdateEnemyEquipment(combatRoomData);
+                _db.WriteCurrentRoomData(combatRoomData);
+            }
             #endregion No-intuition implementation
 
             // Randomizes the quipment order
@@ -38,7 +47,7 @@ namespace DiceTowerNew
             var diceData = new (Die, Effect)[combatRoomData.CurrentDiceCount];
             List<Equipment> equipmentTurn = new();
             int randomFacePosition = 0;
-            var extraDiceData = new(EquipmentType?,Die[],int,Die,Effect)[combatRoomData.CurrentDiceCount];
+            var extraDiceData = new Equipment3D[combatRoomData.CurrentDiceCount];
             for (int i = 0; i < diceData.Length; i++)
             {
                 var item = runEquipment.ElementAt(i);
@@ -49,7 +58,15 @@ namespace DiceTowerNew
                 var dieValue = equipment.Dices[randomFacePosition];
                 equipmentTurn.Add(equipment);
 
-                extraDiceData[i] = (equipment.EquipmentType,equipment.Dices,randomFacePosition,dieValue,equipment.Effect);
+                extraDiceData[i] = new Equipment3D(
+                    i,
+                    equipment.EquipmentType,
+                    equipment.Dices,
+                    randomFacePosition,
+                    dieValue, 
+                    EntityDiceType.Player,
+                    equipment.Effect);
+
                 diceData[i] = (dieValue, equipment.Effect);
             }
             _db.WritePlayerCurrentDices(diceData);
@@ -72,7 +89,7 @@ namespace DiceTowerNew
         }
 
         #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
-        private EnemyBaseData[] UpdateEnemyEquipment(CombatBaseData combatBaseData, bool isDoublingBet)
+        private EnemyBaseData[] UpdateEnemyEquipment(CombatBaseData combatBaseData, bool isOnlyDoubling = false)
         {
             EnemyBaseData[] enemies = combatBaseData switch
             {
@@ -85,7 +102,7 @@ namespace DiceTowerNew
             enemies
                 ?.Where(x => x is IDiceEnemyData)
                 ?.Select(x => x as IDiceEnemyData)?.ToList()
-                ?.ForEach(x => x.ModifyDice(isDoublingBet));
+                ?.ForEach(x => x.UpdateDice(isOnlyDoubling));
 
             return enemies;
         }
@@ -104,7 +121,7 @@ namespace DiceTowerNew
 
             var roomTypeProbabilities = new Dictionary<RoomType, float>
             {
-                { RoomType.Combat, 0.7f },
+                //{ RoomType.Combat, 0.7f },
                 { RoomType.PVP, 0.2f },
                 // { RoomType.Treasure, 0.1f },
                 // { RoomType.NPC, 0.1f },
@@ -377,6 +394,33 @@ namespace DiceTowerNew
                         break;
                 }
 
+                #region Enemies show values at start. This implementation is used because enemies required to show their at the begginning of the room.
+                // Check if the room is a combat room, and if it is, update the equipment of the enemies
+                if (room is CombatBaseData)
+                { 
+                    var combatBaseRoom = room as CombatBaseData;
+                    var enemies = UpdateEnemyEquipment(room as CombatBaseData);
+
+                    foreach (var enemy in enemies)
+                    {
+                        var dieEnemy = enemy as IDiceEnemyData;
+                        combatBaseRoom.RegisterEnemyDieInfo(
+                            enemy,
+                            dieEnemy.EquipmentsToUse?.Select(x => new Equipment3D()
+                            {
+                                EntityDiceType = EntityDiceType.Enemy,
+                                Faces = x.Dices,
+                                RandomFacePosition = x.SelectedFaceIndex,
+                                FaceValue = x.Dices[x.SelectedFaceIndex],
+                                EquipmentType = x.EquipmentType,
+                                Effect = x.Effect
+                            }).ToArray());
+                    }
+
+                    _db.WriteCurrentEnemiesInCombat(enemies);
+                }
+                #endregion Enemies show values at start.
+
                 rooms[floorIndex][roomIndex] = room;
 
                 _db.WriteRoomsData(rooms);
@@ -469,6 +513,10 @@ namespace DiceTowerNew
                             warlockRoomData.Boss.OnDoubleBet();
                             break;
                     }
+
+                    // Update the equipment of the enemies without change the current equipment (only add the bet values)s
+                    enemies = UpdateEnemyEquipment(roomData as CombatBaseData, true);
+
                     _db.WriteCurrentRoomData(roomData);
 
                     var currency = _db.GetCurrency();

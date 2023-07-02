@@ -1941,6 +1941,7 @@ GameObject:
   - component: {fileID: 919132147744278998}
   - component: {fileID: 919132147744278997}
   - component: {fileID: 3813660537413698731}
+  - component: {fileID: 8667618185846295359}
   m_Layer: 6
   m_Name: DiceV2FBX
   m_TagString: Untagged
@@ -2010,6 +2011,7 @@ MonoBehaviour:
   animator: {fileID: 3813660537413698731}
   childTransform: {fileID: 2994984307109081833}
   diceMaterial: {fileID: 2100000, guid: 5cf8f0473e3d370429644d681fe45c85, type: 2}
+  diceMesh: {fileID: 1582579645758335375}
   desiredFace: 5
   entityType: 0
   effect: 4
@@ -2064,6 +2066,17 @@ Animator:
   m_HasTransformHierarchy: 1
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
+--- !u!210 &8667618185846295359
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4709895779432248232}
+  m_Enabled: 1
+  m_SortingLayerID: 1064510673
+  m_SortingLayer: 1
+  m_SortingOrder: -50
 --- !u!1 &5349786622835075022
 GameObject:
   m_ObjectHideFlags: 0

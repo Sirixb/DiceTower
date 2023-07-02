@@ -1,6 +1,7 @@
 ﻿using DG.Tweening;
 using DiceTower;
 using Doozy.Runtime.Reactor.Animators;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,12 +23,13 @@ namespace DiceTowerNew
         [SerializeField] protected Transform dieFacingParent;
         [SerializeField] protected Transform diePlayerFacingParent, dieEnemyFacingParent;
 
+        /// <summary>Main 3D dice controller. Used only for spawn 3d dice</summary>
+        [SerializeField] private EnemyDiceController3D _enemyDiceController3D;
         [field: SerializeField] public Transform HeroContainer { get; protected set; }
         private Coroutine _waitForFeedbackEnds;
 
         protected CanvasGroup CanvasGroup { get; private set; }
         protected PoolManager PoolManager { get; private set; }
-        public IEnemyBase[] Enemies { get; private set; }
         public PlayerStatsUI StatsUI => _statsUI;
         public PlayerDiceUIControl DiceUI => _diceUI;
         public BetUIControl BetUIControl => _betController;
@@ -69,6 +71,11 @@ namespace DiceTowerNew
             heroRectTransform.offsetMin = heroRectTransform.offsetMax = Vector2.zero;
 
             return _heroController;
+        }
+
+        public async Task<Dictionary<IEnemyBase, Dice3D[]>> RollEnemyDice3D(Dictionary<IEnemyBase, Equipment3D[]> equipments3D)
+        {
+            return await _enemyDiceController3D.RollDice(equipments3D);
         }
 
         /// <summary>

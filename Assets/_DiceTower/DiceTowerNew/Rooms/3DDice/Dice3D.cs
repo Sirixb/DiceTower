@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using DiceTowerNew;
 using TMPro;
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
@@ -21,6 +22,7 @@ namespace DiceTowerNew
 		[SerializeField] private Animator animator;
 		[SerializeField] private Transform childTransform;
 		[SerializeField] private Material diceMaterial;
+		[SerializeField] private MeshFilter diceMesh;
 
 		[Range(0, 5)]
 		public int desiredFace = 0;
@@ -32,9 +34,6 @@ namespace DiceTowerNew
 		public TextMeshProUGUI[] faceValue;
 		public Image[] faceIcon;
 
-		[Space(5)]
-
-		private Vector3 initialTransformPosition;
 		private Quaternion initialTransformRotation;
 		private Quaternion initialChildTransformRotation;
 
@@ -63,17 +62,22 @@ namespace DiceTowerNew
 
 		internal bool isContacWithArena;
 
-		void Start()
+		public int DieIndex { get; private set; }
+		public Bounds DieBound => diceMesh.mesh.bounds;
+        public Vector3 InitialTransformPosition { get; private set; }
+
+        void Start()
 		{
 			startFrame = Time.frameCount;
 		}
 
-		public void Config(EntityDiceType entityDiceType, Effect effect)
+		public void Config(EntityDiceType entityDiceType, int dieIndex/*, Effect effect*/)
 		{
 			this.entityType = entityDiceType;
-			this.effect =  effect;
+			DieIndex = dieIndex;
+            //this.effect =  effect;
 
-			InitialPosition();
+            InitialPosition();
 
 			if (entityType == EntityDiceType.Player)
 				PlayerRigidbodyConfig();
@@ -83,7 +87,17 @@ namespace DiceTowerNew
 			SetColorHex();
 		}
 
-		private void SetColorHex()
+		public void UpdateDesireFace(string newValue)
+		{
+			faceValue[desiredFace].text = newValue;
+		}
+
+		public void SetActiveDie(bool isActive)
+		{ 
+			gameObject.SetActive(isActive);
+		}
+
+        private void SetColorHex()
 		{
 			switch (effect)
 			{
@@ -157,7 +171,7 @@ namespace DiceTowerNew
 
 		public void InitialPosition()
 		{
-			initialTransformPosition = transform.position;
+			InitialTransformPosition = transform.position;
 			initialTransformRotation = transform.rotation;
 			initialChildTransformRotation = childTransform.rotation;
 		}
@@ -244,7 +258,7 @@ namespace DiceTowerNew
 
 		public void SetInitialDiceState()
 		{
-			transform.position = initialTransformPosition;
+			transform.position = InitialTransformPosition;
 			// transform.rotation = initialTransformRotation;
 			transform.rotation = rotation;
 			rigidBody.velocity = force;
@@ -288,7 +302,8 @@ namespace DiceTowerNew
 				yield return null;
 			}
 
-			AnimationSizeOn();
+			if (entityType == EntityDiceType.Player)
+                AnimationSizeOn();
 		}
 
 		public void DisablePhysics()

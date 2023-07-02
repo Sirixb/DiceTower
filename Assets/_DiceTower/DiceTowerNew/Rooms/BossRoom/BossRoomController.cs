@@ -21,15 +21,20 @@ namespace DiceTowerNew
             _enemiesInRoom = new List<NonHumanEnemy>();
         }
 
-        protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
+        protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData, Action onInitializeFinish)
         {
-            base.OnInitialized(runData, roomData);
+            base.OnInitialized(
+                runData, 
+                roomData, 
+                () => 
+                { 
+                    ShowBetPopUp(runData);
+                    onInitializeFinish?.Invoke();
+                });
             AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.Combat);
-
             await Task.Yield();
-
-
-            ShowBetPopUp(runData);
+         
+            await InstantiateEnemyDice(roomData);
         }
 
         protected override void CheckPairsComparison()
@@ -57,7 +62,7 @@ namespace DiceTowerNew
                 _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
 
                 //_boss.InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
-                RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
+                //RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
                 CheckAndDisplacePlayerDice();
             }
@@ -97,6 +102,7 @@ namespace DiceTowerNew
 
         protected override void OnBetAccept(bool accepted)
         {
+			base.OnBetAccept(accepted);
             _netSender.ReqBossDoubleBet(accepted, S2C_ReqDoubleBet);
         }
 

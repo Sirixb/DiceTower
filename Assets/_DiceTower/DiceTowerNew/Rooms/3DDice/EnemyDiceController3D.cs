@@ -1,6 +1,10 @@
+using DG.Tweening;
+using PixelCrushers;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -8,98 +12,107 @@ namespace DiceTowerNew
 {
 	public partial class EnemyDiceController3D : MonoBehaviour
 	{
-		[Range(1, 6)][SerializeField] private int requiredDice = 1;
 		public GameObject dicePrefab;
-		[HideInInspector] public List<Dice3D> dices;
-
-		[Space(5)]
-		[Header("Spawn enemy dice Positions")]
-		public Transform[] spawn;
-
-		
-		[Header("Grid enemy dice positions")]
-		[SerializeField] private Transform[] grid1;
-		[SerializeField] private Transform[] grid2;
-		[SerializeField] private Transform[] grid3;
-		[SerializeField] private Transform[] grid4;
-		[SerializeField] private Transform[] grid5;
-		[SerializeField] private Transform[] grid6;
 
 		[Header("Face Icons")]
 		[SerializeField] private IconEquipmentDB diceIcons;
 
-		private int countStoppedDice;
-		public bool IsDiceRolling { get; set; }
-		private EquipmentFace[] equipmentDiceFace;
+        [Header("Recording animation dice")]
+        [SerializeField] private int recordingFrameLeght = 800;
 
+        [Header("Testing")]
+        [SerializeField] private bool testingDice = false;
 
-		[Header("Recording animation dice")]
-		[SerializeField] private int recordingFrameLeght = 800;
-		[SerializeField] private List<RecordedAnimation> recordingData;
+        private Dictionary<IEnemyBase, Dice3D[]> _diceDictionary;
+		private List<RecordedAnimation> recordingData;
 
-		[Header("Testing")]
-		[SerializeField] private bool testingDice = false;
+        private int countStoppedDice;
+        public bool IsDiceRolling { get; set; }
 
-		void Update()
+        //Main method
+        public async Task<Dictionary<IEnemyBase, Dice3D[]>> RollDice(Dictionary<IEnemyBase, Equipment3D[]> enemiesCompendiumDictionary)
 		{
-#if UNITY_EDITOR
-			// testingDice = true;
-			Debug.Log(":::::::::<color=red>Delete</color> this section and turn False testingDice: " + testingDice);
-			if (testingDice)
-			{
-				if (Input.GetKeyDown(KeyCode.E))
-				{
-					RollDice(requiredDice, null);
-				}
+            _diceDictionary = new();
+            recordingData = new();
+            IsDiceRolling = true;
+			var totalDiceCount = enemiesCompendiumDictionary.Select(x => x.Value.Length).Sum();
 
-				if (Input.GetKeyDown(KeyCode.R))
-				{
-
-					SceneManager.LoadScene("3DDice");
-				}
-			}
-#endif
-		}
-
-		//Main method
-		public void RollDice(int dices, EquipmentFace[] equipmentFace)
-		{
-			IsDiceRolling = true;
-			requiredDice = dices;
-			equipmentDiceFace = equipmentFace;
-			
-
-			for (int i = 0; i < requiredDice; i++)
+			// Create a list of recorded animation for the total dice count registered
+            for (int i = 0; i < totalDiceCount; i++)
 			{
 				recordingData.Add(new RecordedAnimation());
 			}
 
-			CreateDice();
-			SimulatePhysics();
-		}
-
-		//Test 
-		private void ShowEquipmentValues()
-		{
-			for (int i = 0; i < equipmentDiceFace.Length; i++)
+			// Iterate for each enemy data and create enemy dice instance according the information
+			foreach (var item in enemiesCompendiumDictionary)
 			{
-				EquipmentFace item = equipmentDiceFace[i];
-
-				for (int o = 0; o < item.Dices.Length; o++)
-				{
-					Debug.Log("Equipment Faces: " + item.Dices[o].DieValue + " " + item.EquipmentType + " Position " + item.RandomFacePosition + " Value " + item.FaceValue.DieValue);
-
-				}
+                _diceDictionary.Add(item.Key, CreateEnemyDice(item.Key.EnemyUIControl.ElementParent, item.Value));
 			}
-		}
 
-		private void CreateDice()
+			//SimulatePhysics();
+			await DiceRotation();
+
+            return _diceDictionary;
+        }
+
+		public async Task DiceRotation()
 		{
-			for (int i = 0; i < requiredDice; i++)
+            // Get a reference of every evemy dice instantiated
+            var allDice = _diceDictionary.SelectMany(x => x.Value).ToArray();
+			var completedSequences = 0;
+
+			// Rotate the dice for a random time
+			for (var i = 0; i < allDice.Length; i++)
 			{
-				Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
-				dice3d.name += (i + 1).ToString();
-				dice3d.Config(EntityDiceType.Enemy/* equipmentDiceFace[i].EntityDiceType */,equipmentDiceFace[i].Effect);
+				var die3D = allDice[i];
+				var diceSecuence = DOTween.Sequence();
+                diceSecuence.onComplete += () => completedSequences += 1;
+
+                diceSecuence.Append(die3D.transform.DORotate(Vector3.one * 360, 0.4f, RotateMode.FastBeyond360).SetEase(Ease.Linear).SetLoops(7));
+                diceSecuence.Append(die3D.transform.DORotate(die3D.angles[die3D.desiredFace], 1.50f, RotateMode.FastBeyond360).SetEase(Ease.OutElastic));
+            }
+
+			// Wait until all dice are completed
+			while (completedSequences < allDice.Length)
+			{
+				await Task.Yield();
+			}
+        }
+
+		////Test 
+		//private void ShowEquipmentValues(EquipmentFace[] equipmentFaces)
+		//{
+		//	for (int i = 0; i < equipmentFaces.Length; i++)
+		//	{
+		//		EquipmentFace item = equipmentFaces[i];
+
+		//		for (int o = 0; o < item.Dices.Length; o++)
+		//		{
+		//			Debug.Log("Equipment Faces: " + item.Dices[o].DieValue + " " + item.EquipmentType + " Position " + item.RandomFacePosition + " Value " + item.FaceValue.DieValue);
+
+		//		}
+		//	}
+		//}
+
+		private Dice3D[] CreateEnemyDice(Transform parent, Equipment3D[] equipmentsInfo)
+		{
+			var diceInstances = new List<Dice3D>();
+			for (int i = 0; i < equipmentsInfo.Length; i++)
+			{
+				var equipment = equipmentsInfo[i];
+				//var weakness = equipment.Effect;
+
+				var newParent = CreateVoidParent();
+                var dice3d = Instantiate(dicePrefab, newParent).GetComponent<Dice3D>();
+				var realHeight = (1 * newParent.rect.height) / dice3d.DieBound.size.y;
+
+				dice3d.transform.localScale = Vector3.one * realHeight;
+
+                dice3d.name += (i + 1).ToString();
+				dice3d.desiredFace = equipment.RandomFacePosition;
+
+				// TODO: Check if is necessary to save the index into the equipment value
+                dice3d.Config(EntityDiceType.Enemy, i/* equipmentDiceFace[i].EntityDiceType *//*, weakness*/);
 
 				// Assign icon and face number
 				for (int o = 0; o < dice3d.faceValue.Length; o++)
@@ -108,21 +121,40 @@ namespace DiceTowerNew
 					if (testingDice)
 						break;
 #endif
-					dice3d.faceValue[o].text = equipmentDiceFace[i].Dices[o].DieValue.ToString();
-					dice3d.faceIcon[o].sprite = diceIcons.GetSpriteById(equipmentDiceFace[i].EquipmentType.ToString());
-					dice3d.desiredFace = equipmentDiceFace[i].RandomFacePosition;
+					dice3d.faceValue[o].text = equipment.Faces[o].DieValue.ToString();
+					dice3d.faceIcon[o].sprite = diceIcons.GetSpriteById(equipment.EquipmentType.ToString());
 				}
 
-				dices.Add(dice3d);
+                diceInstances.Add(dice3d);
 			}
+			return diceInstances.ToArray();
+
+			RectTransform CreateVoidParent()
+			{ 
+				var newParent = new GameObject("EnemyDieParent").AddComponent<RectTransform>();
+				newParent.SetParent(parent);
+				newParent.transform.localPosition = Vector3.zero + new Vector3(0, 0, 5);
+				newParent.transform.localScale = Vector3.one;
+
+				newParent.sizeDelta = Vector3.one;
+                newParent.anchorMin = new Vector2(0.5f, 0);
+                newParent.anchorMax = new Vector2(0.5f, 1);
+                newParent.offsetMin = newParent.offsetMax = Vector2.zero;
+
+				newParent.sizeDelta = new(newParent.rect.height, newParent.sizeDelta.y);
+
+				return newParent;
+            }
 		}
 
 		public void SimulatePhysics()
 		{
+			// Get a reference of every evemy dice instantiated
+			var allDice = _diceDictionary.SelectMany(x => x.Value).ToArray();
 
 			Physics.autoSimulation = false;
 
-			foreach (var dice in dices)
+			foreach (var dice in _diceDictionary.SelectMany(x => x.Value))
 			{
 				dice.SetDiceState();
 			}
@@ -130,11 +162,11 @@ namespace DiceTowerNew
 			//Record Dice Simulation
 			for (int i = 0; i < recordingFrameLeght; i++)
 			{
-				for (int j = 0; j < dices.Count; j++)
+				for (int j = 0; j < allDice.Length; j++)
 				{
-					Vector3 position = dices[j].transform.position;
-					Quaternion rotation = dices[j].transform.rotation;
-					bool hasStopped = dices[j].CheckDiceHasStopped();
+					Vector3 position = allDice[j].transform.position;
+					Quaternion rotation = allDice[j].transform.rotation;
+					bool hasStopped = allDice[j].CheckDiceHasStopped();
 					// print(dices[j].name + hasStopped);
 					RecordedFrame frame = new RecordedFrame(position, rotation, hasStopped);
 					recordingData[j].recordedAnimation.Add(frame);
@@ -143,13 +175,13 @@ namespace DiceTowerNew
 				Physics.Simulate(Time.fixedDeltaTime);
 			}
 
-
-			//Face predicction
-			for (int i = 0; i < dices.Count; i++)
+			// Iterate foreach dice and set the face to show
+			for (int i = 0; i < allDice.Length; i++)
 			{
-				Dice3D dice = dices[i];
-				var index = dice.FindFaceResult();
-				Debug.Log("Prediccion: " + dice.GetFaceDetector()[index].name + "   Dice: " + dices[i].name);
+				var currentDice = allDice[i];
+
+				var faceResultIndex = currentDice.FindFaceResult();
+				Debug.Log("Prediccion: " + currentDice.GetFaceDetector()[faceResultIndex].name + "   Dice: " + currentDice.name);
 			}
 
 			//for (int i = 0; i < dices.Count; i++)
@@ -168,7 +200,7 @@ namespace DiceTowerNew
 			Physics.autoSimulation = true;
 
 			//Replay Dice Simulation
-			foreach (var dice in dices)
+			foreach (var dice in allDice)
 			{
 				dice.Rotate(dice.desiredFace);
 				dice.DisablePhysics();
@@ -181,25 +213,28 @@ namespace DiceTowerNew
 
 		private IEnumerator PlayDiceAnimations()
 		{
+            // Get a reference of every evemy dice instantiated
+            var allDice = _diceDictionary.SelectMany(x => x.Value).ToArray();
 
-			for (int i = 0; i < recordingFrameLeght; i++)
+			// TODO: CHECK IF THE RECORDING NEEDS TO HAVE A STRENGHT LINK WITH THE DIE INSTANTIATED
+            for (int i = 0; i < recordingFrameLeght; i++)
 			{
 				for (int j = 0; j < recordingData.Count; j++)
 				{
 					Vector3 position = recordingData[j].recordedAnimation[i].position;
 					Quaternion rotation = recordingData[j].recordedAnimation[i].rotation;
-					dices[j].transform.position = position;
-					dices[j].transform.rotation = rotation;
+                    allDice[j].transform.position = position;
+                    allDice[j].transform.rotation = rotation;
 
 					if (recordingData[j].recordedAnimation[i].isNotMoving == true)
 					{
-						// Debug.Log("Dado quieto: " + dices[j].name);
-						dices[j].CheckDiceState();
+                        // Debug.Log("Dado quieto: " + dices[j].name);
+                        allDice[j].CheckDiceState();
 						continue;
 					}
 				}
 				//All dices stopped?
-				if (countStoppedDice == dices.Count)
+				if (countStoppedDice == _diceDictionary.Count)
 				{
 					AllDicesStop();
 					break;
@@ -224,42 +259,44 @@ namespace DiceTowerNew
 
 		private IEnumerator SetDiceToGrid()
 		{
+            // Get a reference of every evemy dice instantiated
+            var allDice = _diceDictionary.SelectMany(x => x.Value).ToArray();
 
-			yield return new WaitForSeconds(.2f);
+            yield return new WaitForSeconds(.2f);
 
 			List<Coroutine> moveCoroutines = new List<Coroutine>();
 
 			Transform[] gridSelected = new Transform[0];
-			switch (dices.Count)
-			{
-				case 1:
-					gridSelected = grid1;
-					break;
-				case 2:
-					gridSelected = grid2;
-					break;
-				case 3:
-					gridSelected = grid3;
-					break;
-				case 4:
-					gridSelected = grid4;
-					break;
-				case 5:
-					gridSelected = grid5;
-					break;
-				case 6:
-					gridSelected = grid6;
-					break;
-				default:
-					break;
-			}
+			//switch (_diceDictionary.Count)
+			//{
+			//	case 1:
+			//		gridSelected = grid1;
+			//		break;
+			//	case 2:
+			//		gridSelected = grid2;
+			//		break;
+			//	case 3:
+			//		gridSelected = grid3;
+			//		break;
+			//	case 4:
+			//		gridSelected = grid4;
+			//		break;
+			//	case 5:
+			//		gridSelected = grid5;
+			//		break;
+			//	case 6:
+			//		gridSelected = grid6;
+			//		break;
+			//	default:
+			//		break;
+			//}
 
 			//Move and show dice result
-			for (int i = 0; i < dices.Count; i++)
+			for (int i = 0; i < allDice.Length; i++)
 			{
-				Dice3D dice = dices[i];
-				// Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position));
-				// moveCoroutines.Add(moveCoroutine);
+				Dice3D dice = allDice[i];
+				Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(dice.transform.position));
+				moveCoroutines.Add(moveCoroutine);
 			}
 
 			foreach (var coroutine in moveCoroutines)
@@ -270,16 +307,19 @@ namespace DiceTowerNew
 			yield return new WaitForSeconds(1.5f);
 
 			IsDiceRolling = false;
-			ClearDices();
+			//ClearDices();
 		}
 
 		private void ClearDices()
 		{
-			foreach (var dice in dices)
+            // Get a reference of every evemy dice instantiated
+            var allDice = _diceDictionary.SelectMany(x => x.Value).ToArray();
+
+            foreach (var dice in allDice)
 			{
 				Destroy(dice.gameObject);
 			}
-			dices.Clear();
+			_diceDictionary.Clear();
 		}
 
 		[Serializable]

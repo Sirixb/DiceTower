@@ -22,7 +22,7 @@ namespace DiceTowerNew
             _assetManager = assetManager;
         }
 
-        protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data)
+        protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data, Action onInitializeFinish)
         {
             Debug.Log("Treasure Room");
 

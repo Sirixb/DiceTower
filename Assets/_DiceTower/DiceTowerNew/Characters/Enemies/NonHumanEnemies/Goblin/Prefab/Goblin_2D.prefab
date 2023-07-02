@@ -648,7 +648,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1085651153596987512}
-  - {fileID: 2449333203690956660}
+  - {fileID: 486501469058705586}
   - {fileID: 3154551121690115571}
   m_Father: {fileID: 0}
   m_RootOrder: 0
@@ -680,12 +680,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75c07bf893861944bb7eb9fe51439da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _elementParent: {fileID: 2449333203690956660}
+  <ElementParent>k__BackingField: {fileID: 486501469058705586}
   _skeletonRendererCustomMaterials: {fileID: 6288653262069758050}
   _uiAnimator: {fileID: 8427912877304820709}
   _turnFeedback: {fileID: 7053432013978633713}
   _damageText: {fileID: 2646538276839468890}
-  _enemyDiePrefab: {fileID: 0}
   _increaseScalePercentageNormalized: 0.2
 --- !u!1 &5541183920050014516
 GameObject:
@@ -695,7 +694,7 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 2449333203690956660}
+  - component: {fileID: 486501469058705586}
   m_Layer: 0
   m_Name: Die_Parent
   m_TagString: Untagged
@@ -703,15 +702,15 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &2449333203690956660
-Transform:
+--- !u!224 &486501469058705586
+RectTransform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5541183920050014516}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 12.5, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -719,6 +718,11 @@ Transform:
   m_Father: {fileID: 8384396520917727067}
   m_RootOrder: 1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 12.5}
+  m_SizeDelta: {x: 10, y: 5}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1001 &7474574511486941025
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -834,7 +838,7 @@ PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2
   m_Modification:
-    m_TransformParent: {fileID: 2449333203690956660}
+    m_TransformParent: {fileID: 486501469058705586}
     m_Modifications:
     - target: {fileID: 4047809535776377419, guid: fab17835b8664ef449fc0a220fe1b4b1,
         type: 3}
@@ -1014,7 +1018,7 @@ PrefabInstance:
     - target: {fileID: 4568954020708071534, guid: fab17835b8664ef449fc0a220fe1b4b1,
         type: 3}
       propertyPath: m_SizeDelta.y
-      value: 5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4568954020708071534, guid: fab17835b8664ef449fc0a220fe1b4b1,
         type: 3}

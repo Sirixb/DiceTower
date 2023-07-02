@@ -22,7 +22,7 @@ namespace DiceTowerNew {
 	{
 		public (Die, Effect)[] Dice { get; set; }
 		public SetType Set { get; set; }
-		public (EquipmentType?, Die[], int, Die, Effect)[] DicesInfo { get; set; }
+		public Equipment3D[] DicesInfo { get; set; }
 		public Equipment[] Equipment{get; set;}
 		public EnemyBaseData[] Enemies { get; set; }
 

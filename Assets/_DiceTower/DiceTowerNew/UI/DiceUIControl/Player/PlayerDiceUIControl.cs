@@ -20,13 +20,15 @@ namespace DiceTowerNew
 		private int _maxDices;
 		private Canvas _canvas;
 		private PoolManager _pool;
-		private List<PlayerDieUI> _dices;
-		private Action<PlayerDieUI, DiePairInfo> _onDieClicked;
+		//private List<PlayerDieUI> _dices;
+		//private Action<PlayerDieUI, DiePairInfo> _onDieClicked;
+		private Action<Dice3D, DiePairInfo> _onDieClicked;
 		
 		[SerializeField] private DiceController3D _diceController3D;
 		[SerializeField] private DiceSlider _diceSlider;
 
-		public Dictionary<PlayerDieUI, (DiePairInfo dieParInfo, Effect dieEffect)> Dices { get; private set; }
+		//public Dictionary<PlayerDieUI, (DiePairInfo dieParInfo, Effect dieEffect)> Dices { get; private set; }
+		public Dictionary<Dice3D, Equipment3D> Dices { get; private set; }
 
 		private void Start()
 		{
@@ -34,7 +36,20 @@ namespace DiceTowerNew
 			_diceSlider.onThresholdReached.AddListener(_OnRollDice);
 		}
 
-		public void Init(int maxDices, PoolManager pool, Canvas canvas, Action<PlayerDieUI, DiePairInfo> onDieClicked)
+		//public void Init(int maxDices, PoolManager pool, Canvas canvas, Action<PlayerDieUI, DiePairInfo> onDieClicked)
+		//{
+		//	_maxDices = maxDices;
+		//	_pool = pool;
+		//	_canvas = canvas;
+
+		//	_onDieClicked = onDieClicked;
+		//	Dices = new();
+
+		//	_diceController3D = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
+		//	SpawnDices(maxDices);
+		//}
+		
+		public void Init(int maxDices, PoolManager pool, Canvas canvas, Action<Dice3D, DiePairInfo> onDieClicked)
 		{
 			_maxDices = maxDices;
 			_pool = pool;
@@ -44,26 +59,26 @@ namespace DiceTowerNew
 			Dices = new();
 
 			_diceController3D = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
-			SpawnDices(maxDices);
+			SpawnDices(maxDices, false);
 		}
 
 		public void SpawnDices(int maxDices, bool isRollButtonInteractable = true)
 		{
-			_dices = new List<PlayerDieUI>();
+			//_dices = new List<PlayerDieUI>();
 			_parent?.DestroyChildren();
 
-			var totalDiceToSpawn = maxDices - _dices.Count;
+			//var totalDiceToSpawn = maxDices - _dices.Count;
 
-			if (totalDiceToSpawn > 0)
-			{
-				for (int i = 0; i < totalDiceToSpawn; i++)
-				{
-					var die = _pool.Spawn<PlayerDieUI>(PoolType.PlayerDicePool, Consts.IDs.PlayerDieAssetBundleID, _parent.transform.position, _parent);
-					die.Configure(_canvas);
+			//if (totalDiceToSpawn > 0)
+			//{
+			//	for (int i = 0; i < totalDiceToSpawn; i++)
+			//	{
+			//		var die = _pool.Spawn<PlayerDieUI>(PoolType.PlayerDicePool, Consts.IDs.PlayerDieAssetBundleID, _parent.transform.position, _parent);
+			//		die.Configure(_canvas);
 				 
-					_dices.Add(die);
-				}
-			}
+			//		_dices.Add(die);
+			//	}
+			//}
 
 			Restart(isRollButtonInteractable);
 		}
@@ -96,88 +111,88 @@ namespace DiceTowerNew
 			SetActiveRollDiceButton(interactableRollButton);
 			InteractableRollDiceButton(interactableRollButton);
 
-			for (int i = 0; i < _dices.Count; i++)
-			{
-				_dices[i].SetPairedStatus(false);
-				_dices[i].SetActiveDie(false);
-			}
+			//for (int i = 0; i < _dices.Count; i++)
+			//{
+			//	_dices[i].SetPairedStatus(false);
+			//	_dices[i].SetActiveDie(false);
+			//}
 		}
 
-		public async Task ShowDice((Die die, Effect effect)[] dice,EquipmentFace[] equipmentFaces , bool interactable = true)
+		public async Task ShowDice(Equipment3D[] equipmentFaces, bool interactable = true)
 		{
-			
-			_diceController3D.RollDice(dice.Length, equipmentFaces);
-	
-			while (_diceController3D.IsDiceRolling)
+			_diceController3D.RollDice(equipmentFaces.Length, equipmentFaces);
+
+            while (_diceController3D.IsDiceRolling)
 			{ 
 				await Task.Yield();
 			}
-			Dices.Clear();
+			Dices = _diceController3D.dices.ToDictionary(x => x, x => equipmentFaces.FirstOrDefault(y => y.EquipmentIndex == x.DieIndex));
+            //Dices.Clear();
 
-			for (int i = 0; i < _dices.Count; i++)
-			{
-				// copying the values to use it with the delegate object
+            //for (int i = 0; i < _dices.Count; i++)
+            //{
+            //	// copying the values to use it with the delegate object
 
-				if(i >= dice.Length)
-				{
-					_dices[i].gameObject.SetActive(false);
+            //	if(i >= dice.Length)
+            //	{
+            //		_dices[i].gameObject.SetActive(false);
 
-					DieInteraction(i, false); // not neccessary
-					
-					continue;
-				}
+            //		DieInteraction(i, false); // not neccessary
 
-				var die = _dices[i];
+            //		continue;
+            //	}
 
-				die.SetValue(dice[i].Item1.DieValue.ToString());
-				die.SetActiveDie(true);
+            //	var die = _dices[i];
 
-				die.SetDieColor(Utils.GetDieEffectColor(dice[i].effect));
-				DieInteraction(i, interactable);
+            //	die.SetValue(dice[i].Item1.DieValue.ToString());
+            //	die.SetActiveDie(true);
 
-				var index = i;
-				var value = dice[index].die.DieValue;
-				var effect = dice[index].effect;
-				Dices.Add(die, (new DiePairInfo(index, value), effect));
+            //	die.SetDieColor(Utils.GetDieEffectColor(dice[i].effect));
+            //	DieInteraction(i, interactable);
 
-				die.SetOnDieClickEvent(() =>
-				{
-					_onDieClicked?.Invoke(die, new(index, value));
-				});
-			}
+            //	var index = i;
+            //	var value = dice[index].die.DieValue;
+            //	var effect = dice[index].effect;
+            //	Dices.Add(die, (new DiePairInfo(index, value), effect));
 
-			// Wait for the next frame until the die component ends to activate and configure each die in layout
-			await Task.Yield();
-			_layoutGroup.enabled = true;
-			LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
+            //	die.SetOnDieClickEvent(() =>
+            //	{
+            //		_onDieClicked?.Invoke(die, new(index, value));
+            //	});
+            //}
 
-			// Wait another frame until the layout is rebuilded; once it's finished, set dice starting positions and disable the layout again
-			await Task.Yield();
-			_dices
-				?.Where(x => x.gameObject.activeInHierarchy)
-				?.ToList()
-				?.ForEach(x => 
-				{
-					x.SetStartingPosition();
-				});
+            // Wait for the next frame until the die component ends to activate and configure each die in layout
+            //await Task.Yield();
+            //_layoutGroup.enabled = true;
+            //LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
 
-			_layoutGroup.enabled = false;
-		}
+            // Wait another frame until the layout is rebuilded; once it's finished, set dice starting positions and disable the layout again
+            //await Task.Yield();
+            //_dices
+            //	?.Where(x => x.gameObject.activeInHierarchy)
+            //	?.ToList()
+            //	?.ForEach(x => 
+            //	{
+            //		x.SetStartingPosition();
+            //	});
 
-		public PlayerDieUI GetDieUI(int index)
-		{
-			return _dices[index];
-		}
-		public PlayerDieUI[] GetDiceUI()
-		{
-			return _dices?.ToArray();
-		}
+            //_layoutGroup.enabled = false;
+        }
 
-		public void DieInteraction(int index, bool enabled)
-		{
-			_dices[index].EnabledButton(enabled);
-		}
+        //public PlayerDieUI GetDieUI(int index)
+        //{
+        //	return _dices[index];
+        //}
+        //public PlayerDieUI[] GetDiceUI()
+        //{
+        //	return _dices?.ToArray();
+        //}
+
+        //public void DieInteraction(int index, bool enabled)
+        //{
+        //	_dices[index].EnabledButton(enabled);
+        //}
 
 
-	}
+    }
 }

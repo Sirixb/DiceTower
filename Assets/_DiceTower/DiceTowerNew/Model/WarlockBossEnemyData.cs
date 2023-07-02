@@ -142,9 +142,10 @@ namespace DiceTowerNew
                 foreach (var item in EquipmentsToUse)
                 {
                     var enemyEquipment = (item as IDiceAndThresholdEnemy);
-                    var randomDie = item.Dices[random.Next(0, item.Dices.Length)];
+                    var randomIndex = random.Next(0, item.Dices.Length);
+                    var randomDie = item.Dices[randomIndex];
 
-                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet);
+                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet, randomIndex);
                 }
             }
         }
