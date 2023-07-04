@@ -103,10 +103,10 @@ namespace DiceTowerNew
 			}
 		}
 
-		public async Task ShowDice((Die die, Effect effect)[] dice,EquipmentFace[] equipmentFaces , bool interactable = true)
+		public async Task ShowDice((Die die, Effect effect)[] dice,EquipmentFace[] equipmentFaces, (Die die, Effect effect)[] originalDice, bool interactable = true)
 		{
 			
-			_diceController3D.RollDice(dice.Length, equipmentFaces);
+			_diceController3D.RollDice(originalDice.Length, equipmentFaces);
 	
 			while (_diceController3D.IsDiceRolling)
 			{ 

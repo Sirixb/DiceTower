@@ -101,25 +101,25 @@ namespace DiceTowerNew
                         _netSender.ReqOrcDoubleBet(msg.Bet.IsBetDoubled, (msg) => {
                             // Instantiate the enemies from the room data
                             
-
                             CombatRoomData combatRoomData = new CombatRoomData();
 
-                            NonHumanEnemyData[] enemiesData = { new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                            var enemiesData = msg.Enemies.TakeLast(msg.Enemies.Length - 1)?.Select(x=>x as NonHumanEnemyData).ToArray();
                             combatRoomData.Enemies = enemiesData;
 
-                            _enemiesInRoom = RoomUI.InstantiateOrcEnemies(enemiesData);
+                            var result = RoomUI.InstantiateOrcEnemies(enemiesData);
+                            _enemiesInRoom = _enemiesInRoom.Concat(result).ToList();
 
-                            for (int i = 0; i < _enemiesInRoom.Count; i++)
+                            for (int i = 0; i < enemiesData.Length; i++)
                             {
                                 // Initialize the enemies from the interface and set the callback for when they are clicked
-                                ((IEnemyBase)_enemiesInRoom[i]).Init(
+                                ((IEnemyBase)_enemiesInRoom[i+1]).Init(
                                     combatRoomData.Enemies[i],
                                     OnEnemyDieCliked,
                                     _camera,
                                     PoolManager);
 
                                 // Enemies cannot be clicked before the player rolls the dices
-                                _enemiesInRoom[i].InteractionEnabled(false);
+                                _enemiesInRoom[i+1].InteractionEnabled(false);
                             }
                         });
                 }
@@ -133,6 +133,7 @@ namespace DiceTowerNew
                         enemy.UpdateData(newEnemyData);
                         enemy.OnBetIncreased();
                     }
+                    RoomUI.DiceUI.SpawnDices(_enemiesInRoom.Count);
                 }
             }
 

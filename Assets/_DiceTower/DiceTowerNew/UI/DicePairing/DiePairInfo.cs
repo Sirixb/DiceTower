@@ -3,8 +3,8 @@ namespace DiceTowerNew
 {
     public struct DiePairInfo
     {
-        public int Index { get; }
-        public int? Value { get; }
+        public int Index { get; set; }
+        public int? Value { get; set;}
 
         public DiePairInfo(int index, int? value)
         {
