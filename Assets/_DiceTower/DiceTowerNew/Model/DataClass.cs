@@ -419,7 +419,7 @@ namespace DiceTowerNew
                 // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
                 EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
                     ?.Take(EquipmentsToUseQuantity)
-                    ?.Select(x => (EnemyEquipment)x.Clone())
+                    ?.Select(x => x.Clone<EnemyEquipment>())
                     ?.ToList();
 
                 // Set Die current value according the equipments that the enemy has
@@ -428,19 +428,21 @@ namespace DiceTowerNew
                 {
                     var enemyEquipment = (item as IDiceAndThresholdEnemy);
                     var randomIndex = random.Next(0, item.Dices.Length);
-                    var randomDie = item.Dices[randomIndex];
-
-                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet, randomIndex);
                     var dieFaces = (enemyEquipment as EnemyEquipment).Dices;
 
                     for (var i = 0; i < dieFaces.Length; i++)
                     {
+                        // Create a new die with the current value of the die plus the value to add on double bet (if the enemy has a double bet)
                         dieFaces[i] = new Die()
                         {
                             DieValue = dieFaces[i].DieValue + CurrentDiceValueToAddOnDoubleBet,
                             IsCritic = dieFaces[i].IsCritic
                         };
                     }
+
+                    // Set the new value of the die
+                    var randomDie = dieFaces[randomIndex];
+                    enemyEquipment.SetValue(randomDie.DieValue, randomIndex);
                 }
             }
         }
@@ -535,12 +537,24 @@ namespace DiceTowerNew
     public class EnemyEquipment : Equipment, IDiceAndThresholdEnemy
     {
         public int CurrentValue { get; set; }
-        public int DiceAndThresholdIndex { get; }
+        public int DiceAndThresholdIndex { get; private set; }
         public int SelectedFaceIndex { get; set; }
 
         public EnemyEquipment(int dieIndex)
         {
             DiceAndThresholdIndex = dieIndex;
+        }
+        
+        public EnemyEquipment() { }
+
+        public override T Clone<T>()
+        {
+            var clone = base.Clone<EnemyEquipment>();
+            clone.CurrentValue = CurrentValue;
+            clone.DiceAndThresholdIndex = DiceAndThresholdIndex;
+            clone.SelectedFaceIndex = SelectedFaceIndex;
+
+            return clone as T;
         }
     }
 
@@ -736,7 +750,7 @@ namespace DiceTowerNew
             };
 
             EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
-                ?.Select(x => (EnemyEquipment)x.Clone())
+                ?.Select(x => x.Clone<EnemyEquipment>())
                 ?.ToList();
 
             DiceAndThresholdAvailableCount = GetDiceAndThresholdBaseCount();
@@ -780,7 +794,7 @@ namespace DiceTowerNew
             };
 
             EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
-                ?.Select( x => (EnemyEquipment)x.Clone())
+                ?.Select( x => x.Clone<EnemyEquipment>())
                 ?.ToList();
 
             Weakness = Effect.Electricity;
@@ -849,7 +863,7 @@ namespace DiceTowerNew
             };
 
             EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
-                ?.Select(x => (EnemyEquipment)x.Clone())
+                ?.Select(x => x.Clone<EnemyEquipment>())
                 ?.ToList();
 
             Weakness = Effect.Curse;
@@ -1027,7 +1041,7 @@ namespace DiceTowerNew
     }
 
     [Serializable]
-    public class Equipment : ICloneable
+    public class Equipment
     {
         public EquipmentType EquipmentType { get; set; }
         public AbstractEnum EquipValue { get; set; } // Set the actual equioment enum (sword, helmet, boots etc..)
@@ -1041,9 +1055,25 @@ namespace DiceTowerNew
             Dices = new Die[6];
         }
 
-        public object Clone()
+        public Equipment(EquipmentType equipmentType, AbstractEnum equipValue, int level, Die[] dices, Effect effect)
         {
-            return MemberwiseClone();
+            EquipmentType = equipmentType;
+            EquipValue = equipValue;
+            Level = level;
+            Dices = dices;
+            Effect = effect;
+        }
+
+        public virtual T Clone<T>() where T: Equipment, new()
+        {
+            return new T()
+            {
+                EquipmentType = EquipmentType,
+                EquipValue = EquipValue,
+                Level = Level,
+                Dices = Dices.ToArray(), 
+                Effect = Effect 
+            };
         }
     }
 

@@ -78,7 +78,7 @@ namespace DiceTowerNew
             };
 
             EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
-                ?.Select(x => (EnemyEquipment)x.Clone())
+                ?.Select(x => x.Clone<EnemyEquipment>())
                 ?.ToList();
 
             EnemyCompanions = new EnemyRaceType[2]
