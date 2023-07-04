@@ -85,6 +85,16 @@ namespace DiceTowerNew
             return diceResponse;
         }
 
+        public void MergeDices(int firstDiceIndex,int secondDiceIndex)
+        {
+            var dices = _db.GetPlayerCurrentDices();
+            dices[firstDiceIndex] = (new Die() { DieValue = dices[firstDiceIndex].die.DieValue + dices[secondDiceIndex].die.DieValue , IsCritic = dices[firstDiceIndex].die.IsCritic }, dices[firstDiceIndex].effect);
+            var diceList = dices.ToList();
+            diceList.RemoveAt(secondDiceIndex);
+            dices = diceList.ToArray();
+            _db.WritePlayerCurrentDices(dices);
+        }
+
         private SetType GetHighestPossibleValidSet((Die, Effect)[] dices)
         {
             // do the calculations for the possible set,
@@ -130,9 +140,9 @@ namespace DiceTowerNew
             var roomTypeProbabilities = new Dictionary<RoomType, float>
             {
                 { RoomType.Combat, 0.6f },
-                //{ RoomType.PVP, 0.2f },
-                //{ RoomType.Treasure, 0.1f },
-                //{ RoomType.NPC, 0.1f },
+                { RoomType.PVP, 0.2f },
+                { RoomType.Treasure, 0.1f },
+                { RoomType.NPC, 0.1f },
             };
 
             if (towerInfo == null)
@@ -283,7 +293,7 @@ namespace DiceTowerNew
 
                             //OrcEncounters
                             int orcProbability = random.Next(0, 10);
-                            if (orcProbability >= 11)
+                            if (orcProbability >= 8)
                             {
                                 enemies = new NonHumanEnemyData[1];
                                 enemies[0] = new OrcEnemyData(0) { Weakness = Effect.Curse };
@@ -504,6 +514,7 @@ namespace DiceTowerNew
                             {
                                 enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
                                 combatRoomData.Enemies = new NonHumanEnemyData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                                _db.WriteCurrentEnemiesInCombat(enemies);
                             }
                             else
                             { 
@@ -770,10 +781,10 @@ namespace DiceTowerNew
             // Create weakness variables but set them only if the enemy is a nonhuman
             var diff = pair.EnemyDiceAndThresholdValue - playerDieTuple.die.DieValue;
 
-            if (playerDieTuple.die.DieValue != pair.PlayerDieValue)
-            {
-                throw new Exception("Fatal error, player dice is not the same!");
-            }
+            //if (playerDieTuple.die.DieValue != pair.PlayerDieValue)
+            //{
+            //    throw new Exception("Fatal error, player dice is not the same!");
+            //}
 
             // If the enemy is a nonhuman, get the weakness and check if the player die effect is the same
             if (enemyData is NonHumanEnemyData)

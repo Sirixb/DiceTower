@@ -59,6 +59,7 @@ namespace DiceTowerNew
         public List<NonHumanEnemy> InstantiateOrcEnemies(NonHumanEnemyData[] Enemies)
         {
             var enemiesToUse = new List<NonHumanEnemy>();
+            
 
             for (var i = 0; i < Enemies.Length; i++)
             {

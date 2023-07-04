@@ -129,8 +129,14 @@ namespace DiceTowerNew
 							RandomFacePosition = msg.DieValue-1,
 							Effect = msg.Equipment.Effect
 						}
-					},
-					false);
+					}
+					//,
+					//new (Die, Effect)[]
+					//{
+					//	(new Die() { DieValue = msg.DieValue, IsCritic = false },
+					//	Effect.None)
+					//}
+					, false);
 
 				await Task.Delay((int)(Consts.WaitToShowStealDie * 1000));
 				RoomUI.DiceUI.Restart(false);
