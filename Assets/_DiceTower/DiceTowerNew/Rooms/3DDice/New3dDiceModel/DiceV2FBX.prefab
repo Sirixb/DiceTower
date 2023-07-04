@@ -191,12 +191,12 @@ Canvas:
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
-  m_OverrideSorting: 0
+  m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 25
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 1064510673
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!114 &560352568
 MonoBehaviour:
@@ -293,12 +293,12 @@ Canvas:
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
-  m_OverrideSorting: 0
+  m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 25
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 1064510673
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!114 &625886432
 MonoBehaviour:
@@ -531,12 +531,12 @@ Canvas:
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
-  m_OverrideSorting: 0
+  m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 25
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 1064510673
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!114 &1232566094
 MonoBehaviour:
@@ -921,12 +921,12 @@ Canvas:
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
-  m_OverrideSorting: 0
+  m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 25
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 1064510673
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!114 &4983129145596627892
 MonoBehaviour:
@@ -1023,12 +1023,12 @@ Canvas:
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
-  m_OverrideSorting: 0
+  m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 25
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 1064510673
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!114 &6737433778456274449
 MonoBehaviour:
@@ -1473,12 +1473,12 @@ Canvas:
   m_PlaneDistance: 100
   m_PixelPerfect: 0
   m_ReceivesEvents: 1
-  m_OverrideSorting: 0
+  m_OverrideSorting: 1
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 25
-  m_SortingLayerID: 0
-  m_SortingOrder: 0
+  m_SortingLayerID: 1064510673
+  m_SortingOrder: 10
   m_TargetDisplay: 0
 --- !u!114 &2327785537915913676
 MonoBehaviour:
@@ -2008,13 +2008,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   rigidBody: {fileID: 919132147744278998}
   colliderDice: {fileID: 919132147744278999}
-  animator: {fileID: 3813660537413698731}
   childTransform: {fileID: 2994984307109081833}
-  diceMaterial: {fileID: 2100000, guid: 5cf8f0473e3d370429644d681fe45c85, type: 2}
-  diceMesh: {fileID: 1582579645758335375}
+  diceMeshFilter: {fileID: 1582579645758335375}
+  dieMeshRenderer: {fileID: 96209786144453719}
   desiredFace: 5
   entityType: 0
-  effect: 4
+  effect: 0
   faceDetector:
   - {fileID: 3809706675118384829}
   - {fileID: 3506311491620471139}
@@ -2039,13 +2038,6 @@ MonoBehaviour:
   smoothTimeSpeed: 0.2
   distanceThreshold: 0.2
   maxTurnSpeed: 20
-  angles:
-  - {x: 270, y: 0, z: 0}
-  - {x: -180, y: 90, z: 0}
-  - {x: 0, y: 0, z: -90}
-  - {x: 0, y: 0, z: 90}
-  - {x: 0, y: 180, z: 0}
-  - {x: 90, y: 270, z: 0}
 --- !u!95 &3813660537413698731
 Animator:
   serializedVersion: 5

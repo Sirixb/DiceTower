@@ -100,6 +100,11 @@ namespace DiceTowerNew
             IsUsingGenerateRoomDice = false;
         }
 
+        public void ClearEnemyDiceInfo()
+        {
+            EnemyDiceInfo.Clear();
+        }
+
         public void RegisterEnemyDieInfo(EnemyBaseData enemy, Equipment3D[] diceInfo)
         {
             if (EnemyDiceInfo == null)
@@ -406,7 +411,39 @@ namespace DiceTowerNew
         public List<EnemyEquipment> EquipmentsToUse { get; set; }
 
         public int EquipmentsToUseQuantity { get; }
-        public abstract void OnRevealDice();
+        public virtual void OnRevealDice() 
+        {
+            // Add another die to the enemy
+            if (BaseEquipments is not null and { Length: > 0 })
+            {
+                // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
+                EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
+                    ?.Take(EquipmentsToUseQuantity)
+                    ?.Select(x => (EnemyEquipment)x.Clone())
+                    ?.ToList();
+
+                // Set Die current value according the equipments that the enemy has
+                var random = new Random();
+                foreach (var item in EquipmentsToUse)
+                {
+                    var enemyEquipment = (item as IDiceAndThresholdEnemy);
+                    var randomIndex = random.Next(0, item.Dices.Length);
+                    var randomDie = item.Dices[randomIndex];
+
+                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet, randomIndex);
+                    var dieFaces = (enemyEquipment as EnemyEquipment).Dices;
+
+                    for (var i = 0; i < dieFaces.Length; i++)
+                    {
+                        dieFaces[i] = new Die()
+                        {
+                            DieValue = dieFaces[i].DieValue + CurrentDiceValueToAddOnDoubleBet,
+                            IsCritic = dieFaces[i].IsCritic
+                        };
+                    }
+                }
+            }
+        }
 
 
         #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
@@ -414,11 +451,34 @@ namespace DiceTowerNew
         {
             if (isOnlyDoubling)
             {
+                // Search for new equipments unnused to add
+                var newEquipmentsToAdd = BaseEquipments
+                    ?.Where(baseEquip => !EquipmentsToUse.Any(usedEquip => baseEquip.DiceAndThresholdIndex == usedEquip.DiceAndThresholdIndex))
+                    ?.Take(EquipmentsToUseQuantity - EquipmentsToUse.Count)
+                    ?.ToList();
+
+                // Add new equipments to use according to the quantity of equipments to use
+                if (newEquipmentsToAdd is not null and { Count: > 0 })
+                {
+                    EquipmentsToUse.AddRange(newEquipmentsToAdd);
+                }
+
                 // Update only the dice that are in the list of equipments to use
                 foreach (var item in EquipmentsToUse)
                 {
                     var enemyEquipment = (item as IDiceAndThresholdEnemy);
                     enemyEquipment.SetValue(enemyEquipment.CurrentValue + CurrentDiceValueToAddOnDoubleBet, enemyEquipment.SelectedFaceIndex);
+
+                    var dieFaces = (enemyEquipment as EnemyEquipment).Dices;
+
+                    for (var i = 0; i < dieFaces.Length; i++)
+                    {
+                        dieFaces[i] = new Die()
+                        {
+                            DieValue = dieFaces[i].DieValue + CurrentDiceValueToAddOnDoubleBet,
+                            IsCritic = dieFaces[i].IsCritic
+                        };
+                    }
                 }
             }
             else
@@ -559,6 +619,7 @@ namespace DiceTowerNew
         /// <param name="baseEquipments"></param>
         public HumanEnemyData(int equipmentToUseQuantity, EnemyEquipment[] baseEquipments)
         {
+            EnemyIndex = 0;
             EquipmentsToUseQuantity = equipmentToUseQuantity;
             BaseEquipments = baseEquipments;
         }
@@ -580,32 +641,6 @@ namespace DiceTowerNew
             ConcealmentLevel += 1;
             EquipmentsToUseQuantity += 1;
         }
-
-
-        public void OnRevealDice()
-        {
-            // Add another die to the enemy
-            if (BaseEquipments is not null and { Length: > 0 })
-            {
-                // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
-                EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
-                    ?.Take(EquipmentsToUseQuantity)
-                    ?.Select(x => (EnemyEquipment)x.Clone())
-                    ?.ToList();
-
-                // Set Die current value according the equipments that the enemy has
-                var random = new Random();
-                foreach (var item in EquipmentsToUse)
-                {
-                    var enemyEquipment = (item as IDiceAndThresholdEnemy);
-                    var randomIndex = random.Next(0, item.Dices.Length);
-                    var randomDie = item.Dices[randomIndex];
-
-                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet, randomIndex);
-                }
-            }
-        }
-
     }
 
     /// <summary>Class used for each enemy that share caracteristics with other enemies. This class is used for PVE enemies</summary>
@@ -700,36 +735,16 @@ namespace DiceTowerNew
                 new EnemyEquipment(0) { Dices = dice1 },
             };
 
-            EquipmentsToUse = BaseEquipments.ToList();
+            EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
+                ?.Select(x => (EnemyEquipment)x.Clone())
+                ?.ToList();
+
             DiceAndThresholdAvailableCount = GetDiceAndThresholdBaseCount();
         }
 
         public override int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
         {
             return EquipmentsToUse?.ElementAtOrDefault(diceAndThresholdIndex)?.CurrentValue;
-        }
-
-        void IDiceEnemyData.OnRevealDice()
-        {
-            if (EquipmentsToUse is not null and { Count: > 0 })
-            {
-                // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
-                EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
-                    ?.Take(EquipmentsToUseQuantity)
-                    ?.Select(x => (EnemyEquipment)x.Clone())
-                    ?.ToList();
-
-                // Set Die current value according the equipments that the enemy has
-                var random = new Random();
-                foreach (var item in EquipmentsToUse)
-                {
-                    var enemyEquipment = (item as IDiceAndThresholdEnemy);
-                    var randomIndex = random.Next(0, item.Dices.Length);
-                    var randomDie = item.Dices[randomIndex];
-
-                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet, randomIndex);
-                }
-            }
         }
     }
 
@@ -764,7 +779,9 @@ namespace DiceTowerNew
                 new EnemyEquipment(0) { Dices = dice1 },
             };
 
-            EquipmentsToUse = BaseEquipments.ToList();
+            EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
+                ?.Select( x => (EnemyEquipment)x.Clone())
+                ?.ToList();
 
             Weakness = Effect.Electricity;
         }
@@ -787,29 +804,6 @@ namespace DiceTowerNew
             //        EquipmentsToUse[i].Dices[j] = dice;
             //    }
             //}
-        }
-
-        void IDiceEnemyData.OnRevealDice()
-        {
-            if (EquipmentsToUse is not null and { Count: > 0 })
-            {
-                // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
-                EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
-                    ?.Take(EquipmentsToUseQuantity)
-                    ?.Select(x => (EnemyEquipment)x.Clone())
-                    ?.ToList();
-
-                // Set Die current value according the equipments that the enemy has
-                var random = new Random();
-                foreach (var item in EquipmentsToUse)
-                {
-                    var enemyEquipment = (item as IDiceAndThresholdEnemy);
-                    var randomIndex = random.Next(0, item.Dices.Length);
-                    var randomDie = item.Dices[randomIndex];
-
-                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet, randomIndex);
-                }
-            }
         }
 
         public override int? GetDiceAndThresholdValue(int diceAndThresholdIndex)
@@ -854,7 +848,9 @@ namespace DiceTowerNew
                 new EnemyEquipment(0) { Dices = dice1 },
             };
 
-            EquipmentsToUse = BaseEquipments.ToList();
+            EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
+                ?.Select(x => (EnemyEquipment)x.Clone())
+                ?.ToList();
 
             Weakness = Effect.Curse;
         }
@@ -867,29 +863,6 @@ namespace DiceTowerNew
         public override void OnDoubleBet()
         {
             base.OnDoubleBet();
-        }
-
-        void IDiceEnemyData.OnRevealDice()
-        {
-            if (EquipmentsToUse is not null and { Count: > 0 })
-            {
-                // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
-                EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
-                    ?.Take(EquipmentsToUseQuantity)
-                    ?.Select(x => (EnemyEquipment)x.Clone())
-                    ?.ToList();
-
-                // Set Die current value according the equipments that the enemy has
-                var random = new Random();
-                foreach (var item in EquipmentsToUse)
-                {
-                    var enemyEquipment = (item as IDiceAndThresholdEnemy);
-                    var randomIndex = random.Next(0, item.Dices.Length);
-                    var randomDie = item.Dices[randomIndex];
-
-                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet, randomIndex);
-                }
-            }
         }
 
         public override int? GetDiceAndThresholdValue(int diceAndThresholdIndex)

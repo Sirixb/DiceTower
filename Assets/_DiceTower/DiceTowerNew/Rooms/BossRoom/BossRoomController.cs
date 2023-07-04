@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DiceTower;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -14,7 +15,9 @@ namespace DiceTowerNew
         protected WarlockBossRoomData _roomData;
         private List<NonHumanEnemy> _enemiesInRoom;
 
-        protected override List<IEnemyBase> Enemies => _enemiesInRoom?.Select(x => x as IEnemyBase)?.ToList();
+        protected override List<IEnemyBase> Enemies => _enemiesInRoom
+            ?.Where(x => x is not null and { EnemyData: not null and { IsAlive: true } })
+            ?.Select(x => x as IEnemyBase)?.ToList();
 
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
         {
@@ -23,23 +26,19 @@ namespace DiceTowerNew
             _enemiesInRoom = new List<NonHumanEnemy>();
         }
 
-        protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData, Action onInitializeFinish)
+        protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
         {
-            base.OnInitialized(
-                runData, 
-                roomData, 
-                () => 
-                { 
-                    ShowBetPopUp(runData);
-                    onInitializeFinish?.Invoke();
-                });
-            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.Combat);
+            base.OnInitialized(runData, roomData);
             await Task.Yield();
-         
-            await InstantiateEnemyDice(roomData);
+
+            await InstantiateEnemyDice(new List<EnemyBaseData> { roomData.Boss }.Concat(roomData.CompanionsData).ToArray());
+            await Task.Yield();
+
+            ShowBetPopUp(runData);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.Combat);
         }
 
-        protected override void CheckPairsComparison()
+        protected override async void CheckPairsComparison()
         {
             if (_currentComparison.IsValid)
             {
@@ -66,7 +65,7 @@ namespace DiceTowerNew
                 //_boss.InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
                 //RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
-                CheckAndDisplacePlayerDice();
+                await CheckAndDisplacePlayerDice();
             }
 
             if (_pairing.Count == RoomData.CurrentDiceCount)
@@ -83,7 +82,18 @@ namespace DiceTowerNew
         {
             base.OnRollDice();
         }
+        protected override async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
+        {
+            if (msg.Success == ErrorCode.Success)
+            {
+                if (!msg.IsFirstRoll)
+                {
+                    await InstantiateEnemyDice(msg.Enemies);
+                }
 
+                base.S2C_ReqDiceRollReceive(msg);
+            }
+        }
         protected override void InstanceEnemy(WarlockBossRoomData roomData)
         {
             _boss = RoomUI.InstantiateEnemy(roomData);
@@ -108,13 +118,12 @@ namespace DiceTowerNew
             _netSender.ReqBossDoubleBet(accepted, S2C_ReqDoubleBet);
         }
 
-        protected override void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
+        protected override async void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
         {
             if (msg.Success == ErrorCode.Success)
             {
                 if (msg.Bet.IsBetDoubled)
                 {
-
                     RoomUI.SetBossLifeValue(_roomData.Boss.StartingLife, _roomData.Boss.StartingLife);
 
                     _enemiesInRoom.AddRange(RoomUI.InstantiateCompanions(_roomData).ToList());
@@ -134,12 +143,12 @@ namespace DiceTowerNew
                         {
                             enemy.OnBetIncreased();
                         }
-
                     }
 
                     Debug.Log("Total enemies: " + _enemiesInRoom.Count);
 
                     RoomUI.DiceUI.SpawnDices(_enemiesInRoom.Count - 1 + _roomData.StartingDiceCount);
+                    await InstantiateEnemyDice(msg.Enemies?.TakeLast(msg.Enemies.Length - 1)?.ToArray());
                 }
             }
 
@@ -175,7 +184,7 @@ namespace DiceTowerNew
 
                 for (int i = 0; i < res.Results.Length; i++)
                 {
-                    var bossComparisonResult = res.Results[i] as PairCompareBossResult;
+                    var bossComparisonResult = res.Results[i] as PairCompareNonHumanResult;
                     Debug.Log(bossComparisonResult.CanEnemyReceiveDamage);
                     Debug.Log(GetComparisonLog(bossComparisonResult));
 

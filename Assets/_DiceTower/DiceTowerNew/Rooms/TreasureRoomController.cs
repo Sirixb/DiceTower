@@ -24,7 +24,7 @@ namespace DiceTowerNew
 			RoomMusic = Consts.IDs.Audio.MusicClip.StoreMenu;
         }
 
-        protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data, Action onInitializeFinish)
+        protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data)
         {
             Debug.Log("Treasure Room");
 

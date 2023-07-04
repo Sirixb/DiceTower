@@ -72,7 +72,7 @@ namespace DiceTowerNew
             OnInitialized(runData, (T)data);
         }
 
-        protected abstract void OnInitialized(PlayerRunData runData, T data, Action onInitializeFinish = null);
+        protected abstract void OnInitialized(PlayerRunData runData, T data);
 
         /// <summary>Clean and close room's resources.</summary>
         void IRoomBase.OnClosed()

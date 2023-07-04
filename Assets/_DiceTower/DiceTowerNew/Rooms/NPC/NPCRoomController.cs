@@ -34,7 +34,7 @@ namespace DiceTowerNew
             _dialogueSystemController = dialogueSystemController;
         }
 
-        protected override async void OnInitialized(PlayerRunData runData, NPCRoomData data, Action onInitializeFinish)
+        protected override async void OnInitialized(PlayerRunData runData, NPCRoomData data)
         {
             Debug.Log("<color=cyan>NPC Room Initialized</color>");
             await Task.Yield();

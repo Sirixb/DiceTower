@@ -22,6 +22,7 @@ namespace DiceTowerNew
             var playerData = _db.GetPlayerData();
             var combatRoomData = _db.GetCurrentRoomData() as CombatBaseData;
             var equipments = _db.GetEquipmentsData();
+            var isFirstRoll = combatRoomData.IsUsingGenerateRoomDice;
 
             #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
             EnemyBaseData[] enemies = null;
@@ -78,6 +79,8 @@ namespace DiceTowerNew
             diceResponse.Enemies = enemies;
             diceResponse.WeaknessAdventageValue = _db.GetWeaknessAdventageValue();
             diceResponse.Success = ErrorCode.Success;
+            diceResponse.CombatBaseData = combatRoomData;
+            diceResponse.IsFirstRoll = isFirstRoll;
 
             return diceResponse;
         }
@@ -99,9 +102,14 @@ namespace DiceTowerNew
                 _ => throw new NotImplementedException(),
             };
 
-            enemies
+            enemies = enemies
+                ?.Where(x => x is not null and { IsAlive: true })
                 ?.Where(x => x is IDiceEnemyData)
-                ?.Select(x => x as IDiceEnemyData)?.ToList()
+                ?.ToArray();
+            
+            enemies
+                ?.Select(x => x as IDiceEnemyData)
+                ?.ToList()
                 ?.ForEach(x => x.UpdateDice(isOnlyDoubling));
 
             return enemies;
@@ -115,16 +123,16 @@ namespace DiceTowerNew
 
             var random = new Random();
 
-            var floorsCount = 4;//random.Next(3, 7);
+            var floorsCount = 8;//random.Next(3, 7);
 
             var towerInfo = _db.GetCurrentTowerInfo();
 
             var roomTypeProbabilities = new Dictionary<RoomType, float>
             {
-                //{ RoomType.Combat, 0.7f },
-                { RoomType.PVP, 0.2f },
-                // { RoomType.Treasure, 0.1f },
-                // { RoomType.NPC, 0.1f },
+                { RoomType.Combat, 0.6f },
+                //{ RoomType.PVP, 0.2f },
+                //{ RoomType.Treasure, 0.1f },
+                //{ RoomType.NPC, 0.1f },
             };
 
             if (towerInfo == null)
@@ -270,7 +278,7 @@ namespace DiceTowerNew
                 {
                     case RoomType.Combat:
                         {
-                            var randomRooms = 4;//UnityEngine.Random.Range(1, 5);
+                            var randomRooms = UnityEngine.Random.Range(1, 5);
                             var enemies = new NonHumanEnemyData[randomRooms];
 
                             //OrcEncounters
@@ -517,6 +525,38 @@ namespace DiceTowerNew
                     // Update the equipment of the enemies without change the current equipment (only add the bet values)s
                     enemies = UpdateEnemyEquipment(roomData as CombatBaseData, true);
 
+                    #region Enemies show values at Doubled bet. This implementation is used because enemies required to show their at the doubling bet.
+                    // Check if the room is a combat room, and if it is, update the equipment of the enemies
+                    if (roomData is CombatBaseData)
+                    {
+                        var combatBaseRoom = roomData as CombatBaseData;
+                        combatBaseRoom.ClearEnemyDiceInfo();
+
+                        foreach (var enemy in enemies)
+                        {
+                            var dieEnemy = enemy as IDiceEnemyData;
+                            combatBaseRoom.RegisterEnemyDieInfo(
+                                enemy,
+                                dieEnemy.EquipmentsToUse?.Select(x => new Equipment3D()
+                                {
+                                    EntityDiceType = EntityDiceType.Enemy,
+                                    Faces = x.Dices,
+                                    RandomFacePosition = x.SelectedFaceIndex,
+                                    FaceValue = new Die() 
+                                    { 
+                                        DieValue = x.CurrentValue, 
+                                        IsCritic = x.Dices[x.SelectedFaceIndex].IsCritic, 
+                                    },
+                                    EquipmentType = x.EquipmentType,
+                                    Effect = x.Effect
+                                }).ToArray());
+                        }
+
+                        _db.WriteCurrentEnemiesInCombat(enemies);
+                    }
+                    #endregion Enemies show values at Doubled bet.
+
+
                     _db.WriteCurrentRoomData(roomData);
 
                     var currency = _db.GetCurrency();
@@ -571,7 +611,7 @@ namespace DiceTowerNew
                     // Get the enemy data depending on the room type
                     if (currentRoom is CombatRoomData)
                     {
-                        enemyData = (currentRoom as CombatRoomData).Enemies.FirstOrDefault(x => x.EnemyIndex == pair.EnemyIndex);
+                        enemyData = (currentRoom as CombatRoomData).Enemies.FirstOrDefault(x => x.IsAlive && x.EnemyIndex == pair.EnemyIndex);
                     }
                     else if (currentRoom is PVPRoomData)
                     {
@@ -685,7 +725,7 @@ namespace DiceTowerNew
             switch (currentRoom)
             {
                 case CombatRoomData combatRoom:
-                    var enemy = combatRoom?.Enemies?.FirstOrDefault(x => x.EnemyIndex == pair.EnemyIndex);
+                    var enemy = combatRoom?.Enemies?.FirstOrDefault(x => x.IsAlive && x.EnemyIndex == pair.EnemyIndex);
 
                     // If the enemy is not null and is an IDiceEnemyData, get the value of the die that before was hidden
                     if (enemy is not null and IDiceEnemyData or IThresholdEnemyData)

@@ -35,13 +35,76 @@ RectTransform:
   - {fileID: 6014843951647472221}
   - {fileID: 1408190032951232945}
   m_Father: {fileID: 2919198639204134327}
-  m_RootOrder: 8
+  m_RootOrder: 9
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &2860747157026667705
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4013929537618680983}
+  - component: {fileID: 8027953251596996626}
+  m_Layer: 0
+  m_Name: DiceStore_HorizontalLayout
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &4013929537618680983
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2860747157026667705}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2919198639204134327}
+  m_RootOrder: 2
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.30555555, y: 0.114583336}
+  m_AnchorMax: {x: 0.9537037, y: 0.15625}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 1, y: 0}
+--- !u!114 &8027953251596996626
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2860747157026667705}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Padding:
+    m_Left: 0
+    m_Right: 0
+    m_Top: 0
+    m_Bottom: 0
+  m_ChildAlignment: 5
+  m_Spacing: 0
+  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandHeight: 1
+  m_ChildControlWidth: 0
+  m_ChildControlHeight: 0
+  m_ChildScaleWidth: 0
+  m_ChildScaleHeight: 0
+  m_ReverseArrangement: 0
 --- !u!1 &2919198639204134320
 GameObject:
   m_ObjectHideFlags: 0
@@ -74,6 +137,7 @@ RectTransform:
   m_Children:
   - {fileID: 4015233890764917189}
   - {fileID: 5862062204256137921}
+  - {fileID: 4013929537618680983}
   - {fileID: 1800328159308767427}
   - {fileID: 2928184531759347803}
   - {fileID: 3561142601981520123}
@@ -108,8 +172,7 @@ MonoBehaviour:
   _combatResult: {fileID: 6374144583935301501}
   _feedbackUIAnimator: {fileID: 4011904527085392902}
   playerDiceCanvasGroup: {fileID: 7138787176443059834}
-  dieFacingPrefab: {fileID: 3285515599927083907, guid: 4203e34c7e562f94898d0182748e40a0,
-    type: 3}
+  diceStoreLayout: {fileID: 4013929537618680983}
   dieFacingParent: {fileID: 1800328159308767427}
   diePlayerFacingParent: {fileID: 7385432973764292353}
   dieEnemyFacingParent: {fileID: 2947414712629299303}
@@ -242,7 +305,7 @@ Transform:
   m_Children:
   - {fileID: 1163533004188562314}
   m_Father: {fileID: 2919198639204134327}
-  m_RootOrder: 5
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!210 &4419151339107542168
 SortingGroup:
@@ -288,7 +351,7 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 2919198639204134327}
-  m_RootOrder: 9
+  m_RootOrder: 10
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
@@ -755,7 +818,7 @@ RectTransform:
   - {fileID: 5808337999282162890}
   - {fileID: 7354517197876044666}
   m_Father: {fileID: 2919198639204134327}
-  m_RootOrder: 6
+  m_RootOrder: 7
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.88092595, y: 0.9015502}
   m_AnchorMax: {x: 1, y: 1}
@@ -918,7 +981,7 @@ RectTransform:
   - {fileID: 9034987159127262846}
   - {fileID: 8953638542881769356}
   m_Father: {fileID: 2919198639204134327}
-  m_RootOrder: 7
+  m_RootOrder: 8
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.24741568, y: 0.8891697}
   m_AnchorMax: {x: 0.78362453, y: 0.96327794}
@@ -3333,7 +3396,7 @@ PrefabInstance:
     - target: {fileID: 6685488052563776758, guid: 8e3326389ac1b1442ba97e092969c563,
         type: 3}
       propertyPath: m_RootOrder
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6685488052563776758, guid: 8e3326389ac1b1442ba97e092969c563,
         type: 3}
@@ -3475,7 +3538,7 @@ PrefabInstance:
     - target: {fileID: 8007266676903234575, guid: bc0f8b6a47925ee439b041801576672b,
         type: 3}
       propertyPath: m_RootOrder
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 8007266676903234575, guid: bc0f8b6a47925ee439b041801576672b,
         type: 3}
@@ -4476,7 +4539,7 @@ PrefabInstance:
     - target: {fileID: 5290953893930272498, guid: a90dcd897d8d130489590306e2272b33,
         type: 3}
       propertyPath: m_RootOrder
-      value: 4
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5290953893930272498, guid: a90dcd897d8d130489590306e2272b33,
         type: 3}

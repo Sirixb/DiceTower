@@ -1,5 +1,6 @@
 ﻿using DG.Tweening;
 using DiceTower;
+using DiceTower.Minigames.TilesAndTraps;
 using Doozy.Runtime.Reactor.Animators;
 using System;
 using System.Collections;
@@ -19,9 +20,10 @@ namespace DiceTowerNew
         [SerializeField] protected UIAnimator _feedbackUIAnimator;
         [SerializeField] protected CanvasGroup playerDiceCanvasGroup;
 
-        [SerializeField] protected PlayerDieUI dieFacingPrefab;
-        [SerializeField] protected Transform dieFacingParent;
-        [SerializeField] protected Transform diePlayerFacingParent, dieEnemyFacingParent;
+        //[SerializeField] protected PlayerDieUI dieFacingPrefab;
+        [SerializeField] protected RectTransform diceStoreLayout;
+        [SerializeField] protected RectTransform dieFacingParent;
+        [SerializeField] protected RectTransform diePlayerFacingParent, dieEnemyFacingParent;
 
         /// <summary>Main 3D dice controller. Used only for spawn 3d dice</summary>
         [SerializeField] private EnemyDiceController3D _enemyDiceController3D;
@@ -73,9 +75,14 @@ namespace DiceTowerNew
             return _heroController;
         }
 
-        public async Task<Dictionary<IEnemyBase, Dice3D[]>> RollEnemyDice3D(Dictionary<IEnemyBase, Equipment3D[]> equipments3D)
+        public async Task<Dictionary<IEnemyBase, Dice3D[]>> RollEnemyDice3D(Dictionary<IEnemyBase, EnemyEquipment[]> equipments3D)
         {
             return await _enemyDiceController3D.RollDice(equipments3D);
+        }
+
+        public async Task StoreDiceInLayout(int dieIndex)
+        {
+            await DiceUI.DiceController3D.SetDiceParent(diceStoreLayout, dieIndex, true);
         }
 
         /// <summary>
@@ -154,63 +161,102 @@ namespace DiceTowerNew
             enemyBase.ShowDamageFeedback(damageFeedback);
         }
 
-        public async void ShowDiceFacing(bool playerWon, PairCompare pairCompare) {
+        //public async void ShowDiceFacing(bool playerWon, PairCompare pairCompare) {
+        //    dieFacingParent.gameObject.SetActive(true);
+
+        //    var playerDieInstance = Instantiate(dieFacingPrefab, diePlayerFacingParent.transform);
+        //    var enemyDieInstance = Instantiate(dieFacingPrefab, dieEnemyFacingParent.transform);
+
+        //    var playerDieRectTransform = (RectTransform)playerDieInstance.transform;
+        //    var enemyDieRectTransform = (RectTransform)enemyDieInstance.transform;
+
+        //    await Task.Yield();
+
+        //    playerDieInstance.SetValue(pairCompare.PlayerDieValue.ToString());
+        //    enemyDieInstance.SetValue(pairCompare.EnemyDiceAndThresholdValue.ToString());
+
+        //    playerDieRectTransform.pivot = new(0.5f, 0.5f);
+        //    enemyDieRectTransform.pivot = new(0.5f, 0.5f);
+
+        //    playerDieRectTransform.localPosition = Vector3.zero;
+        //    enemyDieRectTransform.localPosition = Vector3.zero;
+
+        //    playerDieRectTransform.anchorMin = Vector2.zero;
+        //    enemyDieRectTransform.anchorMin = Vector2.zero;
+
+        //    playerDieRectTransform.anchorMax = Vector2.one;
+        //    enemyDieRectTransform.anchorMax = Vector2.one;
+
+        //    playerDieRectTransform.offsetMin = playerDieRectTransform.offsetMax = Vector2.zero;
+        //    enemyDieRectTransform.offsetMin = enemyDieRectTransform.offsetMax = Vector2.zero;
+
+        //    await Task.Delay(1000);
+
+        //    var playerMove = playerDieRectTransform.DOMove(dieFacingParent.position, 0.25f);
+        //    var enemyMove = enemyDieRectTransform.DOMove(dieFacingParent.position, 0.25f);
+
+        //    playerMove.onComplete += () => 
+        //    {
+        //        if (playerWon) 
+        //        { 
+        //            playerDieRectTransform.DOShakeScale(1f);
+        //        }
+        //        else 
+        //        { 
+        //            playerDieRectTransform.gameObject.SetActive(false);
+        //        }
+        //    };
+
+        //    enemyMove.onComplete += () => 
+        //    {
+        //        if (!playerWon) 
+        //        {
+        //            enemyDieRectTransform.DOShakeScale(1f);
+        //        }
+        //        else 
+        //        {
+        //            enemyDieRectTransform.gameObject.SetActive(false);
+        //        }
+        //    };
+        //}
+        
+        public async Task ShowDice3DFacing(bool playerWon, PairCompare pairCompare) 
+        {
             dieFacingParent.gameObject.SetActive(true);
 
-            var playerDieInstance = Instantiate(dieFacingPrefab, diePlayerFacingParent.transform);
-            var enemyDieInstance = Instantiate(dieFacingPrefab, dieEnemyFacingParent.transform);
+            // Get players references
+            var playerDieReference = DiceUI.DiceController3D.dices.FirstOrDefault(x => x.DieIndex == pairCompare.PlayerDieIndex);
+            var enemyDieReference =  _enemyDiceController3D.GetDie3D(pairCompare.EnemyIndex, pairCompare.EnemyDiceAndThresholdIndex);
 
-            var playerDieRectTransform = (RectTransform)playerDieInstance.transform;
-            var enemyDieRectTransform = (RectTransform)enemyDieInstance.transform;
+            // Set the dice into their corresponding parents
+            _enemyDiceController3D.SetDiceParent(dieEnemyFacingParent, pairCompare.EnemyIndex, pairCompare.EnemyDiceAndThresholdIndex, true, 0.5f);
+            await DiceUI.DiceController3D.SetDiceParent(diePlayerFacingParent, pairCompare.PlayerDieIndex, true, 0.5f);
 
-            await Task.Yield();
+            // Wait until the dice are in their corresponding parents
+            while ((Vector2)playerDieReference.transform.localPosition != Vector2.zero
+                && (Vector2)enemyDieReference.transform.localPosition != Vector2.zero)
+            {
+                await Task.Yield();
+            }
 
-            playerDieInstance.SetValue(pairCompare.PlayerDieValue.ToString());
-            enemyDieInstance.SetValue(pairCompare.EnemyDiceAndThresholdValue.ToString());
+            // Wait a time to show the dice facing
+            await Task.Delay(1250);
 
-            playerDieRectTransform.pivot = new(0.5f, 0.5f);
-            enemyDieRectTransform.pivot = new(0.5f, 0.5f);
+            // Change the parent of the dice to the dieFacing moving to the center of the screen
+            _enemyDiceController3D.SetDiceParent(dieFacingParent, pairCompare.EnemyIndex, pairCompare.EnemyDiceAndThresholdIndex, true, 1f, Ease.InElastic);
+            await DiceUI.DiceController3D.SetDiceParent(dieFacingParent, pairCompare.PlayerDieIndex, true, 1f, Ease.InElastic);
 
-            playerDieRectTransform.localPosition = Vector3.zero;
-            enemyDieRectTransform.localPosition = Vector3.zero;
+            while ((Vector2)playerDieReference.transform.position != (Vector2)dieFacingParent.position
+                && (Vector2)enemyDieReference.transform.position != (Vector2)dieFacingParent.position)
+            {
+                await Task.Yield();
+            }
 
-            playerDieRectTransform.anchorMin = Vector2.zero;
-            enemyDieRectTransform.anchorMin = Vector2.zero;
-
-            playerDieRectTransform.anchorMax = Vector2.one;
-            enemyDieRectTransform.anchorMax = Vector2.one;
-
-            playerDieRectTransform.offsetMin = playerDieRectTransform.offsetMax = Vector2.zero;
-            enemyDieRectTransform.offsetMin = enemyDieRectTransform.offsetMax = Vector2.zero;
+            (playerWon ? enemyDieReference : playerDieReference).SetActiveDie(false);
+            (playerWon ? playerDieReference : enemyDieReference).transform.DOShakeScale(0.25f);
 
             await Task.Delay(1000);
-
-            var playerMove = playerDieRectTransform.DOMove(dieFacingParent.position, 0.25f);
-            var enemyMove = enemyDieRectTransform.DOMove(dieFacingParent.position, 0.25f);
-
-            playerMove.onComplete += () => 
-            {
-                if (playerWon) 
-                { 
-                    playerDieRectTransform.DOShakeScale(1f);
-                }
-                else 
-                { 
-                    playerDieRectTransform.gameObject.SetActive(false);
-                }
-            };
-
-            enemyMove.onComplete += () => 
-            {
-                if (!playerWon) 
-                {
-                    enemyDieRectTransform.DOShakeScale(1f);
-                }
-                else 
-                {
-                    enemyDieRectTransform.gameObject.SetActive(false);
-                }
-            };
+            (!playerWon ? enemyDieReference : playerDieReference).SetActiveDie(false);
         }
 
         public void HideDiceFacing() 
@@ -218,6 +264,16 @@ namespace DiceTowerNew
             dieFacingParent.gameObject.SetActive(false);
             diePlayerFacingParent.transform.DestroyChildren();
             dieEnemyFacingParent.transform.DestroyChildren();
+        }
+
+        public void ClearDiceInLayout()
+        { 
+            diceStoreLayout.DestroyChildren();
+        }
+        
+        public void ClearEnemyDice()
+        { 
+            _enemyDiceController3D.ClearDices();
         }
     }
 }

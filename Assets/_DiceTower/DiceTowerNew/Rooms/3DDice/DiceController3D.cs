@@ -1,6 +1,9 @@
+using DG.Tweening;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -16,7 +19,7 @@ namespace DiceTowerNew
 		[Header("Spawn player dice Positions")]
 		public Transform[] spawn;
 
-	
+
 		[Header("Grid player dice positions")]
 		[SerializeField] private Transform[] grid1;
 		[SerializeField] private Transform[] grid2;
@@ -40,37 +43,42 @@ namespace DiceTowerNew
 		[Header("Testing")]
 		[SerializeField] private bool testingDice = false;
 
-//		void Update()
-//		{
-//#if UNITY_EDITOR
-//			// testingDice = true;
-//			Debug.Log(":::::::::<color=red>Delete</color> this section and turn False testingDice: " + testingDice);
-//			if (testingDice)
-//			{
-//				if (Input.GetKeyDown(KeyCode.Space))
-//				{
-//					RollDice(requiredDice, null);
-//				}
-
-//				if (Input.GetKeyDown(KeyCode.R))
-//				{
-
-//					SceneManager.LoadScene("3DDice");
-//				}
-//			}
-//#endif
-//		}
-
-		//Main method
-		public void RollDice(int dices, Equipment3D[] equipmentFace)
-		{
+        private void Start()
+        {
 			ClearDices();
+        }
 
-            IsDiceRolling = true;
+        //		void Update()
+        //		{
+        //#if UNITY_EDITOR
+        //			// testingDice = true;
+        //			Debug.Log(":::::::::<color=red>Delete</color> this section and turn False testingDice: " + testingDice);
+        //			if (testingDice)
+        //			{
+        //				if (Input.GetKeyDown(KeyCode.Space))
+        //				{
+        //					RollDice(requiredDice, null);
+        //				}
+
+        //				if (Input.GetKeyDown(KeyCode.R))
+        //				{
+
+        //					SceneManager.LoadScene("3DDice");
+        //				}
+        //			}
+        //#endif
+        //		}
+
+        //Main method
+        public void RollDice(int dices, Equipment3D[] equipmentFace)
+		{
+			IsDiceRolling = true;
 			requiredDice = dices;
 			equipmentDiceFace = equipmentFace;
+			recordingData = new();
+			this.dices = new();
 
-			for (int i = 0; i < requiredDice; i++)
+            for (int i = 0; i < requiredDice; i++)
 			{
 				recordingData.Add(new RecordedAnimation());
 			}
@@ -100,7 +108,7 @@ namespace DiceTowerNew
 			{
 				Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
 				dice3d.name += (i + 1).ToString();
-				dice3d.Config(EntityDiceType.Player, i/* equipmentDiceFace[i].EntityDiceType *//*,equipmentDiceFace[i].Effect*/);
+				dice3d.Config(EntityDiceType.Player, i/* equipmentDiceFace[i].EntityDiceType */, equipmentDiceFace[i].Effect);
 
 				// Assign icon and face number
 				for (int o = 0; o < dice3d.faceValue.Length; o++)
@@ -118,7 +126,68 @@ namespace DiceTowerNew
 			}
 		}
 
-		public void SimulatePhysics()
+		public async Task SetDiceParent(RectTransform newParent, int dieIndex, bool isUsingWorldDieAngles, float timeToArrive = 0f, Ease ease = Ease.Linear)
+        {
+			var dice3D = dices.FirstOrDefault(x => x.DieIndex == dieIndex);
+            var voidParent = CreateVoidParent();
+
+			dice3D.transform.SetParent(voidParent);
+			
+			dice3D.SetChildSize(isUsingWorldDieAngles ? Vector3.one : dice3D.InitialMeshSize);
+
+            var selectedFaceIndex = equipmentDiceFace.FirstOrDefault(x => x.EquipmentIndex == dice3D.DieIndex).RandomFacePosition;
+
+			if (isUsingWorldDieAngles)
+			{
+				dice3D.RotateDirectly(selectedFaceIndex);
+            }
+            else
+			{ 
+				dice3D.RotateOnSimulate(selectedFaceIndex);
+			}
+
+            var realHeight = (1 * newParent.rect.height) / dice3D.DieBound.size.y;
+            if (timeToArrive > 0)
+            {
+				var isTargetReached = (movement: false, rotation: false);
+
+                var moveTweener = dice3D.transform.DOLocalMove(Vector3.zero, timeToArrive).SetEase(ease);
+				moveTweener.onComplete += () => isTargetReached.movement = true;
+
+                var rotationTweener = dice3D.transform.DOScale(Vector3.one * realHeight, timeToArrive);
+                rotationTweener.onComplete += () => isTargetReached.rotation = true;
+
+				while (!isTargetReached.movement && !isTargetReached.rotation)
+				{
+					await Task.Yield();
+				}
+            }
+            else
+            {
+                dice3D.transform.localPosition = Vector3.zero;
+				dice3D.transform.localScale = Vector3.one * realHeight;
+            }
+
+
+            RectTransform CreateVoidParent()
+            {
+                var voidNewParent = new GameObject("HeroDieParent").AddComponent<RectTransform>();
+                voidNewParent.SetParent(newParent);
+                voidNewParent.transform.localPosition = Vector3.zero + new Vector3(0, 0, 5);
+                voidNewParent.transform.localScale = Vector3.one;
+
+                voidNewParent.sizeDelta = Vector3.one;
+                voidNewParent.anchorMin = new Vector2(0.5f, 0);
+                voidNewParent.anchorMax = new Vector2(0.5f, 1);
+                voidNewParent.offsetMin = voidNewParent.offsetMax = Vector2.zero;
+
+                voidNewParent.sizeDelta = new(newParent.rect.height, newParent.rect.height);
+
+                return voidNewParent;
+            }
+        }
+
+        public void SimulatePhysics()
 		{
 
 			Physics.autoSimulation = false;
@@ -171,7 +240,7 @@ namespace DiceTowerNew
 			//Replay Dice Simulation
 			foreach (var dice in dices)
 			{
-				dice.Rotate(dice.desiredFace);
+				dice.RotateOnSimulate(dice.desiredFace);
 				dice.DisablePhysics();
 				dice.SetInitialDiceState();
 				dice.OnStop = CountStoppedDice;
@@ -274,13 +343,16 @@ namespace DiceTowerNew
 			//ClearDices();
 		}
 
-		private void ClearDices()
+		public void ClearDices()
 		{
-			foreach (var dice in dices)
-			{
-				DestroyImmediate(dice.gameObject);
+			if (dices is not null)
+			{ 
+				foreach (var dice in dices)
+				{
+					DestroyImmediate(dice.gameObject);
+				}
+				dices.Clear();
 			}
-			dices.Clear();
 		}
 
 		[Serializable]

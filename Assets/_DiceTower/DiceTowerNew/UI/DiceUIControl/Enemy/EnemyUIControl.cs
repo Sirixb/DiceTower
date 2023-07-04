@@ -26,7 +26,8 @@ namespace DiceTowerNew
         private Coroutine _waitForFeedbackEnds;
 
         public bool IsPaired { get; set; }
-        protected List<Dice3D> Dice3DInstances { get; private set; }
+        private List<Dice3D> _dice3DInstances;
+        protected List<Dice3D> Dice3DInstances => _dice3DInstances?.Where(x => x != null)?.ToList();
         protected IEnemyBase Enemy { get; private set; }
 
         //public int DieCount => _dieInstances?.Count ?? 0;
@@ -50,7 +51,7 @@ namespace DiceTowerNew
             Enemy = enemy;
             _pool = pool;
             //_dieInstances = new();
-            Dice3DInstances = new();
+            _dice3DInstances = new();
             _damageText.gameObject.SetActive(false);
             ElementParent.gameObject.SetActive(true);
             ElementParent.DestroyChildren();
@@ -76,7 +77,7 @@ namespace DiceTowerNew
 
         public void RegisterDice3D(Dice3D[] dice3D) 
         {
-            Dice3DInstances.AddRange(dice3D);
+            _dice3DInstances.AddRange(dice3D);
         }
 
         public abstract void OnBetIncreased();
@@ -115,13 +116,13 @@ namespace DiceTowerNew
         public void SetActiveDiceAndThreshold(bool isActive)
         {
             //_dieInstances.ForEach(x => x?.SetActiveDie(isActive));
-            Dice3DInstances.ForEach(x => x?.SetActiveDie(isActive));
+            //Dice3DInstances.ForEach(x => x?.SetActiveDie(isActive));
         }
         
         public void SetActiveDiceAndThreshold(int index, bool isActive)
         {
             //_dieInstances.ElementAtOrDefault(index)?.SetActiveDie(isActive);
-            Dice3DInstances.ElementAtOrDefault(index)?.SetActiveDie(isActive);
+            //Dice3DInstances.ElementAtOrDefault(index)?.SetActiveDie(isActive);
         }
 
         /// <summary>Set enable or not all Dice or Threshold instances</summary>

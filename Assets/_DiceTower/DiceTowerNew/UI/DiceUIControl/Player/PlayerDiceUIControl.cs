@@ -24,13 +24,13 @@ namespace DiceTowerNew
 		//private Action<PlayerDieUI, DiePairInfo> _onDieClicked;
 		private Action<Dice3D, DiePairInfo> _onDieClicked;
 		
-		[SerializeField] private DiceController3D _diceController3D;
 		[SerializeField] private DiceSlider _diceSlider;
 
 		//public Dictionary<PlayerDieUI, (DiePairInfo dieParInfo, Effect dieEffect)> Dices { get; private set; }
 		public Dictionary<Dice3D, Equipment3D> Dices { get; private set; }
+        public DiceController3D DiceController3D { get; private set; }
 
-		private void Start()
+        private void Start()
 		{
 			_rollDiceButton.onClickEvent.AddListener(_OnRollDice);
 			_diceSlider.onThresholdReached.AddListener(_OnRollDice);
@@ -58,7 +58,7 @@ namespace DiceTowerNew
 			_onDieClicked = onDieClicked;
 			Dices = new();
 
-			_diceController3D = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
+			DiceController3D = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
 			SpawnDices(maxDices, false);
 		}
 
@@ -118,15 +118,20 @@ namespace DiceTowerNew
 			//}
 		}
 
-		public async Task ShowDice(Equipment3D[] equipmentFaces, bool interactable = true)
-		{
-			_diceController3D.RollDice(equipmentFaces.Length, equipmentFaces);
+		public void CleanDice()
+		{ 
+			DiceController3D.ClearDices();
+        }
 
-            while (_diceController3D.IsDiceRolling)
+        public async Task ShowDice(Equipment3D[] equipmentFaces, bool interactable = true)
+		{
+			DiceController3D.RollDice(equipmentFaces.Length, equipmentFaces);
+
+            while (DiceController3D.IsDiceRolling)
 			{ 
 				await Task.Yield();
 			}
-			Dices = _diceController3D.dices.ToDictionary(x => x, x => equipmentFaces.FirstOrDefault(y => y.EquipmentIndex == x.DieIndex));
+			Dices = DiceController3D.dices.ToDictionary(x => x, x => equipmentFaces.FirstOrDefault(y => y.EquipmentIndex == x.DieIndex));
             //Dices.Clear();
 
             //for (int i = 0; i < _dices.Count; i++)
