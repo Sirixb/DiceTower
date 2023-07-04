@@ -1,15 +1,28 @@
 ﻿using DiceTower;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public abstract class EnemyBase<Data, UI> : PoolManagedBehavior, IEnemyBase 
+    public abstract class EnemyBase<Data, UI> : PoolManagedBehavior, IEnemyBase
         where Data : EnemyBaseData
         where UI : EnemyUIControl
     {
-        [field: SerializeField] public WorldStateMachineController StateMachineController { get; private set; }
+        [field: SerializeField] public WorldStateMachineController StateMachineController { get {
+                CurrentSkin = PlayerPrefs.GetInt("Dungeon", 0);
+                for (int i = 0; i < StateMachineSkins.Count; i++)
+                {
+                    if (i == CurrentSkin)
+                        StateMachineSkins[i].gameObject.SetActive(true);
+                    else
+                        StateMachineSkins[i].gameObject.SetActive(false);
+                }
+                return StateMachineSkins[CurrentSkin]; } }
+        [SerializeField] private List<WorldStateMachineController> StateMachineSkins = new List<WorldStateMachineController>();
+
+        int CurrentSkin = 0;
 
         public Data EnemyData { get; set; }
         public abstract UI EnemyUIControl { get; set; }
@@ -39,6 +52,8 @@ namespace DiceTowerNew
 
             EnemyUIControl.Configure(this, poolManager, OnPairing);
             EnemyUIControl.SetEventCamera(camera);
+            //Call this in Init for update skin xD
+            WorldStateMachineController update = StateMachineController;
             Init(EnemyData);
         }
         protected abstract void Init(EnemyBaseData data);
