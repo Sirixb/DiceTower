@@ -22,7 +22,17 @@ namespace DiceTowerNew
         EnemyUIControl IEnemyBase.EnemyUIControl { get => EnemyUIControl; }
         public CombatActorSounds CombatActorSounds { get; private set; }
 
-        void IEnemyBase.Init(EnemyBaseData data, Action<EnemyDieUI, int, DiePairInfo> OnPairing, Camera camera, PoolManager poolManager)
+        //void IEnemyBase.Init(EnemyBaseData data, Action<EnemyDieUI, int, DiePairInfo> OnPairing, Camera camera, PoolManager poolManager)
+        //{
+        //    EnemyData = (Data)data.Clone();
+        //    CombatActorSounds = new CombatActorSounds();
+
+        //    EnemyUIControl.Configure(this, poolManager, OnPairing);
+        //    EnemyUIControl.SetEventCamera(camera);
+        //    Init(EnemyData);
+        //}
+        
+        void IEnemyBase.Init(EnemyBaseData data, Action<Dice3D, int, DiePairInfo> OnPairing, Camera camera, PoolManager poolManager)
         {
             EnemyData = (Data)data.Clone();
             CombatActorSounds = new CombatActorSounds();

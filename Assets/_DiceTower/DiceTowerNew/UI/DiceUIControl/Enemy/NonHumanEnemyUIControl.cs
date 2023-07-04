@@ -10,7 +10,13 @@ namespace DiceTowerNew
 
         private Vector3 _enemyDefaultScale;
 
-        public override void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie) 
+        //public override void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie) 
+        //{
+        //    base.Configure(enemy, pool, OnSelectDie);
+        //    _enemyDefaultScale = Enemy.gameObject.transform.localScale;
+        //}
+        
+        public override void Configure(IEnemyBase enemy, PoolManager pool, Action<Dice3D, int, DiePairInfo> OnSelectDie) 
         {
             base.Configure(enemy, pool, OnSelectDie);
             _enemyDefaultScale = Enemy.gameObject.transform.localScale;

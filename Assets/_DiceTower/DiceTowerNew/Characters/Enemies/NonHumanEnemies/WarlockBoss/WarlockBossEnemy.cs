@@ -15,7 +15,8 @@ namespace DiceTowerNew
             Debug.Log("Weackness " + EnemyData.Weakness);
             for (int i = 0; i < uiControl.DieCount; i++)
             {
-                uiControl.GetDieUI(i).SetDieColor(Utils.GetDieEffectColor(EnemyData.Weakness));
+                //uiControl.GetDieUI(i).SetDieColor(Utils.GetDieEffectColor(EnemyData.Weakness));
+                //uiControl.GetDie3D(i).SetDieColor(Utils.GetDieEffectColor(EnemyData.Weakness));
                 //uiControl.GetDieUI(i).SetDieTextColor(Color.white);
             }
 

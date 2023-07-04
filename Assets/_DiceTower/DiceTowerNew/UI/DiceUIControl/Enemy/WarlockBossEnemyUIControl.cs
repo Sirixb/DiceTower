@@ -12,16 +12,28 @@ namespace DiceTowerNew
         [SerializeField] private Texture2D[] _redTexs;
         [SerializeField] private Material[] _materials;
 
-        public override void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie)
+        //public override void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie)
+        //{
+        //    base.Configure(enemy, pool, OnSelectDie);
+
+        //    var data = Enemy.EnemyData as WarlockBossEnemyData;
+
+        //    for (int i = 0; i < data.GetDiceAndThresholdBaseCount(); i++)
+        //    {
+        //        SpawnDieAndThreshold(OnSelectDie, 0, new DiePairInfo(i, data.EquipmentsToUse?[i]?.CurrentValue));
+        //    }
+        //}
+        
+        public override void Configure(IEnemyBase enemy, PoolManager pool, Action<Dice3D, int, DiePairInfo> OnSelectDie)
         {
             base.Configure(enemy, pool, OnSelectDie);
 
-            var data = Enemy.EnemyData as WarlockBossEnemyData;
+            //var data = Enemy.EnemyData as WarlockBossEnemyData;
 
-            for (int i = 0; i < data.GetDiceAndThresholdBaseCount(); i++)
-            {
-                SpawnDieAndThreshold(OnSelectDie, 0, new DiePairInfo(i, null));
-            }
+            //for (int i = 0; i < data.GetDiceAndThresholdBaseCount(); i++)
+            //{
+            //    SpawnDieAndThreshold(OnSelectDie, 0, new DiePairInfo(i, data.EquipmentsToUse?[i]?.CurrentValue));
+            //}
         }
 
         public void ChangeEnemyColor(ComparisonType compType)
