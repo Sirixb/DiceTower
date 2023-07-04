@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DiceTower;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -7,136 +8,195 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public abstract class CombatControllerBase<Data, UI> : RoomBase<Data, UI>
-        where Data : CombatBaseData
-        where UI : CombatUIBase
-    {
+	public abstract class CombatControllerBase<Data, UI> : RoomBase<Data, UI>
+		where Data : CombatBaseData
+		where UI : CombatUIBase
+	{
 
-        protected ClientMsgSender _netSender;
-        protected Camera _camera;
-        private GameAssetsManager _assetsManager;
-        protected Stack<PairCompare> _pairing;
-        protected PairCompare _currentComparison;
-        protected UICharacterController _heroController;
-        protected Dictionary<PairCompare, (PlayerDieUI playerDie, EnemyDieUI enemyDie)> _diceUIPairing;
-        protected int _playerHealth;
+		protected ClientMsgSender _netSender;
+		protected Camera _camera;
+		private GameAssetsManager _assetsManager;
+		protected Stack<PairCompare> _pairing;
+		protected PairCompare _currentComparison;
+		protected UICharacterController _heroController;
+		//protected Dictionary<PairCompare, (PlayerDieUI playerDie, EnemyDieUI enemyDie)> _diceUIPairing;
+		protected Dictionary<PairCompare, (Dice3D playerDie, Dice3D enemyDie)> _diceUIPairing;
+		protected int _playerHealth;
 
-        protected abstract List<IEnemyBase> Enemies { get; }
-        protected PlayerDieUI SelectedPlayerDie { get; private set; }
-        protected EnemyDieUI SelectedEnemyDie { get; private set; }
-        protected bool IsAbleToNextPairing { get; private set; }
+		protected abstract List<IEnemyBase> Enemies { get; }
+		protected bool IsAbleToNextPairing { get; private set; }
 
-        // If another room needs any of these please abstract.
-        public CombatControllerBase(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetsManager)
-        {
-            _pairing = new Stack<PairCompare>();
-            _diceUIPairing = new();
-            _netSender = clientSender;
-            _camera = camera;
-            _assetsManager = assetsManager;
-        }
 
-        protected override void OnInitialized(PlayerRunData runData, Data roomData)
-        {
+        //protected PlayerDieUI SelectedPlayerDie { get; private set; }
+		//protected EnemyDieUI SelectedEnemyDie { get; private set; }
+        protected Dice3D SelectedPlayerDie { get; private set; }
+		protected Dice3D SelectedEnemyDie { get; private set; }
+
+		// If another room needs any of these please abstract.
+		public CombatControllerBase(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetsManager)
+		{
+			_pairing = new Stack<PairCompare>();
+			_diceUIPairing = new();
+			_netSender = clientSender;
+			_camera = camera;
+			_assetsManager = assetsManager;
+		}
+
+		protected override void OnInitialized(PlayerRunData runData, Data roomData)
+		{
             RoomUI.CombatActivityResultUIControl.Init(_netSender, _assetsManager);
-            _pairing.Clear();
-            _diceUIPairing.Clear();
-            _currentComparison = new PairCompare();
+			_pairing.Clear();
+			_diceUIPairing.Clear();
+			_currentComparison = new PairCompare();
+
+			RoomUI.DiceUI.SetActiveRollDiceButton(false);
+            RoomUI.DiceUI.InteractableRollDiceButton(false);
+            SetCanvasInteractable(false);
 
             RoomUI.RegisterPoolManager(PoolManager);
-            _heroController = RoomUI.InstantiateHero(runData);
-            InstanceEnemy(roomData);
+			_heroController = RoomUI.InstantiateHero(runData);
+			InstanceEnemy(roomData);
 
             UpdateStats(runData.Life, "Coin purse", runData.RoomStartingCoins, runData.RoomStartingLife);
-            SetCanvasInteractable(true);
 
             // Dice UI
+            //RoomUI.DiceUI.Init(roomData.StartingDiceCount, PoolManager, CanvasRoom, OnPlayerDieClicked);
             RoomUI.DiceUI.Init(roomData.StartingDiceCount, PoolManager, CanvasRoom, OnPlayerDieClicked);
             RoomUI.DiceUI.OnRollDice = OnRollDice;
+
+            SetCanvasInteractable(true);
         }
 
-        protected void ShowBetPopUp(PlayerRunData runData)
-        {
-            if (runData.Bet is not null)
-            {
-                RoomUI.BetUIControl.UnBindOnAcceptAction(OnBetAccept);
-                RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
+		protected void ShowBetPopUp(PlayerRunData runData)
+		{
+			if (runData.Bet is not null)
+			{
+				RoomUI.BetUIControl.UnBindOnAcceptAction(OnBetAccept);
+				RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
 
-                RoomUI.BetUIControl.Show(
-                    RoomUI,
-                    runData.TotalCoins,
-                runData.Bet,
-                    $"Your bet is {runData.Bet.InitialBet} gold coins, do you want to double your bet?",
-                    $"Coin purse <sprite={Consts.IDs.CoinAssetBundleID}>{runData.RoomStartingCoins}",
-                    ("Yes", "No"),
-                    delay: Consts.WaitToShowBetDoubleScreen);
-            }
-            else
-            {
-                Debug.LogWarning($"<color=red>Couldn't configure bet ui control because bet data is null</color>");
-            }
+				RoomUI.BetUIControl.Show(
+					RoomUI,
+					runData.TotalCoins,
+				runData.Bet,
+					$"Your bet is {runData.Bet.InitialBet} gold coins, do you want to double your bet?",
+					$"Coin purse <sprite={Consts.IDs.CoinAssetBundleID}>{runData.RoomStartingCoins}",
+					("Yes", "No"),
+					delay: Consts.WaitToShowBetDoubleScreen);
+			}
+			else
+			{
+				Debug.LogWarning($"<color=red>Couldn't configure bet ui control because bet data is null</color>");
+			}
+		}
+
+		protected virtual void OnBetAccept(bool accepted)
+		{
+            RoomUI.DiceUI.SetActiveRollDiceButton(true);
+            RoomUI.DiceUI.InteractableRollDiceButton(true);
         }
-
-        protected abstract void OnBetAccept(bool accepted);
 
         protected abstract void InstanceEnemy(Data roomData);
 
-        protected void UpdateStats(int playerLife, string coinText, int? totalCoins = null, int? initialLife = null)
-        {
-            RoomUI.StatsUI.SetCoinsValue(coinText, totalCoins);
-            RoomUI.StatsUI.SetLifeValue(playerLife, initialLife);
+		protected async Task InstantiateEnemyDice(EnemyBaseData[] enemiesBaseDAta)
+		{
+			var enemyCompendium = enemiesBaseDAta
+				?.Where(x => x.IsAlive && Enemies.Any(y => y.EnemyData.EnemyIndex == x.EnemyIndex))
+				?.Select(x => x as IDiceEnemyData)
+				?.Select(x => (
+					Key: Enemies.FirstOrDefault(y => y.EnemyData.EnemyIndex == (x as EnemyBaseData).EnemyIndex), 
+					Value: x.EquipmentsToUse?.ToArray()))
+				?.ToDictionary(x => x.Key, x => x.Value);
+            
+			var enemiesDice3DInstances = await RoomUI.RollEnemyDice3D(enemyCompendium);
+
+            // Iterate for each enemy and register the dice that correspond to him
+            foreach (var item in enemiesDice3DInstances)
+            {
+                var enemy = Enemies.FirstOrDefault(x => x.EnemyData.EnemyIndex == item.Key.EnemyData.EnemyIndex);
+                enemy?.EnemyUIControl.RegisterDice3D(item.Value);
+            }
         }
+
+        protected void UpdateStats(int playerLife, string coinText, int? totalCoins = null, int? initialLife = null)
+		{
+			RoomUI.StatsUI.SetCoinsValue(coinText, totalCoins);
+			RoomUI.StatsUI.SetLifeValue(playerLife, initialLife);
+		}
 
         protected virtual void OnRollDice()
         {
             SetCanvasInteractable(false);
+            _diceUIPairing.Clear();	
 
             // req server to roll the dices
             _netSender.ReqDiceRoll(RoomData.CurrentDiceCount, S2C_ReqDiceRollReceive);
-        }
+		}
 
-        protected void OnPlayerDieClicked(PlayerDieUI playerDie, DiePairInfo dieInfo)
-        {
-            SelectedPlayerDie = playerDie;
+        #region UI Click Events
+        //      protected void OnPlayerDieClicked(PlayerDieUI playerDie, DiePairInfo dieInfo)
+        //{
+        //	SelectedPlayerDie = playerDie;
 
-            _currentComparison.PlayerDieIndex = dieInfo.Index;
-            _currentComparison.PlayerDieValue = dieInfo.Value ?? 0;
+        //	_currentComparison.PlayerDieIndex = dieInfo.Index;
+        //	_currentComparison.PlayerDieValue = dieInfo.Value ?? 0;
 
-            // Add to the pair list and if the pair is completed lock the buttons
-            CheckPairsComparison();
-        }
+        //	// Add to the pair list and if the pair is completed lock the buttons
+        //	CheckPairsComparison();
+        //}
 
-        protected virtual void OnEnemyDieCliked(EnemyDieUI enemyDie, int enemyIndex, DiePairInfo dieInfo)
-        {
-            SelectedEnemyDie = enemyDie;
+        //protected virtual void OnEnemyDieCliked(EnemyDieUI enemyDie, int enemyIndex, DiePairInfo dieInfo)
+        //{
+        //	SelectedEnemyDie = enemyDie;
 
-            _currentComparison.EnemyIndex = enemyIndex;
-            _currentComparison.EnemyDiceAndThresholdIndex = dieInfo.Index;
-            _currentComparison.EnemyDiceAndThresholdValue = dieInfo.Value ?? 0;
+        //	_currentComparison.EnemyIndex = enemyIndex;
+        //	_currentComparison.EnemyDiceAndThresholdIndex = dieInfo.Index;
+        //	_currentComparison.EnemyDiceAndThresholdValue = dieInfo.Value ?? 0;
 
-            CheckPairsComparison();
-        }
+        //	CheckPairsComparison();
+        //}
+        #endregion UI Click Events
 
-        protected abstract void CheckPairsComparison();
+        #region 3D World Click Events
+        protected void OnPlayerDieClicked(Dice3D playerDie, DiePairInfo dieInfo)
+		{
+			SelectedPlayerDie = playerDie;
 
-        protected virtual void CheckAndDisplacePlayerDice()
-        {
-            // Check if dice are properly determined; if so, mark them as paired and register their pair in each die
-            if (SelectedPlayerDie is not null && SelectedEnemyDie is not null)
-            {
-                // Register pair dieUI
-                _diceUIPairing.Add(_currentComparison, (SelectedPlayerDie, SelectedEnemyDie));
+			_currentComparison.PlayerDieIndex = dieInfo.Index;
+			_currentComparison.PlayerDieValue = dieInfo.Value ?? 0;
 
-                // Set dice as paired
-                SelectedEnemyDie.SetPairedStatus(true);
-                SelectedPlayerDie.SetPairedStatus(true);
-                SelectedEnemyDie.SetActiveDie(false);
+			// Add to the pair list and if the pair is completed lock the buttons
+			CheckPairsComparison();
+		}
+
+		protected virtual void OnEnemyDieCliked(Dice3D enemyDie, int enemyIndex, DiePairInfo dieInfo)
+		{
+			SelectedEnemyDie = enemyDie;
+
+			_currentComparison.EnemyIndex = enemyIndex;
+			_currentComparison.EnemyDiceAndThresholdIndex = dieInfo.Index;
+			_currentComparison.EnemyDiceAndThresholdValue = dieInfo.Value ?? 0;
+
+			CheckPairsComparison();
+		}
+		#endregion 3D World Click Events
+
+		protected abstract void CheckPairsComparison();
+
+		protected virtual async Task CheckAndDisplacePlayerDice()
+		{
+			// Check if dice are properly determined; if so, mark them as paired and register their pair in each die
+			if (SelectedPlayerDie is not null && SelectedEnemyDie is not null)
+			{
+				// Register pair dieUI
+				_diceUIPairing.Add(_currentComparison, (SelectedPlayerDie, SelectedEnemyDie));
+				
+                await RoomUI.StoreDiceInLayout(SelectedPlayerDie.DieIndex);
 
                 // Move PlayerDie to EnemyDie
-                SelectedPlayerDie?.MoveTo(SelectedEnemyDie);
+                //SelectedPlayerDie?.MoveTo(SelectedEnemyDie);
                 _currentComparison = new PairCompare();
-            }
-        }
+			}
+		}
 
         protected virtual void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
         {
@@ -150,36 +210,116 @@ namespace DiceTowerNew
             }
         }
 
-        protected virtual async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
+		public (Die,Effect)[] MergeUIDie((Die, Effect)[] dieCopy, int firstDieIndex, int secondDieIndex)
         {
-            if (msg.Success == ErrorCode.Success)
-            {
-			    var diceInfo = msg.DicesInfo?.Select(x => new EquipmentFace()
-				{
-					EquipmentType = x.Item1,
-					Dices = x.Item2,
-					RandomFacePosition = x.Item3,
-					FaceValue = x.Item4,
-				})?.ToArray();
+            dieCopy[firstDieIndex].Item1.DieValue += dieCopy[secondDieIndex].Item1.DieValue;
+            List<(Die, Effect)> dieList = dieCopy.ToList();
+            dieList.RemoveAt(secondDieIndex);
+            return dieList.ToArray();
+        }
 
-                #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
-                // Update the enemy data with the new values
-                foreach (var enemy in Enemies)
+		protected virtual async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
+		{
+			if (msg.Success == ErrorCode.Success)
+			{
+				var diceInfo = msg.DicesInfo;
+
+				#region No-intuition implementation. This implementation is used because intuition is not implemented yet.
+				// Update the enemy data with the new values
+				foreach (var enemy in Enemies)
+				{
+					var enemyData = msg.Enemies.FirstOrDefault(x => x.EnemyIndex == enemy.EnemyData.EnemyIndex);
+					enemy.UpdateData(enemyData);
+				}
+
+				// Get enemies that use dice and update their values on UI
+				var diceEnemies = msg.Enemies
+					?.Where(x => x is not null and { IsAlive: true })
+					?.Select(x => x as IDiceEnemyData)
+					?.Where(x => x is not null)
+					?.ToArray();
+
+				RoomUI.RevealEnemiesDice(Enemies.ToArray(), diceEnemies);
+				#endregion No-intuition implementation
+
+				await RoomUI.DiceUI.ShowDice(msg.DicesInfo);
+
+                (Die, Effect)[] originalDice = msg.Dice;
+                if (Consts.IsAutobattleOn && Enemies[0].EnemyData as OrcEnemyData != null && Enemies[0].EnemyData.IsAlive)
                 {
-                    var enemyData = msg.Enemies.FirstOrDefault(x => x.EnemyIndex == enemy.EnemyData.EnemyIndex);
-                    enemy.UpdateData(enemyData);
+                    (Die, Effect)[] diePriorityOrder = originalDice;
+                    diePriorityOrder = diePriorityOrder.OrderByDescending(x => x.Item1.DieValue).ToArray();
+
+                    var enemyDiceAndThresholds = Enemies
+                            ?.Where(x => x.EnemyData.IsAlive)
+                            ?.Where(x => x.EnemyData is IDiceAndThresholdBaseEnemyData)
+                            ?.SelectMany(x => (x.EnemyData as IDiceAndThresholdBaseEnemyData).EnemyDiceAndThresholds
+                                ?.Select(y => (Enemy: x, DieAndThreshold: y))
+                                ?.ToArray())
+                            ?.OrderByDescending(x => x.DieAndThreshold.CurrentValue)
+                            ?.ToList();
+
+                    int firstIndex = 0, secondIndex = 1;
+
+                    if (diePriorityOrder.Length > 3)
+                    {
+                        if (diePriorityOrder[2].Item1.DieValue + diePriorityOrder[1].Item1.DieValue > enemyDiceAndThresholds[2].DieAndThreshold.CurrentValue)
+                        {
+                            firstIndex = 1;
+                            secondIndex = 2;
+                        }
+                        else if (diePriorityOrder[1].Item1.DieValue + diePriorityOrder[0].Item1.DieValue > enemyDiceAndThresholds[2].DieAndThreshold.CurrentValue)
+                        {
+                            firstIndex = 0;
+                            secondIndex = 1;
+                        }
+                        else
+                        {
+                            firstIndex = 2;
+                            secondIndex = 3;
+                        }
+                    }
+                    else if (diePriorityOrder.Length > 2)
+                    {
+                        if (diePriorityOrder[1].Item1.DieValue + diePriorityOrder[0].Item1.DieValue > enemyDiceAndThresholds[2].DieAndThreshold.CurrentValue)
+                        {
+                            firstIndex = 0;
+                            secondIndex = 1;
+                        }
+                        else
+                        {
+                            firstIndex = 2;
+                            secondIndex = 3;
+                        }
+                    }
+                    //1
+                    firstIndex = originalDice.ToList().IndexOf(diePriorityOrder[firstIndex]);
+                    //1
+                    secondIndex = originalDice.ToList().IndexOf(diePriorityOrder[secondIndex]);
+
+                    if (firstIndex == secondIndex)
+                        secondIndex += 1;
+
+                    (Die, Effect)[] dieCopy = MergeUIDie(msg.Dice, firstIndex, secondIndex);
+                    msg.Dice = dieCopy;
+                    _netSender.MergeDices(firstIndex, secondIndex);
                 }
 
-                // Get enemies that use dice and update their values on UI
-                var diceEnemies = msg.Enemies
-                    ?.Select(x => x as IDiceEnemyData)
-                    ?.Where(x => x is not null)
-                    ?.ToArray();
+                ////List<EquipmentFace> Equipments = new List<EquipmentFace>();
+                ////Equipments.Add(new EquipmentFace()
+                ////{
+                ////    EquipmentType = diceInfo[0].EquipmentType,
+                ////    Dices = diceInfo[0].Dices,
+                ////    RandomFacePosition = diceInfo[0].RandomFacePosition,
+                ////    FaceValue = new Die() { DieValue = diceInfo[0].FaceValue.DieValue + diceInfo[1].FaceValue.DieValue},
+                ////});
+                ////for (int i = 2; i < diceInfo.Length ; i++)
+                ////{
+                ////    Equipments.Add(diceInfo[i]);
+                ////}
+                ////diceInfo = Equipments.ToArray();
 
-                RoomUI.RevealEnemiesDice(Enemies.ToArray(), diceEnemies);
-                #endregion No-intuition implementation
-
-                await RoomUI.DiceUI.ShowDice(msg.Dice, diceInfo);
+                //await RoomUI.DiceUI.ShowDice(msg.Dice, diceInfo/*, originalDice*/);
 
                 // Wait a little bit to enable the roll button (this tiem is used to show properly the dices)
                 await Task.Delay((int)(Consts.WaitToAbleEnemyInteract * 1000));
@@ -191,120 +331,119 @@ namespace DiceTowerNew
             }
         }
 
-        protected abstract void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res);
+		protected abstract void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res);
 
 
-        /// <summary>Avoid that next animation starts before the previous one ends</summary>
-        /// <param name="isAbleToNextPairing"></param>
-        protected void SetEnemyAbleToInteract(bool isAbleToNextPairing)
-        {
-            IsAbleToNextPairing = isAbleToNextPairing;
-        }
+		/// <summary>Avoid that next animation starts before the previous one ends</summary>
+		/// <param name="isAbleToNextPairing"></param>
+		protected void SetEnemyAbleToInteract(bool isAbleToNextPairing)
+		{
+			IsAbleToNextPairing = isAbleToNextPairing;
+		}
 
         protected IEnumerator ShowEnemyPairing(IEnemyBase enemy, PairCompareResult comparisonResult)
         {
-            var diff = comparisonResult.Difference;
-            Debug.Log((comparisonResult.IsWin ? "Win: " : "Lose: ") + diff);
+			// BLock the possibility to start a new pairing until the current one ends
+			SetEnemyAbleToInteract(false);
 
-            var playerDie = _diceUIPairing?.FirstOrDefault(x => x.Key.PlayerDieIndex == comparisonResult.PairCompare.PlayerDieIndex).Value.playerDie;
-            playerDie.transform.position = playerDie.DieStartPosition;
-            playerDie?.SetActiveDie(false);
+			// Show the comparison between player and enemy dice
+			yield return ShowPairingFeedback(enemy, comparisonResult);
+			ReqToUpdateStats(comparisonResult);
 
-            SetEnemyAbleToInteract(false);
-            ShowPairingFeedback(enemy, comparisonResult);
-            ReqToUpdateStats(comparisonResult);
+			yield return new WaitForSeconds(1.75f);
+			yield return new WaitUntil(() => IsAbleToNextPairing);
 
-            yield return new WaitForSeconds(3);
-            yield return new WaitUntil(() => IsAbleToNextPairing);
+			HidePairingFeedback(enemy);
+		}
 
-            HidePairingFeedback(enemy);
-        }
-
-        private void ShowPairingFeedback(IEnemyBase enemy, PairCompareResult comparisonResult)
+        private async Task ShowPairingFeedback(IEnemyBase enemy, PairCompareResult comparisonResult)
         {
-            // Show the comparison between player and enemy dice
-            RoomUI.ShowDiceFacing(comparisonResult.IsWin, comparisonResult.PairCompare);
-
             // Set characters outline according if hero won or not
             RoomUI.SetHeroOutline(_heroController, !comparisonResult.IsWin);
             RoomUI.SetEnemyOutline(enemy, true);
 
-            // Set and Play the Hero animation according if he won or not
-            var anim1 = comparisonResult.IsWin ? StateMachineAnimationType.Attack : StateMachineAnimationType.GetHit;
+            // Show the comparison between player and enemy dice
+            //RoomUI.ShowDiceFacing(comparisonResult.IsWin, comparisonResult.PairCompare);
 
-            _heroController.StateMachineController.SetAndPlayAnimation(anim1,
-                new[] { StateMachineAnimationType.Idle },
-                () => SetEnemyAbleToInteract(true));
+			// Set and Play the Hero animation according if he won or not
+			var anim1 = comparisonResult.IsWin ? StateMachineAnimationType.Attack : StateMachineAnimationType.GetHit;
 
-            PlaySound(_heroController, anim1);
-            // Set and Play the Enemy animation according if he won or not
+			_heroController.StateMachineController.SetAndPlayAnimation(anim1,
+				new[] { StateMachineAnimationType.Idle },
+				() => SetEnemyAbleToInteract(true));
 
-            if (enemy.StateMachineController)
-            {
-                var anim = comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack;
+			PlaySound(_heroController, anim1);
+			// Set and Play the Enemy animation according if he won or not
 
-                PlaySound(enemy, anim);
+			if (enemy.StateMachineController)
+			{
+				var anim = comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack;
 
-                var routine = default(StateMachineAnimationType[]);
+				PlaySound(enemy, anim);
 
-                if (comparisonResult.IsWin)
-                {
-                    var isSomeoneDead = comparisonResult.PairCompare.IsSomeoneDead;
-                    var isEnemyDead = !enemy.EnemyData.IsAlive;
+				var routine = default(StateMachineAnimationType[]);
 
-                    if (isSomeoneDead && isEnemyDead)
-                    {
-                        routine = new[] { StateMachineAnimationType.Death };
+				if (comparisonResult.IsWin)
+				{
+					var isSomeoneDead = comparisonResult.PairCompare.IsSomeoneDead;
+					var isEnemyDead = !enemy.EnemyData.IsAlive;
 
-                        PlaySound(enemy, StateMachineAnimationType.Death);
-                    }
-                    else
-                    {
-                        routine = new[] { StateMachineAnimationType.Idle };
-                    }
-                }
-                else
-                {
-                    routine = new[] { StateMachineAnimationType.Idle };
+					if (isSomeoneDead && isEnemyDead)
+					{
+						routine = new[] { StateMachineAnimationType.Death };
 
-                }
+						PlaySound(enemy, StateMachineAnimationType.Death);
+					}
+					else
+					{
+						routine = new[] { StateMachineAnimationType.Idle };
+					}
+				}
+				else
+				{
+					routine = new[] { StateMachineAnimationType.Idle };
 
-                enemy.StateMachineController.SetAndPlayAnimation(anim, routine, () => SetEnemyAbleToInteract(true));
-            }
+				}
+
+				enemy.StateMachineController.SetAndPlayAnimation(anim, routine);
+			}
+
+            await RoomUI.ShowDice3DFacing(comparisonResult.IsWin, comparisonResult.PairCompare);
+			SetEnemyAbleToInteract(true);
         }
 
         protected void PlaySound(ICombatActor actor, StateMachineAnimationType anim)
-        {
-            var sounds = default(string[]);
+		{
+			var sounds = default(string[]);
 
-            if (anim == StateMachineAnimationType.GetHit)
-            {
-                sounds = actor.CombatActorSounds.GetHitSounds;
-            }
-            else if (anim == StateMachineAnimationType.Attack)
-            {
-                sounds = actor.CombatActorSounds.AttackSounds;
-            }
-            else if (anim == StateMachineAnimationType.Death)
-            {
-                sounds = actor.CombatActorSounds.DeathSounds;
-            }
+			if (anim == StateMachineAnimationType.GetHit)
+			{
+				sounds = actor.CombatActorSounds.GetHitSounds;
+			}
+			else if (anim == StateMachineAnimationType.Attack)
+			{
+				sounds = actor.CombatActorSounds.AttackSounds;
+			}
+			else if (anim == StateMachineAnimationType.Death)
+			{
+				sounds = actor.CombatActorSounds.DeathSounds;
+			}
 
-            if(sounds != null)
-            {
-                AudioManager.PlayRandomSound(sounds);
-            }
-        }
+			if(sounds != null)
+			{
+				AudioManager.PlayRandomSound(sounds);
+			}
+		}
 
-        private void HidePairingFeedback(IEnemyBase enemy)
-        {
-            // Hide the comparison between player and enemy dice
-            RoomUI.HideDiceFacing();
+		private void HidePairingFeedback(IEnemyBase enemy)
+		{
+			// Hide the comparison between player and enemy dice
+			RoomUI.HideDiceFacing();
 
-            // Remove characters outline
-            RoomUI.SetHeroOutline(_heroController, false);
-            RoomUI.SetEnemyOutline(enemy, false);
-        }
+			// Remove characters outline
+			RoomUI.SetHeroOutline(_heroController, false);
+			RoomUI.SetEnemyOutline(enemy, false);
+		}
 
         private void ReqToUpdateStats(PairCompareResult comparisonResult)
         {
@@ -316,36 +455,36 @@ namespace DiceTowerNew
             });
         }
 
-        protected void ActiveAliveEnemy(IEnemyBase enemy)
-        {
-            // Activate or deactivate the enemy according if it is alive or not
+		protected void ActiveAliveEnemy(IEnemyBase enemy)
+		{
+			// Activate or deactivate the enemy according if it is alive or not
 
-            Debug.Log("Is enemyNull: " + (enemy == null));
-            if(enemy != null)
-            {
-                Debug.Log("enemy alive: " + enemy.EnemyData.IsAlive + ", " + enemy.gameObject.name);
-            }
-            (enemy.EnemyData.IsAlive ? (Action<bool>)enemy.InteractionEnabled : enemy.gameObject.SetActive)?.Invoke(enemy.EnemyData.IsAlive);
-            enemy.EnemyUIControl.IsPaired = false;
+			Debug.Log("Is enemyNull: " + (enemy == null));
+			if(enemy != null)
+			{
+				Debug.Log("enemy alive: " + enemy.EnemyData.IsAlive + ", " + enemy.gameObject.name);
+			}
+			(enemy.EnemyData.IsAlive ? (Action<bool>)enemy.InteractionEnabled : enemy.gameObject.SetActive)?.Invoke(enemy.EnemyData.IsAlive);
+			enemy.EnemyUIControl.IsPaired = false;
 
-            if (enemy.EnemyData.IsAlive)
-            {
-                // Check if the dice are able to be destroyed and set them as active or not
-                if (enemy.EnemyData is NonHumanEnemyData and { AreDiceAbleToBeDestroy: true })
-                {
-                    var nonHumanEnemyData = (NonHumanEnemyData)enemy.EnemyData;
-                    for (int i = 0; i < nonHumanEnemyData.GetDiceAndThresholdBaseCount(); i++)
-                    {
-                        enemy.EnemyUIControl.SetActiveDiceAndThreshold(i, i < nonHumanEnemyData.DiceAndThresholdAvailableCount);
-                    }
-                }
-                else
-                {
-                    // Iterate for the number of dices and set them as active
-                    enemy.EnemyUIControl.SetActiveDiceAndThreshold(true);
-                }
-            }
-        }
+			if (enemy.EnemyData.IsAlive)
+			{
+				// Check if the dice are able to be destroyed and set them as active or not
+				if (enemy.EnemyData is NonHumanEnemyData and { AreDiceAbleToBeDestroy: true })
+				{
+					var nonHumanEnemyData = (NonHumanEnemyData)enemy.EnemyData;
+					for (int i = 0; i < nonHumanEnemyData.GetDiceAndThresholdBaseCount(); i++)
+					{
+						enemy.EnemyUIControl.SetActiveDiceAndThreshold(i, i < nonHumanEnemyData.DiceAndThresholdAvailableCount);
+					}
+				}
+				else
+				{
+					// Iterate for the number of dices and set them as active
+					enemy.EnemyUIControl.SetActiveDiceAndThreshold(true);
+				}
+			}
+		}
 
         /// <summary>
         /// Function that allow to autoplay the combat according if the <see cref="isAutobattleOn"/> is enabled or not"/><br></br>
@@ -369,49 +508,57 @@ namespace DiceTowerNew
                         }
                         break;
 
-                    // If autoplay is in the state to assign dice, it will assign the player's dice to the enemy dice with a better option
-                    case AutoCombatState.ToAsignDice:
-                        // Enemies dice and thresholds dictionary sorted by its current value. The order is from the highest to the lowest
-                        var enemyDiceAndThresholds = Enemies
-                            ?.Where(x => x.EnemyData.IsAlive)
-                            ?.Where(x => x.EnemyData is IDiceAndThresholdBaseEnemyData)
-                            ?.SelectMany(x => (x.EnemyData as IDiceAndThresholdBaseEnemyData).EnemyDiceAndThresholds
-                                ?.Select(y => (Enemy: x, DieAndThreshold: y))
-                                ?.ToArray())
-                            ?.OrderByDescending(x => x.DieAndThreshold.CurrentValue)
-                            ?.ToList();
+					// If autoplay is in the state to assign dice, it will assign the player's dice to the enemy dice with a better option
+					case AutoCombatState.ToAsignDice:
+						// Enemies dice and thresholds dictionary sorted by its current value. The order is from the highest to the lowest
+						var enemyDiceAndThresholds = Enemies
+							?.Where(x => x.EnemyData.IsAlive)
+							?.Where(x => x.EnemyData is IDiceAndThresholdBaseEnemyData)
+							?.SelectMany(x => (x.EnemyData as IDiceAndThresholdBaseEnemyData).EnemyDiceAndThresholds
+								?.Select(y => (Enemy: x, DieAndThreshold: y))
+								?.ToArray())
+							?.OrderByDescending(x => x.DieAndThreshold.CurrentValue)
+							?.ToList();
 
                         // Order player dice from the lowest to the highest
-                        var playerDiceAndThresholds = RoomUI.DiceUI.Dices
-                            ?.OrderBy(x => x.Value.dieParInfo.Value)
+                        //var playerDiceAndThresholds = RoomUI.DiceUI.Dices
+                        //    ?.OrderBy(x => x.Value.dieParInfo.Value)
+                        //    ?.Select(x => (Player: x.Key, DieAndThreshold: x.Value))
+                        //    ?.ToList();
+						
+						var playerDiceAndThresholds = RoomUI.DiceUI.Dices
+                            ?.OrderBy(x => x.Value.FaceValue.DieValue)
                             ?.Select(x => (Player: x.Key, DieAndThreshold: x.Value))
                             ?.ToList();
 
-                        if (enemyDiceAndThresholds is not null and { Count: > 0 }
-                            && playerDiceAndThresholds is not null and { Count: > 0 })
-                        {
-                            if (enemyDiceAndThresholds.Count.Equals(playerDiceAndThresholds.Count))
-                            {
-                                Debug.LogWarning($"<color=red>The enemy dice coutn don't match with the player dice count</color>");
-                            }
+						if (enemyDiceAndThresholds is not null and { Count: > 0 }
+							&& playerDiceAndThresholds is not null and { Count: > 0 })
+						{
+							if (!enemyDiceAndThresholds.Count.Equals(playerDiceAndThresholds.Count))
+							{
+								Debug.LogWarning($"<color=red>The enemy dice coutn don't match with the player dice count</color>");
+							}
+                            RoomUI.ClearDiceInLayout();
 
                             // Iterate for the minimum between the enemy dice and thresholds and the player dice and thresholds
                             // This count is calculated in each iteration to avoid use non existing iterations
                             for (int i = 0; i < Mathf.Min(enemyDiceAndThresholds.Count, playerDiceAndThresholds.Count); )
-                            {
-                                if (i >= enemyDiceAndThresholds.Count)
-                                {
-                                    Debug.LogWarning("<color=red>The iteration index is over the enemy instance max count</color>");
-                                    break;
-                                }
+							{
+								if (i >= enemyDiceAndThresholds.Count)
+								{
+									Debug.LogWarning("<color=red>The iteration index is over the enemy instance max count</color>");
+									break;
+								}
 
-                                // Set enemy dice and threshold as paired
-                                var enemyIteration = enemyDiceAndThresholds[i];
-                                var enemyIndex = Enemies.IndexOf(enemyIteration.Enemy);
-                                var enemyDieUI = enemyIteration.Enemy.EnemyUIControl.GetDieUI(enemyIteration.DieAndThreshold.DiceAndThresholdIndex) as EnemyDieUI;
+								// Set enemy dice and threshold as paired
+								var enemyIteration = enemyDiceAndThresholds[i];
+								var enemyIndex = enemyIteration.Enemy.EnemyData.EnemyIndex
+									;
+								//var enemyDieUI = enemyIteration.Enemy.EnemyUIControl.GetDieUI(enemyIteration.DieAndThreshold.DiceAndThresholdIndex) as EnemyDieUI;
+								var enemyDieUI = enemyIteration.Enemy.EnemyUIControl.GetDie3D(enemyIteration.DieAndThreshold.DiceAndThresholdIndex) as Dice3D;
 
                                 // Search the first player dice and threshold that is greater or equal than the enemy dice and threshold
-                                var playerIteration = playerDiceAndThresholds.FirstOrDefault(x => x.DieAndThreshold.dieParInfo.Value >= enemyIteration.DieAndThreshold.CurrentValue);
+                                var playerIteration = playerDiceAndThresholds.FirstOrDefault(x => x.DieAndThreshold.FaceValue.DieValue >= enemyIteration.DieAndThreshold.CurrentValue);
                                 
                                 // If there is no player dice and threshold that is greater or equal than the enemy dice and threshold, it will search the last player dice and threshold
                                 if (playerIteration.Equals(default))
@@ -420,8 +567,8 @@ namespace DiceTowerNew
                                     var possiblePlayerEffectAdventage = playerDiceAndThresholds
                                         ?.FirstOrDefault(x => 
                                             enemyIteration.Enemy.EnemyData.Weakness is not Effect.None
-                                            && x.DieAndThreshold.dieEffect == enemyIteration.Enemy.EnemyData.Weakness 
-                                            && (x.DieAndThreshold.dieParInfo.Value + weaknessAdventageValue.Value) >= enemyIteration.DieAndThreshold.CurrentValue);
+                                            && x.DieAndThreshold.Effect == enemyIteration.Enemy.EnemyData.Weakness 
+                                            && (x.DieAndThreshold.FaceValue.DieValue + weaknessAdventageValue.Value) >= enemyIteration.DieAndThreshold.CurrentValue);
 
                                     // Set the final player dice and threshold according the possible player effect adventage
                                     playerIteration = possiblePlayerEffectAdventage.HasValue && !possiblePlayerEffectAdventage.Value.Equals(default)
@@ -429,42 +576,49 @@ namespace DiceTowerNew
                                         : playerDiceAndThresholds.FirstOrDefault();
                                 }
 
-                                // Remove the dice and threshold from the list when it is paired
-                                playerDiceAndThresholds.Remove(playerIteration);
-                                enemyDiceAndThresholds.Remove(enemyIteration);
+								// Remove the dice and threshold from the list when it is paired
+								playerDiceAndThresholds.Remove(playerIteration);
+								enemyDiceAndThresholds.Remove(enemyIteration);
 
                                 OnEnemyDieCliked(
-                                    enemyDieUI,
-                                    enemyIndex,
-                                    new DiePairInfo(
-                                        enemyIteration.DieAndThreshold.DiceAndThresholdIndex,
-                                        enemyIteration.DieAndThreshold.CurrentValue));
+									enemyDieUI,
+									enemyIndex,
+									new DiePairInfo(
+										enemyIteration.DieAndThreshold.DiceAndThresholdIndex,
+										enemyIteration.DieAndThreshold.CurrentValue));
 
-                                OnPlayerDieClicked(playerIteration.Player, playerIteration.DieAndThreshold.dieParInfo);
+                                OnPlayerDieClicked(
+									playerIteration.Player, 
+									new DiePairInfo(
+                                        playerIteration.DieAndThreshold.EquipmentIndex,
+										playerIteration.DieAndThreshold.FaceValue.DieValue));
                             }
                         }
                         AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Combat_DiceAssign);
                         break;
 
-                    case AutoCombatState.None:
-                    default:
-                        break;
-                }
-            }
-        }
+					case AutoCombatState.None:
+					default:
+						break;
+				}
+			}
+		}
 
         protected virtual void CheckRoomActivityStatus()
         {
             SetEnemiesInteraction(false);
 
-            // In each sub-class, check if the room activity is finished calling the specific sub-class request
-        }
+			// In each sub-class, check if the room activity is finished calling the specific sub-class request
+		}
 
         protected void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
         {
             if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
             {
                 SetCanvasInteractable(true);
+                RoomUI.DiceUI.SetActiveRollDiceButton(false);
+                RoomUI.DiceUI.InteractableRollDiceButton(false);
+
                 if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
                 {
                     Debug.Log("Room is clear, player wins!");
@@ -481,14 +635,18 @@ namespace DiceTowerNew
                             OnRoomActivityFinished.Invoke(msg.ResultInfo);
                         });
                 }
+
             }
-            
-            // Restart the dice UI
-            RoomUI.DiceUI.Restart(
-                Consts.IsAutobattleOn 
-                ? !Consts.IsAutoThrownDiceOn
-                : (msg.ResultInfo.ActivityResultType is ActivityResultType.None or ActivityResultType.InProccess));
-            
+
+			// Restart the dice UI
+			RoomUI.DiceUI.Restart(
+				msg.ResultInfo.ActivityResultType is ActivityResultType.None or ActivityResultType.InProccess
+				? !Consts.IsAutobattleOn || !Consts.IsAutoThrownDiceOn
+				: false);
+
+			RoomUI.DiceUI.CleanDice();
+			RoomUI.ClearEnemyDice();
+
 
             if (msg.ResultInfo.ActivityResultType is ActivityResultType.InProccess)
             { 

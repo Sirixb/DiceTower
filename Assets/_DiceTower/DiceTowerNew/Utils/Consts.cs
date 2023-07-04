@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -230,6 +231,27 @@ namespace DiceTowerNew
             }
         }
 
-
+        public static partial class DieAngles 
+        {
+            public static readonly Vector3[] WorldDieAngles = 
+            {
+                new Vector3(0, 180, 0),
+                new Vector3(0, 90, 90),
+                new Vector3(90, 0, 90),
+                new Vector3(90, 90, 0),
+                new Vector3(270, 0, 0),
+                new Vector3(0, 0, 270)
+            };
+            
+            public static readonly Vector3[] CameraUpDieAngles = 
+            {
+                new Vector3(270, 0, 0),
+                new Vector3(-180, 90, 0),
+                new Vector3(0, 0, -90),
+                new Vector3(0, 0, 90),
+                new Vector3(0, 180, 0),
+                new Vector3(90, 270, 0)
+            };
+        }
     }
 }

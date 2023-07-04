@@ -1,6 +1,9 @@
-﻿using System.Collections;
+﻿using DiceTower;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -9,7 +12,9 @@ namespace DiceTowerNew
     {
         protected List<NonHumanEnemy> _enemiesInRoom;
 
-        protected override List<IEnemyBase> Enemies => _enemiesInRoom?.Select(x => x as IEnemyBase)?.ToList();
+        protected override List<IEnemyBase> Enemies => _enemiesInRoom
+            ?.Where(x => x is not null and { EnemyData: not null and { IsAlive: true } })
+            ?.Select(x => x as IEnemyBase)?.ToList();
 
 
         // If another room needs any of these please abstract.
@@ -20,16 +25,19 @@ namespace DiceTowerNew
             _enemiesInRoom = new();
         }
 
-        protected override void OnInitialized(PlayerRunData runData, CombatRoomData roomData) 
+        protected override async void OnInitialized(PlayerRunData runData, CombatRoomData roomData) 
         {
             _enemiesInRoom.Clear();
 
             base.OnInitialized(runData, roomData);
+            await InstantiateEnemyDice(roomData.Enemies);
             ShowBetPopUp(runData);
         }
 
         protected override void OnBetAccept(bool accepted)
         {
+			base.OnBetAccept(accepted);
+
             Debug.Log("Accept: " + accepted);
             _netSender.ReqDoubleBet(accepted, S2C_ReqDoubleBet);
         }
@@ -53,13 +61,32 @@ namespace DiceTowerNew
             }
         }
 
-        protected override void OnEnemyDieCliked(EnemyDieUI enemyDie, int enemyIndex, DiePairInfo dieInfo)
+        protected override async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
+        {
+            if (msg.Success == ErrorCode.Success)
+            {
+                if (!msg.IsFirstRoll)
+                {
+                    await InstantiateEnemyDice(msg.Enemies);
+                }
+
+                base.S2C_ReqDiceRollReceive(msg);
+            }
+        }
+
+        //protected override void OnEnemyDieCliked(EnemyDieUI enemyDie, int enemyIndex, DiePairInfo dieInfo)
+        //{
+        //    _currentComparison.CompType = ComparisonType.Threshold;
+        //    base.OnEnemyDieCliked(enemyDie, enemyIndex, dieInfo);
+        //}
+
+        protected override void OnEnemyDieCliked(Dice3D enemyDie, int enemyIndex, DiePairInfo dieInfo)
         {
             _currentComparison.CompType = ComparisonType.Threshold;
             base.OnEnemyDieCliked(enemyDie, enemyIndex, dieInfo);
         }
 
-        protected override void CheckPairsComparison() {
+        protected override async void CheckPairsComparison() {
             // Check if the dice indeces are set properly
             if (_currentComparison.IsValid) 
             {
@@ -68,10 +95,10 @@ namespace DiceTowerNew
                 _pairing.Push(_currentComparison);
 
                 // Block dice Buttons
-                _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
-                RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
+                //_enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
+                //RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
-                CheckAndDisplacePlayerDice();
+                await CheckAndDisplacePlayerDice();
             }
 
             if (_pairing.Count == _enemiesInRoom.Count(x => x.isActiveAndEnabled)) {
@@ -101,25 +128,25 @@ namespace DiceTowerNew
                         _netSender.ReqOrcDoubleBet(msg.Bet.IsBetDoubled, (msg) => {
                             // Instantiate the enemies from the room data
                             
-
                             CombatRoomData combatRoomData = new CombatRoomData();
 
-                            NonHumanEnemyData[] enemiesData = { new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                            var enemiesData = msg.Enemies.TakeLast(msg.Enemies.Length - 1)?.Select(x=>x as NonHumanEnemyData).ToArray();
                             combatRoomData.Enemies = enemiesData;
 
-                            _enemiesInRoom = RoomUI.InstantiateOrcEnemies(enemiesData);
+                            var result = RoomUI.InstantiateOrcEnemies(enemiesData);
+                            _enemiesInRoom = _enemiesInRoom.Concat(result).ToList();
 
-                            for (int i = 0; i < _enemiesInRoom.Count; i++)
+                            for (int i = 0; i < enemiesData.Length; i++)
                             {
                                 // Initialize the enemies from the interface and set the callback for when they are clicked
-                                ((IEnemyBase)_enemiesInRoom[i]).Init(
+                                ((IEnemyBase)_enemiesInRoom[i+1]).Init(
                                     combatRoomData.Enemies[i],
                                     OnEnemyDieCliked,
                                     _camera,
                                     PoolManager);
 
                                 // Enemies cannot be clicked before the player rolls the dices
-                                _enemiesInRoom[i].InteractionEnabled(false);
+                                _enemiesInRoom[i+1].InteractionEnabled(false);
                             }
                         });
                 }
@@ -133,6 +160,7 @@ namespace DiceTowerNew
                         enemy.UpdateData(newEnemyData);
                         enemy.OnBetIncreased();
                     }
+                    RoomUI.DiceUI.SpawnDices(_enemiesInRoom.Count);
                 }
             }
 

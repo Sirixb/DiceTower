@@ -45,6 +45,11 @@ namespace DiceTowerNew
             SafeInvoke(ServerFunctions.SendRollDices, onResult, msg);
         }
 
+        public void ReqMergeDices(int firstDiceIndex, int secondDiceIndex)
+        {
+            ServerFunctions.MergeDices(firstDiceIndex, secondDiceIndex);
+        }
+
         public void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult)
         {
             SafeInvoke(ServerFunctions.SendGeneratedRoom, onResult, msg);
