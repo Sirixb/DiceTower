@@ -14,11 +14,9 @@ namespace DiceTowerNew
                 CurrentSkin = PlayerPrefs.GetInt("Dungeon", 0);
                 for (int i = 0; i < StateMachineSkins.Count; i++)
                 {
-                    if (i == CurrentSkin)
-                        StateMachineSkins[i].gameObject.SetActive(true);
-                    else
-                        StateMachineSkins[i].gameObject.SetActive(false);
+                    StateMachineSkins[i].gameObject.SetActive(false);
                 }
+                StateMachineSkins[CurrentSkin].gameObject.SetActive(true);
                 return StateMachineSkins[CurrentSkin]; } }
         [SerializeField] private List<WorldStateMachineController> StateMachineSkins = new List<WorldStateMachineController>();
 
