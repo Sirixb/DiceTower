@@ -159,5 +159,10 @@ namespace DiceTowerNew
         {
             throw new NotImplementedException();
         }
+
+        public void ReqAbortRun(Action<S2C_ReqAbortRoom> onResult)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

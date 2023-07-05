@@ -40,6 +40,7 @@ namespace DiceTowerNew
         void ReqTreasureRoomWheelPieces(Action<S2C_ReqTreasureWheelPieces> onResult);
 
         void ReqMergeDices(int firstDiceIndex, int secondDiceIndex);
+        void ReqAbortRun(Action<S2C_ReqAbortRoom> onResult);
     }
 
     public class ClientMsgSender
@@ -304,6 +305,11 @@ namespace DiceTowerNew
         public void ReqTreasureRoomWheelPieces(Action<S2C_ReqTreasureWheelPieces> onResult)
         {
             _server.ReqTreasureRoomWheelPieces(onResult);
+        }
+
+        public void ReqAbortRun(Action<S2C_ReqAbortRoom> onResult)
+        {
+            _server.ReqAbortRun(onResult);
         }
     }
 }

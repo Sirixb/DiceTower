@@ -227,4 +227,10 @@ namespace DiceTowerNew {
     {
 		public WheelPieceData[] Pieces { get; set; }
 	}
+
+    [Serializable]
+    public class S2C_ReqAbortRoom : S2C_ResponseBase
+    {
+        public bool WasSuccessfullyAborted { get; set; }
+    }
 }
