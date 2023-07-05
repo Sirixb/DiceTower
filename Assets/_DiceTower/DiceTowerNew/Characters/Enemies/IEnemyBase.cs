@@ -20,7 +20,8 @@ namespace DiceTowerNew
 
         public WorldStateMachineController StateMachineController { get; }
 
-        public void Init(EnemyBaseData data, Action<EnemyDieUI, int, DiePairInfo> OnPairing, Camera camera, PoolManager poolManager);
+        //public void Init(EnemyBaseData data, Action<EnemyDieUI, int, DiePairInfo> OnPairing, Camera camera, PoolManager poolManager);
+        public void Init(EnemyBaseData data, Action<Dice3D, int, DiePairInfo> OnPairing, Camera camera, PoolManager poolManager);
 
         public void UpdateData(EnemyBaseData data);
 

@@ -22,11 +22,11 @@ namespace DiceTowerNew {
 	{
 		public (Die, Effect)[] Dice { get; set; }
 		public SetType Set { get; set; }
-
-		public (EquipmentType?, Die[], int, Die)[] DicesInfo { get; set; }
-		public Equipment[] Equipment { get; set; }
+		public Equipment3D[] DicesInfo { get; set; }
+		public Equipment[] Equipment{get; set;}
 		public EnemyBaseData[] Enemies { get; set; }
-
+		public CombatBaseData CombatBaseData{ get; set; }
+		public bool IsFirstRoll { get; set; }
 		public int WeaknessAdventageValue { get; set; }
     }
 

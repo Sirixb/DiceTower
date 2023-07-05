@@ -25,7 +25,6 @@ namespace DiceTowerNew
 
 
         public override abstract int? GetDiceAndThresholdValue(int diceAndThresholdIndex);
-        public abstract void OnRevealDice();
     }
 
     [Serializable]
@@ -78,7 +77,9 @@ namespace DiceTowerNew
                 new EnemyEquipment(2) { Dices = dice1 }
             };
 
-            EquipmentsToUse = BaseEquipments.ToList();
+            EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
+                ?.Select(x => x.Clone<EnemyEquipment>())
+                ?.ToList();
 
             EnemyCompanions = new EnemyRaceType[2]
             {
@@ -125,28 +126,6 @@ namespace DiceTowerNew
             //        EquipmentsToUse[i].Dices[j] = dice;
             //    }
             //}
-        }
-
-        public override void OnRevealDice()
-        {
-            if (EquipmentsToUse is not null and { Count: > 0 })
-            {
-                // Create a clone list (including entries) from equipment base array and modify its value on each dice revelation
-                EquipmentsToUse = new List<EnemyEquipment>(EquipmentsToUse)
-                    ?.Take(EquipmentsToUseQuantity)
-                    ?.Select(x => (EnemyEquipment)x.Clone())
-                    ?.ToList();
-
-                // Set Die current value according the equipments that the enemy has
-                var random = new Random();
-                foreach (var item in EquipmentsToUse)
-                {
-                    var enemyEquipment = (item as IDiceAndThresholdEnemy);
-                    var randomDie = item.Dices[random.Next(0, item.Dices.Length)];
-
-                    enemyEquipment.SetValue(randomDie.DieValue + CurrentDiceValueToAddOnDoubleBet);
-                }
-            }
         }
     }
 }

@@ -15,25 +15,64 @@ namespace DiceTowerNew
             Debug.Log("Weackness " + EnemyData.Weakness);
             for (int i = 0; i < uiControl.DieCount; i++)
             {
-                uiControl.GetDieUI(i).SetDieColor(Utils.GetDieEffectColor(EnemyData.Weakness));
+                //uiControl.GetDieUI(i).SetDieColor(Utils.GetDieEffectColor(EnemyData.Weakness));
+                //uiControl.GetDie3D(i).SetDieColor(Utils.GetDieEffectColor(EnemyData.Weakness));
                 //uiControl.GetDieUI(i).SetDieTextColor(Color.white);
             }
-
-            CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.OrcBossAttack_001,
+            int id = PlayerPrefs.GetInt("Dungeon", 0);
+            if (id == 0)
+            {
+                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.OrcBossAttack_001,
                                                             Consts.IDs.Audio.VoClip.OrcBossAttack_002,
                                                             Consts.IDs.Audio.VoClip.OrcBossAttack_003,
                                                             Consts.IDs.Audio.VoClip.OrcBossAttack_004);
 
-            CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.OrcBossGetHit_001,
-                                                            Consts.IDs.Audio.VoClip.OrcBossGetHit_002,
-                                                            Consts.IDs.Audio.VoClip.OrcBossGetHit_003,
-                                                            Consts.IDs.Audio.VoClip.OrcBossGetHit_004);
+                CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.OrcBossGetHit_001,
+                                                                Consts.IDs.Audio.VoClip.OrcBossGetHit_002,
+                                                                Consts.IDs.Audio.VoClip.OrcBossGetHit_003,
+                                                                Consts.IDs.Audio.VoClip.OrcBossGetHit_004);
 
-            CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.OrcBossDeath_001,
-                                                           Consts.IDs.Audio.VoClip.OrcBossDeath_002,
-                                                           Consts.IDs.Audio.VoClip.OrcBossDeath_003,
-                                                           Consts.IDs.Audio.VoClip.OrcBossDeath_004);
-        }
+                CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.OrcBossDeath_001,
+                                                               Consts.IDs.Audio.VoClip.OrcBossDeath_002,
+                                                               Consts.IDs.Audio.VoClip.OrcBossDeath_003,
+                                                               Consts.IDs.Audio.VoClip.OrcBossDeath_004);
+            }
+            else if (id == 1)
+            {
+                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.MothBossAttack_001,
+                                                            Consts.IDs.Audio.VoClip.MothBossAttack_002,
+                                                            Consts.IDs.Audio.VoClip.MothBossAttack_003,
+                                                            Consts.IDs.Audio.VoClip.MothBossAttack_004);
+
+                CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.MothBossGetHit_001,
+                                                                Consts.IDs.Audio.VoClip.MothBossGetHit_002,
+                                                                Consts.IDs.Audio.VoClip.MothBossGetHit_003,
+                                                                Consts.IDs.Audio.VoClip.MothBossGetHit_004);
+
+                CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.MothBossDeath_001,
+                                                               Consts.IDs.Audio.VoClip.MothBossDeath_002,
+                                                               Consts.IDs.Audio.VoClip.MothBossDeath_003,
+                                                               Consts.IDs.Audio.VoClip.MothBossDeath_004);
+            }
+            else
+            {
+                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.OrcBossAttack_001,
+                                                            Consts.IDs.Audio.VoClip.OrcBossAttack_002,
+                                                            Consts.IDs.Audio.VoClip.OrcBossAttack_003,
+                                                            Consts.IDs.Audio.VoClip.OrcBossAttack_004);
+
+                CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.OrcBossGetHit_001,
+                                                                Consts.IDs.Audio.VoClip.OrcBossGetHit_002,
+                                                                Consts.IDs.Audio.VoClip.OrcBossGetHit_003,
+                                                                Consts.IDs.Audio.VoClip.OrcBossGetHit_004);
+
+                CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.OrcBossDeath_001,
+                                                               Consts.IDs.Audio.VoClip.OrcBossDeath_002,
+                                                               Consts.IDs.Audio.VoClip.OrcBossDeath_003,
+                                                               Consts.IDs.Audio.VoClip.OrcBossDeath_004);
+            }
+
+            }
 
         public void ChangeDieValues(ComparisonType compType)
         {

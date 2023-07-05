@@ -1,15 +1,28 @@
 ﻿using DiceTower;
 using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public abstract class EnemyBase<Data, UI> : PoolManagedBehavior, IEnemyBase 
+    public abstract class EnemyBase<Data, UI> : PoolManagedBehavior, IEnemyBase
         where Data : EnemyBaseData
         where UI : EnemyUIControl
     {
-        [field: SerializeField] public WorldStateMachineController StateMachineController { get; private set; }
+        [field: SerializeField] public WorldStateMachineController StateMachineController { get {
+                CurrentSkin = PlayerPrefs.GetInt("Dungeon", 0);
+                for (int i = 0; i < StateMachineSkins.Count; i++)
+                {
+                    if (i == CurrentSkin)
+                        StateMachineSkins[i].gameObject.SetActive(true);
+                    else
+                        StateMachineSkins[i].gameObject.SetActive(false);
+                }
+                return StateMachineSkins[CurrentSkin]; } }
+        [SerializeField] private List<WorldStateMachineController> StateMachineSkins = new List<WorldStateMachineController>();
+
+        int CurrentSkin = 0;
 
         public Data EnemyData { get; set; }
         public abstract UI EnemyUIControl { get; set; }
@@ -22,13 +35,25 @@ namespace DiceTowerNew
         EnemyUIControl IEnemyBase.EnemyUIControl { get => EnemyUIControl; }
         public CombatActorSounds CombatActorSounds { get; private set; }
 
-        void IEnemyBase.Init(EnemyBaseData data, Action<EnemyDieUI, int, DiePairInfo> OnPairing, Camera camera, PoolManager poolManager)
+        //void IEnemyBase.Init(EnemyBaseData data, Action<EnemyDieUI, int, DiePairInfo> OnPairing, Camera camera, PoolManager poolManager)
+        //{
+        //    EnemyData = (Data)data.Clone();
+        //    CombatActorSounds = new CombatActorSounds();
+
+        //    EnemyUIControl.Configure(this, poolManager, OnPairing);
+        //    EnemyUIControl.SetEventCamera(camera);
+        //    Init(EnemyData);
+        //}
+        
+        void IEnemyBase.Init(EnemyBaseData data, Action<Dice3D, int, DiePairInfo> OnPairing, Camera camera, PoolManager poolManager)
         {
             EnemyData = (Data)data.Clone();
             CombatActorSounds = new CombatActorSounds();
 
             EnemyUIControl.Configure(this, poolManager, OnPairing);
             EnemyUIControl.SetEventCamera(camera);
+            //Call this in Init for update skin xD
+            WorldStateMachineController update = StateMachineController;
             Init(EnemyData);
         }
         protected abstract void Init(EnemyBaseData data);
