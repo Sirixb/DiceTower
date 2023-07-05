@@ -8,6 +8,11 @@ namespace DiceTowerNew
 {
     public class VFXControl : MonoBehaviour
     {
-        // Put stuff here.
+        
+
+        public VFXControl()
+        {
+
+        }
     }
 }
