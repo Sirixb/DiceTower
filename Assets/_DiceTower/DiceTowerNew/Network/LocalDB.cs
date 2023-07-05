@@ -325,6 +325,9 @@ namespace DiceTowerNew
                     Dices = new Die[] {
                         new Die() { DieValue = 1, IsCritic = false  },
                         new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 4, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
                         new Die() { DieValue = 5, IsCritic = false  }
                     }
                 },
@@ -335,6 +338,9 @@ namespace DiceTowerNew
                     Dices = new Die[] {
                         new Die() { DieValue = 0, IsCritic = false  },
                         new Die() { DieValue = 2, IsCritic = false  },
+                        new Die() { DieValue = 1, IsCritic = false  },
+                        new Die() { DieValue = 2, IsCritic = false  },
+                        new Die() { DieValue = 2, IsCritic = false  },
                         new Die() { DieValue = 4, IsCritic = false  }
                     }
                 },
@@ -343,7 +349,10 @@ namespace DiceTowerNew
                     EquipmentType = EquipmentType.Gloves,
                     EquipValue = GlovesEquipment.Default,
                     Dices = new Die[]{
-                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = 4, IsCritic = false  },
+                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = 0, IsCritic = false  },
                         new Die() { DieValue = 4, IsCritic = false  },
                         new Die() { DieValue = 5, IsCritic = false  }
                     }
@@ -353,6 +362,9 @@ namespace DiceTowerNew
                     EquipmentType = EquipmentType.Helmet,
                     EquipValue = HelmetEquipment.Default,
                     Dices = new Die[] {
+                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
                         new Die() { DieValue = 3, IsCritic = false  },
                         new Die() { DieValue = 3, IsCritic = false  },
                         new Die() { DieValue = 3, IsCritic = false  }
@@ -365,6 +377,9 @@ namespace DiceTowerNew
                     Dices = new Die[] {
                         new Die() { DieValue = 1, IsCritic = false  },
                         new Die() { DieValue = -2, IsCritic = false  },
+                        new Die() { DieValue = -2, IsCritic = false  },
+                        new Die() { DieValue = -2, IsCritic = false  },
+                        new Die() { DieValue = -2, IsCritic = false  },
                         new Die() { DieValue = 5, IsCritic = false  }
                     }
                 },
@@ -374,7 +389,10 @@ namespace DiceTowerNew
                     EquipValue = BeltEquipment.Default,
                     Dices = new Die[]{
                         new Die() { DieValue = -3, IsCritic = false  },
-                        new Die() { DieValue = -3, IsCritic = false  },
+                        new Die() { DieValue = 1, IsCritic = false  },
+                        new Die() { DieValue = 2, IsCritic = false  },
+                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = 2, IsCritic = false  },
                         new Die() { DieValue = 7, IsCritic = false  }
                     }
                 }

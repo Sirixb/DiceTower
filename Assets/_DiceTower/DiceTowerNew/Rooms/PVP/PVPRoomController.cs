@@ -1,4 +1,6 @@
-﻿using System.Collections;
+﻿using DiceTower;
+using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
@@ -27,25 +29,27 @@ namespace DiceTowerNew
 
 		protected override async void OnInitialized(PlayerRunData runData, PVPRoomData roomData) 
 		{
-            base.OnInitialized(runData, roomData);
-            RoomUI.DiceUI.InteractableRollDiceButton(false);
+			base.OnInitialized(runData, roomData);
 
             // Yield necessary to wait monobehaviour Start functions complete their calls
             await Task.Yield();
 
             // Show the necemesis popUp and subscribe events to the buttons of the popUp
             RoomUI.ShowNemesisPopUp(
-				roomData.NemesisData,
-				runData.Bet,
-				_assetManager, 
-				decision => OnDeterminePlayerIntentions(decision, runData, roomData));
+                roomData.NemesisData,
+                runData.Bet,
+                _assetManager,
+                decision => 
+				{
+					OnDeterminePlayerIntentions(decision, runData, roomData);
+                });
 		}
 
 		private void OnDeterminePlayerIntentions(PVPPlayerDecision decision, PlayerRunData runData, PVPRoomData roomData)
 		{
 			_netSender.ReqPVPPlayerDecision(
 				decision, 
-				request => 
+				async request => 
 				{
 					if (request.Success is ErrorCode.Success)
 					{
@@ -54,11 +58,12 @@ namespace DiceTowerNew
 						switch (decision)
 						{
 							case PVPPlayerDecision.Steal:
+								RoomUI.DiceUI.SetActiveRollDiceButton(true);
 								RoomUI.DiceUI.InteractableRollDiceButton(true);
 								break;
 
 							case PVPPlayerDecision.Fight:
-								CreateNemesis(roomData.NemesisData);
+								await CreateNemesis(roomData.NemesisData);
 
 								ShowBetPopUp(runData);
 								break;
@@ -87,8 +92,8 @@ namespace DiceTowerNew
 					// If the player fail to steal to the enemy, he will fight against him
 					else if (_stealResult is PVPStealResultType.FailAndFight)
 					{
-						// Request to server to roll the dices according the enemy dice number
-						base.OnRollDice();
+                        // Request to server to roll the dices according the enemy dice number
+                        base.OnRollDice();
 					}
 
 					break;
@@ -113,33 +118,31 @@ namespace DiceTowerNew
 
 				RoomUI.DiceUI.SpawnDices(1, false);
 				await Task.Yield();
-			
 
 				await RoomUI.DiceUI.ShowDice(
-					new (Die, Effect)[] 
-					{ 
-						(new Die() { DieValue = msg.DieValue, IsCritic = false },
-						Effect.None) 
-					}, new EquipmentFace[]
+					new Equipment3D[]
 					{
-						new EquipmentFace()
+						new Equipment3D()
 						{
-							Dices = msg.Equipment.Dices,
+							Faces = msg.Equipment.Dices,
 							EquipmentType = msg.Equipment.EquipmentType,
 							RandomFacePosition = msg.DieValue-1,
+							Effect = msg.Equipment.Effect
 						}
-					},
-					new (Die, Effect)[]
-					{
-						(new Die() { DieValue = msg.DieValue, IsCritic = false },
-						Effect.None)
 					}
+					//,
+					//new (Die, Effect)[]
+					//{
+					//	(new Die() { DieValue = msg.DieValue, IsCritic = false },
+					//	Effect.None)
+					//}
 					, false);
 
 				await Task.Delay((int)(Consts.WaitToShowStealDie * 1000));
 				RoomUI.DiceUI.Restart(false);
+				RoomUI.DiceUI.CleanDice();
 
-				switch (msg.StealResultType)
+                switch (msg.StealResultType)
 				{
 					case PVPStealResultType.NemesisStolen:
 						CheckRoomActivityStatus();
@@ -160,7 +163,7 @@ namespace DiceTowerNew
 
 						RoomUI.DiceUI.SetActiveRollDiceButton(true);
 						RoomUI.DiceUI.InteractableRollDiceButton(true);
-						CreateNemesis(msg.NemesisData);
+						await CreateNemesis(msg.NemesisData, true);
 
 						break;
 
@@ -170,20 +173,38 @@ namespace DiceTowerNew
 			}
 		}
 
-		protected override void OnBetAccept(bool accepted)
+
+        protected override async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
+        {
+			if (msg.Success == ErrorCode.Success)
+			{
+				if (!msg.IsFirstRoll)
+				{
+                    await InstantiateEnemyDice(msg.Enemies);
+				}
+
+				base.S2C_ReqDiceRollReceive(msg);
+            }
+        }
+
+        protected override void OnBetAccept(bool accepted)
 		{
+			base.OnBetAccept(accepted);
+
 			Debug.Log("Accept: " + accepted);
 			_netSender.ReqPVPDoubleBet(accepted, S2C_ReqDoubleBet);
 		}
 
-		private void CreateNemesis(HumanEnemyData humanEnemyData)
+		private async Task CreateNemesis(HumanEnemyData humanEnemyData, bool isRollButtonInteractable = false)
 		{
 			_enemy.UpdateData(humanEnemyData);
 
-			RoomUI.DiceUI.SpawnDices(humanEnemyData.GetDiceAndThresholdBaseCount());
+			RoomUI.DiceUI.SpawnDices(humanEnemyData.GetDiceAndThresholdBaseCount(), isRollButtonInteractable);
 			_enemy.EnemyUIControl.Configure(_enemy, PoolManager, OnEnemyDieCliked);
-			_enemy.EnemyUIControl.SpawnNemesisDice();
-			_enemy.InteractionEnabled(false);
+            //_enemy.EnemyUIControl.SpawnNemesisDice();
+            await InstantiateEnemyDice(new EnemyBaseData[] { humanEnemyData });
+
+            _enemy.InteractionEnabled(false);
 
 			_enemy.OnBetIncreased();
 			RoomUI.SetNemesisLifeValue(_enemy.EnemyData.Life, _enemy.EnemyData.Life);
@@ -204,7 +225,7 @@ namespace DiceTowerNew
 			_enemy.InteractionEnabled(false);
 		}
 
-		protected override void CheckPairsComparison() 
+		protected override async void CheckPairsComparison() 
 		{
 			if (_currentComparison.IsValid) 
 			{
@@ -213,10 +234,10 @@ namespace DiceTowerNew
 				_pairing.Push(_currentComparison);
 
 				// Block dice Buttons
-				_enemy.InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex ,false);
-				RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
+				//_enemy.InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex ,false);
+				//RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
 
-				CheckAndDisplacePlayerDice();
+				await CheckAndDisplacePlayerDice();
 			}
 
 			if (_pairing.Count == RoomData.CurrentDiceCount) 
@@ -234,17 +255,21 @@ namespace DiceTowerNew
 			_enemy.InteractionEnabled(enabled);
 		}
 
-		protected override void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg) 
+		protected override async void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg) 
 		{
 			if (msg.Success == ErrorCode.Success) 
 			{
 				var newEnemyData = msg.Enemies?.FirstOrDefault();
-				if (newEnemyData is HumanEnemyData)
+				if (msg.Bet.IsBetDoubled && newEnemyData is HumanEnemyData)
 				{
-					CreateNemesis(newEnemyData as HumanEnemyData);
+					await CreateNemesis(newEnemyData as HumanEnemyData, true);
 				}
-
-				base.S2C_ReqDoubleBet(msg);
+				else
+				{
+                    RoomUI.DiceUI.SetActiveRollDiceButton(true);
+                    RoomUI.DiceUI.InteractableRollDiceButton(true);
+                }
+                base.S2C_ReqDoubleBet(msg);
 			}
 		}
 
@@ -276,8 +301,8 @@ namespace DiceTowerNew
 				for (int i = 0; i < res.Results.Length; i++) 
 				{
 					var comparisonResult = res.Results[i];
-					var playerDie = RoomUI.DiceUI.GetDieUI(comparisonResult.PairCompare.PlayerDieIndex);
-					var enemyDie = _enemy.EnemyUIControl.GetDieUI(comparisonResult.PairCompare.EnemyDiceAndThresholdIndex);
+					//var playerDie = RoomUI.DiceUI.GetDieUI(comparisonResult.PairCompare.PlayerDieIndex);
+					//var enemyDie = _enemy.EnemyUIControl.GetDie3D(comparisonResult.PairCompare.EnemyDiceAndThresholdIndex);
 
                     Debug.Log(GetComparisonLog(comparisonResult));
 
@@ -294,10 +319,10 @@ namespace DiceTowerNew
 						RoomUI.SetPlayerDamageFeedback(_heroController, $"-{comparisonResult.PlayerLifePairing.LifeOnCompare}");
 					}
 
-					yield return ShowEnemyPairing(_enemy, comparisonResult);
+                    yield return ShowEnemyPairing(_enemy, comparisonResult);
 
-					// If someone died in this turn, check who is an break the loop
-					if (comparisonResult.PairCompare.IsSomeoneDead && (!_enemy.EnemyData.IsAlive || res.PlayerLife <= 0)) 
+                    // If someone died in this turn, check who is an break the loop
+                    if (comparisonResult.PairCompare.IsSomeoneDead && (!_enemy.EnemyData.IsAlive || res.PlayerLife <= 0)) 
 					{
 						break;
 					}
@@ -318,7 +343,7 @@ namespace DiceTowerNew
 		protected override void CheckRoomActivityStatus()
 		{
 			base.CheckRoomActivityStatus();
-			RoomUI.HideEnemiesDice(new IEnemyBase[] { _enemy }, new IDiceEnemyData[] { _enemy.EnemyData });
+			//RoomUI.HideEnemiesDice(new IEnemyBase[] { _enemy }, new IDiceEnemyData[] { _enemy.EnemyData });
 
 			_netSender.ReqPVPCombatRoomActivityResult(msg =>
 			{

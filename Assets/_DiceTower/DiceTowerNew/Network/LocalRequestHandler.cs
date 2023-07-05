@@ -203,5 +203,10 @@ namespace DiceTowerNew
         {
             SafeInvoke(ServerFunctions.SendTresureRoomPieces, onResult);
         }
+
+        public void ReqAbortRun(Action<S2C_ReqAbortRoom> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendAbortRun, onResult);
+        }
     }
 }
