@@ -26,7 +26,8 @@ namespace DiceTowerNew
 		{
 			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager, DialogueSystemController);
 
-			_towerMapController.OnLoadRoom = OnLoadRoom;
+			_towerMapController.OnInit(NetSender);
+            _towerMapController.OnLoadRoom = OnLoadRoom;
 
 			NetSender.ReqTower(TowerType.Classic, S2C_ReqTower);
 
