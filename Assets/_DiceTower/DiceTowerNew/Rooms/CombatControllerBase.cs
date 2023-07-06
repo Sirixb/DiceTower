@@ -596,7 +596,7 @@ namespace DiceTowerNew
 										playerIteration.DieAndThreshold.FaceValue.DieValue));
                             }
                         }
-                        AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Combat_DiceAssign);
+                        AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceAssign);
                         break;
 
 					case AutoCombatState.None:
