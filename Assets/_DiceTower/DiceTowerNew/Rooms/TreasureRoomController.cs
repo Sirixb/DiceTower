@@ -81,12 +81,12 @@ namespace DiceTowerNew
 
                 if (prize.Data.Amount <= 2)
                 {
-                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Treasure_NormalReward);
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Treasure_NormalReward);
                 }
                 else
                 {
                     // TODO: here goes big reward.
-                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Treasure_NormalReward);
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Treasure_NormalReward);
                 }
             }
             else
@@ -98,7 +98,7 @@ namespace DiceTowerNew
                 };
 
                 // TODO: here goes big reward.
-                AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Treasure_NormalReward);
+                AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Treasure_NormalReward);
             }
 
             //_netSender.ReqRandomReward(prize.Data.RewardType, prize.Data.Amount, (x) =>

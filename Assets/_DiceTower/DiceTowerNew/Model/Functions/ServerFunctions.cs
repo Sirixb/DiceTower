@@ -257,6 +257,12 @@ namespace DiceTowerNew
             return res;
         }
 
+        public S2C_ReqAbortRoom SendAbortRun()
+        {
+            _db.WriteCurrentTowerInfo(null);
+            return new S2C_ReqAbortRoom() { Success = ErrorCode.Success, WasSuccessfullyAborted = true };
+        }
+
         public S2C_ReqGeneratedRoom SendGeneratedRoom(C2S_ReqGeneratedRoom msg)
         {
             var random = new Random();

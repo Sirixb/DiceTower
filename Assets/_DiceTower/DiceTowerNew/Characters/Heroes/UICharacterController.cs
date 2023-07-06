@@ -22,20 +22,20 @@ namespace DiceTowerNew {
         // this should not be here
         private CombatActorSounds _combatActorSounds = new CombatActorSounds() 
         {
-           AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.WarriorAttack_001, 
-                                         Consts.IDs.Audio.VoClip.WarriorAttack_002, 
-                                         Consts.IDs.Audio.VoClip.WarriorAttack_003, 
-                                         Consts.IDs.Audio.VoClip.WarriorAttack_004), 
+           AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_WarriorAttack_001, 
+                                         Consts.IDs.Audio.VoClip.VO_WarriorAttack_002, 
+                                         Consts.IDs.Audio.VoClip.VO_WarriorAttack_003, 
+                                         Consts.IDs.Audio.VoClip.VO_WarriorAttack_004), 
 
-           GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.WarriorGetHit_001,
-                                         Consts.IDs.Audio.VoClip.WarriorGetHit_002,
-                                         Consts.IDs.Audio.VoClip.WarriorGetHit_003,
-                                         Consts.IDs.Audio.VoClip.WarriorGetHit_004),
+           GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_WarriorGetHit_001,
+                                         Consts.IDs.Audio.VoClip.VO_WarriorGetHit_002,
+                                         Consts.IDs.Audio.VoClip.VO_WarriorGetHit_003,
+                                         Consts.IDs.Audio.VoClip.VO_WarriorGetHit_004),
 
-           DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.WarriorDeath_001,
-                                        Consts.IDs.Audio.VoClip.WarriorDeath_002,
-                                        Consts.IDs.Audio.VoClip.WarriorDeath_003,
-                                        Consts.IDs.Audio.VoClip.WarriorDeath_004),
+           DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_WarriorDeath_001,
+                                        Consts.IDs.Audio.VoClip.VO_WarriorDeath_002,
+                                        Consts.IDs.Audio.VoClip.VO_WarriorDeath_003,
+                                        Consts.IDs.Audio.VoClip.VO_WarriorDeath_004),
         };
 
         public CombatActorSounds CombatActorSounds => _combatActorSounds;
