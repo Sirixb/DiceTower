@@ -2,32 +2,46 @@
 using DiceTower;
 using DiceTower.Minigames.TilesAndTraps;
 using Doozy.Runtime.Reactor.Animators;
+using Doozy.Runtime.UIManager.Containers;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
+using UnityEngine.Events;
+using UnityEngine.UIElements;
 
 namespace DiceTowerNew 
 {
     public abstract class CombatUIBase : RoomUIBase
     {
+        [Header("Base Fields")]
         [SerializeField] protected PlayerStatsUI _statsUI;
         [SerializeField] protected PlayerDiceUIControl _diceUI;
+
+        [Space(15)]
         [SerializeField] protected BetUIControl _betController;
+        [SerializeField] protected BetIncreasedUIControl _betIncreasedUIControl;
+        [SerializeField] protected DiceSlider _doubleBetSlider;
+
+        [Space(15)]
         [SerializeField] protected CombatActivityResultUIControl _combatResult;
         [SerializeField] protected UIAnimator _feedbackUIAnimator;
         [SerializeField] protected CanvasGroup playerDiceCanvasGroup;
 
         //[SerializeField] protected PlayerDieUI dieFacingPrefab;
+        [Space(15)]
         [SerializeField] protected RectTransform diceStoreLayout;
         [SerializeField] protected RectTransform dieFacingParent;
         [SerializeField] protected RectTransform diePlayerFacingParent, dieEnemyFacingParent;
 
         /// <summary>Main 3D dice controller. Used only for spawn 3d dice</summary>
+        [Space(15)]
         [SerializeField] private EnemyDiceController3D _enemyDiceController3D;
         [field: SerializeField] public Transform HeroContainer { get; protected set; }
+        [field: SerializeField] public bool IsShowingDoublePopUps { get; protected set; }
+        
         private Coroutine _waitForFeedbackEnds;
 
         protected CanvasGroup CanvasGroup { get; private set; }
@@ -37,10 +51,15 @@ namespace DiceTowerNew
         public BetUIControl BetUIControl => _betController;
         public override IActivityResultUIControlBase ResultControl => _combatResult;
 		public CombatActivityResultUIControl CombatActivityResultUIControl => _combatResult;
+
 		public override void OnInitialize() 
         {
             _feedbackUIAnimator.gameObject.SetActive(false);
             dieFacingParent.gameObject.SetActive(false);
+
+            // If the BetUIControl is showing popUps, configure the bet UI
+            BetUIControl.UIContainer.gameObject.SetActive(IsShowingDoublePopUps);
+            SetActiveBetSlider(false);
         }
 
         public void RegisterPoolManager(PoolManager poolManager) 
@@ -53,6 +72,40 @@ namespace DiceTowerNew
             if (playerDiceCanvasGroup != null && playerDiceCanvasGroup.interactable != isInteractable)
             {
                 playerDiceCanvasGroup.interactable = isInteractable;
+            }
+        }
+
+        public void SetActiveBetSlider(bool isActive)
+        {
+            _doubleBetSlider.gameObject.SetActive(isActive);
+        }
+
+        public void SubscribeBetAction(Action<bool> onBetDefined)
+        {
+            onBetDefined += onDoubleBet =>
+            { 
+                // If the bet is double, show the popUp that indicates that the bet is doubled
+                if (onDoubleBet)
+                { 
+                    _betIncreasedUIControl.ShowTimeredPopUp();
+
+                    if (!IsShowingDoublePopUps)
+                    { 
+                        _doubleBetSlider.onThresholdReached.RemoveAllListeners();
+                        SetActiveBetSlider(false);
+                    }
+                }
+            };
+
+            if (IsShowingDoublePopUps)
+            {
+				BetUIControl.UnBindOnAcceptAction(onBetDefined);
+                BetUIControl.BindOnAcceptAction(onBetDefined);
+            }
+            else
+            {
+                _doubleBetSlider.onThresholdReached.RemoveAllListeners();
+                _doubleBetSlider.onThresholdReached.AddListener(() => onBetDefined?.Invoke(true));
             }
         }
 

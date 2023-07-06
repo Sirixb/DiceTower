@@ -1,37 +1,49 @@
 using Doozy.Runtime.UIManager.Containers;
 using System;
 using System.Collections;
-using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.UI;
-using static PixelCrushers.DialogueSystem.DialogueSystemSaver;
 
-namespace DiceTowerNew {
+namespace DiceTowerNew
+{
+    /// <summary>
+    /// Shows the bet UI, and the double bet UI
+    /// NOTE: this script was modified to show only the double bet warning popUp using the doubleBetSlider
+    /// </summary>
     public class BetUIControl : MonoBehaviour, IPopUp {
         [field: SerializeField] public UIContainer UIContainer { get; private set; }
         [field: SerializeField] public Image BlackPanel { get; private set; }
 
-        [SerializeField] private UIContainer _increasedBetUIContainer;
+        /// <summary>
+        /// PopUp UI that shows the bet<br></br>
+        /// Used only when <see cref="isShowingDoublePopUps"/> is true
+        /// </summary>
         [SerializeField] private BetUI _betUI;
 
         private void Start() 
         {
-            _betUI.Configure(_isIncreased => {
-                if (_isIncreased) { 
-                    UIContainer.Hide();
-                    StartCoroutine(HIdeIncreasedView());
-                }
-
-                else
-                    (this as IPopUp)?.Hide(isTurningOnUIContainer: false);
-
-                IEnumerator HIdeIncreasedView() 
+            // Configuration of the onDetermined bet event
+            _betUI.Configure(_isIncreased =>
+            {
+                if (_isIncreased)
                 {
-                    yield return new WaitForSecondsRealtime(Consts.WaitToHideIncreaseBetScreen);
-                    _increasedBetUIContainer.Hide();
+                    UIContainer.Hide();
+                }
+                else
+                { 
                     (this as IPopUp)?.Hide(isTurningOnUIContainer: false);
                 }
             });
+        }
+
+        public void BindOnAcceptAction(Action<bool> OnBetAccepted)
+        {
+            _betUI.OnDetermineBet += OnBetAccepted;
+        }
+
+        public void UnBindOnAcceptAction(Action<bool> OnBetAccepted)
+        {
+            _betUI.OnDetermineBet -= OnBetAccepted;
         }
 
         public void Show(MonoBehaviour caller, int currentCurrency, Bet bet, string titleText = null, string descriptionText = null, (string confirm, string reject)? buttonsText = null, bool isHiddingAcceptButton = false, bool isHiddingRejectButton = false, float delay = 2f)
@@ -46,15 +58,6 @@ namespace DiceTowerNew {
             }
 
             caller.StartCoroutine(WaitToShow(delay));
-
-            _betUI.OnDetermineBet += _isAccepted => {
-                {
-                    if (_isAccepted) 
-                    { 
-                        _increasedBetUIContainer.Show();
-                    }
-                }
-            };
 
             IEnumerator WaitToShow(float delay)
             {
@@ -72,18 +75,5 @@ namespace DiceTowerNew {
                 _betUI.SetActiveRejectButton(!isHiddingRejectButton);
             }
         }
-
-
-        public void BindOnAcceptAction(Action<bool> OnBetAccepted) 
-        { 
-            _betUI.OnDetermineBet += OnBetAccepted; 
-        }
-
-        public void UnBindOnAcceptAction(Action<bool> OnBetAccepted)
-        {
-            _betUI.OnDetermineBet -= OnBetAccepted;
-        }
-
-        public bool IsReady() => true;
     }
 }
