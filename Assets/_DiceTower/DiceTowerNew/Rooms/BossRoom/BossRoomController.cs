@@ -34,7 +34,7 @@ namespace DiceTowerNew
             await InstantiateEnemyDice(new List<EnemyBaseData> { roomData.Boss }.Concat(roomData.CompanionsData).ToArray());
             await Task.Yield();
 
-            ShowBetPopUp(runData);
+            ActiveBetOption(runData);
             AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.Combat);
         }
 
@@ -126,23 +126,34 @@ namespace DiceTowerNew
                 {
                     RoomUI.SetBossLifeValue(_roomData.Boss.StartingLife, _roomData.Boss.StartingLife);
 
-                    _enemiesInRoom.AddRange(RoomUI.InstantiateCompanions(_roomData).ToList());
-
-                    for (int i = 1; i < _enemiesInRoom.Count; i++)
+                    // Get boss instance and update his values
+                    var bossData = msg.Enemies.FirstOrDefault(x => x is BossEnemyBaseData);
+                    var bossInstance = _enemiesInRoom.FirstOrDefault(x => x.EnemyData.EnemyIndex == bossData.EnemyIndex);
+                    if (bossInstance is not null)
                     {
-                        var enemy = _enemiesInRoom[i];
+                        bossInstance.OnBetIncreased();
+                    }
 
-                        (enemy as IEnemyBase).Init(_roomData.CompanionsData[i - 1], OnEnemyDieCliked, _camera, PoolManager);
-                        enemy.InteractionEnabled(false);
+                    // Update boss ice and initialize companions
+                    var companionsDatas = msg.Enemies?.Where(x => x != bossData).ToList();
+                    var companionsInstances = RoomUI.InstantiateCompanions(_roomData).ToList();
+                    _enemiesInRoom.AddRange(companionsInstances);
 
-                        // Commented because it was update the enemy data with the data of the Boss and make issues with the dice instance count.
-                        //var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == _boss.EnemyData.EnemyIndex);
-                        //enemy.UpdateData(newEnemyData);
+                    for (int i = 0; i < companionsDatas.Count; i++)
+                    {
+                        var enemyData = companionsDatas[i] as NonHumanEnemyData;
 
-                        if (enemy is WarlockBossEnemy)
+                        // Get the first enemy instance that match with the data race and that is not assigned.
+                        var unnasignedEnemy = _enemiesInRoom?.FirstOrDefault(x => x.EnemyData == null && x.Type == enemyData.Race);
+
+                        if (unnasignedEnemy is null)
                         {
-                            enemy.OnBetIncreased();
+                            Debug.LogWarning($"<color=red>Don't find any enemy instance with index {enemyData.EnemyIndex}</color>");
+                            continue;
                         }
+
+                        (unnasignedEnemy as IEnemyBase).Init(enemyData, OnEnemyDieCliked, _camera, PoolManager);
+                        unnasignedEnemy.InteractionEnabled(false);
                     }
 
                     Debug.Log("Total enemies: " + _enemiesInRoom.Count);

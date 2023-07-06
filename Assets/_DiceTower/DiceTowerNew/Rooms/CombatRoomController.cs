@@ -31,7 +31,7 @@ namespace DiceTowerNew
 
             base.OnInitialized(runData, roomData);
             await InstantiateEnemyDice(roomData.Enemies);
-            ShowBetPopUp(runData);
+            ActiveBetOption(runData);
         }
 
         protected override void OnBetAccept(bool accepted)
