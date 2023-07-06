@@ -70,6 +70,81 @@ namespace DiceTowerNew
 
                 diceData[i] = (dieValue, equipment.Effect);
             }
+
+            _db.WritePlayerCurrentDices(diceData);
+
+            (Die, Effect)[] originalDice = diceData;
+            if (enemies?.Length > 0)
+            {
+                if (enemies[0] as OrcEnemyData != null && enemies[0].IsAlive)
+                {
+                    (Die, Effect)[] diePriorityOrder = originalDice;
+                    diePriorityOrder = diePriorityOrder.OrderByDescending(x => x.Item1.DieValue).ToArray();
+
+                    var enemyDiceAndThresholds = enemies
+                            ?.Where(x => x.IsAlive)
+                            ?.Where(x => x is IDiceAndThresholdBaseEnemyData)
+                            ?.SelectMany(x => (x as IDiceAndThresholdBaseEnemyData).EnemyDiceAndThresholds
+                                ?.Select(y => (Enemy: x, DieAndThreshold: y))
+                                ?.ToArray())
+                            ?.OrderByDescending(x => x.DieAndThreshold.CurrentValue)
+                            ?.ToList();
+
+                    int firstIndex = 0, secondIndex = 1;
+
+                    if (diePriorityOrder.Length > 3)
+                    {
+                        if (diePriorityOrder[2].Item1.DieValue + diePriorityOrder[1].Item1.DieValue > enemyDiceAndThresholds[2].DieAndThreshold.CurrentValue)
+                        {
+                            firstIndex = 1;
+                            secondIndex = 2;
+                        }
+                        else if (diePriorityOrder[1].Item1.DieValue + diePriorityOrder[0].Item1.DieValue > enemyDiceAndThresholds[2].DieAndThreshold.CurrentValue)
+                        {
+                            firstIndex = 0;
+                            secondIndex = 1;
+                        }
+                        else
+                        {
+                            firstIndex = 2;
+                            secondIndex = 3;
+                        }
+                    }
+                    else if (diePriorityOrder.Length > 2)
+                    {
+                        if (diePriorityOrder[1].Item1.DieValue + diePriorityOrder[0].Item1.DieValue > enemyDiceAndThresholds[2].DieAndThreshold.CurrentValue)
+                        {
+                            firstIndex = 0;
+                            secondIndex = 1;
+                        }
+                        else
+                        {
+                            firstIndex = 2;
+                            secondIndex = 3;
+                        }
+                    }
+                    //1
+                    firstIndex = originalDice.ToList().IndexOf(diePriorityOrder[firstIndex]);
+                    //1
+                    secondIndex = originalDice.ToList().IndexOf(diePriorityOrder[secondIndex]);
+
+                    if (firstIndex == secondIndex)
+                        secondIndex += 1;
+
+                    (Die, Effect)[] dieCopy = MergeUIDie(diceData, firstIndex, secondIndex);
+                    diceData = dieCopy;
+                    MergeDices(firstIndex, secondIndex);
+                }
+            }
+
+            //if (enemies[0] as OrcEnemyData != null)
+            //{
+            //    //merge dices now madafaca :V
+            //    diceData[0].Item1.DieValue += diceData[1].Item1.DieValue;
+            //    List<(Die,Effect)> DieList = diceData.ToList();
+            //    DieList.RemoveAt(1);
+            //    diceData = DieList.ToArray();
+            //}
             _db.WritePlayerCurrentDices(diceData);
 
             diceResponse.Equipment = equipmentTurn.ToArray();
@@ -83,6 +158,14 @@ namespace DiceTowerNew
             diceResponse.IsFirstRoll = isFirstRoll;
 
             return diceResponse;
+        }
+
+        public (Die, Effect)[] MergeUIDie((Die, Effect)[] dieCopy, int firstDieIndex, int secondDieIndex)
+        {
+            dieCopy[firstDieIndex].Item1.DieValue += dieCopy[secondDieIndex].Item1.DieValue;
+            List<(Die, Effect)> dieList = dieCopy.ToList();
+            dieList.RemoveAt(secondDieIndex);
+            return dieList.ToArray();
         }
 
         public void MergeDices(int firstDiceIndex,int secondDiceIndex)
@@ -299,7 +382,7 @@ namespace DiceTowerNew
 
                             //OrcEncounters
                             int orcProbability = random.Next(0, 10);
-                            if (orcProbability >=11)
+                            if (orcProbability >=0)
                             {
                                 enemies = new NonHumanEnemyData[1];
                                 enemies[0] = new OrcEnemyData(0) { Weakness = Effect.Curse };
