@@ -65,7 +65,7 @@ namespace DiceTowerNew
 							case PVPPlayerDecision.Fight:
 								await CreateNemesis(roomData.NemesisData);
 
-								ShowBetPopUp(runData);
+								ActiveBetOption(runData);
 								break;
 
 							case PVPPlayerDecision.None:
