@@ -67,22 +67,31 @@ namespace DiceTowerNew
             SetCanvasInteractable(true);
         }
 
-		protected void ShowBetPopUp(PlayerRunData runData)
+		protected void ActiveBetOption(PlayerRunData runData)
 		{
 			if (runData.Bet is not null)
 			{
-				RoomUI.BetUIControl.UnBindOnAcceptAction(OnBetAccept);
-				RoomUI.BetUIControl.BindOnAcceptAction(OnBetAccept);
+				RoomUI.SubscribeBetAction(OnBetAccept);
 
-				RoomUI.BetUIControl.Show(
-					RoomUI,
-					runData.TotalCoins,
-				runData.Bet,
-					$"Your bet is {runData.Bet.InitialBet} gold coins, do you want to double your bet?",
-					$"Coin purse <sprite={Consts.IDs.CoinAssetBundleID}>{runData.RoomStartingCoins}",
-					("Yes", "No"),
-					delay: Consts.WaitToShowBetDoubleScreen);
-			}
+				// Show the bet pop up only if the room is showing pop ups
+				if (RoomUI.IsShowingDoublePopUps)
+				{ 
+					RoomUI.BetUIControl.Show(
+						RoomUI,
+						runData.TotalCoins,
+						runData.Bet,
+						$"Your bet is {runData.Bet.InitialBet} gold coins, do you want to double your bet?",
+						$"Coin purse <sprite={Consts.IDs.CoinAssetBundleID}>{runData.RoomStartingCoins}",
+						("Yes", "No"),
+						delay: Consts.WaitToShowBetDoubleScreen);
+				}
+				else
+				{
+                    RoomUI.DiceUI.SetActiveRollDiceButton(true);
+                    RoomUI.DiceUI.InteractableRollDiceButton(true);
+					RoomUI.SetActiveBetSlider(true);
+                }
+            }
 			else
 			{
 				Debug.LogWarning($"<color=red>Couldn't configure bet ui control because bet data is null</color>");
@@ -126,6 +135,7 @@ namespace DiceTowerNew
         protected virtual void OnRollDice()
         {
             SetCanvasInteractable(false);
+			RoomUI.SetActiveBetSlider(false);
             _diceUIPairing.Clear();	
 
             // req server to roll the dices
