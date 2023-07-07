@@ -164,5 +164,10 @@ namespace DiceTowerNew
         {
             throw new NotImplementedException();
         }
+
+        public void ReqGameLaunchData(Action<S2C_ReqGameLaunchData> onResult)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

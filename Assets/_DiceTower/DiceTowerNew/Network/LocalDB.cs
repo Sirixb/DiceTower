@@ -31,7 +31,8 @@ namespace DiceTowerNew
         private Dictionary<TowerType, TowerLayout> _towerLayouts;
         private NPCRoomTitleData _minigameDatabase;
 
-        private bool _isFTUECompleted;
+        private bool _isFTUE = true;
+        private FTUEData _fTUEData;
 
         /// <summary>
         /// This property contains only information about how many values are added to die when it has effect adventage<br></br>
@@ -130,8 +131,38 @@ namespace DiceTowerNew
                     new ConversationData("The distracted buddhist monk who is lost in the tower", NPCType.Monk)
                 }
             };
+
+            SetFTUEData();
         }
 
+        private void SetFTUEData()
+        {
+            var introData = new IntroFTUEData()
+            {
+                Dialogue = new DialogueData()
+                {
+                    Texts = new string[] 
+                    {
+                        "Hello Stranger! You look tough but You need to become more powerfull in order to enter other towers.",
+                        "Raid The Skull Fortress and test your Strength! don't worry I'll be by your side hehe.",
+                        "Check your bag for Basic equipment. Do you have all the gear you need for the adventure?",
+                        "...each piece will modify the numbers you get in battle or by making you more powerfull.",
+                        "You are just starting but, oh boy there is a collection of amazing equipment adhead from...",
+                        "less lucky warriors!"
+                    }
+                }
+            };
+
+            var activityDatas = new ActivityFTUEBaseData[]
+            {
+                introData
+            };
+
+            _fTUEData = new FTUEData()
+            {
+                ActivitiesData = activityDatas
+            };
+        }
 
         private void InitEquipmentDatabase(GameAssetsManager assetDatabase)
         {
@@ -484,19 +515,24 @@ namespace DiceTowerNew
             return equipments;
         }
 
-        public bool GetFTUEIsCompletedValue()
+        public bool GetIsFTUE()
         {
-            return _isFTUECompleted;
+            return _isFTUE;
         }
 
         public void WriteFTUEValue(bool isCompleted)
         {
-            _isFTUECompleted = isCompleted;
+            _isFTUE = isCompleted;
         }
 
         public int GetWeaknessAdventageValue()
         {
             return WeaknessAdventageValue;
+        }
+
+        public FTUEData GetFTUEData()
+        {
+            return _fTUEData;
         }
     }
 }
