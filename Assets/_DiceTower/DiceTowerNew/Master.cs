@@ -54,6 +54,7 @@ namespace DiceTowerNew
                 }
                 else
                 {
+                    _ftueManager.gameObject.SetActive(false);
                     _screen.GoTo(_startScreen);
                 }
             });
