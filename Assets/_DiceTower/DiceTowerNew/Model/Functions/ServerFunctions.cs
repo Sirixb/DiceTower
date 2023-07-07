@@ -131,6 +131,9 @@ namespace DiceTowerNew
                     if (firstIndex == secondIndex)
                         secondIndex += 1;
 
+                    diceResponse.mergeDiceIndex = firstIndex;
+                    diceResponse.discountDiceIndex = secondIndex;
+
                     (Die, Effect)[] dieCopy = MergeUIDie(diceData, firstIndex, secondIndex);
                     diceData = dieCopy;
                     MergeDices(firstIndex, secondIndex);

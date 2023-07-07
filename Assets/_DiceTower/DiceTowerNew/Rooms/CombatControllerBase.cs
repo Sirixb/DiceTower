@@ -232,9 +232,16 @@ namespace DiceTowerNew
 					?.ToArray();
 
 				RoomUI.RevealEnemiesDice(Enemies.ToArray(), diceEnemies);
-				#endregion No-intuition implementation
+                #endregion No-intuition implementation
 
-				await RoomUI.DiceUI.ShowDice(msg.DicesInfo);
+                if (Enemies[0].EnemyData as OrcEnemyData != null)
+                {
+					await RoomUI.DiceUI.ShowDice(msg.DicesInfo,mergeDiceIndex:msg.mergeDiceIndex,discountDiceIndex:msg.discountDiceIndex);
+				}
+                else
+                {
+					await RoomUI.DiceUI.ShowDice(msg.DicesInfo);
+                }
 
 				////List<EquipmentFace> Equipments = new List<EquipmentFace>();
 				////Equipments.Add(new EquipmentFace()
