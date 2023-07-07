@@ -99,6 +99,9 @@ namespace DiceTowerNew
                     var room = floorsData[i].RoomTypes[j];
 
                     var nodeTest = Instantiate(_levelNode_TEST).GetComponent<TowerRoomNodeUI>();
+
+                    nodeTest.name = $"Row:{i}_Floor:{j}";
+
                     row.AddNode(nodeTest);
 
 
