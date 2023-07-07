@@ -233,4 +233,12 @@ namespace DiceTowerNew {
     {
         public bool WasSuccessfullyAborted { get; set; }
     }
+
+    [Serializable]
+    public class S2C_ReqGameLaunchData : S2C_ResponseBase
+    {
+		public bool IsFTUE { get; set; }
+		public FTUEData FTUEData { get; set; }
+
+	}
 }

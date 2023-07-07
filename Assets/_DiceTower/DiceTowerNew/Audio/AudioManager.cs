@@ -19,7 +19,6 @@ namespace DiceTowerNew
         private static Transform _musicAudioSourceParent;
         private static Transform _voAudioSourceParent;
 
-        private static bool _transitioningToMusic;
         private static MonoBehaviour _mono;
         private static float _musicTransitionSpeed = 3f;
         private static AudioInfo _prevAudioInfo;
@@ -136,12 +135,7 @@ namespace DiceTowerNew
         }
 
 
-        public static void StopLoop(string soundClip)
-        {
-            // TODO:
-        }
-
-        public static void PlayCrossFadeLoop(string soundClip, float seconds)
+        public static void StopMusic()
         {
             // TODO:
         }
@@ -188,10 +182,8 @@ namespace DiceTowerNew
 
         private static IEnumerator TransitionToMusic(AudioSource source, AudioInfo info, bool startFromBegining)
         {
-            if (/*!_transitioningToMusic &&*/ info != _prevAudioInfo)
+            if (info != _prevAudioInfo)
             {
-                _transitioningToMusic = true;
-
                 while (source.volume > 0.001f)
                 {
                     source.volume -= Time.deltaTime * _musicTransitionSpeed;
@@ -244,7 +236,6 @@ namespace DiceTowerNew
                 }
 
                 source.volume = 1;
-                _transitioningToMusic = false;
             }
         }
 
