@@ -45,6 +45,10 @@ namespace DiceTowerNew
                 { typeof(IntroFTUEData), _activities[0] },
             };
 
+            for (int i = 0; i < _activitiesByTypeData.Count; i++)
+            {
+                _activitiesByTypeData.ElementAt(i).Value.OnActivityEnd += OnActivityFinished;
+            }
             NextActivity();
         }
 
@@ -53,11 +57,24 @@ namespace DiceTowerNew
 
         }
 
+
+        public void OnActivityFinished(FTUEActivtyBase activity)
+        {
+            NextActivity();
+        }
+
         public void NextActivity()
         {
-            _activities[_activityIndex].OnActivityEnter(_mediator, _ftueData.ActivitiesData[_activityIndex]);
-
-            //_activityIndex++;
+            if(_activityIndex < _activities.Length)
+            {
+                _activities[_activityIndex].OnActivityEnter(_mediator, _ftueData.ActivitiesData[_activityIndex]);
+                
+                _activityIndex++;
+            }
+            else
+            {
+                Debug.Log("Tutorial finish");
+            }
         }
     }
 }

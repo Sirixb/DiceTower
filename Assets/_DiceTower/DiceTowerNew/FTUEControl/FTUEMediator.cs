@@ -1,5 +1,4 @@
-﻿using PlayFab.EconomyModels;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -9,6 +8,13 @@ using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
+    public enum DialoguePosition
+    {
+        Top,
+        MiddleLeft,
+        MiddleRight,
+
+    }
     // This class will take the heavy duty of simplifying the communication between FTUE system and rest of the game systems.
     public class FTUEMediator : MonoBehaviour
     {
@@ -17,9 +23,12 @@ namespace DiceTowerNew
         [SerializeField] private TowerSelectionUIControl _towerSelection;
         [SerializeField] private HomeController _homeController;
         [SerializeField] private Button _backButton;
+        [SerializeField] private Button _towerSelectionBackButton;
         [SerializeField] private Button _dialogueButton;
         [SerializeField] private TextMeshProUGUI _dialogueText;
-
+        [SerializeField] private Image _screenBlockerImage;
+        [SerializeField] private RectTransform _dialogueFrameContainer;
+        
         public Button DialogueButton => _dialogueButton;
 
         public void GoToBattleScreen()
@@ -39,12 +48,34 @@ namespace DiceTowerNew
             _towerSelection.OnPlayTower(0);
 
             _homeController._Game();
-            _backButton.gameObject.SetActive(false);
+            BackButtonEnable(false);
         }
 
-        public void SetDialogueText(string txt)
+        public void SetDialogue(string txt, DialoguePosition position)
         {
+            if (!_dialogueFrameContainer.gameObject.activeInHierarchy)
+            {
+                _dialogueFrameContainer.gameObject.SetActive(true);
+            }
+
+            switch (position)
+            {
+                case DialoguePosition.Top:
+                    break;
+                case DialoguePosition.MiddleLeft:
+                    _dialogueFrameContainer.anchoredPosition = new Vector2();
+
+                    break;
+                case DialoguePosition.MiddleRight:
+                    break;
+            }
+
             _dialogueText.text = txt;
+        }
+
+        public void DisableDialogue()
+        {
+            _dialogueFrameContainer.gameObject.SetActive(false);
         }
 
         public void GoToTowerSelectionScreen()
@@ -55,6 +86,17 @@ namespace DiceTowerNew
         public void GoToUpgradeScreen()
         {
             _screenManager.GoTo(ScreenCategory.Upgrade);
+        }
+
+        public void ScreenBlockerEnable(bool enable)
+        {
+            _screenBlockerImage.gameObject.SetActive(enable);
+        }
+
+        public void BackButtonEnable(bool enable)
+        {
+            _towerSelectionBackButton.gameObject.SetActive(enable);
+            _backButton.gameObject.SetActive(enable);
         }
     }
 }

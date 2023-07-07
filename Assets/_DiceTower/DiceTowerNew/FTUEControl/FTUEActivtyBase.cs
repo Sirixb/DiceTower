@@ -9,16 +9,17 @@ namespace DiceTowerNew
 {
     public abstract class FTUEActivtyBase : MonoBehaviour
     {
+        public abstract event Action<FTUEActivtyBase> OnActivityEnd;
         public abstract void OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data);
         public abstract void OnFTUEActivityExit();
     }
 
     public abstract class FTUEActivtyBase<T> : FTUEActivtyBase where T : ActivityFTUEBaseData
     {
-        public event Action<FTUEActivtyBase> OnActivityEnd;
         public Func<Action, IEnumerator>[] _steps;
         private Coroutine _currentStep;
         private FTUEMediator _mediator;
+        public override event Action<FTUEActivtyBase> OnActivityEnd;
 
         public T Data { get; private set; }
         public int StepIndex { get; protected set; }
@@ -38,11 +39,11 @@ namespace DiceTowerNew
         public override void OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data)
         {
             _mediator = mediator;
-            
+
             Data = data as T;
 
             Config(out _steps);
-            OnChangeStep(0);
+            GoNextStep();
         }
 
         protected void OnChangeStep(int stepIndex)
@@ -54,24 +55,20 @@ namespace DiceTowerNew
 
             if (stepIndex < _steps.Length)
             {
-                _currentStep = StartCoroutine(_steps[stepIndex](OnStepFinished));
+                _currentStep = StartCoroutine(_steps[stepIndex](GoNextStep));
             }
             else
             {
+                Debug.Log($"End of activity: {gameObject.name}");
                 OnActivityEnd(this);
             }
         }
 
-        protected void OnStepFinished()
+        protected void GoNextStep()
         {
-            var triggerToGoNextStep = false;
+            OnChangeStep(StepIndex);
 
-            if (triggerToGoNextStep)
-            {
-                StepIndex++;
-
-                OnChangeStep(StepIndex);
-            }
+            StepIndex++;
         }
     }
 }
