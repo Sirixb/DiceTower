@@ -159,27 +159,27 @@ namespace DiceTowerNew
 
 				values[discountDiceIndex] = mergeDiceCurrentValue;
 				values[mergeDiceIndex] = mergeDiceCurrentValue;
+
+				for (int i = 0; i < DiceController3D.dices.Count; i++)
+				{
+					if (i > discountDiceIndex)
+					{
+						int newValue = DiceController3D.dices[i].DieIndex - 1;
+						DiceController3D.dices[i].DieIndex = newValue;
+
+						DiceController3D.dices[i].UpdateAllFaces(values[i].ToString());
+					}
+				}
+
+				DiceController3D.dices.RemoveAt(discountDiceIndex);
 			}
 
-			int newIndexValue = (int)MathF.Min(DiceController3D.dices[mergeDiceIndex].DieIndex, DiceController3D.dices[discountDiceIndex].DieIndex);
+			//int newIndexValue = (int)MathF.Min(DiceController3D.dices[mergeDiceIndex].DieIndex, DiceController3D.dices[discountDiceIndex].DieIndex);
 			//TODO REMOVE THIS
 
 			//DiceController3D.dices[mergeDiceIndex].DieIndex = newIndexValue;
 			//DiceController3D.dices[discountDiceIndex].DieIndex = newIndexValue;
 
-			
-            for (int i = 0; i < DiceController3D.dices.Count; i++)
-            {
-                if (i > discountDiceIndex)
-                {
-					int newValue = DiceController3D.dices[i].DieIndex - 1;
-					DiceController3D.dices[i].DieIndex = newValue;
-                    
-                    DiceController3D.dices[i].UpdateAllFaces(values[i].ToString());
-				}
-            }
-			
-			DiceController3D.dices.RemoveAt(discountDiceIndex);
 
 			Dices = DiceController3D.dices.ToDictionary(x => x, x => equipmentFaces.FirstOrDefault(y => y.EquipmentIndex == x.DieIndex));
 
