@@ -12,9 +12,6 @@ namespace DiceTowerNew
     {
         [SerializeField] private Button _towerButton;
 
-        private int _dialogeIndex = 0;
-        private DialoguePosition _dialogeFramePos;
-
         protected override void Config(out Func<Action, IEnumerator>[] steps)
         {
             steps = new Func<Action, IEnumerator>[]
@@ -30,7 +27,7 @@ namespace DiceTowerNew
             Mediator.GoToTowerSelectionScreen();
 
             Debug.Log("Start intro");
-            OnNextDialoge();
+            OnShowNextDialoge(DialoguePosition.Top);
 
             yield return null;
             Mediator.BackButtonEnable(false);
@@ -54,7 +51,7 @@ namespace DiceTowerNew
             _towerButton.gameObject.SetActive(true);
             Mediator.DisableDialogue();
 
-            OnNextDialoge();
+            OnShowNextDialoge(DialoguePosition.Top);
 
 
             _towerButton.onClick.AddListener(() =>
@@ -90,10 +87,7 @@ namespace DiceTowerNew
             yield return null;
         }
 
-        private void OnNextDialoge()
-        {
-            Mediator.SetDialogue(Data.Dialogue.Texts[_dialogeIndex++], _dialogeFramePos);
-        }
+        
 
         public override void OnCancelActivity()
         {

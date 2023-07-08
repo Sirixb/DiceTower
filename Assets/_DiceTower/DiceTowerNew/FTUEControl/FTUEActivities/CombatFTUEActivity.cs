@@ -10,8 +10,6 @@ namespace DiceTowerNew
 {
     public class CombatFTUEActivity : FTUEActivtyBase<CombatFTUEData>
     {
-        private int _dialogeIndex = 0;
-
         protected override void Config(out Func<Action, IEnumerator>[] steps)
         {
             steps = new Func<Action, IEnumerator>[]
@@ -29,7 +27,7 @@ namespace DiceTowerNew
 
         private IEnumerator Intro(Action onExitStep)
         {
-            OnNextDialoge();
+            OnShowNextDialoge(DialoguePosition.Top);
 
             yield return null;
             Mediator.BackButtonEnable(false);
@@ -44,7 +42,7 @@ namespace DiceTowerNew
 
         private IEnumerator Second(Action onExitStep)
         {
-            OnNextDialoge();
+            OnShowNextDialoge(DialoguePosition.Top);
 
             yield return null;
             Mediator.ScreenBlockerEnable(true);
@@ -52,7 +50,7 @@ namespace DiceTowerNew
 
         private IEnumerator ShowAskToSwipe(Action onExitStep)
         {
-            OnNextDialoge();
+            OnShowNextDialoge(DialoguePosition.Top);
 
             Mediator.DialogueButton.onClick.RemoveAllListeners();
 
@@ -77,7 +75,7 @@ namespace DiceTowerNew
             void ShowBad(object msg)
             {
                 Mediator.ScreenBlockerEnable(true);
-                OnNextDialoge();
+                OnShowNextDialoge(DialoguePosition.Top);
 
                 Mediator.DialogueButton.onClick.AddListener(() =>
                 {
@@ -97,7 +95,7 @@ namespace DiceTowerNew
 
             Mediator.DialogueButton.onClick.RemoveAllListeners();
 
-            OnNextDialoge();
+            OnShowNextDialoge(DialoguePosition.Top);
 
             while (true)
             {
@@ -117,7 +115,7 @@ namespace DiceTowerNew
 
             ListenToEvent(GameEvent.OnCombatWin, _ =>
             {
-                OnNextDialoge();
+                OnShowNextDialoge(DialoguePosition.Top);
                 Mediator.ScreenBlockerEnable(true);
 
                 Mediator.DialogueButton.onClick.AddListener(() =>
@@ -133,7 +131,7 @@ namespace DiceTowerNew
         {
             Mediator.DialogueButton.onClick.RemoveAllListeners();
 
-            OnNextDialoge();
+            OnShowNextDialoge(DialoguePosition.Top);
 
             Mediator.DialogueButton.onClick.AddListener(() =>
             {
@@ -146,21 +144,19 @@ namespace DiceTowerNew
         private IEnumerator ShowWinBattleFinalText(Action onExitStep)
         {
             Mediator.DialogueButton.onClick.RemoveAllListeners();
+            Mediator.DialogueButton.onClick.AddListener(FinalTex);
 
-            Mediator.DialogueButton.onClick.AddListener(() =>
+            void FinalTex()
             {
                 Mediator.DisableDialogue();
                 Mediator.ScreenBlockerEnable(false);
-                onExitStep();
-            });
 
+                Mediator.DialogueButton.onClick.RemoveAllListeners();
+                onExitStep();
+
+            }
 
             yield return null;
-        }
-
-        private void OnNextDialoge(DialoguePosition framePos = DialoguePosition.Top)
-        {
-            Mediator.SetDialogue(Data.Dialogue.Texts[_dialogeIndex++], framePos);
         }
 
         public override void OnCancelActivity()

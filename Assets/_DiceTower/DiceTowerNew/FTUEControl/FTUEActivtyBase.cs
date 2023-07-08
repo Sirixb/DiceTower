@@ -27,6 +27,7 @@ namespace DiceTowerNew
         protected FTUEMediator Mediator => _mediator;
 
         private Dictionary<GameEvent, List<Action<object>>> _listeners;
+        private int _dialogeIndex = 0;
 
         protected abstract void Config(out Func<Action, IEnumerator>[] steps);
         // This function will be called to restart to defaults. (Doing so we could go to any step at any moment)
@@ -45,6 +46,8 @@ namespace DiceTowerNew
             _eventsNotifier = eventsNotifier;
 
             Data = data as T;
+            
+            _dialogeIndex = 0;
 
             if (_listeners == null)
             {
@@ -97,6 +100,8 @@ namespace DiceTowerNew
 
         private void ClearListeners()
         {
+            Mediator.DialogueButton.onClick.RemoveAllListeners();
+
             foreach (var item in _listeners)
             {
                 for (int i = 0; i < item.Value.Count; i++)
@@ -118,6 +123,17 @@ namespace DiceTowerNew
             OnChangeStep(_stepIndex);
 
             _stepIndex++;
+        }
+
+        protected void OnShowNextDialoge(DialoguePosition framePosition)
+        {
+            Mediator.SetDialogue(Data.Dialogue.Texts[_dialogeIndex++], framePosition);
+        }
+
+        protected void OnShowDialoge(int index, DialoguePosition framePosition)
+        {
+            _dialogeIndex = index;
+            Mediator.SetDialogue(Data.Dialogue.Texts[_dialogeIndex++], framePosition);
         }
     }
 }

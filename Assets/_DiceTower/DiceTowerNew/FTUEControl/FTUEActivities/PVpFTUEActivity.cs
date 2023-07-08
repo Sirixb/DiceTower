@@ -21,7 +21,8 @@ namespace DiceTowerNew
         {
             Debug.Log("Enter PVP tutorial");
             
-            Time.timeScale = 0;
+            //Time.timeScale = 0;
+            OnShowNextDialoge(DialoguePosition.Top);
 
             yield return null;
         }
