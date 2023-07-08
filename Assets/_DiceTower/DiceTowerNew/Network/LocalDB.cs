@@ -33,6 +33,7 @@ namespace DiceTowerNew
 
         private bool _isFTUE = true;
         private FTUEData _fTUEData;
+        private Dictionary<GameEvent, bool> _gameEventsRaised;
 
         /// <summary>
         /// This property contains only information about how many values are added to die when it has effect adventage<br></br>
@@ -132,7 +133,23 @@ namespace DiceTowerNew
                 }
             };
 
+
             SetFTUEData();
+
+            SetGameEventsValues();
+        }
+
+        private void SetGameEventsValues()
+        {
+            _gameEventsRaised = new Dictionary<GameEvent, bool>();
+
+            //TODO: in a save system environment this should be removed and the data of the player should be saved instead.
+            var length = Enum.GetValues(typeof(GameEvent)).Length;
+            for (int i = 0; i < length; i++)
+            {
+                _gameEventsRaised.Add((GameEvent)i, false);
+            }
+            //-------
         }
 
         private void SetFTUEData()
@@ -573,6 +590,25 @@ namespace DiceTowerNew
         public FTUEData GetFTUEData()
         {
             return _fTUEData;
+        }
+
+        public bool GetIsGameEventRaisedBefore(GameEvent evt)
+        {
+            if(_gameEventsRaised.TryGetValue(evt, out var hasBeenRaisedBefore))
+            {
+                return hasBeenRaisedBefore;
+            }
+            else
+            {
+                UnityEngine.Debug.LogError($"Property {evt} hasn't been added to the dictionary.");
+            }
+
+            return false;
+        }
+
+        public void WriteGameEventRaisedBefore(GameEvent evt)
+        {
+            _gameEventsRaised[evt] = true;
         }
     }
 }

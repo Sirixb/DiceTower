@@ -30,7 +30,7 @@ namespace DiceTowerNew
         ConversationData GetRandomNPCConversation();
         List<Equipment> GetAllUnlockableEquipmentNotEquiped();
         FTUEData GetFTUEData();
-
+        bool GetIsGameEventRaisedBefore(GameEvent evt);
         bool GetIsFTUE();
         int GetWeaknessAdventageValue();
 
@@ -44,6 +44,7 @@ namespace DiceTowerNew
         void WriteCurrentEnemiesInCombat(EnemyBaseData[] enemies);
         void WritePlayerCurrentDices((Die, Effect)[] dices);
         void WriteFTUEValue(bool isCompleted);
+        void WriteGameEventRaisedBefore(GameEvent evt);
 
 
 

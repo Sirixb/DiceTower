@@ -20,7 +20,10 @@ namespace DiceTowerNew
                 Second,
                 ShowAskToSwipe,
                 ShowBadStart,
-                ShowDoubleYourBet
+                ShowDoubleYourBet,
+                ShowOnWinBattle,
+                ShowWinBattleNextText,
+                ShowWinBattleFinalText
             };
         }
 
@@ -69,18 +72,20 @@ namespace DiceTowerNew
 
         private IEnumerator ShowBadStart(Action onExitStep)
         {
-            ListenToEvent(Event.OnPlayerDiceThrown, _=>
+            ListenToEvent(GameEvent.OnDicePairingEnd, ShowBad);
+
+            void ShowBad(object msg)
             {
                 Mediator.ScreenBlockerEnable(true);
                 OnNextDialoge();
 
-                Mediator.DialogueButton.onClick.AddListener(() => 
+                Mediator.DialogueButton.onClick.AddListener(() =>
                 {
                     onExitStep();
                 });
 
-                Time.timeScale = 0;
-            });
+                UnlistenEvent(GameEvent.OnDicePairingEnd, ShowBad);
+            }
 
             yield return null;
         }
@@ -91,22 +96,12 @@ namespace DiceTowerNew
             Mediator.DisableDialogue();
 
             Mediator.DialogueButton.onClick.RemoveAllListeners();
-            Time.timeScale = 1;
 
-            var canHide = false;
-
-            ListenToEvent(Event.OnDicePairingEnd, _ =>
-            {
-                OnNextDialoge();
-                Debug.Log("Pairing end");
-
-                canHide = true;
-
-            });
+            OnNextDialoge();
 
             while (true)
             {
-                if(canHide && Input.GetMouseButtonDown(0))
+                if (Input.GetMouseButtonDown(0))
                 {
                     Mediator.DisableDialogue();
 
@@ -116,6 +111,52 @@ namespace DiceTowerNew
             }
         }
 
+        private IEnumerator ShowOnWinBattle(Action onExitStep)
+        {
+            Mediator.DialogueButton.onClick.RemoveAllListeners();
+
+            ListenToEvent(GameEvent.OnCombatWin, _ =>
+            {
+                OnNextDialoge();
+                Mediator.ScreenBlockerEnable(true);
+
+                Mediator.DialogueButton.onClick.AddListener(() =>
+                {
+                    onExitStep();
+                });
+            });
+
+            yield return null;
+        }
+
+        private IEnumerator ShowWinBattleNextText(Action onExitStep)
+        {
+            Mediator.DialogueButton.onClick.RemoveAllListeners();
+
+            OnNextDialoge();
+
+            Mediator.DialogueButton.onClick.AddListener(() =>
+            {
+                onExitStep();
+            });
+
+            yield return null;
+        }
+
+        private IEnumerator ShowWinBattleFinalText(Action onExitStep)
+        {
+            Mediator.DialogueButton.onClick.RemoveAllListeners();
+
+            Mediator.DialogueButton.onClick.AddListener(() =>
+            {
+                Mediator.DisableDialogue();
+                Mediator.ScreenBlockerEnable(false);
+                onExitStep();
+            });
+
+
+            yield return null;
+        }
 
         private void OnNextDialoge(DialoguePosition framePos = DialoguePosition.Top)
         {

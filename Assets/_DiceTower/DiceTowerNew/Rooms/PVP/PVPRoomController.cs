@@ -24,7 +24,9 @@ namespace DiceTowerNew
 			_playerDecision = PVPPlayerDecision.None;
 			_stealResult = PVPStealResultType.None;
 
-			RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
+            EventsNotifier.CreateEvent(this, GameEvent.OnEnterPVPRoom);
+
+            RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
         }
 
 		protected override async void OnInitialized(PlayerRunData runData, PVPRoomData roomData) 
@@ -43,9 +45,11 @@ namespace DiceTowerNew
 				{
 					OnDeterminePlayerIntentions(decision, runData, roomData);
                 });
-		}
 
-		private void OnDeterminePlayerIntentions(PVPPlayerDecision decision, PlayerRunData runData, PVPRoomData roomData)
+			EventsNotifier.OnTriggerEvent(this, GameEvent.OnEnterPVPRoom);
+        }
+
+        private void OnDeterminePlayerIntentions(PVPPlayerDecision decision, PlayerRunData runData, PVPRoomData roomData)
 		{
 			_netSender.ReqPVPPlayerDecision(
 				decision, 

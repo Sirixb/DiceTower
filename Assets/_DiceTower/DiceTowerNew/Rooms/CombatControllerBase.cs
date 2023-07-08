@@ -44,8 +44,10 @@ namespace DiceTowerNew
 
 			EventsNotifier = eventsNotifier;
 
-			EventsNotifier.CreateEvent(this, Event.OnPlayerDiceThrown);
-			EventsNotifier.CreateEvent(this, Event.OnDicePairingEnd);
+			EventsNotifier.CreateEvent(this, GameEvent.OnPlayerDiceThrown);
+			EventsNotifier.CreateEvent(this, GameEvent.OnDicePairingEnd);
+			EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
+			EventsNotifier.CreateEvent(this, GameEvent.OnDoubleBet);
         }
 
 		protected override void OnInitialized(PlayerRunData runData, Data roomData)
@@ -69,6 +71,7 @@ namespace DiceTowerNew
             //RoomUI.DiceUI.Init(roomData.StartingDiceCount, PoolManager, CanvasRoom, OnPlayerDieClicked);
             RoomUI.DiceUI.Init(roomData.StartingDiceCount, PoolManager, CanvasRoom, OnPlayerDieClicked);
             RoomUI.DiceUI.OnRollDice = OnRollDice;
+            _isBetAcepted = false;
 
             SetCanvasInteractable(true);
         }
@@ -104,8 +107,14 @@ namespace DiceTowerNew
 			}
 		}
 
+		private bool _isBetAcepted = false;
+
 		protected virtual void OnBetAccept(bool accepted)
 		{
+			_isBetAcepted = accepted;
+
+			EventsNotifier.OnTriggerEvent(this, GameEvent.OnDoubleBet);
+
             RoomUI.DiceUI.SetActiveRollDiceButton(true);
             RoomUI.DiceUI.InteractableRollDiceButton(true);
         }
@@ -262,7 +271,7 @@ namespace DiceTowerNew
 
 				Debug.Log("Dice full roll");
 
-				EventsNotifier.OnTriggerEvent(this, Event.OnPlayerDiceThrown);
+				EventsNotifier.OnTriggerEvent(this, GameEvent.OnPlayerDiceThrown);
 
                 (Die, Effect)[] originalDice = msg.Dice;
                 if (Enemies?.Count > 0)
@@ -432,8 +441,13 @@ namespace DiceTowerNew
 
             await RoomUI.ShowDice3DFacing(comparisonResult.IsWin, comparisonResult.PairCompare);
 			SetEnemyAbleToInteract(true);
-            EventsNotifier.OnTriggerEvent(this, Event.OnDicePairingEnd);
+            EventsNotifier.OnTriggerEvent(this, GameEvent.OnDicePairingEnd);
 
+
+			if (!_isBetAcepted)
+			{
+                RoomUI.SetActiveBetSlider(true);
+            }
         }
 
         protected void PlaySound(ICombatActor actor, StateMachineAnimationType anim)
@@ -646,6 +660,7 @@ namespace DiceTowerNew
                 if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
                 {
                     Debug.Log("Room is clear, player wins!");
+                    EventsNotifier.OnTriggerEvent(this, GameEvent.OnCombatWin);
 
                     OnRoomActivityFinished.Invoke(msg.ResultInfo);
                 }

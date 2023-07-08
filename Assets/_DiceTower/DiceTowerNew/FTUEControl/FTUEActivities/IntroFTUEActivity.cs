@@ -43,11 +43,6 @@ namespace DiceTowerNew
 
         }
 
-        private void OnEarlyExit()
-        {
-
-        }
-
         private IEnumerator ShowFirstTower(Action onExitStep)
         {
             Debug.Log("First tower");
@@ -72,57 +67,6 @@ namespace DiceTowerNew
 
             // Go to tower selection screen.
             // Salutate player dialogue
-            yield return null;
-        }
-
-        private IEnumerator ShowLevelSelectionNoDialogue(Action onExitStep)
-        {
-            _towerButton.onClick.RemoveAllListeners();
-
-            //Mediator.ScreenBlockerEnable(false);
-            Mediator.DisableDialogue();
-
-            yield return new WaitForSeconds(1);
-
-
-            //--OnNextDialoge();
-
-            _towerButton.onClick.AddListener(() =>
-            {
-                _towerButton.onClick.RemoveAllListeners();
-
-                //--OnNextDialoge();
-            });
-
-            yield return null;
-        }
-
-        private IEnumerator ShowPlayerBagExplanation(Action onExitStep)
-        {
-            OnNextDialoge();
-
-
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
-
-            Mediator.DialogueButton.onClick.AddListener(() =>
-            {
-                onExitStep();
-            });
-
-            yield return null;
-        }
-
-        private IEnumerator ShowPlayerBagExplanation2(Action onExitStep)
-        {
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
-
-            Mediator.DialogueButton.onClick.AddListener(() => 
-            {
-                onExitStep();
-            });
-
-            OnNextDialoge();
-
             yield return null;
         }
 

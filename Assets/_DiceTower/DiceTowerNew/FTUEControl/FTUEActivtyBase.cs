@@ -7,7 +7,7 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public abstract class FTUEActivtyBase : MonoBehaviour
+    public abstract class FTUEActivtyBase : MonoBehaviour // remove monobehavior later
     {
         public abstract event Action<FTUEActivtyBase> OnActivityEnd;
         public abstract void OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data, EventsNotifier eventsNotifier);
@@ -23,10 +23,10 @@ namespace DiceTowerNew
         public override event Action<FTUEActivtyBase> OnActivityEnd;
 
         public T Data { get; private set; }
-        public int StepIndex { get; protected set; }
+        private int _stepIndex;
         protected FTUEMediator Mediator => _mediator;
 
-        private Dictionary<Event, List<Action<object>>> _listeners;
+        private Dictionary<GameEvent, List<Action<object>>> _listeners;
 
         protected abstract void Config(out Func<Action, IEnumerator>[] steps);
         // This function will be called to restart to defaults. (Doing so we could go to any step at any moment)
@@ -48,14 +48,14 @@ namespace DiceTowerNew
 
             if (_listeners == null)
             {
-                _listeners = new Dictionary<Event, List<Action<object>>>(5);
+                _listeners = new Dictionary<GameEvent, List<Action<object>>>(5);
             }
             
             Config(out _steps);
             GoNextStep();
         }
 
-        protected void ListenToEvent(Event evt, Action<object> callback)
+        protected void ListenToEvent(GameEvent evt, Action<object> callback)
         {
             if (_listeners.TryGetValue(evt, out var listenerList))
             {
@@ -67,6 +67,11 @@ namespace DiceTowerNew
             }
 
             _eventsNotifier.AddListener(evt, callback);
+        }
+
+        protected void UnlistenEvent(GameEvent evt, Action<object> callback)
+        {
+            _eventsNotifier.RemoveListener(evt, callback);
         }
 
         protected void OnChangeStep(int stepIndex)
@@ -108,11 +113,11 @@ namespace DiceTowerNew
             ClearListeners();
         }
 
-        protected void GoNextStep()
+        private void GoNextStep()
         {
-            OnChangeStep(StepIndex);
+            OnChangeStep(_stepIndex);
 
-            StepIndex++;
+            _stepIndex++;
         }
     }
 }

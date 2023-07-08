@@ -6,36 +6,39 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public enum Event
-    {
-        OnPlayerDiceThrown,
-        OnDicePairingEnd
-    }
+    
 
     public class EventsNotifier
     {
-        private Dictionary<Event, Action<object>> _events;
-        private Dictionary<object, List<Event>> _eventsOwner; // only the owners can trigger the event.
+        private Dictionary<GameEvent, Action<object>> _events;
+        private Dictionary<object, List<GameEvent>> _eventsOwner; // only the owners can trigger the event.
 
         public EventsNotifier()
         {
-            _events = new Dictionary<Event, Action<object>>();
-            _eventsOwner = new Dictionary<object, List<Event>>();
+            _events = new Dictionary<GameEvent, Action<object>>();
+            _eventsOwner = new Dictionary<object, List<GameEvent>>();
         }
 
-        public void AddListener(Event evt, Action<object> listener)
+        public void AddListener(GameEvent evt, Action<object> listener)
         {
-            if (_events.TryGetValue(evt, out var listenerList))
+            if(listener != null)
             {
-                listenerList += listener;
+                if (_events.TryGetValue(evt, out var listenerList))
+                {
+                    listenerList += listener;
+                }
+                else
+                {
+                    _events.Add(evt, listener);
+                }
             }
             else
             {
-                _events.Add(evt, listener);
+                Debug.LogError($"Null callback for {evt}");
             }
         }
 
-        public void RemoveListener(Event evt, Action<object> listener)
+        public void RemoveListener(GameEvent evt, Action<object> listener)
         {
             if (_events.TryGetValue(evt, out var listenersList))
             {
@@ -55,7 +58,7 @@ namespace DiceTowerNew
         /// <summary>
         /// Only owners of an event can trigger events.
         /// </summary>
-        public void CreateEvent<T>(T owner, Event evt)
+        public void CreateEvent<T>(T owner, GameEvent evt)
         {
             if (!HasAnyOwnerEvent(evt))
             {
@@ -65,7 +68,7 @@ namespace DiceTowerNew
                 }
                 else
                 {
-                    _eventsOwner.Add(owner, new List<Event>() { evt });
+                    _eventsOwner.Add(owner, new List<GameEvent>() { evt });
                 }
             }
             else
@@ -74,7 +77,7 @@ namespace DiceTowerNew
             }
         }
 
-        public void OnTriggerEvent<T>(T owner, Event evt, object data = null)
+        public void OnTriggerEvent<T>(T owner, GameEvent evt, object data = null)
         {
             if (owner == null)
             {
@@ -84,7 +87,14 @@ namespace DiceTowerNew
 
             if (_eventsOwner.ContainsKey(owner) && HasOwnerEvent(owner, evt))
             {
-                _events[evt](data);
+                if(_events.TryGetValue(evt, out var callback))
+                {
+                    callback?.Invoke(data);
+                }
+                else
+                {
+                    Debug.Log($"No listeners for {evt}");
+                }
             }
             else
             {
@@ -92,7 +102,7 @@ namespace DiceTowerNew
             }
         }
 
-        private bool HasOwnerEvent<T>(T owner, Event evt)
+        private bool HasOwnerEvent<T>(T owner, GameEvent evt)
         {
             if (_eventsOwner.TryGetValue(owner, out var evtList)) 
             {
@@ -112,7 +122,7 @@ namespace DiceTowerNew
             return false;
         }
 
-        private bool HasAnyOwnerEvent(Event e)
+        private bool HasAnyOwnerEvent(GameEvent e)
         {
             foreach (var item in _eventsOwner)
             {
@@ -126,6 +136,13 @@ namespace DiceTowerNew
             }
 
             return false;
+        }
+
+        internal void OnTriggerEvent<Data, UI>(CombatControllerBase<Data, UI> combatControllerBase, object onDoubleBet)
+            where Data : CombatBaseData
+            where UI : CombatUIBase
+        {
+            throw new NotImplementedException();
         }
     }
 }

@@ -33,6 +33,8 @@ namespace DiceTowerNew
         private int _activityIndex = 0;
         private FTUEData _ftueData;
 
+        private FTUEActivtyBase _prevActivity;
+
         public void Init(FTUEData ftueData, ClientMsgSender clientSender, EventsNotifier eventsNotifier)
         {
             _ftueData = ftueData;
@@ -46,12 +48,20 @@ namespace DiceTowerNew
             {
                 { typeof(IntroFTUEData), _activities[0] },
                 { typeof(CombatFTUEData), _activities[1] },
+                { typeof(PVPFTUEData), _activities[2] },
             };
 
             for (int i = 0; i < _activitiesByTypeData.Count; i++)
             {
                 _activitiesByTypeData.ElementAt(i).Value.OnActivityEnd += OnActivityFinished;
             }
+            
+            _eventsNotifier.AddListener(GameEvent.OnCurrentTowerFloor, OnCurrentTowerFloor);
+            _eventsNotifier.AddListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
+            _eventsNotifier.AddListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
+            _eventsNotifier.AddListener(GameEvent.OnEnterHomeScreen, null);
+            _eventsNotifier.AddListener(GameEvent.OnEnterEquipmentUpgradeScreen, null);
+
             NextActivity();
         }
 
@@ -60,24 +70,55 @@ namespace DiceTowerNew
 
         }
 
-
         public void OnActivityFinished(FTUEActivtyBase activity)
         {
-            NextActivity();
+            //NextActivity();
         }
 
         public void NextActivity()
         {
             if(_activityIndex < _activities.Length)
             {
-                _activities[_activityIndex].OnActivityEnter(_mediator, _ftueData.ActivitiesData[_activityIndex], _eventsNotifier);
-                
+                RunActivity(_activityIndex);
+
                 _activityIndex++;
             }
             else
             {
                 Debug.Log("Tutorial finish");
             }
+        }
+
+        public void RunActivity(int index)
+        {
+            if(_prevActivity != null)
+            {
+                // TODO: call exit activity instead.
+                _prevActivity.OnCancelActivity();
+            }
+
+            _prevActivity = _activities[index];
+
+            _prevActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
+        }
+
+        private void OnEnterCombatRoom(object msg)
+        {
+            _eventsNotifier.RemoveListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
+            RunActivity(1);
+        }
+
+        private void OnEnterPVPRoom(object msg)
+        {
+            _eventsNotifier.RemoveListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
+
+            RunActivity(2);
+        }
+
+
+        private void OnCurrentTowerFloor(object msg)
+        {
+
         }
     }
 }

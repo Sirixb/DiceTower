@@ -70,6 +70,22 @@ namespace DiceTowerNew
 
                 diceData[i] = (dieValue, equipment.Effect);
             }
+
+
+            if(_db.GetIsFTUE() && !_db.GetIsGameEventRaisedBefore(GameEvent.OnPlayerDiceThrown))
+            {
+                var zeroDie = new Die() { DieValue = 0 };
+
+                //extraDiceData[0].Faces = new Die[] { zeroDie, zeroDie, zeroDie, zeroDie, zeroDie, zeroDie };
+                //diceData[0] = (zeroDie, Effect.None);
+                
+                    for (int i = 0; i < enemies[0].EnemyDiceAndThresholds.Length; i++)
+                {
+                    enemies[0].EnemyDiceAndThresholds[i].SetValue(7, i);
+                }
+                _db.WriteGameEventRaisedBefore(GameEvent.OnPlayerDiceThrown);
+            }
+
             _db.WritePlayerCurrentDices(diceData);
 
             diceResponse.Equipment = equipmentTurn.ToArray();
