@@ -385,7 +385,7 @@ namespace DiceTowerNew
 
                             //OrcEncounters
                             int orcProbability = random.Next(0, 10);
-                            if (orcProbability >=0)
+                            if (orcProbability >= 8)
                             {
                                 enemies = new NonHumanEnemyData[1];
                                 enemies[0] = new OrcEnemyData(0) { Weakness = Effect.Curse };
