@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7688092312281352449}
   - component: {fileID: 7688092312281352451}
   - component: {fileID: 7688092312281352450}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Embers
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4823,7 +4823,7 @@ GameObject:
   - component: {fileID: 7688092312769055545}
   - component: {fileID: 7688092312769055547}
   - component: {fileID: 7688092312769055546}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: core
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9644,7 +9644,8 @@ GameObject:
   - component: {fileID: 7688092313498988545}
   - component: {fileID: 7688092313498988544}
   - component: {fileID: 7688092313498988551}
-  m_Layer: 0
+  - component: {fileID: 8880609231908459315}
+  m_Layer: 1
   m_Name: Flames
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14450,6 +14451,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &8880609231908459315
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7688092313498988550}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7688092313664824271
 GameObject:
   m_ObjectHideFlags: 0
@@ -14461,7 +14474,7 @@ GameObject:
   - component: {fileID: 7688092313664824264}
   - component: {fileID: 7688092313664824266}
   - component: {fileID: 7688092313664824265}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Flames
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19273,7 +19286,7 @@ GameObject:
   - component: {fileID: 2653389652060631846}
   - component: {fileID: 3799277189706367691}
   - component: {fileID: 5659998831026523206}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Smoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24085,7 +24098,7 @@ GameObject:
   - component: {fileID: 6808032533184432560}
   - component: {fileID: 7831022367205925851}
   - component: {fileID: 3489708808585035608}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Flames_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}

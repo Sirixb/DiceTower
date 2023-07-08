@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 450474931346149797}
   - component: {fileID: 329005743653958379}
   - component: {fileID: 330725510878294751}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: WaveSmoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4902,7 +4902,7 @@ GameObject:
   - component: {fileID: 458901345302789745}
   - component: {fileID: 329582043012736173}
   - component: {fileID: 330167360783263479}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9793,7 +9793,8 @@ GameObject:
   - component: {fileID: 450529845359107821}
   - component: {fileID: 329389695998934319}
   - component: {fileID: 330031332701035285}
-  m_Layer: 0
+  - component: {fileID: 5359161884371257012}
+  m_Layer: 1
   m_Name: ElectricDice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14697,6 +14698,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &5359161884371257012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456018693008456131}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &456095802210342523
 GameObject:
   m_ObjectHideFlags: 0
@@ -14710,7 +14723,7 @@ GameObject:
   - component: {fileID: 330653904637562451}
   - component: {fileID: 563466824415100845}
   - component: {fileID: 455057699649443104}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Point Light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19674,7 +19687,7 @@ GameObject:
   - component: {fileID: 450433529603694005}
   - component: {fileID: 355630908717700519}
   - component: {fileID: 329769731063548067}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: WaveGround
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24574,7 +24587,7 @@ GameObject:
   - component: {fileID: 450630842513645175}
   - component: {fileID: 329597136461805755}
   - component: {fileID: 330377352152276713}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Rays
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29456,7 +29469,7 @@ GameObject:
   - component: {fileID: 458901102774715487}
   - component: {fileID: 355606190250446657}
   - component: {fileID: 330308394041731323}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: LightningSide
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34347,7 +34360,7 @@ GameObject:
   - component: {fileID: 450900666103387733}
   - component: {fileID: 329283170218810781}
   - component: {fileID: 330515054515653419}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: WaveBorders
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39247,7 +39260,7 @@ GameObject:
   - component: {fileID: 458961735878191607}
   - component: {fileID: 328889586990423275}
   - component: {fileID: 329852938075392497}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: GroundWave
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44129,7 +44142,7 @@ GameObject:
   - component: {fileID: 458849559745401509}
   - component: {fileID: 329300843462585969}
   - component: {fileID: 329882519736163725}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: WaveAirSmoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -49011,7 +49024,7 @@ GameObject:
   - component: {fileID: 450826222230552147}
   - component: {fileID: 328821537204575119}
   - component: {fileID: 329931088227931961}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: LightningCore
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -54009,7 +54022,7 @@ GameObject:
   - component: {fileID: 459079616331242537}
   - component: {fileID: 329519957977511449}
   - component: {fileID: 330096374144662643}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Derbis
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -58900,7 +58913,7 @@ GameObject:
   - component: {fileID: 459253295081906941}
   - component: {fileID: 329451115668469197}
   - component: {fileID: 330034026794011795}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: ShockWave
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -63838,6 +63851,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Crater
       objectReference: {fileID: 0}
+    - target: {fileID: 213997769507527626, guid: ac9ea999e37506e4b9d4ff1a94f6ddeb,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ac9ea999e37506e4b9d4ff1a94f6ddeb, type: 3}
 --- !u!4 &450784204923744563 stripped
@@ -63877,6 +63895,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: WaveFire
+      objectReference: {fileID: 0}
+    - target: {fileID: 1420459571047298448, guid: 9fbed5adf52d7d44398ef66dd240a9c4,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1420459571047298448, guid: 9fbed5adf52d7d44398ef66dd240a9c4,
         type: 3}
@@ -64022,6 +64045,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: LightningSide2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6043309658397469652, guid: 03afc54aacab49145bdfa7eb1d9c1e09,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 03afc54aacab49145bdfa7eb1d9c1e09, type: 3}

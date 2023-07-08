@@ -9,7 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5808332042419567383}
-  m_Layer: 0
+  - component: {fileID: 4078896535457133704}
+  m_Layer: 1
   m_Name: ChestVFX
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -32,6 +33,18 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &4078896535457133704
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1766345141553241744}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4847904798370681008
 GameObject:
   m_ObjectHideFlags: 0
@@ -43,7 +56,7 @@ GameObject:
   - component: {fileID: 4847904798370681009}
   - component: {fileID: 4847904798370681015}
   - component: {fileID: 4847904798370681014}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: shine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4913,7 +4926,7 @@ GameObject:
   - component: {fileID: 4847904798419444229}
   - component: {fileID: 4847904798419444251}
   - component: {fileID: 4847904798419444250}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Bright (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9792,7 +9805,7 @@ GameObject:
   - component: {fileID: 4847904798546382013}
   - component: {fileID: 4847904798546382003}
   - component: {fileID: 4847904798546382002}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Wave
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14662,7 +14675,7 @@ GameObject:
   - component: {fileID: 4847904799232627934}
   - component: {fileID: 4847904799232627932}
   - component: {fileID: 4847904799232627935}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Master
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19481,7 +19494,7 @@ GameObject:
   - component: {fileID: 4847904799479275527}
   - component: {fileID: 4847904799479275525}
   - component: {fileID: 4847904799479275524}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Particles
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24311,7 +24324,7 @@ GameObject:
   - component: {fileID: 4847904799747027908}
   - component: {fileID: 4847904799747027930}
   - component: {fileID: 4847904799747027909}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29181,7 +29194,7 @@ GameObject:
   - component: {fileID: 4847904800138674547}
   - component: {fileID: 4847904800138674545}
   - component: {fileID: 4847904800138674544}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Bright
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34060,6 +34073,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Rays
+      objectReference: {fileID: 0}
+    - target: {fileID: 45541769792513583, guid: 18131f113bae57d49a44e05d9973442b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 45541769792513583, guid: 18131f113bae57d49a44e05d9973442b,
         type: 3}

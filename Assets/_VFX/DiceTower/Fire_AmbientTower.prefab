@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 1673136123470718475}
   - component: {fileID: 1709034292468140316}
   - component: {fileID: 111380735271248628}
-  m_Layer: 0
+  - component: {fileID: 1460341072873817047}
+  m_Layer: 1
   m_Name: Fire_AmbientTower
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4813,6 +4814,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &1460341072873817047
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 667191165984679767}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7105155077814484736
 GameObject:
   m_ObjectHideFlags: 0
@@ -4824,7 +4837,7 @@ GameObject:
   - component: {fileID: 6577474142698984956}
   - component: {fileID: 8388030045513936016}
   - component: {fileID: 1731029352240750799}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Smoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9634,6 +9647,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 7688092312281352448, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7688092312281352448, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -9642,6 +9660,11 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 9aaa13d175bcf1c4b8acc4d930ee06ee, type: 2}
+    - target: {fileID: 7688092312769055544, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7688092313498988545, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
       propertyPath: m_RootOrder
@@ -9702,6 +9725,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Flames
       objectReference: {fileID: 0}
+    - target: {fileID: 7688092313498988550, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7688092313664824266, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
       propertyPath: InitialModule.startSize.scalar
@@ -9727,6 +9755,11 @@ PrefabInstance:
       propertyPath: ColorModule.gradient.maxGradient.key1.g
       value: 0.009226044
       objectReference: {fileID: 0}
+    - target: {fileID: 7688092313664824271, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7831022367205925851, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
       propertyPath: InitialModule.startSize.scalar
@@ -9734,8 +9767,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7965436168920586652, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7965436168920586652, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071597755266288977, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9071597755266288977, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}

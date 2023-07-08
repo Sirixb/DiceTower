@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 929099916651608805}
   - component: {fileID: 929099916651608795}
   - component: {fileID: 929099916651608804}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4823,7 +4823,7 @@ GameObject:
   - component: {fileID: 929099916669792640}
   - component: {fileID: 929099916669792646}
   - component: {fileID: 929099916669792647}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Particle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9635,7 +9635,7 @@ GameObject:
   - component: {fileID: 929099916850532211}
   - component: {fileID: 929099916850532209}
   - component: {fileID: 929099916850532210}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14447,7 +14447,7 @@ GameObject:
   - component: {fileID: 929099917066326938}
   - component: {fileID: 929099917066326936}
   - component: {fileID: 929099917066326937}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Master
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19262,7 +19262,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 929099918240593390}
-  m_Layer: 0
+  - component: {fileID: -3799187145666301158}
+  m_Layer: 1
   m_Name: Coin_Bright
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19285,6 +19286,18 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-3799187145666301158
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 929099918240593391}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2783461359087284487
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -19296,6 +19309,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Rays
+      objectReference: {fileID: 0}
+    - target: {fileID: 45541769792513583, guid: 18131f113bae57d49a44e05d9973442b,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 45541769792513583, guid: 18131f113bae57d49a44e05d9973442b,
         type: 3}
@@ -19506,6 +19524,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Bright (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7382877750040981392, guid: 4e25d273b21827949b287f1c67be304a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e25d273b21827949b287f1c67be304a, type: 3}

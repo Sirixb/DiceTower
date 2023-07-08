@@ -9,8 +9,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2530969155629640264}
-  m_Layer: 0
-  m_Name: 'Tower_Ambient '
+  - component: {fileID: -5599716890723135021}
+  m_Layer: 1
+  m_Name: Tower_Ambient _Ember
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -32,6 +33,18 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &-5599716890723135021
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2530969155629640265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &2530969156156558972
 GameObject:
   m_ObjectHideFlags: 0
@@ -43,7 +56,7 @@ GameObject:
   - component: {fileID: 2530969156156558971}
   - component: {fileID: 2530969156156558969}
   - component: {fileID: 2530969156156558970}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Master
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4859,7 +4872,7 @@ GameObject:
   - component: {fileID: 2530969156755999656}
   - component: {fileID: 2530969156755999702}
   - component: {fileID: 2530969156755999703}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Leaf
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9671,7 +9684,7 @@ GameObject:
   - component: {fileID: 2530969157262274466}
   - component: {fileID: 2530969157262274464}
   - component: {fileID: 2530969157262274465}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Rain
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14688,6 +14701,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Embers
+      objectReference: {fileID: 0}
+    - target: {fileID: 3759044222943056447, guid: 5b235ad095d3320499b4ae807047d1db,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3869531828093755416, guid: 5b235ad095d3320499b4ae807047d1db,
         type: 3}

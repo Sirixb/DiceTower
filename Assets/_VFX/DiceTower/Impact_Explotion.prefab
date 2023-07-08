@@ -11,7 +11,8 @@ GameObject:
   - component: {fileID: 4243070121413902896}
   - component: {fileID: 4049618441962401090}
   - component: {fileID: 4050271857320156110}
-  m_Layer: 0
+  - component: {fileID: -2742200710257651550}
+  m_Layer: 1
   m_Name: Impact_Explotion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4886,6 +4887,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &-2742200710257651550
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4247166093052419368}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4248303439968032682
 GameObject:
   m_ObjectHideFlags: 0
@@ -4897,7 +4910,7 @@ GameObject:
   - component: {fileID: 4250737855261020880}
   - component: {fileID: 4049147818745205284}
   - component: {fileID: 4050651150028794268}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Sparks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9797,7 +9810,7 @@ GameObject:
   - component: {fileID: 4250591693216291018}
   - component: {fileID: 4049262377431546478}
   - component: {fileID: 4050706401382275764}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Smoke2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14679,7 +14692,7 @@ GameObject:
   - component: {fileID: 4243311614964605738}
   - component: {fileID: 4056824757968282392}
   - component: {fileID: 4048754868778619266}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Smoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19561,7 +19574,7 @@ GameObject:
   - component: {fileID: 4250715095356081122}
   - component: {fileID: 4056880139455976984}
   - component: {fileID: 4048743869178705522}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}

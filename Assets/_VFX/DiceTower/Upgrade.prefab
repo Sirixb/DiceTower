@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7178046}
   - component: {fileID: 7178048}
   - component: {fileID: 7178047}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Flechas (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4902,7 +4902,7 @@ GameObject:
   - component: {fileID: 219413779195232463}
   - component: {fileID: 3959536901604855283}
   - component: {fileID: 35056165163841501}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Flechas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9793,7 +9793,7 @@ GameObject:
   - component: {fileID: 2074277414733602029}
   - component: {fileID: 2195827587296768885}
   - component: {fileID: 2163269796740141489}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: MainFlares
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14684,7 +14684,7 @@ GameObject:
   - component: {fileID: 2074021785560216149}
   - component: {fileID: 2163762539211823415}
   - component: {fileID: 2162391469681223883}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Flares
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19575,7 +19575,8 @@ GameObject:
   - component: {fileID: 2078357762911906399}
   - component: {fileID: 2163701391492886157}
   - component: {fileID: 2163411315973349231}
-  m_Layer: 0
+  - component: {fileID: 1891819812803967666}
+  m_Layer: 1
   m_Name: Upgrade
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24450,3 +24451,15 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &1891819812803967666
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2073070257912937967}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

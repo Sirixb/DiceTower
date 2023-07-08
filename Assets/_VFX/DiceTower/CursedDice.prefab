@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 3798233263367149436}
   - component: {fileID: 3798233263367149438}
   - component: {fileID: 3798233263367149437}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: cursed
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4881,7 +4881,7 @@ GameObject:
   - component: {fileID: 7990233951954586226}
   - component: {fileID: 7796840888167030522}
   - component: {fileID: 7797849702879953040}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Flash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9763,7 +9763,7 @@ GameObject:
   - component: {fileID: 7997414444349739162}
   - component: {fileID: 7795810165066510096}
   - component: {fileID: 7796087896063957672}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Sparks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14645,7 +14645,8 @@ GameObject:
   - component: {fileID: 7990158543394693232}
   - component: {fileID: 7795816803496646518}
   - component: {fileID: 7797925017097459590}
-  m_Layer: 0
+  - component: {fileID: 3507723590309744102}
+  m_Layer: 1
   m_Name: CursedDice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19539,6 +19540,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &3507723590309744102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7995723265936977956}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &7996054366232858450
 GameObject:
   m_ObjectHideFlags: 0
@@ -19550,7 +19563,7 @@ GameObject:
   - component: {fileID: 7990344845214995236}
   - component: {fileID: 7796583810583709064}
   - component: {fileID: 7797812113150755272}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: GlowSparks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24432,7 +24445,7 @@ GameObject:
   - component: {fileID: 7997760861546201006}
   - component: {fileID: 7796500854208601566}
   - component: {fileID: 7797671154155008828}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Halo
   m_TagString: Untagged
   m_Icon: {fileID: 0}

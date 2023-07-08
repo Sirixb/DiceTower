@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 457637141889134663}
   - component: {fileID: 330964574603994443}
   - component: {fileID: 330173382872966183}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Distortion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4893,7 +4893,7 @@ GameObject:
   - component: {fileID: 452444377040127259}
   - component: {fileID: 330798859658957799}
   - component: {fileID: 329592729429736135}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Crater
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9802,7 +9802,7 @@ GameObject:
   - component: {fileID: 452102981823076679}
   - component: {fileID: 330981257075416175}
   - component: {fileID: 329457726427937969}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Flash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14702,7 +14702,7 @@ GameObject:
   - component: {fileID: 457298965349615565}
   - component: {fileID: 330830289246957805}
   - component: {fileID: 330191768943056065}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: SparksUp
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19899,7 +19899,7 @@ GameObject:
   - component: {fileID: 452461514999378409}
   - component: {fileID: 330826406340782107}
   - component: {fileID: 329598938445264501}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Sparks
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -25096,7 +25096,7 @@ GameObject:
   - component: {fileID: 452495192415295721}
   - component: {fileID: 330755343435242863}
   - component: {fileID: 329589286914745329}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Flash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29978,7 +29978,7 @@ GameObject:
   - component: {fileID: 452325413937515017}
   - component: {fileID: 329942104294340587}
   - component: {fileID: 329612885295000205}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: ShockWave
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34860,7 +34860,7 @@ GameObject:
   - component: {fileID: 457264959016508163}
   - component: {fileID: 330469450582354405}
   - component: {fileID: 330231058931598309}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Smoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -39742,7 +39742,8 @@ GameObject:
   - component: {fileID: 452289064214159157}
   - component: {fileID: 330058929200907997}
   - component: {fileID: 329508885113455879}
-  m_Layer: 0
+  - component: {fileID: 4769352825872581277}
+  m_Layer: 1
   m_Name: IceDice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -44639,3 +44640,15 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &4769352825872581277
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 456347931829449377}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

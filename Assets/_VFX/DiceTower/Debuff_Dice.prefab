@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1173012923803540300}
   - component: {fileID: 1335343469884977776}
   - component: {fileID: 1337125968738849546}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Flashes
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4902,7 +4902,7 @@ GameObject:
   - component: {fileID: 1177750706456564578}
   - component: {fileID: 1366586820252180196}
   - component: {fileID: 1336751573934353024}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: ShockWave
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9784,7 +9784,8 @@ GameObject:
   - component: {fileID: 1177974596282883546}
   - component: {fileID: 1366782727240615210}
   - component: {fileID: 1336852595052309000}
-  m_Layer: 0
+  - component: {fileID: -3042200075312423417}
+  m_Layer: 1
   m_Name: Debuff_Dice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14734,3 +14735,15 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &-3042200075312423417
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1175074133553660530}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 

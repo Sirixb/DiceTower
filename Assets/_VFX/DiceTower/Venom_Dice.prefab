@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 4199912631217612}
   - component: {fileID: 198348392076169780}
   - component: {fileID: 199997329795478274}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Dirt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4893,7 +4893,8 @@ GameObject:
   - component: {fileID: 4740159755759136}
   - component: {fileID: 198865213550332966}
   - component: {fileID: 199793499675778194}
-  m_Layer: 0
+  - component: {fileID: 7770718137596648164}
+  m_Layer: 1
   m_Name: Venom_Dice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9769,6 +9770,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &7770718137596648164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1612276239566916}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1917764307762936
 GameObject:
   m_ObjectHideFlags: 0
@@ -9780,7 +9793,7 @@ GameObject:
   - component: {fileID: 4262209429203508}
   - component: {fileID: 198573836510489460}
   - component: {fileID: 199790359248966088}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Smoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14662,7 +14675,7 @@ GameObject:
   - component: {fileID: 211435715695399101}
   - component: {fileID: 9043018557041978843}
   - component: {fileID: 5623160477598487789}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Smoke (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19665,6 +19678,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: VenomGround
       objectReference: {fileID: 0}
+    - target: {fileID: 213997769507527626, guid: 13a42c8d2a2196f47a0863c73145ece3,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 13a42c8d2a2196f47a0863c73145ece3, type: 3}
 --- !u!4 &3814911896756014062 stripped
@@ -19699,6 +19717,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: ShockWave
+      objectReference: {fileID: 0}
+    - target: {fileID: 5353539201079367402, guid: a66ac99f3f79c2d45b695f0eefad5dd8,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5358661216267365632, guid: a66ac99f3f79c2d45b695f0eefad5dd8,
         type: 3}
