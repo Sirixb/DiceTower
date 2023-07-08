@@ -10,8 +10,8 @@ namespace DiceTowerNew
     public abstract class FTUEActivtyBase : MonoBehaviour
     {
         public abstract event Action<FTUEActivtyBase> OnActivityEnd;
-        public abstract void OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data);
-        public abstract void OnFTUEActivityExit();
+        public abstract void OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data, EventsNotifier eventsNotifier);
+        public abstract void OnCancelActivity();
     }
 
     public abstract class FTUEActivtyBase<T> : FTUEActivtyBase where T : ActivityFTUEBaseData
@@ -19,11 +19,14 @@ namespace DiceTowerNew
         public Func<Action, IEnumerator>[] _steps;
         private Coroutine _currentStep;
         private FTUEMediator _mediator;
+        private EventsNotifier _eventsNotifier;
         public override event Action<FTUEActivtyBase> OnActivityEnd;
 
         public T Data { get; private set; }
         public int StepIndex { get; protected set; }
         protected FTUEMediator Mediator => _mediator;
+
+        private Dictionary<Event, List<Action<object>>> _listeners;
 
         protected abstract void Config(out Func<Action, IEnumerator>[] steps);
         // This function will be called to restart to defaults. (Doing so we could go to any step at any moment)
@@ -36,14 +39,34 @@ namespace DiceTowerNew
         //    // -Move a text to x position.
         //}
 
-        public override void OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data)
+        public override void OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data, EventsNotifier eventsNotifier)
         {
             _mediator = mediator;
+            _eventsNotifier = eventsNotifier;
 
             Data = data as T;
 
+            if (_listeners == null)
+            {
+                _listeners = new Dictionary<Event, List<Action<object>>>(5);
+            }
+            
             Config(out _steps);
             GoNextStep();
+        }
+
+        protected void ListenToEvent(Event evt, Action<object> callback)
+        {
+            if (_listeners.TryGetValue(evt, out var listenerList))
+            {
+                listenerList.Add(callback);
+            }
+            else
+            {
+                _listeners.Add(evt, new List<Action<object>>() { callback });
+            }
+
+            _eventsNotifier.AddListener(evt, callback);
         }
 
         protected void OnChangeStep(int stepIndex)
@@ -59,9 +82,30 @@ namespace DiceTowerNew
             }
             else
             {
+                ClearListeners();
+
                 Debug.Log($"End of activity: {gameObject.name}");
+
                 OnActivityEnd(this);
             }
+        }
+
+        private void ClearListeners()
+        {
+            foreach (var item in _listeners)
+            {
+                for (int i = 0; i < item.Value.Count; i++)
+                {
+                    _eventsNotifier.RemoveListener(item.Key, item.Value[i]);
+                }
+            }
+
+            _listeners.Clear();
+        }
+
+        public override void OnCancelActivity()
+        {
+            ClearListeners();
         }
 
         protected void GoNextStep()

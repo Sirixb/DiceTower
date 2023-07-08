@@ -31,7 +31,7 @@ namespace DiceTowerNew
         private Dictionary<TowerType, TowerLayout> _towerLayouts;
         private NPCRoomTitleData _minigameDatabase;
 
-        private bool _isFTUE = false;
+        private bool _isFTUE = true;
         private FTUEData _fTUEData;
 
         /// <summary>
@@ -145,17 +145,57 @@ namespace DiceTowerNew
                     {
                         "Hello Stranger! You look tough but You need to become more powerfull in order to enter other towers.",
                         "Raid The Skull Fortress and test your Strength! don't worry I'll be by your side hehe.",
-                        "Check your bag for Basic equipment. Do you have all the gear you need for the adventure?",
-                        "...each piece will modify the numbers you get in battle or by making you more powerfull.",
-                        "You are just starting but, oh boy there is a collection of amazing equipment adhead from...",
-                        "less lucky warriors!"
+                        //"Check your bag for Basic equipment. Do you have all the gear you need for the adventure?",
+                        //"...each piece will modify the numbers you get in battle or by making you more powerfull.",
+                        //"You are just starting but, oh boy there is a collection of amazing equipment adhead from...",
+                        //"less lucky warriors!"
+                    }
+                },
+                TriggerArea = GameArea.Home
+            };
+
+            var combatData = new CombatFTUEData()
+            {
+                Dialogue = new DialogueData()
+                {
+                    Texts = new string[]
+                    {
+                           "The Goblin... such a basic creature. its the best to understand battle.",
+                           "Now, roll the dice and lets see how the battle flows! it just happens automatically.",
+                           "Swipe up to throw the dice!",
+                           "Bad start eh? the difference between rolls will be the damage received by the loser, got it?",
+                           "Double your bet",
+                           "Double the bet for higher reward. But the battle will be riskier and harder.",
+                           "These goblins don't have class but Loot! Your gear will be more powerful now!",
+                           "Risky one, but higher the bet... higher the prize."
+                    }
+                }
+            };
+            
+            var pvpData = new PVPFTUEData()
+            {
+                Dialogue = new DialogueData()
+                {
+                    Texts = new string[]
+                    {
+                           "The Goblin... such a basic creature. its the best to understand battle.",
+                           "Now, roll the dice and lets see how the battle flows! it just happens automatically.",
+                           "Swipe up to throw the dice!",
+                           "Bad start eh? the difference between rolls will be the damage received by the loser, got it?",
+                           "Double your bet",
+                           "Double the bet for higher reward. But the battle will be riskier and harder.",
+                           "These goblins don't have class but Loot! Your gear will be more powerful now!",
+                           "Risky one, but higher the bet... higher the prize."
                     }
                 }
             };
 
+
             var activityDatas = new ActivityFTUEBaseData[]
             {
-                introData
+                introData,
+                combatData,
+                pvpData
             };
 
             _fTUEData = new FTUEData()

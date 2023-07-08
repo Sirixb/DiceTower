@@ -1,5 +1,4 @@
-﻿using Doozy.Runtime.UIManager.Components;
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -12,10 +11,6 @@ namespace DiceTowerNew
     public class IntroFTUEActivity : FTUEActivtyBase<IntroFTUEData>
     {
         [SerializeField] private Button _towerButton;
-        [SerializeField] private Button _playerBagCloseButton;
-        [SerializeField] private Button _playerBagButton;
-        [SerializeField] private Button _closeBagButton;
-        [SerializeField] private Button _openPlayerBagButton;
 
         private int _dialogeIndex = 0;
         private DialoguePosition _dialogeFramePos;
@@ -26,10 +21,6 @@ namespace DiceTowerNew
             {
                 Intro,
                 ShowFirstTower,
-                ShowLevelSelectionNoDialogue,
-                ShowPlayerBagExplanation,
-                ShowPlayerBagExplanation2,
-                ShowAskToClosePlayerBag,
                 ShowAbleToSelectLevel
             };
         }
@@ -52,6 +43,10 @@ namespace DiceTowerNew
 
         }
 
+        private void OnEarlyExit()
+        {
+
+        }
 
         private IEnumerator ShowFirstTower(Action onExitStep)
         {
@@ -82,8 +77,6 @@ namespace DiceTowerNew
 
         private IEnumerator ShowLevelSelectionNoDialogue(Action onExitStep)
         {
-            Debug.Log("Level Selection");
-
             _towerButton.onClick.RemoveAllListeners();
 
             //Mediator.ScreenBlockerEnable(false);
@@ -91,19 +84,14 @@ namespace DiceTowerNew
 
             yield return new WaitForSeconds(1);
 
-            OnNextDialoge();
+
+            //--OnNextDialoge();
 
             _towerButton.onClick.AddListener(() =>
             {
                 _towerButton.onClick.RemoveAllListeners();
 
-                OnNextDialoge();
-            });
-
-
-            _playerBagButton.onClick.AddListener(() =>
-            {
-                onExitStep();
+                //--OnNextDialoge();
             });
 
             yield return null;
@@ -112,6 +100,7 @@ namespace DiceTowerNew
         private IEnumerator ShowPlayerBagExplanation(Action onExitStep)
         {
             OnNextDialoge();
+
 
             Mediator.DialogueButton.onClick.RemoveAllListeners();
 
@@ -137,29 +126,13 @@ namespace DiceTowerNew
             yield return null;
         }
 
-        private IEnumerator ShowAskToClosePlayerBag(Action onExitStep)
-        {
-            OnNextDialoge();
-
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
-
-            _closeBagButton.gameObject.SetActive(true);
-            _closeBagButton.onClick.AddListener(() => 
-            {
-                _closeBagButton.gameObject.SetActive(false);
-                onExitStep();
-            });
-
-            yield return null;
-        }
 
         private IEnumerator ShowAbleToSelectLevel(Action onExitStep)
         {
             Mediator.DisableDialogue();
-            _closeBagButton.onClick.RemoveAllListeners();
-            _openPlayerBagButton.gameObject.SetActive(false);
-            _closeBagButton.gameObject.SetActive(true);
             Mediator.ScreenBlockerEnable(false);
+
+            yield return null;
 
             var selectedLevelButton = GameObject.Find("Row:0_Floor:0").GetComponent<Button>();
 
@@ -173,18 +146,15 @@ namespace DiceTowerNew
             yield return null;
         }
 
-        private void A()
-        {
-            Debug.Log("End");
-        }
-
         private void OnNextDialoge()
         {
             Mediator.SetDialogue(Data.Dialogue.Texts[_dialogeIndex++], _dialogeFramePos);
         }
 
-        public override void OnFTUEActivityExit()
+        public override void OnCancelActivity()
         {
+            base.OnCancelActivity();
+
 
         }
     }

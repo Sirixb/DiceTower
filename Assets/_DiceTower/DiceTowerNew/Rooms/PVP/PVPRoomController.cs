@@ -17,7 +17,7 @@ namespace DiceTowerNew
 
 		protected override List<IEnemyBase> Enemies => new List<IEnemyBase>() { _enemy };
 
-		public PVPRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager) : base(clientSender, camera, assetManager)
+		public PVPRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, EventsNotifier eventsNotifier) : base(clientSender, camera, assetManager, eventsNotifier)
 		{
 			_assetManager = assetManager;
 			_enemy = null;

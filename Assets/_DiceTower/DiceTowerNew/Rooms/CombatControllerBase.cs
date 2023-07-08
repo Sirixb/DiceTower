@@ -31,16 +31,22 @@ namespace DiceTowerNew
 		//protected EnemyDieUI SelectedEnemyDie { get; private set; }
         protected Dice3D SelectedPlayerDie { get; private set; }
 		protected Dice3D SelectedEnemyDie { get; private set; }
+        protected EventsNotifier EventsNotifier { get; private set; }
 
 		// If another room needs any of these please abstract.
-		public CombatControllerBase(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetsManager)
+		public CombatControllerBase(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetsManager, EventsNotifier eventsNotifier)
 		{
 			_pairing = new Stack<PairCompare>();
 			_diceUIPairing = new();
 			_netSender = clientSender;
 			_camera = camera;
 			_assetsManager = assetsManager;
-		}
+
+			EventsNotifier = eventsNotifier;
+
+			EventsNotifier.CreateEvent(this, Event.OnPlayerDiceThrown);
+			EventsNotifier.CreateEvent(this, Event.OnDicePairingEnd);
+        }
 
 		protected override void OnInitialized(PlayerRunData runData, Data roomData)
 		{
@@ -254,6 +260,10 @@ namespace DiceTowerNew
 
 				await RoomUI.DiceUI.ShowDice(msg.DicesInfo);
 
+				Debug.Log("Dice full roll");
+
+				EventsNotifier.OnTriggerEvent(this, Event.OnPlayerDiceThrown);
+
                 (Die, Effect)[] originalDice = msg.Dice;
                 if (Enemies?.Count > 0)
                 {
@@ -422,6 +432,8 @@ namespace DiceTowerNew
 
             await RoomUI.ShowDice3DFacing(comparisonResult.IsWin, comparisonResult.PairCompare);
 			SetEnemyAbleToInteract(true);
+            EventsNotifier.OnTriggerEvent(this, Event.OnDicePairingEnd);
+
         }
 
         protected void PlaySound(ICombatActor actor, StateMachineAnimationType anim)

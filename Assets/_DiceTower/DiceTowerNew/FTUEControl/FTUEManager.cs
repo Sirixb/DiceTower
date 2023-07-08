@@ -28,21 +28,24 @@ namespace DiceTowerNew
         [SerializeField] private FTUEActivtyBase[] _activities;
 
         private ClientMsgSender _netSender;
+        private EventsNotifier _eventsNotifier;
         private Dictionary<Type, FTUEActivtyBase> _activitiesByTypeData;
         private int _activityIndex = 0;
         private FTUEData _ftueData;
 
-        public void Init(FTUEData ftueData, ClientMsgSender clientSender)
+        public void Init(FTUEData ftueData, ClientMsgSender clientSender, EventsNotifier eventsNotifier)
         {
             _ftueData = ftueData;
 
             gameObject.SetActive(true);
 
             _netSender = clientSender;
+            _eventsNotifier = eventsNotifier;
             //ftueData.ActivitiesData
             _activitiesByTypeData = new Dictionary<Type, FTUEActivtyBase>()
             {
                 { typeof(IntroFTUEData), _activities[0] },
+                { typeof(CombatFTUEData), _activities[1] },
             };
 
             for (int i = 0; i < _activitiesByTypeData.Count; i++)
@@ -67,7 +70,7 @@ namespace DiceTowerNew
         {
             if(_activityIndex < _activities.Length)
             {
-                _activities[_activityIndex].OnActivityEnter(_mediator, _ftueData.ActivitiesData[_activityIndex]);
+                _activities[_activityIndex].OnActivityEnter(_mediator, _ftueData.ActivitiesData[_activityIndex], _eventsNotifier);
                 
                 _activityIndex++;
             }
