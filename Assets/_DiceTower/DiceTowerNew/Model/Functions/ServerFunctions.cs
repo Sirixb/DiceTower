@@ -79,7 +79,7 @@ namespace DiceTowerNew
                 if (enemies[0] as OrcEnemyData != null && enemies[0].IsAlive)
                 {
                     (Die, Effect)[] diePriorityOrder = originalDice;
-                    diePriorityOrder = diePriorityOrder.OrderByDescending(x => x.Item1.DieValue).ToArray();
+                    diePriorityOrder = diePriorityOrder?.OrderByDescending(x => x.Item1.DieValue).ToArray();
 
                     var enemyDiceAndThresholds = enemies
                             ?.Where(x => x.IsAlive)
@@ -112,7 +112,7 @@ namespace DiceTowerNew
                     }
                     else if (diePriorityOrder.Length > 2)
                     {
-                        if (diePriorityOrder[1].Item1.DieValue + diePriorityOrder[0].Item1.DieValue > enemyDiceAndThresholds[2].DieAndThreshold.CurrentValue)
+                        if (diePriorityOrder[1].Item1.DieValue + diePriorityOrder[0].Item1.DieValue > enemyDiceAndThresholds[1].DieAndThreshold.CurrentValue)
                         {
                             firstIndex = 0;
                             secondIndex = 1;

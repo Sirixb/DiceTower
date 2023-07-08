@@ -122,15 +122,29 @@ namespace DiceTowerNew
             if (msg.Success == ErrorCode.Success) 
             {
                 Debug.Log("each call this");
-                if (_enemiesInRoom.Count == 1 && msg.Bet.IsBetDoubled)
+                if (msg.Bet.IsBetDoubled)
                 {
-                    if (_enemiesInRoom[0].EnemyData.Race == EnemyRaceType.Orc)
-                        _netSender.ReqOrcDoubleBet(msg.Bet.IsBetDoubled, (msg) => {
+                    Action onBetCallback = () =>
+                    {
+                        for (int i = 0; i < _enemiesInRoom.Count; i++)
+                        {
+                            var enemy = _enemiesInRoom[i];
+                            var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == enemy.EnemyData.EnemyIndex);
+
+                            enemy.UpdateData(newEnemyData);
+                            enemy.OnBetIncreased();
+                        }
+                        RoomUI.DiceUI.SpawnDices(_enemiesInRoom.Count);
+                    };
+                    if (_enemiesInRoom.Count == 1 && _enemiesInRoom[0].EnemyData.Race == EnemyRaceType.Orc)
+                    {
+                        _netSender.ReqOrcDoubleBet(msg.Bet.IsBetDoubled, async (msg) =>
+                        {
                             // Instantiate the enemies from the room data
-                            
+
                             CombatRoomData combatRoomData = new CombatRoomData();
 
-                            var enemiesData = msg.Enemies.TakeLast(msg.Enemies.Length - 1)?.Select(x=>x as NonHumanEnemyData).ToArray();
+                            var enemiesData = msg.Enemies.TakeLast(msg.Enemies.Length - 1)?.Select(x => x as NonHumanEnemyData).ToArray();
                             combatRoomData.Enemies = enemiesData;
 
                             var result = RoomUI.InstantiateOrcEnemies(enemiesData);
@@ -139,28 +153,28 @@ namespace DiceTowerNew
                             for (int i = 0; i < enemiesData.Length; i++)
                             {
                                 // Initialize the enemies from the interface and set the callback for when they are clicked
-                                ((IEnemyBase)_enemiesInRoom[i+1]).Init(
+                                ((IEnemyBase)_enemiesInRoom[i + 1]).Init(
                                     combatRoomData.Enemies[i],
                                     OnEnemyDieCliked,
                                     _camera,
                                     PoolManager);
 
                                 // Enemies cannot be clicked before the player rolls the dices
-                                _enemiesInRoom[i+1].InteractionEnabled(false);
+                                _enemiesInRoom[i + 1].InteractionEnabled(false);
                             }
-                        });
-                }
-                if (msg.Bet.IsBetDoubled) 
-                {
-                    for (int i = 0; i < _enemiesInRoom.Count; i++) 
-                    {
-                        var enemy = _enemiesInRoom[i];
-                        var newEnemyData = msg.Enemies.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == enemy.EnemyData.EnemyIndex);
 
-                        enemy.UpdateData(newEnemyData);
-                        enemy.OnBetIncreased();
+                            _pairing.Clear();
+                            _diceUIPairing.Clear();
+                            
+                            await InstantiateEnemyDice(msg.Enemies);
+
+                            onBetCallback?.Invoke();
+                        });
                     }
-                    RoomUI.DiceUI.SpawnDices(_enemiesInRoom.Count);
+                    else
+                    {
+                        onBetCallback?.Invoke();
+                    }
                 }
             }
 

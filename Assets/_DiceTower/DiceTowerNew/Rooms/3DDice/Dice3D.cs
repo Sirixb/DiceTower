@@ -93,7 +93,7 @@ namespace DiceTowerNew
         {
             for (int i = 0; i < faceValue.Length; i++)
             {
-				faceValue[desiredFace].text = newValue;
+				faceValue[i].text = newValue;
             }
         }
 

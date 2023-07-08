@@ -131,8 +131,14 @@ namespace DiceTowerNew
 			{ 
 				await Task.Yield();
 			}
-			
-            if(mergeDiceIndex != -1 && discountDiceIndex != -1)
+
+			List<int> values = new List<int>();
+            for (int i = 0; i < DiceController3D.dices.Count; i++)
+            {
+				values.Add(DiceController3D.dices[i].GetDesireFaceIntValue());
+            }
+
+			if (mergeDiceIndex != -1 && discountDiceIndex != -1)
             {
 				int mergeDiceInitialValue = DiceController3D.dices[mergeDiceIndex].GetDesireFaceIntValue();
 				int discountDiceInitialValue = DiceController3D.dices[discountDiceIndex].GetDesireFaceIntValue();
@@ -150,11 +156,29 @@ namespace DiceTowerNew
 				DiceController3D.dices[discountDiceIndex].UpdateAllFaces(mergeDiceCurrentValue.ToString());
 				DiceController3D.dices[mergeDiceIndex].UpdateAllFaces(mergeDiceCurrentValue.ToString());
 				DiceController3D.dices[discountDiceIndex].gameObject.SetActive(false);
+
+				values[discountDiceIndex] = mergeDiceCurrentValue;
+				values[mergeDiceIndex] = mergeDiceCurrentValue;
 			}
 
+			int newIndexValue = (int)MathF.Min(DiceController3D.dices[mergeDiceIndex].DieIndex, DiceController3D.dices[discountDiceIndex].DieIndex);
 			//TODO REMOVE THIS
-			DiceController3D.dices[mergeDiceIndex].DieIndex = 0;
 
+			//DiceController3D.dices[mergeDiceIndex].DieIndex = newIndexValue;
+			//DiceController3D.dices[discountDiceIndex].DieIndex = newIndexValue;
+
+			
+            for (int i = 0; i < DiceController3D.dices.Count; i++)
+            {
+                if (i > discountDiceIndex)
+                {
+					int newValue = DiceController3D.dices[i].DieIndex - 1;
+					DiceController3D.dices[i].DieIndex = newValue;
+                    
+                    DiceController3D.dices[i].UpdateAllFaces(values[i].ToString());
+				}
+            }
+			
 			DiceController3D.dices.RemoveAt(discountDiceIndex);
 
 			Dices = DiceController3D.dices.ToDictionary(x => x, x => equipmentFaces.FirstOrDefault(y => y.EquipmentIndex == x.DieIndex));
