@@ -19,11 +19,25 @@ namespace DiceTowerNew
         {
             _index = index;
             _towerBackgoundImage.sprite = _towerImages.ElementAtOrDefault(index);
+
+            string idEffect = Consts.VFX.IDs.GetTowerEffectID(index);
+            VFXManager.SpawnVFX(idEffect, Vector3.zero, transform);
+            if(_index == 2)
+            {
+                VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_AmbientTower, transform.position, transform);
+
+            }
         }
 
         public void _OnPlayTower()
         {
             OnPlayTower?.Invoke(_index);
+        }
+
+        private void OnDisable()
+        {
+            
+            VFXManager.ClearVFX();
         }
     }
 }

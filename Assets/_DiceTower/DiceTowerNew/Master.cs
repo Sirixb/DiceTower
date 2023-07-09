@@ -20,6 +20,7 @@ namespace DiceTowerNew
         private ClientMsgSender _clientSender;
         private AudioManager _audioManager;
         private PoolManager _poolManager;
+        private VFXManager _vfxManager;
 
         [SerializeField] private ScreenCategory _startScreen;
 
@@ -34,6 +35,14 @@ namespace DiceTowerNew
             InitScreens();
 
             Application.targetFrameRate = 60;
+
+            _vfxManager = new VFXManager(_assetDatabase, _poolManager);
+
+            //var fvx = VFXManager.GetVFX(Consts.VFX.IDs.ClickButtom);
+            //Instantiate(fvx, transform.position, Quaternion.identity);
+
+            //VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_AmbientTower, transform.position,transform);
+            Debug.Log("here");
         }
 
         private void InitScreens()
