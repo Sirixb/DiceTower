@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 
 namespace DiceTowerNew
 {
@@ -309,11 +310,9 @@ namespace DiceTowerNew
                     // If the Hero won the match, kill the enemy and show its damage feedback
                     if (comparisonResult.IsWin)
 					{
-						RoomUI.SetEnemyDamageFeedback(
-							_enemy, 
-							comparisonResult.EnemyLifePairing.EndLife, 
-							$"{(comparisonResult.EnemyLifePairing.LifeOnCompare == 0 ? "" : "-")}{comparisonResult.EnemyLifePairing.LifeOnCompare}");
-					}
+                        RoomUI.SetEnemyDamageFeedback(_enemy, comparisonResult.EnemyLifePairing.EndLife,
+                                $"{(comparisonResult.EnemyLifePairing.LifeOnCompare == 0 ? "-1" : $"-{comparisonResult.EnemyLifePairing.LifeOnCompare}")}");
+                    }
 					else // If not, show the hero damage feedback
 					{
 						RoomUI.SetPlayerDamageFeedback(_heroController, $"-{comparisonResult.PlayerLifePairing.LifeOnCompare}");

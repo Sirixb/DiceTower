@@ -133,7 +133,7 @@ namespace DiceTowerNew
 
             var random = new Random();
 
-            var floorsCount = 1;//random.Next(3, 7);
+            var floorsCount = 8;//random.Next(3, 7);
 
             var towerInfo = _db.GetCurrentTowerInfo();
 
