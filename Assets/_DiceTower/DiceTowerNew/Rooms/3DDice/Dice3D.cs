@@ -61,6 +61,7 @@ namespace DiceTowerNew
 		public Vector3 InitialMeshSize { get; private set; }
 		public Bounds DieBound => diceMeshFilter.mesh.bounds;
         public Vector3 InitialTransformPosition { get; private set; }
+		public MeshRenderer DieMeshRenderer => dieMeshRenderer;
 
         private void Awake()
 		{
@@ -74,7 +75,7 @@ namespace DiceTowerNew
 			DieIndex = dieIndex;
 			this.effect = effect;
 
-			InitialPosition();
+            InitialPosition();
 
 			if (entityType == EntityDiceType.Player)
 				PlayerRigidbodyConfig();

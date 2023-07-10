@@ -21,6 +21,11 @@ namespace DiceTowerNew
         public const float WaitToAbleDialogueButtonInteract = 0.75f;
         public const float WaitToShowDialogue = 1f;
 
+        // Values used to modificate its Z position to control the order of rendering (for 3D objects)
+        public const int DieDepth = 200;
+        public const int EnemyDepth = 300;
+        public const int BackgroundDepth = 400;
+
         public static partial class IDs
         {
             public partial class  Sprite

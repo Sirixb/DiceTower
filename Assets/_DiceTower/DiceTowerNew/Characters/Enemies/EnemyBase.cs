@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -53,6 +54,11 @@ namespace DiceTowerNew
             //Call this in Init for update skin xD
             WorldStateMachineController update = StateMachineController;
             Init(EnemyData);
+
+            // Modify the die depth to be in front of every 3D element (simulating order in layer with 3D elements)
+            var position = transform.position;
+            position.z = Consts.EnemyDepth - data.EnemyIndex;
+            transform.position = position;
         }
         protected abstract void Init(EnemyBaseData data);
 

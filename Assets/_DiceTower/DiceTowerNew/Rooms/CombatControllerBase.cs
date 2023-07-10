@@ -356,7 +356,7 @@ namespace DiceTowerNew
 				enemy.StateMachineController.SetAndPlayAnimation(anim, routine);
 			}
 
-            await RoomUI.ShowDice3DFacing(comparisonResult.IsWin, comparisonResult.PairCompare);
+            await RoomUI.ShowDice3DFacing(comparisonResult.IsWin, comparisonResult.PairCompare, (comparisonResult as PairCompareNonHumanResult)?.WeaknessAdvantage);
 			SetEnemyAbleToInteract(true);
         }
 
@@ -486,7 +486,7 @@ namespace DiceTowerNew
 							{
 								Debug.LogWarning($"<color=red>The enemy dice coutn don't match with the player dice count</color>");
 							}
-                            RoomUI.ClearDiceInLayout();
+                            //RoomUI.ClearDiceInLayout();
 
                             // Iterate for the minimum between the enemy dice and thresholds and the player dice and thresholds
                             // This count is calculated in each iteration to avoid use non existing iterations
@@ -592,11 +592,13 @@ namespace DiceTowerNew
 				? !Consts.IsAutobattleOn || !Consts.IsAutoThrownDiceOn
 				: false);
 
-			RoomUI.DiceUI.CleanDice();
+
+            RoomUI.DiceUI.CleanDice();
+			RoomUI.ClearDiceInLayout();
 			RoomUI.ClearEnemyDice();
 
 
-            if (msg.ResultInfo.ActivityResultType is ActivityResultType.InProccess)
+			if (msg.ResultInfo.ActivityResultType is ActivityResultType.InProccess)
             { 
                 SetCanvasInteractable(!Consts.IsAutoThrownDiceOn);
                 TryAutoPlayCombat(AutoCombatState.ToRollingDice);
