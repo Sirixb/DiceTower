@@ -1251,8 +1251,7 @@ namespace DiceTowerNew
 
             if (rewardType == RewardType.None)
             {
-                //TODO : Random
-                rewardType = RewardType.Equipment;// (RewardType)types.GetValue(random.Next(1, types.Length));
+                rewardType = (RewardType)types.GetValue(random.Next(1, types.Length));
             }
 
             var reward = default(RewardInfo);

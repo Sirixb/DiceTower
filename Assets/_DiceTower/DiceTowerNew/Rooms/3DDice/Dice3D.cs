@@ -3,6 +3,7 @@ using System;
 using System.Collections;
 using TMPro;
 using UnityEngine;
+using UnityEngine.Animations;
 using UnityEngine.UI;
 using Random = UnityEngine.Random;
 
@@ -21,6 +22,7 @@ namespace DiceTowerNew
 		[SerializeField] private Transform childTransform;
 		[SerializeField] private MeshFilter diceMeshFilter;
 		[SerializeField] private MeshRenderer dieMeshRenderer;
+		[SerializeField] private SpriteRenderer GlowRenderer;
 
 		[Range(0, 5)]
 		public int desiredFace = 0;
@@ -82,7 +84,8 @@ namespace DiceTowerNew
 			else if (entityType == EntityDiceType.Enemy)
 				EnemyRigidbodyConfig();
 
-			SetColorHex();
+			SetGlow(false);
+            SetColorHex();
 		}
 
 		public void UpdateDesireFace(string newValue)
@@ -359,6 +362,13 @@ namespace DiceTowerNew
             }
             //transform.Rotate(Consts.DieAngles.WorldDieAngles[indexResult]);
             childTransform.eulerAngles = Consts.DieAngles.WorldDieAngles[indexResult];
+        }
+
+
+		public void SetGlow(bool isShowing)
+		{
+			GlowRenderer.gameObject.SetActive(isShowing);
+            GlowRenderer.transform.rotation = Quaternion.identity;
         }
 
         //Test controlled by DiceController3D only
