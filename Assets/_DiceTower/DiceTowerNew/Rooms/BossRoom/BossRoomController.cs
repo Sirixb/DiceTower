@@ -24,12 +24,16 @@ namespace DiceTowerNew
             RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
 
             _enemiesInRoom = new List<NonHumanEnemy>();
+
+            EventsNotifier.CreateEvent(this, GameEvent.OnEnterBossRoom);
         }
 
         protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
         {
             base.OnInitialized(runData, roomData);
             await Task.Yield();
+
+            await EventsNotifier.OnTriggerEvent(this, GameEvent.OnEnterBossRoom);
 
             await InstantiateEnemyDice(new List<EnemyBaseData> { roomData.Boss }.Concat(roomData.CompanionsData).ToArray());
             await Task.Yield();
