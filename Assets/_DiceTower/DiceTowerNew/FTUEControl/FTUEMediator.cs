@@ -8,13 +8,8 @@ using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
-    public enum DialoguePosition
-    {
-        Top,
-        MiddleLeft,
-        MiddleRight,
+  
 
-    }
     // This class will take the heavy duty of simplifying the communication between FTUE system and rest of the game systems.
     public class FTUEMediator : MonoBehaviour
     {
@@ -24,13 +19,22 @@ namespace DiceTowerNew
         [SerializeField] private HomeController _homeController;
         [SerializeField] private Button _backButton;
         [SerializeField] private Button _towerSelectionBackButton;
-        [SerializeField] private Button _dialogueButton;
         [SerializeField] private TextMeshProUGUI _dialogueText;
         [SerializeField] private Image _screenBlockerImage;
         [SerializeField] private RectTransform _dialogueFrameContainer;
-        
-        public Button DialogueButton => _dialogueButton;
+        [SerializeField] private Image _mentorImage;
 
+        [SerializeField] private FTUEDialogueUIControl _dialogueControl;
+        [SerializeField] private Sprite[] _mentorSprites;
+
+
+        [SerializeField] public FTUEDialogueUIControl DialogueControl => _dialogueControl;
+        [SerializeField] private RectTransform _handCursor;
+
+        private void Awake()
+        {
+            _dialogueControl.Init();
+        }
         public void GoToBattleScreen()
         {
 
@@ -51,36 +55,20 @@ namespace DiceTowerNew
             BackButtonEnable(false);
         }
 
-        public void SetDialogue(string txt, DialoguePosition position)
-        {
-            if (!_dialogueFrameContainer.gameObject.activeInHierarchy)
-            {
-                _dialogueFrameContainer.gameObject.SetActive(true);
-            }
-
-            switch (position)
-            {
-                case DialoguePosition.Top:
-                    break;
-                case DialoguePosition.MiddleLeft:
-                    _dialogueFrameContainer.anchoredPosition = new Vector2();
-
-                    break;
-                case DialoguePosition.MiddleRight:
-                    break;
-            }
-
-            _dialogueText.text = txt;
-        }
-
-        public void DisableDialogue()
-        {
-            _dialogueFrameContainer.gameObject.SetActive(false);
-        }
-
         public void GoToTowerSelectionScreen()
         {
             _screenManager.GoTo(ScreenCategory.TowerSelection);
+        }
+
+        public void ShowHandCursor(Vector2 position)
+        {
+            _handCursor.gameObject.SetActive(true);
+            _handCursor.anchoredPosition = position;
+        }
+
+        public void HideHandCursor()
+        {
+            _handCursor.gameObject.SetActive(false);
         }
 
         public void GoToUpgradeScreen()

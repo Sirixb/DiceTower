@@ -10,7 +10,6 @@ namespace DiceTowerNew
         public string[] Texts { get; set; }
     }
 
-
     [Serializable]
     public class FTUEData
     {
@@ -19,7 +18,17 @@ namespace DiceTowerNew
 
     public class IntroFTUEData : ActivityFTUEBaseData
     {
-        public DialogueData Dialogue { get; set; }
+
+    }
+
+    public class PVPFTUEData : ActivityFTUEBaseData
+    {
+
+    }
+
+    public class CombatFTUEData : ActivityFTUEBaseData
+    {
+
     }
 
     public class BattleFTUEData : ActivityFTUEBaseData

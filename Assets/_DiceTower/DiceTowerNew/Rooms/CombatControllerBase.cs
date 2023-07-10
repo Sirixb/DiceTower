@@ -31,16 +31,24 @@ namespace DiceTowerNew
 		//protected EnemyDieUI SelectedEnemyDie { get; private set; }
         protected Dice3D SelectedPlayerDie { get; private set; }
 		protected Dice3D SelectedEnemyDie { get; private set; }
+        protected EventsNotifier EventsNotifier { get; private set; }
 
 		// If another room needs any of these please abstract.
-		public CombatControllerBase(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetsManager)
+		public CombatControllerBase(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetsManager, EventsNotifier eventsNotifier)
 		{
 			_pairing = new Stack<PairCompare>();
 			_diceUIPairing = new();
 			_netSender = clientSender;
 			_camera = camera;
 			_assetsManager = assetsManager;
-		}
+
+			EventsNotifier = eventsNotifier;
+
+			EventsNotifier.CreateEvent(this, GameEvent.OnPlayerDiceThrown);
+			EventsNotifier.CreateEvent(this, GameEvent.OnDicePairingEnd);
+			EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
+			EventsNotifier.CreateEvent(this, GameEvent.OnDoubleBet);
+        }
 
 		protected override void OnInitialized(PlayerRunData runData, Data roomData)
 		{
@@ -63,6 +71,7 @@ namespace DiceTowerNew
             //RoomUI.DiceUI.Init(roomData.StartingDiceCount, PoolManager, CanvasRoom, OnPlayerDieClicked);
             RoomUI.DiceUI.Init(roomData.StartingDiceCount, PoolManager, CanvasRoom, OnPlayerDieClicked);
             RoomUI.DiceUI.OnRollDice = OnRollDice;
+            _isBetAcepted = false;
 
             SetCanvasInteractable(true);
         }
@@ -98,8 +107,14 @@ namespace DiceTowerNew
 			}
 		}
 
-		protected virtual void OnBetAccept(bool accepted)
+		private bool _isBetAcepted = false;
+
+		protected virtual async void OnBetAccept(bool accepted)
 		{
+			_isBetAcepted = accepted;
+
+			EventsNotifier.OnTriggerEvent(this, GameEvent.OnDoubleBet);
+
             RoomUI.DiceUI.SetActiveRollDiceButton(true);
             RoomUI.DiceUI.InteractableRollDiceButton(true);
         }
@@ -253,6 +268,8 @@ namespace DiceTowerNew
 					await RoomUI.DiceUI.ShowDice(msg.DicesInfo);
                 }
 
+				await EventsNotifier.OnTriggerEvent(this, GameEvent.OnPlayerDiceThrown);
+
 				////List<EquipmentFace> Equipments = new List<EquipmentFace>();
 				////Equipments.Add(new EquipmentFace()
 				////{
@@ -358,6 +375,13 @@ namespace DiceTowerNew
 
             await RoomUI.ShowDice3DFacing(comparisonResult.IsWin, comparisonResult.PairCompare, (comparisonResult as PairCompareNonHumanResult)?.WeaknessAdvantage);
 			SetEnemyAbleToInteract(true);
+            EventsNotifier.OnTriggerEvent(this, GameEvent.OnDicePairingEnd);
+
+
+			if (!_isBetAcepted)
+			{
+                RoomUI.SetActiveBetSlider(true);
+            }
         }
 
         protected void PlaySound(ICombatActor actor, StateMachineAnimationType anim)
@@ -559,7 +583,7 @@ namespace DiceTowerNew
 			// In each sub-class, check if the room activity is finished calling the specific sub-class request
 		}
 
-        protected void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
+        protected async void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
         {
             if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
             {
@@ -570,6 +594,7 @@ namespace DiceTowerNew
                 if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
                 {
                     Debug.Log("Room is clear, player wins!");
+                    await EventsNotifier.OnTriggerEvent(this, GameEvent.OnCombatWin);
 
                     OnRoomActivityFinished.Invoke(msg.ResultInfo);
                 }

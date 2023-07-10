@@ -19,7 +19,7 @@ namespace DiceTowerNew
             ?.Where(x => x is not null and { EnemyData: not null and { IsAlive: true } })
             ?.Select(x => x as IEnemyBase)?.ToList();
 
-        public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
+        public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager, EventsNotifier eventsNotifier) : base(clientSender, camera, gameAssetsManager, eventsNotifier)
         {
             RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
 

@@ -18,11 +18,13 @@ namespace DiceTowerNew
 
 
         // If another room needs any of these please abstract.
-        public CombatRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager) : base(clientSender, camera, assetManager) 
+        public CombatRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, EventsNotifier eventsNotifier) : base(clientSender, camera, assetManager, eventsNotifier) 
         {
             RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
 
             _enemiesInRoom = new();
+
+            EventsNotifier.CreateEvent(this, GameEvent.OnEnterCombatRoom);
         }
 
         protected override async void OnInitialized(PlayerRunData runData, CombatRoomData roomData) 
@@ -32,6 +34,8 @@ namespace DiceTowerNew
             base.OnInitialized(runData, roomData);
             await InstantiateEnemyDice(roomData.Enemies);
             ActiveBetOption(runData);
+
+            EventsNotifier.OnTriggerEvent(this, GameEvent.OnEnterCombatRoom);
         }
 
         protected override void OnBetAccept(bool accepted)

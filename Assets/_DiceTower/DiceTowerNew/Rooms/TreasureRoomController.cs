@@ -15,7 +15,7 @@ namespace DiceTowerNew
         private PlayerRunData _playerRunData;
         private UnityAction<WheelPieceData> onSpinEndEventInController;
 
-        public TreasureRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager)
+        public TreasureRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, EventsNotifier eventsNotifier)
         {
             _netSender = clientSender;
             this.camera = camera;
