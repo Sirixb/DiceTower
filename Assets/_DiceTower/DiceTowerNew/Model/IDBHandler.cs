@@ -29,7 +29,9 @@ namespace DiceTowerNew
         MinigameData GetRandomMinigame();
         ConversationData GetRandomNPCConversation();
         List<Equipment> GetAllUnlockableEquipmentNotEquiped();
-        bool GetFTUEIsCompletedValue();
+        FTUEData GetFTUEData();
+
+        bool GetIsFTUE();
         int GetWeaknessAdventageValue();
 
         void WritePlayerData(PlayerData data);

@@ -48,7 +48,14 @@ namespace DiceTowerNew
 
         public override void OnBetIncreased()
         {
-            
+            var warlockData = Enemy.EnemyData as IDiceEnemyData;
+            foreach (var item in warlockData.EquipmentsToUse)
+            {
+                var valuesText = warlockData?.GetDiceAndThresholdValue(item.DiceAndThresholdIndex)?.ToString() ?? "?";
+                Dice3DInstances
+                    ?.FirstOrDefault(x => x.DieIndex == item.DiceAndThresholdIndex)
+                    ?.UpdateDesireFace(valuesText);
+            }
         }
     }
 }

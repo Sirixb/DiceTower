@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
-using Doozy.Runtime.UIManager.Components;
 
 namespace DiceTowerNew
 {
@@ -16,7 +15,7 @@ namespace DiceTowerNew
 	public class TowerRoomNodeUI : MonoBehaviour
 	{
 		[SerializeField] private Image _image, _glowImage;
-		[SerializeField] private UIButton _button;
+		[SerializeField] private Button _button;
 		[SerializeField] private Image _background_Off;
 		[SerializeField] private Image _background_QuestionMark;
 		[SerializeField] private RectTransform _roomSelectedContainer;

@@ -196,7 +196,6 @@ namespace DiceTowerNew
         public void ReqRandomReward(C2S_ReqRandomReward msg, Action<S2C_ReqRandomReward> onResult)
         {
             SafeInvoke(ServerFunctions.SendRandomReward, onResult, msg);
-
         }
 
         public void ReqTreasureRoomWheelPieces(Action<S2C_ReqTreasureWheelPieces> onResult)
@@ -207,6 +206,11 @@ namespace DiceTowerNew
         public void ReqAbortRun(Action<S2C_ReqAbortRoom> onResult)
         {
             SafeInvoke(ServerFunctions.SendAbortRun, onResult);
+        }
+
+        public void ReqGameLaunchData(Action<S2C_ReqGameLaunchData> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendReqGameLaunchData, onResult);
         }
     }
 }
