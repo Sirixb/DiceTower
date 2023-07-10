@@ -11,7 +11,7 @@ namespace DiceTowerNew
         OnDicePairingEnd,
         OnDoubleBet,
         OnCombatWin,
-        OnCurrentTowerFloor,
+        OnLevelSelected,
         OnEnterPVPRoom,
         OnEnterCombatRoom,
         OnEnterHomeScreen,

@@ -46,9 +46,11 @@ namespace DiceTowerNew
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             _towerButton.onClick.RemoveAllListeners();
 
+            Mediator.ShowHandCursor(new Vector2(371, -770));
+
             // Show tower icon.
             // Tower dialogue
-            _towerButton.gameObject.SetActive(true);
+            _towerButton.interactable = true;
             Mediator.DialogueControl.Hide();
 
             OnShowNextDialoge(MentorState.Happy, DialoguePosition.Center);
@@ -70,6 +72,9 @@ namespace DiceTowerNew
 
         private IEnumerator ShowAbleToSelectLevel(Action onExitStep)
         {
+            Mediator.ShowHandCursor(new Vector2(124, -837));
+
+
             Mediator.DialogueControl.Hide();
             Mediator.ScreenBlockerEnable(false);
 
@@ -79,6 +84,8 @@ namespace DiceTowerNew
 
             selectedLevelButton.onClick.AddListener(() =>
             {
+                Mediator.HideHandCursor();
+
                 selectedLevelButton.onClick.RemoveAllListeners();
                 Debug.Log("End");
                 onExitStep();

@@ -134,7 +134,7 @@ namespace DiceTowerNew
             _tooltipText.text = text;
             _mentorImage.gameObject.SetActive(false);
 
-            SetPositionConfig(_tooltipframeRect, toolTipPosition);
+            UtilsUI.SetPositionConfig(_tooltipframeRect, toolTipPosition);
         }
 
         public void Hide()
@@ -163,17 +163,11 @@ namespace DiceTowerNew
 
         private void SetBakedDialoguePosition(RectConfigs configs)
         {
-            SetPositionConfig(_mentorImage.rectTransform, configs.MentorRectConfig);
-            SetPositionConfig(_frameRect, configs.DialogueFrameRectConfig);
+            UtilsUI.SetPositionConfig(_mentorImage.rectTransform, configs.MentorRectConfig);
+            UtilsUI.SetPositionConfig(_frameRect, configs.DialogueFrameRectConfig);
         }
 
-        private void SetPositionConfig(RectTransform rect, PositionConfig position)
-        {
-            rect.anchorMin = position.AnchorMin;
-            rect.anchorMax = position.AnchorMax;
-            rect.offsetMax = new Vector2(position.Right, position.Top);
-            rect.offsetMin = new Vector2(position.Left, position.Bottom);
-        }
+        
     }
 
     public enum DialoguePosition

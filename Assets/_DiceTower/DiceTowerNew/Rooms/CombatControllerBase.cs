@@ -109,7 +109,7 @@ namespace DiceTowerNew
 
 		private bool _isBetAcepted = false;
 
-		protected virtual void OnBetAccept(bool accepted)
+		protected virtual async void OnBetAccept(bool accepted)
 		{
 			_isBetAcepted = accepted;
 

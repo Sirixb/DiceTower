@@ -29,6 +29,7 @@ namespace DiceTowerNew
 
 
         [SerializeField] public FTUEDialogueUIControl DialogueControl => _dialogueControl;
+        [SerializeField] private RectTransform _handCursor;
 
         private void Awake()
         {
@@ -57,6 +58,17 @@ namespace DiceTowerNew
         public void GoToTowerSelectionScreen()
         {
             _screenManager.GoTo(ScreenCategory.TowerSelection);
+        }
+
+        public void ShowHandCursor(Vector2 position)
+        {
+            _handCursor.gameObject.SetActive(true);
+            _handCursor.anchoredPosition = position;
+        }
+
+        public void HideHandCursor()
+        {
+            _handCursor.gameObject.SetActive(false);
         }
 
         public void GoToUpgradeScreen()

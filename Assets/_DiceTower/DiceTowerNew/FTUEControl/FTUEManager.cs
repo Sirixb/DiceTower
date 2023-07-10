@@ -56,7 +56,7 @@ namespace DiceTowerNew
                 _activitiesByTypeData.ElementAt(i).Value.OnActivityEnd += OnActivityFinished;
             }
             
-            _eventsNotifier.AddListener(GameEvent.OnCurrentTowerFloor, OnCurrentTowerFloor); // TODO
+            _eventsNotifier.AddListener(GameEvent.OnLevelSelected, OnCurrentTowerFloor); // TODO
             _eventsNotifier.AddListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
             _eventsNotifier.AddListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
             _eventsNotifier.AddListener(GameEvent.OnEnterHomeScreen, null); // TODO
