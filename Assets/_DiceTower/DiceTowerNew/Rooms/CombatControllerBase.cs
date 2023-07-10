@@ -46,12 +46,13 @@ namespace DiceTowerNew
 
 			EventsNotifier.CreateEvent(this, GameEvent.OnPlayerDiceThrown);
 			EventsNotifier.CreateEvent(this, GameEvent.OnDicePairingEnd);
-			EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
 			EventsNotifier.CreateEvent(this, GameEvent.OnDoubleBet);
         }
 
 		protected override void OnInitialized(PlayerRunData runData, Data roomData)
 		{
+            EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
+
             RoomUI.CombatActivityResultUIControl.Init(_netSender, _assetsManager);
 			_pairing.Clear();
 			_diceUIPairing.Clear();
