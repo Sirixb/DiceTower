@@ -13,6 +13,6 @@ public class TowerPopUp : MonoBehaviour
     public void Change()
     {
         title.text = nameText;
-        keys.text = keysText;
+        keys.text = PlayerPrefs.GetInt("Keys", 0) + keysText;
     }
 }
