@@ -15,6 +15,8 @@ namespace DiceTowerNew
         OnEnterPVPRoom,
         OnEnterCombatRoom,
         OnEnterHomeScreen,
-        OnEnterEquipmentUpgradeScreen
+        OnEnterEquipmentUpgradeScreen,
+        OnPVpPlayerIntentions,
+        OnStealResult
     }
 }

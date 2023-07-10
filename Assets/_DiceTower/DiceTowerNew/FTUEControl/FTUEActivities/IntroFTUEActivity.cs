@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,9 +13,9 @@ namespace DiceTowerNew
     {
         [SerializeField] private Button _towerButton;
 
-        protected override void Config(out Func<Action, IEnumerator>[] steps)
+        protected override void Config(out Func<Task>[] steps)
         {
-            steps = new Func<Action, IEnumerator>[]
+            steps = new Func<Task>[]
             {
                 Intro,
                 ShowRaidFirstTower,
@@ -22,25 +23,24 @@ namespace DiceTowerNew
             };
         }
 
-        private IEnumerator Intro(Action onExitStep)
+        private async Task Intro()
         {
             Mediator.GoToTowerSelectionScreen();
 
             Debug.Log("Start intro");
             OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
-            yield return null;
+            //yield return null;
             Mediator.BackButtonEnable(false);
 
-            Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+            Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
             {
-
-                onExitStep();
+                await OnNextStep();
             });
 
         }
 
-        private IEnumerator ShowRaidFirstTower(Action onExitStep)
+        private async Task ShowRaidFirstTower()
         {
             Debug.Log("First tower");
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
@@ -56,21 +56,19 @@ namespace DiceTowerNew
             OnShowNextDialoge(MentorState.Happy, DialoguePosition.Center);
 
 
-            _towerButton.onClick.AddListener(() =>
+            _towerButton.onClick.AddListener(async () =>
             {
                 Mediator._OnGoToLevelSelection();
                 _towerButton.gameObject.SetActive(false);
 
-                onExitStep();
+                await OnNextStep();
             });
 
-            // Go to tower selection screen.
-            // Salutate player dialogue
-            yield return null;
+            //--yield return null;
         }
 
 
-        private IEnumerator ShowAbleToSelectLevel(Action onExitStep)
+        private async Task ShowAbleToSelectLevel()
         {
             Mediator.ShowHandCursor(new Vector2(124, -837));
 
@@ -78,23 +76,24 @@ namespace DiceTowerNew
             Mediator.DialogueControl.Hide();
             Mediator.ScreenBlockerEnable(false);
 
-            yield return null;
+            await Task.Delay(20);
+            //--yield return null;
 
             var selectedLevelButton = GameObject.Find("Row:0_Floor:0").GetComponent<Button>();
 
-            selectedLevelButton.onClick.AddListener(() =>
+            selectedLevelButton.onClick.AddListener(async () =>
             {
                 Mediator.HideHandCursor();
 
                 selectedLevelButton.onClick.RemoveAllListeners();
                 Debug.Log("End");
-                onExitStep();
+                await OnNextStep();
             });
 
-            yield return null;
+            //--yield return null;
         }
 
-        
+
 
         public override void OnCancelActivity()
         {

@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -10,16 +11,16 @@ namespace DiceTowerNew
 
     public class EventsNotifier
     {
-        private Dictionary<GameEvent, Action<object>> _events;
+        private Dictionary<GameEvent, Func<object, Task>> _events;
         private Dictionary<object, List<GameEvent>> _eventsOwner; // only the owners can trigger the event.
 
         public EventsNotifier()
         {
-            _events = new Dictionary<GameEvent, Action<object>>();
+            _events = new Dictionary<GameEvent, Func<object, Task>>();
             _eventsOwner = new Dictionary<object, List<GameEvent>>();
         }
 
-        public void AddListener(GameEvent evt, Action<object> listener)
+        public void AddListener(GameEvent evt, Func<object, Task> listener)
         {
             if(listener != null)
             {
@@ -38,7 +39,7 @@ namespace DiceTowerNew
             }
         }
 
-        public void RemoveListener(GameEvent evt, Action<object> listener)
+        public void RemoveListener(GameEvent evt, Func<object, Task> listener)
         {
             if (_events.TryGetValue(evt, out var listenersList))
             {
@@ -60,7 +61,7 @@ namespace DiceTowerNew
         /// </summary>
         public void CreateEvent<T>(T owner, GameEvent evt)
         {
-            if (!HasAnyOwnerEvent(evt))
+            if (!HasAnyOwnerEvent(evt, out var evtOwner))
             {
                 if (_eventsOwner.TryGetValue(owner, out var evtList))
                 {
@@ -71,13 +72,13 @@ namespace DiceTowerNew
                     _eventsOwner.Add(owner, new List<GameEvent>() { evt });
                 }
             }
-            else
+            else if(!evtOwner.Equals(owner))
             {
                 Debug.LogError($"Event {evt} already has an owner.");
             }
         }
 
-        public void OnTriggerEvent<T>(T owner, GameEvent evt, object data = null)
+        public async Task OnTriggerEvent<T>(T owner, GameEvent evt, object data = null)
         {
             if (owner == null)
             {
@@ -89,7 +90,7 @@ namespace DiceTowerNew
             {
                 if(_events.TryGetValue(evt, out var callback))
                 {
-                    callback?.Invoke(data);
+                   await callback?.Invoke(data);
                 }
                 else
                 {
@@ -122,14 +123,18 @@ namespace DiceTowerNew
             return false;
         }
 
-        private bool HasAnyOwnerEvent(GameEvent e)
+        private bool HasAnyOwnerEvent(GameEvent e, out object owner)
         {
+            owner = null;
+
             foreach (var item in _eventsOwner)
             {
                 for (int i = 0; i < item.Value.Count; i++)
                 {
                     if (item.Value[i] == e)
                     {
+                        owner = item.Key;
+
                         return true;
                     }
                 }

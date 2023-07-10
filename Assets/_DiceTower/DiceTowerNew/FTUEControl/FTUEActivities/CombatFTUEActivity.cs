@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -10,9 +11,9 @@ namespace DiceTowerNew
 {
     public class CombatFTUEActivity : FTUEActivtyBase<CombatFTUEData>
     {
-        protected override void Config(out Func<Action, IEnumerator>[] steps)
+        protected override void Config(out Func<Task>[] steps)
         {
-            steps = new Func<Action, IEnumerator>[]
+            steps = new Func<Task>[]
             {
                 Intro,
                 Second,
@@ -25,70 +26,72 @@ namespace DiceTowerNew
             };
         }
 
-        private IEnumerator Intro(Action onExitStep)
+        private async Task Intro()
         {
             OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
-            yield return null;
+            await Task.Yield();
+
             Mediator.BackButtonEnable(false);
             Mediator.ScreenBlockerEnable(true);
 
-            Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+            Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
             {
-
-                onExitStep();
+                await OnNextStep();
             });
         }
 
-        private IEnumerator Second(Action onExitStep)
+        private async Task Second()
         {
             OnShowNextDialoge(MentorState.Happy, DialoguePosition.Center);
 
-            yield return null;
+            //yield return null;
             Mediator.ScreenBlockerEnable(true);
         }
 
-        private IEnumerator ShowAskToSwipe(Action onExitStep)
+        private async Task ShowAskToSwipe()
         {
             OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            yield return null;
+            //yield return null;
             Mediator.ScreenBlockerEnable(false);
 
-            while (true)
+            //await Task.WhenAll();
+
+            //--while (true)
             {
                 if (Input.GetMouseButtonDown(0))
                 {
                     Mediator.DialogueControl.Hide();
-                    onExitStep();
+                    await OnNextStep();
                 }
-                yield return null;
+                // yield return null;
             }
         }
 
-        private IEnumerator ShowBadStart(Action onExitStep)
+        private async Task ShowBadStart()
         {
             ListenToEvent(GameEvent.OnDicePairingEnd, ShowBad);
 
-            void ShowBad(object msg)
+            async Task ShowBad(object msg)
             {
                 Mediator.ScreenBlockerEnable(true);
                 OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                 {
-                    onExitStep();
+                    await OnNextStep();
                 });
 
                 UnlistenEvent(GameEvent.OnDicePairingEnd, ShowBad);
             }
 
-            yield return null;
+            //--yield return null;
         }
 
-        private IEnumerator ShowDoubleYourBet(Action onExitStep)
+        private async Task ShowDoubleYourBet()
         {
             Mediator.ScreenBlockerEnable(false);
             Mediator.DialogueControl.Hide();
@@ -98,66 +101,65 @@ namespace DiceTowerNew
             Debug.LogError("TODO");
             OnShowTooltip(4, new PositionConfig(), default);
 
-            while (true)
+            //--while (true)
             {
                 if (Input.GetMouseButtonDown(0))
                 {
                     Mediator.DialogueControl.Hide();
 
-                    onExitStep();
+                   await OnNextStep();
                 }
-                yield return null;
+                //-- yield return null;
             }
         }
 
-        private IEnumerator ShowOnWinBattle(Action onExitStep)
+        private async Task ShowOnWinBattle()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            ListenToEvent(GameEvent.OnCombatWin, _ =>
+            ListenToEvent(GameEvent.OnCombatWin, async _ =>
             {
-                OnShowNextDialoge( MentorState.Cocky, DialoguePosition.Bottom);
+                OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
                 Mediator.ScreenBlockerEnable(true);
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                 {
-                    onExitStep();
+                   await OnNextStep();
                 });
             });
 
-            yield return null;
+            //--yield return null;
         }
 
-        private IEnumerator ShowWinBattleNextText(Action onExitStep)
+        private async Task ShowWinBattleNextText()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             OnShowNextDialoge(MentorState.Happy, DialoguePosition.Bottom);
 
-            Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+            Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
             {
-                onExitStep();
+               await OnNextStep();
             });
 
-            yield return null;
+            //--yield return null;
         }
 
-        private IEnumerator ShowWinBattleFinalText(Action onExitStep)
+        private async Task ShowWinBattleFinalText()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             Mediator.DialogueControl.DialogueButton.onClick.AddListener(FinalTex);
 
-            void FinalTex()
+            async void FinalTex()
             {
                 Mediator.DialogueControl.Hide();
                 Mediator.ScreenBlockerEnable(false);
 
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-                onExitStep();
-
+                await OnNextStep();
             }
 
-            yield return null;
+            //yield return null;
         }
 
         public override void OnCancelActivity()

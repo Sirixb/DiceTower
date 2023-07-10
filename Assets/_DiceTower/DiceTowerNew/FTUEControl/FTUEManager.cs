@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -62,7 +63,7 @@ namespace DiceTowerNew
             _eventsNotifier.AddListener(GameEvent.OnEnterHomeScreen, null); // TODO
             _eventsNotifier.AddListener(GameEvent.OnEnterEquipmentUpgradeScreen, null); // TODO
 
-            NextActivity();
+            RunActivity(0);
         }
 
         public void OnExit()
@@ -75,21 +76,7 @@ namespace DiceTowerNew
             //NextActivity();
         }
 
-        public void NextActivity()
-        {
-            if(_activityIndex < _activities.Length)
-            {
-                RunActivity(_activityIndex);
-
-                _activityIndex++;
-            }
-            else
-            {
-                Debug.Log("Tutorial finish");
-            }
-        }
-
-        public void RunActivity(int index)
+        public async Task RunActivity(int index)
         {
             if(_prevActivity != null)
             {
@@ -99,24 +86,24 @@ namespace DiceTowerNew
 
             _prevActivity = _activities[index];
 
-            _prevActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
+            await _prevActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
         }
 
-        private void OnEnterCombatRoom(object msg)
+        private async Task OnEnterCombatRoom(object msg)
         {
             _eventsNotifier.RemoveListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
-            RunActivity(1);
+            await RunActivity(1);
         }
 
-        private void OnEnterPVPRoom(object msg)
+        private async Task OnEnterPVPRoom(object msg)
         {
             _eventsNotifier.RemoveListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
 
-            RunActivity(2);
+            await RunActivity(2);
         }
 
 
-        private void OnCurrentTowerFloor(object msg)
+        private async Task OnCurrentTowerFloor(object msg)
         {
 
         }
