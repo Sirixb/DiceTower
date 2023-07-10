@@ -843,12 +843,12 @@ namespace DiceTowerNew
 
         public OrcEnemyData(int enemyIndex) : base(enemyIndex)
         {
-            var dice1 = new Die[10]
+            var dice1 = new Die[6]
             {
-                new Die { DieValue = 1 },
-                new Die { DieValue = 2 },
-                new Die { DieValue = 3 },
-                new Die { DieValue = 4 },
+                //new Die { DieValue = 1 },
+                //new Die { DieValue = 2 },
+                //new Die { DieValue = 3 },
+                //new Die { DieValue = 4 },
                 new Die { DieValue = 5 },
                 new Die { DieValue = 6 },
                 new Die { DieValue = 7 },

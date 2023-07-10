@@ -19,7 +19,7 @@ namespace DiceTowerNew
             ?.Where(x => x is not null and { EnemyData: not null and { IsAlive: true } })
             ?.Select(x => x as IEnemyBase)?.ToList();
 
-        public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager) : base(clientSender, camera, gameAssetsManager)
+        public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager, EventsNotifier eventsNotifier) : base(clientSender, camera, gameAssetsManager, eventsNotifier)
         {
             RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
 
@@ -210,7 +210,11 @@ namespace DiceTowerNew
                         if (bossComparisonResult.CanEnemyReceiveDamage)
                         {
                             RoomUI.SetEnemyDamageFeedback(enemy, bossComparisonResult.EnemyLifePairing.EndLife,
-                           $"{(bossComparisonResult.EnemyLifePairing.LifeOnCompare == 0 ? "" : "-")}{bossComparisonResult.EnemyLifePairing.LifeOnCompare}");
+                                $"{(bossComparisonResult.EnemyLifePairing.LifeOnCompare == 0 ? "-1" : $"-{bossComparisonResult.EnemyLifePairing.LifeOnCompare}")}");
+                        }
+                        else // If not, indicate that the hero missed the attack
+                        {
+                            RoomUI.SetEnemyDamageFeedback(enemy, bossComparisonResult.EnemyLifePairing.EndLife, "Miss", true);
                         }
 
                     }
@@ -264,7 +268,7 @@ namespace DiceTowerNew
 
                     boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
 
-                    RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
+                    //RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
 
                     OnGetCombatRoomActivityRequest(msg);
                 });

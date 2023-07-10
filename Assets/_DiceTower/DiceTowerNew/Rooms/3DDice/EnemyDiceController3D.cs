@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -118,6 +119,11 @@ namespace DiceTowerNew
 
 				dice3d.transform.localScale = Vector3.one * realHeight;
 
+                // Modify the die depth to be in front of every 3D element (simulating order in layer with 3D elements)
+                var position = dice3d.transform.position;
+                position.z = Consts.DieDepth - equipment.DiceAndThresholdIndex;
+                dice3d.transform.position = position;
+
                 dice3d.name += (i + 1).ToString();
 				dice3d.desiredFace = equipment.SelectedFaceIndex;
 
@@ -162,6 +168,11 @@ namespace DiceTowerNew
 
             var voidParent = CreateVoidParent();
 
+            // Modify the die depth to be in front of every 3D element (simulating order in layer with 3D elements)
+            var position = voidParent.transform.position;
+            position.z = Consts.DieDepth - (enemyIndex * 10) - dieIndex;
+            voidParent.transform.position = position;
+
             dice3D.transform.SetParent(voidParent);
 
             dice3D.SetChildSize(isUsingWorldDieAngles ? Vector3.one : dice3D.InitialMeshSize);
@@ -180,12 +191,13 @@ namespace DiceTowerNew
             var realHeight = (1 * newParent.rect.height) / dice3D.DieBound.size.y;
             if (timeToArrive > 0)
             {
-                dice3D.transform.DOLocalMove(Vector3.zero, timeToArrive).SetEase(ease);
+                dice3D.transform.DOLocalMoveX(0, timeToArrive).SetEase(ease);
+                dice3D.transform.DOLocalMoveY(0, timeToArrive).SetEase(ease);
                 dice3D.transform.DOScale(Vector3.one * realHeight, timeToArrive);
             }
             else
             {
-                dice3D.transform.localPosition = Vector3.zero;
+                dice3D.transform.localPosition = Vector2.zero;
                 dice3D.transform.localScale = Vector3.one * realHeight;
             }
 
@@ -220,7 +232,10 @@ namespace DiceTowerNew
 			{ 
 				foreach (var dice in allDice)
 				{
-					DestroyImmediate(dice.gameObject);
+					if (dice != null && dice.gameObject != null)
+					{ 
+                        DestroyImmediate(dice.gameObject);
+					}
 				}
 			}
 			_diceDictionary?.Clear();

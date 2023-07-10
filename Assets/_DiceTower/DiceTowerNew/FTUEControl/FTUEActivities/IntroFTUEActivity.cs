@@ -1,9 +1,9 @@
-﻿using Doozy.Runtime.UIManager.Components;
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -12,179 +12,93 @@ namespace DiceTowerNew
     public class IntroFTUEActivity : FTUEActivtyBase<IntroFTUEData>
     {
         [SerializeField] private Button _towerButton;
-        [SerializeField] private Button _playerBagCloseButton;
-        [SerializeField] private Button _playerBagButton;
-        [SerializeField] private Button _closeBagButton;
-        [SerializeField] private Button _openPlayerBagButton;
 
-        private int _dialogeIndex = 0;
-        private DialoguePosition _dialogeFramePos;
-
-        protected override void Config(out Func<Action, IEnumerator>[] steps)
+        protected override void Config(out Func<Task>[] steps)
         {
-            steps = new Func<Action, IEnumerator>[]
+            steps = new Func<Task>[]
             {
                 Intro,
-                ShowFirstTower,
-                ShowLevelSelectionNoDialogue,
-                ShowPlayerBagExplanation,
-                ShowPlayerBagExplanation2,
-                ShowAskToClosePlayerBag,
+                ShowRaidFirstTower,
                 ShowAbleToSelectLevel
             };
         }
 
-        private IEnumerator Intro(Action onExitStep)
+        private async Task Intro()
         {
             Mediator.GoToTowerSelectionScreen();
 
             Debug.Log("Start intro");
-            OnNextDialoge();
+            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
-            yield return null;
+            //yield return null;
             Mediator.BackButtonEnable(false);
 
-            Mediator.DialogueButton.onClick.AddListener(() =>
+            Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
             {
-
-                onExitStep();
+                await OnNextStep();
             });
 
         }
 
-
-        private IEnumerator ShowFirstTower(Action onExitStep)
+        private async Task ShowRaidFirstTower()
         {
             Debug.Log("First tower");
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             _towerButton.onClick.RemoveAllListeners();
+
+            Mediator.ShowHandCursor(new Vector2(371, -770));
 
             // Show tower icon.
             // Tower dialogue
-            _towerButton.gameObject.SetActive(true);
-            Mediator.DisableDialogue();
+            _towerButton.interactable = true;
+            Mediator.DialogueControl.Hide();
 
-            OnNextDialoge();
+            OnShowNextDialoge(MentorState.Happy, DialoguePosition.Center);
 
 
-            _towerButton.onClick.AddListener(() =>
+            _towerButton.onClick.AddListener(async () =>
             {
                 Mediator._OnGoToLevelSelection();
                 _towerButton.gameObject.SetActive(false);
 
-                onExitStep();
+                await OnNextStep();
             });
 
-            // Go to tower selection screen.
-            // Salutate player dialogue
-            yield return null;
+            //--yield return null;
         }
 
-        private IEnumerator ShowLevelSelectionNoDialogue(Action onExitStep)
+
+        private async Task ShowAbleToSelectLevel()
         {
-            Debug.Log("Level Selection");
-
-            _towerButton.onClick.RemoveAllListeners();
-
-            //Mediator.ScreenBlockerEnable(false);
-            Mediator.DisableDialogue();
-
-            yield return new WaitForSeconds(1);
-
-            OnNextDialoge();
-
-            _towerButton.onClick.AddListener(() =>
-            {
-                _towerButton.onClick.RemoveAllListeners();
-
-                OnNextDialoge();
-            });
+            Mediator.ShowHandCursor(new Vector2(124, -837));
 
 
-            _playerBagButton.onClick.AddListener(() =>
-            {
-                onExitStep();
-            });
-
-            yield return null;
-        }
-
-        private IEnumerator ShowPlayerBagExplanation(Action onExitStep)
-        {
-            OnNextDialoge();
-
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
-
-            Mediator.DialogueButton.onClick.AddListener(() =>
-            {
-                onExitStep();
-            });
-
-            yield return null;
-        }
-
-        private IEnumerator ShowPlayerBagExplanation2(Action onExitStep)
-        {
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
-
-            Mediator.DialogueButton.onClick.AddListener(() => 
-            {
-                onExitStep();
-            });
-
-            OnNextDialoge();
-
-            yield return null;
-        }
-
-        private IEnumerator ShowAskToClosePlayerBag(Action onExitStep)
-        {
-            OnNextDialoge();
-
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
-
-            _closeBagButton.gameObject.SetActive(true);
-            _closeBagButton.onClick.AddListener(() => 
-            {
-                _closeBagButton.gameObject.SetActive(false);
-                onExitStep();
-            });
-
-            yield return null;
-        }
-
-        private IEnumerator ShowAbleToSelectLevel(Action onExitStep)
-        {
-            Mediator.DisableDialogue();
-            _closeBagButton.onClick.RemoveAllListeners();
-            _openPlayerBagButton.gameObject.SetActive(false);
-            _closeBagButton.gameObject.SetActive(true);
+            Mediator.DialogueControl.Hide();
             Mediator.ScreenBlockerEnable(false);
+
+            await Task.Delay(20);
+            //--yield return null;
 
             var selectedLevelButton = GameObject.Find("Row:0_Floor:0").GetComponent<Button>();
 
-            selectedLevelButton.onClick.AddListener(() =>
+            selectedLevelButton.onClick.AddListener(async () =>
             {
+                Mediator.HideHandCursor();
+
                 selectedLevelButton.onClick.RemoveAllListeners();
                 Debug.Log("End");
-                onExitStep();
+                await OnNextStep();
             });
 
-            yield return null;
+            //--yield return null;
         }
 
-        private void A()
-        {
-            Debug.Log("End");
-        }
 
-        private void OnNextDialoge()
-        {
-            Mediator.SetDialogue(Data.Dialogue.Texts[_dialogeIndex++], _dialogeFramePos);
-        }
 
-        public override void OnFTUEActivityExit()
+        public override void OnCancelActivity()
         {
+            base.OnCancelActivity();
+
 
         }
     }

@@ -1,4 +1,5 @@
 ﻿using System.Threading.Tasks;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -6,6 +7,50 @@ namespace DiceTowerNew
     {
         protected override void Init(EnemyBaseData data)
         {
+            int id = PlayerPrefs.GetInt("Dungeon", 0);
+            if (id == 0)
+            {
+                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_OrcAttack);
+
+                CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_OrcGetHit_001,
+                                                 Consts.IDs.Audio.VoClip.VO_OrcGetHit_002,
+                                                 Consts.IDs.Audio.VoClip.VO_OrcGetHit_003,
+                                                 Consts.IDs.Audio.VoClip.VO_OrcGetHit_004);
+
+                CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_OrcDeath_001,
+                                              Consts.IDs.Audio.VoClip.VO_OrcDeath_002,
+                                              Consts.IDs.Audio.VoClip.VO_OrcDeath_003,
+                                              Consts.IDs.Audio.VoClip.VO_OrcDeath_004);
+
+            }
+            else if (id == 1)
+            {
+                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_SpiderAttack);
+
+                CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_SpiderGetHit_001,
+                                                 Consts.IDs.Audio.VoClip.VO_SpiderGetHit_002,
+                                                 Consts.IDs.Audio.VoClip.VO_SpiderGetHit_003,
+                                                 Consts.IDs.Audio.VoClip.VO_SpiderGetHit_004);
+
+                CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_SpiderDeath_001,
+                                              Consts.IDs.Audio.VoClip.VO_SpiderDeath_002,
+                                              Consts.IDs.Audio.VoClip.VO_SpiderDeath_003,
+                                              Consts.IDs.Audio.VoClip.VO_SpiderDeath_004);
+            }
+            else
+            {
+                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_ArcherAttack);
+
+                CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_GoblinGetHit_001,
+                                                 Consts.IDs.Audio.VoClip.VO_GoblinGetHit_002,
+                                                 Consts.IDs.Audio.VoClip.VO_GoblinGetHit_003,
+                                                 Consts.IDs.Audio.VoClip.VO_GoblinGetHit_004);
+
+                CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_GoblinDeath_001,
+                                              Consts.IDs.Audio.VoClip.VO_GoblinDeath_002,
+                                              Consts.IDs.Audio.VoClip.VO_GoblinDeath_003,
+                                              Consts.IDs.Audio.VoClip.VO_GoblinDeath_004);
+            }
         }
 
         public override void OnBetIncreased()

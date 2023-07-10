@@ -262,7 +262,7 @@ RectTransform:
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 1}
+  m_Pivot: {x: 0.5, y: 0}
 --- !u!222 &1280548104726625502
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -354,7 +354,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: -1, y: 0, z: 0, w: 0}
+  m_margin: {x: 0, y: 0, z: 0, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -451,7 +451,7 @@ MonoBehaviour:
         Vibration: 8
         Elasticity: 1
         FadeOutShake: 0
-      FromValue: {x: -5, y: 0, z: 0}
+      FromValue: {x: -6, y: 0, z: 0}
       ToValue: {x: 0, y: 0, z: 0}
       CurrentValue: {x: 0, y: 0, z: 0}
       Enabled: 0
@@ -758,7 +758,7 @@ MonoBehaviour:
   _uiAnimator: {fileID: 1280548104726625497}
   _turnFeedback: {fileID: 2120330448870208435}
   _damageText: {fileID: 1280548104726625503}
-  _increaseScalePercentageNormalized: 0.2
+  _increaseScalePercentageNormalized: 0
   _blackTexs:
   - {fileID: 2800000, guid: a8d7578c19d4c57408a6a52b68bef5ca, type: 3}
   - {fileID: 2800000, guid: 78bd6871ed3c2c4408892e3cad248662, type: 3}
@@ -768,6 +768,8 @@ MonoBehaviour:
   _materials:
   - {fileID: 2100000, guid: b9a6f7cfcc3f2bd4395f9cb9a6160242, type: 2}
   - {fileID: 2100000, guid: 221a73a0b90a4674ca4d7e3c5506f088, type: 2}
+  _missAttackMaterial: {fileID: 2100000, guid: 9f4716ee3fd280247ab299a23715c3aa, type: 2}
+  _defaultMaterial: {fileID: 2100000, guid: ad6610096df66b646a22fb81c31d11b7, type: 2}
 --- !u!1 &5055378551498641716
 GameObject:
   m_ObjectHideFlags: 0
@@ -1331,7 +1333,7 @@ PrefabInstance:
     - target: {fileID: 4568954020708071534, guid: fab17835b8664ef449fc0a220fe1b4b1,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 3.3045437
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4568954020708071534, guid: fab17835b8664ef449fc0a220fe1b4b1,
         type: 3}
@@ -1695,7 +1697,7 @@ PrefabInstance:
     - target: {fileID: 4568954020708071534, guid: fab17835b8664ef449fc0a220fe1b4b1,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 3.3045437
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4568954020708071534, guid: fab17835b8664ef449fc0a220fe1b4b1,
         type: 3}
@@ -2059,7 +2061,7 @@ PrefabInstance:
     - target: {fileID: 4568954020708071534, guid: fab17835b8664ef449fc0a220fe1b4b1,
         type: 3}
       propertyPath: m_SizeDelta.x
-      value: 3.3045437
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4568954020708071534, guid: fab17835b8664ef449fc0a220fe1b4b1,
         type: 3}

@@ -21,6 +21,7 @@ namespace DiceTowerNew
         private AudioManager _audioManager;
         private PoolManager _poolManager;
         private VFXManager _vfxManager;
+        private EventsNotifier _eventsNotifier;
 
         [SerializeField] private ScreenCategory _startScreen;
 
@@ -30,6 +31,7 @@ namespace DiceTowerNew
             _poolManager = new PoolManager(_assetDatabase);
             _audioManager = new AudioManager(this, _assetDatabase, transform);
             _vfxManager = new VFXManager(_assetDatabase, _poolManager);
+            _eventsNotifier = new EventsNotifier();
 
             _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler(_assetDatabase));
 
@@ -51,7 +53,7 @@ namespace DiceTowerNew
             {
                 for (int i = 0; i < _gameSystems.Count; i++)
                 {
-                    (_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _assetDatabase, _poolManager, _audioManager, _dialogueSystemController);
+                    (_gameSystems[i] as IGameSystemBase).InitDependencies(_clientSender, _screen, _assetDatabase, _poolManager, _audioManager, _dialogueSystemController, _eventsNotifier);
                 }
 
                 _screen.Init();
@@ -59,7 +61,7 @@ namespace DiceTowerNew
 
                 if (msg.IsFTUE)
                 {
-                    _ftueManager.Init(msg.FTUEData, _clientSender);
+                    _ftueManager.Init(msg.FTUEData, _clientSender, _eventsNotifier);
                 }
                 else
                 {

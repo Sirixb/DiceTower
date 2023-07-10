@@ -11,6 +11,7 @@ namespace DiceTowerNew
         [SerializeField] private Texture2D[] _blackTexs;
         [SerializeField] private Texture2D[] _redTexs;
         [SerializeField] private Material[] _materials;
+        [SerializeField] private Material _missAttackMaterial, _defaultMaterial;
 
         //public override void Configure(IEnemyBase enemy, PoolManager pool, Action<EnemyDieUI, int, DiePairInfo> OnSelectDie)
         //{
@@ -56,6 +57,11 @@ namespace DiceTowerNew
                     ?.FirstOrDefault(x => x.DieIndex == item.DiceAndThresholdIndex)
                     ?.UpdateDesireFace(valuesText);
             }
+        }
+
+        public void ChangeTextMaterial(bool wasPlayerAttackMissed)
+        {
+            _damageText.fontSharedMaterial = wasPlayerAttackMissed ? _missAttackMaterial : _defaultMaterial;
         }
     }
 }

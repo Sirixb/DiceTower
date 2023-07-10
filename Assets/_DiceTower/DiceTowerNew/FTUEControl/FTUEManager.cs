@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -28,28 +29,41 @@ namespace DiceTowerNew
         [SerializeField] private FTUEActivtyBase[] _activities;
 
         private ClientMsgSender _netSender;
+        private EventsNotifier _eventsNotifier;
         private Dictionary<Type, FTUEActivtyBase> _activitiesByTypeData;
         private int _activityIndex = 0;
         private FTUEData _ftueData;
 
-        public void Init(FTUEData ftueData, ClientMsgSender clientSender)
+        private FTUEActivtyBase _prevActivity;
+
+        public void Init(FTUEData ftueData, ClientMsgSender clientSender, EventsNotifier eventsNotifier)
         {
             _ftueData = ftueData;
 
             gameObject.SetActive(true);
 
             _netSender = clientSender;
+            _eventsNotifier = eventsNotifier;
             //ftueData.ActivitiesData
             _activitiesByTypeData = new Dictionary<Type, FTUEActivtyBase>()
             {
                 { typeof(IntroFTUEData), _activities[0] },
+                { typeof(CombatFTUEData), _activities[1] },
+                { typeof(PVPFTUEData), _activities[2] },
             };
 
             for (int i = 0; i < _activitiesByTypeData.Count; i++)
             {
                 _activitiesByTypeData.ElementAt(i).Value.OnActivityEnd += OnActivityFinished;
             }
-            NextActivity();
+            
+            _eventsNotifier.AddListener(GameEvent.OnLevelSelected, OnCurrentTowerFloor); // TODO
+            _eventsNotifier.AddListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
+            _eventsNotifier.AddListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
+            _eventsNotifier.AddListener(GameEvent.OnEnterHomeScreen, null); // TODO
+            _eventsNotifier.AddListener(GameEvent.OnEnterEquipmentUpgradeScreen, null); // TODO
+
+            RunActivity(0);
         }
 
         public void OnExit()
@@ -57,24 +71,41 @@ namespace DiceTowerNew
 
         }
 
-
         public void OnActivityFinished(FTUEActivtyBase activity)
         {
-            NextActivity();
+            //NextActivity();
         }
 
-        public void NextActivity()
+        public async Task RunActivity(int index)
         {
-            if(_activityIndex < _activities.Length)
+            if(_prevActivity != null)
             {
-                _activities[_activityIndex].OnActivityEnter(_mediator, _ftueData.ActivitiesData[_activityIndex]);
-                
-                _activityIndex++;
+                // TODO: call exit activity instead.
+                _prevActivity.OnCancelActivity();
             }
-            else
-            {
-                Debug.Log("Tutorial finish");
-            }
+
+            _prevActivity = _activities[index];
+
+            await _prevActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
+        }
+
+        private async Task OnEnterCombatRoom(object msg)
+        {
+            _eventsNotifier.RemoveListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
+            await RunActivity(1);
+        }
+
+        private async Task OnEnterPVPRoom(object msg)
+        {
+            _eventsNotifier.RemoveListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
+
+            await RunActivity(2);
+        }
+
+
+        private async Task OnCurrentTowerFloor(object msg)
+        {
+
         }
     }
 }

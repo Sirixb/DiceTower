@@ -12,15 +12,16 @@ namespace DiceTowerNew
     {
         private Dictionary<Type, IRoomBase> _rooms;
 
-        public RoomsControllersContainer(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, DialogueSystemController dialogueSystemController)
+        public RoomsControllersContainer(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, 
+                                         DialogueSystemController dialogueSystemController, EventsNotifier eventsNotifier)
         {
             _rooms = new Dictionary<Type, IRoomBase>()
             {
-                { typeof(CombatRoomData), new CombatRoomController(clientSender, camera, assetManager) },
-                { typeof(TreasureRoomData), new TreasureRoomController(clientSender, camera, assetManager) },
-                { typeof(WarlockBossRoomData), new BossRoomController(clientSender, camera, assetManager) },
-                { typeof(PVPRoomData), new PVPRoomController(clientSender, camera, assetManager) },
-                { typeof(NPCRoomData), new NPCRoomController(clientSender, assetManager, dialogueSystemController) }
+                { typeof(CombatRoomData), new CombatRoomController(clientSender, camera, assetManager, eventsNotifier) },
+                { typeof(TreasureRoomData), new TreasureRoomController(clientSender, camera, assetManager, eventsNotifier) },
+                { typeof(WarlockBossRoomData), new BossRoomController(clientSender, camera, assetManager, eventsNotifier) },
+                { typeof(PVPRoomData), new PVPRoomController(clientSender, camera, assetManager, eventsNotifier) },
+                { typeof(NPCRoomData), new NPCRoomController(clientSender, assetManager, dialogueSystemController, eventsNotifier) }
             }; 
         }
 
