@@ -22,14 +22,10 @@ namespace DiceTowerNew
         [SerializeField] private GameObject backButton;
         [SerializeField] private GameObject popUpRejected;
 
-        // Test, remove this method.
-        private void Awake()
-        {
-        }
-
         private void OnEnable()
         {
             Init(null, null);
+
             backButton.SetActive(true);
         }
 
@@ -47,14 +43,14 @@ namespace DiceTowerNew
 
         }
 
-        private void OnTowerSelected(int towerIndex)
+        public void OnTowerSelected(int towerIndex)
         {
             ShowScreen(Screen.TowerSelected);
 
             _towerSelected.SetTower(towerIndex);
         }
 
-        private void OnPlayTower(int towerIndex)
+        public void OnPlayTower(int towerIndex)
         {
             ShowScreen(Screen.TowerMap);
         }

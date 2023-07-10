@@ -585,6 +585,7 @@ MonoBehaviour:
   _towerSelected: {fileID: 6322336179631957092}
   _towerMapUI: {fileID: 0}
   backButton: {fileID: 0}
+  popUpRejected: {fileID: 0}
 --- !u!1 &7972449178295166345
 GameObject:
   m_ObjectHideFlags: 0
@@ -1698,7 +1699,7 @@ PrefabInstance:
     - target: {fileID: 1014690523591374271, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
       propertyPath: m_AnchorMax.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1014690523591374271, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
@@ -1708,7 +1709,7 @@ PrefabInstance:
     - target: {fileID: 1014690523591374271, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1014690523591374271, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
@@ -1758,12 +1759,12 @@ PrefabInstance:
     - target: {fileID: 1014690523591374271, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 0
+      value: 443
       objectReference: {fileID: 0}
     - target: {fileID: 1014690523591374271, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0
+      value: -262.6959
       objectReference: {fileID: 0}
     - target: {fileID: 1014690523591374271, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
@@ -1789,12 +1790,17 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: 1442125918, guid: 3d10156534c264d43b143c0b6efcd31c,
+      objectReference: {fileID: 714683181, guid: 3d10156534c264d43b143c0b6efcd31c,
         type: 3}
     - target: {fileID: 4410684855094921663, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
       propertyPath: m_Name
       value: Button_Big_Ppl_SelectedTower
+      objectReference: {fileID: 0}
+    - target: {fileID: 4410684855094921663, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
@@ -2308,12 +2314,12 @@ PrefabInstance:
     - target: {fileID: 1014690523591374271, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
       propertyPath: m_AnchoredPosition.x
-      value: 540
+      value: 443
       objectReference: {fileID: 0}
     - target: {fileID: 1014690523591374271, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -355.64365
+      value: -262.6959
       objectReference: {fileID: 0}
     - target: {fileID: 1014690523591374271, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
