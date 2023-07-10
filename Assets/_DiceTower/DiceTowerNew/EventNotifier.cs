@@ -78,6 +78,14 @@ namespace DiceTowerNew
             }
         }
 
+        public void DeleteEvent<T>(T owner, GameEvent evt)
+        {
+            if (HasAnyOwnerEvent(evt, out var evtOwner) && evtOwner.Equals(owner))
+            {
+                _eventsOwner[owner].Remove(evt);
+            }
+        }
+
         public async Task OnTriggerEvent<T>(T owner, GameEvent evt, object data = null)
         {
             if (owner == null)
@@ -86,7 +94,7 @@ namespace DiceTowerNew
                 return;
             }
 
-            if (_eventsOwner.ContainsKey(owner) && HasOwnerEvent(owner, evt))
+            if (HasOwnerEvent(owner, evt))
             {
                 if(_events.TryGetValue(evt, out var callback))
                 {
@@ -141,13 +149,6 @@ namespace DiceTowerNew
             }
 
             return false;
-        }
-
-        internal void OnTriggerEvent<Data, UI>(CombatControllerBase<Data, UI> combatControllerBase, object onDoubleBet)
-            where Data : CombatBaseData
-            where UI : CombatUIBase
-        {
-            throw new NotImplementedException();
         }
     }
 }
