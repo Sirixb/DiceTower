@@ -1792,6 +1792,108 @@ BoxCollider:
   serializedVersion: 2
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &4360413437129994885
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2724033506414435537}
+  - component: {fileID: 349865069793222505}
+  - component: {fileID: 6804036564831684637}
+  m_Layer: 6
+  m_Name: Glow
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2724033506414435537
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4360413437129994885}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0.004, y: 0.004, z: 0.004}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2994984307109081833}
+  m_RootOrder: 6
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+--- !u!212 &349865069793222505
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4360413437129994885}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_Sprite: {fileID: -469752987, guid: 3d10156534c264d43b143c0b6efcd31c, type: 3}
+  m_Color: {r: 0.9882353, g: 1, b: 0.63529414, a: 0.9019608}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 4.87, y: 4.72}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!1183024399 &6804036564831684637
+LookAtConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4360413437129994885}
+  m_Enabled: 1
+  m_Weight: 1
+  m_RotationAtRest: {x: 0, y: 0, z: 0}
+  m_RotationOffset: {x: 0, y: 0, z: 0}
+  m_Roll: 0
+  m_WorldUpObject: {fileID: 0}
+  m_UseUpObject: 1
+  m_IsContraintActive: 0
+  m_IsLocked: 0
+  m_Sources: []
 --- !u!1 &4574930105592804737
 GameObject:
   m_ObjectHideFlags: 0
@@ -1937,9 +2039,9 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5338799574492113170}
+  - component: {fileID: 919132147744278997}
   - component: {fileID: 919132147744278999}
   - component: {fileID: 919132147744278998}
-  - component: {fileID: 919132147744278997}
   - component: {fileID: 3813660537413698731}
   - component: {fileID: 8667618185846295359}
   m_Layer: 6
@@ -1956,15 +2058,60 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4709895779432248232}
-  m_LocalRotation: {x: -0.7069834, y: 0, z: 0, w: 0.7072302}
-  m_LocalPosition: {x: -0.013, y: -0.029, z: 0.012}
+  m_LocalRotation: {x: -0.7071068, y: 0, z: 0, w: 0.7071068}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2994984307109081833}
   m_Father: {fileID: 0}
   m_RootOrder: 0
-  m_LocalEulerAnglesHint: {x: -89.98, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: -90, y: 0, z: 0}
+--- !u!114 &919132147744278997
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4709895779432248232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91d2441705e7e66448d777dc3702b78c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  rigidBody: {fileID: 919132147744278998}
+  colliderDice: {fileID: 919132147744278999}
+  childTransform: {fileID: 2994984307109081833}
+  diceMeshFilter: {fileID: 1582579645758335375}
+  dieMeshRenderer: {fileID: 96209786144453719}
+  GlowRenderer: {fileID: 349865069793222505}
+  desiredFace: 5
+  entityType: 0
+  effect: 0
+  faceDetector:
+  - {fileID: 3809706675118384829}
+  - {fileID: 3506311491620471139}
+  - {fileID: 5679172234158774834}
+  - {fileID: 5349786622835075022}
+  - {fileID: 5475181966082737784}
+  - {fileID: 5394826056596440880}
+  faceValue:
+  - {fileID: 5508743343681733179}
+  - {fileID: 626366621}
+  - {fileID: 542626614}
+  - {fileID: 8718597648263882962}
+  - {fileID: 1854669438}
+  - {fileID: 4824251268157450649}
+  faceIcon:
+  - {fileID: 6866326457618223619}
+  - {fileID: 2013084455}
+  - {fileID: 1804660008}
+  - {fileID: 6319301076297060024}
+  - {fileID: 6528867317194347990}
+  - {fileID: 1244124334419515900}
+  smoothTimeSpeed: 0.2
+  distanceThreshold: 0.2
+  maxTurnSpeed: 20
 --- !u!65 &919132147744278999
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -1994,50 +2141,6 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 1
---- !u!114 &919132147744278997
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4709895779432248232}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 91d2441705e7e66448d777dc3702b78c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  rigidBody: {fileID: 919132147744278998}
-  colliderDice: {fileID: 919132147744278999}
-  childTransform: {fileID: 2994984307109081833}
-  diceMeshFilter: {fileID: 1582579645758335375}
-  dieMeshRenderer: {fileID: 96209786144453719}
-  desiredFace: 5
-  entityType: 0
-  effect: 0
-  faceDetector:
-  - {fileID: 3809706675118384829}
-  - {fileID: 3506311491620471139}
-  - {fileID: 5679172234158774834}
-  - {fileID: 5349786622835075022}
-  - {fileID: 5475181966082737784}
-  - {fileID: 5394826056596440880}
-  faceValue:
-  - {fileID: 5508743343681733179}
-  - {fileID: 626366621}
-  - {fileID: 542626614}
-  - {fileID: 8718597648263882962}
-  - {fileID: 1854669438}
-  - {fileID: 4824251268157450649}
-  faceIcon:
-  - {fileID: 6866326457618223619}
-  - {fileID: 2013084455}
-  - {fileID: 1804660008}
-  - {fileID: 6319301076297060024}
-  - {fileID: 6528867317194347990}
-  - {fileID: 1244124334419515900}
-  smoothTimeSpeed: 0.2
-  distanceThreshold: 0.2
-  maxTurnSpeed: 20
 --- !u!95 &3813660537413698731
 Animator:
   serializedVersion: 5
@@ -2649,6 +2752,7 @@ Transform:
   - {fileID: 2508243943669665635}
   - {fileID: 4143490157618885106}
   - {fileID: 5306346545400345297}
+  - {fileID: 2724033506414435537}
   m_Father: {fileID: 5338799574492113170}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
