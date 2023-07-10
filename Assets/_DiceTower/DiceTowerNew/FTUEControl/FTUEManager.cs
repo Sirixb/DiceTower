@@ -56,7 +56,10 @@ namespace DiceTowerNew
 
             for (int i = 0; i < _activitiesByTypeData.Count; i++)
             {
-                _activitiesByTypeData.ElementAt(i).Value.OnActivityEnd += OnActivityFinished;
+                var activity = _activitiesByTypeData.ElementAt(i).Value;
+
+                activity.gameObject.SetActive(false);
+                activity.OnActivityEnd += OnActivityFinished;
             }
             
             _eventsNotifier.AddListener(GameEvent.OnLevelSelected, OnCurrentTowerFloor); // TODO
@@ -83,12 +86,15 @@ namespace DiceTowerNew
         {
             if(_prevActivity != null)
             {
+                _prevActivity.gameObject.SetActive(false);
+
                 // TODO: call exit activity instead.
                 _prevActivity.OnCancelActivity();
             }
 
             _prevActivity = _activities[index];
 
+            _prevActivity.gameObject.SetActive(true);
             await _prevActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
         }
 

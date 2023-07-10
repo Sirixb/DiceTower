@@ -46,10 +46,22 @@ namespace DiceTowerNew
         private async Task ShowHandUpgrade()
         {
             Debug.Log("Show hand");
-
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
             Mediator.ScreenBlockerEnable(true);
+
+            _upgradeButton.gameObject.SetActive(true);
+
+            _upgradeButton.onClick.AddListener(OnShowUpgradeScreen);
+
+            void OnShowUpgradeScreen()
+            {
+                _upgradeButton.onClick.RemoveAllListeners();
+
+                _upgradeButton.gameObject.SetActive(false);
+
+            }
+
+
 
         }
     }
