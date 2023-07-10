@@ -57,10 +57,11 @@ namespace DiceTowerNew
 		internal bool isContacWithArena;
 		public Action<int> OnStop;
 
-        public int DieIndex { get; private set; }
+        public int DieIndex { get; set; }
 		public Vector3 InitialMeshSize { get; private set; }
 		public Bounds DieBound => diceMeshFilter.mesh.bounds;
         public Vector3 InitialTransformPosition { get; private set; }
+		public MeshRenderer DieMeshRenderer => dieMeshRenderer;
 
         private void Awake()
 		{
@@ -74,7 +75,7 @@ namespace DiceTowerNew
 			DieIndex = dieIndex;
 			this.effect = effect;
 
-			InitialPosition();
+            InitialPosition();
 
 			if (entityType == EntityDiceType.Player)
 				PlayerRigidbodyConfig();
@@ -88,6 +89,19 @@ namespace DiceTowerNew
 		{
 			faceValue[desiredFace].text = newValue;
 		}
+
+		public void UpdateAllFaces(string newValue)
+        {
+            for (int i = 0; i < faceValue.Length; i++)
+            {
+				faceValue[i].text = newValue;
+            }
+        }
+
+		public int GetDesireFaceIntValue()
+        {
+			return int.Parse(faceValue[desiredFace].text);
+        }
 
 		public void SetActiveDie(bool isActive)
 		{ 

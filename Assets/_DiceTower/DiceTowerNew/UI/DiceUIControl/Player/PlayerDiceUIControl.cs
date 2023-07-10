@@ -27,7 +27,7 @@ namespace DiceTowerNew
 		[SerializeField] private DiceSlider _diceSlider;
 
 		//public Dictionary<PlayerDieUI, (DiePairInfo dieParInfo, Effect dieEffect)> Dices { get; private set; }
-		public Dictionary<Dice3D, Equipment3D> Dices { get; private set; }
+		public Dictionary<Dice3D, Equipment3D> Dices { get; set; }
         public DiceController3D DiceController3D { get; private set; }
 
         private void Start()
@@ -123,7 +123,7 @@ namespace DiceTowerNew
 			DiceController3D.ClearDices();
         }
 
-        public async Task ShowDice(Equipment3D[] equipmentFaces, bool interactable = true)
+        public async Task ShowDice(Equipment3D[] equipmentFaces, bool interactable = true, int mergeDiceIndex = -1, int discountDiceIndex = -1)
 		{
 			DiceController3D.RollDice(equipmentFaces.Length, equipmentFaces);
 
@@ -131,73 +131,124 @@ namespace DiceTowerNew
 			{ 
 				await Task.Yield();
 			}
+
+			List<int> values = new List<int>();
+            for (int i = 0; i < DiceController3D.dices.Count; i++)
+            {
+				values.Add(DiceController3D.dices[i].GetDesireFaceIntValue());
+            }
+
+			if (mergeDiceIndex != -1 && discountDiceIndex != -1)
+            {
+				int mergeDiceInitialValue = DiceController3D.dices[mergeDiceIndex].GetDesireFaceIntValue();
+				int discountDiceInitialValue = DiceController3D.dices[discountDiceIndex].GetDesireFaceIntValue();
+				int mergeDiceCurrentValue = mergeDiceInitialValue;
+				int discountDiceCurrentValue = discountDiceInitialValue;
+				int diference = discountDiceInitialValue;
+                for (int i = 0; i < diference; i++)
+                {
+					mergeDiceCurrentValue = (int)Mathf.MoveTowards(mergeDiceCurrentValue, mergeDiceInitialValue + discountDiceInitialValue, 1);
+					discountDiceCurrentValue = (int)Mathf.MoveTowards(discountDiceCurrentValue, 0, 1);
+					DiceController3D.dices[mergeDiceIndex].UpdateDesireFace(mergeDiceCurrentValue.ToString());
+					DiceController3D.dices[discountDiceIndex].UpdateDesireFace(discountDiceCurrentValue.ToString());
+					await Task.Delay(600);
+				}
+				DiceController3D.dices[discountDiceIndex].UpdateAllFaces(mergeDiceCurrentValue.ToString());
+				DiceController3D.dices[mergeDiceIndex].UpdateAllFaces(mergeDiceCurrentValue.ToString());
+				DiceController3D.dices[discountDiceIndex].gameObject.SetActive(false);
+
+				values[discountDiceIndex] = mergeDiceCurrentValue;
+				values[mergeDiceIndex] = mergeDiceCurrentValue;
+
+				for (int i = 0; i < DiceController3D.dices.Count; i++)
+				{
+					if (i > discountDiceIndex)
+					{
+						int newValue = DiceController3D.dices[i].DieIndex - 1;
+						DiceController3D.dices[i].DieIndex = newValue;
+
+						DiceController3D.dices[i].UpdateAllFaces(values[i].ToString());
+					}
+				}
+
+				DiceController3D.dices.RemoveAt(discountDiceIndex);
+			}
+
+			//int newIndexValue = (int)MathF.Min(DiceController3D.dices[mergeDiceIndex].DieIndex, DiceController3D.dices[discountDiceIndex].DieIndex);
+			//TODO REMOVE THIS
+
+			//DiceController3D.dices[mergeDiceIndex].DieIndex = newIndexValue;
+			//DiceController3D.dices[discountDiceIndex].DieIndex = newIndexValue;
+
+
 			Dices = DiceController3D.dices.ToDictionary(x => x, x => equipmentFaces.FirstOrDefault(y => y.EquipmentIndex == x.DieIndex));
-            //Dices.Clear();
 
-            //for (int i = 0; i < _dices.Count; i++)
-            //{
-            //	// copying the values to use it with the delegate object
+			//Dices.Clear();
 
-            //	if(i >= dice.Length)
-            //	{
-            //		_dices[i].gameObject.SetActive(false);
+			//for (int i = 0; i < _dices.Count; i++)
+			//{
+			//	// copying the values to use it with the delegate object
 
-            //		DieInteraction(i, false); // not neccessary
+			//	if(i >= dice.Length)
+			//	{
+			//		_dices[i].gameObject.SetActive(false);
 
-            //		continue;
-            //	}
+			//		DieInteraction(i, false); // not neccessary
 
-            //	var die = _dices[i];
+			//		continue;
+			//	}
 
-            //	die.SetValue(dice[i].Item1.DieValue.ToString());
-            //	die.SetActiveDie(true);
+			//	var die = _dices[i];
 
-            //	die.SetDieColor(Utils.GetDieEffectColor(dice[i].effect));
-            //	DieInteraction(i, interactable);
+			//	die.SetValue(dice[i].Item1.DieValue.ToString());
+			//	die.SetActiveDie(true);
 
-            //	var index = i;
-            //	var value = dice[index].die.DieValue;
-            //	var effect = dice[index].effect;
-            //	Dices.Add(die, (new DiePairInfo(index, value), effect));
+			//	die.SetDieColor(Utils.GetDieEffectColor(dice[i].effect));
+			//	DieInteraction(i, interactable);
 
-            //	die.SetOnDieClickEvent(() =>
-            //	{
-            //		_onDieClicked?.Invoke(die, new(index, value));
-            //	});
-            //}
+			//	var index = i;
+			//	var value = dice[index].die.DieValue;
+			//	var effect = dice[index].effect;
+			//	Dices.Add(die, (new DiePairInfo(index, value), effect));
 
-            // Wait for the next frame until the die component ends to activate and configure each die in layout
-            //await Task.Yield();
-            //_layoutGroup.enabled = true;
-            //LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
+			//	die.SetOnDieClickEvent(() =>
+			//	{
+			//		_onDieClicked?.Invoke(die, new(index, value));
+			//	});
+			//}
 
-            // Wait another frame until the layout is rebuilded; once it's finished, set dice starting positions and disable the layout again
-            //await Task.Yield();
-            //_dices
-            //	?.Where(x => x.gameObject.activeInHierarchy)
-            //	?.ToList()
-            //	?.ForEach(x => 
-            //	{
-            //		x.SetStartingPosition();
-            //	});
+			// Wait for the next frame until the die component ends to activate and configure each die in layout
+			//await Task.Yield();
+			//_layoutGroup.enabled = true;
+			//LayoutRebuilder.ForceRebuildLayoutImmediate(_parent);
 
-            //_layoutGroup.enabled = false;
-        }
+			// Wait another frame until the layout is rebuilded; once it's finished, set dice starting positions and disable the layout again
+			//await Task.Yield();
+			//_dices
+			//	?.Where(x => x.gameObject.activeInHierarchy)
+			//	?.ToList()
+			//	?.ForEach(x => 
+			//	{
+			//		x.SetStartingPosition();
+			//	});
 
-        //public PlayerDieUI GetDieUI(int index)
-        //{
-        //	return _dices[index];
-        //}
-        //public PlayerDieUI[] GetDiceUI()
-        //{
-        //	return _dices?.ToArray();
-        //}
+			//_layoutGroup.enabled = false;
+		}
 
-        //public void DieInteraction(int index, bool enabled)
-        //{
-        //	_dices[index].EnabledButton(enabled);
-        //}
+		//public PlayerDieUI GetDieUI(int index)
+		//{
+		//	return _dices[index];
+		//}
+		//public PlayerDieUI[] GetDiceUI()
+		//{
+		//	return _dices?.ToArray();
+		//}
+
+		//public void DieInteraction(int index, bool enabled)
+		//{
+		//	_dices[index].EnabledButton(enabled);
+		//}
 
 
-    }
+	}
 }

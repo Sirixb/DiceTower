@@ -92,5 +92,14 @@ namespace DiceTowerNew
         {
             EnemyUIControl.OnBetIncreased();
         }
+
+        /// <summary>
+        /// Change Warlock text material if player attack missed.
+        /// </summary>
+        /// <param name="wasPlayerAttackMissed"></param>
+        public void ChangeTextMaterial(bool wasPlayerAttackMissed)
+        {
+            (EnemyUIControl as WarlockBossEnemyUIControl)?.ChangeTextMaterial(wasPlayerAttackMissed);
+        }
     }
 }

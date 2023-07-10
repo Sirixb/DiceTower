@@ -1,22 +1,20 @@
 ﻿using DG.Tweening;
-using DiceTower;
-using DiceTower.Minigames.TilesAndTraps;
 using Doozy.Runtime.Reactor.Animators;
-using Doozy.Runtime.UIManager.Containers;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using TMPro;
 using UnityEngine;
-using UnityEngine.Events;
-using UnityEngine.UIElements;
+using UnityEngine.UI;
 
-namespace DiceTowerNew 
+namespace DiceTowerNew
 {
     public abstract class CombatUIBase : RoomUIBase
     {
         [Header("Base Fields")]
+        [SerializeField] protected Image _background;
         [SerializeField] protected PlayerStatsUI _statsUI;
         [SerializeField] protected PlayerDiceUIControl _diceUI;
 
@@ -27,7 +25,8 @@ namespace DiceTowerNew
 
         [Space(15)]
         [SerializeField] protected CombatActivityResultUIControl _combatResult;
-        [SerializeField] protected UIAnimator _feedbackUIAnimator;
+        [SerializeField] protected UIAnimator _feedbackUIAnimator, _extraDamageFeedbackAnimator;
+        [SerializeField] protected TMP_Text _extraDamageFeedbackText;
         [SerializeField] protected CanvasGroup playerDiceCanvasGroup;
 
         //[SerializeField] protected PlayerDieUI dieFacingPrefab;
@@ -56,6 +55,13 @@ namespace DiceTowerNew
         {
             _feedbackUIAnimator.gameObject.SetActive(false);
             dieFacingParent.gameObject.SetActive(false);
+            _extraDamageFeedbackText.gameObject.SetActive(false);
+            _background.gameObject.SetActive(true);
+
+            // Modify the background depth to be in back of every 3D element (simulating order in layer with 3D elements)
+            var position = _background.transform.position;
+            position.z = Consts.BackgroundDepth;
+            _background.transform.position = position;
 
             // If the BetUIControl is showing popUps, configure the bet UI
             BetUIControl.UIContainer.gameObject.SetActive(IsShowingDoublePopUps);
@@ -273,7 +279,7 @@ namespace DiceTowerNew
         //    };
         //}
         
-        public async Task ShowDice3DFacing(bool playerWon, PairCompare pairCompare) 
+        public async Task ShowDice3DFacing(bool playerWon, PairCompare pairCompare, int? weaknessAdventage = null) 
         {
             dieFacingParent.gameObject.SetActive(true);
 
@@ -286,30 +292,72 @@ namespace DiceTowerNew
             await DiceUI.DiceController3D.SetDiceParent(diePlayerFacingParent, pairCompare.PlayerDieIndex, true, 0.5f);
 
             // Wait until the dice are in their corresponding parents
-            while ((Vector2)playerDieReference.transform.localPosition != Vector2.zero
-                && (Vector2)enemyDieReference.transform.localPosition != Vector2.zero)
+            while (playerDieReference.transform.localPosition.x != 0
+                && enemyDieReference.transform.localPosition.x != 0)
             {
                 await Task.Yield();
+            }
+
+            // Show player extra damage if it has
+            if (weaknessAdventage is not null and > 0)
+            {
+                var damageEffect = weaknessAdventage.Value;
+                playerDieReference.transform.DOShakeScale(0.25f);
+                playerDieReference.UpdateDesireFace((pairCompare.PlayerDieValue + damageEffect).ToString());
+                ShowExtraDamageFeedback(damageEffect.ToString());
             }
 
             // Wait a time to show the dice facing
-            await Task.Delay(1250);
+            await Task.Delay(500);
 
-            // Change the parent of the dice to the dieFacing moving to the center of the screen
-            _enemyDiceController3D.SetDiceParent(dieFacingParent, pairCompare.EnemyIndex, pairCompare.EnemyDiceAndThresholdIndex, true, 1f, Ease.InElastic);
-            await DiceUI.DiceController3D.SetDiceParent(dieFacingParent, pairCompare.PlayerDieIndex, true, 1f, Ease.InElastic);
+            //// Change the parent of the dice to the dieFacing moving to the center of the screen
+            //_enemyDiceController3D.SetDiceParent(dieFacingParent, pairCompare.EnemyIndex, pairCompare.EnemyDiceAndThresholdIndex, true, 1f, Ease.InElastic);
+            //await DiceUI.DiceController3D.SetDiceParent(dieFacingParent, pairCompare.PlayerDieIndex, true, 1f, Ease.InElastic);
 
-            while ((Vector2)playerDieReference.transform.position != (Vector2)dieFacingParent.position
-                && (Vector2)enemyDieReference.transform.position != (Vector2)dieFacingParent.position)
+            //while (playerDieReference.transform.position.x != dieFacingParent.position.x
+            //    && enemyDieReference.transform.position.x != dieFacingParent.position.x)
+            //{
+            //    await Task.Yield();
+            //}
+
+            
+            var YScale = (playerWon ? playerDieReference : enemyDieReference).transform.localScale.y;
+            (playerWon ? playerDieReference : enemyDieReference).transform.DOScale(YScale * 1.25f, 0.4f).SetEase(Ease.OutElastic);
+            (playerWon ? enemyDieReference  : playerDieReference).transform.DOScale(YScale * 0.75f, 0.4f);
+
+            await Task.Delay(500);
+            playerDieReference.transform.DOMoveX(playerDieReference.transform.position.x - 100, 0.5f);
+            enemyDieReference.transform.DOMoveX(enemyDieReference.transform.position.x + 100, 0.5f);
+
+            await Task.Delay(750);
+            (playerWon ? enemyDieReference : playerDieReference).SetActiveDie(false);
+            (!playerWon ? enemyDieReference : playerDieReference).SetActiveDie(false);
+        }
+
+        public void ShowExtraDamageFeedback(string damageText)
+        {
+            _extraDamageFeedbackText.gameObject.SetActive(true);
+
+            if (!string.IsNullOrEmpty(damageText))
             {
-                await Task.Yield();
+                _extraDamageFeedbackText.text = $"Extra Damage +{damageText}";
+                _extraDamageFeedbackAnimator.Play();
+
+                if (_waitForFeedbackEnds is null)
+                {
+                    _waitForFeedbackEnds = StartCoroutine(WaitForEndAnimation());
+                }
             }
 
-            (playerWon ? enemyDieReference : playerDieReference).SetActiveDie(false);
-            (playerWon ? playerDieReference : enemyDieReference).transform.DOShakeScale(0.25f);
-
-            await Task.Delay(1000);
-            (!playerWon ? enemyDieReference : playerDieReference).SetActiveDie(false);
+            #region ShowDamageFeedback - Internal
+            IEnumerator WaitForEndAnimation()
+            {
+                yield return new WaitForSeconds(2);
+                _extraDamageFeedbackAnimator.Stop();
+                _extraDamageFeedbackText.gameObject.SetActive(false);
+                _waitForFeedbackEnds = null;
+            }
+            #endregion ShowDamageFeedback - Internal
         }
 
         public void HideDiceFacing() 

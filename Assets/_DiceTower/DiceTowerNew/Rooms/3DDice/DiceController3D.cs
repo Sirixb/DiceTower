@@ -107,7 +107,7 @@ namespace DiceTowerNew
 			for (int i = 0; i < requiredDice; i++)
 			{
 				Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
-				dice3d.name += (i + 1).ToString();
+                dice3d.name += (i + 1).ToString();
 				dice3d.Config(EntityDiceType.Player, i/* equipmentDiceFace[i].EntityDiceType */, equipmentDiceFace[i].Effect);
 
 				// Assign icon and face number
@@ -139,32 +139,42 @@ namespace DiceTowerNew
 
 			if (isUsingWorldDieAngles)
 			{
-				dice3D.RotateDirectly(selectedFaceIndex);
-            }
+
+                // Modify the die depth to be in front of every 3D element (simulating order in layer with 3D elements)
+                var position = dice3D.transform.position;
+                position.z = Consts.DieDepth - dieIndex;
+                dice3D.transform.position = position;
+
+                dice3D.RotateDirectly(selectedFaceIndex);
+			}
             else
 			{ 
 				dice3D.RotateOnSimulate(selectedFaceIndex);
 			}
 
+			// Move and scale the dice to the new parent
             var realHeight = (1 * newParent.rect.height) / dice3D.DieBound.size.y;
             if (timeToArrive > 0)
             {
-				var isTargetReached = (movement: false, rotation: false);
+				var isTargetReached = (movementX: false, movementY: false, rotation: false);
 
-                var moveTweener = dice3D.transform.DOLocalMove(Vector3.zero, timeToArrive).SetEase(ease);
-				moveTweener.onComplete += () => isTargetReached.movement = true;
+                var moveTweenerX = dice3D.transform.DOLocalMoveX(0, timeToArrive).SetEase(ease);
+				moveTweenerX.onComplete += () => isTargetReached.movementX = true;
+				
+				var moveTweenerY = dice3D.transform.DOLocalMoveY(0, timeToArrive).SetEase(ease);
+				moveTweenerY.onComplete += () => isTargetReached.movementY = true;
 
-                var rotationTweener = dice3D.transform.DOScale(Vector3.one * realHeight, timeToArrive);
+                var rotationTweener = dice3D.transform.DOScale(realHeight, timeToArrive);
                 rotationTweener.onComplete += () => isTargetReached.rotation = true;
 
-				while (!isTargetReached.movement && !isTargetReached.rotation)
+				while (!isTargetReached.movementX && !isTargetReached.movementY && !isTargetReached.rotation)
 				{
 					await Task.Yield();
 				}
             }
             else
             {
-                dice3D.transform.localPosition = Vector3.zero;
+                dice3D.transform.localPosition = Vector2.zero;
 				dice3D.transform.localScale = Vector3.one * realHeight;
             }
 
@@ -349,7 +359,10 @@ namespace DiceTowerNew
 			{ 
 				foreach (var dice in dices)
 				{
-					DestroyImmediate(dice.gameObject);
+					if (dice != null && dice.gameObject != null)
+					{ 
+						DestroyImmediate(dice.gameObject);
+					}
 				}
 				dices.Clear();
 			}

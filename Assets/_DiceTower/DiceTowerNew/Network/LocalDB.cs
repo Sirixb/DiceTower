@@ -242,6 +242,14 @@ namespace DiceTowerNew
                 }
             }
             UnityEngine.Debug.Log("Total: " + total + ", Locked: " + _unlockableEquipment.Count);
+
+            // DUMMY CONFIGURATION
+            //foreach (var item in _equipmentDatabase)
+            //{
+            //    item.Value.ForEach(x => x.Effect = Effect.Poison);
+            //}
+            // DUMMY CONFIGURATION
+
             //         // REMOVE THIS!
             //WriteUnlockedEquipment(EquipmentType.Belt, BeltEquipment.MiddleComfort);
 
