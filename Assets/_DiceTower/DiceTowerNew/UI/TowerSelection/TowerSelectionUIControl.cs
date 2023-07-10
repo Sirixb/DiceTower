@@ -22,6 +22,15 @@ namespace DiceTowerNew
         [SerializeField] private GameObject backButton;
         [SerializeField] private GameObject popUpRejected;
 
+        [SerializeField] private List<TowersButtonWithKeys> TowersButtons;
+
+        [System.Serializable]
+        public class TowersButtonWithKeys
+        {
+            public GameObject Tower;
+            public GameObject TowerLocked;
+        }
+
         private void OnEnable()
         {
             Init(null, null);
@@ -40,7 +49,21 @@ namespace DiceTowerNew
             _towerListUi.Init(OnTowerSelected);
             _towerSelected.OnPlayTower = OnPlayTower;
             ShowScreen(Screen.TowerList);
-
+            int currentPlayerKeys = PlayerPrefs.GetInt("Keys", 0);
+            for (int i = 0; i < TowersButtons.Count; i++)
+            {
+                TowerUI towerUi = TowersButtons[i].Tower.GetComponent<TowerUI>();
+                if (towerUi?.NecesaryKeys <= currentPlayerKeys)
+                {
+                    TowersButtons[i].TowerLocked.SetActive(false);
+                    TowersButtons[i].Tower.SetActive(true);
+                }
+                else
+                {
+                    TowersButtons[i].Tower.SetActive(false);
+                    TowersButtons[i].TowerLocked.SetActive(true);
+                }
+            };
         }
 
         public void OnTowerSelected(int towerIndex)
