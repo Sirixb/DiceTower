@@ -12,6 +12,7 @@ namespace DiceTowerNew
         // TODO: remove this, load the images from the assetDatabase
         [SerializeField] private Sprite[] _towerImages;
         [SerializeField] private Image _towerBackgoundImage;
+        [SerializeField] private Transform[] _ambientElementsPosition;
         public Action<int> OnPlayTower { get; set; }
 
         private int _index;
@@ -21,11 +22,18 @@ namespace DiceTowerNew
             _towerBackgoundImage.sprite = _towerImages.ElementAtOrDefault(index);
 
             string idEffect = Consts.VFX.IDs.GetTowerEffectID(index);
-            VFXManager.SpawnVFX(idEffect, Vector3.zero, transform);
-            if(_index == 2)
+            if (index == 0)
             {
-                VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_AmbientTower, transform.position, transform);
-
+                VFXManager.SpawnVFX(idEffect, _ambientElementsPosition[0].position, _ambientElementsPosition[0].transform);
+            } else if (index == 1)
+            {
+                VFXManager.SpawnVFX(idEffect, _ambientElementsPosition[1].position, _ambientElementsPosition[1].transform);
+            } else if(index == 2)
+            {
+                VFXManager.SpawnVFX(idEffect,_ambientElementsPosition[2].position, _ambientElementsPosition[2].transform);
+                VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_AmbientTower, _ambientElementsPosition[3].position, _ambientElementsPosition[3].transform);
+                VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_AmbientTower, _ambientElementsPosition[4].position, _ambientElementsPosition[4].transform);
+                VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_AmbientTower, _ambientElementsPosition[5].position, _ambientElementsPosition[5].transform);
             }
         }
 
@@ -36,8 +44,10 @@ namespace DiceTowerNew
 
         private void OnDisable()
         {
-            
-            VFXManager.ClearVFX();
+            if(VFXManager.GetVFXList().Count > 0)
+            {
+                VFXManager.ClearVFX();
+            }
         }
     }
 }

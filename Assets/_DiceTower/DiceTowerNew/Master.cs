@@ -29,6 +29,7 @@ namespace DiceTowerNew
             _assetDatabase = new GameAssetsManager();
             _poolManager = new PoolManager(_assetDatabase);
             _audioManager = new AudioManager(this, _assetDatabase, transform);
+            _vfxManager = new VFXManager(_assetDatabase, _poolManager);
 
             _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler(_assetDatabase));
 
@@ -36,7 +37,6 @@ namespace DiceTowerNew
 
             Application.targetFrameRate = 60;
 
-            _vfxManager = new VFXManager(_assetDatabase, _poolManager);
 
             //var fvx = VFXManager.GetVFX(Consts.VFX.IDs.ClickButtom);
             //Instantiate(fvx, transform.position, Quaternion.identity);

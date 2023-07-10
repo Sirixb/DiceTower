@@ -47,5 +47,10 @@ namespace DiceTowerNew
             }
             _VFXList.Clear();
         }
+
+        public static List<VFXControl> GetVFXList()
+        {
+            return _VFXList;
+        }
     }
 }

@@ -45,6 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  size: 1
+  sortingLayer: Game
+  orderInLayer: 20
 --- !u!1 &2530969156156558972
 GameObject:
   m_ObjectHideFlags: 0
@@ -98,7 +101,7 @@ ParticleSystem:
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
   looping: 1
-  prewarm: 0
+  prewarm: 1
   playOnAwake: 1
   useUnscaledTime: 0
   autoRandomSeed: 1
@@ -14527,6 +14530,11 @@ PrefabInstance:
       propertyPath: ColorModule.gradient.maxGradient.m_NumAlphaKeys
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 1460341072873817047, guid: 0dfdf46d8ffa3554b87df1a6ec9b2891,
+        type: 3}
+      propertyPath: orderInLayer
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1673136123470718475, guid: 0dfdf46d8ffa3554b87df1a6ec9b2891,
         type: 3}
       propertyPath: m_RootOrder
@@ -14761,6 +14769,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5453181896005092978, guid: 5b235ad095d3320499b4ae807047d1db,
+        type: 3}
+      propertyPath: prewarm
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 5b235ad095d3320499b4ae807047d1db, type: 3}

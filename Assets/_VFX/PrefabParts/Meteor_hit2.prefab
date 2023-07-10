@@ -19566,6 +19566,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  size: 1
+  sortingLayer: Game
+  orderInLayer: 20
 --- !u!1 &1380454457172176
 GameObject:
   m_ObjectHideFlags: 0
@@ -34300,6 +34303,11 @@ PrefabInstance:
     - target: {fileID: 1422598338226707536, guid: 9fbed5adf52d7d44398ef66dd240a9c4,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1679476792702072126, guid: 9fbed5adf52d7d44398ef66dd240a9c4,
+        type: 3}
+      propertyPath: orderInLayer
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

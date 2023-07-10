@@ -4826,6 +4826,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  size: 1
+  sortingLayer: Game
+  orderInLayer: 20
 --- !u!1 &7105155077814484736
 GameObject:
   m_ObjectHideFlags: 0
@@ -4843,7 +4846,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &6577474142698984956
 Transform:
   m_ObjectHideFlags: 0
@@ -9653,7 +9656,7 @@ PrefabInstance:
     - target: {fileID: 7688092312281352448, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7688092312281352450, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
@@ -9664,6 +9667,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Layer
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7688092312769055544, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7688092313498988545, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
@@ -9730,6 +9738,16 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7688092313498988550, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7688092313498988551, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7688092313664824266, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
       propertyPath: InitialModule.startSize.scalar
@@ -9759,6 +9777,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Layer
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7688092313664824271, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7831022367205925851, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
