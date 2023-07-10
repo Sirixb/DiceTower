@@ -8,13 +8,8 @@ using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
-    public enum DialoguePosition
-    {
-        Top,
-        MiddleLeft,
-        MiddleRight,
+  
 
-    }
     // This class will take the heavy duty of simplifying the communication between FTUE system and rest of the game systems.
     public class FTUEMediator : MonoBehaviour
     {
@@ -28,7 +23,10 @@ namespace DiceTowerNew
         [SerializeField] private TextMeshProUGUI _dialogueText;
         [SerializeField] private Image _screenBlockerImage;
         [SerializeField] private RectTransform _dialogueFrameContainer;
-        
+        [SerializeField] private Image _mentorImage;
+
+        [SerializeField] private Sprite[] _mentorSprites;
+
         public Button DialogueButton => _dialogueButton;
 
         public void GoToBattleScreen()
@@ -51,7 +49,7 @@ namespace DiceTowerNew
             BackButtonEnable(false);
         }
 
-        public void SetDialogue(string txt, DialoguePosition position)
+        public void SetDialogue(string txt, DialoguePosition position, MentorState reaction = MentorState.Neutral)
         {
             if (!_dialogueFrameContainer.gameObject.activeInHierarchy)
             {
@@ -62,15 +60,13 @@ namespace DiceTowerNew
             {
                 case DialoguePosition.Top:
                     break;
-                case DialoguePosition.MiddleLeft:
+                case DialoguePosition.Right:
                     _dialogueFrameContainer.anchoredPosition = new Vector2();
-
-                    break;
-                case DialoguePosition.MiddleRight:
                     break;
             }
 
             _dialogueText.text = txt;
+
         }
 
         public void DisableDialogue()
