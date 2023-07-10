@@ -17,7 +17,8 @@ namespace DiceTowerNew
             {
                 Intro,
                 ShowClickStealButton,
-                ShowStealCaught
+                ShowStealCaught,
+                OnPVPWin
             };
         }
 
@@ -75,7 +76,7 @@ namespace DiceTowerNew
                     OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center, new Vector2(0, 100));
                     Mediator.DialogueControl.DialogueButton.onClick.AddListener(OnClose);
 
-                    void OnClose()
+                    async void OnClose()
                     {
                         Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
@@ -83,6 +84,7 @@ namespace DiceTowerNew
                         Mediator.DialogueControl.Hide();
                         Mediator.ScreenBlockerEnable(false);
 
+                        await OnNextStep();
                     }
 
                 }
@@ -97,13 +99,11 @@ namespace DiceTowerNew
                 await Task.Yield();
             }
 
-            await OnNextStep();
         }
 
         private async Task ShowStealCaught()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
 
             ListenToEvent(GameEvent.OnStealResult, async msg => 
             {
@@ -111,15 +111,53 @@ namespace DiceTowerNew
 
                 if(stealResult == PVPStealResultType.FailAndFight)
                 {
+                    Mediator.ScreenBlockerEnable(true);
                     OnShowNextDialoge(MentorState.Severe, DialoguePosition.Bottom);
+
+                    var cont = false;
+
+                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(() => 
+                    {
+                        Mediator.DialogueControl.Hide();
+                        Mediator.ScreenBlockerEnable(false);
+
+                        cont = true;
+                    });
+
+                    while (!cont)
+                    {
+                        await Task.Yield();
+                    }
+
+                    await OnNextStep();
                 }
             });
+        }
 
-           
-            while (true)
+        private async Task OnPVPWin()
+        {
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+            ListenToEvent(GameEvent.OnCombatWin, async msg =>
             {
-                await Task.Yield();
-            }
+                var cont = false;
+
+                Mediator.ScreenBlockerEnable(true);
+                OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
+
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+                {
+                    Mediator.DialogueControl.Hide();
+                    Mediator.ScreenBlockerEnable(false);
+
+                    cont = true;
+                });
+
+                while (!cont)
+                {
+                    await Task.Yield();
+                }
+            });
         }
 
         public override void OnCancelActivity()
