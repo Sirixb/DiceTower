@@ -36,6 +36,8 @@ namespace DiceTowerNew
         {
             base.OnInitialized(runData, roomData);
 
+            EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
+
             // Yield necessary to wait monobehaviour Start functions complete their calls
             await Task.Yield();
 
@@ -122,8 +124,6 @@ namespace DiceTowerNew
 
         private async void S2C_ReqPVPStealDieRollReceive(S2C_ReqPVPStealRollDie msg)
         {
-            await EventsNotifier.OnTriggerEvent(this, GameEvent.OnStealResult, msg.StealResultType);
-
             if (msg.Success == ErrorCode.Success)
             {
                 _stealResult = msg.StealResultType;
@@ -157,12 +157,16 @@ namespace DiceTowerNew
                 switch (msg.StealResultType)
                 {
                     case PVPStealResultType.NemesisStolen:
+                        await EventsNotifier.OnTriggerEvent(this, GameEvent.OnStealResult, msg.StealResultType);
+
                         CheckRoomActivityStatus();
                         break;
 
                     case PVPStealResultType.FailAndScape:
                         RoomUI.ShowNotStealAndScapePopUp();
                         await Task.Delay((int)(Consts.WaitToShowStealFailButEscape * 1000));
+
+                        await EventsNotifier.OnTriggerEvent(this, GameEvent.OnStealResult, msg.StealResultType);
 
                         CheckRoomActivityStatus();
                         break;
@@ -172,6 +176,8 @@ namespace DiceTowerNew
 
                         RoomUI.ShowCaughtPopUp();
                         await Task.Delay((int)(Consts.WaitToShowStealcaught * 1000));
+
+                        await EventsNotifier.OnTriggerEvent(this, GameEvent.OnStealResult, msg.StealResultType);
 
                         RoomUI.DiceUI.SetActiveRollDiceButton(true);
                         RoomUI.DiceUI.InteractableRollDiceButton(true);
@@ -368,6 +374,9 @@ namespace DiceTowerNew
             _playerDecision = PVPPlayerDecision.None;
             _stealResult = PVPStealResultType.None;
             Debug.Log("Closing PVP room");
+
+            EventsNotifier.DeleteEvent(this, GameEvent.OnCombatWin);
+
         }
     }
 }

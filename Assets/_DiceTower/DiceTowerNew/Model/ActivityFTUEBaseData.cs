@@ -15,7 +15,9 @@ namespace DiceTowerNew
         PVPRoom,
         NPCRoom,
         TowerSelection,
-        LevelSelection
+        LevelSelection,
+        BossRoom,
+        UpgradeScreen
     }
 
     public class ActivityFTUEBaseData

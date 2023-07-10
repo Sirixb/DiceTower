@@ -26,6 +26,16 @@ namespace DiceTowerNew
 
     }
 
+    public class BossFTUEData : ActivityFTUEBaseData
+    {
+
+    }
+
+    public class UpgradeFTUEData : ActivityFTUEBaseData
+    {
+
+    }
+
     public class CombatFTUEData : ActivityFTUEBaseData
     {
 

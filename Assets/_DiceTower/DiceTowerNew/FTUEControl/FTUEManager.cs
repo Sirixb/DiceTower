@@ -50,6 +50,8 @@ namespace DiceTowerNew
                 { typeof(IntroFTUEData), _activities[0] },
                 { typeof(CombatFTUEData), _activities[1] },
                 { typeof(PVPFTUEData), _activities[2] },
+                { typeof(BossFTUEData), _activities[3] },
+                { typeof(UpgradeFTUEData), _activities[4] },
             };
 
             for (int i = 0; i < _activitiesByTypeData.Count; i++)
@@ -60,9 +62,10 @@ namespace DiceTowerNew
             _eventsNotifier.AddListener(GameEvent.OnLevelSelected, OnCurrentTowerFloor); // TODO
             _eventsNotifier.AddListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
             _eventsNotifier.AddListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
-            _eventsNotifier.AddListener(GameEvent.OnEnterHomeScreen, null); // TODO
-            _eventsNotifier.AddListener(GameEvent.OnEnterEquipmentUpgradeScreen, null); // TODO
+            _eventsNotifier.AddListener(GameEvent.OnEnterBossRoom, OnEnterBossRoom); 
+            _eventsNotifier.AddListener(GameEvent.OnTowerEnd, OnTowerEnd);
 
+            
             RunActivity(0);
         }
 
@@ -100,6 +103,20 @@ namespace DiceTowerNew
             _eventsNotifier.RemoveListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
 
             await RunActivity(2);
+        }
+
+        private async Task OnEnterBossRoom(object msg)
+        {
+            _eventsNotifier.RemoveListener(GameEvent.OnEnterPVPRoom, OnEnterBossRoom);
+
+            await RunActivity(3);
+        }
+
+        private async Task OnTowerEnd(object msg)
+        {
+            _eventsNotifier.RemoveListener(GameEvent.OnTowerEnd, OnTowerEnd);
+
+            await RunActivity(4);
         }
 
 
