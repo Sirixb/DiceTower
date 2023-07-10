@@ -11,6 +11,7 @@ namespace DiceTowerNew
     public class UpgradeFTUEActivity : FTUEActivtyBase<UpgradeFTUEData>
     {
         [SerializeField] private Button _upgradeButton;
+        [SerializeField] private HomeController _home;
 
         protected override void Config(out Func<Task>[] steps)
         {
@@ -59,6 +60,7 @@ namespace DiceTowerNew
 
                 _upgradeButton.gameObject.SetActive(false);
 
+                _home.GoToUpgradeScreen();
             }
 
 

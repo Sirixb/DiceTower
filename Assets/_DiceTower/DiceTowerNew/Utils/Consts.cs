@@ -16,8 +16,8 @@ namespace DiceTowerNew
         public const float WaitToShowStealFailButEscape = 2f;
         public const float WaitToShowStealcaught = 2f;
         public const float WaitToShowNPCDialogue = 2f;
-        public const float WaitToShowRPSHand = 3f;
-        public const float WaitToAbleEnemyInteract = 2f;
+        public const float WaitToShowRPSHand = 2f;
+        public const float WaitToAbleEnemyInteract = 0.25f;
         public const float WaitToAbleDialogueButtonInteract = 0.75f;
         public const float WaitToShowDialogue = 1f;
 
