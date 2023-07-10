@@ -41,6 +41,8 @@ namespace DiceTowerNew
                 Mediator.DialogueControl.Hide();
 
                 cont = true;
+
+                await OnNextStep();
             });
 
             while (!cont)
@@ -48,7 +50,6 @@ namespace DiceTowerNew
                 await Task.Yield();
             }
 
-            await OnNextStep();
         }
 
         private async Task ShowClickStealButton()
@@ -101,6 +102,9 @@ namespace DiceTowerNew
 
         private async Task ShowStealCaught()
         {
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+
             ListenToEvent(GameEvent.OnStealResult, async msg => 
             {
                 var stealResult = (PVPStealResultType)msg;

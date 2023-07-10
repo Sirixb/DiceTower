@@ -649,7 +649,7 @@ namespace DiceTowerNew
 			// In each sub-class, check if the room activity is finished calling the specific sub-class request
 		}
 
-        protected void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
+        protected async void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
         {
             if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
             {
@@ -660,7 +660,7 @@ namespace DiceTowerNew
                 if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
                 {
                     Debug.Log("Room is clear, player wins!");
-                    EventsNotifier.OnTriggerEvent(this, GameEvent.OnCombatWin);
+                    await EventsNotifier.OnTriggerEvent(this, GameEvent.OnCombatWin);
 
                     OnRoomActivityFinished.Invoke(msg.ResultInfo);
                 }

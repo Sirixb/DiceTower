@@ -99,7 +99,7 @@ namespace DiceTowerNew
             }
             else
             {
-                Debug.LogError($"Owner doesn't exist");
+                Debug.LogError($"Owner for event '{evt}', doesn't exist");
             }
         }
 
