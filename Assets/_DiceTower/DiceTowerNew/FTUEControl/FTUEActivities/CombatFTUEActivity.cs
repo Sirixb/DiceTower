@@ -27,13 +27,13 @@ namespace DiceTowerNew
 
         private IEnumerator Intro(Action onExitStep)
         {
-            OnShowNextDialoge(DialoguePosition.Top);
+            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
             yield return null;
             Mediator.BackButtonEnable(false);
             Mediator.ScreenBlockerEnable(true);
 
-            Mediator.DialogueButton.onClick.AddListener(() =>
+            Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
             {
 
                 onExitStep();
@@ -42,7 +42,7 @@ namespace DiceTowerNew
 
         private IEnumerator Second(Action onExitStep)
         {
-            OnShowNextDialoge(DialoguePosition.Top);
+            OnShowNextDialoge(MentorState.Happy, DialoguePosition.Center);
 
             yield return null;
             Mediator.ScreenBlockerEnable(true);
@@ -50,9 +50,9 @@ namespace DiceTowerNew
 
         private IEnumerator ShowAskToSwipe(Action onExitStep)
         {
-            OnShowNextDialoge(DialoguePosition.Top);
+            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             yield return null;
             Mediator.ScreenBlockerEnable(false);
@@ -61,7 +61,7 @@ namespace DiceTowerNew
             {
                 if (Input.GetMouseButtonDown(0))
                 {
-                    Mediator.DisableDialogue();
+                    Mediator.DialogueControl.Hide();
                     onExitStep();
                 }
                 yield return null;
@@ -75,9 +75,9 @@ namespace DiceTowerNew
             void ShowBad(object msg)
             {
                 Mediator.ScreenBlockerEnable(true);
-                OnShowNextDialoge(DialoguePosition.Top);
+                OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
-                Mediator.DialogueButton.onClick.AddListener(() =>
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
                 {
                     onExitStep();
                 });
@@ -91,17 +91,18 @@ namespace DiceTowerNew
         private IEnumerator ShowDoubleYourBet(Action onExitStep)
         {
             Mediator.ScreenBlockerEnable(false);
-            Mediator.DisableDialogue();
+            Mediator.DialogueControl.Hide();
 
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            OnShowNextDialoge(DialoguePosition.Top);
+            Debug.LogError("TODO");
+            OnShowTooltip(4, new PositionConfig(), default);
 
             while (true)
             {
                 if (Input.GetMouseButtonDown(0))
                 {
-                    Mediator.DisableDialogue();
+                    Mediator.DialogueControl.Hide();
 
                     onExitStep();
                 }
@@ -111,14 +112,14 @@ namespace DiceTowerNew
 
         private IEnumerator ShowOnWinBattle(Action onExitStep)
         {
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             ListenToEvent(GameEvent.OnCombatWin, _ =>
             {
-                OnShowNextDialoge(DialoguePosition.Top);
+                OnShowNextDialoge( MentorState.Cocky, DialoguePosition.Bottom);
                 Mediator.ScreenBlockerEnable(true);
 
-                Mediator.DialogueButton.onClick.AddListener(() =>
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
                 {
                     onExitStep();
                 });
@@ -129,11 +130,11 @@ namespace DiceTowerNew
 
         private IEnumerator ShowWinBattleNextText(Action onExitStep)
         {
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            OnShowNextDialoge(DialoguePosition.Top);
+            OnShowNextDialoge(MentorState.Happy, DialoguePosition.Bottom);
 
-            Mediator.DialogueButton.onClick.AddListener(() =>
+            Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
             {
                 onExitStep();
             });
@@ -143,15 +144,15 @@ namespace DiceTowerNew
 
         private IEnumerator ShowWinBattleFinalText(Action onExitStep)
         {
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
-            Mediator.DialogueButton.onClick.AddListener(FinalTex);
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+            Mediator.DialogueControl.DialogueButton.onClick.AddListener(FinalTex);
 
             void FinalTex()
             {
-                Mediator.DisableDialogue();
+                Mediator.DialogueControl.Hide();
                 Mediator.ScreenBlockerEnable(false);
 
-                Mediator.DialogueButton.onClick.RemoveAllListeners();
+                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
                 onExitStep();
 
             }

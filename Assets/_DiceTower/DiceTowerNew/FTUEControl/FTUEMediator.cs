@@ -19,16 +19,21 @@ namespace DiceTowerNew
         [SerializeField] private HomeController _homeController;
         [SerializeField] private Button _backButton;
         [SerializeField] private Button _towerSelectionBackButton;
-        [SerializeField] private Button _dialogueButton;
         [SerializeField] private TextMeshProUGUI _dialogueText;
         [SerializeField] private Image _screenBlockerImage;
         [SerializeField] private RectTransform _dialogueFrameContainer;
         [SerializeField] private Image _mentorImage;
 
+        [SerializeField] private FTUEDialogueUIControl _dialogueControl;
         [SerializeField] private Sprite[] _mentorSprites;
 
-        public Button DialogueButton => _dialogueButton;
 
+        [SerializeField] public FTUEDialogueUIControl DialogueControl => _dialogueControl;
+
+        private void Awake()
+        {
+            _dialogueControl.Init();
+        }
         public void GoToBattleScreen()
         {
 
@@ -47,31 +52,6 @@ namespace DiceTowerNew
 
             _homeController._Game();
             BackButtonEnable(false);
-        }
-
-        public void SetDialogue(string txt, DialoguePosition position, MentorState reaction = MentorState.Neutral)
-        {
-            if (!_dialogueFrameContainer.gameObject.activeInHierarchy)
-            {
-                _dialogueFrameContainer.gameObject.SetActive(true);
-            }
-
-            switch (position)
-            {
-                case DialoguePosition.Top:
-                    break;
-                case DialoguePosition.Right:
-                    _dialogueFrameContainer.anchoredPosition = new Vector2();
-                    break;
-            }
-
-            _dialogueText.text = txt;
-
-        }
-
-        public void DisableDialogue()
-        {
-            _dialogueFrameContainer.gameObject.SetActive(false);
         }
 
         public void GoToTowerSelectionScreen()

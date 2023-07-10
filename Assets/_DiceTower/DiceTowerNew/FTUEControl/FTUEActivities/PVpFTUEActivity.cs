@@ -22,7 +22,7 @@ namespace DiceTowerNew
             Debug.Log("Enter PVP tutorial");
             
             //Time.timeScale = 0;
-            OnShowNextDialoge(DialoguePosition.Top);
+            OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Center);
 
             yield return null;
         }

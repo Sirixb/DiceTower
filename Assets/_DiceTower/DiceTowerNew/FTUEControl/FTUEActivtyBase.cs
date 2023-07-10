@@ -100,7 +100,7 @@ namespace DiceTowerNew
 
         private void ClearListeners()
         {
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             foreach (var item in _listeners)
             {
@@ -125,15 +125,20 @@ namespace DiceTowerNew
             _stepIndex++;
         }
 
-        protected void OnShowNextDialoge(DialoguePosition framePosition)
+        protected void OnShowNextDialoge(MentorState mentorState, DialoguePosition framePosition, Vector2 frameOffset = default)
         {
-            Mediator.SetDialogue(Data.Dialogue.Texts[_dialogeIndex++], framePosition);
+            Mediator.DialogueControl.SetDialogueText(Data.Dialogue.Texts[_dialogeIndex++], mentorState, framePosition, frameOffset);
         }
 
-        protected void OnShowDialoge(int index, DialoguePosition framePosition)
+        protected void OnShowTooltip(int texIndex, PositionConfig position, Vector2 targetPosition)
+        {
+            Mediator.DialogueControl.ShowToolTip(Data.Dialogue.Texts[texIndex], position, targetPosition);
+        }
+
+        protected void OnShowDialoge(int index, MentorState mentorState, DialoguePosition framePosition, Vector2 frameOffset = default)
         {
             _dialogeIndex = index;
-            Mediator.SetDialogue(Data.Dialogue.Texts[_dialogeIndex++], framePosition);
+            Mediator.DialogueControl.SetDialogueText(Data.Dialogue.Texts[_dialogeIndex++], mentorState, framePosition, frameOffset);
         }
     }
 }

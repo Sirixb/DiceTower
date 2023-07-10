@@ -17,7 +17,7 @@ namespace DiceTowerNew
             steps = new Func<Action, IEnumerator>[]
             {
                 Intro,
-                ShowFirstTower,
+                ShowRaidFirstTower,
                 ShowAbleToSelectLevel
             };
         }
@@ -27,12 +27,12 @@ namespace DiceTowerNew
             Mediator.GoToTowerSelectionScreen();
 
             Debug.Log("Start intro");
-            OnShowNextDialoge(DialoguePosition.Top);
+            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
             yield return null;
             Mediator.BackButtonEnable(false);
 
-            Mediator.DialogueButton.onClick.AddListener(() =>
+            Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
             {
 
                 onExitStep();
@@ -40,18 +40,18 @@ namespace DiceTowerNew
 
         }
 
-        private IEnumerator ShowFirstTower(Action onExitStep)
+        private IEnumerator ShowRaidFirstTower(Action onExitStep)
         {
             Debug.Log("First tower");
-            Mediator.DialogueButton.onClick.RemoveAllListeners();
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             _towerButton.onClick.RemoveAllListeners();
 
             // Show tower icon.
             // Tower dialogue
             _towerButton.gameObject.SetActive(true);
-            Mediator.DisableDialogue();
+            Mediator.DialogueControl.Hide();
 
-            OnShowNextDialoge(DialoguePosition.Top);
+            OnShowNextDialoge(MentorState.Happy, DialoguePosition.Center);
 
 
             _towerButton.onClick.AddListener(() =>
@@ -70,7 +70,7 @@ namespace DiceTowerNew
 
         private IEnumerator ShowAbleToSelectLevel(Action onExitStep)
         {
-            Mediator.DisableDialogue();
+            Mediator.DialogueControl.Hide();
             Mediator.ScreenBlockerEnable(false);
 
             yield return null;

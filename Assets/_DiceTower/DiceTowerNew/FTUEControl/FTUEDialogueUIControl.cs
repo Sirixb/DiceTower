@@ -2,52 +2,145 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
-    public enum DialoguePosition
-    {
-        Top,
-        TopSmallWithTutor,
-        TopSmallWithNoTutor,
-        Center,
-        Right,
-    }
-
-    public enum MentorState
-    {
-        Cocky,
-        Happy,
-        Neutral,
-        Severe,
-    }
-
+ 
     public class FTUEDialogueUIControl : MonoBehaviour
     {
         [SerializeField] private RectTransform _frameRect;
+        [SerializeField] private RectTransform _tooltipframeRect;
         [SerializeField] private Image _mentorImage;
+        [SerializeField] private TextMeshProUGUI _dialogueText;
+        [SerializeField] private TextMeshProUGUI _tooltipText;
+        [SerializeField] private Button _dialogueButton;
 
         [SerializeField] private Sprite[] _mentorStatesSprite;
+        public Button DialogueButton => _dialogueButton;
+
+        private Dictionary<DialoguePosition, RectConfigs> _dialoguePos;
+
+        private enum ArrowDirection
+        {
+            Bottom,
+            Left
+        }
+
+        private struct RectConfigs
+        {
+            public PositionConfig MentorRectConfig { get; set; }
+            public PositionConfig DialogueFrameRectConfig { get; set; }
+
+            public Vector2 ArrowAnchorMin { get; set; }
+            public Vector2 ArrowAnchorMax { get; set; }
+        }
+
+       
+
+        public void Init()
+        {
+            #region CenterConfig
+            var mentorCenterConfig = new PositionConfig()
+            {
+                Left = -250.1144f,
+                Right = 2.599487f,
+                Top = -3.036346f,
+                Bottom = 3.051758e-05f,
+                AnchorMax = new Vector2(0.5902877f, 0.615f),
+                AnchorMin = new Vector2(0f, 0f),
+            };
+
+            var dialogueFramecenterConfig = new PositionConfig()
+            {
+                Left = 0f,
+                Right = 0f,
+                Top = 0f,
+                Bottom = 0f,
+                AnchorMax = new Vector2(0.9101852f, 0.8767472f),
+                AnchorMin = new Vector2(0.08981481f, 0.6522081f),
+            };
+
+
+            var centerConfigs = new RectConfigs()
+            {
+                MentorRectConfig = mentorCenterConfig,
+                DialogueFrameRectConfig = dialogueFramecenterConfig,
+                ArrowAnchorMax = default,
+                ArrowAnchorMin = default
+            };
+            #endregion
+
+            #region BottomConfig
+            var mentorBottomConfig = new PositionConfig()
+            {
+                Left = -312.7574f,
+                Right = 65.24255f,
+                Top = 344.4818f,
+                Bottom = -347.5182f,
+                AnchorMin = new Vector2(0f, 0f),
+                AnchorMax = new Vector2(0.5902877f, 0.615f),
+            };
+
+            var dialogueFrameBottomConfig = new PositionConfig()
+            {
+                Left = 0f,
+                Right = 0f,
+                Top = 0f,
+                Bottom = 0f,
+                AnchorMin = new Vector2(0.3498422f, 0.01007731f),
+                AnchorMax = new Vector2(0.9950346f, 0.2346164f),
+            };
+
+
+            var bottomConfigs = new RectConfigs()
+            {
+                MentorRectConfig = mentorBottomConfig,
+                DialogueFrameRectConfig = dialogueFrameBottomConfig,
+                ArrowAnchorMax = default,
+                ArrowAnchorMin = default
+            };
+            #endregion
+
+            _dialoguePos = new Dictionary<DialoguePosition, RectConfigs>()
+            {
+                { DialoguePosition.Center, centerConfigs },
+                { DialoguePosition.Bottom, bottomConfigs }
+            };
+
+            SetDialogueText("asd", MentorState.Cocky, DialoguePosition.Center, default);
+        }
 
         private void Awake()
         {
-            _mentorImage.rectTransform.anchorMax = new Vector2(0.5902877f, 0.615f);
-            _mentorImage.rectTransform.sizeDelta = new Vector2(2.599487f, 3.051758e-05f);
+            _dialoguePos = new Dictionary<DialoguePosition, RectConfigs>();
         }
 
-        public void SetText(string text, DialoguePosition position, MentorState mentorState)
+        public void SetDialogueText(string text, MentorState mentorState, DialoguePosition position, Vector2 frameOffset)
         {
+            gameObject.SetActive(true);
+            _dialogueText.text = text;
+            _mentorImage.gameObject.SetActive(true);
 
+            SetMentorReaction(mentorState);
+            SetBakedDialoguePosition(_dialoguePos[position]);
         }
 
-
-        private void SetDialoguePosition(Vector2 position)
+        public void ShowToolTip(string text, PositionConfig toolTipPosition, Vector2 TargetAnchoredPos)
         {
-            
+            gameObject.SetActive(true);
+            _tooltipText.text = text;
+            _mentorImage.gameObject.SetActive(false);
+
+            SetPositionConfig(_tooltipframeRect, toolTipPosition);
         }
 
+        public void Hide()
+        {
+            gameObject.SetActive(false);
+        }
 
         public void SetMentorReaction(MentorState reaction)
         {
@@ -68,5 +161,45 @@ namespace DiceTowerNew
             }
         }
 
+        private void SetBakedDialoguePosition(RectConfigs configs)
+        {
+            SetPositionConfig(_mentorImage.rectTransform, configs.MentorRectConfig);
+            SetPositionConfig(_frameRect, configs.DialogueFrameRectConfig);
+        }
+
+        private void SetPositionConfig(RectTransform rect, PositionConfig position)
+        {
+            rect.anchorMin = position.AnchorMin;
+            rect.anchorMax = position.AnchorMax;
+            rect.offsetMax = new Vector2(position.Right, position.Top);
+            rect.offsetMin = new Vector2(position.Left, position.Bottom);
+        }
     }
+
+    public enum DialoguePosition
+    {
+        Center,
+        Bottom,
+    }
+
+    public enum MentorState
+    {
+        Cocky,
+        Happy,
+        Neutral,
+        Severe,
+    }
+
+    public struct PositionConfig
+    {
+        public float Right { get; set; }
+        public float Left { get; set; }
+        public float Top { get; set; }
+        public float Bottom { get; set; }
+
+
+        public Vector2 AnchorMin { get; set; }
+        public Vector2 AnchorMax { get; set; }
+    }
+
 }
