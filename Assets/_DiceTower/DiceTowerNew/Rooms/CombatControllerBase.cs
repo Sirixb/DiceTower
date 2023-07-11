@@ -385,10 +385,10 @@ namespace DiceTowerNew
             EventsNotifier.OnTriggerEvent(this, GameEvent.OnDicePairingEnd);
 
 
-			if (!_isBetAcepted)
-			{
-                RoomUI.SetActiveBetSlider(true);
-            }
+			//if (!_isBetAcepted)
+			//{
+   //             RoomUI.SetActiveBetSlider(true);
+   //         }
         }
 
         protected void PlaySound(ICombatActor actor, StateMachineAnimationType anim)

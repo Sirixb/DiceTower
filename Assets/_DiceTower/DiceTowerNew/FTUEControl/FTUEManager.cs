@@ -69,6 +69,8 @@ namespace DiceTowerNew
             _eventsNotifier.AddListener(GameEvent.OnTowerEnd, OnTowerEnd);
 
             RunActivity(0);
+
+            _mediator.Init();
         }
 
         public void OnExit()

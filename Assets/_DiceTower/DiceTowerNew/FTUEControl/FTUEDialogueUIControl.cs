@@ -112,17 +112,15 @@ namespace DiceTowerNew
                 { DialoguePosition.Center, centerConfigs },
                 { DialoguePosition.Bottom, bottomConfigs }
             };
-
-            SetDialogueText("asd", MentorState.Cocky, DialoguePosition.Center, default);
-        }
-
-        private void Awake()
-        {
-            _dialoguePos = new Dictionary<DialoguePosition, RectConfigs>();
         }
 
         public void SetDialogueText(string text, MentorState mentorState, DialoguePosition position, Vector2 frameOffset)
         {
+            if(_dialoguePos == null)
+            {
+                Init();
+            }
+
             gameObject.SetActive(true);
             _frameRect.gameObject.SetActive(true);
 
