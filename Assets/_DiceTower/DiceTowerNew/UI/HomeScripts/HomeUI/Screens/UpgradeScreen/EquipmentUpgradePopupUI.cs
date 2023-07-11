@@ -60,7 +60,7 @@ namespace DiceTowerNew
             //_equipNameText.text = equipment.EquipmentType + ": " + equipment.EquipValue.Name;
             _equipNameText.text = equipment.EquipValue.Name;
 
-            _levelPregressionAndEffectText.text += "\nEffect: " + equipment.Effect.ToString() + "\n";
+            _levelPregressionAndEffectText.text += "\nEffect: " + equipment.Effect.ToString() + $" x{equipment.ElementMultiplier}" + "\n";
 
             for (int i = 0; i < _dicesText.Length; i++)
             {

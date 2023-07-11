@@ -67,7 +67,8 @@ namespace DiceTowerNew
                     randomFacePosition,
                     dieValue,
                     EntityDiceType.Player,
-                    equipment.Effect);
+                    equipment.Effect,
+                    equipment.ElementMultiplier);
 
                 diceData[i] = (dieValue, equipment.Effect);
             }
@@ -95,7 +96,8 @@ namespace DiceTowerNew
                         randomFacePosition,
                         dieValue,
                         EntityDiceType.Player,
-                        equipment.Effect);
+                        equipment.Effect,
+                        equipment.ElementMultiplier);
 
                     diceData[i] = (dieValue, equipment.Effect);
                 }
@@ -224,7 +226,7 @@ namespace DiceTowerNew
             diceResponse.Dice = diceData;
             diceResponse.Set = GetHighestPossibleValidSet(diceResponse.Dice);
             diceResponse.Enemies = enemies;
-            diceResponse.WeaknessAdventageValue = _db.GetWeaknessAdventageValue();
+            diceResponse.WeaknessAdventageValue = extraDiceData.Select(x=>x.ElementMultiplier).ToList();
             diceResponse.Success = ErrorCode.Success;
             diceResponse.CombatBaseData = combatRoomData;
             diceResponse.IsFirstRoll = isFirstRoll;
@@ -1104,7 +1106,7 @@ namespace DiceTowerNew
                 var weakness = _db.GetEnemyWeakness(nonHumanEnemy.Race);
 
                 // If the player die effect is the same as the weakness, set the advantage to 1
-                nonHumanPairCompare.WeaknessAdvantage = weakness == playerDieEffect ? _db.GetWeaknessAdventageValue() : 0;
+                nonHumanPairCompare.WeaknessAdvantage = weakness == playerDieEffect ? pair.PlayerElementMultiplier : 0;
                 diff -= nonHumanPairCompare.WeaknessAdvantage;
             }
 
