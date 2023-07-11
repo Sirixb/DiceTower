@@ -326,7 +326,22 @@ namespace DiceTowerNew
                         //if (i < 0)
                         {
                             // fix, from 1 to 3
-                            var roomsCount = random.Next(1, 4);
+                            //En los pisos 1-3: deberían salir entre 1 y 3 enemigos.
+                            //Pisos 4 - 6: 2 - 4 Enemigos
+                            //Piso 7: 3 - 4 enemigos
+                            var roomsCount = 0;
+                            if (i <= 3)
+                            {
+                                roomsCount = random.Next(1, 3);
+                            }
+                            else if (i <= 6)
+                            {
+                                roomsCount = random.Next(2, 4);
+                            }
+                            else if (i >= 7)
+                            {
+                                roomsCount = random.Next(3, 4);
+                            }
 
                             // remove the "+3"
                             var count = roomsCount /* + 3 */;
