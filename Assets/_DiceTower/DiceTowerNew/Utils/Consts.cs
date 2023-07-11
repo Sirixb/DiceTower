@@ -265,9 +265,10 @@ namespace DiceTowerNew
 
             public static class IDs
             {
-                public const string Baba = "Baba";
                 public const string Basic_Enemies_Attack = "Basic_Enemies_Attack";
                 public const string Bright_Rulette = "Bright_Rulette";
+                public const string Buff_Dice = "Buff_Dice";
+                public const string Character_Attack = "Character_Attack";
                 public const string ChestVFX = "ChestVFX";
                 public const string ClickButtom = "ClickButtom";
                 public const string Coin_Bright = "Coin_Bright";
@@ -277,14 +278,15 @@ namespace DiceTowerNew
                 public const string Debuff_Dice = "Debuff_Dice";
                 public const string ElectricDice = "ElectricDice";
                 public const string Fire_AmbientTower = "Fire_AmbientTower";
-                public const string Fire_Attack_MISSING = "Fire_Attack_MISSING";
+                public const string Fire_Attack = "Fire_Attack";
                 public const string FireDice = "FireDice";
                 public const string IceDice = "IceDice";
                 public const string Impact_Dice = "Impact_Dice";
-                public const string Impact_Explotion = "Impact_Explotion";
-                public const string InsectAttack_MISSING = "InsectAttack_MISSING";
-                public const string Squareglow_MISSING = "Squareglow_MISSING";
+                public const string InsectAttack = "InsectAttack";
+                public const string Slime_Attack = "Slime_Attack";
+                public const string Squareglow = "Squareglow";
                 public const string Tower_Ambient_Ember = "Tower_Ambient_Ember";
+                public const string Tower_Ambient_BlueEnergy = "Tower_Ambient_BlueEnergy";
                 public const string Tower_Ambient_Leaf = "Tower_Ambient_Leaf";
                 public const string Upgrade = "Upgrade";
                 public const string Venom_Dice = "Venom_Dice";
@@ -302,6 +304,8 @@ namespace DiceTowerNew
                 public const string WaveFire = "WaveFire";
                 public const string Tower_Default_Effect = "Tower_Default_Effect";
 
+
+
                 public static string GetTowerEffectID(int index)
                 {
                     switch (index)
@@ -309,7 +313,7 @@ namespace DiceTowerNew
                         case 0:
                             return Tower_Ambient_Leaf;
                         case 1:
-                            return Tower_Ambient_Leaf;
+                            return Tower_Ambient_BlueEnergy;
                         case 2:
                             return Tower_Ambient_Ember;
                        default:

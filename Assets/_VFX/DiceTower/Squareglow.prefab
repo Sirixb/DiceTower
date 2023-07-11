@@ -9633,6 +9633,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6416801812411240137}
+  - component: {fileID: 1844031279655902842}
   m_Layer: 0
   m_Name: Squareglow
   m_TagString: Untagged
@@ -9656,6 +9657,21 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1844031279655902842
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6416801812411240142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  size: 1
+  sortingLayer: Game
+  orderInLayer: 20
 --- !u!1 &6416801812899311650
 GameObject:
   m_ObjectHideFlags: 0
@@ -14484,7 +14500,6 @@ GameObject:
   - component: {fileID: 6416801813046674427}
   - component: {fileID: 6416801813046674424}
   - component: {fileID: 6416801813046674425}
-  - component: {fileID: 6416801813046674430}
   m_Layer: 0
   m_Name: Particle System (1)
   m_TagString: Untagged
@@ -19299,35 +19314,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6416801813046674428}
   m_CullTransparentMesh: 1
---- !u!114 &6416801813046674430
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6416801813046674428}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 16f0b0b6d0b7542bfbd20a3e05b04ff1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_IsTrail: 0
-  m_Scale3D: {x: 10, y: 10, z: 10}
-  m_AnimatableProperties: []
-  m_Particles:
-  - {fileID: 6416801813046674427}
-  m_MeshSharing: 0
-  m_GroupId: 0
-  m_GroupMaxId: 0
-  m_AbsoluteMode: 0
 --- !u!1 &6416801813143081271
 GameObject:
   m_ObjectHideFlags: 0

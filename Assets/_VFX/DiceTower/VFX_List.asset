@@ -13,14 +13,17 @@ MonoBehaviour:
   m_Name: VFX_List
   m_EditorClassIdentifier: 
   _vfxList:
-  - Name: Baba
-    VFXControl: {fileID: 8400043116146543355, guid: 8dd59e2f9aa6da948a092a9f3970f327,
-      type: 3}
   - Name: Basic_Enemies_Attack
     VFXControl: {fileID: 704537171861246022, guid: 26a48144f2d09664893f527d8982fe35,
       type: 3}
   - Name: Bright_Rulette
     VFXControl: {fileID: -6619423041710580498, guid: df949f732361e2c4c98b03304d69eadf,
+      type: 3}
+  - Name: Buff_Dice
+    VFXControl: {fileID: -4581266254585162845, guid: 5d38fe1504435d44f94ab49f9218ce1f,
+      type: 3}
+  - Name: Character_Attack
+    VFXControl: {fileID: -8029355782761189180, guid: ede2f66c25010f940809677fd70dc839,
       type: 3}
   - Name: ChestVFX
     VFXControl: {fileID: 4078896535457133704, guid: 6c20d2ba22a804243a163851882361d2,
@@ -49,7 +52,7 @@ MonoBehaviour:
   - Name: Fire_AmbientTower
     VFXControl: {fileID: 1460341072873817047, guid: 0dfdf46d8ffa3554b87df1a6ec9b2891,
       type: 3}
-  - Name: Fire_Attack_MISSING
+  - Name: Fire_Attack
     VFXControl: {fileID: 2954354761362622990, guid: 9fbed5adf52d7d44398ef66dd240a9c4,
       type: 3}
   - Name: FireDice
@@ -61,14 +64,20 @@ MonoBehaviour:
   - Name: Impact_Dice
     VFXControl: {fileID: -6533407954832789987, guid: d026bed0b3cae3c4cba47f6860dee37e,
       type: 3}
-  - Name: InsectAttack_MISSING
-    VFXControl: {fileID: 2954354761362622990, guid: 9fbed5adf52d7d44398ef66dd240a9c4,
+  - Name: InsectAttack
+    VFXControl: {fileID: -8946570638905927822, guid: 30c61cdb69f4fc14b82aaa4d18721321,
       type: 3}
-  - Name: Squareglow_MISSING
-    VFXControl: {fileID: 2954354761362622990, guid: 9fbed5adf52d7d44398ef66dd240a9c4,
+  - Name: Slime_Attack
+    VFXControl: {fileID: 8400043116146543355, guid: 8dd59e2f9aa6da948a092a9f3970f327,
+      type: 3}
+  - Name: Squareglow
+    VFXControl: {fileID: 1844031279655902842, guid: 13bd2c58b4e7fea489c881c7714c4c9f,
       type: 3}
   - Name: Tower_Ambient_Ember
     VFXControl: {fileID: -5599716890723135021, guid: a975699873015ae4c93055f15ef4a0c6,
+      type: 3}
+  - Name: Tower_Ambient_BlueEnergy
+    VFXControl: {fileID: -5919779715059293637, guid: 7558eb4f7e5765e45ac950c897922d29,
       type: 3}
   - Name: Tower_Ambient_Leaf
     VFXControl: {fileID: 6247536578507324735, guid: 0d3e7cabedc01664b805fa7f3707f357,

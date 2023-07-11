@@ -15,7 +15,7 @@ namespace DiceTowerNew
 
         [Header("Render component in particlesystem")]
         [SerializeField] private string sortingLayer = "Game";
-        [SerializeField] private int orderInLayer = 0;
+        [SerializeField] private int orderInLayer = 20;
         Transform parentTransform;
 
         private Vector3 initialScale;
