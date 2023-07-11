@@ -28,6 +28,51 @@ MonoBehaviour:
     Pitch: 1
     StereoPan: 0
     ReverbZoneMix: 1
+  - Name: SFX_VFX_BA_CharacterAttackVFX
+    Clip: {fileID: 8300000, guid: 798bbb09fdcfe484c86ee83b54ca8874, type: 3}
+    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: SFX_VFX_BA_DeathEnemiesVFX
+    Clip: {fileID: 8300000, guid: d03ff6a0a34e472489ff8693937659b7, type: 3}
+    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: SFX_VFX_BA_EnemiesAttackVFX
+    Clip: {fileID: 8300000, guid: 7dd59677487ebd64f85a6625b7a2babf, type: 3}
+    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
   - Name: SFX_VFX_BA_FireElemental1Attack
     Clip: {fileID: 8300000, guid: 19354c0e9c1f57e47a5767d4362fc63f, type: 3}
     Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
@@ -46,6 +91,21 @@ MonoBehaviour:
   - Name: SFX_VFX_BA_FireElemental2Attack
     Clip: {fileID: 8300000, guid: 6a507dcb2b6225848a1a8e9fca80261f, type: 3}
     Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: SFX_VFX_BA_FireElementalesAttackVFX
+    Clip: {fileID: 8300000, guid: 4826e5b5cfc566c429c4faa71d24a8ad, type: 3}
+    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
       type: 2}
     Mute: 0
     ByPassEffects: 0
@@ -133,9 +193,54 @@ MonoBehaviour:
     Pitch: 1
     StereoPan: 0
     ReverbZoneMix: 1
+  - Name: SFX_VFX_BA_PoisonDice
+    Clip: {fileID: 8300000, guid: 0c413cd22eaa8d348a458cd5c20d8559, type: 3}
+    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
   - Name: SFX_VFX_BA_SlimeAttack
     Clip: {fileID: 8300000, guid: e9a063f8ff48bc24db723dfc7392c7d7, type: 3}
     Output: {fileID: 5314190294104341404, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: SFX_VFX_BA_SlimeAttackVFX
+    Clip: {fileID: 8300000, guid: b20c6970111173441a3cddae2b329f41, type: 3}
+    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: SFX_VFX_BA_SpiderAttackVFX
+    Clip: {fileID: 8300000, guid: b5da9bad49e201549861beabd82fbcb2, type: 3}
+    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
       type: 2}
     Mute: 0
     ByPassEffects: 0
@@ -298,96 +403,6 @@ MonoBehaviour:
     Pitch: 1
     StereoPan: 0
     ReverbZoneMix: 1
-  - Name: SFX_VFX_Treasure_NormalReward
-    Clip: {fileID: 8300000, guid: 6a607a9a7a05ff947a63dc5b9f355d7f, type: 3}
-    Output: {fileID: -7983800045724313557, guid: e1d32eb959769834aae12609ba78e4cf,
-      type: 2}
-    Mute: 0
-    ByPassEffects: 0
-    ByPassListenerEffects: 0
-    ByPassReverbZones: 0
-    PlayOnAwake: 0
-    Loop: 0
-    Priority: 128
-    Volume: 1
-    Pitch: 1
-    StereoPan: 0
-    ReverbZoneMix: 1
-  - Name: SFX_Roulette_ClicRotation_01
-    Clip: {fileID: 8300000, guid: 5fa315bfbfa112642ae2ebd768852f2c, type: 3}
-    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
-      type: 2}
-    Mute: 0
-    ByPassEffects: 0
-    ByPassListenerEffects: 0
-    ByPassReverbZones: 0
-    PlayOnAwake: 0
-    Loop: 0
-    Priority: 128
-    Volume: 1
-    Pitch: 1
-    StereoPan: 0
-    ReverbZoneMix: 1
-  - Name: SFX_VFX_BA_CharacterAttackVFX
-    Clip: {fileID: 8300000, guid: 798bbb09fdcfe484c86ee83b54ca8874, type: 3}
-    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
-      type: 2}
-    Mute: 0
-    ByPassEffects: 0
-    ByPassListenerEffects: 0
-    ByPassReverbZones: 0
-    PlayOnAwake: 0
-    Loop: 0
-    Priority: 128
-    Volume: 1
-    Pitch: 1
-    StereoPan: 0
-    ReverbZoneMix: 1
-  - Name: SFX_VFX_BA_DeathEnemiesVFX
-    Clip: {fileID: 8300000, guid: d03ff6a0a34e472489ff8693937659b7, type: 3}
-    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
-      type: 2}
-    Mute: 0
-    ByPassEffects: 0
-    ByPassListenerEffects: 0
-    ByPassReverbZones: 0
-    PlayOnAwake: 0
-    Loop: 0
-    Priority: 128
-    Volume: 1
-    Pitch: 1
-    StereoPan: 0
-    ReverbZoneMix: 1
-  - Name: SFX_VFX_BA_EnemiesAttackVFX
-    Clip: {fileID: 8300000, guid: 7dd59677487ebd64f85a6625b7a2babf, type: 3}
-    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
-      type: 2}
-    Mute: 0
-    ByPassEffects: 0
-    ByPassListenerEffects: 0
-    ByPassReverbZones: 0
-    PlayOnAwake: 0
-    Loop: 0
-    Priority: 128
-    Volume: 1
-    Pitch: 1
-    StereoPan: 0
-    ReverbZoneMix: 1
-  - Name: SFX_VFX_BA_PoisonDice
-    Clip: {fileID: 8300000, guid: 0c413cd22eaa8d348a458cd5c20d8559, type: 3}
-    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
-      type: 2}
-    Mute: 0
-    ByPassEffects: 0
-    ByPassListenerEffects: 0
-    ByPassReverbZones: 0
-    PlayOnAwake: 0
-    Loop: 0
-    Priority: 128
-    Volume: 1
-    Pitch: 1
-    StereoPan: 0
-    ReverbZoneMix: 1
   - Name: SFX_VFX_Combat_DiceEffect
     Clip: {fileID: 8300000, guid: 6da12c07fd46c86468b1df9ee7bfbce8, type: 3}
     Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
@@ -405,6 +420,36 @@ MonoBehaviour:
     ReverbZoneMix: 1
   - Name: SFX_VFX_Combat_DiceEffectVFX
     Clip: {fileID: 8300000, guid: 316e0b1480330484fa166059ece7ded6, type: 3}
+    Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: SFX_VFX_Treasure_NormalReward
+    Clip: {fileID: 8300000, guid: 6a607a9a7a05ff947a63dc5b9f355d7f, type: 3}
+    Output: {fileID: -7983800045724313557, guid: e1d32eb959769834aae12609ba78e4cf,
+      type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: SFX_Roulette_ClicRotation_01
+    Clip: {fileID: 8300000, guid: 5fa315bfbfa112642ae2ebd768852f2c, type: 3}
     Output: {fileID: -8749156612995719045, guid: e1d32eb959769834aae12609ba78e4cf,
       type: 2}
     Mute: 0
