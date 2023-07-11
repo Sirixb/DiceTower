@@ -27,9 +27,9 @@ namespace DiceTowerNew
                 ShowAskToSwipe,
                 ShowBadStart,
                 //ShowDoubleYourBet,
-                //ShowOnWinBattle,
-                //ShowWinBattleNextText,
-                //ShowWinBattleFinalText
+                ShowOnWinBattle,
+                ShowWinBattleNextText,
+                ShowWinBattleFinalText
             };
 
             _combatRoomRootObj = GameObject.Find("CombatRoomUI(Clone)");
@@ -69,6 +69,7 @@ namespace DiceTowerNew
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             Mediator.DialogueControl.Hide();
 
+            _doubleBetSliderObj.gameObject.SetActive(false);
             
 
             while (true)
@@ -99,6 +100,9 @@ namespace DiceTowerNew
 
                 Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                 {
+                    Mediator.ScreenBlockerEnable(false);
+                    Mediator.DialogueControl.Hide();
+
                     await OnNextStep();
                 });
 
@@ -151,6 +155,7 @@ namespace DiceTowerNew
             ListenToEvent(GameEvent.OnCombatWin, async _ =>
             {
                 OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
+                OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom); // remove this one
                 Mediator.ScreenBlockerEnable(true);
 
                 Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
@@ -179,16 +184,22 @@ namespace DiceTowerNew
         private async Task ShowWinBattleFinalText()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-            Mediator.DialogueControl.DialogueButton.onClick.AddListener(FinalTex);
+            //Mediator.DialogueControl.DialogueButton.onClick.AddListener(FinalTex);
 
-            async void FinalTex()
-            {
-                Mediator.DialogueControl.Hide();
-                Mediator.ScreenBlockerEnable(false);
+            Mediator.DialogueControl.Hide();
+            Mediator.ScreenBlockerEnable(false);
 
-                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-                await OnNextStep();
-            }
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+            await OnNextStep();
+
+            //async void FinalTex()
+            //{
+            //    Mediator.DialogueControl.Hide();
+            //    Mediator.ScreenBlockerEnable(false);
+
+            //    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+            //    await OnNextStep();
+            //}
 
             //yield return null;
         }

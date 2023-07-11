@@ -26,20 +26,30 @@ namespace DiceTowerNew
 
         private async Task Intro()
         {
-            Mediator.GoToTowerSelectionScreen();
-
-            _towerList.SetActive(false);
-
-            Debug.Log("Start intro");
-            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
-
-            //yield return null;
-            Mediator.BackButtonEnable(false);
-
-            Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+            try
             {
-                await OnNextStep();
-            });
+                Mediator.GoToTowerSelectionScreen();
+
+                _towerList.SetActive(false);
+
+                Debug.Log("Start intro");
+                OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
+
+                //yield return null;
+                Mediator.BackButtonEnable(false);
+
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                {
+                    Debug.Log("Click");
+                    await OnNextStep();
+                });
+            }
+            catch (Exception e)
+            {
+                Debug.LogError(e.ToString());
+                throw;
+            }
+           
         }
 
         private async Task ShowRaidFirstTower()
