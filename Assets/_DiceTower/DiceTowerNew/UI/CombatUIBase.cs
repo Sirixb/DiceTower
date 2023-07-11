@@ -124,6 +124,7 @@ namespace DiceTowerNew
                 HeroContainer.transform.position, 
                 HeroContainer.transform);
 
+            _heroController.StateMachineController.SetAndPlayAnimation(StateMachineAnimationType.Idle);
             _heroController.transform.localScale = Vector3.one;
             
             var heroRectTransform = _heroController.GetComponent<RectTransform>();
