@@ -124,16 +124,17 @@ namespace DiceTowerNew
             
             Mediator.DialogueControl.Hide();
 
-            _onUpgradeButton.onClickEvent.AddListener(() =>
+            _onUpgradeButton.behaviours.AddBehaviour(Doozy.Runtime.UIManager.UIBehaviour.Name.PointerClick).Event.AddListener(() =>
             {
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
                 Mediator.ScreenBlockerEnable(true);
+                Mediator.HideHandCursor();
 
                 OnShowNextDialoge(MentorState.Happy, DialoguePosition.Bottom);
 
                 Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
                 {
-                    OnShowNextDialoge(MentorState.Happy, DialoguePosition.Bottom);
+                    OnNextStep();
                 });
             });
         }
@@ -142,10 +143,19 @@ namespace DiceTowerNew
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             Mediator.ScreenBlockerEnable(true);
+            Mediator.HideHandCursor();
 
             OnShowNextDialoge(MentorState.Happy, DialoguePosition.Bottom);
 
-            
+            Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+            {
+                Mediator.ScreenBlockerEnable(false);
+                Mediator.DialogueControl.Hide();
+
+                _upgradeWindowCloseButton.gameObject.SetActive(true);
+
+                OnNextStep();
+            });
         }
     }
 }
