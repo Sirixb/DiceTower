@@ -43,7 +43,7 @@ namespace DiceTowerNew
         void WriteUnlockedEquipment(EquipmentType type, AbstractEnum value);
         void WriteCurrentEnemiesInCombat(EnemyBaseData[] enemies);
         void WritePlayerCurrentDices((Die, Effect)[] dices);
-        void WriteFTUEValue(bool isCompleted);
+        void WriteFTUEValue(bool isEnabled);
         void WriteGameEventRaisedBefore(GameEvent evt);
 
 

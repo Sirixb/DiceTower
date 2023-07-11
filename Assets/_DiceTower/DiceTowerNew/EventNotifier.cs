@@ -74,7 +74,15 @@ namespace DiceTowerNew
             }
             else if(!evtOwner.Equals(owner))
             {
-                Debug.LogError($"Event {evt} already has an owner.");
+                Debug.Log($"Event {evt} already has an owner: {evtOwner.GetType().Name}");
+            }
+        }
+
+        public void DeleteEvent<T>(T owner, GameEvent evt)
+        {
+            if (HasAnyOwnerEvent(evt, out var evtOwner) && evtOwner.Equals(owner))
+            {
+                _eventsOwner[owner].Remove(evt);
             }
         }
 
@@ -86,7 +94,7 @@ namespace DiceTowerNew
                 return;
             }
 
-            if (_eventsOwner.ContainsKey(owner) && HasOwnerEvent(owner, evt))
+            if (HasOwnerEvent(owner, evt))
             {
                 if(_events.TryGetValue(evt, out var callback))
                 {
@@ -99,7 +107,7 @@ namespace DiceTowerNew
             }
             else
             {
-                Debug.LogError($"Owner for event '{evt}', doesn't exist");
+                Debug.Log($"Owner for event '{evt}', doesn't exist");
             }
         }
 
@@ -117,7 +125,7 @@ namespace DiceTowerNew
             }
             else
             {
-                Debug.LogError($"Owner {owner.GetType().Name} has no events attached.");
+                Debug.Log($"Owner {owner.GetType().Name} has no events attached.");
             }
 
             return false;
@@ -141,13 +149,6 @@ namespace DiceTowerNew
             }
 
             return false;
-        }
-
-        internal void OnTriggerEvent<Data, UI>(CombatControllerBase<Data, UI> combatControllerBase, object onDoubleBet)
-            where Data : CombatBaseData
-            where UI : CombatUIBase
-        {
-            throw new NotImplementedException();
         }
     }
 }

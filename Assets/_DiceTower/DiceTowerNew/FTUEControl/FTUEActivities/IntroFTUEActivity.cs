@@ -13,6 +13,7 @@ namespace DiceTowerNew
     {
         [SerializeField] private Button _towerButton;
 
+        [SerializeField] private GameObject _towerList;
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -25,81 +26,95 @@ namespace DiceTowerNew
 
         private async Task Intro()
         {
-            Mediator.GoToTowerSelectionScreen();
-
-            Debug.Log("Start intro");
-            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
-
-            //yield return null;
-            Mediator.BackButtonEnable(false);
-
-            Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+            if (gameObject.activeInHierarchy)
             {
-                await OnNextStep();
-            });
+                try
+                {
+                    Mediator.GoToTowerSelectionScreen();
+
+                    _towerList.SetActive(false);
+
+                    Debug.Log("Start intro");
+                    OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
+
+                    //yield return null;
+                    Mediator.BackButtonEnable(false);
+
+                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                    {
+                        Debug.Log("Click");
+                        await OnNextStep();
+                    });
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError(e.ToString());
+                    throw;
+                }
+            }
 
         }
 
         private async Task ShowRaidFirstTower()
         {
-            Debug.Log("First tower");
-            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-            _towerButton.onClick.RemoveAllListeners();
-
-            Mediator.ShowHandCursor(new Vector2(371, -770));
-
-            // Show tower icon.
-            // Tower dialogue
-            _towerButton.interactable = true;
-            Mediator.DialogueControl.Hide();
-
-            OnShowNextDialoge(MentorState.Happy, DialoguePosition.Center);
-
-
-            _towerButton.onClick.AddListener(async () =>
+            if (gameObject.activeInHierarchy)
             {
-                Mediator._OnGoToLevelSelection();
-                _towerButton.gameObject.SetActive(false);
+                Debug.Log("First tower");
+                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+                _towerButton.onClick.RemoveAllListeners();
 
-                await OnNextStep();
-            });
+                Mediator.ShowHandCursor(new Vector2(371, -770));
 
+                // Show tower icon.
+                // Tower dialogue
+                _towerButton.interactable = true;
+                Mediator.DialogueControl.Hide();
+
+                OnShowNextDialoge(MentorState.Happy, DialoguePosition.Center);
+
+
+                _towerButton.onClick.AddListener(async () =>
+                {
+                    Mediator._OnGoToLevelSelection();
+                    _towerButton.gameObject.SetActive(false);
+
+                    await OnNextStep();
+                });
+            }
             //--yield return null;
         }
 
 
         private async Task ShowAbleToSelectLevel()
         {
-            Mediator.ShowHandCursor(new Vector2(124, -837));
-
-
-            Mediator.DialogueControl.Hide();
-            Mediator.ScreenBlockerEnable(false);
-
-            await Task.Delay(20);
-            //--yield return null;
-
-            var selectedLevelButton = GameObject.Find("Row:0_Floor:0").GetComponent<Button>();
-
-            selectedLevelButton.onClick.AddListener(async () =>
+            if (gameObject.activeInHierarchy)
             {
-                Mediator.HideHandCursor();
+                Mediator.ShowHandCursor(new Vector2(124, -837));
 
-                selectedLevelButton.onClick.RemoveAllListeners();
-                Debug.Log("End");
-                await OnNextStep();
-            });
 
-            //--yield return null;
+                Mediator.DialogueControl.Hide();
+                Mediator.ScreenBlockerEnable(false);
+
+                await Task.Delay(20);
+                //--yield return null;
+
+                var selectedLevelButton = GameObject.Find("Row:0_Floor:0").GetComponent<Button>();
+
+                selectedLevelButton.onClick.AddListener(async () =>
+                {
+                    Mediator.HideHandCursor();
+
+                    selectedLevelButton.onClick.RemoveAllListeners();
+                    Debug.Log("End");
+                    _towerList.SetActive(true);
+                    await OnNextStep();
+                });
+            }
         }
-
-
 
         public override void OnCancelActivity()
         {
             base.OnCancelActivity();
-
-
         }
     }
 }

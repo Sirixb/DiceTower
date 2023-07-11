@@ -18,7 +18,7 @@ namespace DiceTowerNew
 
 
         // If another room needs any of these please abstract.
-        public CombatRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, EventsNotifier eventsNotifier) : base(clientSender, camera, assetManager, eventsNotifier) 
+        public CombatRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, EventsNotifier eventsNotifier) : base(clientSender, camera, assetManager, eventsNotifier)
         {
             RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
 
@@ -27,7 +27,7 @@ namespace DiceTowerNew
             EventsNotifier.CreateEvent(this, GameEvent.OnEnterCombatRoom);
         }
 
-        protected override async void OnInitialized(PlayerRunData runData, CombatRoomData roomData) 
+        protected override async void OnInitialized(PlayerRunData runData, CombatRoomData roomData)
         {
             _enemiesInRoom.Clear();
 
@@ -35,28 +35,28 @@ namespace DiceTowerNew
             await InstantiateEnemyDice(roomData.Enemies);
             ActiveBetOption(runData);
 
-            EventsNotifier.OnTriggerEvent(this, GameEvent.OnEnterCombatRoom);
+            await EventsNotifier.OnTriggerEvent(this, GameEvent.OnEnterCombatRoom);
         }
 
         protected override void OnBetAccept(bool accepted)
         {
-			base.OnBetAccept(accepted);
+            base.OnBetAccept(accepted);
 
             Debug.Log("Accept: " + accepted);
             _netSender.ReqDoubleBet(accepted, S2C_ReqDoubleBet);
         }
 
-        protected override void InstanceEnemy(CombatRoomData roomData) 
+        protected override void InstanceEnemy(CombatRoomData roomData)
         {
             // Instantiate the enemies from the room data
             _enemiesInRoom = RoomUI.InstantiateEnemies(roomData);
 
-            for (int i = 0; i < _enemiesInRoom.Count; i++) 
+            for (int i = 0; i < _enemiesInRoom.Count; i++)
             {
                 // Initialize the enemies from the interface and set the callback for when they are clicked
                 ((IEnemyBase)_enemiesInRoom[i]).Init(
-                    roomData.Enemies[i], 
-                    OnEnemyDieCliked, 
+                    roomData.Enemies[i],
+                    OnEnemyDieCliked,
                     _camera,
                     PoolManager);
 
@@ -90,9 +90,10 @@ namespace DiceTowerNew
             base.OnEnemyDieCliked(enemyDie, enemyIndex, dieInfo);
         }
 
-        protected override async void CheckPairsComparison() {
+        protected override async void CheckPairsComparison()
+        {
             // Check if the dice indeces are set properly
-            if (_currentComparison.IsValid) 
+            if (_currentComparison.IsValid)
             {
                 // When a comparison is finished move the stack.
                 Debug.Log($"<color=blue>Player index: {_currentComparison.PlayerDieIndex}</color> vs <color=red>Enemy index: {_currentComparison.PlayerDieIndex}</color>");
@@ -105,7 +106,8 @@ namespace DiceTowerNew
                 await CheckAndDisplacePlayerDice();
             }
 
-            if (_pairing.Count == _enemiesInRoom.Count(x => x.isActiveAndEnabled)) {
+            if (_pairing.Count == _enemiesInRoom.Count(x => x.isActiveAndEnabled))
+            {
                 _netSender.ReqComparePairs(S2C_ReqPairsComparisonReceive, _pairing.ToArray());
 
                 _currentComparison = new PairCompare();
@@ -121,9 +123,9 @@ namespace DiceTowerNew
             }
         }
 
-        protected override void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg) 
+        protected override void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
         {
-            if (msg.Success == ErrorCode.Success) 
+            if (msg.Success == ErrorCode.Success)
             {
                 Debug.Log("each call this");
                 if (msg.Bet.IsBetDoubled)
@@ -169,7 +171,7 @@ namespace DiceTowerNew
 
                             _pairing.Clear();
                             _diceUIPairing.Clear();
-                            
+
                             await InstantiateEnemyDice(msg.Enemies);
 
                             onBetCallback?.Invoke();
@@ -189,26 +191,27 @@ namespace DiceTowerNew
         {
             RoomUI.StartCoroutine(ShowResult());
 
-            IEnumerator ShowResult() {
+            IEnumerator ShowResult()
+            {
                 // Wait until the player could see the pairing dice
                 yield return new WaitForSeconds(1f);
 
                 _playerHealth = 0;
 
                 // Get the sound start life to less battle values since it
-                _netSender.ReqPlayerRunData(msg => 
+                _netSender.ReqPlayerRunData(msg =>
                 {
                     _playerHealth = msg.RunData.RoundStartLife;
                 });
 
-                for (int i = 0; i < res.Results.Length; i++) 
+                for (int i = 0; i < res.Results.Length; i++)
                 {
                     var comparisonResult = res.Results[i];
                     Debug.Log(GetComparisonLog(comparisonResult));
 
                     // Get a reference of the current enemy
                     var enemy = _enemiesInRoom[comparisonResult.PairCompare.EnemyIndex];
-                    
+
                     // Update the local enemy data according the received data
                     var newEnemyData = (NonHumanEnemyData)res.EnemiesDiceAntThreshold?.FirstOrDefault(x => (x as NonHumanEnemyData).EnemyIndex == comparisonResult.PairCompare.EnemyIndex);
                     enemy.UpdateData(newEnemyData);
@@ -234,7 +237,7 @@ namespace DiceTowerNew
 
                 // Once the attacks end, restart some enemy values
                 _diceUIPairing.Clear();
-                _enemiesInRoom?.ForEach(x => 
+                _enemiesInRoom?.ForEach(x =>
                 {
                     ActiveAliveEnemy(x);
                     //GoblinEnemyArcher archerEnemy = x as GoblinEnemyArcher;
@@ -263,10 +266,11 @@ namespace DiceTowerNew
             });
         }
 
-        protected override void OnClosed() 
+        protected override void OnClosed()
         {
             // TODO: Don't destroy reuse
-            for (int i = 0; i < _enemiesInRoom.Count; i++) {
+            for (int i = 0; i < _enemiesInRoom.Count; i++)
+            {
                 GameObject.Destroy(_enemiesInRoom[i].gameObject);
             }
 

@@ -71,18 +71,48 @@ namespace DiceTowerNew
                 diceData[i] = (dieValue, equipment.Effect);
             }
 
-            if(_db.GetIsFTUE() && !_db.GetIsGameEventRaisedBefore(GameEvent.OnPlayerDiceThrown))
+            if (_db.GetIsFTUE())
             {
+                var dieValue = 1;
+
+                if ((combatRoomData as BossRoomBaseData) != null)
+                {
+                    if (!_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterBossRoom))
+                    {
+                        _db.WriteGameEventRaisedBefore(GameEvent.OnEnterBossRoom);
+
+                        dieValue = 1;
+                    }
+                    else
+                    {
+                        dieValue = 2;
+                    }
+                }
+                else if ((combatRoomData as CombatRoomData) != null)
+                {
+                    if (!_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterCombatRoom))
+                    {
+                        dieValue = 7;
+
+                        _db.WriteGameEventRaisedBefore(GameEvent.OnEnterCombatRoom);
+                    }
+                    else
+                    {
+                        dieValue = 1;
+                    }
+                }
+
                 var zeroDie = new Die() { DieValue = 0 };
 
                 //extraDiceData[0].Faces = new Die[] { zeroDie, zeroDie, zeroDie, zeroDie, zeroDie, zeroDie };
                 //diceData[0] = (zeroDie, Effect.None);
-                
-                    for (int i = 0; i < enemies[0].EnemyDiceAndThresholds.Length; i++)
+
+                for (int i = 0; i < enemies[0].EnemyDiceAndThresholds.Length; i++)
                 {
-                    enemies[0].EnemyDiceAndThresholds[i].SetValue(7, i);
+                    enemies[0].EnemyDiceAndThresholds[i].SetValue(dieValue, i);
                 }
-                _db.WriteGameEventRaisedBefore(GameEvent.OnPlayerDiceThrown);
+
+                //--_db.WriteGameEventRaisedBefore(GameEvent.OnPlayerDiceThrown);
             }
 
             _db.WritePlayerCurrentDices(diceData);
@@ -185,7 +215,7 @@ namespace DiceTowerNew
             return dieList.ToArray();
         }
 
-        public void MergeDices(int firstDiceIndex,int secondDiceIndex)
+        public void MergeDices(int firstDiceIndex, int secondDiceIndex)
         {
             var dices = _db.GetPlayerCurrentDices();
             dices[firstDiceIndex] = (new Die() { DieValue = dices[firstDiceIndex].die.DieValue + dices[secondDiceIndex].die.DieValue, IsCritic = dices[firstDiceIndex].die.IsCritic }, dices[firstDiceIndex].effect);
@@ -238,10 +268,9 @@ namespace DiceTowerNew
                     CurrentFloor = 0,
                     Floors = new TowerFloorInfo[]
                     {
-                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.PVP } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
                         new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Treasure } },
-                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
-                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.PVP } },
                         new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } },
                     }
                 };
@@ -296,7 +325,22 @@ namespace DiceTowerNew
                         //if (i < 0)
                         {
                             // fix, from 1 to 3
-                            var roomsCount = random.Next(1, 4);
+                            //En los pisos 1-3: deberían salir entre 1 y 3 enemigos.
+                            //Pisos 4 - 6: 2 - 4 Enemigos
+                            //Piso 7: 3 - 4 enemigos
+                            var roomsCount = 0;
+                            if (i <= 3)
+                            {
+                                roomsCount = random.Next(1, 3);
+                            }
+                            else if (i <= 6)
+                            {
+                                roomsCount = random.Next(2, 4);
+                            }
+                            else if (i >= 7)
+                            {
+                                roomsCount = random.Next(3, 4);
+                            }
 
                             // remove the "+3"
                             var count = roomsCount /* + 3 */;
@@ -541,6 +585,15 @@ namespace DiceTowerNew
 
                                 var orcBoss = new WarlockBossEnemyData() { CompType = compType };
                                 orcBoss.TurnsLeftToChangeCompType--;
+
+                                if (_db.GetIsFTUE())
+                                {
+                                    orcBoss._startingLife = 4;
+                                }
+                                else
+                                {
+                                    orcBoss._startingLife = 15;
+                                }
 
                                 room = new WarlockBossRoomData()
                                 {
@@ -1242,8 +1295,7 @@ namespace DiceTowerNew
 
             if (rewardType == RewardType.None)
             {
-                //TODO : Random
-                rewardType = RewardType.Equipment;// (RewardType)types.GetValue(random.Next(1, types.Length));
+                rewardType = (RewardType)types.GetValue(random.Next(1, types.Length));
             }
 
             var reward = default(RewardInfo);
@@ -1507,7 +1559,17 @@ namespace DiceTowerNew
             }
 
             var random = new Random();
-            var randomValue = random.Next(1, 7);
+            var randomValue = 0;
+
+            if (_db.GetIsFTUE() && !_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterPVPRoom))
+            {
+                randomValue = 2;
+                _db.WriteGameEventRaisedBefore(GameEvent.OnEnterPVPRoom);
+            }
+            else
+            {
+                randomValue = random.Next(1, 7);
+            }
 
             var response = new S2C_ReqPVPStealRollDie()
             {
@@ -1755,6 +1817,8 @@ namespace DiceTowerNew
             {
                 PlayerActivityResult = ActivityResultType.PlayerLose;
             }
+
+            _db.WriteFTUEValue(false);
 
             // If the result still in progress, return only the status and register it
             if (PlayerActivityResult is ActivityResultType.InProccess)
