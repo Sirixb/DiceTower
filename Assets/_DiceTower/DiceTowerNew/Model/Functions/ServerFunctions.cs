@@ -634,7 +634,6 @@ namespace DiceTowerNew
                                 };
 
                                 _db.WriteCurrentEnemiesInCombat(new EnemyBaseData[] { (room as WarlockBossRoomData).Boss });
-                                _db.WriteCurrentRoomData(room);
                             }
 
                             // Register the starting coins quantity that the player has when enter to the room
