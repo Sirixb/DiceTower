@@ -31,10 +31,11 @@ namespace DiceTowerNew
         [SerializeField] public FTUEDialogueUIControl DialogueControl => _dialogueControl;
         [SerializeField] private RectTransform _handCursor;
 
-        private void Awake()
+        public void Init()
         {
-            _dialogueControl.Init();
+            //_dialogueControl.Init();
         }
+
         public void GoToBattleScreen()
         {
 

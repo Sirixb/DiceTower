@@ -64,11 +64,14 @@ namespace DiceTowerNew
             Mediator.ShowHandCursor(new Vector2(-79, -744));
             var cont = false;
 
-            ListenToEvent(GameEvent.OnPVpPlayerIntentions, async msg =>
+            ListenToEvent(GameEvent.OnPVpPlayerIntentions, Act);
+
+            async Task Act(object msg)
             {
                 var intentions = (PVPPlayerDecision)msg;
 
                 Mediator.HideHandCursor();
+                UnlistenEvent(GameEvent.OnPVpPlayerIntentions, Act);
 
                 if (intentions == PVPPlayerDecision.Steal)
                 {
@@ -88,6 +91,7 @@ namespace DiceTowerNew
                             Mediator.ScreenBlockerEnable(false);
                             _stealFrameRect.gameObject.SetActive(false);
 
+
                             await OnNextStep();
 
                             break;
@@ -100,7 +104,8 @@ namespace DiceTowerNew
                 {
                     Debug.LogError("Wrong tutorial election, fix");
                 }
-            });
+            }
+
 
             while (!cont)
             {
@@ -116,19 +121,22 @@ namespace DiceTowerNew
 
             continueButton.interactable = false;
 
-            ListenToEvent(GameEvent.OnStealResult, async msg => 
+            ListenToEvent(GameEvent.OnStealResult, Act);
+
+            async Task Act(object msg)
             {
                 var stealResult = (PVPStealResultType)msg;
 
-                if(stealResult == PVPStealResultType.FailAndFight)
+                if (stealResult == PVPStealResultType.FailAndFight)
                 {
                     Mediator.ScreenBlockerEnable(true);
 
                     OnShowNextDialoge(MentorState.Severe, DialoguePosition.Bottom);
 
                     var cont = false;
+                    UnlistenEvent(GameEvent.OnStealResult, Act);
 
-                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(() => 
+                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
                     {
                         Mediator.DialogueControl.Hide();
                         Mediator.ScreenBlockerEnable(false);
@@ -144,14 +152,17 @@ namespace DiceTowerNew
 
                     await OnNextStep();
                 }
-            });
+            }
+
         }
 
         private async Task OnPVPWin()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            ListenToEvent(GameEvent.OnCombatWin, async msg =>
+            ListenToEvent(GameEvent.OnCombatWin, Acti);
+
+            async Task Acti(object a)
             {
                 var cont = false;
 
@@ -168,12 +179,8 @@ namespace DiceTowerNew
                     OnNextStep();
                 });
 
-                //while (!cont)
-                //{
-                //    await Task.Yield();
-                //}
-
-            });
+                UnlistenEvent(GameEvent.OnCombatWin, Acti);
+            }
         }
 
         public override void OnCancelActivity()
