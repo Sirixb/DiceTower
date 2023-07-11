@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 
 namespace DiceTowerNew
 {
@@ -37,7 +38,7 @@ namespace DiceTowerNew
 
             // COMMENTED BECAUSE THE GAME USE ONLY 3D DICE
             //_goblinDie?.SetValue(valuesText);
-            Dice3DInstances[0].UpdateDesireFace(valuesText);
+            Dice3DInstances?.FirstOrDefault()?.UpdateDesireFace(valuesText);
         }
     }
 }

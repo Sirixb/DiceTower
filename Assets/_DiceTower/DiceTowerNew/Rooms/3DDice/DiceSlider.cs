@@ -19,11 +19,18 @@ namespace DiceTowerNew
         public UnityAction OnSlide;
 
 
-        private void Start()
+        private void OnEnable()
         {
             uISlider.OnValueChanged.AddListener(OnSliderValueChanged);
             uISlider.OnValueIncremented.AddListener(OnBeginDrag);
             onThresholdReached.AddListener(Slider);
+        }
+        
+        private void OnDisable()
+        {
+            uISlider.OnValueChanged.RemoveListener(OnSliderValueChanged);
+            uISlider.OnValueIncremented.RemoveListener(OnBeginDrag);
+            onThresholdReached.RemoveListener(Slider);
         }
 
         private void Update()

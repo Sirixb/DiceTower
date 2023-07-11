@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -38,7 +39,7 @@ namespace DiceTowerNew
             var valuesText = goblinData?.GetDiceAndThresholdValue(0)?.ToString() ?? "?";
             //_goblinDie?.SetValue(goblinData?.GetDiceAndThresholdValue(0)?.ToString() ?? "?");
 
-            Dice3DInstances[0].UpdateDesireFace(valuesText);
+            Dice3DInstances?.FirstOrDefault()?.UpdateDesireFace(valuesText);
         }
     }
 }
