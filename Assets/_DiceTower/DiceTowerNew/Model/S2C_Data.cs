@@ -27,7 +27,7 @@ namespace DiceTowerNew {
 		public EnemyBaseData[] Enemies { get; set; }
 		public CombatBaseData CombatBaseData { get; set; }
 		public bool IsFirstRoll { get; set; }
-		public int WeaknessAdventageValue { get; set; }
+		public List<int> WeaknessAdventageValue { get; set; }
 		public int discountDiceIndex { get; set; }
 		public int mergeDiceIndex {get; set;}
     }

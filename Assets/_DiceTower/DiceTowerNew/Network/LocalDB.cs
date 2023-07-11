@@ -414,12 +414,15 @@ namespace DiceTowerNew
             // for test only increase the level and dices value.
             equipment.Level++;
 
-            for (int i = 0; i < equipment.Dices.Length; i++)
+            if (equipment.Level % 2 != 0)
             {
-                var dieFace = equipment.Dices[i];
-                dieFace.DieValue++;
+                for (int i = 0; i < equipment.Dices.Length; i++)
+                {
+                    var dieFace = equipment.Dices[i];
+                    dieFace.DieValue++;
 
-                equipment.Dices[i] = dieFace;
+                    equipment.Dices[i] = dieFace;
+                }
             }
         }
 
@@ -656,7 +659,7 @@ namespace DiceTowerNew
             _isFTUE = isCompleted;
         }
 
-        public int GetWeaknessAdventageValue()
+        public int GetWeaknessAdventageValue(EquipmentType type, AbstractEnum value)
         {
             return WeaknessAdventageValue;
         }

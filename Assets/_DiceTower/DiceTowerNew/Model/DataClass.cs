@@ -32,8 +32,9 @@ namespace DiceTowerNew
 		public Die FaceValue{ get; set; }	
 		public EntityDiceType EntityDiceType { get; set; }	
 		public Effect Effect { get; set; }
+        public int ElementMultiplier { get; set; }
 
-        public Equipment3D(int equipmentIndex, EquipmentType? equipmentType, Die[] faces, int randomFacePosition, Die faceValue, EntityDiceType entityDiceType, Effect effect)
+        public Equipment3D(int equipmentIndex, EquipmentType? equipmentType, Die[] faces, int randomFacePosition, Die faceValue, EntityDiceType entityDiceType, Effect effect, int elementMultiplier)
         {
             EquipmentIndex = equipmentIndex;
             EquipmentType = equipmentType;
@@ -42,6 +43,7 @@ namespace DiceTowerNew
             FaceValue = faceValue;
             EntityDiceType = entityDiceType;
             Effect = effect;
+            ElementMultiplier = elementMultiplier;
         }
     }
 	
@@ -1049,6 +1051,7 @@ namespace DiceTowerNew
         public int Level { get; set; } = 1;
         public Die[] Dices { get; set; }
         public Effect Effect { get; set; }
+        public int ElementMultiplier { get => (int)(Level/2)+1;}
 
         public Equipment()
         {

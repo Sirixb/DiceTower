@@ -32,7 +32,7 @@ namespace DiceTowerNew
         FTUEData GetFTUEData();
         bool GetIsGameEventRaisedBefore(GameEvent evt);
         bool GetIsFTUE();
-        int GetWeaknessAdventageValue();
+        int GetWeaknessAdventageValue(EquipmentType type, AbstractEnum value);
 
         void WritePlayerData(PlayerData data);
         void WriteCurrentTowerInfo(TowerInfo data);

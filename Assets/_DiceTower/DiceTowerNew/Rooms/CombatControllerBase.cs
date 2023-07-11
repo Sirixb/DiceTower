@@ -293,7 +293,7 @@ namespace DiceTowerNew
                 // Enable enemies interaction, so the dices can be paired (only if auto battle is off or auto thrown dice is off)
                 SetEnemiesInteraction(!Consts.IsAutobattleOn || !Consts.IsAutoThrownDiceOn);
 
-                TryAutoPlayCombat(AutoCombatState.ToAsignDice, msg.WeaknessAdventageValue);
+                TryAutoPlayCombat(AutoCombatState.ToAsignDice);
             }
         }
 
@@ -465,7 +465,7 @@ namespace DiceTowerNew
         /// 1. When the player is ready to start the combat (after make the bet)<br></br>
         /// 2. And when the player obtain the dice request result
         /// </summary>
-        protected void TryAutoPlayCombat(AutoCombatState autoCombatState, int? weaknessAdventageValue = null)
+        protected void TryAutoPlayCombat(AutoCombatState autoCombatState)
         {
             // If isAutobattleOn is enabled, it will start the autoplay switch case selection
             if (Consts.IsAutobattleOn)
@@ -541,7 +541,7 @@ namespace DiceTowerNew
                                         ?.FirstOrDefault(x => 
                                             enemyIteration.Enemy.EnemyData.Weakness is not Effect.None
                                             && x.DieAndThreshold.Effect == enemyIteration.Enemy.EnemyData.Weakness 
-                                            && (x.DieAndThreshold.FaceValue.DieValue + weaknessAdventageValue.Value) >= enemyIteration.DieAndThreshold.CurrentValue);
+                                            && (x.DieAndThreshold.FaceValue.DieValue + x.DieAndThreshold.ElementMultiplier) >= enemyIteration.DieAndThreshold.CurrentValue);
 
                                     // Set the final player dice and threshold according the possible player effect adventage
                                     playerIteration = possiblePlayerEffectAdventage.HasValue && !possiblePlayerEffectAdventage.Value.Equals(default)
@@ -558,13 +558,16 @@ namespace DiceTowerNew
 									enemyIndex,
 									new DiePairInfo(
 										enemyIteration.DieAndThreshold.DiceAndThresholdIndex,
-										enemyIteration.DieAndThreshold.CurrentValue));
+										enemyIteration.DieAndThreshold.CurrentValue,
+										1));
 
                                 OnPlayerDieClicked(
 									playerIteration.Player, 
 									new DiePairInfo(
                                         playerIteration.DieAndThreshold.EquipmentIndex,
-										playerIteration.DieAndThreshold.FaceValue.DieValue));
+										playerIteration.DieAndThreshold.FaceValue.DieValue,
+										playerIteration.DieAndThreshold.ElementMultiplier)
+									);
                             }
                         }
                         AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceAssign);
