@@ -25,14 +25,17 @@ namespace DiceTowerNew
 		public override void OnInit()
 		{
 			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager, DialogueSystemController, EventsNotifier);
+            
+			EventsNotifier.CreateEvent(this, GameEvent.OnLevelSelectionScreenEnter);
+			EventsNotifier.CreateEvent(this, GameEvent.OnTowerEnd);
 
-			_towerMapController.OnInit(NetSender);
+            _towerMapController.OnInit(NetSender);
             _towerMapController.OnLoadRoom = OnLoadRoom;
 
 			NetSender.ReqTower(TowerType.Classic, S2C_ReqTower);
 
-			// _topUIManager?.Configure(NetSender);
-		}
+            // _topUIManager?.Configure(NetSender);
+        }
 
 		private void OnLoadRoom(int floorIndex, int roomIndex)
 		{
@@ -193,8 +196,9 @@ namespace DiceTowerNew
 				// TODO: remove this, 
 				_towerSelectionUIControl.gameObject.SetActive(true);
 
-
+				EventsNotifier.OnTriggerEvent(this, GameEvent.OnTowerEnd);
             });
+
 			_topUIManager.Show();
 		}
 

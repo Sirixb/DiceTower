@@ -12,6 +12,7 @@ namespace DiceTowerNew
     {
         public Action OnClick { get; set; }
         [SerializeField] private TextMeshProUGUI _levelText;
+        public int NecesaryKeys;
 
         public void Init(TowerBasicInfo info)
         {
