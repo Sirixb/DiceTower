@@ -18,15 +18,13 @@ namespace DiceTowerNew
             };
         }
 
-
         private async Task Intro()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             Mediator.ScreenBlockerEnable(true);
 
-            //Time.timeScale = 0;
-            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
+            OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
 
             var cont = false;
 
@@ -54,7 +52,6 @@ namespace DiceTowerNew
             {
                 Mediator.ScreenBlockerEnable(true);
 
-                //Time.timeScale = 0;
                 OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
 
                 var cont = false;

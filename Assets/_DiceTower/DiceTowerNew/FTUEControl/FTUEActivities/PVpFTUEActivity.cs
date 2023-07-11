@@ -1,4 +1,4 @@
-﻿using CBS.Models;
+﻿using Doozy.Runtime.UIManager.Components;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -11,6 +11,8 @@ namespace DiceTowerNew
 {
     public class PVpFTUEActivity : FTUEActivtyBase<PVPFTUEData>
     {
+        [SerializeField] private RectTransform _stealFrameRect;
+
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -56,8 +58,9 @@ namespace DiceTowerNew
         private async Task ShowClickStealButton()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+            GameObject.Find("Button_Medium_Grn_Fight").GetComponent<UIButton>().interactable = false;
 
-            await Task.Delay(700);
+            await Task.Delay(650);
             Mediator.ShowHandCursor(new Vector2(-79, -744));
             var cont = false;
 
@@ -73,20 +76,25 @@ namespace DiceTowerNew
 
                     await Task.Delay(700);
 
-                    OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center, new Vector2(0, 100));
-                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(OnClose);
+                    _stealFrameRect.gameObject.SetActive(true);
+                    Mediator.DialogueControl.ShowMentor(MentorState.Neutral, DialoguePosition.Center);
 
-                    async void OnClose()
+                    while (true)
                     {
-                        Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+                        if (Input.GetMouseButton(0))
+                        {
+                            cont = true;
+                            Mediator.DialogueControl.Hide();
+                            Mediator.ScreenBlockerEnable(false);
+                            _stealFrameRect.gameObject.SetActive(false);
 
-                        cont = true;
-                        Mediator.DialogueControl.Hide();
-                        Mediator.ScreenBlockerEnable(false);
+                            await OnNextStep();
 
-                        await OnNextStep();
+                            break;
+                        }
+
+                        await Task.Yield();
                     }
-
                 }
                 else
                 {
@@ -104,6 +112,9 @@ namespace DiceTowerNew
         private async Task ShowStealCaught()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+            var continueButton = GameObject.Find("PopUp_IncreaseDifficulty").transform.GetChild(0).Find("Button_Medium_Ppl").GetComponent<UIButton>();
+
+            continueButton.interactable = false;
 
             ListenToEvent(GameEvent.OnStealResult, async msg => 
             {
@@ -112,6 +123,7 @@ namespace DiceTowerNew
                 if(stealResult == PVPStealResultType.FailAndFight)
                 {
                     Mediator.ScreenBlockerEnable(true);
+
                     OnShowNextDialoge(MentorState.Severe, DialoguePosition.Bottom);
 
                     var cont = false;
@@ -120,6 +132,7 @@ namespace DiceTowerNew
                     {
                         Mediator.DialogueControl.Hide();
                         Mediator.ScreenBlockerEnable(false);
+                        continueButton.interactable = true;
 
                         cont = true;
                     });
@@ -151,12 +164,15 @@ namespace DiceTowerNew
                     Mediator.ScreenBlockerEnable(false);
 
                     cont = true;
+
+                    OnNextStep();
                 });
 
-                while (!cont)
-                {
-                    await Task.Yield();
-                }
+                //while (!cont)
+                //{
+                //    await Task.Yield();
+                //}
+
             });
         }
 
