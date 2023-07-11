@@ -75,12 +75,33 @@ namespace DiceTowerNew
             {
                 var dieValue = 1;
 
-                if ((combatRoomData as BossRoomBaseData) != null && !_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterBossRoom))
+                if ((combatRoomData as BossRoomBaseData) != null)
                 {
-                    _db.WriteGameEventRaisedBefore(GameEvent.OnEnterBossRoom);
+                    if (!_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterBossRoom))
+                    {
+                        _db.WriteGameEventRaisedBefore(GameEvent.OnEnterBossRoom);
 
-                     dieValue = 1;
+                        dieValue = 1;
+                    }
+                    else
+                    {
+                        dieValue = 2;
+                    }
                 }
+                else if ((combatRoomData as CombatRoomData) != null)
+                {
+                    if (!_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterCombatRoom))
+                    {
+                        dieValue = 7;
+
+                        _db.WriteGameEventRaisedBefore(GameEvent.OnEnterCombatRoom);
+                    }
+                    else
+                    {
+                        dieValue = 1;
+                    }
+                }
+
                 var zeroDie = new Die() { DieValue = 0 };
 
                 //extraDiceData[0].Faces = new Die[] { zeroDie, zeroDie, zeroDie, zeroDie, zeroDie, zeroDie };
@@ -247,11 +268,10 @@ namespace DiceTowerNew
                     CurrentFloor = 0,
                     Floors = new TowerFloorInfo[]
                     {
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.PVP } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Treasure } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
                         new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } },
-                        //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.PVP } },
-                        //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Treasure } },
-                        //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
-                        //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
                     }
                 };
 
@@ -565,6 +585,15 @@ namespace DiceTowerNew
 
                                 var orcBoss = new WarlockBossEnemyData() { CompType = compType };
                                 orcBoss.TurnsLeftToChangeCompType--;
+
+                                if (_db.GetIsFTUE())
+                                {
+                                    orcBoss._startingLife = 4;
+                                }
+                                else
+                                {
+                                    orcBoss._startingLife = 15;
+                                }
 
                                 room = new WarlockBossRoomData()
                                 {
@@ -1788,6 +1817,8 @@ namespace DiceTowerNew
             {
                 PlayerActivityResult = ActivityResultType.PlayerLose;
             }
+
+            _db.WriteFTUEValue(false);
 
             // If the result still in progress, return only the status and register it
             if (PlayerActivityResult is ActivityResultType.InProccess)
