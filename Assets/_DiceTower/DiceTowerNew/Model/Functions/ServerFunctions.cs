@@ -615,11 +615,13 @@ namespace DiceTowerNew
 
                                 if (_db.GetIsFTUE())
                                 {
+                                    orcBoss.Life = 4;
                                     orcBoss._startingLife = 4;
                                     //orcBoss._onDoubleBetDiceValueAdd = 0;
                                 }
                                 else
                                 {
+                                    orcBoss.Life = 15;
                                     orcBoss._startingLife = 15;
                                 }
 
