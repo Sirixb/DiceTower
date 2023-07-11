@@ -144,9 +144,9 @@ namespace DiceTowerNew
 			Color targetColor;
 			if (ColorUtility.TryParseHtmlString(targetColorHexDice, out targetColor))
 			{
-                _propertyBlock.SetColor("_Color", targetColor);
+                _propertyBlock.SetColor("_BaseColor", targetColor);
                 dieMeshRenderer.SetPropertyBlock(_propertyBlock);
-			}
+            }
 			else
 			{
 				Debug.LogError("Invalid color hexadecimal code " + targetColorHexDice);

@@ -344,8 +344,13 @@ namespace DiceTowerNew
 			if (enemy.StateMachineController)
 			{
 				var anim = comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack;
+                
+				if (anim == StateMachineAnimationType.Attack)
+                    VFXManager.SpawnVFX(Consts.VFX.IDs.Basic_Enemies_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
+				else if (anim == StateMachineAnimationType.GetHit)
+					VFXManager.SpawnVFX(Consts.VFX.IDs.Character_Attack, enemy.gameObject.transform.position + Vector3.up , enemy.gameObject.transform);
 
-				PlaySound(enemy, anim);
+                PlaySound(enemy, anim);
 
 				var routine = default(StateMachineAnimationType[]);
 
@@ -359,7 +364,8 @@ namespace DiceTowerNew
 						routine = new[] { StateMachineAnimationType.Death };
 
 						PlaySound(enemy, StateMachineAnimationType.Death);
-					}
+                        VFXManager.SpawnVFX(Consts.VFX.IDs.DeadEnemies, enemy.gameObject.transform.position, enemy.gameObject.transform);
+                    }
 					else
 					{
 						routine = new[] { StateMachineAnimationType.Idle };

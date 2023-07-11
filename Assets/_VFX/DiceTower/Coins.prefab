@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 6957055040436450262}
-  - component: {fileID: 853505958875784213}
-  m_Layer: 0
+  - component: {fileID: -301078690852065542}
+  m_Layer: 1
   m_Name: Coins
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33,7 +33,7 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &853505958875784213
+--- !u!114 &-301078690852065542
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -45,6 +45,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  size: 1
+  sortingLayer: Game
+  orderInLayer: 20
 --- !u!1 &6957055040436672066
 GameObject:
   m_ObjectHideFlags: 0
@@ -56,7 +59,7 @@ GameObject:
   - component: {fileID: 6957055040436672067}
   - component: {fileID: 6957055040436672065}
   - component: {fileID: 6957055040436672064}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: coin3
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4936,7 +4939,7 @@ GameObject:
   - component: {fileID: 6957055040698688820}
   - component: {fileID: 6957055040698688826}
   - component: {fileID: 6957055040698688821}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: coin
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9757,7 +9760,7 @@ GameObject:
   - component: {fileID: 6957055041167742574}
   - component: {fileID: 6957055041167742572}
   - component: {fileID: 6957055041167742575}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Particle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14596,7 +14599,7 @@ GameObject:
   - component: {fileID: 6957055041782307023}
   - component: {fileID: 6957055041782307021}
   - component: {fileID: 6957055041782307020}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: coin2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19476,7 +19479,7 @@ GameObject:
   - component: {fileID: 6957055041810460417}
   - component: {fileID: 6957055041810460423}
   - component: {fileID: 6957055041810460422}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Master
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24295,7 +24298,7 @@ GameObject:
   - component: {fileID: 6957055042370409420}
   - component: {fileID: 6957055042370409423}
   - component: {fileID: 6957055042370409422}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Plane
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24457,6 +24460,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Bright (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 7382877750040981392, guid: 4e25d273b21827949b287f1c67be304a,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e25d273b21827949b287f1c67be304a, type: 3}
