@@ -13,6 +13,7 @@ namespace DiceTowerNew
     {
         [SerializeField] private RectTransform _stealFrameRect;
 
+        private GameObject _increaseDifficultyPopup;
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -22,6 +23,8 @@ namespace DiceTowerNew
                 ShowStealCaught,
                 OnPVPWin
             };
+
+            _increaseDifficultyPopup = GameObject.Find("PopUp_IncreaseDifficulty");
         }
 
 
@@ -58,9 +61,15 @@ namespace DiceTowerNew
         private async Task ShowClickStealButton()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-            GameObject.Find("Button_Medium_Grn_Fight").GetComponent<UIButton>().interactable = false;
+            var fightButton = GameObject.Find("Button_Medium_Grn_Fight").GetComponent<UIButton>();
+            fightButton.interactable = false;
+
+            var stealButton = GameObject.Find("Button_Medium_Ppl_Steal").GetComponent<UIButton>();
+            stealButton.interactable = false;
 
             await Task.Delay(650);
+            stealButton.interactable = true;
+
             Mediator.ShowHandCursor(new Vector2(-79, -744));
             var cont = false;
 
@@ -117,7 +126,7 @@ namespace DiceTowerNew
         private async Task ShowStealCaught()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-            var continueButton = GameObject.Find("PopUp_IncreaseDifficulty").transform.GetChild(0).Find("Button_Medium_Ppl").GetComponent<UIButton>();
+            var continueButton = _increaseDifficultyPopup.transform.GetChild(0).Find("Button_Medium_Ppl").GetComponent<UIButton>();
 
             continueButton.interactable = false;
 
