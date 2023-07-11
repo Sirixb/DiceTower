@@ -56,8 +56,9 @@ namespace DiceTowerNew
 
                 var equipment = equipments[item.Key][item.Value];
                 randomFacePosition = random.Next(0, 6);
+
                 var dieValue = equipment.Dices[randomFacePosition];
-                equipmentTurn.Add(equipment);
+                equipmentTurn.Add(equipment.Clone<Equipment>());
 
                 extraDiceData[i] = new Equipment3D(
                     i,
@@ -73,44 +74,68 @@ namespace DiceTowerNew
 
             if (_db.GetIsFTUE())
             {
-                var dieValue = 1;
-
-                if ((combatRoomData as BossRoomBaseData) != null)
+                // The minimum die value to the player will be a random number between 4 and 6.
+                for (int i = 0; i < equipmentTurn.Count; i++)
                 {
-                    if (!_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterBossRoom))
+                    var equipment = equipmentTurn[i];
+                    for (int j = 0; j < equipment.Dices.Length; j++)
                     {
-                        _db.WriteGameEventRaisedBefore(GameEvent.OnEnterBossRoom);
+                        if (equipment.Dices[j].DieValue <= 3)
+                        {
+                            equipment.Dices[j] = new Die() { DieValue = new Random().Next(4, 7) };
+                        }
+                    }
 
-                        dieValue = 1;
-                    }
-                    else
-                    {
-                        dieValue = 2;
-                    }
-                }
-                else if ((combatRoomData as CombatRoomData) != null)
-                {
-                    if (!_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterCombatRoom))
-                    {
-                        dieValue = 7;
+                    var dieValue = equipment.Dices[randomFacePosition];
 
-                        _db.WriteGameEventRaisedBefore(GameEvent.OnEnterCombatRoom);
-                    }
-                    else
-                    {
-                        dieValue = 1;
-                    }
+                    extraDiceData[i] = new Equipment3D(
+                        i,
+                        equipment.EquipmentType,
+                        equipment.Dices,
+                        randomFacePosition,
+                        dieValue,
+                        EntityDiceType.Player,
+                        equipment.Effect);
+
+                    diceData[i] = (dieValue, equipment.Effect);
                 }
 
-                var zeroDie = new Die() { DieValue = 0 };
+                //if ((combatRoomData as BossRoomBaseData) != null)
+                //{
+                //    if (!_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterBossRoom))
+                //    {
+                //        _db.WriteGameEventRaisedBefore(GameEvent.OnEnterBossRoom);
+
+                //        dieValue = 1;
+                //    }
+                //    else
+                //    {
+                //        dieValue = 2;
+                //    }
+                //}
+                //else if ((combatRoomData as CombatRoomData) != null)
+                //{
+                //    if (!_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterCombatRoom))
+                //    {
+                //        dieValue = 7;
+
+                //        _db.WriteGameEventRaisedBefore(GameEvent.OnEnterCombatRoom);
+                //    }
+                //    else
+                //    {
+                //        dieValue = 1;
+                //    }
+                //}
+
+                //var zeroDie = new Die() { DieValue = 0 };
 
                 //extraDiceData[0].Faces = new Die[] { zeroDie, zeroDie, zeroDie, zeroDie, zeroDie, zeroDie };
                 //diceData[0] = (zeroDie, Effect.None);
 
-                for (int i = 0; i < enemies[0].EnemyDiceAndThresholds.Length; i++)
-                {
-                    enemies[0].EnemyDiceAndThresholds[i].SetValue(dieValue, i);
-                }
+                //for (int i = 0; i < enemies[0].EnemyDiceAndThresholds.Length; i++)
+                //{
+                //    enemies[0].EnemyDiceAndThresholds[i].SetValue(dieValue, i);
+                //}
 
                 //--_db.WriteGameEventRaisedBefore(GameEvent.OnPlayerDiceThrown);
             }
@@ -481,7 +506,7 @@ namespace DiceTowerNew
 
                                     var weakness = _db.GetEnemyWeakness(race);
 
-                                    enemies = new NonHumanEnemyData[] { new GoblinEnemyData(0) { Weakness = weakness } };
+                                    enemies = new NonHumanEnemyData[] { new GoblinEnemyData(0) { Weakness = weakness } };                                    
                                 }
                                 else if (floorIndex == 1)
                                 {
@@ -589,6 +614,7 @@ namespace DiceTowerNew
                                 if (_db.GetIsFTUE())
                                 {
                                     orcBoss._startingLife = 4;
+                                    //orcBoss._onDoubleBetDiceValueAdd = 0;
                                 }
                                 else
                                 {
@@ -606,6 +632,7 @@ namespace DiceTowerNew
                                 };
 
                                 _db.WriteCurrentEnemiesInCombat(new EnemyBaseData[] { (room as WarlockBossRoomData).Boss });
+                                _db.WriteCurrentRoomData(room);
                             }
 
                             // Register the starting coins quantity that the player has when enter to the room
@@ -644,6 +671,52 @@ namespace DiceTowerNew
                     foreach (var enemy in enemies)
                     {
                         var dieEnemy = enemy as IDiceEnemyData;
+
+                        // If the player is in FTUE, do directly modifications to dice values
+                        if (_db.GetIsFTUE())
+                        {
+                            // If the player is in the first floor and the room is of Combat, set the dice values to 7
+                            enemies
+                                ?.SelectMany(x => (x as IDiceEnemyData).BaseEquipments)
+                                ?.ToList()
+                                ?.ForEach(x =>
+                                {
+                                    var dummyValue = new Random().Next(1, 3);
+
+                                    for (var i = 0; i < x.Dices.Length; i++)
+                                    {
+                                        x.Dices[i].DieValue = dummyValue;
+                                    }
+
+                                    x.CurrentValue = dummyValue;
+                                    x.SelectedFaceIndex = 0;
+                                });
+
+                            if (room is CombatRoomData && floorIndex == 0)
+                            {
+                                enemies
+                                ?.SelectMany(x => (x as IDiceEnemyData).EquipmentsToUse)
+                                ?.ToList()
+                                ?.ForEach(x =>
+                                {
+                                    var dummyValue = 7;
+
+                                    for (var i = 0; i < x.Dices.Length; i++)
+                                    {
+                                        x.Dices[i].DieValue = dummyValue;
+                                    }
+
+                                    x.CurrentValue = dummyValue;
+                                    x.SelectedFaceIndex = 0;
+                                });
+                            }
+                            else
+                            { 
+                                enemies = UpdateEnemyEquipment(room as CombatBaseData);
+                            }
+
+                        }
+
                         combatBaseRoom.RegisterEnemyDieInfo(
                             enemy,
                             dieEnemy.EquipmentsToUse?.Select(x => new Equipment3D()
@@ -1191,37 +1264,57 @@ namespace DiceTowerNew
             // a random reward according (if the bet was doubled)
             if (PlayerActivityResult is ActivityResultType.PlayerVictory)
             {
-                // If the bet is doubled, get a reward between equipment or the same bet quantity
-                if (playerRunData.Bet.IsBetDoubled)
+                // If the player is in FTUE, get a random equipment reward
+                if (_db.GetIsFTUE())
                 {
-                    var randomReward = GetRandomReward();
-                    rewards = new RewardInfo[] { randomReward };
+                    var floorIndex = _db.GetCurrentFloorInfo().FloorIndex;
 
-                    // Recover the bet coins
-                    earnedCoins = playerRunData.Bet.GetBet;
-
-                    // If the random reward is currency, get the same quantity bet
-                    if (randomReward is CurrencyReward)
-                    {
-                        earnedCoins += playerRunData.Bet.GetBet;
-                    }
-                    else
-                    {
-                        if (randomReward is EquipmentReward)
-                        {
-                            var equipment = randomReward as EquipmentReward;
-
-                            UnityEngine.Debug.Log("Unlocks equipment!");
-                            _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
-                        }
-
+                    // If the player is in the first floor, get a random equipment reward
+                    if (currentRoomData is CombatRoomData && floorIndex == 0)
+                    { 
+                        var randomReward = GetRandomEquipmentReward();
+                        rewards = new RewardInfo[] { randomReward };
+                        _db.WriteUnlockedEquipment(randomReward.Type, randomReward.Value);
                         playerRunData.RewardsObtained.Add(randomReward);
+
+                        // Recover the bet coins
+                        earnedCoins = playerRunData.Bet.GetBet;
                     }
                 }
                 else
-                {
-                    // Recover the bet coins and get the same quantity too
-                    earnedCoins = playerRunData.Bet.GetBet * 2;
+                { 
+                    // If the bet is doubled, get a reward between equipment or the same bet quantity
+                    if (playerRunData.Bet.IsBetDoubled)
+                    {
+                        var randomReward = GetRandomReward();
+                        rewards = new RewardInfo[] { randomReward };
+
+                        // Recover the bet coins
+                        earnedCoins = playerRunData.Bet.GetBet;
+
+                        // If the random reward is currency, get the same quantity bet
+                        if (randomReward is CurrencyReward)
+                        {
+                            earnedCoins += playerRunData.Bet.GetBet;
+                        }
+                        else
+                        {
+                            if (randomReward is EquipmentReward)
+                            {
+                                var equipment = randomReward as EquipmentReward;
+
+                                UnityEngine.Debug.Log("Unlocks equipment!");
+                                _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
+                            }
+
+                            playerRunData.RewardsObtained.Add(randomReward);
+                        }
+                    }
+                    else
+                    {
+                        // Recover the bet coins and get the same quantity too
+                        earnedCoins = playerRunData.Bet.GetBet * 2;
+                    }
                 }
 
                 // Get back the bet coins and add the earned ones
@@ -1818,7 +1911,6 @@ namespace DiceTowerNew
                 PlayerActivityResult = ActivityResultType.PlayerLose;
             }
 
-            _db.WriteFTUEValue(false);
 
             // If the result still in progress, return only the status and register it
             if (PlayerActivityResult is ActivityResultType.InProccess)
@@ -1836,6 +1928,7 @@ namespace DiceTowerNew
                 if (PlayerActivityResult is ActivityResultType.PlayerVictory)
                 {
                     var earnedCoins = 0;
+                    _db.WriteFTUEValue(false);
 
                     // If the bet is doubled, get a reward between equipment or the same bet quantity
                     if (playerRunData.Bet.IsBetDoubled)
