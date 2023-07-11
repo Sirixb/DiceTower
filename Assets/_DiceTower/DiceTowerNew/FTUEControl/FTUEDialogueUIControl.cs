@@ -18,6 +18,9 @@ namespace DiceTowerNew
         [SerializeField] private TextMeshProUGUI _tooltipText;
         [SerializeField] private Button _dialogueButton;
 
+        [SerializeField] private RectTransform _arrowLeft;
+        [SerializeField] private RectTransform _arrowDown;
+
         [SerializeField] private Sprite[] _mentorStatesSprite;
         public Button DialogueButton => _dialogueButton;
 
@@ -76,12 +79,12 @@ namespace DiceTowerNew
             #region BottomConfig
             var mentorBottomConfig = new PositionConfig()
             {
-                Left = -312.7574f,
-                Right = 65.24255f,
-                Top = 344.4818f,
-                Bottom = -347.5182f,
-                AnchorMin = new Vector2(0f, 0f),
-                AnchorMax = new Vector2(0.5902877f, 0.615f),
+                Left = 0f,
+                Right = 0f,
+                Top = 0f,
+                Bottom = 0f,
+                AnchorMin = new Vector2(-0.3197267f, -0.2317259f),
+                AnchorMax = new Vector2(0.5235914f, 0.3852987f),
             };
 
             var dialogueFrameBottomConfig = new PositionConfig()
@@ -126,6 +129,20 @@ namespace DiceTowerNew
             _dialogueText.text = text;
             
             ShowMentor(mentorState, position);
+
+            switch (position)
+            {
+                case DialoguePosition.Center:
+                    _arrowLeft.gameObject.SetActive(false);
+                    _arrowDown.gameObject.SetActive(true);
+                    break;
+                case DialoguePosition.Bottom:
+                    _arrowLeft.gameObject.SetActive(true);
+                    _arrowDown.gameObject.SetActive(false);
+                    break;
+                default:
+                    break;
+            }
 
             UtilsUI.SetPositionConfig(_frameRect, _dialoguePos[position].DialogueFrameRectConfig);
         }

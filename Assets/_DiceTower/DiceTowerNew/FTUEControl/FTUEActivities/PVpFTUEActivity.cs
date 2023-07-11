@@ -112,6 +112,9 @@ namespace DiceTowerNew
         private async Task ShowStealCaught()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+            var continueButton = GameObject.Find("PopUp_IncreaseDifficulty").transform.GetChild(0).Find("Button_Medium_Ppl").GetComponent<UIButton>();
+
+            continueButton.interactable = false;
 
             ListenToEvent(GameEvent.OnStealResult, async msg => 
             {
@@ -129,6 +132,7 @@ namespace DiceTowerNew
                     {
                         Mediator.DialogueControl.Hide();
                         Mediator.ScreenBlockerEnable(false);
+                        continueButton.interactable = true;
 
                         cont = true;
                     });
@@ -160,12 +164,15 @@ namespace DiceTowerNew
                     Mediator.ScreenBlockerEnable(false);
 
                     cont = true;
+
+                    OnNextStep();
                 });
 
-                while (!cont)
-                {
-                    await Task.Yield();
-                }
+                //while (!cont)
+                //{
+                //    await Task.Yield();
+                //}
+
             });
         }
 
