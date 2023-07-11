@@ -70,7 +70,7 @@ namespace DiceTowerNew
 
         private void Update()
         {
-            Debug.Log("Delete");
+            Debug.Log(":::::::::<color=red>Delete</color> this ");
             if (Input.GetKeyDown(KeyCode.Space))
             {
                 ChangeZiseAndParticlesOptions(parentTransform);

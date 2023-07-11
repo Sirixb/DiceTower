@@ -22,15 +22,18 @@ namespace DiceTowerNew
             _towerBackgoundImage.sprite = _towerImages.ElementAtOrDefault(index);
 
             string idEffect = Consts.VFX.IDs.GetTowerEffectID(index);
+            
             if (index == 0)
             {
                 VFXManager.SpawnVFX(idEffect, _ambientElementsPosition[0].position, _ambientElementsPosition[0].transform);
-            } else if (index == 1)
+            }
+            else if (index == 1)
             {
                 VFXManager.SpawnVFX(idEffect, _ambientElementsPosition[1].position, _ambientElementsPosition[1].transform);
-            } else if(index == 2)
+            }
+            else if (index == 2)
             {
-                VFXManager.SpawnVFX(idEffect,_ambientElementsPosition[2].position, _ambientElementsPosition[2].transform);
+                VFXManager.SpawnVFX(idEffect, _ambientElementsPosition[2].position, _ambientElementsPosition[2].transform);
                 VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_AmbientTower, _ambientElementsPosition[3].position, _ambientElementsPosition[3].transform);
                 VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_AmbientTower, _ambientElementsPosition[4].position, _ambientElementsPosition[4].transform);
                 VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_AmbientTower, _ambientElementsPosition[5].position, _ambientElementsPosition[5].transform);
@@ -46,7 +49,7 @@ namespace DiceTowerNew
         {
             if(VFXManager.GetVFXList().Count > 0)
             {
-                VFXManager.ClearVFX();
+               VFXManager.ClearVFX();
             }
         }
     }
