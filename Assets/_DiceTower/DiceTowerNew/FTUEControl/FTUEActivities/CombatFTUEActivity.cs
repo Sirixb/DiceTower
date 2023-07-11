@@ -12,6 +12,9 @@ namespace DiceTowerNew
 {
     public class CombatFTUEActivity : FTUEActivtyBase<CombatFTUEData>
     {
+        [SerializeField] private RectTransform _swipeUpToolTip;
+        [SerializeField] private RectTransform _doubleYourBetToolTip;
+
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -52,17 +55,18 @@ namespace DiceTowerNew
 
         private async Task ShowAskToSwipe()
         {
-            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
+            _swipeUpToolTip.gameObject.SetActive(true);
+            Mediator.ScreenBlockerEnable(false);
 
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
-            Mediator.ScreenBlockerEnable(false);
+            Mediator.DialogueControl.Hide();
 
             while (true)
             {
                 if (Input.GetMouseButtonDown(0))
                 {
-                    Mediator.DialogueControl.Hide();
+                    _swipeUpToolTip.gameObject.SetActive(false);
+
                     await OnNextStep();
 
                     break;
@@ -98,13 +102,14 @@ namespace DiceTowerNew
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             //--OnShowTooltip(4, new PositionConfig(), default);
-            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Bottom);
+            _doubleYourBetToolTip.gameObject.SetActive(true);
 
             while (true)
             {
                 if (Input.GetMouseButtonDown(0))
                 {
                     Mediator.DialogueControl.Hide();
+                    _doubleYourBetToolTip.gameObject.SetActive(false);
 
                     await OnNextStep();
 

@@ -180,9 +180,7 @@ namespace DiceTowerNew
                     {
                        "The Goblin... such a basic creature. its the best to understand battle.",
                        "Now, roll the dice and lets see how the battle flows! it just happens automatically.",
-                       "Swipe up to throw the dice!",
                        "Bad start eh? the difference between rolls will be the damage received by the loser, got it?",
-                       "Double your bet",
                        "Double the bet for higher reward. But the battle will be riskier and harder.",
                        "These goblins don't have class but Loot! Your gear will be more powerful now!",
                        "Risky one, but higher the bet... higher the prize."
