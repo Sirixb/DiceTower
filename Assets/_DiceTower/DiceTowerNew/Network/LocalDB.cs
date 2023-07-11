@@ -425,15 +425,53 @@ namespace DiceTowerNew
 
         public EquipmentUpgradeCost GetEquipUpgradeCost(EquipmentType type, AbstractEnum value)
         {
-            var cost = _defaultUpgradeCost;
+            var equipment = _equipmentDatabase[type].First(x => x.EquipValue.EnumValue == value);
 
-            if (_equipUpgradeCostByValue.TryGetValue(type, out var values))
+            int costValue;
+            switch (equipment.Level)
             {
-                if (values.TryGetValue(value.EnumValue, out var upgradeCost))
-                {
-                    cost = upgradeCost;
-                }
+                case 1:
+                    costValue = 5;
+                    break;
+                case 2:
+                    costValue = 10;
+                    break;
+                case 3:
+                    costValue = 25;
+                    break;
+                case 4:
+                    costValue = 50;
+                    break;
+                case 5:
+                    costValue = 150;
+                    break;
+                case 6:
+                    costValue = 300;
+                    break;
+                case 7:
+                    costValue = 600;
+                    break;
+                case 8:
+                    costValue = 1500;
+                    break;
+                default:
+                    costValue=5;
+                    break;
             }
+
+            var cost = new EquipmentUpgradeCost()
+            {
+                Currencies = { (CurrencyType.CO, costValue) },
+                Resources = { /*Maybe nothing?*/ }
+            };
+
+            //if (_equipUpgradeCostByValue.TryGetValue(type, out var values))
+            //{
+            //    if (values.TryGetValue(value.EnumValue, out var upgradeCost))
+            //    {
+            //        cost = upgradeCost;
+            //    }
+            //}
 
             return cost;
         }
