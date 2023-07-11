@@ -1003,7 +1003,7 @@ namespace DiceTowerNew
                 var weakness = _db.GetEnemyWeakness(nonHumanEnemy.Race);
 
                 // If the player die effect is the same as the weakness, set the advantage to 1
-                nonHumanPairCompare.WeaknessAdvantage = weakness == playerDieEffect ? _db.GetWeaknessAdventageValue(0,0) : 0;
+                nonHumanPairCompare.WeaknessAdvantage = weakness == playerDieEffect ? pair.PlayerElementMultiplier : 0;
                 diff -= nonHumanPairCompare.WeaknessAdvantage;
             }
 

@@ -189,6 +189,7 @@ namespace DiceTowerNew
 
 			_currentComparison.PlayerDieIndex = dieInfo.Index;
 			_currentComparison.PlayerDieValue = dieInfo.Value ?? 0;
+			_currentComparison.PlayerElementMultiplier = dieInfo.ElementMultiplier ?? 1;
 
 			// Add to the pair list and if the pair is completed lock the buttons
 			CheckPairsComparison();

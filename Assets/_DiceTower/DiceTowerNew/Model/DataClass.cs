@@ -296,6 +296,7 @@ namespace DiceTowerNew
         // Maybe will be more safe to use the die index instead of the actual value
         public int PlayerDieIndex { get; set; } = int.MaxValue;
         public int PlayerDieValue { get; set; } = int.MaxValue;
+        public int PlayerElementMultiplier { get; set; } = int.MaxValue;
 
         // Maybe will be more secure to use the enemy index instead of the actual value
         public int EnemyIndex { get; set; } = int.MaxValue;
