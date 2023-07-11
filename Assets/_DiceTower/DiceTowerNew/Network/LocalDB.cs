@@ -102,7 +102,7 @@ namespace DiceTowerNew
 
             _playerRunData = new PlayerRunData() { Life = _playerData.Life, Equipment = _playerData.Equipment };
 
-
+            
             var classicTowerLayout = new TowerLayout()
             {
                 Boss = EnemyRaceType.WarlockBoss,
@@ -137,6 +137,11 @@ namespace DiceTowerNew
             SetFTUEData();
 
             SetGameEventsValues();
+
+            if (_isFTUE)
+            {
+                WriteUnlockedEquipment(EquipmentType.Sword, SwordEquipment.FrontierDice);
+            }
         }
 
         private void SetGameEventsValues()
@@ -606,9 +611,9 @@ namespace DiceTowerNew
             return _isFTUE;
         }
 
-        public void WriteFTUEValue(bool isCompleted)
+        public void WriteFTUEValue(bool enabled)
         {
-            _isFTUE = isCompleted;
+            _isFTUE = enabled;
         }
 
         public int GetWeaknessAdventageValue()

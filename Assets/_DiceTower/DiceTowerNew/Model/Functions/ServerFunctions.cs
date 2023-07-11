@@ -268,10 +268,10 @@ namespace DiceTowerNew
                     CurrentFloor = 0,
                     Floors = new TowerFloorInfo[]
                     {
-                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.PVP } },
+                        //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.PVP } },
                         //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.PVP } },
                         //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Treasure } },
-                        //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
+                        //--new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
                         new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } },
                     }
                 };
@@ -1809,6 +1809,8 @@ namespace DiceTowerNew
             {
                 PlayerActivityResult = ActivityResultType.PlayerLose;
             }
+
+            _db.WriteFTUEValue(false);
 
             // If the result still in progress, return only the status and register it
             if (PlayerActivityResult is ActivityResultType.InProccess)
