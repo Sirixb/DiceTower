@@ -70,7 +70,7 @@ namespace DiceTowerNew
             Mediator.DialogueControl.Hide();
 
             _doubleBetSliderObj.gameObject.SetActive(false);
-            
+
 
             while (true)
             {
@@ -124,17 +124,20 @@ namespace DiceTowerNew
             //--OnShowTooltip(4, new PositionConfig(), default);
             _doubleYourBetToolTip.gameObject.SetActive(true);
 
-            ListenToEvent(GameEvent.OnDoubleBet, async _ =>
+            ListenToEvent(GameEvent.OnDoubleBet, Act);
+
+            async Task Act(object msg)
             {
                 Debug.Log("On double bet");
-
-                //swipeUpObj.SetActive(true);
 
                 Mediator.DialogueControl.Hide();
                 _doubleYourBetToolTip.gameObject.SetActive(false);
 
+                UnlistenEvent(GameEvent.OnDoubleBet, Act);
+
                 await OnNextStep();
-            });
+            }
+
 
             while (true)
             {
@@ -152,7 +155,9 @@ namespace DiceTowerNew
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            ListenToEvent(GameEvent.OnCombatWin, async _ =>
+            ListenToEvent(GameEvent.OnCombatWin, Act);
+
+            async Task Act(object msg)
             {
                 OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
                 OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom); // remove this one
@@ -160,11 +165,12 @@ namespace DiceTowerNew
 
                 Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                 {
+                    UnlistenEvent(GameEvent.OnCombatWin, Act);
+
                     await OnNextStep();
                 });
-            });
+            }
 
-            //--yield return null;
         }
 
         private async Task ShowWinBattleNextText()
