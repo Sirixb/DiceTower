@@ -20,6 +20,7 @@ namespace DiceTowerNew
         private ClientMsgSender _clientSender;
         private AudioManager _audioManager;
         private PoolManager _poolManager;
+        private VFXManager _vfxManager;
         private EventsNotifier _eventsNotifier;
 
         [SerializeField] private ScreenCategory _startScreen;
@@ -29,6 +30,7 @@ namespace DiceTowerNew
             _assetDatabase = new GameAssetsManager();
             _poolManager = new PoolManager(_assetDatabase);
             _audioManager = new AudioManager(this, _assetDatabase, transform);
+            _vfxManager = new VFXManager(_assetDatabase, _poolManager);
             _eventsNotifier = new EventsNotifier();
 
             _clientSender = new ClientMsgSender(_isUsingRemoteRequests ? new RemoteRequestHandler() : new LocalRequestHandler(_assetDatabase));

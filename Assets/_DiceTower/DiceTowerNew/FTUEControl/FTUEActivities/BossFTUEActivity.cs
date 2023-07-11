@@ -59,6 +59,8 @@ namespace DiceTowerNew
 
                 async Task Act(object msg)
                 {
+                    UnlistenEvent(GameEvent.OnCombatWin, Act);
+
                     Mediator.ScreenBlockerEnable(true);
 
                     OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
@@ -71,7 +73,6 @@ namespace DiceTowerNew
                         Mediator.DialogueControl.Hide();
 
                         cont = true;
-                        UnlistenEvent(GameEvent.OnCombatWin, Act);
                         await OnNextStep();
                     });
                 }

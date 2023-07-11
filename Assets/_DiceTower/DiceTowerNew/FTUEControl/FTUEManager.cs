@@ -83,6 +83,8 @@ namespace DiceTowerNew
             if(_activityIndex + 1 == _activities.Length)
             {
                 gameObject.SetActive(false);
+                Destroy(gameObject);
+
             }
         }
 
@@ -107,7 +109,9 @@ namespace DiceTowerNew
             }
             else
             {
-                gameObject.SetActive(false);
+                Destroy(gameObject);
+
+                //gameObject.SetActive(false);
             }
         }
 

@@ -1,0 +1,59 @@
+﻿using DiceTowerNew;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace DiceTowerNew
+{
+    public class VFXManager 
+    {
+        private static Dictionary<string, VFXPrefabGroup> _VFXGroups;
+        private static PoolManager _poolManager;
+        private static List<VFXControl> _VFXList = new List<VFXControl>();
+        public VFXManager(GameAssetsManager assetManager, PoolManager poolManager)
+        {
+            _poolManager = poolManager;
+    
+            _VFXGroups = new Dictionary<string, VFXPrefabGroup>()
+            {
+                { Consts.VFX.VFXContainer, assetManager.LoadContainer<VFXPrefabGroup>(Consts.VFX.VFXContainer) }
+            };
+            
+        }
+
+        public static VFXControl GetVFX(string id)
+        {
+            var groupCode = Consts.VFX.VFXContainer;
+            if (_VFXGroups.TryGetValue(groupCode, out var VFXGroup))
+            {
+                return VFXGroup.GetVFX(id);
+            }
+            return null;
+        }
+
+        public static void SpawnVFX(string vfxId, Vector3 position, Transform transform)
+        {
+            var vfx = UnityEngine.Object.Instantiate(GetVFX(vfxId), position, Quaternion.identity);
+            vfx.transform.SetParent(transform);
+            _VFXList.Add(vfx);
+            //_poolManager.Spawn<VFXControl>(PoolType.VFXPool, Consts.VFX.IDs.ClickButtom, transform.position, transform);
+        }
+
+        public static void ClearVFX()
+        {
+            foreach (var item in _VFXList)
+            {
+                if(item != null)
+                {
+                    GameObject.Destroy(item.gameObject);
+                }
+            }
+            _VFXList.Clear();
+        }
+
+        public static List<VFXControl> GetVFXList()
+        {
+            return _VFXList;
+        }
+    }
+}
