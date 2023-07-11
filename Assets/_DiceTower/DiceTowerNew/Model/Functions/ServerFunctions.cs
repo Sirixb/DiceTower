@@ -587,6 +587,15 @@ namespace DiceTowerNew
                                 var orcBoss = new WarlockBossEnemyData() { CompType = compType };
                                 orcBoss.TurnsLeftToChangeCompType--;
 
+                                if (_db.GetIsFTUE())
+                                {
+                                    orcBoss._startingLife = 4;
+                                }
+                                else
+                                {
+                                    orcBoss._startingLife = 15;
+                                }
+
                                 room = new WarlockBossRoomData()
                                 {
                                     Boss = orcBoss,
