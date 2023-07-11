@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PlayFab.EconomyModels;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -55,19 +56,19 @@ namespace DiceTowerNew
 
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            //yield return null;
             Mediator.ScreenBlockerEnable(false);
 
-            //await Task.WhenAll();
-
-            //--while (true)
+            while (true)
             {
                 if (Input.GetMouseButtonDown(0))
                 {
                     Mediator.DialogueControl.Hide();
                     await OnNextStep();
+
+                    break;
                 }
-                // yield return null;
+
+                await Task.Yield();
             }
         }
 
@@ -87,8 +88,6 @@ namespace DiceTowerNew
 
                 UnlistenEvent(GameEvent.OnDicePairingEnd, ShowBad);
             }
-
-            //--yield return null;
         }
 
         private async Task ShowDoubleYourBet()
@@ -98,18 +97,21 @@ namespace DiceTowerNew
 
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            Debug.LogError("TODO");
-            OnShowTooltip(4, new PositionConfig(), default);
+            //--OnShowTooltip(4, new PositionConfig(), default);
+            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Bottom);
 
-            //--while (true)
+            while (true)
             {
                 if (Input.GetMouseButtonDown(0))
                 {
                     Mediator.DialogueControl.Hide();
 
-                   await OnNextStep();
+                    await OnNextStep();
+
+                    break;
                 }
-                //-- yield return null;
+
+                await Task.Yield();
             }
         }
 
@@ -124,7 +126,7 @@ namespace DiceTowerNew
 
                 Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                 {
-                   await OnNextStep();
+                    await OnNextStep();
                 });
             });
 
@@ -139,7 +141,7 @@ namespace DiceTowerNew
 
             Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
             {
-               await OnNextStep();
+                await OnNextStep();
             });
 
             //--yield return null;
