@@ -26,7 +26,7 @@ namespace DiceTowerNew
                 Second,
                 ShowAskToSwipe,
                 ShowBadStart,
-                //ShowDoubleYourBet,
+                ShowDoubleYourBet,
                 ShowOnWinBattle,
                 ShowWinBattleNextText,
                 ShowWinBattleFinalText
@@ -91,20 +91,31 @@ namespace DiceTowerNew
         {
             ListenToEvent(GameEvent.OnDicePairingEnd, ShowBad);
 
-            _doubleBetSliderObj.gameObject.SetActive(true);
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             async Task ShowBad(object msg)
             {
+                _doubleBetSliderObj.gameObject.SetActive(true);
+
                 Mediator.ScreenBlockerEnable(true);
                 OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
-                {
-                    Mediator.ScreenBlockerEnable(false);
-                    Mediator.DialogueControl.Hide();
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(Act);
 
-                    await OnNextStep();
-                });
+                async void Act()
+                {
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+                    
+                    OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
+
+                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                    {
+                        Mediator.ScreenBlockerEnable(false);
+                        Mediator.DialogueControl.Hide();
+
+                        await OnNextStep();
+                    });
+                }
 
                 UnlistenEvent(GameEvent.OnDicePairingEnd, ShowBad);
             }
@@ -133,7 +144,11 @@ namespace DiceTowerNew
                 Mediator.DialogueControl.Hide();
                 _doubleYourBetToolTip.gameObject.SetActive(false);
 
+                //OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
+
+
                 UnlistenEvent(GameEvent.OnDoubleBet, Act);
+                swipeUpObj.SetActive(true);
 
                 await OnNextStep();
             }
@@ -160,7 +175,7 @@ namespace DiceTowerNew
             async Task Act(object msg)
             {
                 OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
-                OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom); // remove this one
+                //--OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom); // remove this one
                 Mediator.ScreenBlockerEnable(true);
 
                 Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
