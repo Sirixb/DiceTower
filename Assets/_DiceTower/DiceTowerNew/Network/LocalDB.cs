@@ -31,7 +31,7 @@ namespace DiceTowerNew
         private Dictionary<TowerType, TowerLayout> _towerLayouts;
         private NPCRoomTitleData _minigameDatabase;
 
-        private bool _isFTUE = false;
+        private bool _isFTUE = true;
         private FTUEData _fTUEData;
         private Dictionary<GameEvent, bool> _gameEventsRaised;
 
@@ -102,7 +102,7 @@ namespace DiceTowerNew
 
             _playerRunData = new PlayerRunData() { Life = _playerData.Life, Equipment = _playerData.Equipment };
 
-
+            
             var classicTowerLayout = new TowerLayout()
             {
                 Boss = EnemyRaceType.WarlockBoss,
@@ -137,6 +137,11 @@ namespace DiceTowerNew
             SetFTUEData();
 
             SetGameEventsValues();
+
+            if (_isFTUE)
+            {
+                WriteUnlockedEquipment(EquipmentType.Sword, SwordEquipment.FrontierDice);
+            }
         }
 
         private void SetGameEventsValues()
@@ -163,10 +168,6 @@ namespace DiceTowerNew
                     {
                        "Hello Stranger! You look tough but You need to become more powerfull in order to enter other towers.",
                        "Raid The Skull Fortress and test your Strength! don't worry I'll be by your side hehe.",
-                       //"Check your bag for Basic equipment. Do you have all the gear you need for the adventure?",
-                       //"...each piece will modify the numbers you get in battle or by making you more powerfull.",
-                       //"You are just starting but, oh boy there is a collection of amazing equipment adhead from...",
-                       //"less lucky warriors!"
                     }
                 }
             };
@@ -180,9 +181,7 @@ namespace DiceTowerNew
                     {
                        "The Goblin... such a basic creature. its the best to understand battle.",
                        "Now, roll the dice and lets see how the battle flows! it just happens automatically.",
-                       "Swipe up to throw the dice!",
                        "Bad start eh? the difference between rolls will be the damage received by the loser, got it?",
-                       "Double your bet",
                        "Double the bet for higher reward. But the battle will be riskier and harder.",
                        "These goblins don't have class but Loot! Your gear will be more powerful now!",
                        "Risky one, but higher the bet... higher the prize."
@@ -198,7 +197,6 @@ namespace DiceTowerNew
                     Texts = new string[]
                     {
                        "Oh! Another trying to take things for himself... You can try and get the loot for yourself don't you think?",
-                       "Roll the \"steal die\". Depending on roll you'll get a different outcome: (busted,Escape!,Succed!)",
                        "That thing really wants the loot. We have to fight him now!",
                        "Close one eh? Now you have a sweet loot for yourself.",
                     }
@@ -613,9 +611,9 @@ namespace DiceTowerNew
             return _isFTUE;
         }
 
-        public void WriteFTUEValue(bool isCompleted)
+        public void WriteFTUEValue(bool enabled)
         {
-            _isFTUE = isCompleted;
+            _isFTUE = enabled;
         }
 
         public int GetWeaknessAdventageValue()

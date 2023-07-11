@@ -30,7 +30,7 @@ namespace DiceTowerNew
     [Serializable]
     public class WarlockBossEnemyData : BossEnemyBaseData
     {
-        private int _startingLife = 1;//15;
+        public int _startingLife = 1;//15;
         private int _damageDiffIncreaseAmount = 1;
 
         public int TurnsLeftToChangeCompType { get; set; } = 2;

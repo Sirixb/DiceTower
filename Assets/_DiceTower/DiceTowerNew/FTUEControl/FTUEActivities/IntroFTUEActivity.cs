@@ -13,6 +13,7 @@ namespace DiceTowerNew
     {
         [SerializeField] private Button _towerButton;
 
+        [SerializeField] private GameObject _towerList;
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -27,6 +28,8 @@ namespace DiceTowerNew
         {
             Mediator.GoToTowerSelectionScreen();
 
+            _towerList.SetActive(false);
+
             Debug.Log("Start intro");
             OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
@@ -37,7 +40,6 @@ namespace DiceTowerNew
             {
                 await OnNextStep();
             });
-
         }
 
         private async Task ShowRaidFirstTower()
@@ -87,6 +89,7 @@ namespace DiceTowerNew
 
                 selectedLevelButton.onClick.RemoveAllListeners();
                 Debug.Log("End");
+                _towerList.SetActive(true);
                 await OnNextStep();
             });
 
