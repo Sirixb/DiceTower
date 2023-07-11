@@ -26,10 +26,10 @@ namespace DiceTowerNew
                 Second,
                 ShowAskToSwipe,
                 ShowBadStart,
-                ShowDoubleYourBet,
-                ShowOnWinBattle,
-                ShowWinBattleNextText,
-                ShowWinBattleFinalText
+                //ShowDoubleYourBet,
+                //ShowOnWinBattle,
+                //ShowWinBattleNextText,
+                //ShowWinBattleFinalText
             };
 
             _combatRoomRootObj = GameObject.Find("CombatRoomUI(Clone)");
