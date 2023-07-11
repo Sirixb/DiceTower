@@ -163,10 +163,6 @@ namespace DiceTowerNew
                     {
                        "Hello Stranger! You look tough but You need to become more powerfull in order to enter other towers.",
                        "Raid The Skull Fortress and test your Strength! don't worry I'll be by your side hehe.",
-                       //"Check your bag for Basic equipment. Do you have all the gear you need for the adventure?",
-                       //"...each piece will modify the numbers you get in battle or by making you more powerfull.",
-                       //"You are just starting but, oh boy there is a collection of amazing equipment adhead from...",
-                       //"less lucky warriors!"
                     }
                 }
             };
@@ -196,7 +192,6 @@ namespace DiceTowerNew
                     Texts = new string[]
                     {
                        "Oh! Another trying to take things for himself... You can try and get the loot for yourself don't you think?",
-                       "Roll the \"steal die\". Depending on roll you'll get a different outcome: (busted,Escape!,Succed!)",
                        "That thing really wants the loot. We have to fight him now!",
                        "Close one eh? Now you have a sweet loot for yourself.",
                     }

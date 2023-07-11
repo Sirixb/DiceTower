@@ -15,6 +15,9 @@ namespace DiceTowerNew
         [SerializeField] private RectTransform _swipeUpToolTip;
         [SerializeField] private RectTransform _doubleYourBetToolTip;
 
+        private GameObject _combatRoomRootObj;
+        private GameObject _doubleBetSliderObj;
+
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -28,10 +31,15 @@ namespace DiceTowerNew
                 ShowWinBattleNextText,
                 ShowWinBattleFinalText
             };
+
+            _combatRoomRootObj = GameObject.Find("CombatRoomUI(Clone)");
+            _doubleBetSliderObj = _combatRoomRootObj.transform.Find("DoubleBet_Slider").gameObject;
         }
 
         private async Task Intro()
         {
+            _doubleBetSliderObj.SetActive(false);
+
             OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
             await Task.Yield();
@@ -61,6 +69,8 @@ namespace DiceTowerNew
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             Mediator.DialogueControl.Hide();
 
+            
+
             while (true)
             {
                 if (Input.GetMouseButtonDown(0))
@@ -79,6 +89,8 @@ namespace DiceTowerNew
         private async Task ShowBadStart()
         {
             ListenToEvent(GameEvent.OnDicePairingEnd, ShowBad);
+
+            _doubleBetSliderObj.gameObject.SetActive(true);
 
             async Task ShowBad(object msg)
             {
@@ -99,20 +111,32 @@ namespace DiceTowerNew
             Mediator.ScreenBlockerEnable(false);
             Mediator.DialogueControl.Hide();
 
+            var swipeUpObj = _combatRoomRootObj.transform.Find("Player_Dice_Container").gameObject;
+
+            swipeUpObj.SetActive(false);
+
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             //--OnShowTooltip(4, new PositionConfig(), default);
             _doubleYourBetToolTip.gameObject.SetActive(true);
 
+            ListenToEvent(GameEvent.OnDoubleBet, async _ =>
+            {
+                Debug.Log("On double bet");
+
+                //swipeUpObj.SetActive(true);
+
+                Mediator.DialogueControl.Hide();
+                _doubleYourBetToolTip.gameObject.SetActive(false);
+
+                await OnNextStep();
+            });
+
             while (true)
             {
                 if (Input.GetMouseButtonDown(0))
                 {
-                    Mediator.DialogueControl.Hide();
                     _doubleYourBetToolTip.gameObject.SetActive(false);
-
-                    await OnNextStep();
-
                     break;
                 }
 

@@ -121,25 +121,27 @@ namespace DiceTowerNew
         public void SetDialogueText(string text, MentorState mentorState, DialoguePosition position, Vector2 frameOffset)
         {
             gameObject.SetActive(true);
-            _dialogueText.text = text;
-            _mentorImage.gameObject.SetActive(true);
+            _frameRect.gameObject.SetActive(true);
 
-            SetMentorReaction(mentorState);
-            SetBakedDialoguePosition(_dialoguePos[position]);
+            _dialogueText.text = text;
+            
+            ShowMentor(mentorState, position);
+
+            UtilsUI.SetPositionConfig(_frameRect, _dialoguePos[position].DialogueFrameRectConfig);
         }
 
         public void ShowToolTip(string text, PositionConfig toolTipPosition, Vector2 TargetAnchoredPos)
         {
             gameObject.SetActive(true);
             _tooltipText.text = text;
-            _mentorImage.gameObject.SetActive(false);
 
             UtilsUI.SetPositionConfig(_tooltipframeRect, toolTipPosition);
         }
 
         public void Hide()
         {
-            gameObject.SetActive(false);
+            _frameRect.gameObject.SetActive(false);
+            _mentorImage.gameObject.SetActive(false);
         }
 
         public void SetMentorReaction(MentorState reaction)
@@ -161,13 +163,13 @@ namespace DiceTowerNew
             }
         }
 
-        private void SetBakedDialoguePosition(RectConfigs configs)
+        public void ShowMentor(MentorState state, DialoguePosition position)
         {
-            UtilsUI.SetPositionConfig(_mentorImage.rectTransform, configs.MentorRectConfig);
-            UtilsUI.SetPositionConfig(_frameRect, configs.DialogueFrameRectConfig);
-        }
+            SetMentorReaction(state);
+            _mentorImage.gameObject.SetActive(true);
 
-        
+            UtilsUI.SetPositionConfig(_mentorImage.rectTransform, _dialoguePos[position].MentorRectConfig);
+        }
     }
 
     public enum DialoguePosition
