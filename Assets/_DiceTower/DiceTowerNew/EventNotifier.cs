@@ -74,7 +74,7 @@ namespace DiceTowerNew
             }
             else if(!evtOwner.Equals(owner))
             {
-                Debug.LogError($"Event {evt} already has an owner.");
+                Debug.Log($"Event {evt} already has an owner: {evtOwner.GetType().Name}");
             }
         }
 
@@ -107,7 +107,7 @@ namespace DiceTowerNew
             }
             else
             {
-                Debug.LogError($"Owner for event '{evt}', doesn't exist");
+                Debug.Log($"Owner for event '{evt}', doesn't exist");
             }
         }
 
@@ -125,7 +125,7 @@ namespace DiceTowerNew
             }
             else
             {
-                Debug.LogError($"Owner {owner.GetType().Name} has no events attached.");
+                Debug.Log($"Owner {owner.GetType().Name} has no events attached.");
             }
 
             return false;

@@ -68,8 +68,9 @@ namespace DiceTowerNew
             _eventsNotifier.AddListener(GameEvent.OnEnterBossRoom, OnEnterBossRoom); 
             _eventsNotifier.AddListener(GameEvent.OnTowerEnd, OnTowerEnd);
 
-            
             RunActivity(0);
+
+            _mediator.Init();
         }
 
         public void OnExit()
@@ -79,12 +80,17 @@ namespace DiceTowerNew
 
         public void OnActivityFinished(FTUEActivtyBase activity)
         {
-            //NextActivity();
+            if(_activityIndex + 1 == _activities.Length)
+            {
+                gameObject.SetActive(false);
+            }
         }
 
         public async Task RunActivity(int index)
         {
-            if(_prevActivity != null)
+            _activityIndex = index;
+
+            if (_prevActivity != null)
             {
                 _prevActivity.gameObject.SetActive(false);
 
@@ -92,10 +98,17 @@ namespace DiceTowerNew
                 _prevActivity.OnCancelActivity();
             }
 
-            _prevActivity = _activities[index];
+            if(_activities.Length > index)
+            {
+                _prevActivity = _activities[index];
 
-            _prevActivity.gameObject.SetActive(true);
-            await _prevActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
+                _prevActivity.gameObject.SetActive(true);
+                await _prevActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
+            }
+            else
+            {
+                gameObject.SetActive(false);
+            }
         }
 
         private async Task OnEnterCombatRoom(object msg)
