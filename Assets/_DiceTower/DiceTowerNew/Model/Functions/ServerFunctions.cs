@@ -325,23 +325,7 @@ namespace DiceTowerNew
                         if (i < towerInfo.Floors.Length - 1)
                         //if (i < 0)
                         {
-                            // fix, from 1 to 3
-                            //En los pisos 1-3: deberían salir entre 1 y 3 enemigos.
-                            //Pisos 4 - 6: 2 - 4 Enemigos
-                            //Piso 7: 3 - 4 enemigos
-                            var roomsCount = 0;
-                            if (i <= 3)
-                            {
-                                roomsCount = random.Next(1, 3);
-                            }
-                            else if (i <= 6)
-                            {
-                                roomsCount = random.Next(2, 4);
-                            }
-                            else if (i >= 7)
-                            {
-                                roomsCount = random.Next(3, 4);
-                            }
+                            var roomsCount = random.Next(1, 4);
 
                             // remove the "+3"
                             var count = roomsCount /* + 3 */;
@@ -499,7 +483,24 @@ namespace DiceTowerNew
                             }
                             else
                             {
-                                var randomRooms = UnityEngine.Random.Range(1, 5);
+
+                                // fix, from 1 to 3
+                                //En los pisos 1-3: deberían salir entre 1 y 3 enemigos.
+                                //Pisos 4 - 6: 2 - 4 Enemigos
+                                //Piso 7: 3 - 4 enemigos
+                                var randomRooms = 1;
+                                if (floorIndex <= 3)
+                                {
+                                    randomRooms = random.Next(1, 3);
+                                }
+                                else if (floorIndex <= 6)
+                                {
+                                    randomRooms = random.Next(2, 4);
+                                }
+                                else if (floorIndex >= 7)
+                                {
+                                    randomRooms = random.Next(3, 4);
+                                }
 
                                 enemies = new NonHumanEnemyData[randomRooms];
                                 //OrcEncounters

@@ -932,7 +932,15 @@ namespace DiceTowerNew
         Orc,
         Goblin,
         GoblinArcher,
-        WarlockBoss
+        WarlockBoss,
+        Spider,
+        Golem,
+        Slime,
+        FireElemental1,
+        Plant,
+        Dragon,
+        Mot,
+        Hydra
     }
 
 

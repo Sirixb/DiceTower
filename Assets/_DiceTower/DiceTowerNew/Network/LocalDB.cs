@@ -51,6 +51,14 @@ namespace DiceTowerNew
                 { EnemyRaceType.GoblinArcher, Effect.Electricity },
                 { EnemyRaceType.Orc, Effect.Curse },
                 { EnemyRaceType.WarlockBoss, Effect.Electricity },
+                { EnemyRaceType.Slime, Effect.Poison },
+                { EnemyRaceType.Spider, Effect.Electricity },
+                { EnemyRaceType.Plant, Effect.Curse },
+                { EnemyRaceType.Mot, Effect.Electricity },
+                { EnemyRaceType.FireElemental1, Effect.Ice },
+                { EnemyRaceType.Hydra, Effect.Ice },
+                { EnemyRaceType.Golem, Effect.Ice },
+                { EnemyRaceType.Dragon, Effect.Ice },
 
             };
 
