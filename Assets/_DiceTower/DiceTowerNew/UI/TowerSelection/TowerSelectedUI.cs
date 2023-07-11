@@ -22,7 +22,7 @@ namespace DiceTowerNew
             _towerBackgoundImage.sprite = _towerImages.ElementAtOrDefault(index);
 
             string idEffect = Consts.VFX.IDs.GetTowerEffectID(index);
-            
+           
             if (index == 0)
             {
                 VFXManager.SpawnVFX(idEffect, _ambientElementsPosition[0].position, _ambientElementsPosition[0].transform);

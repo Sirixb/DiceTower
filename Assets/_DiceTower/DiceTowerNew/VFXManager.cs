@@ -43,7 +43,10 @@ namespace DiceTowerNew
         {
             foreach (var item in _VFXList)
             {
-                GameObject.Destroy(item.gameObject);
+                if(item != null)
+                {
+                    GameObject.Destroy(item.gameObject);
+                }
             }
             _VFXList.Clear();
         }

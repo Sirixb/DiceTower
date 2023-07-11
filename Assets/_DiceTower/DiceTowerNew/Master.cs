@@ -38,13 +38,6 @@ namespace DiceTowerNew
             InitScreens();
 
             Application.targetFrameRate = 60;
-
-
-            //var fvx = VFXManager.GetVFX(Consts.VFX.IDs.ClickButtom);
-            //Instantiate(fvx, transform.position, Quaternion.identity);
-
-            //VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_AmbientTower, transform.position,transform);
-            Debug.Log("here");
         }
 
         private void InitScreens()
