@@ -18,44 +18,17 @@ namespace DiceTowerNew
             };
         }
 
-
         private async Task Intro()
         {
-            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
-            Mediator.ScreenBlockerEnable(true);
-
-            //Time.timeScale = 0;
-            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
-
-            var cont = false;
-
-            Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+            if (gameObject.activeInHierarchy)
             {
-                Mediator.ScreenBlockerEnable(false);
-                Mediator.DialogueControl.Hide();
 
-                cont = true;
 
-                await OnNextStep();
-            });
+                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            while (!cont)
-            {
-                await Task.Yield();
-            }
-        }
-
-        private async Task ShowEndBossBattle()
-        {
-            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
-            ListenToEvent(GameEvent.OnCombatWin, async _ =>
-            {
                 Mediator.ScreenBlockerEnable(true);
 
-                //Time.timeScale = 0;
-                OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
+                OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
 
                 var cont = false;
 
@@ -68,7 +41,42 @@ namespace DiceTowerNew
 
                     await OnNextStep();
                 });
-            });
+
+                while (!cont)
+                {
+                    await Task.Yield();
+                }
+            }
+        }
+
+        private async Task ShowEndBossBattle()
+        {
+            if (gameObject.activeInHierarchy)
+            {
+                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+                ListenToEvent(GameEvent.OnCombatWin, Act);
+
+                async Task Act(object msg)
+                {
+                    UnlistenEvent(GameEvent.OnCombatWin, Act);
+
+                    Mediator.ScreenBlockerEnable(true);
+
+                    OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
+
+                    var cont = false;
+
+                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                    {
+                        Mediator.ScreenBlockerEnable(false);
+                        Mediator.DialogueControl.Hide();
+
+                        cont = true;
+                        await OnNextStep();
+                    });
+                }
+            }
         }
 
         public override void OnCancelActivity()

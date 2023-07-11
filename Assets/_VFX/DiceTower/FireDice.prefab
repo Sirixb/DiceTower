@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8111462305262922046}
   - component: {fileID: 8223905752814948454}
   - component: {fileID: 8240326017696083660}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Distortion
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4893,7 +4893,7 @@ GameObject:
   - component: {fileID: 8110786800279329388}
   - component: {fileID: 8224047461472247686}
   - component: {fileID: 8240357284739520598}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Crater
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9793,7 +9793,7 @@ GameObject:
   - component: {fileID: 8111075470275068076}
   - component: {fileID: 8241157518958737122}
   - component: {fileID: 8240748006738587634}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: ShockWave
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14675,7 +14675,7 @@ GameObject:
   - component: {fileID: 8111270026734210558}
   - component: {fileID: 8241537771349245622}
   - component: {fileID: 8239576142944238996}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Smoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19557,8 +19557,8 @@ GameObject:
   - component: {fileID: 8110426682669247272}
   - component: {fileID: 8240650218922041790}
   - component: {fileID: 8240842556632513694}
-  - component: {fileID: 3485117968456350146}
-  m_Layer: 0
+  - component: {fileID: 3834815371047578130}
+  m_Layer: 1
   m_Name: FireDice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24437,7 +24437,7 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!114 &3485117968456350146
+--- !u!114 &3834815371047578130
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -24449,6 +24449,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  size: 1
+  sortingLayer: Game
+  orderInLayer: 20
 --- !u!1 &8114008219906603870
 GameObject:
   m_ObjectHideFlags: 0
@@ -24460,7 +24463,7 @@ GameObject:
   - component: {fileID: 8111178069019814910}
   - component: {fileID: 8240524378970536458}
   - component: {fileID: 8240418672190462566}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: GroundGlow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -29360,7 +29363,7 @@ GameObject:
   - component: {fileID: 8111020514009420292}
   - component: {fileID: 8240662225741345370}
   - component: {fileID: 8240981777824642298}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Flash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -34265,6 +34268,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1420459571047298448, guid: 9fbed5adf52d7d44398ef66dd240a9c4,
         type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1420459571047298448, guid: 9fbed5adf52d7d44398ef66dd240a9c4,
+        type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
@@ -34343,6 +34351,11 @@ PrefabInstance:
       propertyPath: looping
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7688092312281352448, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7688092312281352451, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
       propertyPath: looping
@@ -34357,6 +34370,11 @@ PrefabInstance:
         type: 3}
       propertyPath: EmissionModule.rateOverTime.scalar
       value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7688092312769055544, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7688092312769055547, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
@@ -34428,6 +34446,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: Flames
       objectReference: {fileID: 0}
+    - target: {fileID: 7688092313498988550, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7688092313664824266, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
       propertyPath: looping
@@ -34463,10 +34486,25 @@ PrefabInstance:
       propertyPath: InitialModule.startLifetime.scalar
       value: 0.5
       objectReference: {fileID: 0}
+    - target: {fileID: 7688092313664824271, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7831022367205925851, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
         type: 3}
       propertyPath: looping
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7965436168920586652, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9071597755266288977, guid: 2a1d2a2f31c3bad429576183c4c2e1ef,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 2a1d2a2f31c3bad429576183c4c2e1ef, type: 3}

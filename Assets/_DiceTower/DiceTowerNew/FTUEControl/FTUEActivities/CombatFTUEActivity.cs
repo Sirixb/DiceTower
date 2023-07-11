@@ -1,4 +1,5 @@
-﻿using System;
+﻿using PlayFab.EconomyModels;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -11,6 +12,12 @@ namespace DiceTowerNew
 {
     public class CombatFTUEActivity : FTUEActivtyBase<CombatFTUEData>
     {
+        [SerializeField] private RectTransform _swipeUpToolTip;
+        [SerializeField] private RectTransform _doubleYourBetToolTip;
+
+        private GameObject _combatRoomRootObj;
+        private GameObject _doubleBetSliderObj;
+
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -24,10 +31,15 @@ namespace DiceTowerNew
                 ShowWinBattleNextText,
                 ShowWinBattleFinalText
             };
+
+            _combatRoomRootObj = GameObject.Find("CombatRoomUI(Clone)");
+            _doubleBetSliderObj = _combatRoomRootObj.transform.Find("DoubleBet_Slider").gameObject;
         }
 
         private async Task Intro()
         {
+            _doubleBetSliderObj.SetActive(false);
+
             OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
             await Task.Yield();
@@ -51,23 +63,27 @@ namespace DiceTowerNew
 
         private async Task ShowAskToSwipe()
         {
-            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
-
-            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
-            //yield return null;
+            _swipeUpToolTip.gameObject.SetActive(true);
             Mediator.ScreenBlockerEnable(false);
 
-            //await Task.WhenAll();
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+            Mediator.DialogueControl.Hide();
 
-            //--while (true)
+            _doubleBetSliderObj.gameObject.SetActive(false);
+
+
+            while (true)
             {
                 if (Input.GetMouseButtonDown(0))
                 {
-                    Mediator.DialogueControl.Hide();
+                    _swipeUpToolTip.gameObject.SetActive(false);
+
                     await OnNextStep();
+
+                    break;
                 }
-                // yield return null;
+
+                await Task.Yield();
             }
         }
 
@@ -75,20 +91,34 @@ namespace DiceTowerNew
         {
             ListenToEvent(GameEvent.OnDicePairingEnd, ShowBad);
 
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
             async Task ShowBad(object msg)
             {
+                _doubleBetSliderObj.gameObject.SetActive(true);
+
                 Mediator.ScreenBlockerEnable(true);
                 OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(Act);
+
+                async void Act()
                 {
-                    await OnNextStep();
-                });
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+                    
+                    OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
+
+                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                    {
+                        Mediator.ScreenBlockerEnable(false);
+                        Mediator.DialogueControl.Hide();
+
+                        await OnNextStep();
+                    });
+                }
 
                 UnlistenEvent(GameEvent.OnDicePairingEnd, ShowBad);
             }
-
-            //--yield return null;
         }
 
         private async Task ShowDoubleYourBet()
@@ -96,20 +126,43 @@ namespace DiceTowerNew
             Mediator.ScreenBlockerEnable(false);
             Mediator.DialogueControl.Hide();
 
+            var swipeUpObj = _combatRoomRootObj.transform.Find("Player_Dice_Container").gameObject;
+
+            swipeUpObj.SetActive(false);
+
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            Debug.LogError("TODO");
-            OnShowTooltip(4, new PositionConfig(), default);
+            //--OnShowTooltip(4, new PositionConfig(), default);
+            _doubleYourBetToolTip.gameObject.SetActive(true);
 
-            //--while (true)
+            ListenToEvent(GameEvent.OnDoubleBet, Act);
+
+            async Task Act(object msg)
+            {
+                Debug.Log("On double bet");
+
+                Mediator.DialogueControl.Hide();
+                _doubleYourBetToolTip.gameObject.SetActive(false);
+
+                //OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
+
+
+                UnlistenEvent(GameEvent.OnDoubleBet, Act);
+                swipeUpObj.SetActive(true);
+
+                await OnNextStep();
+            }
+
+
+            while (true)
             {
                 if (Input.GetMouseButtonDown(0))
                 {
-                    Mediator.DialogueControl.Hide();
-
-                   await OnNextStep();
+                    _doubleYourBetToolTip.gameObject.SetActive(false);
+                    break;
                 }
-                //-- yield return null;
+
+                await Task.Yield();
             }
         }
 
@@ -117,18 +170,22 @@ namespace DiceTowerNew
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            ListenToEvent(GameEvent.OnCombatWin, async _ =>
+            ListenToEvent(GameEvent.OnCombatWin, Act);
+
+            async Task Act(object msg)
             {
                 OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
+                //--OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom); // remove this one
                 Mediator.ScreenBlockerEnable(true);
 
                 Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                 {
-                   await OnNextStep();
-                });
-            });
+                    UnlistenEvent(GameEvent.OnCombatWin, Act);
 
-            //--yield return null;
+                    await OnNextStep();
+                });
+            }
+
         }
 
         private async Task ShowWinBattleNextText()
@@ -139,7 +196,7 @@ namespace DiceTowerNew
 
             Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
             {
-               await OnNextStep();
+                await OnNextStep();
             });
 
             //--yield return null;
@@ -148,16 +205,22 @@ namespace DiceTowerNew
         private async Task ShowWinBattleFinalText()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-            Mediator.DialogueControl.DialogueButton.onClick.AddListener(FinalTex);
+            //Mediator.DialogueControl.DialogueButton.onClick.AddListener(FinalTex);
 
-            async void FinalTex()
-            {
-                Mediator.DialogueControl.Hide();
-                Mediator.ScreenBlockerEnable(false);
+            Mediator.DialogueControl.Hide();
+            Mediator.ScreenBlockerEnable(false);
 
-                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-                await OnNextStep();
-            }
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+            await OnNextStep();
+
+            //async void FinalTex()
+            //{
+            //    Mediator.DialogueControl.Hide();
+            //    Mediator.ScreenBlockerEnable(false);
+
+            //    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+            //    await OnNextStep();
+            //}
 
             //yield return null;
         }

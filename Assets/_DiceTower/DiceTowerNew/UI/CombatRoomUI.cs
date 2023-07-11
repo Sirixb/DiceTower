@@ -49,7 +49,7 @@ namespace DiceTowerNew
                         enemyParent
                     );
                 }
-                
+                enemy?.StateMachineController.SetAndPlayAnimation(StateMachineAnimationType.Idle);
                 enemy?.SetStartingScale();
                 enemiesToUse?.Add(enemy);
             }
@@ -97,6 +97,7 @@ namespace DiceTowerNew
                     );
                 }
 
+                enemy?.StateMachineController.SetAndPlayAnimation(StateMachineAnimationType.Idle);
                 enemy?.SetStartingScale();
                 enemiesToUse?.Add(enemy);
             }

@@ -11,13 +11,14 @@ GameObject:
   - component: {fileID: 1422598338226707536}
   - component: {fileID: 1256824489079396878}
   - component: {fileID: 1257991060571787790}
-  m_Layer: 0
+  - component: {fileID: 1679476792702072126}
+  m_Layer: 1
   m_Name: WaveFire
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &1422598338226707536
 Transform:
   m_ObjectHideFlags: 0
@@ -4882,3 +4883,18 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
+--- !u!114 &1679476792702072126
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1420459571047298448}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  size: 1
+  sortingLayer: Game
+  orderInLayer: 20

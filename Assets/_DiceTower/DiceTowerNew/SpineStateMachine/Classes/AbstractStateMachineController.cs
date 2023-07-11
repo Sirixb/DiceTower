@@ -3,6 +3,7 @@ using Spine.Unity;
 using System;
 using UnityEngine;
 using AnimationState = Spine.AnimationState;
+using Random = UnityEngine.Random;
 
 namespace DiceTowerNew
 {
@@ -59,10 +60,18 @@ namespace DiceTowerNew
             {
                 var stateAnimationModel = m_stateMachineDatabase?.GetStateAnimationModel(SkeletonAnimation.SkeletonDataAsset, stateMachineAnimationType);
                 if (stateAnimationModel is not null)
+                { 
                     entryState = CurrentState?.SetAnimation(
                         stateAnimationModel.StateTrack,
                         stateAnimationModel.GetRandom(),
                         stateAnimationModel.IsLoop);
+
+                    // If the animation is Idle, set a random time to avoid that all characters start at the same time
+                    if (stateMachineAnimationType is StateMachineAnimationType.Idle && entryState.Loop)
+                    { 
+                        entryState.TrackTime = Random.Range(entryState.AnimationStart, entryState.AnimationEnd);
+                    }
+                }
 
                 entryState.Start += (x) => onStartAnimations?.Invoke(stateMachineAnimationType);
 
@@ -128,6 +137,12 @@ namespace DiceTowerNew
                         stateAnimationModel.GetRandom(),
                         stateAnimationModel.IsLoop,
                         stateAnimationModel.StateDelay);
+
+                    // If the animation is Idle, set a random time to avoid that all characters start at the same time
+                    if (stateMachineAnimationType is StateMachineAnimationType.Idle)
+                    {
+                        entryState.TrackTime = Random.Range(0, entryState.TrackEnd);
+                    }
 
                     entryState.Start += (x) => onStartAnimations?.Invoke(spineStateMachineAnimationType);
                 }

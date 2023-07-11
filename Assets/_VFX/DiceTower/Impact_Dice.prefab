@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5805478356603546415}
   - component: {fileID: 5926799225050552853}
   - component: {fileID: 5927571688326508825}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Flare
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4902,8 +4902,8 @@ GameObject:
   - component: {fileID: 5805238157399325731}
   - component: {fileID: 5926385432296899289}
   - component: {fileID: 5928143597019145467}
-  - component: {fileID: 4928527632628776121}
-  m_Layer: 0
+  - component: {fileID: -6533407954832789987}
+  m_Layer: 1
   m_Name: Impact_Dice
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9788,7 +9788,7 @@ ParticleSystemRenderer:
   m_MeshWeighting2: 1
   m_MeshWeighting3: 1
   m_MaskInteraction: 0
---- !u!114 &4928527632628776121
+--- !u!114 &-6533407954832789987
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -9800,6 +9800,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  size: 1
+  sortingLayer: Game
+  orderInLayer: 20
 --- !u!1 &5802317171748617487
 GameObject:
   m_ObjectHideFlags: 0
@@ -9811,7 +9814,7 @@ GameObject:
   - component: {fileID: 5805367966556706073}
   - component: {fileID: 5926936675635158827}
   - component: {fileID: 5928210230648567509}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Debris
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14693,7 +14696,7 @@ GameObject:
   - component: {fileID: 5805473826242189051}
   - component: {fileID: 5926970212290708049}
   - component: {fileID: 5928089238801910213}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: MuzzleFlash
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19575,7 +19578,7 @@ GameObject:
   - component: {fileID: 5804681481783256357}
   - component: {fileID: 5927287334081232931}
   - component: {fileID: 5928167636122249899}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: ShockWave
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -24457,7 +24460,7 @@ GameObject:
   - component: {fileID: 5804774225655585721}
   - component: {fileID: 5927040711264946873}
   - component: {fileID: 5927942410939945081}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Sparks
   m_TagString: Untagged
   m_Icon: {fileID: 0}

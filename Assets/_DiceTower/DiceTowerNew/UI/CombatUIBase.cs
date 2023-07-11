@@ -110,7 +110,8 @@ namespace DiceTowerNew
             }
             else
             {
-                _doubleBetSlider.onThresholdReached.RemoveAllListeners();
+                // Commented to be used more than once
+                //_doubleBetSlider.onThresholdReached.RemoveAllListeners();
                 _doubleBetSlider.onThresholdReached.AddListener(() => onBetDefined?.Invoke(true));
             }
         }
@@ -124,6 +125,7 @@ namespace DiceTowerNew
                 HeroContainer.transform.position, 
                 HeroContainer.transform);
 
+            _heroController.StateMachineController.SetAndPlayAnimation(StateMachineAnimationType.Idle);
             _heroController.transform.localScale = Vector3.one;
             
             var heroRectTransform = _heroController.GetComponent<RectTransform>();

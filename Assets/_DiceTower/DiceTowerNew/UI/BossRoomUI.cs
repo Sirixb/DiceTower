@@ -65,7 +65,9 @@ namespace DiceTowerNew
                     else
                     {
                         Debug.LogError($"Enemy companion race '{enemyRace}' is not implemented!");
+                        continue;
                     }
+                    companions[i]?.StateMachineController.SetAndPlayAnimation(StateMachineAnimationType.Idle);
                 }
 
                 return companions;
