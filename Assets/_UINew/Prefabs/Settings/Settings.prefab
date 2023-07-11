@@ -906,8 +906,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audioPref: MusicVolume
-  vfxPref: MusicVolume
+  vfxPref: VfxVolume
   audioMixer: {fileID: 24100000, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
+  musicSlider: {fileID: 7158656383446056753}
+  vfxSlider: {fileID: 3681742006049188573}
 --- !u!1 &8217066960095314009
 GameObject:
   m_ObjectHideFlags: 0
@@ -1401,6 +1403,18 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 2272581912713278603}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &3681742006049188573 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3211622803303472726, guid: 8fde2ac41d9d3c14f844c92b9d73b58f,
+    type: 3}
+  m_PrefabInstance: {fileID: 2272581912713278603}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &3345378057252906548
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2351,6 +2365,18 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 5749216426176078183}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &7158656383446056753 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3211622803303472726, guid: 8fde2ac41d9d3c14f844c92b9d73b58f,
+    type: 3}
+  m_PrefabInstance: {fileID: 5749216426176078183}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &7498222580475117830
 PrefabInstance:
   m_ObjectHideFlags: 0
