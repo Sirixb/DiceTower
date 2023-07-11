@@ -27,6 +27,9 @@ namespace DiceTowerNew
 
         [SerializeField] private UIButton _onUpgradeButton;
 
+        [SerializeField] private UITab _homeTab;
+        [SerializeField] private UITab _upgradeTab;
+
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -43,6 +46,9 @@ namespace DiceTowerNew
 
         private async Task Intro()
         {
+            _homeTab.interactable = false;
+            _upgradeTab.interactable = false;
+
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             Mediator.ScreenBlockerEnable(true);
@@ -153,6 +159,9 @@ namespace DiceTowerNew
                 Mediator.DialogueControl.Hide();
 
                 _upgradeWindowCloseButton.gameObject.SetActive(true);
+
+                _homeTab.interactable = true;
+                _upgradeTab.interactable = true;
 
                 OnNextStep();
             });
