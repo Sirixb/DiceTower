@@ -85,7 +85,7 @@ namespace DiceTowerNew
         public void BackButtonEnable(bool enable)
         {
             _towerSelectionBackButton.gameObject.SetActive(enable);
-            _backButton.gameObject.SetActive(enable);
+            _backButton.interactable = enable;
         }
     }
 }

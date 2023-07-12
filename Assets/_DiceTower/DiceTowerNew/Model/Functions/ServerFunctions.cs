@@ -615,11 +615,13 @@ namespace DiceTowerNew
 
                                 if (_db.GetIsFTUE())
                                 {
+                                    orcBoss.Life = 4;
                                     orcBoss._startingLife = 4;
                                     //orcBoss._onDoubleBetDiceValueAdd = 0;
                                 }
                                 else
                                 {
+                                    orcBoss.Life = 15;
                                     orcBoss._startingLife = 15;
                                 }
 
@@ -634,7 +636,6 @@ namespace DiceTowerNew
                                 };
 
                                 _db.WriteCurrentEnemiesInCombat(new EnemyBaseData[] { (room as WarlockBossRoomData).Boss });
-                                _db.WriteCurrentRoomData(room);
                             }
 
                             // Register the starting coins quantity that the player has when enter to the room
