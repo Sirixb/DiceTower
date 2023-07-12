@@ -525,14 +525,45 @@ namespace DiceTowerNew
                                         if (race == EnemyRaceType.Goblin)
                                         {
                                             enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
+                                            if (towerInfo.TowerID == 2)
+                                            {
+                                                enemies[i] = new GoblinArcherEnemyData(i) { Weakness = Effect.Ice };
+                                            }
+                                            else
+                                            {
+                                                enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
+                                            }
                                         }
                                         else if (race == EnemyRaceType.GoblinArcher)
                                         {
-                                            enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
+                                            if (towerInfo.TowerID == 1)
+                                            {
+                                                enemies[i] = new GoblinArcherEnemyData(i) { Weakness = Effect.Fire };
+                                            }
+                                            else if (towerInfo.TowerID == 2)
+                                            {
+                                                enemies[i] = new GoblinArcherEnemyData(i) { Weakness = Effect.Ice };
+                                            }
+                                            else
+                                            {
+                                                enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
+                                            }
                                         }
                                         else if (race == EnemyRaceType.Orc)
                                         {
-                                            enemies[i] = new OrcEnemyData(i) { Weakness = weakness };
+                                            
+                                            if (towerInfo.TowerID == 1)
+                                            {
+                                                enemies[i] = new OrcEnemyData(i) { Weakness = Effect.Fire };
+                                            }
+                                            else if (towerInfo.TowerID == 2)
+                                            {
+                                                enemies[i] = new OrcEnemyData(i) { Weakness = Effect.Ice };
+                                            }
+                                            else
+                                            {
+                                                enemies[i] = new OrcEnemyData(i) { Weakness = weakness };
+                                            }
                                         }
                                     }
                                 }

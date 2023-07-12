@@ -747,6 +747,17 @@ namespace DiceTowerNew
                 new Die { DieValue = 3 },
             };
 
+            if (Weakness == Effect.Ice)
+            {
+                for (int i = 0; i < dice1.Length; i++)
+                {
+                    dice1[i].DieValue += 1;
+                }
+                //Reforce the last two dice
+                dice1[dice1.Length - 1].DieValue += 2;
+                dice1[dice1.Length - 2].DieValue += 2;
+            }
+
             BaseEquipments = new EnemyEquipment[]
             {
                 new EnemyEquipment(0) { Dices = dice1 },
@@ -796,11 +807,28 @@ namespace DiceTowerNew
                 new EnemyEquipment(0) { Dices = dice1 },
             };
 
+            if (Weakness == Effect.Fire)
+            {
+                for (int i = 0; i < dice1.Length; i++)
+                {
+                    dice1[i].DieValue += 1;
+                }
+            }
+            else if (Weakness == Effect.Ice)
+            {
+                for (int i = 0; i < dice1.Length; i++)
+                {
+                    dice1[i].DieValue += 1;
+                }
+                //Reforce the last two dice
+                dice1[dice1.Length - 1].DieValue += 2;
+                dice1[dice1.Length - 2].DieValue += 2;
+            }
+
             EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
                 ?.Select( x => x.Clone<EnemyEquipment>())
                 ?.ToList();
 
-            Weakness = Effect.Electricity;
         }
 
         public override int GetDiceAndThresholdBaseCount()
@@ -869,7 +897,23 @@ namespace DiceTowerNew
                 ?.Select(x => x.Clone<EnemyEquipment>())
                 ?.ToList();
 
-            Weakness = Effect.Curse;
+            if (Weakness == Effect.Fire)
+            {
+                for (int i = 0; i < dice1.Length; i++)
+                {
+                    dice1[i].DieValue += 1;
+                }
+            }
+            else if (Weakness == Effect.Ice)
+            {
+                for (int i = 0; i < dice1.Length; i++)
+                {
+                    dice1[i].DieValue += 1;
+                }
+                //Reforce the last two dice
+                dice1[dice1.Length - 1].DieValue += 2;
+                dice1[dice1.Length - 2].DieValue += 2;
+            }
         }
 
         public override int GetDiceAndThresholdBaseCount()
