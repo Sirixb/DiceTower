@@ -33,7 +33,7 @@ namespace DiceTowerNew
             };
 
             _combatRoomRootObj = GameObject.Find("CombatRoomUI(Clone)");
-            _doubleBetSliderObj = _combatRoomRootObj.transform.Find("DoubleBet_Slider").gameObject;
+            _doubleBetSliderObj = _combatRoomRootObj.transform.Find("DoubleBet_Button").gameObject;
         }
 
         private async Task Intro()

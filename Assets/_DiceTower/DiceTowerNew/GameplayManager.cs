@@ -37,9 +37,9 @@ namespace DiceTowerNew
             // _topUIManager?.Configure(NetSender);
         }
 
-		private void OnLoadRoom(int floorIndex, int roomIndex)
+		private void OnLoadRoom(int floorIndex, int roomIndex,int towerindex)
 		{
-			NetSender.ReqGeneratedRoom(floorIndex, roomIndex, S2C_ReqGeneratedRoom);
+			NetSender.ReqGeneratedRoom(floorIndex, roomIndex, towerindex, S2C_ReqGeneratedRoom);
 		}
 
 		private void S2C_ReqTower(S2C_ReqTower msg)

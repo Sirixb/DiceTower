@@ -40,6 +40,7 @@ namespace DiceTowerNew
 
             // Yield necessary to wait monobehaviour Start functions complete their calls
             await Task.Yield();
+            await Task.Delay(500);
 
             await EventsNotifier.OnTriggerEvent(this, GameEvent.OnEnterPVPRoom);
 
