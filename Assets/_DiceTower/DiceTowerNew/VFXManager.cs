@@ -36,8 +36,13 @@ namespace DiceTowerNew
             var vfx = UnityEngine.Object.Instantiate(GetVFX(vfxId), position, Quaternion.identity);
             vfx.transform.SetParent(transform);
             _VFXList.Add(vfx);
-            //_poolManager.Spawn<VFXControl>(PoolType.VFXPool, Consts.VFX.IDs.ClickButtom, transform.position, transform);
-        }
+        }   
+        //public static void SpawnVFXPool(string vfxId, Vector3 position, Transform transform)
+        //{
+        //    var vfx =_poolManager.Spawn<VFXControl>(PoolType.VFXPool, Consts.VFX.IDs.ClickButtom, transform.position, transform);
+        //    vfx.transform.SetParent(transform);
+        //    _VFXList.Add(vfx);
+        //}
 
         public static void ClearVFX()
         {
