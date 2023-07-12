@@ -29,7 +29,7 @@ namespace DiceTowerNew
 			EventsNotifier.CreateEvent(this, GameEvent.OnLevelSelectionScreenEnter);
 			EventsNotifier.CreateEvent(this, GameEvent.OnTowerEnd);
 
-            _towerMapController.OnInit(NetSender);
+            _towerMapController.OnInit(NetSender, PoolManager);
             _towerMapController.OnLoadRoom = OnLoadRoom;
 
 			NetSender.ReqTower(TowerType.Classic, S2C_ReqTower);
@@ -163,7 +163,9 @@ namespace DiceTowerNew
 
 							NetSender.ReqEndRun((msg) =>
 							{
-								ShowRunSummaryUI(msg.Result);
+
+                                PlayerPrefs.SetInt("Keys", PlayerPrefs.GetInt("Keys", 0) + 1);
+                                ShowRunSummaryUI(msg.Result);
 							});
 						}
 					}
@@ -192,9 +194,11 @@ namespace DiceTowerNew
 			{
 				_currentRoom?.OnClosed();
 				ScreenManager.GoTo(ScreenCategory.Home);
-				
-				// TODO: remove this, 
-				_towerSelectionUIControl.gameObject.SetActive(true);
+
+                PoolManager.DestroyPools();
+
+                // TODO: remove this, 
+                _towerSelectionUIControl.gameObject.SetActive(true);
 
 				EventsNotifier.OnTriggerEvent(this, GameEvent.OnTowerEnd);
             });

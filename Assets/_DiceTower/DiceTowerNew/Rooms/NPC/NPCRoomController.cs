@@ -190,6 +190,8 @@ namespace DiceTowerNew
 
         protected override void OnClosed()
         {
+            Lua.UnregisterFunction(nameof(RoomUI.OnTakeDecision));
+            Lua.UnregisterFunction(nameof(RoomUI.OnSetGesture));
         }
     }
 }
