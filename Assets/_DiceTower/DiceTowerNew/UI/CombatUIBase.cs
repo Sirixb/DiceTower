@@ -1,5 +1,6 @@
 ﻿using DG.Tweening;
 using Doozy.Runtime.Reactor.Animators;
+using Doozy.Runtime.UIManager.Components;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -21,7 +22,7 @@ namespace DiceTowerNew
         [Space(15)]
         [SerializeField] protected BetUIControl _betController;
         [SerializeField] protected BetIncreasedUIControl _betIncreasedUIControl;
-        [SerializeField] protected DiceSlider _doubleBetSlider;
+        [SerializeField] protected UIButton _doubleBetButton;
 
         [Space(15)]
         [SerializeField] protected CombatActivityResultUIControl _combatResult;
@@ -83,7 +84,7 @@ namespace DiceTowerNew
 
         public void SetActiveBetSlider(bool isActive)
         {
-            _doubleBetSlider.gameObject.SetActive(isActive);
+            _doubleBetButton.gameObject.SetActive(isActive);
         }
 
         public void SubscribeBetAction(Action<bool> onBetDefined)
@@ -97,7 +98,7 @@ namespace DiceTowerNew
 
                     if (!IsShowingDoublePopUps)
                     { 
-                        _doubleBetSlider.onThresholdReached.RemoveAllListeners();
+                        _doubleBetButton.onClickEvent.RemoveAllListeners();
                         SetActiveBetSlider(false);
                     }
                 }
@@ -111,8 +112,8 @@ namespace DiceTowerNew
             else
             {
                 // Commented to be used more than once
-                //_doubleBetSlider.onThresholdReached.RemoveAllListeners();
-                _doubleBetSlider.onThresholdReached.AddListener(() => onBetDefined?.Invoke(true));
+                //_doubleBetSlider.onClickEvent.RemoveAllListeners();
+                _doubleBetButton.onClickEvent.AddListener(() => onBetDefined?.Invoke(true));
             }
         }
 
