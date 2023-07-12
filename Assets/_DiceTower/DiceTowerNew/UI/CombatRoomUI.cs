@@ -56,6 +56,30 @@ namespace DiceTowerNew
             return enemiesToUse;
         }
 
+        ClientMsgSender _netSender;
+        GameAssetsManager gameAssetsManager;
+        public void Initialize(ClientMsgSender _netSender, GameAssetsManager gameAssetsManager)
+        {
+            this._netSender = _netSender;
+            this.gameAssetsManager = gameAssetsManager;
+        }
+
+        [SerializeField] GameObject fieldDataPrefab;
+        [SerializeField] Transform parent;
+
+        public void ShowEquipment()
+        {
+            _netSender.ReqCurrentEquipmentRunData((msg) =>
+            {
+                for (int i = 0; i < msg.equipment.Count; i++)
+                {
+                    GameObject panelObject = Instantiate(fieldDataPrefab, parent);
+                    RunEquipmentUI _runEquipmentUI = panelObject.GetComponent<RunEquipmentUI>();
+                    _runEquipmentUI.ShowCurrentEquipment(msg.equipment[i],gameAssetsManager);
+                }
+            });
+        }
+
         public List<NonHumanEnemy> InstantiateOrcEnemies(NonHumanEnemyData[] Enemies)
         {
             var enemiesToUse = new List<NonHumanEnemy>();

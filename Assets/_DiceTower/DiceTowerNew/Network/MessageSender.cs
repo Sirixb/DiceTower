@@ -35,6 +35,7 @@ namespace DiceTowerNew
         void ReqBossDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult);
 
         void ReqOrcDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult);
+        void ReqCurrentEquipmentRunData(Action<S2C_ReqCurrentRunEquipment> onResult);
         void ReqOrcCompTypeChange(C2S_ReqOrcBossCompTypeChange msg, Action<S2C_ResponseBase> onResult);
         void ReqRandomReward(C2S_ReqRandomReward msg, Action<S2C_ReqRandomReward> onResult);
         void ReqTreasureRoomWheelPieces(Action<S2C_ReqTreasureWheelPieces> onResult);
@@ -118,6 +119,11 @@ namespace DiceTowerNew
             };
 
             _server.ReqOrcDoubleBet(msg, onResult);
+        }
+
+        public void ReqCurrentEquipmentRunData(Action<S2C_ReqCurrentRunEquipment> onResult)
+        {
+            _server.ReqCurrentEquipmentRunData(onResult);
         }
 
         public void ReqComparePairs(Action<S2C_ReqPairsComparison> onResult, params PairCompare[] comparisons)

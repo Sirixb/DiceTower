@@ -14,6 +14,25 @@ namespace DiceTowerNew
             _db = db;
         }
 
+        public S2C_ReqCurrentRunEquipment GetRunEquipment()
+        {
+            var playerData = _db.GetPlayerData();
+            var combatRoomData = _db.GetCurrentRoomData() as CombatBaseData;
+            var equipments = _db.GetEquipmentsData();
+            var isFirstRoll = combatRoomData.IsUsingGenerateRoomDice;
+
+            // Get current Equipment
+            var runEquipment = playerData.Equipment.GetAllEquipment().ToList();
+            // Add equipment data to list then return
+            List<Equipment> runEquipmentData = new List<Equipment>();
+            for (int i = 0; i < runEquipment.Count; i++)
+            {
+                runEquipmentData.Add(equipments[runEquipment[i].Key][runEquipment[i].Value]);
+            }
+            
+            return new S2C_ReqCurrentRunEquipment { equipment = runEquipmentData };
+        } 
+
         public S2C_ReqDiceRoll SendRollDices(C2S_ReqDiceRoll msg)
         {
             var diceResponse = new S2C_ReqDiceRoll();

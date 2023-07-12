@@ -32,6 +32,12 @@ namespace DiceTowerNew {
 		public int mergeDiceIndex {get; set;}
     }
 
+    [Serializable]
+	public class S2C_ReqCurrentRunEquipment : S2C_ResponseBase
+    {
+		public List<Equipment> equipment;
+    }
+
 	[Serializable]
 	public class S2C_ReqTower : S2C_ResponseBase
 	{
