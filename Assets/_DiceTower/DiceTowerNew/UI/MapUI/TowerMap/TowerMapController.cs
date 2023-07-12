@@ -1,5 +1,6 @@
 ﻿using DiceTower;
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -15,7 +16,7 @@ namespace DiceTowerNew
         private ClientMsgSender _clientMsgSender;
         private PoolManager _poolManager;
 
-        public Action<int, int> OnLoadRoom { get; set; }
+        public Action<int, int, int> OnLoadRoom { get; set; }
 
         public void OnInit(ClientMsgSender clientMsgSender, PoolManager poolManager)
         {
@@ -75,7 +76,13 @@ namespace DiceTowerNew
 
         private void OnRoomNodeClick(int floorIndex, int roomIndex)
         {
-            OnLoadRoom?.Invoke(floorIndex, roomIndex);
+            StartCoroutine(OnRoomClickRoutine(floorIndex,roomIndex));
+        }
+
+        private IEnumerator OnRoomClickRoutine(int floorIndex, int roomIndex)
+        {
+            yield return null;
+            OnLoadRoom?.Invoke(floorIndex, roomIndex, PlayerPrefs.GetInt("Dungeon", 0));
             Debug.Log("Floor: " + floorIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[floorIndex].RoomTypes[roomIndex]);
         }
 
