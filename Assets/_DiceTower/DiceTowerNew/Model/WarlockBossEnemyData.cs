@@ -41,7 +41,12 @@ namespace DiceTowerNew
 
         public override bool AreDiceAbleToBeDestroy => false;
 
-        public override int OnDoubleBetDiceValueToAdd => 2;
+        /// <summary>
+        /// Use temporary to the FTUE build
+        /// </summary>
+        [Obsolete]
+        public int _onDoubleBetDiceValueAdd = 2;
+        public override int OnDoubleBetDiceValueToAdd => _onDoubleBetDiceValueAdd /* 2*/;
 
         public override List<EnemyEquipment> EquipmentsToUse { get; set; }
         public override int DamageDiffIncreaseAmount => _damageDiffIncreaseAmount;
