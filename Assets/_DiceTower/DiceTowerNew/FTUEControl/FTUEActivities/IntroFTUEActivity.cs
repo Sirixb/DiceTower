@@ -12,6 +12,7 @@ namespace DiceTowerNew
     public class IntroFTUEActivity : FTUEActivtyBase<IntroFTUEData>
     {
         [SerializeField] private Button _towerButton;
+        [SerializeField] private ScrollRect _scroll;
 
         [SerializeField] private GameObject _towerList;
         protected override void Config(out Func<Task>[] steps)
@@ -26,6 +27,8 @@ namespace DiceTowerNew
 
         private async Task Intro()
         {
+            _scroll.enabled = false;
+            
             if (gameObject.activeInHierarchy)
             {
                 try
@@ -107,6 +110,9 @@ namespace DiceTowerNew
                     selectedLevelButton.onClick.RemoveAllListeners();
                     Debug.Log("End");
                     _towerList.SetActive(true);
+
+                    _scroll.enabled = true;
+
                     await OnNextStep();
                 });
             }

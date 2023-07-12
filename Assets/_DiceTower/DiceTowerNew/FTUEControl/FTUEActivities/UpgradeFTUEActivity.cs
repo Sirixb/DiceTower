@@ -163,6 +163,8 @@ namespace DiceTowerNew
                 _homeTab.interactable = true;
                 _upgradeTab.interactable = true;
 
+                Mediator.BackButtonEnable(true);
+
                 OnNextStep();
             });
         }
