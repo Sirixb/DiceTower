@@ -1,10 +1,12 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics.Contracts;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace DiceTowerNew
 {
@@ -17,8 +19,17 @@ namespace DiceTowerNew
         private static Transform _musicAudioSourceParent;
         private static Transform _voAudioSourceParent;
 
-        public AudioManager(GameAssetsManager assetManager, Transform parent)
+        private static MonoBehaviour _mono;
+        private static float _musicTransitionSpeed = 3f;
+        private static AudioInfo _prevAudioInfo;
+
+        private static Dictionary<AudioInfo, float> _audioTime;
+        private static Coroutine _musicCoroutine;
+
+        public AudioManager(MonoBehaviour master, GameAssetsManager assetManager, Transform parent)
         {
+            _mono = master;
+
             _audioSourcesPool = new Dictionary<string, List<AudioSource>>()
             {
                 { Consts.IDs.Audio.SfxCode, new List<AudioSource>() },
@@ -34,6 +45,8 @@ namespace DiceTowerNew
                 { Consts.IDs.Audio.UICode, assetManager.LoadContainer<AudioFilesGroup>(Consts.IDs.Audio.Container.UIContainer) },
                 { Consts.IDs.Audio.MusicCode, assetManager.LoadContainer<AudioFilesGroup>(Consts.IDs.Audio.Container.MusicContainer) }
             };
+
+            _audioTime = new Dictionary<AudioInfo, float>();
 
             var audioObjParent = new GameObject("Audio");
             audioObjParent.transform.parent = parent;
@@ -121,12 +134,8 @@ namespace DiceTowerNew
             audioSource.reverbZoneMix = audioInfo.ReverbZoneMix;
         }
 
-        public static void StopLoop(string soundClip)
-        {
-            // TODO:
-        }
 
-        public static void PlayCrossFadeLoop(string soundClip, float seconds)
+        public static void StopMusic()
         {
             // TODO:
         }
@@ -136,7 +145,7 @@ namespace DiceTowerNew
 
         }
 
-        public static void PlayMusic(string id)
+        public static void PlayMusic(string id, bool startFromBegining = false)
         {
             var groupCode = ParseGroupCode(id);
 
@@ -147,10 +156,20 @@ namespace DiceTowerNew
                 if (audioSource != null)
                 {
                     var audioInfo = audioGroup.GetAudioInfo(id);
-                    audioSource.Stop();
                     SetAudioData(audioSource, audioInfo);
-                    audioSource.clip = audioInfo.Clip;
-                    audioSource.Play();
+
+                    if(_musicCoroutine != null)
+                    {
+                        _mono.StopCoroutine(_musicCoroutine);
+                    }
+
+                    _musicCoroutine = _mono.StartCoroutine(TransitionToMusic(audioSource, audioInfo, startFromBegining));
+
+                    //audioSource.Stop();
+                    SetAudioData(audioSource, audioInfo);
+
+                    //audioSource.clip = audioInfo.Clip;
+                    //audioSource.Play();
 
                     Debug.Log($"Sound: '{id}', group: {groupCode}");
                 }
@@ -158,6 +177,65 @@ namespace DiceTowerNew
             else
             {
                 Debug.LogError($"Group code {groupCode} not implemented yet!");
+            }
+        }
+
+        private static IEnumerator TransitionToMusic(AudioSource source, AudioInfo info, bool startFromBegining)
+        {
+            if (info != _prevAudioInfo)
+            {
+                while (source.volume > 0.001f)
+                {
+                    source.volume -= Time.deltaTime * _musicTransitionSpeed;
+
+                    yield return null;
+                }
+
+                if (_prevAudioInfo != null)
+                {
+                    if (_audioTime.ContainsKey(_prevAudioInfo))
+                    {
+                        _audioTime[_prevAudioInfo] = source.time;
+                    }
+                }
+
+                _prevAudioInfo = info;
+
+                source.volume = 0;
+
+                source.Stop();
+                source.clip = info.Clip;
+
+                var time = 0f;
+
+                if (_audioTime.ContainsKey(info))
+                {
+                    if (startFromBegining)
+                    {
+                        _audioTime[info] = 0;
+                    }
+                    else
+                    {
+                        time = _audioTime[info];
+                    }
+                }
+                else
+                {
+                    _audioTime.Add(info, 0);
+                }
+
+
+                source.time = time;
+
+                source.Play();
+
+                while (source.volume < 0.9f)
+                {
+                    source.volume += Time.deltaTime * _musicTransitionSpeed;
+                    yield return null;
+                }
+
+                source.volume = 1;
             }
         }
 
@@ -224,7 +302,7 @@ namespace DiceTowerNew
                 {
                     if (audioSources.Count >= 1)
                     {
-                        GameObject.Destroy(audioSource);
+                        GameObject.Destroy(audioSource.gameObject);
 
                         return audioSources[0];
                     }
@@ -232,7 +310,6 @@ namespace DiceTowerNew
                     {
                         audioSources.Add(audioSource);
                         audioSource.transform.parent = _musicAudioSourceParent;
-
                     }
                 }
                 else

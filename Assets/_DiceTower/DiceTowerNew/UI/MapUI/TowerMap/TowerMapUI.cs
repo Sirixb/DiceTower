@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -40,6 +41,12 @@ namespace DiceTowerNew
             public Sprite[] _T1FloorSeparatorSprites;
         }
 
+
+        private void OnEnable()
+        {
+            backButton?.SetActive(true);
+        }
+
         public void Init(TowerFloorInfo[] floorsData, Action<int, int> onRoomNodeClickCallback)
         {
             if (_floors == null)
@@ -51,6 +58,8 @@ namespace DiceTowerNew
 #if !UNITY_EDITOR
 			_hasQuestionMark = true;
 #endif
+
+            _scroll.verticalNormalizedPosition = 0;
 
             DestroyAllObjects();
 
@@ -99,6 +108,9 @@ namespace DiceTowerNew
                     var room = floorsData[i].RoomTypes[j];
 
                     var nodeTest = Instantiate(_levelNode_TEST).GetComponent<TowerRoomNodeUI>();
+
+                    nodeTest.name = $"Row:{i}_Floor:{j}";
+
                     row.AddNode(nodeTest);
 
 
@@ -178,11 +190,6 @@ namespace DiceTowerNew
                 }
 
             }
-        }
-
-        private void OnEnable()
-        {
-            backButton?.SetActive(true);
         }
 
         private void OnDisable()

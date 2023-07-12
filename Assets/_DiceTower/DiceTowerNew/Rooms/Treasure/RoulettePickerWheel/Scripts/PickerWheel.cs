@@ -20,6 +20,7 @@ namespace EasyUI.PickerWheelUI
 		[SerializeField] private Transform wheelCircle;
 		[SerializeField] private GameObject wheelPiecePrefab;
 		[SerializeField] private Transform wheelPiecesParent;
+		[SerializeField] private Sprite ItemIcon;
 
 		[Space]
 		[Header("Sounds :")]
@@ -109,7 +110,13 @@ namespace EasyUI.PickerWheelUI
 			WheelPiece piece = _wheelPieces[index];
 			Transform pieceTrns = InstantiatePiece().transform.GetChild(0);
 
+            //pieceTrns.GetChild(0).GetComponent<Image>().sprite = piece.Icon;
 			pieceTrns.GetChild(0).GetComponent<Image>().sprite = piece.Icon;
+            if (!piece.Label.Contains("CO"))
+            {
+				pieceTrns.GetChild(0).GetComponent<Image>().sprite = ItemIcon;
+				pieceTrns.GetChild(0).localScale = Vector3.one * 1.4f;
+			}
 			pieceTrns.GetChild(1).GetComponent<Text>().text = piece.Label;
 			pieceTrns.GetChild(2).GetComponent<Text>().text = piece.Data.Amount.ToString();
 

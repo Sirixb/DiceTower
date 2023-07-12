@@ -24,14 +24,22 @@ namespace DiceTowerNew
         private EquipmentUpgradeCost _defaultUpgradeCost;
 
         private Dictionary<EquipmentType, Dictionary<int, EquipmentUpgradeCost>> _equipUpgradeCostByValue;
-        private List<EnemyRaceType> _enemiesInCombat;
+        private List<EnemyBaseData> _enemiesInCombat;
         private Dictionary<EnemyRaceType, Effect> _enemyWeakness;
         private (Die, Effect)[] _playerCurrentDices;
 
         private Dictionary<TowerType, TowerLayout> _towerLayouts;
         private NPCRoomTitleData _minigameDatabase;
 
-        private bool _isFTUECompleted;
+        private bool _isFTUE = true;
+        private FTUEData _fTUEData;
+        private Dictionary<GameEvent, bool> _gameEventsRaised;
+
+        /// <summary>
+        /// This property contains only information about how many values are added to die when it has effect adventage<br></br>
+        /// NOTE: This value required to be use in a general config. This information will be in TitleData.
+        /// </summary>
+        public const int WeaknessAdventageValue = 1;
 
         public LocalDB(GameAssetsManager assetDatabase)
         {
@@ -94,7 +102,7 @@ namespace DiceTowerNew
 
             _playerRunData = new PlayerRunData() { Life = _playerData.Life, Equipment = _playerData.Equipment };
 
-
+            
             var classicTowerLayout = new TowerLayout()
             {
                 Boss = EnemyRaceType.WarlockBoss,
@@ -121,11 +129,125 @@ namespace DiceTowerNew
                 },
                 conversationModels = new ConversationData[]
                 {
-                    new ConversationData("The distracted buddhist monk who is lost in the tower", NPCType.Monk)
+                    new ConversationData("The distracted buddhist monk who is lost in the tower", NPCType.Monk) //,
+                   // new ConversationData("Dialogue1Monk", NPCType.Monk),
+                   // new ConversationData("Dialogue1Princess", NPCType.Princess)
                 }
             };
+
+
+            SetFTUEData();
+
+            SetGameEventsValues();
+
+            if (_isFTUE)
+            {
+                WriteUnlockedEquipment(EquipmentType.Sword, SwordEquipment.FrontierDice);
+            }
         }
 
+        private void SetGameEventsValues()
+        {
+            _gameEventsRaised = new Dictionary<GameEvent, bool>();
+
+            //TODO: in a save system environment this should be removed and the data of the player should be saved instead.
+            var length = Enum.GetValues(typeof(GameEvent)).Length;
+            for (int i = 0; i < length; i++)
+            {
+                _gameEventsRaised.Add((GameEvent)i, false);
+            }
+            //-------
+        }
+
+        private void SetFTUEData()
+        {
+            var introData = new IntroFTUEData()
+            {
+                TriggerArea = GameArea.Home,
+                Dialogue = new DialogueData()
+                {
+                    Texts = new string[]
+                    {
+                       "Hello Stranger! You look tough but You need to become more powerfull in order to enter other towers.",
+                       "Raid The Skull Fortress and test your Strength! don't worry I'll be by your side hehe.",
+                    }
+                }
+            };
+
+            var combatData = new CombatFTUEData()
+            {
+                TriggerArea = GameArea.CombatRoom,
+                Dialogue = new DialogueData()
+                {
+                    Texts = new string[]
+                    {
+                       "The Goblin... such a basic creature. its the best to understand battle.",
+                       "Now, roll the dice and lets see how the battle flows! it just happens automatically.",
+                       "Bad start eh? the difference between rolls will be the damage received by the loser, got it?",
+                       "Double the bet for higher reward. But the battle will be riskier and harder.",
+                       "These goblins don't have class but Loot! Your gear will be more powerful now!",
+                       "Risky one, but higher the bet... higher the prize."
+                    }
+                }
+            };
+
+            var pvpData = new PVPFTUEData()
+            {
+                TriggerArea = GameArea.PVPRoom,
+                Dialogue = new DialogueData()
+                {
+                    Texts = new string[]
+                    {
+                       "Oh! Another trying to take things for himself... You can try and get the loot for yourself don't you think?",
+                       "That thing really wants the loot. We have to fight him now!",
+                       "Close one eh? Now you have a sweet loot for yourself.",
+                    }
+                }
+            };
+
+            var bossData = new BossFTUEData()
+            {
+                TriggerArea = GameArea.BossRoom,
+                Dialogue = new DialogueData()
+                {
+                    Texts = new string[]
+                    {
+                        "That's why its so stinky here. Fight that monstrosity and get the treasure Hero!",
+                        "Good job! with that key you will be able to access new towers!"
+                    }
+                }
+            };
+
+            var upgradeData = new UpgradeFTUEData()
+            {
+                TriggerArea = GameArea.UpgradeScreen,
+                Dialogue = new DialogueData()
+                {
+                    Texts = new string[]
+                    {
+                        "Thank you for remembering my old days, I will gladly help you to conquer the towers of the earth... For a price, of course!",
+                        "Now that you have enough GOLD. You can use it to make your equipment stronger for the adventure ahead. Try it now.",
+                        "Now that's better! Little tip: you will get new equipment with new adventures.",
+                        "Good Steel there. Remember to use the right gear for the right tower, good luck!"
+                    }
+                }
+            };
+
+            
+            var activityDatas = new ActivityFTUEBaseData[]
+            {
+                introData,
+                combatData,
+                pvpData,
+                bossData,
+                upgradeData
+            };
+
+            _fTUEData = new FTUEData()
+            {
+                ActivitiesData = activityDatas
+            };
+        }
 
         private void InitEquipmentDatabase(GameAssetsManager assetDatabase)
         {
@@ -150,6 +272,14 @@ namespace DiceTowerNew
                 }
             }
             UnityEngine.Debug.Log("Total: " + total + ", Locked: " + _unlockableEquipment.Count);
+
+            // DUMMY CONFIGURATION
+            //foreach (var item in _equipmentDatabase)
+            //{
+            //    item.Value.ForEach(x => x.Effect = Effect.Poison);
+            //}
+            // DUMMY CONFIGURATION
+
             //         // REMOVE THIS!
             //WriteUnlockedEquipment(EquipmentType.Belt, BeltEquipment.MiddleComfort);
 
@@ -284,26 +414,67 @@ namespace DiceTowerNew
             // for test only increase the level and dices value.
             equipment.Level++;
 
-            for (int i = 0; i < equipment.Dices.Length; i++)
+            if (equipment.Level % 2 != 0)
             {
-                var dieFace = equipment.Dices[i];
-                dieFace.DieValue++;
+                for (int i = 0; i < equipment.Dices.Length; i++)
+                {
+                    var dieFace = equipment.Dices[i];
+                    dieFace.DieValue++;
 
-                equipment.Dices[i] = dieFace;
+                    equipment.Dices[i] = dieFace;
+                }
             }
         }
 
         public EquipmentUpgradeCost GetEquipUpgradeCost(EquipmentType type, AbstractEnum value)
         {
-            var cost = _defaultUpgradeCost;
+            var equipment = _equipmentDatabase[type].First(x => x.EquipValue.EnumValue == value);
 
-            if (_equipUpgradeCostByValue.TryGetValue(type, out var values))
+            int costValue;
+            switch (equipment.Level)
             {
-                if (values.TryGetValue(value.EnumValue, out var upgradeCost))
-                {
-                    cost = upgradeCost;
-                }
+                case 1:
+                    costValue = 5;
+                    break;
+                case 2:
+                    costValue = 10;
+                    break;
+                case 3:
+                    costValue = 25;
+                    break;
+                case 4:
+                    costValue = 50;
+                    break;
+                case 5:
+                    costValue = 150;
+                    break;
+                case 6:
+                    costValue = 300;
+                    break;
+                case 7:
+                    costValue = 600;
+                    break;
+                case 8:
+                    costValue = 1500;
+                    break;
+                default:
+                    costValue=5;
+                    break;
             }
+
+            var cost = new EquipmentUpgradeCost()
+            {
+                Currencies = { (CurrencyType.CO, costValue) },
+                Resources = { /*Maybe nothing?*/ }
+            };
+
+            //if (_equipUpgradeCostByValue.TryGetValue(type, out var values))
+            //{
+            //    if (values.TryGetValue(value.EnumValue, out var upgradeCost))
+            //    {
+            //        cost = upgradeCost;
+            //    }
+            //}
 
             return cost;
         }
@@ -319,6 +490,9 @@ namespace DiceTowerNew
                     Dices = new Die[] {
                         new Die() { DieValue = 1, IsCritic = false  },
                         new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 4, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
                         new Die() { DieValue = 5, IsCritic = false  }
                     }
                 },
@@ -329,6 +503,9 @@ namespace DiceTowerNew
                     Dices = new Die[] {
                         new Die() { DieValue = 0, IsCritic = false  },
                         new Die() { DieValue = 2, IsCritic = false  },
+                        new Die() { DieValue = 1, IsCritic = false  },
+                        new Die() { DieValue = 2, IsCritic = false  },
+                        new Die() { DieValue = 2, IsCritic = false  },
                         new Die() { DieValue = 4, IsCritic = false  }
                     }
                 },
@@ -337,7 +514,10 @@ namespace DiceTowerNew
                     EquipmentType = EquipmentType.Gloves,
                     EquipValue = GlovesEquipment.Default,
                     Dices = new Die[]{
-                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = 4, IsCritic = false  },
+                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = 0, IsCritic = false  },
                         new Die() { DieValue = 4, IsCritic = false  },
                         new Die() { DieValue = 5, IsCritic = false  }
                     }
@@ -347,6 +527,9 @@ namespace DiceTowerNew
                     EquipmentType = EquipmentType.Helmet,
                     EquipValue = HelmetEquipment.Default,
                     Dices = new Die[] {
+                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
+                        new Die() { DieValue = 3, IsCritic = false  },
                         new Die() { DieValue = 3, IsCritic = false  },
                         new Die() { DieValue = 3, IsCritic = false  },
                         new Die() { DieValue = 3, IsCritic = false  }
@@ -359,6 +542,9 @@ namespace DiceTowerNew
                     Dices = new Die[] {
                         new Die() { DieValue = 1, IsCritic = false  },
                         new Die() { DieValue = -2, IsCritic = false  },
+                        new Die() { DieValue = -2, IsCritic = false  },
+                        new Die() { DieValue = -2, IsCritic = false  },
+                        new Die() { DieValue = -2, IsCritic = false  },
                         new Die() { DieValue = 5, IsCritic = false  }
                     }
                 },
@@ -368,7 +554,10 @@ namespace DiceTowerNew
                     EquipValue = BeltEquipment.Default,
                     Dices = new Die[]{
                         new Die() { DieValue = -3, IsCritic = false  },
-                        new Die() { DieValue = -3, IsCritic = false  },
+                        new Die() { DieValue = 1, IsCritic = false  },
+                        new Die() { DieValue = 2, IsCritic = false  },
+                        new Die() { DieValue = 0, IsCritic = false  },
+                        new Die() { DieValue = 2, IsCritic = false  },
                         new Die() { DieValue = 7, IsCritic = false  }
                     }
                 }
@@ -382,12 +571,12 @@ namespace DiceTowerNew
             };
         }
 
-        public EnemyRaceType[] GetCurrentEnemiesInCombat()
+        public EnemyBaseData[] GetCurrentEnemiesInCombat()
         {
-            return _enemiesInCombat.ToArray();
+            return _enemiesInCombat?.ToArray();
         }
 
-        public void WriteCurrentEnemiesInCombat(EnemyRaceType[] enemies)
+        public void WriteCurrentEnemiesInCombat(EnemyBaseData[] enemies)
         {
             _enemiesInCombat = enemies.ToList();
         }
@@ -460,14 +649,43 @@ namespace DiceTowerNew
             return equipments;
         }
 
-        public bool GetFTUEIsCompletedValue()
+        public bool GetIsFTUE()
         {
-            return _isFTUECompleted;
+            return _isFTUE;
         }
 
-        public void WriteFTUEValue(bool isCompleted)
+        public void WriteFTUEValue(bool enabled)
         {
-            _isFTUECompleted = isCompleted;
+            _isFTUE = enabled;
+        }
+
+        public int GetWeaknessAdventageValue(EquipmentType type, AbstractEnum value)
+        {
+            return WeaknessAdventageValue;
+        }
+
+        public FTUEData GetFTUEData()
+        {
+            return _fTUEData;
+        }
+
+        public bool GetIsGameEventRaisedBefore(GameEvent evt)
+        {
+            if (_gameEventsRaised.TryGetValue(evt, out var hasBeenRaisedBefore))
+            {
+                return hasBeenRaisedBefore;
+            }
+            else
+            {
+                UnityEngine.Debug.LogError($"Property {evt} hasn't been added to the dictionary.");
+            }
+
+            return false;
+        }
+
+        public void WriteGameEventRaisedBefore(GameEvent evt)
+        {
+            _gameEventsRaised[evt] = true;
         }
     }
 }

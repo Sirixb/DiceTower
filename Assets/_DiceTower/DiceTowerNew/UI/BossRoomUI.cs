@@ -65,7 +65,9 @@ namespace DiceTowerNew
                     else
                     {
                         Debug.LogError($"Enemy companion race '{enemyRace}' is not implemented!");
+                        continue;
                     }
+                    companions[i]?.StateMachineController.SetAndPlayAnimation(StateMachineAnimationType.Idle);
                 }
 
                 return companions;
@@ -109,14 +111,15 @@ namespace DiceTowerNew
         /// <summary>Modify the outline status of the enemy received</summary>
         /// <param name="enemyBase">The enemy who outline will be modified</param>
         /// <param name="damageFeedback">Is is true active the outline</param>
-        public void SetEnemyDamageFeedback(IEnemyBase enemyBase, int life, string damageFeedback)
+        public void SetEnemyDamageFeedback(IEnemyBase enemyBase, int life, string damageFeedback, bool isAttackMissed = false)
         {
-            enemyBase.ShowDamageFeedback(damageFeedback);
-
             if(enemyBase is WarlockBossEnemy)
             {
+                (enemyBase as WarlockBossEnemy).ChangeTextMaterial(isAttackMissed);
                 SetBossLifeValue(life);
             }
+
+            enemyBase.ShowDamageFeedback(damageFeedback);
         }
     }
 }

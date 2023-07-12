@@ -22,10 +22,15 @@ namespace DiceTowerNew {
 	{
 		public (Die, Effect)[] Dice { get; set; }
 		public SetType Set { get; set; }
-		public (EquipmentType?, Die[], int, Die)[] DicesInfo { get; set; }
-		public Equipment[] Equipment{get; set;}
+		public Equipment3D[] DicesInfo { get; set; }
+		public Equipment[] Equipment { get; set; }
 		public EnemyBaseData[] Enemies { get; set; }
-	}
+		public CombatBaseData CombatBaseData { get; set; }
+		public bool IsFirstRoll { get; set; }
+		public List<int> WeaknessAdventageValue { get; set; }
+		public int discountDiceIndex { get; set; }
+		public int mergeDiceIndex {get; set;}
+    }
 
 	[Serializable]
 	public class S2C_ReqTower : S2C_ResponseBase
@@ -42,7 +47,7 @@ namespace DiceTowerNew {
 	[Serializable]
 	public class S2C_ReqPairsComparison : S2C_ResponseBase
 	{
-		public PairCompareResultBase[] Results { get; protected set; }
+		public PairCompareResult[] Results { get; protected set; }
         public int PlayerLife { get; set; }
         public EnemyBaseData[] EnemiesDiceAntThreshold { get; set; }
 
@@ -53,7 +58,7 @@ namespace DiceTowerNew {
 		{
 			if (arraySize > 0)
 			{
-				Results = new PairCompareResultBase[arraySize];
+				Results = new PairCompareResult[arraySize];
 			}
 		}
 	}
@@ -223,5 +228,19 @@ namespace DiceTowerNew {
     public class S2C_ReqTreasureWheelPieces : S2C_ResponseBase
     {
 		public WheelPieceData[] Pieces { get; set; }
+	}
+
+    [Serializable]
+    public class S2C_ReqAbortRoom : S2C_ResponseBase
+    {
+        public bool WasSuccessfullyAborted { get; set; }
+    }
+
+    [Serializable]
+    public class S2C_ReqGameLaunchData : S2C_ResponseBase
+    {
+		public bool IsFTUE { get; set; }
+		public FTUEData FTUEData { get; set; }
+
 	}
 }

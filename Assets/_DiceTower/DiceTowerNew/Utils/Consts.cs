@@ -1,4 +1,5 @@
 ﻿using System;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -6,6 +7,7 @@ namespace DiceTowerNew
     public static partial class Consts
     {
         public const bool IsAutobattleOn = true;
+        public const bool IsAutoThrownDiceOn = false;
         public const int MaxPlayerLife = 20;
         public const int MaxEquipmentUpgradeLevel = 8;
         public const float WaitToShowBetDoubleScreen = 1f;
@@ -14,11 +16,15 @@ namespace DiceTowerNew
         public const float WaitToShowStealFailButEscape = 2f;
         public const float WaitToShowStealcaught = 2f;
         public const float WaitToShowNPCDialogue = 2f;
-        public const float WaitToShowRPSHand = 3f;
-        public const float WaitToAbleRollButtonInteract = 2f;
-        public const float WaitToAbleEnemyInteract = 2f;
+        public const float WaitToShowRPSHand = 2f;
+        public const float WaitToAbleEnemyInteract = 0.25f;
         public const float WaitToAbleDialogueButtonInteract = 0.75f;
         public const float WaitToShowDialogue = 1f;
+
+        // Values used to modificate its Z position to control the order of rendering (for 3D objects)
+        public const int DieDepth = 200;
+        public const int EnemyDepth = 300;
+        public const int BackgroundDepth = 400;
 
         public static partial class IDs
         {
@@ -230,6 +236,92 @@ namespace DiceTowerNew
             }
         }
 
+        public static partial class DieAngles 
+        {
+            public static readonly Vector3[] WorldDieAngles = 
+            {
+                new Vector3(0, 180, 0),
+                new Vector3(0, 90, 90),
+                new Vector3(90, 0, 90),
+                new Vector3(90, 90, 0),
+                new Vector3(270, 0, 0),
+                new Vector3(0, 0, 270)
+            };
+            
+            public static readonly Vector3[] CameraUpDieAngles = 
+            {
+                new Vector3(270, 0, 0),
+                new Vector3(-180, 90, 0),
+                new Vector3(0, 0, -90),
+                new Vector3(0, 0, 90),
+                new Vector3(0, 180, 0),
+                new Vector3(90, 270, 0)
+            };
+        }
 
+        public static class VFX
+        {
+            public const string VFXContainer = "VFX_List";
+
+            public static class IDs
+            {
+                public const string Basic_Enemies_Attack = "Basic_Enemies_Attack";
+                public const string Bright_Rulette = "Bright_Rulette";
+                public const string Buff_Dice = "Buff_Dice";
+                public const string Character_Attack = "Character_Attack";
+                public const string ChestVFX = "ChestVFX";
+                public const string ClickButtom = "ClickButtom";
+                public const string Coin_Bright = "Coin_Bright";
+                public const string Coins = "Coins";
+                public const string CurseDice = "CurseDice";
+                public const string DeadEnemies = "DeadEnemies";
+                public const string Debuff_Dice = "Debuff_Dice";
+                public const string ElectricDice = "ElectricDice";
+                public const string Fire_AmbientTower = "Fire_AmbientTower";
+                public const string Fire_Attack = "Fire_Attack";
+                public const string FireDice = "FireDice";
+                public const string IceDice = "IceDice";
+                public const string Impact_Dice = "Impact_Dice";
+                public const string InsectAttack = "InsectAttack";
+                public const string Slime_Attack = "Slime_Attack";
+                public const string Squareglow = "Squareglow";
+                public const string Tower_Ambient_Ember = "Tower_Ambient_Ember";
+                public const string Tower_Ambient_BlueEnergy = "Tower_Ambient_BlueEnergy";
+                public const string Tower_Ambient_Leaf = "Tower_Ambient_Leaf";
+                public const string Upgrade = "Upgrade";
+                public const string Venom_Dice = "Venom_Dice";
+                public const string Bright2 = "Bright2";
+                public const string Crater = "Crater";
+                public const string Embers = "Embers";
+                public const string Flames = "Flames";
+                public const string Knife_hit = "Knife_hit";
+                public const string LightningSide2 = "LightningSide2";
+                public const string Meteor_hit2 = "Meteor_hit2";
+                public const string Rays = "Rays";
+                public const string ShockWave = "ShockWave";
+                public const string Slash_Enemy = "Slash_Enemy";
+                public const string VenomGround = "VenomGround";
+                public const string WaveFire = "WaveFire";
+                public const string Tower_Default_Effect = "Tower_Default_Effect";
+
+
+
+                public static string GetTowerEffectID(int index)
+                {
+                    switch (index)
+                    {
+                        case 0:
+                            return Tower_Ambient_Leaf;
+                        case 1:
+                            return Tower_Ambient_BlueEnergy;
+                        case 2:
+                            return Tower_Ambient_Ember;
+                       default:
+                            return Tower_Default_Effect;
+                    }
+                }
+
+            }
+        }
     }
 }

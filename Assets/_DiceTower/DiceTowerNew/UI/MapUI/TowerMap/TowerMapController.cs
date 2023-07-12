@@ -12,8 +12,16 @@ namespace DiceTowerNew
     {
         [SerializeField] private TowerMapUI _mapUI;
         private TowerFloorInfo[] _roomsData;
+        private ClientMsgSender _clientMsgSender;
+        private PoolManager _poolManager;
 
         public Action<int, int> OnLoadRoom { get; set; }
+
+        public void OnInit(ClientMsgSender clientMsgSender, PoolManager poolManager)
+        {
+            _clientMsgSender = clientMsgSender;
+            _poolManager = poolManager;
+        }
 
         public void BuildTower(S2C_ReqTower towerData)
         {
@@ -29,9 +37,34 @@ namespace DiceTowerNew
         public void BackFromHere()
         {
             if (_lastFloor > 0)
+            {
                 backEventWithProgress?.Invoke();
+            }
             else
-                backEventWithoutProgress?.Invoke();
+            { 
+                _clientMsgSender.ReqAbortRun(
+                    msg =>
+                    {
+                        backEventWithoutProgress?.Invoke();
+
+                        _poolManager.DestroyPools();
+                        Debug.Log("<color=brown>Tower was aborted successfully</color>");
+                    });
+            }
+        }
+
+        /// <summary>
+        /// USED BY A BUTTON<br></br>
+        /// Function used to abort the tower without the presence of any manager<br></br>
+        /// NOTE: use a manager to abort the tower if possible
+        /// </summary>
+        public void AbortTowerByButton()
+        {
+            _clientMsgSender.ReqAbortRun(_msg => 
+            {
+                _poolManager.DestroyPools();
+                Debug.Log("<color=brown>Tower was aborted successfully</color>");
+            });
         }
 
         public void UpdateRoomTowerNodes(int currentFloor)

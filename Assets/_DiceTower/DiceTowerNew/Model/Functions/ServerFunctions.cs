@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using UnityEngine.UIElements;
 
 namespace DiceTowerNew
 {
@@ -21,11 +22,20 @@ namespace DiceTowerNew
             var playerData = _db.GetPlayerData();
             var combatRoomData = _db.GetCurrentRoomData() as CombatBaseData;
             var equipments = _db.GetEquipmentsData();
-
+            var isFirstRoll = combatRoomData.IsUsingGenerateRoomDice;
 
             #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
-            var enemies = UpdateEnemyEquipment(combatRoomData, false);
-            _db.WriteCurrentRoomData(combatRoomData);
+            EnemyBaseData[] enemies = null;
+            if (combatRoomData.IsUsingGenerateRoomDice)
+            {
+                combatRoomData.UseOnRollDiceValues();
+                enemies = _db.GetCurrentEnemiesInCombat();
+            }
+            else
+            {
+                enemies = UpdateEnemyEquipment(combatRoomData);
+                _db.WriteCurrentRoomData(combatRoomData);
+            }
             #endregion No-intuition implementation
 
             // Randomizes the quipment order
@@ -38,7 +48,7 @@ namespace DiceTowerNew
             var diceData = new (Die, Effect)[combatRoomData.CurrentDiceCount];
             List<Equipment> equipmentTurn = new();
             int randomFacePosition = 0;
-            var extraDiceData = new(EquipmentType?,Die[],int,Die)[combatRoomData.CurrentDiceCount];
+            var extraDiceData = new Equipment3D[combatRoomData.CurrentDiceCount];
             for (int i = 0; i < diceData.Length; i++)
             {
                 var item = runEquipment.ElementAt(i);
@@ -46,12 +56,169 @@ namespace DiceTowerNew
 
                 var equipment = equipments[item.Key][item.Value];
                 randomFacePosition = random.Next(0, 6);
-                var dieValue = equipment.Dices[randomFacePosition];
-                equipmentTurn.Add(equipment);
 
-                extraDiceData[i] = (equipment.EquipmentType,equipment.Dices,randomFacePosition,dieValue);
+                var dieValue = equipment.Dices[randomFacePosition];
+                equipmentTurn.Add(equipment.Clone<Equipment>());
+
+                extraDiceData[i] = new Equipment3D(
+                    i,
+                    equipment.EquipmentType,
+                    equipment.Dices,
+                    randomFacePosition,
+                    dieValue,
+                    EntityDiceType.Player,
+                    equipment.Effect,
+                    equipment.ElementMultiplier);
+
                 diceData[i] = (dieValue, equipment.Effect);
             }
+
+            if (_db.GetIsFTUE())
+            {
+                // The minimum die value to the player will be a random number between 4 and 6.
+                for (int i = 0; i < equipmentTurn.Count; i++)
+                {
+                    var equipment = equipmentTurn[i];
+                    for (int j = 0; j < equipment.Dices.Length; j++)
+                    {
+                        if (equipment.Dices[j].DieValue <= 3)
+                        {
+                            equipment.Dices[j] = new Die() { DieValue = new Random().Next(4, 7) };
+                        }
+                    }
+
+                    var dieValue = equipment.Dices[randomFacePosition];
+
+                    extraDiceData[i] = new Equipment3D(
+                        i,
+                        equipment.EquipmentType,
+                        equipment.Dices,
+                        randomFacePosition,
+                        dieValue,
+                        EntityDiceType.Player,
+                        equipment.Effect,
+                        equipment.ElementMultiplier);
+
+                    diceData[i] = (dieValue, equipment.Effect);
+                }
+
+                //if ((combatRoomData as BossRoomBaseData) != null)
+                //{
+                //    if (!_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterBossRoom))
+                //    {
+                //        _db.WriteGameEventRaisedBefore(GameEvent.OnEnterBossRoom);
+
+                //        dieValue = 1;
+                //    }
+                //    else
+                //    {
+                //        dieValue = 2;
+                //    }
+                //}
+                //else if ((combatRoomData as CombatRoomData) != null)
+                //{
+                //    if (!_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterCombatRoom))
+                //    {
+                //        dieValue = 7;
+
+                //        _db.WriteGameEventRaisedBefore(GameEvent.OnEnterCombatRoom);
+                //    }
+                //    else
+                //    {
+                //        dieValue = 1;
+                //    }
+                //}
+
+                //var zeroDie = new Die() { DieValue = 0 };
+
+                //extraDiceData[0].Faces = new Die[] { zeroDie, zeroDie, zeroDie, zeroDie, zeroDie, zeroDie };
+                //diceData[0] = (zeroDie, Effect.None);
+
+                //for (int i = 0; i < enemies[0].EnemyDiceAndThresholds.Length; i++)
+                //{
+                //    enemies[0].EnemyDiceAndThresholds[i].SetValue(dieValue, i);
+                //}
+
+                //--_db.WriteGameEventRaisedBefore(GameEvent.OnPlayerDiceThrown);
+            }
+
+            _db.WritePlayerCurrentDices(diceData);
+
+            (Die, Effect)[] originalDice = diceData;
+            if (enemies?.Length > 0)
+            {
+                if (enemies[0] as OrcEnemyData != null && enemies[0].IsAlive)
+                {
+                    (Die, Effect)[] diePriorityOrder = originalDice;
+                    diePriorityOrder = diePriorityOrder?.OrderByDescending(x => x.Item1.DieValue).ToArray();
+
+                    var enemyDiceAndThresholds = enemies
+                            ?.Where(x => x.IsAlive)
+                            ?.Where(x => x is IDiceAndThresholdBaseEnemyData)
+                            ?.SelectMany(x => (x as IDiceAndThresholdBaseEnemyData).EnemyDiceAndThresholds
+                                ?.Select(y => (Enemy: x, DieAndThreshold: y))
+                                ?.ToArray())
+                            ?.OrderByDescending(x => x.DieAndThreshold.CurrentValue)
+                            ?.ToList();
+
+                    int firstIndex = 0, secondIndex = 1;
+
+                    if (diePriorityOrder.Length > 3)
+                    {
+                        if (diePriorityOrder[2].Item1.DieValue + diePriorityOrder[1].Item1.DieValue > enemyDiceAndThresholds[2].DieAndThreshold.CurrentValue)
+                        {
+                            firstIndex = 1;
+                            secondIndex = 2;
+                        }
+                        else if (diePriorityOrder[1].Item1.DieValue + diePriorityOrder[0].Item1.DieValue > enemyDiceAndThresholds[2].DieAndThreshold.CurrentValue)
+                        {
+                            firstIndex = 0;
+                            secondIndex = 1;
+                        }
+                        else
+                        {
+                            firstIndex = 2;
+                            secondIndex = 3;
+                        }
+                    }
+                    else if (diePriorityOrder.Length > 2)
+                    {
+                        if (diePriorityOrder[1].Item1.DieValue + diePriorityOrder[0].Item1.DieValue > enemyDiceAndThresholds[1].DieAndThreshold.CurrentValue)
+                        {
+                            firstIndex = 0;
+                            secondIndex = 1;
+                        }
+                        else
+                        {
+                            firstIndex = 2;
+                            secondIndex = 3;
+                        }
+                    }
+                    //1
+                    firstIndex = originalDice.ToList().IndexOf(diePriorityOrder[firstIndex]);
+                    //1
+                    secondIndex = originalDice.ToList().IndexOf(diePriorityOrder[secondIndex]);
+
+                    if (firstIndex == secondIndex)
+                        secondIndex += 1;
+
+                    diceResponse.mergeDiceIndex = firstIndex;
+                    diceResponse.discountDiceIndex = secondIndex;
+
+                    (Die, Effect)[] dieCopy = MergeUIDie(diceData, firstIndex, secondIndex);
+                    diceData = dieCopy;
+                    MergeDices(firstIndex, secondIndex);
+                }
+            }
+
+            //if (enemies[0] as OrcEnemyData != null)
+            //{
+            //    //merge dices now madafaca :V
+            //    diceData[0].Item1.DieValue += diceData[1].Item1.DieValue;
+            //    List<(Die,Effect)> DieList = diceData.ToList();
+            //    DieList.RemoveAt(1);
+            //    diceData = DieList.ToArray();
+            //}
             _db.WritePlayerCurrentDices(diceData);
 
             diceResponse.Equipment = equipmentTurn.ToArray();
@@ -59,9 +226,30 @@ namespace DiceTowerNew
             diceResponse.Dice = diceData;
             diceResponse.Set = GetHighestPossibleValidSet(diceResponse.Dice);
             diceResponse.Enemies = enemies;
+            diceResponse.WeaknessAdventageValue = extraDiceData.Select(x=>x.ElementMultiplier).ToList();
             diceResponse.Success = ErrorCode.Success;
+            diceResponse.CombatBaseData = combatRoomData;
+            diceResponse.IsFirstRoll = isFirstRoll;
 
             return diceResponse;
+        }
+
+        public (Die, Effect)[] MergeUIDie((Die, Effect)[] dieCopy, int firstDieIndex, int secondDieIndex)
+        {
+            dieCopy[firstDieIndex].Item1.DieValue += dieCopy[secondDieIndex].Item1.DieValue;
+            List<(Die, Effect)> dieList = dieCopy.ToList();
+            dieList.RemoveAt(secondDieIndex);
+            return dieList.ToArray();
+        }
+
+        public void MergeDices(int firstDiceIndex, int secondDiceIndex)
+        {
+            var dices = _db.GetPlayerCurrentDices();
+            dices[firstDiceIndex] = (new Die() { DieValue = dices[firstDiceIndex].die.DieValue + dices[secondDiceIndex].die.DieValue, IsCritic = dices[firstDiceIndex].die.IsCritic }, dices[firstDiceIndex].effect);
+            var diceList = dices.ToList();
+            diceList.RemoveAt(secondDiceIndex);
+            dices = diceList.ToArray();
+            _db.WritePlayerCurrentDices(dices);
         }
 
         private SetType GetHighestPossibleValidSet((Die, Effect)[] dices)
@@ -71,7 +259,7 @@ namespace DiceTowerNew
         }
 
         #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
-        private EnemyBaseData[] UpdateEnemyEquipment(CombatBaseData combatBaseData, bool isDoublingBet)
+        private EnemyBaseData[] UpdateEnemyEquipment(CombatBaseData combatBaseData, bool isOnlyDoubling = false)
         {
             EnemyBaseData[] enemies = combatBaseData switch
             {
@@ -81,10 +269,15 @@ namespace DiceTowerNew
                 _ => throw new NotImplementedException(),
             };
 
-            enemies
+            enemies = enemies
+                ?.Where(x => x is not null and { IsAlive: true })
                 ?.Where(x => x is IDiceEnemyData)
-                ?.Select(x => x as IDiceEnemyData)?.ToList()
-                ?.ForEach(x => x.ModifyDice(isDoublingBet));
+                ?.ToArray();
+
+            enemies
+                ?.Select(x => x as IDiceEnemyData)
+                ?.ToList()
+                ?.ForEach(x => x.UpdateDice(isOnlyDoubling));
 
             return enemies;
         }
@@ -92,105 +285,152 @@ namespace DiceTowerNew
 
         public S2C_ReqTower SendTower(C2S_ReqTower msg)
         {
-            // TODO: the real behavior is: if the tower doesn't exist, generate one, if exist get that data from playfab and return it.
             var response = new S2C_ReqTower();
 
-            var random = new Random();
-
-            var floorsCount = 1;//random.Next(3, 7);
-
-            var towerInfo = _db.GetCurrentTowerInfo();
-
-            var roomTypeProbabilities = new Dictionary<RoomType, float>
+            if (_db.GetIsFTUE())
             {
-                { RoomType.Combat, 0.7f },
-                { RoomType.PVP, 0.2f },
-                { RoomType.Treasure, 0.1f },
-                { RoomType.NPC, 0.1f },
-            };
-
-            if (towerInfo == null)
-            {
-                towerInfo = new TowerInfo()
+                var towerInfo = new TowerInfo()
                 {
-                    Type = msg.Type,
-                    Floors = new TowerFloorInfo[floorsCount]
+                    Type = TowerType.Classic,
+                    CurrentFloor = 0,
+                    Floors = new TowerFloorInfo[]
+                    {
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Treasure } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.PVP } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } },
+                    }
                 };
 
-                var roomData = new IRoomBaseData[floorsCount][];
+                var roomsData = new IRoomBaseData[towerInfo.Floors.Length][];
 
                 for (int i = 0; i < towerInfo.Floors.Length; i++)
                 {
-                    var floor = default(TowerFloorInfo);
-
-                    if (i < towerInfo.Floors.Length - 1)
-                    //if (i < 0)
-                    {
-                        // fix, from 1 to 3
-                        var roomsCount = random.Next(1, 4);
-
-                        // remove the "+3"
-                        var count = roomsCount /* + 3 */;
-
-                        var roomsTypes = new RoomType[count];
-
-                        roomData[i] = new IRoomBaseData[count];
-
-                        for (int j = 0; j < roomsCount; j++)
-                        {
-                            roomsTypes[j] = GetRandomRoomType(roomTypeProbabilities);//(RoomType)random.Next(0, 3); // put this be the number of rooms (4)
-                        }
-
-                        // remove this, testing only.
-                        //roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
-                        // roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
-                        //roomsTypes[roomsTypes.Length - 1] = RoomType.PVP;
-                        //roomsTypes[roomsTypes.Length - 1] = RoomType.Treasure;
-
-                        RoomType GetRandomRoomType(Dictionary<RoomType, float> probabilities)
-                        {
-                            float totalProbability = probabilities.Values.Sum();
-
-                            float randomValue = (float)new Random().NextDouble() * totalProbability;
-
-                            foreach (var kvp in probabilities)
-                            {
-                                randomValue -= kvp.Value;
-                                if (randomValue <= 0)
-                                {
-                                    return kvp.Key;
-                                }
-                            }
-
-                            return RoomType.Combat;
-                        }
-
-
-                        floor = new TowerFloorInfo() { RoomTypes = roomsTypes };
-                    }
-                    else
-                    {
-                        roomData[i] = new IRoomBaseData[1];
-
-                        floor = new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } };
-                    }
-
-                    towerInfo.Floors[i] = floor;
+                    // 1 since only one room per floor
+                    roomsData[i] = new IRoomBaseData[1];
                 }
 
-                _db.WriteRoomsData(roomData);
+                _db.WriteRoomsData(roomsData);
+                _db.WriteCurrentTowerInfo(towerInfo);
+
+                response.TowerInfo = towerInfo;
+                response.Success = ErrorCode.Success;
             }
+            else
+            {
+                // TODO: the real behavior is: if the tower doesn't exist, generate one, if exist get that data from playfab and return it.
 
-            // Map Configuration
-            response.TowerInfo = towerInfo;
+                var random = new Random();
 
-            _db.WriteCurrentTowerInfo(towerInfo);
+                var floorsCount = 8;//random.Next(3, 7);
 
-            var floorInfo = _db.GetCurrentFloorInfo();
+                var towerInfo = _db.GetCurrentTowerInfo();
 
-            response.FloorInfo = floorInfo;
+                var roomTypeProbabilities = new Dictionary<RoomType, float>
+                {
+                    { RoomType.Combat, 0.6f },
+                    { RoomType.PVP, 0.2f },
+                    { RoomType.Treasure, 0.1f },
+                    { RoomType.NPC, 0.1f },
+                };
 
-            response.Success = ErrorCode.Success;
+                if (towerInfo == null)
+                {
+                    towerInfo = new TowerInfo()
+                    {
+                        Type = msg.Type,
+                        Floors = new TowerFloorInfo[floorsCount]
+                    };
+
+                    var roomData = new IRoomBaseData[floorsCount][];
+
+                    for (int i = 0; i < towerInfo.Floors.Length; i++)
+                    {
+                        var floor = default(TowerFloorInfo);
+
+                        if (i < towerInfo.Floors.Length - 1)
+                        //if (i < 0)
+                        {
+                            // fix, from 1 to 3
+                            //En los pisos 1-3: deberían salir entre 1 y 3 enemigos.
+                            //Pisos 4 - 6: 2 - 4 Enemigos
+                            //Piso 7: 3 - 4 enemigos
+                            var roomsCount = 0;
+                            if (i <= 3)
+                            {
+                                roomsCount = random.Next(1, 3);
+                            }
+                            else if (i <= 6)
+                            {
+                                roomsCount = random.Next(2, 4);
+                            }
+                            else if (i >= 7)
+                            {
+                                roomsCount = random.Next(3, 4);
+                            }
+
+                            // remove the "+3"
+                            var count = roomsCount /* + 3 */;
+
+                            var roomsTypes = new RoomType[count];
+
+                            roomData[i] = new IRoomBaseData[count];
+
+                            for (int j = 0; j < roomsCount; j++)
+                            {
+                                roomsTypes[j] = GetRandomRoomType(roomTypeProbabilities);//(RoomType)random.Next(0, 3); // put this be the number of rooms (4)
+                            }
+
+                            // remove this, testing only.
+                            //roomsTypes[roomsTypes.Length - 1] = RoomType.Combat;
+                            // roomsTypes[roomsTypes.Length - 2] = RoomType.Treasure;
+                            //roomsTypes[roomsTypes.Length - 1] = RoomType.PVP;
+                            //roomsTypes[roomsTypes.Length - 1] = RoomType.Treasure;
+
+                            RoomType GetRandomRoomType(Dictionary<RoomType, float> probabilities)
+                            {
+                                float totalProbability = probabilities.Values.Sum();
+
+                                float randomValue = (float)new Random().NextDouble() * totalProbability;
+
+                                foreach (var kvp in probabilities)
+                                {
+                                    randomValue -= kvp.Value;
+                                    if (randomValue <= 0)
+                                    {
+                                        return kvp.Key;
+                                    }
+                                }
+
+                                return RoomType.Combat;
+                            }
+
+                            floor = new TowerFloorInfo() { RoomTypes = roomsTypes };
+                        }
+                        else
+                        {
+                            roomData[i] = new IRoomBaseData[1];
+
+                            floor = new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } };
+                        }
+
+                        towerInfo.Floors[i] = floor;
+                    }
+
+                    _db.WriteRoomsData(roomData);
+                }
+
+                // Map Configuration
+                response.TowerInfo = towerInfo;
+
+                _db.WriteCurrentTowerInfo(towerInfo);
+
+                var floorInfo = _db.GetCurrentFloorInfo();
+
+                response.FloorInfo = floorInfo;
+
+                response.Success = ErrorCode.Success;
+            }
 
             return response;
         }
@@ -219,6 +459,12 @@ namespace DiceTowerNew
             res.FloorIndex = floorInfo.FloorIndex;
 
             return res;
+        }
+
+        public S2C_ReqAbortRoom SendAbortRun()
+        {
+            _db.WriteCurrentTowerInfo(null);
+            return new S2C_ReqAbortRoom() { Success = ErrorCode.Success, WasSuccessfullyAborted = true };
         }
 
         public S2C_ReqGeneratedRoom SendGeneratedRoom(C2S_ReqGeneratedRoom msg)
@@ -252,40 +498,70 @@ namespace DiceTowerNew
                 {
                     case RoomType.Combat:
                         {
-                            var randomRooms = UnityEngine.Random.Range(1, 5);
-                            var enemies = new NonHumanEnemyData[randomRooms];
+                            var enemies = default(NonHumanEnemyData[]);
 
-                            //OrcEncounters
-                            int orcProbability = random.Next(0, 10);
-                            if (orcProbability >= 11)
+                            if (_db.GetIsFTUE())
                             {
-                                enemies = new NonHumanEnemyData[1];
-                                enemies[0] = new OrcEnemyData(0) { Weakness = Effect.Curse };
-                            }
-                            else
-                                //Mix Encounters
-                                for (int i = 0; i < randomRooms; i++)
+                                if (floorIndex == 0)
                                 {
-                                    var index = random.Next(0, towerLayout.EnemiesRaces.Length - 1);
-                                    var race = towerLayout.EnemiesRaces[index];
+                                    var race = towerLayout.EnemiesRaces[0];
 
                                     var weakness = _db.GetEnemyWeakness(race);
 
-                                    // TODO: Remove this 'if', and get the enemyData from another method
-                                    if (race == EnemyRaceType.Goblin)
+                                    enemies = new NonHumanEnemyData[] { new GoblinEnemyData(0) { Weakness = weakness } };                                    
+                                }
+                                else if (floorIndex == 1)
+                                {
+                                    var goblinRace = towerLayout.EnemiesRaces[0];
+                                    var goblinArcherRace = towerLayout.EnemiesRaces[1];
+
+                                    enemies = new NonHumanEnemyData[]
                                     {
-                                        enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
-                                    }
-                                    else if (race == EnemyRaceType.GoblinArcher)
+                                        new GoblinEnemyData(0) { Weakness = _db.GetEnemyWeakness(goblinRace) },
+                                        new GoblinArcherEnemyData(1) { Weakness = _db.GetEnemyWeakness(goblinArcherRace) },
+                                        new GoblinEnemyData(2) { Weakness = _db.GetEnemyWeakness(goblinRace) },
+                                    };
+                                }
+                            }
+                            else
+                            {
+                                var randomRooms = UnityEngine.Random.Range(1, 5);
+
+                                enemies = new NonHumanEnemyData[randomRooms];
+                                //OrcEncounters
+                                int orcProbability = random.Next(0, 10);
+
+                                if (orcProbability >= 8)
+                                {
+                                    enemies = new NonHumanEnemyData[1];
+                                    enemies[0] = new OrcEnemyData(0) { Weakness = Effect.Curse };
+                                }
+                                else
+                                {
+                                    //Mix Encounters
+                                    for (int i = 0; i < randomRooms; i++)
                                     {
-                                        enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
-                                    }
-                                    else if (race == EnemyRaceType.Orc)
-                                    {
-                                        enemies[i] = new OrcEnemyData(i) { Weakness = weakness };
+                                        var index = random.Next(0, towerLayout.EnemiesRaces.Length - 1);
+                                        var race = towerLayout.EnemiesRaces[index];
+
+                                        var weakness = _db.GetEnemyWeakness(race);
+
+                                        // TODO: Remove this 'if', and get the enemyData from another method
+                                        if (race == EnemyRaceType.Goblin)
+                                        {
+                                            enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
+                                        }
+                                        else if (race == EnemyRaceType.GoblinArcher)
+                                        {
+                                            enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
+                                        }
+                                        else if (race == EnemyRaceType.Orc)
+                                        {
+                                            enemies[i] = new OrcEnemyData(i) { Weakness = weakness };
+                                        }
                                     }
                                 }
-
+                            }
                             // Register the initial bet when the room is generated
                             rundata.Bet = new()
                             {
@@ -302,7 +578,7 @@ namespace DiceTowerNew
                                 Enemies = enemies
                             };
 
-                            _db.WriteCurrentEnemiesInCombat(enemies.Select(x => x.Race).ToArray());
+                            _db.WriteCurrentEnemiesInCombat(enemies);
                         }
                         break;
                     case RoomType.Treasure:
@@ -337,6 +613,18 @@ namespace DiceTowerNew
                                 var orcBoss = new WarlockBossEnemyData() { CompType = compType };
                                 orcBoss.TurnsLeftToChangeCompType--;
 
+                                if (_db.GetIsFTUE())
+                                {
+                                    orcBoss.Life = 4;
+                                    orcBoss._startingLife = 4;
+                                    //orcBoss._onDoubleBetDiceValueAdd = 0;
+                                }
+                                else
+                                {
+                                    orcBoss.Life = 15;
+                                    orcBoss._startingLife = 15;
+                                }
+
                                 room = new WarlockBossRoomData()
                                 {
                                     Boss = orcBoss,
@@ -346,6 +634,8 @@ namespace DiceTowerNew
                                         new GoblinEnemyData(2) {  Weakness = weakness },
                                     },
                                 };
+
+                                _db.WriteCurrentEnemiesInCombat(new EnemyBaseData[] { (room as WarlockBossRoomData).Boss });
                             }
 
                             // Register the starting coins quantity that the player has when enter to the room
@@ -356,8 +646,6 @@ namespace DiceTowerNew
                             {
                                 InitialBet = 4,
                             };
-
-                            _db.WriteCurrentEnemiesInCombat(new EnemyRaceType[] { towerLayout.Boss });
                         }
                         break;
                     case RoomType.PVP:
@@ -371,9 +659,83 @@ namespace DiceTowerNew
 
                         var pvpRoom = (PVPRoomData)(room = new PVPRoomData());
                         pvpRoom.NemesisData = _db.FindPVPEnemyData(pvpRoom.StartingDiceCount);
+                        _db.WriteCurrentEnemiesInCombat(new EnemyBaseData[] { pvpRoom.NemesisData });
 
                         break;
                 }
+
+                #region Enemies show values at start. This implementation is used because enemies required to show their at the begginning of the room.
+                // Check if the room is a combat room, and if it is, update the equipment of the enemies
+                if (room is CombatBaseData)
+                {
+                    var combatBaseRoom = room as CombatBaseData;
+                    var enemies = UpdateEnemyEquipment(room as CombatBaseData);
+
+                    foreach (var enemy in enemies)
+                    {
+                        var dieEnemy = enemy as IDiceEnemyData;
+
+                        // If the player is in FTUE, do directly modifications to dice values
+                        if (_db.GetIsFTUE())
+                        {
+                            // If the player is in the first floor and the room is of Combat, set the dice values to 7
+                            enemies
+                                ?.SelectMany(x => (x as IDiceEnemyData).BaseEquipments)
+                                ?.ToList()
+                                ?.ForEach(x =>
+                                {
+                                    var dummyValue = new Random().Next(1, 3);
+
+                                    for (var i = 0; i < x.Dices.Length; i++)
+                                    {
+                                        x.Dices[i].DieValue = dummyValue;
+                                    }
+
+                                    x.CurrentValue = dummyValue;
+                                    x.SelectedFaceIndex = 0;
+                                });
+
+                            if (room is CombatRoomData && floorIndex == 0)
+                            {
+                                enemies
+                                ?.SelectMany(x => (x as IDiceEnemyData).EquipmentsToUse)
+                                ?.ToList()
+                                ?.ForEach(x =>
+                                {
+                                    var dummyValue = 7;
+
+                                    for (var i = 0; i < x.Dices.Length; i++)
+                                    {
+                                        x.Dices[i].DieValue = dummyValue;
+                                    }
+
+                                    x.CurrentValue = dummyValue;
+                                    x.SelectedFaceIndex = 0;
+                                });
+                            }
+                            else
+                            { 
+                                enemies = UpdateEnemyEquipment(room as CombatBaseData);
+                            }
+
+                        }
+
+                        combatBaseRoom.RegisterEnemyDieInfo(
+                            enemy,
+                            dieEnemy.EquipmentsToUse?.Select(x => new Equipment3D()
+                            {
+                                EntityDiceType = EntityDiceType.Enemy,
+                                Faces = x.Dices,
+                                RandomFacePosition = x.SelectedFaceIndex,
+                                FaceValue = x.Dices[x.SelectedFaceIndex],
+                                EquipmentType = x.EquipmentType,
+                                Effect = x.Effect
+                            }).ToArray());
+                    }
+
+                    _db.WriteCurrentEnemiesInCombat(enemies);
+                }
+                #endregion Enemies show values at start.
 
                 rooms[floorIndex][roomIndex] = room;
 
@@ -446,14 +808,16 @@ namespace DiceTowerNew
                     switch (roomData)
                     {
                         case CombatRoomData combatRoomData:
-                            if (combatRoomData.Enemies.Length == 1)
+                            if (combatRoomData.Enemies.Length == 1 && combatRoomData.Enemies[0].Race == EnemyRaceType.Orc)
                             {
-                                if (combatRoomData.Enemies[0].Race == EnemyRaceType.Orc)
-                                    enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                                enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
                                 combatRoomData.Enemies = new NonHumanEnemyData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                                _db.WriteCurrentEnemiesInCombat(enemies);
                             }
                             else
+                            {
                                 enemies = combatRoomData.Enemies;
+                            }
                             Array.ForEach(enemies, x => x.OnDoubleBet());
                             break;
 
@@ -466,6 +830,42 @@ namespace DiceTowerNew
                             warlockRoomData.Boss.OnDoubleBet();
                             break;
                     }
+
+                    // Update the equipment of the enemies without change the current equipment (only add the bet values)s
+                    enemies = UpdateEnemyEquipment(roomData as CombatBaseData, true);
+
+                    #region Enemies show values at Doubled bet. This implementation is used because enemies required to show their at the doubling bet.
+                    // Check if the room is a combat room, and if it is, update the equipment of the enemies
+                    if (roomData is CombatBaseData)
+                    {
+                        var combatBaseRoom = roomData as CombatBaseData;
+                        combatBaseRoom.ClearEnemyDiceInfo();
+
+                        foreach (var enemy in enemies)
+                        {
+                            var dieEnemy = enemy as IDiceEnemyData;
+                            combatBaseRoom.RegisterEnemyDieInfo(
+                                enemy,
+                                dieEnemy.EquipmentsToUse?.Select(x => new Equipment3D()
+                                {
+                                    EntityDiceType = EntityDiceType.Enemy,
+                                    Faces = x.Dices,
+                                    RandomFacePosition = x.SelectedFaceIndex,
+                                    FaceValue = new Die()
+                                    {
+                                        DieValue = x.CurrentValue,
+                                        IsCritic = x.Dices[x.SelectedFaceIndex].IsCritic,
+                                    },
+                                    EquipmentType = x.EquipmentType,
+                                    Effect = x.Effect
+                                }).ToArray());
+                        }
+
+                        _db.WriteCurrentEnemiesInCombat(enemies);
+                    }
+                    #endregion Enemies show values at Doubled bet.
+
+
                     _db.WriteCurrentRoomData(roomData);
 
                     var currency = _db.GetCurrency();
@@ -520,7 +920,7 @@ namespace DiceTowerNew
                     // Get the enemy data depending on the room type
                     if (currentRoom is CombatRoomData)
                     {
-                        enemyData = (currentRoom as CombatRoomData).Enemies.FirstOrDefault(x => x.EnemyIndex == pair.EnemyIndex);
+                        enemyData = (currentRoom as CombatRoomData).Enemies.FirstOrDefault(x => x.IsAlive && x.EnemyIndex == pair.EnemyIndex);
                     }
                     else if (currentRoom is PVPRoomData)
                     {
@@ -555,40 +955,46 @@ namespace DiceTowerNew
 
                         if (compare.IsWin)
                         {
-                            if (compare.CanEnemyReceiveDamage)
+                            // Register the enemy comparative values and decrease the health
+                            compare.EnemyLifePairing = new LifePairing()
                             {
-                                // Register the enemy comparative values and decrease the health
-                                compare.EnemyLifePairing = new LifePairing()
-                                {
-                                    StartingLife = enemyData.Life,
-                                    LifeOnCompare = compare.Difference,
-                                    EndLife = enemyData.Life = Math.Clamp(enemyData.Life - (compare.Difference > 0 ? compare.Difference : 1), 0, int.MaxValue)
-                                };
+                                StartingLife = enemyData.Life,
+                                LifeOnCompare = compare.Difference,
 
-                                // Check if the enemy is a nonhuman and if him has set the option to destroy the die
-                                if (enemyData is NonHumanEnemyData)
+                                // Try to decrease enemy life only if the enemy is not a nonhuman or if the nonhuman can receive damage
+                                EndLife = enemyData.Life = compare is not PairCompareNonHumanResult || (compare as PairCompareNonHumanResult).CanEnemyReceiveDamage
+                                    ? Math.Clamp(enemyData.Life - (compare.Difference > 0 ? compare.Difference : 1), 0, int.MaxValue)
+                                    : enemyData.Life
+                            };
+
+                            // Check if the enemy is a nonhuman and if him has set the option to destroy the die
+                            if (enemyData is NonHumanEnemyData)
+                            {
+                                var nonHumanData = (NonHumanEnemyData)enemyData;
+                                if (nonHumanData.AreDiceAbleToBeDestroy)
                                 {
-                                    var nonHumanData = (NonHumanEnemyData)enemyData;
-                                    if (nonHumanData.AreDiceAbleToBeDestroy)
-                                    {
-                                        nonHumanData.DestroyDie();
-                                    }
+                                    nonHumanData.DestroyDie();
                                 }
-
-                                // Try to kill the enemy (he couldn't still alive if the enemy required a special condition to be defeated)
-                                if (enemyData.Life <= 0)
-                                {
-                                    pair.IsSomeoneDead = true;
-                                    enemyData.TryToKillEnemy();
-                                }
-
-                                // Override the enemy data in each comparison
-                                _db.WriteCurrentRoomData(currentRoom);
                             }
+
+                            // Try to kill the enemy (he couldn't still alive if the enemy required a special condition to be defeated)
+                            if (enemyData.Life <= 0)
+                            {
+                                pair.IsSomeoneDead = true;
+                                enemyData.TryToKillEnemy();
+                            }
+
+                            // Override the enemy data in each comparison
+                            _db.WriteCurrentRoomData(currentRoom);
                         }
                         else
                         {
-                            compare.Difference += compare.EnemyDamageIncreaseAmount;
+                            // If the enemy is a boss, increase the damage if is the case
+                            if (compare is PairCompareBossResult)
+                            {
+                                compare.Difference += (compare as PairCompareBossResult).EnemyDamageIncreaseAmount;
+                            }
+
                             // Register the player comparative values and decrease the health
                             compare.PlayerLifePairing = new LifePairing();
                             {
@@ -620,33 +1026,29 @@ namespace DiceTowerNew
             return response;
         }
 
-        private PairCompareResultBase GetCompareResult(IRoomBaseData currentRoom, PairCompare pair)
+        private PairCompareResult GetCompareResult(IRoomBaseData currentRoom, PairCompare pair)
         {
             var enemyDamageIncreaseAmount = 0;
+            PairCompareResult result = null;
 
             switch (currentRoom)
             {
                 case CombatRoomData combatRoom:
-                    var enemy = combatRoom?.Enemies?.FirstOrDefault(x => x.EnemyIndex == pair.EnemyIndex);
+                    var enemy = combatRoom?.Enemies?.FirstOrDefault(x => x.IsAlive && x.EnemyIndex == pair.EnemyIndex);
 
                     // If the enemy is not null and is an IDiceEnemyData, get the value of the die that before was hidden
-                    if (enemy is not null and IDiceEnemyData)
+                    if (enemy is not null and IDiceEnemyData or IThresholdEnemyData)
                     {
-                        pair.CompType = ComparisonType.DieNoWeakness;
+                        pair.CompType = enemy is IDiceEnemyData ? ComparisonType.Die : ComparisonType.Threshold;
                         pair.EnemyDiceAndThresholdValue = (enemy as IDiceAndThresholdBaseEnemyData).GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
-                    }
-                    else if (enemy is not null and IThresholdEnemyData)
-                    {
-                        pair.CompType = ComparisonType.Threshold;
-                        pair.EnemyDiceAndThresholdValue = (enemy as IThresholdEnemyData).GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
                     }
                     break;
 
                 case PVPRoomData pvpRoom:
-                    pair.CompType = ComparisonType.DieNoWeakness;
+                    pair.CompType = ComparisonType.Die;
                     pair.EnemyDiceAndThresholdValue = pvpRoom.NemesisData.GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
-
                     break;
+
                 case WarlockBossRoomData bossRoom:
                     var dieValue = bossRoom.Boss.GetDiceAndThresholdValue(pair.EnemyDiceAndThresholdIndex) ?? 0;
                     enemyDamageIncreaseAmount = bossRoom.Boss.DamageDiffIncreaseAmount;
@@ -655,115 +1057,86 @@ namespace DiceTowerNew
                         pair.EnemyDiceAndThresholdValue = dieValue;
                     }
                     break;
-
             }
+            result = GetDiceAndThresholdComp(pair);
 
-            var result = default(PairCompareResultBase);
-
-            switch (pair.CompType)
+            // At the end, if the result is a PairCompareBossResult, set the enemy damage increase amount
+            if (result is PairCompareBossResult)
             {
-                case ComparisonType.Threshold:
-                    result = GetThresholdComp(pair);
-                    break;
-                case ComparisonType.DieNoWeakness:
-                    result = GetDieNoWeaknessCompare(pair);
-                    break;
-                case ComparisonType.Even:
-                case ComparisonType.Odd:
-                    result = GetEvennessComp(pair);
-                    break;
-                default:
-                    UnityEngine.Debug.Log("Not comparison!");
-                    return null;
+                (result as PairCompareBossResult).EnemyDamageIncreaseAmount = enemyDamageIncreaseAmount;
             }
-
-            result.EnemyDamageIncreaseAmount = enemyDamageIncreaseAmount;
 
             return result;
         }
 
-        private PairCompareResultBase GetEvennessComp(PairCompare pair)
+        private PairCompareResult GetDiceAndThresholdComp(PairCompare pair)
         {
-            var enemy = _db.GetCurrentEnemiesInCombat()[pair.EnemyIndex];
-            var weakness = _db.GetEnemyWeakness(enemy);
+            var playerDieTuple = _db.GetPlayerCurrentDices()[pair.PlayerDieIndex];
+            var enemyData = _db.GetCurrentEnemiesInCombat()[pair.EnemyIndex];
+            var playerDieEffect = playerDieTuple.effect;
+            PairCompareResult pairCompareResult = null;
 
-            var playerDie = _db.GetPlayerCurrentDices()[pair.PlayerDieIndex];
+            // Create weakness variables but set them only if the enemy is a nonhuman
+            var diff = pair.EnemyDiceAndThresholdValue - playerDieTuple.die.DieValue;
 
-            if (playerDie.Item1.DieValue != pair.PlayerDieValue)
+            //if (playerDieTuple.die.DieValue != pair.PlayerDieValue)
+            //{
+            //    throw new Exception("Fatal error, player dice is not the same!");
+            //}
+
+            // If the enemy is a nonhuman, get the weakness and check if the player die effect is the same
+            if (enemyData is NonHumanEnemyData)
             {
-                throw new Exception("Fatal error, player dice is not the same!");
+                // If the enemy is th Warlock boss, create a boss result only if the comparison is even or odd
+                if (enemyData is WarlockBossEnemyData && pair.CompType is ComparisonType.Even or ComparisonType.Odd)
+                {
+                    pairCompareResult = CreateWarlockBossPairingResult(playerDieTuple, pair);
+                }
+                else if (enemyData is OrcEnemyData)
+                {
+                    pairCompareResult = new PairCompareOrcResult();
+                    diff += (pair as OrcPairCompare)?.SecondPlayerDieValue ?? 0;
+                }
+                else
+                {
+                    pairCompareResult = new PairCompareNonHumanResult();
+                }
+
+                var nonHumanEnemy = enemyData as NonHumanEnemyData;
+                var nonHumanPairCompare = pairCompareResult as PairCompareNonHumanResult;
+                var weakness = _db.GetEnemyWeakness(nonHumanEnemy.Race);
+
+                // If the player die effect is the same as the weakness, set the advantage to 1
+                nonHumanPairCompare.WeaknessAdvantage = weakness == playerDieEffect ? pair.PlayerElementMultiplier : 0;
+                diff -= nonHumanPairCompare.WeaknessAdvantage;
             }
 
-            var playerDieEffect = playerDie.Item2;
-
-            UnityEngine.Debug.Log("player Die effect: " + playerDieEffect);
-            var effectAdvantage = weakness == playerDieEffect ? 1 : 0;
-
-            var diff = 0;
-            var canDealDamage = false;
-            UnityEngine.Debug.Log($"player die: {playerDie.Item1.DieValue}, Comp: " + pair.CompType);
-            canDealDamage = pair.CompType == ComparisonType.Even ? (float)playerDie.Item1.DieValue % 2 == 0 :
-                                                                   (float)playerDie.Item1.DieValue % 2 != 0;
-
-            diff = pair.EnemyDiceAndThresholdValue - (playerDie.Item1.DieValue + effectAdvantage);
-
-            return new PairCompareThreshold()
+            // If any option was selected, create a normal result
+            else
             {
-                Difference = Math.Abs(diff),
-                Result = (PairCompareResultType)Math.Sign(diff),
-                PairCompare = pair,
-                WeaknessAdvantage = effectAdvantage,
-                CanEnemyReceiveDamage = canDealDamage
-            };
+                pairCompareResult = new();
+            }
+
+            // Set base values
+            pairCompareResult.Difference = Math.Abs(diff);
+            pairCompareResult.Result = (PairCompareResultType)Math.Sign(diff);
+            pairCompareResult.PairCompare = pair;
+
+            return pairCompareResult;
         }
 
-
-
-        private PairCompareResultBase GetThresholdComp(PairCompare pair)
+        /// <summary>Function that creates a PairCompareBossResult for the Warlock boss</summary>
+        /// <param name="playerDieTuple"></param>
+        /// <param name="pair"></param>
+        /// <returns></returns>
+        private PairCompareBossResult CreateWarlockBossPairingResult((Die die, Effect effect) playerDieTuple, PairCompare pair)
         {
-            var enemy = _db.GetCurrentEnemiesInCombat()[pair.EnemyIndex];
-            var weakness = _db.GetEnemyWeakness(enemy);
+            var pairingResult = new PairCompareBossResult();
+            pairingResult.CanEnemyReceiveDamage = pair.CompType == ComparisonType.Even
+                ? (float)playerDieTuple.die.DieValue % 2 == 0
+                : (float)playerDieTuple.die.DieValue % 2 != 0;
 
-            var die = _db.GetPlayerCurrentDices()[pair.PlayerDieIndex];
-
-            if (die.Item1.DieValue != pair.PlayerDieValue)
-            {
-                throw new Exception("Fatal error, player dice is not the same!");
-            }
-
-            var playerDieEffect = die.Item2;
-
-            UnityEngine.Debug.Log("player Die effect: " + playerDieEffect);
-            var effectAdvantage = weakness == playerDieEffect ? 1 : 0;
-
-            var diff = pair.EnemyDiceAndThresholdValue - (die.Item1.DieValue + effectAdvantage);
-
-            return new PairCompareThreshold()
-            {
-                Difference = Math.Abs(diff),
-                Result = (PairCompareResultType)Math.Sign(diff),
-                PairCompare = pair,
-                WeaknessAdvantage = effectAdvantage
-            };
-        }
-
-        private PairCompareResultBase GetDieNoWeaknessCompare(PairCompare pair)
-        {
-            var die = _db.GetPlayerCurrentDices()[pair.PlayerDieIndex];
-
-            if (die.Item1.DieValue != pair.PlayerDieValue)
-            {
-                throw new Exception("Fatal error, player dice is not the same!");
-            }
-
-            var diff = pair.EnemyDiceAndThresholdValue - die.Item1.DieValue;
-
-            return new PairCompareDice()
-            {
-                Difference = Math.Abs(diff),
-                Result = (PairCompareResultType)Math.Sign(diff),
-                PairCompare = pair,
-            };
+            return pairingResult;
         }
 
         private EnemyBaseData[] SetEnemiesDiceAndThreshold()
@@ -894,37 +1267,57 @@ namespace DiceTowerNew
             // a random reward according (if the bet was doubled)
             if (PlayerActivityResult is ActivityResultType.PlayerVictory)
             {
-                // If the bet is doubled, get a reward between equipment or the same bet quantity
-                if (playerRunData.Bet.IsBetDoubled)
+                // If the player is in FTUE, get a random equipment reward
+                if (_db.GetIsFTUE())
                 {
-                    var randomReward = GetRandomReward();
-                    rewards = new RewardInfo[] { randomReward };
+                    var floorIndex = _db.GetCurrentFloorInfo().FloorIndex;
 
-                    // Recover the bet coins
-                    earnedCoins = playerRunData.Bet.GetBet;
-
-                    // If the random reward is currency, get the same quantity bet
-                    if (randomReward is CurrencyReward)
-                    {
-                        earnedCoins += playerRunData.Bet.GetBet;
-                    }
-                    else
-                    {
-                        if (randomReward is EquipmentReward)
-                        {
-                            var equipment = randomReward as EquipmentReward;
-
-                            UnityEngine.Debug.Log("Unlocks equipment!");
-                            _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
-                        }
-
+                    // If the player is in the first floor, get a random equipment reward
+                    if (currentRoomData is CombatRoomData && floorIndex == 0)
+                    { 
+                        var randomReward = GetRandomEquipmentReward();
+                        rewards = new RewardInfo[] { randomReward };
+                        _db.WriteUnlockedEquipment(randomReward.Type, randomReward.Value);
                         playerRunData.RewardsObtained.Add(randomReward);
+
+                        // Recover the bet coins
+                        earnedCoins = playerRunData.Bet.GetBet;
                     }
                 }
                 else
-                {
-                    // Recover the bet coins and get the same quantity too
-                    earnedCoins = playerRunData.Bet.GetBet * 2;
+                { 
+                    // If the bet is doubled, get a reward between equipment or the same bet quantity
+                    if (playerRunData.Bet.IsBetDoubled)
+                    {
+                        var randomReward = GetRandomReward();
+                        rewards = new RewardInfo[] { randomReward };
+
+                        // Recover the bet coins
+                        earnedCoins = playerRunData.Bet.GetBet;
+
+                        // If the random reward is currency, get the same quantity bet
+                        if (randomReward is CurrencyReward)
+                        {
+                            earnedCoins += playerRunData.Bet.GetBet;
+                        }
+                        else
+                        {
+                            if (randomReward is EquipmentReward)
+                            {
+                                var equipment = randomReward as EquipmentReward;
+
+                                UnityEngine.Debug.Log("Unlocks equipment!");
+                                _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
+                            }
+
+                            playerRunData.RewardsObtained.Add(randomReward);
+                        }
+                    }
+                    else
+                    {
+                        // Recover the bet coins and get the same quantity too
+                        earnedCoins = playerRunData.Bet.GetBet * 2;
+                    }
                 }
 
                 // Get back the bet coins and add the earned ones
@@ -998,8 +1391,7 @@ namespace DiceTowerNew
 
             if (rewardType == RewardType.None)
             {
-                //TODO : Random
-                rewardType = RewardType.Equipment;// (RewardType)types.GetValue(random.Next(1, types.Length));
+                rewardType = (RewardType)types.GetValue(random.Next(1, types.Length));
             }
 
             var reward = default(RewardInfo);
@@ -1263,7 +1655,17 @@ namespace DiceTowerNew
             }
 
             var random = new Random();
-            var randomValue = random.Next(1, 7);
+            var randomValue = 0;
+
+            if (_db.GetIsFTUE() && !_db.GetIsGameEventRaisedBefore(GameEvent.OnEnterPVPRoom))
+            {
+                randomValue = 2;
+                _db.WriteGameEventRaisedBefore(GameEvent.OnEnterPVPRoom);
+            }
+            else
+            {
+                randomValue = random.Next(1, 7);
+            }
 
             var response = new S2C_ReqPVPStealRollDie()
             {
@@ -1447,9 +1849,14 @@ namespace DiceTowerNew
             //_db.WriteCurrency(CurrencyType.CO, coinsAmount);
 
             var inCombat = _db.GetCurrentEnemiesInCombat();
+            var bossRoomCombat = _db.GetCurrentRoomData() as BossRoomBaseData;
             var newEnemies = inCombat.ToList();
-            newEnemies.Add(EnemyRaceType.Goblin);
-            newEnemies.Add(EnemyRaceType.Goblin);
+
+            var bossEnemyData = inCombat?.FirstOrDefault(x => x is BossEnemyBaseData);
+            if (bossEnemyData is not null)
+            {
+                newEnemies = new List<EnemyBaseData> { bossRoomCombat.Boss }.Concat(bossRoomCombat.CompanionsData)?.ToList();
+            }
 
             _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
 
@@ -1460,8 +1867,8 @@ namespace DiceTowerNew
         {
             var inCombat = _db.GetCurrentEnemiesInCombat();
             var newEnemies = inCombat.ToList();
-            newEnemies.Add(EnemyRaceType.Goblin);
-            newEnemies.Add(EnemyRaceType.Goblin);
+            newEnemies.Add(new GoblinEnemyData(1));
+            newEnemies.Add(new GoblinEnemyData(2));
 
             _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
             return SendDoublingBetResult(msg);
@@ -1507,6 +1914,7 @@ namespace DiceTowerNew
                 PlayerActivityResult = ActivityResultType.PlayerLose;
             }
 
+
             // If the result still in progress, return only the status and register it
             if (PlayerActivityResult is ActivityResultType.InProccess)
             {
@@ -1523,6 +1931,7 @@ namespace DiceTowerNew
                 if (PlayerActivityResult is ActivityResultType.PlayerVictory)
                 {
                     var earnedCoins = 0;
+                    _db.WriteFTUEValue(false);
 
                     // If the bet is doubled, get a reward between equipment or the same bet quantity
                     if (playerRunData.Bet.IsBetDoubled)

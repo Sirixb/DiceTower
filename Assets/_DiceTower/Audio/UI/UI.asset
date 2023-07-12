@@ -13,8 +13,22 @@ MonoBehaviour:
   m_Name: UI
   m_EditorClassIdentifier: 
   _audioFiles:
+  - Name: UI_BasicTap
+    Clip: {fileID: 8300000, guid: 8bdabfb7e05cb424d9830bfc575e706b, type: 3}
+    Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
   - Name: UI_BigPopupWindow
-    Clip: {fileID: 8300000, guid: 585ca4f406e6b6e4f8d4568cee07498a, type: 3}
+    Clip: {fileID: 8300000, guid: 05762299278196146bae5cfc98ec2ae8, type: 3}
     Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
     Mute: 0
     ByPassEffects: 0
@@ -28,7 +42,21 @@ MonoBehaviour:
     StereoPan: 0
     ReverbZoneMix: 1
   - Name: UI_Combat_IncreasedDifficulty
-    Clip: {fileID: 8300000, guid: 6333325d790f9ea43aa9167ae91b5d60, type: 3}
+    Clip: {fileID: 8300000, guid: 5968f68c8e5003344a5845732c2e4394, type: 3}
+    Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: UI_Combat_RollButton
+    Clip: {fileID: 8300000, guid: b885568092a9b6744a3f1db7c953e459, type: 3}
     Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
     Mute: 0
     ByPassEffects: 0
@@ -42,7 +70,105 @@ MonoBehaviour:
     StereoPan: 0
     ReverbZoneMix: 1
   - Name: UI_Homepage_PlayButton
-    Clip: {fileID: 8300000, guid: 7b39542169844c645a170b69b84a91c4, type: 3}
+    Clip: {fileID: 8300000, guid: ff2a33e7b2140554aa09d37c0cf934a3, type: 3}
+    Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 0.55
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: UI_MenuClick
+    Clip: {fileID: 8300000, guid: 73b3de61a5462534388935561a6190c2, type: 3}
+    Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: UI_NextDialogue
+    Clip: {fileID: 8300000, guid: ebe94f6ff2a536a4c827de3cd33f72f5, type: 3}
+    Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: UI_NPC_Select
+    Clip: {fileID: 8300000, guid: 13f7047f3556f06448d8ce242e5c09e8, type: 3}
+    Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: UI_NPC_WindowEvent
+    Clip: {fileID: 8300000, guid: da7d8239e573245439309ed04791319e, type: 3}
+    Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: UI_PopupWindow
+    Clip: {fileID: 8300000, guid: a61ac10bb02a35f4c81629e6cf2f62db, type: 3}
+    Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: UI_Roulette_Start_01
+    Clip: {fileID: 8300000, guid: f9d09d771ad8f694ea081a75926bdcae, type: 3}
+    Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
+    Mute: 0
+    ByPassEffects: 0
+    ByPassListenerEffects: 0
+    ByPassReverbZones: 0
+    PlayOnAwake: 0
+    Loop: 0
+    Priority: 128
+    Volume: 1
+    Pitch: 1
+    StereoPan: 0
+    ReverbZoneMix: 1
+  - Name: UI_Roulette_OpenRoom_01
+    Clip: {fileID: 8300000, guid: 7ec3bbdc8abdf454492560f26f27ed3f, type: 3}
     Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
     Mute: 0
     ByPassEffects: 0
@@ -56,7 +182,7 @@ MonoBehaviour:
     StereoPan: 0
     ReverbZoneMix: 1
   - Name: UI_SwapScreen
-    Clip: {fileID: 8300000, guid: 4592284aa15de08439268111ca4630a6, type: 3}
+    Clip: {fileID: 8300000, guid: c501f989e9a1d4a4cb8914d96e7568e7, type: 3}
     Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
     Mute: 0
     ByPassEffects: 0
@@ -70,7 +196,7 @@ MonoBehaviour:
     StereoPan: 0
     ReverbZoneMix: 1
   - Name: UI_Upgrade_UpgradeButton
-    Clip: {fileID: 8300000, guid: eac40633cdf056c40823992e6f1b6e68, type: 3}
+    Clip: {fileID: 8300000, guid: 88725456a12fb14449c02fcd28c41e57, type: 3}
     Output: {fileID: 607348440686080095, guid: e1d32eb959769834aae12609ba78e4cf, type: 2}
     Mute: 0
     ByPassEffects: 0

@@ -1,16 +1,151 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
 {
+    // 1-we should be able to Open any screen and popup from code.
+    // 2-we should be able to present anything above any screen and popup.
+    // 3-we should be able to control the order and when things happen.
+    // 4-The system has an array of "actions" to complete, when presing continue, move to next action.
+    // 5-The "continue" event can be determined by different factors: pressing a button etc..
+    // 6-Actions has to be recorded in code?
+
+    // The FTUE manager will run above all the other managers.
+    // FTUEManager?
+    // FTUEHome?
+    //-----------------------
+    // FTUEActivity: Contains multiple actions to complete?
+    //
+
     public class FTUEManager : MonoBehaviour
     {
-        private void Start()
+        [SerializeField] private FTUEMediator _mediator;
+
+        [SerializeField] private FTUEActivtyBase[] _activities;
+
+        private ClientMsgSender _netSender;
+        private EventsNotifier _eventsNotifier;
+        private Dictionary<Type, FTUEActivtyBase> _activitiesByTypeData;
+        private int _activityIndex = 0;
+        private FTUEData _ftueData;
+
+        private FTUEActivtyBase _prevActivity;
+
+        public void Init(FTUEData ftueData, ClientMsgSender clientSender, EventsNotifier eventsNotifier)
         {
+            _ftueData = ftueData;
+
+            gameObject.SetActive(true);
+
+            _netSender = clientSender;
+            _eventsNotifier = eventsNotifier;
+            //ftueData.ActivitiesData
+            _activitiesByTypeData = new Dictionary<Type, FTUEActivtyBase>()
+            {
+                { typeof(IntroFTUEData), _activities[0] },
+                { typeof(CombatFTUEData), _activities[1] },
+                { typeof(PVPFTUEData), _activities[2] },
+                { typeof(BossFTUEData), _activities[3] },
+                { typeof(UpgradeFTUEData), _activities[4] },
+            };
+
+            for (int i = 0; i < _activitiesByTypeData.Count; i++)
+            {
+                var activity = _activitiesByTypeData.ElementAt(i).Value;
+
+                activity.gameObject.SetActive(false);
+                activity.OnActivityEnd += OnActivityFinished;
+            }
             
+            _eventsNotifier.AddListener(GameEvent.OnLevelSelected, OnCurrentTowerFloor); // TODO
+            _eventsNotifier.AddListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
+            _eventsNotifier.AddListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
+            _eventsNotifier.AddListener(GameEvent.OnEnterBossRoom, OnEnterBossRoom); 
+            _eventsNotifier.AddListener(GameEvent.OnTowerEnd, OnTowerEnd);
+
+            RunActivity(0);
+
+            _mediator.Init();
+        }
+
+        public void OnExit()
+        {
+
+        }
+
+        public void OnActivityFinished(FTUEActivtyBase activity)
+        {
+            if(_activityIndex + 1 == _activities.Length)
+            {
+                gameObject.SetActive(false);
+                Destroy(gameObject);
+
+            }
+        }
+
+        public async Task RunActivity(int index)
+        {
+            _activityIndex = index;
+
+            if (_prevActivity != null)
+            {
+                _prevActivity.gameObject.SetActive(false);
+
+                // TODO: call exit activity instead.
+                _prevActivity.OnCancelActivity();
+            }
+
+            if(_activities.Length > index)
+            {
+                _prevActivity = _activities[index];
+
+                _prevActivity.gameObject.SetActive(true);
+                await _prevActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
+            }
+            else
+            {
+                Destroy(gameObject);
+
+                //gameObject.SetActive(false);
+            }
+        }
+
+        private async Task OnEnterCombatRoom(object msg)
+        {
+            _eventsNotifier.RemoveListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
+            await RunActivity(1);
+        }
+
+        private async Task OnEnterPVPRoom(object msg)
+        {
+            _eventsNotifier.RemoveListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
+
+            await RunActivity(2);
+        }
+
+        private async Task OnEnterBossRoom(object msg)
+        {
+            _eventsNotifier.RemoveListener(GameEvent.OnEnterPVPRoom, OnEnterBossRoom);
+
+            await RunActivity(3);
+        }
+
+        private async Task OnTowerEnd(object msg)
+        {
+            _eventsNotifier.RemoveListener(GameEvent.OnTowerEnd, OnTowerEnd);
+
+            await RunActivity(4);
+        }
+
+
+        private async Task OnCurrentTowerFloor(object msg)
+        {
+
         }
     }
 }

@@ -26,7 +26,7 @@ namespace DiceTowerNew
             {
                 // Get a random equipment reward if the NPC decides to help the player
                 case NPCDecision.Help:
-                    rewardInfo = GetRandomEquipmentReward();
+                    rewardInfo = GetRandomReward();
                     npcRoomData.RegisterReward(rewardInfo);
                     playerRunData.RewardsObtained.Add(rewardInfo);
                     break;

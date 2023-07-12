@@ -14,6 +14,12 @@ namespace DiceTowerNew
         private HomeScreenControllerBase _currentScreen;
         [SerializeField] private List<UIToggle> _toggles;
 
+
+        public void GoToUpgradeScreen()
+        {
+            OnScreenSelected(1);
+        }
+
         private void OnScreenSelected(int index)
         {
             var selectedScreen = _screens[index];

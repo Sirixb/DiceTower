@@ -22,14 +22,19 @@ namespace DiceTowerNew
         [SerializeField] private GameObject backButton;
         [SerializeField] private GameObject popUpRejected;
 
-        // Test, remove this method.
-        private void Awake()
+        [SerializeField] private List<TowersButtonWithKeys> TowersButtons;
+
+        [System.Serializable]
+        public class TowersButtonWithKeys
         {
+            public GameObject Tower;
+            public GameObject TowerLocked;
         }
 
         private void OnEnable()
         {
             Init(null, null);
+
             backButton.SetActive(true);
         }
 
@@ -44,17 +49,31 @@ namespace DiceTowerNew
             _towerListUi.Init(OnTowerSelected);
             _towerSelected.OnPlayTower = OnPlayTower;
             ShowScreen(Screen.TowerList);
-
+            int currentPlayerKeys = PlayerPrefs.GetInt("Keys", 0);
+            for (int i = 0; i < TowersButtons.Count; i++)
+            {
+                TowerUI towerUi = TowersButtons[i].Tower.GetComponent<TowerUI>();
+                if (towerUi?.NecesaryKeys <= currentPlayerKeys)
+                {
+                    TowersButtons[i].TowerLocked.SetActive(false);
+                    TowersButtons[i].Tower.SetActive(true);
+                }
+                else
+                {
+                    TowersButtons[i].Tower.SetActive(false);
+                    TowersButtons[i].TowerLocked.SetActive(true);
+                }
+            };
         }
 
-        private void OnTowerSelected(int towerIndex)
+        public void OnTowerSelected(int towerIndex)
         {
             ShowScreen(Screen.TowerSelected);
 
             _towerSelected.SetTower(towerIndex);
         }
 
-        private void OnPlayTower(int towerIndex)
+        public void OnPlayTower(int towerIndex)
         {
             ShowScreen(Screen.TowerMap);
         }

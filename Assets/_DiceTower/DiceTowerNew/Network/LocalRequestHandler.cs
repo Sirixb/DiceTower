@@ -45,6 +45,11 @@ namespace DiceTowerNew
             SafeInvoke(ServerFunctions.SendRollDices, onResult, msg);
         }
 
+        public void ReqMergeDices(int firstDiceIndex, int secondDiceIndex)
+        {
+            ServerFunctions.MergeDices(firstDiceIndex, secondDiceIndex);
+        }
+
         public void ReqGeneratedRoom(C2S_ReqGeneratedRoom msg, Action<S2C_ReqGeneratedRoom> onResult)
         {
             SafeInvoke(ServerFunctions.SendGeneratedRoom, onResult, msg);
@@ -191,12 +196,21 @@ namespace DiceTowerNew
         public void ReqRandomReward(C2S_ReqRandomReward msg, Action<S2C_ReqRandomReward> onResult)
         {
             SafeInvoke(ServerFunctions.SendRandomReward, onResult, msg);
-
         }
 
         public void ReqTreasureRoomWheelPieces(Action<S2C_ReqTreasureWheelPieces> onResult)
         {
             SafeInvoke(ServerFunctions.SendTresureRoomPieces, onResult);
+        }
+
+        public void ReqAbortRun(Action<S2C_ReqAbortRoom> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendAbortRun, onResult);
+        }
+
+        public void ReqGameLaunchData(Action<S2C_ReqGameLaunchData> onResult)
+        {
+            SafeInvoke(ServerFunctions.SendReqGameLaunchData, onResult);
         }
     }
 }

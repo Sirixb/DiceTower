@@ -27,7 +27,7 @@ namespace DiceTowerNew
         /// <summary>Controller used to play the minigame according controller rules and parameters </summary>
         MinigameController MinigameController { get; set; }
 
-        public NPCRoomController(ClientMsgSender clientSender, GameAssetsManager assetManager, DialogueSystemController dialogueSystemController) 
+        public NPCRoomController(ClientMsgSender clientSender, GameAssetsManager assetManager, DialogueSystemController dialogueSystemController, EventsNotifier eventsNotifier) 
         {
             _clientSender = clientSender;
             _assetManager = assetManager;
@@ -190,6 +190,8 @@ namespace DiceTowerNew
 
         protected override void OnClosed()
         {
+            Lua.UnregisterFunction(nameof(RoomUI.OnTakeDecision));
+            Lua.UnregisterFunction(nameof(RoomUI.OnSetGesture));
         }
     }
 }

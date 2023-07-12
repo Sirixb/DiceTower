@@ -15,11 +15,13 @@ namespace DiceTowerNew
         private PlayerRunData _playerRunData;
         private UnityAction<WheelPieceData> onSpinEndEventInController;
 
-        public TreasureRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager)
+        public TreasureRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, EventsNotifier eventsNotifier)
         {
             _netSender = clientSender;
             this.camera = camera;
             _assetManager = assetManager;
+
+			RoomMusic = Consts.IDs.Audio.MusicClip.StoreMenu;
         }
 
         protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data)
@@ -27,7 +29,7 @@ namespace DiceTowerNew
             Debug.Log("Treasure Room");
 
             _playerRunData = playerRunData;
-
+            
             RoomUI.RouletteController.onSpinEndEventResult += CheckRoomActivityStatus;
 
             _netSender.ReqTreasureRoomWheelPieces((result) =>
@@ -41,6 +43,12 @@ namespace DiceTowerNew
                     var label = pieceData.RewardTypeInfo.Name;
 
                     var spriteID = Consts.IDs.Sprite.GetRewardSpriteID(pieceData.RewardType, pieceData.RewardTypeInfo, pieceData.RewardValue, pieceData.Amount);
+
+                    if (spriteID == "CO")
+                    {
+                        if (pieceData.Amount > 1)
+                            spriteID = "CO_Double";
+                    }
 
                     var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, spriteID);
                  
@@ -56,6 +64,8 @@ namespace DiceTowerNew
 
                 RoomUI.RouletteController.Init(pieces); // 6 pieces
                 RoomUI.TreasureResult.Init(_netSender, _assetManager);
+
+                RoomUI.ChangeTitle("Treasure Roulette");
             });
         }
 
@@ -71,12 +81,12 @@ namespace DiceTowerNew
 
                 if (prize.Data.Amount <= 2)
                 {
-                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Treasure_NormalReward);
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Treasure_NormalReward);
                 }
                 else
                 {
                     // TODO: here goes big reward.
-                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Treasure_NormalReward);
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Treasure_NormalReward);
                 }
             }
             else
@@ -88,7 +98,7 @@ namespace DiceTowerNew
                 };
 
                 // TODO: here goes big reward.
-                AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.Treasure_NormalReward);
+                AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Treasure_NormalReward);
             }
 
             //_netSender.ReqRandomReward(prize.Data.RewardType, prize.Data.Amount, (x) =>
@@ -106,6 +116,7 @@ namespace DiceTowerNew
         protected override void OnClosed()
         {
             Debug.Log("Treasure Room Close");
+            RoomUI?.ChangeTitle("Dice Tower");
             RoomUI.RouletteController.onSpinEndEventResult -= CheckRoomActivityStatus;
         }
     }

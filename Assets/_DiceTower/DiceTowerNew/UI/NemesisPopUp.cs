@@ -22,6 +22,7 @@ namespace DiceTowerNew
         {
             _stealButton?.onClickEvent.RemoveAllListeners();
             _fightButton?.onClickEvent.RemoveAllListeners();
+            _nemesisTransform.DestroyChildren();
 
             _stealButton?.onClickEvent.AddListener(() =>
             {

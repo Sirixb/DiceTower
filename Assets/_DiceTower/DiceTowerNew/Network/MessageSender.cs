@@ -38,6 +38,10 @@ namespace DiceTowerNew
         void ReqOrcCompTypeChange(C2S_ReqOrcBossCompTypeChange msg, Action<S2C_ResponseBase> onResult);
         void ReqRandomReward(C2S_ReqRandomReward msg, Action<S2C_ReqRandomReward> onResult);
         void ReqTreasureRoomWheelPieces(Action<S2C_ReqTreasureWheelPieces> onResult);
+
+        void ReqMergeDices(int firstDiceIndex, int secondDiceIndex);
+        void ReqAbortRun(Action<S2C_ReqAbortRoom> onResult);
+        void ReqGameLaunchData(Action<S2C_ReqGameLaunchData> onResult);
     }
 
     public class ClientMsgSender
@@ -47,6 +51,11 @@ namespace DiceTowerNew
         public ClientMsgSender(IRequestHandler server)
         {
             _server = server;
+        }
+
+        public void MergeDices(int firstIndex, int secondIndex)
+        {
+            _server.ReqMergeDices(firstIndex, secondIndex);
         }
 
         public void ReqDiceRoll(int diceCount, Action<S2C_ReqDiceRoll> onResult)
@@ -297,6 +306,16 @@ namespace DiceTowerNew
         public void ReqTreasureRoomWheelPieces(Action<S2C_ReqTreasureWheelPieces> onResult)
         {
             _server.ReqTreasureRoomWheelPieces(onResult);
+        }
+
+        public void ReqAbortRun(Action<S2C_ReqAbortRoom> onResult)
+        {
+            _server.ReqAbortRun(onResult);
+        }
+
+        public void ReqGameLaunchData(Action<S2C_ReqGameLaunchData> onResult)
+        {
+            _server.ReqGameLaunchData(onResult);
         }
     }
 }

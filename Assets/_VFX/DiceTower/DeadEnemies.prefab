@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 653306219730339891}
   - component: {fileID: 653306219730339889}
   - component: {fileID: 653306219730339888}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Master
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -4827,7 +4827,7 @@ GameObject:
   - component: {fileID: 653306220025389476}
   - component: {fileID: 653306220025389474}
   - component: {fileID: 653306220025389477}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: smoke
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9646,8 +9646,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 653306220333812859}
-  - component: {fileID: 317926877908811264}
-  m_Layer: 0
+  - component: {fileID: -6355376881627001223}
+  m_Layer: 1
   m_Name: DeadEnemies
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9670,7 +9670,7 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &317926877908811264
+--- !u!114 &-6355376881627001223
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -9682,6 +9682,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  size: 1
+  sortingLayer: Game
+  orderInLayer: 20
 --- !u!1 &653306220538522548
 GameObject:
   m_ObjectHideFlags: 0
@@ -9693,7 +9696,7 @@ GameObject:
   - component: {fileID: 653306220538522549}
   - component: {fileID: 653306220538522547}
   - component: {fileID: 653306220538522546}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: 'Particle '
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -14563,7 +14566,7 @@ GameObject:
   - component: {fileID: 653306221047966556}
   - component: {fileID: 653306221047966554}
   - component: {fileID: 653306221047966557}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: Particle 2
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19478,6 +19481,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: ShockWave
+      objectReference: {fileID: 0}
+    - target: {fileID: 5353539201079367402, guid: a66ac99f3f79c2d45b695f0eefad5dd8,
+        type: 3}
+      propertyPath: m_Layer
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5358661216267365632, guid: a66ac99f3f79c2d45b695f0eefad5dd8,
         type: 3}

@@ -24,14 +24,18 @@ namespace DiceTowerNew
 
 		public override void OnInit()
 		{
-			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager, DialogueSystemController);
+			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager, DialogueSystemController, EventsNotifier);
+            
+			EventsNotifier.CreateEvent(this, GameEvent.OnLevelSelectionScreenEnter);
+			EventsNotifier.CreateEvent(this, GameEvent.OnTowerEnd);
 
-			_towerMapController.OnLoadRoom = OnLoadRoom;
+            _towerMapController.OnInit(NetSender, PoolManager);
+            _towerMapController.OnLoadRoom = OnLoadRoom;
 
 			NetSender.ReqTower(TowerType.Classic, S2C_ReqTower);
 
-			// _topUIManager?.Configure(NetSender);
-		}
+            // _topUIManager?.Configure(NetSender);
+        }
 
 		private void OnLoadRoom(int floorIndex, int roomIndex)
 		{
@@ -40,7 +44,9 @@ namespace DiceTowerNew
 
 		private void S2C_ReqTower(S2C_ReqTower msg)
 		{
-			_towerMapController.BuildTower(msg);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.BattleMenu);
+
+            _towerMapController.BuildTower(msg);
 		}
 
 		private void S2C_ReqGeneratedRoom(S2C_ReqGeneratedRoom response)
@@ -148,6 +154,8 @@ namespace DiceTowerNew
 							_topUIManager.Show();
 							_currentRoom?.OnClosed();
 							_towerMapController.ShowMap();
+
+							AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.BattleMenu);
 						}
 						else
 						{
@@ -155,7 +163,9 @@ namespace DiceTowerNew
 
 							NetSender.ReqEndRun((msg) =>
 							{
-								ShowRunSummaryUI(msg.Result);
+
+                                PlayerPrefs.SetInt("Keys", PlayerPrefs.GetInt("Keys", 0) + 1);
+                                ShowRunSummaryUI(msg.Result);
 							});
 						}
 					}
@@ -184,12 +194,15 @@ namespace DiceTowerNew
 			{
 				_currentRoom?.OnClosed();
 				ScreenManager.GoTo(ScreenCategory.Home);
-				
-				// TODO: remove this, 
-				_towerSelectionUIControl.gameObject.SetActive(true);
 
+                PoolManager.DestroyPools();
 
+                // TODO: remove this, 
+                _towerSelectionUIControl.gameObject.SetActive(true);
+
+				EventsNotifier.OnTriggerEvent(this, GameEvent.OnTowerEnd);
             });
+
 			_topUIManager.Show();
 		}
 
