@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.Pool;
 
@@ -165,8 +166,13 @@ namespace DiceTowerNew
             foreach (var pools in _poolDictionary.Values)
             {
                 //Info: This method calls "OnDestroyObject" for all the objects in all pools
+                foreach (var item in pools)
+                {
+                    item.Value.Clear();
+                }
                 pools.Clear();
             }
+            _poolDictionary.Clear();
         }
     }
 
