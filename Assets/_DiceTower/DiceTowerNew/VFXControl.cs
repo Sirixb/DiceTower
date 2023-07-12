@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
@@ -12,47 +13,42 @@ namespace DiceTowerNew
     {
         [Header("Particlesystem")]
         [SerializeField] private float size = 1f;
+        [SerializeField] private bool autoDestroy = false;
+        [SerializeField] private float timeToDestroy = 3f;
 
         [Header("Render component in particlesystem")]
         [SerializeField] private string sortingLayer = "Game";
         [SerializeField] private int orderInLayer = 20;
         Transform parentTransform;
 
-        private Vector3 initialScale;
-
 
         private void Start()
         {
             parentTransform = transform;
-            // Acceder a la escala del GameObject padre
             Vector3 parentScale = parentTransform.localScale;
 
             ChangeZiseAndParticlesOptions(parentTransform);
 
+            if (autoDestroy)
+                StartCoroutine(Destroy());
         }
 
         private void ChangeZiseAndParticlesOptions(Transform parentTransform)
         {
-            // Modificar la escala del GameObject padre
             parentTransform.localScale = new Vector3(size, size, size);
 
-            // Acceder a la escala de los hijos del GameObject padre
             for (int i = 0; i < parentTransform.childCount; i++)
             {
                 Transform childTransform = parentTransform.GetChild(i);
 
-                // Acceder a la escala de cada hijo
                 Vector3 childScale = childTransform.localScale;
 
-                // Modificar la escala de cada hijo
                 //childTransform.localScale = new Vector3(0.5f, 0.5f, 0.5f);
 
-                // Acceder al componente ParticleSystem del hijo
                 ParticleSystem particleSystem = childTransform.GetComponent<ParticleSystem>();
 
                 if (particleSystem != null)
                 {
-                    // Acceder al componente Renderer del ParticleSystem
                     Renderer renderer = particleSystem.GetComponent<Renderer>();
 
                     if (renderer != null)
@@ -67,6 +63,11 @@ namespace DiceTowerNew
             }
         }
 
+        private IEnumerator Destroy()
+        {
+            yield return new WaitForSeconds(timeToDestroy);
+            GameObject.Destroy(gameObject);
+        }
 
         //private void Update()
         //{
