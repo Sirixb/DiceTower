@@ -130,11 +130,11 @@ namespace DiceTowerNew
             _server.ReqComparePairs(msg, onResult);
         }
 
-        public void ReqGeneratedRoom(int floorIndex, int roomIndex, Action<S2C_ReqGeneratedRoom> onResult)
+        public void ReqGeneratedRoom(int floorIndex, int roomIndex, int towerIndex, Action<S2C_ReqGeneratedRoom> onResult)
         {
             var msg = new C2S_ReqGeneratedRoom()
             {
-                FloorInfo = new FloorInfo { FloorIndex = floorIndex, RoomIndex = roomIndex }
+                FloorInfo = new FloorInfo { FloorIndex = floorIndex, RoomIndex = roomIndex, TowerIndex = towerIndex }
             };
 
             _server.ReqGeneratedRoom(msg, onResult);

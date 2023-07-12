@@ -463,6 +463,7 @@ namespace DiceTowerNew
 
             var floorIndex = msg.FloorInfo.FloorIndex;
             var roomIndex = msg.FloorInfo.RoomIndex;
+            var towerIndex = msg.FloorInfo.TowerIndex;
 
             var room = rooms[floorIndex][roomIndex];
 
@@ -492,7 +493,7 @@ namespace DiceTowerNew
 
                                     var weakness = _db.GetEnemyWeakness(race);
 
-                                    enemies = new NonHumanEnemyData[] { new GoblinEnemyData(0) { Weakness = weakness } };                                    
+                                    enemies = new NonHumanEnemyData[] { new GoblinEnemyData(0,0) { Weakness = weakness } };                                    
                                 }
                                 else if (floorIndex == 1)
                                 {
@@ -501,9 +502,9 @@ namespace DiceTowerNew
 
                                     enemies = new NonHumanEnemyData[]
                                     {
-                                        new GoblinEnemyData(0) { Weakness = _db.GetEnemyWeakness(goblinRace) },
-                                        new GoblinArcherEnemyData(1) { Weakness = _db.GetEnemyWeakness(goblinArcherRace) },
-                                        new GoblinEnemyData(2) { Weakness = _db.GetEnemyWeakness(goblinRace) },
+                                        new GoblinEnemyData(0,0) { Weakness = _db.GetEnemyWeakness(goblinRace)},
+                                        new GoblinArcherEnemyData(1,0) { Weakness = _db.GetEnemyWeakness(goblinArcherRace)},
+                                        new GoblinEnemyData(2,0) { Weakness = _db.GetEnemyWeakness(goblinRace)},
                                     };
                                 }
                             }
@@ -535,7 +536,7 @@ namespace DiceTowerNew
                                 if (orcProbability >= 8)
                                 {
                                     enemies = new NonHumanEnemyData[1];
-                                    enemies[0] = new OrcEnemyData(0) { Weakness = Effect.Curse };
+                                    enemies[0] = new OrcEnemyData(0,towerIndex);
                                 }
                                 else
                                 {
@@ -550,46 +551,15 @@ namespace DiceTowerNew
                                         // TODO: Remove this 'if', and get the enemyData from another method
                                         if (race == EnemyRaceType.Goblin)
                                         {
-                                            enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
-                                            if (towerInfo.TowerID == 2)
-                                            {
-                                                enemies[i] = new GoblinArcherEnemyData(i) { Weakness = Effect.Ice };
-                                            }
-                                            else
-                                            {
-                                                enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
-                                            }
+                                            enemies[i] = new GoblinEnemyData(i,towerIndex);
                                         }
                                         else if (race == EnemyRaceType.GoblinArcher)
                                         {
-                                            if (towerInfo.TowerID == 1)
-                                            {
-                                                enemies[i] = new GoblinArcherEnemyData(i) { Weakness = Effect.Fire };
-                                            }
-                                            else if (towerInfo.TowerID == 2)
-                                            {
-                                                enemies[i] = new GoblinArcherEnemyData(i) { Weakness = Effect.Ice };
-                                            }
-                                            else
-                                            {
-                                                enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
-                                            }
+                                            enemies[i] = new GoblinArcherEnemyData(i,towerIndex);
                                         }
                                         else if (race == EnemyRaceType.Orc)
                                         {
-                                            
-                                            if (towerInfo.TowerID == 1)
-                                            {
-                                                enemies[i] = new OrcEnemyData(i) { Weakness = Effect.Fire };
-                                            }
-                                            else if (towerInfo.TowerID == 2)
-                                            {
-                                                enemies[i] = new OrcEnemyData(i) { Weakness = Effect.Ice };
-                                            }
-                                            else
-                                            {
-                                                enemies[i] = new OrcEnemyData(i) { Weakness = weakness };
-                                            }
+                                            enemies[i] = new OrcEnemyData(i,towerIndex);
                                         }
                                     }
                                 }
@@ -662,8 +632,8 @@ namespace DiceTowerNew
                                     Boss = orcBoss,
                                     CompanionsData = new NonHumanEnemyData[]
                                     {
-                                        new GoblinEnemyData(1) {  Weakness = weakness },
-                                        new GoblinEnemyData(2) {  Weakness = weakness },
+                                        new GoblinEnemyData(1,towerIndex) {  Weakness = weakness },
+                                        new GoblinEnemyData(2,towerIndex) {  Weakness = weakness },
                                     },
                                 };
 
@@ -842,8 +812,8 @@ namespace DiceTowerNew
                         case CombatRoomData combatRoomData:
                             if (combatRoomData.Enemies.Length == 1 && combatRoomData.Enemies[0].Race == EnemyRaceType.Orc)
                             {
-                                enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
-                                combatRoomData.Enemies = new NonHumanEnemyData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                                enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1,0), new GoblinEnemyData(2,0) };
+                                combatRoomData.Enemies = new NonHumanEnemyData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1,0), new GoblinEnemyData(2,0) };
                                 _db.WriteCurrentEnemiesInCombat(enemies);
                             }
                             else
@@ -858,7 +828,7 @@ namespace DiceTowerNew
                             pvpRoomData.NemesisData.OnDoubleBet();
                             break;
                         case WarlockBossRoomData warlockRoomData:
-                            enemies = new EnemyBaseData[] { warlockRoomData.Boss, new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                            enemies = new EnemyBaseData[] { warlockRoomData.Boss, new GoblinEnemyData(1,0), new GoblinEnemyData(2,0) };
                             warlockRoomData.Boss.OnDoubleBet();
                             break;
                     }
@@ -1136,7 +1106,7 @@ namespace DiceTowerNew
 
                 var nonHumanEnemy = enemyData as NonHumanEnemyData;
                 var nonHumanPairCompare = pairCompareResult as PairCompareNonHumanResult;
-                var weakness = _db.GetEnemyWeakness(nonHumanEnemy.Race);
+                var weakness = nonHumanEnemy.Weakness;
 
                 // If the player die effect is the same as the weakness, set the advantage to 1
                 nonHumanPairCompare.WeaknessAdvantage = weakness == playerDieEffect ? pair.PlayerElementMultiplier : 0;
@@ -1899,8 +1869,8 @@ namespace DiceTowerNew
         {
             var inCombat = _db.GetCurrentEnemiesInCombat();
             var newEnemies = inCombat.ToList();
-            newEnemies.Add(new GoblinEnemyData(1));
-            newEnemies.Add(new GoblinEnemyData(2));
+            newEnemies.Add(new GoblinEnemyData(1,0));
+            newEnemies.Add(new GoblinEnemyData(2,0));
 
             _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
             return SendDoublingBetResult(msg);
