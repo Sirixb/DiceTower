@@ -29,7 +29,7 @@ public class RunEquipmentUI : MonoBehaviour
         {
             elementalDamageText.text = "None";
         }
-        weaponName.text = data.EquipValue.ToString();
+        weaponName.text = data.EquipValue.Name;
         var icon = gameAssetsManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, data.GetEquipmentIconName());
         iconContainer.sprite = icon;
         for (int i = 0; i < diceVisuals.Count; i++)
