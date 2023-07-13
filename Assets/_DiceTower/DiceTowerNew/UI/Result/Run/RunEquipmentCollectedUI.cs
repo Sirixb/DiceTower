@@ -16,11 +16,21 @@ namespace DiceTowerNew
 
         public void SetItemInfo(RewardUIInfo data)
         {
-            var equip = data.Info as EquipmentReward;
-
-            _image.sprite = data.Sprite;
-            _nameText.text = equip.Name;
-            _levelText.text = equip.Level.ToString();
+            if (data.Info is CurrencyReward)
+            {
+                var equipCurrency = data.Info as CurrencyReward;
+                _image.sprite = data.Sprite;
+                _nameText.text = equipCurrency.Name;
+                _levelText.gameObject.SetActive(false);
+            }
+            else
+            { 
+                var equip = data.Info as EquipmentReward;
+                _image.sprite = data.Sprite;
+                _nameText.text = equip.Name;
+                _levelText.gameObject.SetActive(true);
+                _levelText.text = equip.Level.ToString();
+            }
         }
     }
 }
