@@ -343,10 +343,23 @@ namespace DiceTowerNew
 				var anim = comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack;
                 
 				if (anim == StateMachineAnimationType.Attack)
-                    VFXManager.SpawnVFX(Consts.VFX.IDs.Basic_Enemies_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
+				{
+                    if (enemy.StateMachineController.name == "Spider_2DElement")
+                    {
+                        VFXManager.SpawnVFX(Consts.VFX.IDs.InsectAttack, enemy.gameObject.transform.position, enemy.gameObject.transform, Quaternion.Euler(new Vector3(90, 0, 0)));
+                    }
+                    else if(enemy.StateMachineController.name == "Slime_2DElement")
+					{
+                        VFXManager.SpawnVFX(Consts.VFX.IDs.Slime_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
+					} 
+					else
+					{
+						VFXManager.SpawnVFX(Consts.VFX.IDs.Basic_Enemies_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
+					}
+				} 
 				else if (anim == StateMachineAnimationType.GetHit)
 					VFXManager.SpawnVFX(Consts.VFX.IDs.Character_Attack, enemy.gameObject.transform.position + Vector3.up , enemy.gameObject.transform);
-
+				
                 PlaySound(enemy, anim);
 
 				var routine = default(StateMachineAnimationType[]);
@@ -361,7 +374,7 @@ namespace DiceTowerNew
 						routine = new[] { StateMachineAnimationType.Death };
 
 						PlaySound(enemy, StateMachineAnimationType.Death);
-                        VFXManager.SpawnVFX(Consts.VFX.IDs.DeadEnemies, enemy.gameObject.transform.position, enemy.gameObject.transform);
+                        VFXManager.SpawnVFX(Consts.VFX.IDs.DeadEnemies, enemy.gameObject.transform.position, enemy.gameObject.transform,null,2f);
                     }
 					else
 					{
