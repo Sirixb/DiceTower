@@ -34,7 +34,9 @@ namespace DiceTowerNew
         private int _activityIndex = 0;
         private FTUEData _ftueData;
 
-        private FTUEActivtyBase _prevActivity;
+        private FTUEActivtyBase _currentActivity;
+
+        private DateTime _startActivityTime;
 
         public void Init(FTUEData ftueData, ClientMsgSender clientSender, EventsNotifier eventsNotifier)
         {
@@ -44,7 +46,7 @@ namespace DiceTowerNew
 
             _netSender = clientSender;
             _eventsNotifier = eventsNotifier;
-            //ftueData.ActivitiesData
+
             _activitiesByTypeData = new Dictionary<Type, FTUEActivtyBase>()
             {
                 { typeof(IntroFTUEData), _activities[0] },
@@ -52,6 +54,7 @@ namespace DiceTowerNew
                 { typeof(PVPFTUEData), _activities[2] },
                 { typeof(BossFTUEData), _activities[3] },
                 { typeof(UpgradeFTUEData), _activities[4] },
+                { typeof(TreasureFTUEData), _activities[5] }
             };
 
             for (int i = 0; i < _activitiesByTypeData.Count; i++)
@@ -61,30 +64,36 @@ namespace DiceTowerNew
                 activity.gameObject.SetActive(false);
                 activity.OnActivityEnd += OnActivityFinished;
             }
-            
+
             _eventsNotifier.AddListener(GameEvent.OnLevelSelected, OnCurrentTowerFloor); // TODO
             _eventsNotifier.AddListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
             _eventsNotifier.AddListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
-            _eventsNotifier.AddListener(GameEvent.OnEnterBossRoom, OnEnterBossRoom); 
+            _eventsNotifier.AddListener(GameEvent.OnEnterBossRoom, OnEnterBossRoom);
             _eventsNotifier.AddListener(GameEvent.OnTowerEnd, OnTowerEnd);
+            _eventsNotifier.AddListener(GameEvent.OnEnterTreasureRoom, OnEnterTreasureRoom);
 
             RunActivity(0);
 
             _mediator.Init();
         }
 
-        public void OnExit()
-        {
-
-        }
-
         public void OnActivityFinished(FTUEActivtyBase activity)
         {
-            if(_activityIndex + 1 == _activities.Length)
+            var isFinalStep = (_activities.Length + 1 == _activities.Length);
+            var stepDuration = (DateTime.Now - _startActivityTime).TotalSeconds;
+
+            PlayfabAnalytics._instance.SendPlayerEventUnified(Consts.IDs.Analytics.FTUEStep, new Dictionary<string, object>()
+            {
+               { "step_number", _activityIndex + 1 },
+               { "step_name", _currentActivity.Name },
+               { "is_final_step", isFinalStep },
+               { "step_duration", stepDuration }
+            });
+
+            if (_activityIndex + 1 == _activities.Length)
             {
                 gameObject.SetActive(false);
                 Destroy(gameObject);
-
             }
         }
 
@@ -92,24 +101,28 @@ namespace DiceTowerNew
         {
             _activityIndex = index;
 
-            if (_prevActivity != null)
+            if (_currentActivity != null)
             {
-                _prevActivity.gameObject.SetActive(false);
+                _currentActivity.gameObject.SetActive(false);
 
                 // TODO: call exit activity instead.
-                _prevActivity.OnCancelActivity();
+                _currentActivity.OnCancelActivity();
             }
 
-            if(_activities.Length > index)
+            if (_activities.Length > index)
             {
-                _prevActivity = _activities[index];
+                _startActivityTime = DateTime.Now;
 
-                _prevActivity.gameObject.SetActive(true);
-                await _prevActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
+                _currentActivity = _activities[index];
+
+                _currentActivity.gameObject.SetActive(true);
+
+                Debug.Log("Start activity: " + _currentActivity.Name);
+                await _currentActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
             }
             else
             {
-                Destroy(gameObject);
+                //Destroy(gameObject);
 
                 //gameObject.SetActive(false);
             }
@@ -142,8 +155,18 @@ namespace DiceTowerNew
             await RunActivity(4);
         }
 
+        private async Task OnEnterTreasureRoom(object msg)
+        {
+            _eventsNotifier.RemoveListener(GameEvent.OnEnterTreasureRoom, OnEnterTreasureRoom);
+            await RunActivity(5);
+        }
 
         private async Task OnCurrentTowerFloor(object msg)
+        {
+            // TODO
+        }
+
+        public void OnExit()
         {
 
         }

@@ -9,6 +9,8 @@ namespace DiceTowerNew
 {
     public class HiddenLevelFTUEActivity : FTUEActivtyBase<BossFTUEData>
     {
+        public override string Name => Consts.IDs.FTUE.SurpriseLevel;
+
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
