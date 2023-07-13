@@ -62,6 +62,7 @@ namespace DiceTowerNew
         {
             this._netSender = _netSender;
             this.gameAssetsManager = gameAssetsManager;
+            ShowEquipment();
         }
 
         [SerializeField] GameObject fieldDataPrefab;

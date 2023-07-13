@@ -19,7 +19,6 @@ namespace DiceTowerNew
             var playerData = _db.GetPlayerData();
             var combatRoomData = _db.GetCurrentRoomData() as CombatBaseData;
             var equipments = _db.GetEquipmentsData();
-            var isFirstRoll = combatRoomData.IsUsingGenerateRoomDice;
 
             // Get current Equipment
             var runEquipment = playerData.Equipment.GetAllEquipment().ToList();
@@ -30,7 +29,7 @@ namespace DiceTowerNew
                 runEquipmentData.Add(equipments[runEquipment[i].Key][runEquipment[i].Value]);
             }
             
-            return new S2C_ReqCurrentRunEquipment { equipment = runEquipmentData };
+            return new S2C_ReqCurrentRunEquipment { equipment = runEquipmentData , Success = ErrorCode.Success};
         } 
 
         public S2C_ReqDiceRoll SendRollDices(C2S_ReqDiceRoll msg)
