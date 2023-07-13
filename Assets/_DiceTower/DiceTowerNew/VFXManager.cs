@@ -31,12 +31,14 @@ namespace DiceTowerNew
             return null;
         }
 
-        public static void SpawnVFX(string vfxId, Vector3 position, Transform transform)
+        public static void SpawnVFX(string vfxId, Vector3 position, Transform transform, Quaternion? quaternion = null)
         {
-            var vfx = UnityEngine.Object.Instantiate(GetVFX(vfxId), position, Quaternion.identity);
+            Quaternion rotation = quaternion ?? Quaternion.identity;
+            var vfx = UnityEngine.Object.Instantiate(GetVFX(vfxId), position, rotation);
             vfx.transform.SetParent(transform);
             _VFXList.Add(vfx);
-        }   
+        }
+        
         //public static void SpawnVFXPool(string vfxId, Vector3 position, Transform transform)
         //{
         //    var vfx =_poolManager.Spawn<VFXControl>(PoolType.VFXPool, Consts.VFX.IDs.ClickButtom, transform.position, transform);
