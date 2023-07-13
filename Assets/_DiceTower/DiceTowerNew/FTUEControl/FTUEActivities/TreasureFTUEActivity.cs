@@ -3,10 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
-    public class TreasureFTUEActivity : FTUEActivtyBase<BossFTUEData>
+    public class TreasureFTUEActivity : FTUEActivtyBase<TreasureFTUEData>
     {
         public override string Name => Consts.IDs.FTUE.TreasureStepName;
 
@@ -20,6 +21,8 @@ namespace DiceTowerNew
 
         private async Task Intro()
         {
+            Debug.Log("Start treasure activity");
+
             ListenToEvent(GameEvent.OnTreasureRoomExit, async _ => 
             {
                 await OnNextStep();
