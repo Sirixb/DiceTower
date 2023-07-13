@@ -4,6 +4,9 @@ using UnityEngine;
 using PlayFab;
 using PlayFab.ClientModels;
 using CBS.Models;
+using DiceTowerNew;
+using Newtonsoft.Json;
+using System;
 
 public class PlayfabAnalytics : MonoBehaviour
 {
@@ -127,15 +130,46 @@ public class PlayfabAnalytics : MonoBehaviour
     }
 
     #region Update Analytics:
-    /*void OnApplicationQuit()
+    void OnApplicationQuit()
     {
         Debug.Log("Exit Game 01");
-        SendPlayerEventUnified("app_open", new Dictionary<string, object>()
+        SendPlayerEventPartial(Consts.IDs.Analytics.AppOpen, new Dictionary<string, object>()
             {
                 { "time_open_play", Time.realtimeSinceStartup }
             });
 
         Debug.Log("Exit Game 02");
-    }*/
+    }
+
+    public void UpdateTotalOpenGame()
+    {
+        // Get the auxiliar by player prefs
+        var auxTotalOpenGame = JsonConvert.DeserializeObject<KeyValuePair<string, int>>(
+            PlayerPrefs.GetString("total_open_game",
+            JsonConvert.SerializeObject(new KeyValuePair<string, int>())));
+
+        // Get the current date that will be used as a key
+        var auxShortDate = DateTime.UtcNow.ToShortDateString();
+
+        // If the key is different from the current date, it means that it is a new day, so the value is reset
+        if (!auxTotalOpenGame.Key?.Equals(auxShortDate) ?? true)
+        {
+            auxTotalOpenGame = new KeyValuePair<string, int>(auxShortDate, 0);
+        }
+
+        // Modify the key value pair adding 1 to the value
+        auxTotalOpenGame = new KeyValuePair<string, int>(auxTotalOpenGame.Key, auxTotalOpenGame.Value + 1);
+
+        // Save the auxiliar by player prefs
+        PlayerPrefs.SetString("total_open_game", JsonConvert.SerializeObject(auxTotalOpenGame));
+
+        // Send the analytics
+        SendPlayerEventUnified(
+            Consts.IDs.Analytics.AppOpen,
+            new Dictionary<string, object>()
+            {
+                { "total_open_game", auxTotalOpenGame },
+            });
+    }
     #endregion
 }
