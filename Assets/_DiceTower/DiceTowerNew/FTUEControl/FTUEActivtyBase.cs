@@ -5,6 +5,7 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using System.Threading.Tasks;
+using System.Runtime.CompilerServices;
 
 namespace DiceTowerNew
 {
@@ -83,7 +84,14 @@ namespace DiceTowerNew
         {
             if (_stepIndex < _steps.Length)
             {
-                await _steps[_stepIndex++]();
+                try
+                {
+                    await _steps[_stepIndex++]();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError(e.ToString());
+                }
             }
             else
             {

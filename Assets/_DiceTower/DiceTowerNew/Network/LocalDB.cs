@@ -109,7 +109,7 @@ namespace DiceTowerNew
 
             _playerRunData = new PlayerRunData() { Life = _playerData.Life, Equipment = _playerData.Equipment };
 
-            
+
             var classicTowerLayout = new TowerLayout()
             {
                 Boss = EnemyRaceType.WarlockBoss,
@@ -198,6 +198,16 @@ namespace DiceTowerNew
                 }
             };
 
+            var treasure = new TreasureFTUEData()
+            {
+                TriggerArea = GameArea.TreasureRoom,
+                Dialogue = new DialogueData()
+                {
+                   Texts = null
+                }
+            };
+
+
             var pvpData = new PVPFTUEData()
             {
                 TriggerArea = GameArea.PVPRoom,
@@ -240,11 +250,12 @@ namespace DiceTowerNew
                 }
             };
 
-            
+
             var activityDatas = new ActivityFTUEBaseData[]
             {
                 introData,
                 combatData,
+                treasure,
                 pvpData,
                 bossData,
                 upgradeData
@@ -465,7 +476,7 @@ namespace DiceTowerNew
                     costValue = 1500;
                     break;
                 default:
-                    costValue=5;
+                    costValue = 5;
                     break;
             }
 

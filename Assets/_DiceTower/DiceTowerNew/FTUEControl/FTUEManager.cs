@@ -51,10 +51,10 @@ namespace DiceTowerNew
             {
                 { typeof(IntroFTUEData), _activities[0] },
                 { typeof(CombatFTUEData), _activities[1] },
-                { typeof(PVPFTUEData), _activities[2] },
-                { typeof(BossFTUEData), _activities[3] },
-                { typeof(UpgradeFTUEData), _activities[4] },
-                { typeof(TreasureFTUEData), _activities[5] }
+                { typeof(TreasureFTUEData), _activities[2] },
+                { typeof(PVPFTUEData), _activities[3] },
+                { typeof(BossFTUEData), _activities[4] },
+                { typeof(UpgradeFTUEData), _activities[5] },
             };
 
             for (int i = 0; i < _activitiesByTypeData.Count; i++)
@@ -65,12 +65,12 @@ namespace DiceTowerNew
                 activity.OnActivityEnd += OnActivityFinished;
             }
 
+            _eventsNotifier.AddListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
+            _eventsNotifier.AddListener(GameEvent.OnEnterTreasureRoom, OnEnterTreasureRoom);
             _eventsNotifier.AddListener(GameEvent.OnLevelSelected, OnCurrentTowerFloor); // TODO
             _eventsNotifier.AddListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
-            _eventsNotifier.AddListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
             _eventsNotifier.AddListener(GameEvent.OnEnterBossRoom, OnEnterBossRoom);
             _eventsNotifier.AddListener(GameEvent.OnTowerEnd, OnTowerEnd);
-            _eventsNotifier.AddListener(GameEvent.OnEnterTreasureRoom, OnEnterTreasureRoom);
 
             RunActivity(0);
 
@@ -134,33 +134,34 @@ namespace DiceTowerNew
             await RunActivity(1);
         }
 
+        private async Task OnEnterTreasureRoom(object msg)
+        {
+            _eventsNotifier.RemoveListener(GameEvent.OnEnterTreasureRoom, OnEnterTreasureRoom);
+            await RunActivity(2);
+        }
+
         private async Task OnEnterPVPRoom(object msg)
         {
             _eventsNotifier.RemoveListener(GameEvent.OnEnterPVPRoom, OnEnterPVPRoom);
 
-            await RunActivity(2);
+            await RunActivity(3);
         }
 
         private async Task OnEnterBossRoom(object msg)
         {
             _eventsNotifier.RemoveListener(GameEvent.OnEnterPVPRoom, OnEnterBossRoom);
 
-            await RunActivity(3);
+            await RunActivity(4);
         }
 
         private async Task OnTowerEnd(object msg)
         {
             _eventsNotifier.RemoveListener(GameEvent.OnTowerEnd, OnTowerEnd);
 
-            await RunActivity(4);
-        }
-
-        private async Task OnEnterTreasureRoom(object msg)
-        {
-            _eventsNotifier.RemoveListener(GameEvent.OnEnterTreasureRoom, OnEnterTreasureRoom);
             await RunActivity(5);
         }
 
+      
         private async Task OnCurrentTowerFloor(object msg)
         {
             // TODO

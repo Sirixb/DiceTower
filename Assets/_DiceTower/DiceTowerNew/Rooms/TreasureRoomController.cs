@@ -71,7 +71,7 @@ namespace DiceTowerNew
                 RoomUI.ChangeTitle("Treasure Roulette");
             });
 
-            EventsNotifier.OnTriggerEvent(this, GameEvent.OnTreasureRoomExit);
+            EventsNotifier.OnTriggerEvent(this, GameEvent.OnEnterTreasureRoom);
         }
 
         private void CheckRoomActivityStatus(WheelPiece prize)
@@ -116,13 +116,12 @@ namespace DiceTowerNew
                     Icon = prize.Icon
                 });
             }//);
-
-            EventsNotifier.OnTriggerEvent(this, GameEvent.OnTreasureRoomExit);
         }
 
         protected override void OnClosed()
         {
             Debug.Log("Treasure Room Close");
+            EventsNotifier.OnTriggerEvent(this, GameEvent.OnTreasureRoomExit);
             RoomUI?.ChangeTitle("Dice Tower");
             RoomUI.RouletteController.onSpinEndEventResult -= CheckRoomActivityStatus;
         }
