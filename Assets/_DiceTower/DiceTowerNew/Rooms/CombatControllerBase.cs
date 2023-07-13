@@ -365,7 +365,7 @@ namespace DiceTowerNew
 						routine = new[] { StateMachineAnimationType.Death };
 
 						PlaySound(enemy, StateMachineAnimationType.Death);
-                        VFXManager.SpawnVFX(Consts.VFX.IDs.DeadEnemies, enemy.gameObject.transform.position, enemy.gameObject.transform);
+                        VFXManager.SpawnVFX(Consts.VFX.IDs.DeadEnemies, enemy.gameObject.transform.position, enemy.gameObject.transform,null,2f);
                     }
 					else
 					{
