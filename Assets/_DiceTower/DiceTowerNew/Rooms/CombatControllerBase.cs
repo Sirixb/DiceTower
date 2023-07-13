@@ -12,7 +12,6 @@ namespace DiceTowerNew
 		where Data : CombatBaseData
 		where UI : CombatUIBase
 	{
-
 		protected ClientMsgSender _netSender;
 		protected Camera _camera;
 		private GameAssetsManager _assetsManager;
@@ -31,10 +30,9 @@ namespace DiceTowerNew
 		//protected EnemyDieUI SelectedEnemyDie { get; private set; }
         protected Dice3D SelectedPlayerDie { get; private set; }
 		protected Dice3D SelectedEnemyDie { get; private set; }
-        protected EventsNotifier EventsNotifier { get; private set; }
 
 		// If another room needs any of these please abstract.
-		public CombatControllerBase(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetsManager, EventsNotifier eventsNotifier)
+		public CombatControllerBase(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetsManager, EventsNotifier eventsNotifier) : base(eventsNotifier)
 		{
 			_pairing = new Stack<PairCompare>();
 			_diceUIPairing = new();
@@ -42,11 +40,9 @@ namespace DiceTowerNew
 			_camera = camera;
 			_assetsManager = assetsManager;
 
-			EventsNotifier = eventsNotifier;
-
-			EventsNotifier.CreateEvent(this, GameEvent.OnPlayerDiceThrown);
-			EventsNotifier.CreateEvent(this, GameEvent.OnDicePairingEnd);
-			EventsNotifier.CreateEvent(this, GameEvent.OnDoubleBet);
+            EventsNotifier.CreateEvent(this, GameEvent.OnPlayerDiceThrown);
+            EventsNotifier.CreateEvent(this, GameEvent.OnDicePairingEnd);
+            EventsNotifier.CreateEvent(this, GameEvent.OnDoubleBet);
         }
 
 		protected override void OnInitialized(PlayerRunData runData, Data roomData)
@@ -114,7 +110,7 @@ namespace DiceTowerNew
 		{
 			_isBetAcepted = accepted;
 
-			EventsNotifier.OnTriggerEvent(this, GameEvent.OnDoubleBet);
+            EventsNotifier.OnTriggerEvent(this, GameEvent.OnDoubleBet);
 
             RoomUI.DiceUI.SetActiveRollDiceButton(true);
             RoomUI.DiceUI.InteractableRollDiceButton(true);

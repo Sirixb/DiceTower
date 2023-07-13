@@ -17,6 +17,7 @@ namespace DiceTowerNew
                 public const string PvpStepName = "pvp_step";
                 public const string UpgradeStepName = "upgrade_step";
                 public const string SurpriseLevel = "surprise_level_step";
+                public const string TreasureStepName = "treasure_step";
             }
         }
     }

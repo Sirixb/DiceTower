@@ -147,13 +147,15 @@ namespace DiceTowerNew
                     var cont = false;
                     UnlistenEvent(GameEvent.OnStealResult, Act);
 
-                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                     {
                         Mediator.DialogueControl.Hide();
                         Mediator.ScreenBlockerEnable(false);
                         continueButton.interactable = true;
 
                         cont = true;
+
+                        await OnNextStep();
                     });
 
                     while (!cont)
@@ -161,7 +163,6 @@ namespace DiceTowerNew
                         await Task.Yield();
                     }
 
-                    await OnNextStep();
                 }
             }
 
@@ -175,8 +176,6 @@ namespace DiceTowerNew
 
             async Task Acti(object a)
             {
-                var cont = false;
-
                 Mediator.ScreenBlockerEnable(true);
                 OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
 
@@ -184,8 +183,6 @@ namespace DiceTowerNew
                 {
                     Mediator.DialogueControl.Hide();
                     Mediator.ScreenBlockerEnable(false);
-
-                    cont = true;
 
                     OnNextStep();
                 });
