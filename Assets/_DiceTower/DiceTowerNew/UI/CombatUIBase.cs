@@ -144,7 +144,7 @@ namespace DiceTowerNew
 
         public async Task StoreDiceInLayout(int dieIndex)
         {
-            await DiceUI.DiceController3D.SetDiceParent(diceStoreLayout, dieIndex, true);
+            await DiceUI.DiceController3D.SetDiceParent(diceStoreLayout, dieIndex, true, 1.5f);
         }
 
         /// <summary>

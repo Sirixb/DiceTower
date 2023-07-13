@@ -244,29 +244,15 @@ namespace DiceTowerNew
             _enemy.InteractionEnabled(false);
         }
 
-        protected override async void CheckPairsComparison()
+        protected override void RegisterPairComparisson()
         {
+            // Check if the dice indeces are set properly
             if (_currentComparison.IsValid)
             {
-                // When a comparison is finished move the stack.
                 Debug.Log("P: " + _currentComparison.PlayerDieValue + " vs, E:" + _currentComparison.EnemyDiceAndThresholdValue);
                 _pairing.Push(_currentComparison);
-
-                // Block dice Buttons
-                //_enemy.InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex ,false);
-                //RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
-
-                await CheckAndDisplacePlayerDice();
             }
-
-            if (_pairing.Count == RoomData.CurrentDiceCount)
-            {
-                _netSender.ReqComparePairs(S2C_ReqPairsComparisonReceive, _pairing.ToArray());
-
-                _currentComparison = new PairCompare();
-
-                _pairing.Clear();
-            }
+            base.RegisterPairComparisson();
         }
 
         protected override void SetEnemiesInteraction(bool enabled)

@@ -42,7 +42,7 @@ namespace DiceTowerNew
             AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.Combat);
         }
 
-        protected override async void CheckPairsComparison()
+        protected override void RegisterPairComparisson()
         {
             if (_currentComparison.IsValid)
             {
@@ -63,23 +63,10 @@ namespace DiceTowerNew
                 _pairing.Push(_currentComparison);
 
                 // Block dice Buttons
-
                 _enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
-
-                //_boss.InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
-                //RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
-
-                await CheckAndDisplacePlayerDice();
             }
-
-            if (_pairing.Count == RoomData.CurrentDiceCount)
-            {
-                _netSender.ReqComparePairs(S2C_ReqPairsComparisonReceive, _pairing.ToArray());
-
-                _currentComparison = new PairCompare();
-
-                _pairing.Clear();
-            }
+         
+            base.RegisterPairComparisson();
         }
 
         protected override void OnRollDice()

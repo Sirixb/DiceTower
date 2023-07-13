@@ -84,35 +84,21 @@ namespace DiceTowerNew
         //    base.OnEnemyDieCliked(enemyDie, enemyIndex, dieInfo);
         //}
 
-        protected override void OnEnemyDieCliked(Dice3D enemyDie, int enemyIndex, DiePairInfo dieInfo)
-        {
-            _currentComparison.CompType = ComparisonType.Threshold;
-            base.OnEnemyDieCliked(enemyDie, enemyIndex, dieInfo);
-        }
+        //protected override void OnEnemyDieCliked(Dice3D enemyDie, int enemyIndex, DiePairInfo dieInfo)
+        //{
+        //    base.OnEnemyDieCliked(enemyDie, enemyIndex, dieInfo);
+        //    _currentComparison.CompType = ComparisonType.Threshold;
+        //}
 
-        protected override async void CheckPairsComparison()
+        protected override void RegisterPairComparisson()
         {
             // Check if the dice indeces are set properly
             if (_currentComparison.IsValid)
             {
-                // When a comparison is finished move the stack.
                 Debug.Log($"<color=blue>Player index: {_currentComparison.PlayerDieIndex}</color> vs <color=red>Enemy index: {_currentComparison.PlayerDieIndex}</color>");
                 _pairing.Push(_currentComparison);
-
-                // Block dice Buttons
-                //_enemiesInRoom[_currentComparison.EnemyIndex].InteractionEnabled(_currentComparison.EnemyDiceAndThresholdIndex, false);
-                //RoomUI.DiceUI.DieInteraction(_currentComparison.PlayerDieIndex, false);
-
-                await CheckAndDisplacePlayerDice();
             }
-
-            if (_pairing.Count == _enemiesInRoom.Count(x => x.isActiveAndEnabled))
-            {
-                _netSender.ReqComparePairs(S2C_ReqPairsComparisonReceive, _pairing.ToArray());
-
-                _currentComparison = new PairCompare();
-                _pairing.Clear();
-            }
+            base.RegisterPairComparisson();
         }
 
         protected override void SetEnemiesInteraction(bool enabled)
@@ -194,7 +180,7 @@ namespace DiceTowerNew
             IEnumerator ShowResult()
             {
                 // Wait until the player could see the pairing dice
-                yield return new WaitForSeconds(1f);
+                yield return new WaitForSeconds(0.5f);
 
                 _playerHealth = 0;
 

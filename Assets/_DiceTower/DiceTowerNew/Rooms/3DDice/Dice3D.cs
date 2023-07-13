@@ -64,6 +64,7 @@ namespace DiceTowerNew
 		public Bounds DieBound => diceMeshFilter.mesh.bounds;
         public Vector3 InitialTransformPosition { get; private set; }
 		public MeshRenderer DieMeshRenderer => dieMeshRenderer;
+		public Transform ChildMesh => childTransform;
 
         private void Awake()
 		{

@@ -24,7 +24,6 @@ namespace DiceTowerNew
 		private List<RecordedAnimation> recordingData;
 		private List<RectTransform> _voidParents;
 
-        private int countStoppedDice;
         public bool IsDiceRolling { get; set; }
 
         private void Awake()

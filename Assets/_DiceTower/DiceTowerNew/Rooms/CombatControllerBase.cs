@@ -192,7 +192,7 @@ namespace DiceTowerNew
 			_currentComparison.PlayerElementMultiplier = dieInfo.ElementMultiplier ?? 1;
 
 			// Add to the pair list and if the pair is completed lock the buttons
-			CheckPairsComparison();
+			RegisterPairComparisson();
 		}
 
 		protected virtual void OnEnemyDieCliked(Dice3D enemyDie, int enemyIndex, DiePairInfo dieInfo)
@@ -203,26 +203,42 @@ namespace DiceTowerNew
 			_currentComparison.EnemyDiceAndThresholdIndex = dieInfo.Index;
 			_currentComparison.EnemyDiceAndThresholdValue = dieInfo.Value ?? 0;
 
-			CheckPairsComparison();
+            // Add to the pair list and if the pair is completed lock the buttons
+            RegisterPairComparisson();
 		}
 		#endregion 3D World Click Events
 
-		protected abstract void CheckPairsComparison();
-
-		protected virtual async Task CheckAndDisplacePlayerDice()
+		protected virtual void RegisterPairComparisson() 
 		{
-			// Check if dice are properly determined; if so, mark them as paired and register their pair in each die
-			if (SelectedPlayerDie is not null && SelectedEnemyDie is not null)
-			{
-				// Register pair dieUI
-				_diceUIPairing.Add(_currentComparison, (SelectedPlayerDie, SelectedEnemyDie));
-				
-                await RoomUI.StoreDiceInLayout(SelectedPlayerDie.DieIndex);
+            // Check if dice are properly determined; if so, mark them as paired and register their pair in each die
+            if (_currentComparison.IsValid && SelectedPlayerDie is not null && SelectedEnemyDie is not null)
+            {
+                // Register pair dieUI
+                _diceUIPairing.Add(_currentComparison, (SelectedPlayerDie, SelectedEnemyDie));
+				_currentComparison = new();
+                SelectedPlayerDie = SelectedEnemyDie = null;
+            }
+        }
 
-                // Move PlayerDie to EnemyDie
-                //SelectedPlayerDie?.MoveTo(SelectedEnemyDie);
-                _currentComparison = new PairCompare();
-			}
+		protected void CheckPairsComparison()
+		{
+			if (_pairing.Count == Enemies.Select(x => x.EnemyData.EnemyDiceAndThresholds.Count()).Sum())
+            {
+                _netSender.ReqComparePairs(S2C_ReqPairsComparisonReceive, _pairing.ToArray());
+                _pairing.Clear();
+            }
+        }
+
+		protected virtual void DisplacePlayerDiceToLayout()
+		{
+			foreach (var item in _diceUIPairing)
+			{
+                // Check if there are more than one enemy alive and make a transition to the layout
+                if (RoomData.CurrentDiceCount > 1)
+                {
+                    RoomUI.StoreDiceInLayout(item.Key.PlayerDieIndex);
+                }
+            }
 		}
 
         protected virtual void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
@@ -472,7 +488,7 @@ namespace DiceTowerNew
         /// 1. When the player is ready to start the combat (after make the bet)<br></br>
         /// 2. And when the player obtain the dice request result
         /// </summary>
-        protected void TryAutoPlayCombat(AutoCombatState autoCombatState)
+        protected async void TryAutoPlayCombat(AutoCombatState autoCombatState)
         {
             // If isAutobattleOn is enabled, it will start the autoplay switch case selection
             if (Consts.IsAutobattleOn)
@@ -576,6 +592,9 @@ namespace DiceTowerNew
 										playerIteration.DieAndThreshold.ElementMultiplier)
 									);
                             }
+                            DisplacePlayerDiceToLayout();
+
+                            CheckPairsComparison();
                         }
                         AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceAssign);
                         break;

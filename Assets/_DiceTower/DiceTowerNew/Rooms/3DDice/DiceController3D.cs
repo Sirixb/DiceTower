@@ -1,3 +1,4 @@
+using CBS.UI;
 using DG.Tweening;
 using System;
 using System.Collections;
@@ -31,7 +32,10 @@ namespace DiceTowerNew
 		[Header("Face Icons")]
 		[SerializeField] private IconEquipmentDB diceIcons;
 
-		private int countStoppedDice;
+        private Camera _canvasCamera, _diceCamera;
+        private Canvas _canvas;
+        private bool _willDiceAreInCanvas;
+        private int countStoppedDice;
 		public bool IsDiceRolling { get; set; }
 		private Equipment3D[] equipmentDiceFace;
 
@@ -46,28 +50,35 @@ namespace DiceTowerNew
         private void Start()
         {
 			ClearDices();
+            _diceCamera = GameObject.Find("Dice3DCamera").GetComponent<Camera>();
         }
 
-        //		void Update()
-        //		{
-        //#if UNITY_EDITOR
-        //			// testingDice = true;
-        //			Debug.Log(":::::::::<color=red>Delete</color> this section and turn False testingDice: " + testingDice);
-        //			if (testingDice)
-        //			{
-        //				if (Input.GetKeyDown(KeyCode.Space))
-        //				{
-        //					RollDice(requiredDice, null);
-        //				}
+		//		void Update()
+		//		{
+		//#if UNITY_EDITOR
+		//			// testingDice = true;
+		//			Debug.Log(":::::::::<color=red>Delete</color> this section and turn False testingDice: " + testingDice);
+		//			if (testingDice)
+		//			{
+		//				if (Input.GetKeyDown(KeyCode.Space))
+		//				{
+		//					RollDice(requiredDice, null);
+		//				}
 
-        //				if (Input.GetKeyDown(KeyCode.R))
-        //				{
+		//				if (Input.GetKeyDown(KeyCode.R))
+		//				{
 
-        //					SceneManager.LoadScene("3DDice");
-        //				}
-        //			}
-        //#endif
-        //		}
+		//					SceneManager.LoadScene("3DDice");
+		//				}
+		//			}
+		//#endif
+		//		}
+
+		public void Configure(Camera canvasCamera, Canvas canvas)
+		{
+			_canvasCamera = canvasCamera;
+			_canvas = canvas;
+        }
 
         //Main method
         public void RollDice(int dices, Equipment3D[] equipmentFace)
@@ -124,22 +135,43 @@ namespace DiceTowerNew
 
 				dices.Add(dice3d);
 			}
-		}
+            _willDiceAreInCanvas = false;
+        }
 
-		public async Task SetDiceParent(RectTransform newParent, int dieIndex, bool isUsingWorldDieAngles, float timeToArrive = 0f, Ease ease = Ease.Linear)
+        public async Task SetDiceParent(RectTransform newParent, int dieIndex, bool isUsingWorldDieAngles, float timeToArrive = 0f, Ease ease = Ease.Linear)
         {
-			var dice3D = dices.FirstOrDefault(x => x.DieIndex == dieIndex);
-            var voidParent = CreateVoidParent();
-
-			dice3D.transform.SetParent(voidParent);
-			
-			dice3D.SetChildSize(isUsingWorldDieAngles ? Vector3.one : dice3D.InitialMeshSize);
-
+            var dice3D = dices.FirstOrDefault(x => x.DieIndex == dieIndex);
+			var childStoredScale = dice3D.ChildMesh.transform.localScale;
             var selectedFaceIndex = equipmentDiceFace.FirstOrDefault(x => x.EquipmentIndex == dice3D.DieIndex).RandomFacePosition;
 
-			if (isUsingWorldDieAngles)
-			{
+            dice3D.SetChildSize(isUsingWorldDieAngles ? Vector3.one : dice3D.InitialMeshSize);
 
+			// If the dice is not in the canvas, we need to convert the world position to canvas position and scale the dice too
+            if (isUsingWorldDieAngles && !_willDiceAreInCanvas)
+            {
+                var dieCanvasPosition = _diceCamera.WorldToScreenPoint(dice3D.transform.position);
+                var ScreenPosition = _canvasCamera.ScreenToWorldPoint(dieCanvasPosition);
+                dice3D.transform.position = ScreenPosition;
+
+				// Get the lossy scale of the dice and multiply by the scale of the child mesh
+                var newLossyScale = dice3D.transform.lossyScale;
+                newLossyScale.Scale(childStoredScale);
+
+				var dieSizeByCanvas = newLossyScale * (_canvasCamera.orthographicSize / _diceCamera.orthographicSize);
+				dice3D.transform.parent = null;
+                dice3D.transform.localScale = dieSizeByCanvas;
+            }
+
+			// Change the state of the last parent asignation of the dice
+            _willDiceAreInCanvas = isUsingWorldDieAngles;
+
+			// create void Rect Transform parent to scale properly the dice
+            var voidParent = CreateVoidParent();
+            dice3D.transform.SetParent(voidParent);
+
+            // Rotate the die
+            if (isUsingWorldDieAngles)
+			{
                 // Modify the die depth to be in front of every 3D element (simulating order in layer with 3D elements)
                 var position = dice3D.transform.position;
                 position.z = Consts.DieDepth - dieIndex;
@@ -156,7 +188,7 @@ namespace DiceTowerNew
             var realHeight = (1 * newParent.rect.height) / dice3D.DieBound.size.y;
             if (timeToArrive > 0)
             {
-				var isTargetReached = (movementX: false, movementY: false, rotation: false);
+                var isTargetReached = (movementX: false, movementY: false, rotation: false);
 
                 var moveTweenerX = dice3D.transform.DOLocalMoveX(0, timeToArrive).SetEase(ease);
 				moveTweenerX.onComplete += () => isTargetReached.movementX = true;

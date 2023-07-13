@@ -59,7 +59,9 @@ namespace DiceTowerNew
 			Dices = new();
 
 			DiceController3D = GameObject.Find("DiceRoller").GetComponent<DiceController3D>();
-			SpawnDices(maxDices, false);
+			DiceController3D?.Configure(canvas.worldCamera, canvas);
+
+            SpawnDices(maxDices, false);
 		}
 
 		public void SpawnDices(int maxDices, bool isRollButtonInteractable = true)
