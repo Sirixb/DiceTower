@@ -18,6 +18,7 @@ namespace DiceTowerNew
 
         [SerializeField] private Button _onContinueButton;
         [SerializeField] private GameObject levelGameObject;
+        [SerializeField] private GameObject _VFXMaxCoins;
 
         public Action OnContinue { get; set; }
 
@@ -38,6 +39,12 @@ namespace DiceTowerNew
         public void SetAmount(int amount)
         {
           _amount.text = amount.ToString();
+            
+            //VFX bag coins
+            if (amount >= 10)
+            {
+              _VFXMaxCoins.SetActive(true);
+            }
         }
 
         public void _OnContinue()
