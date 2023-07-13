@@ -62,22 +62,31 @@ namespace DiceTowerNew
         {
             this._netSender = _netSender;
             this.gameAssetsManager = gameAssetsManager;
-            ShowEquipment();
         }
 
         [SerializeField] GameObject fieldDataPrefab;
         [SerializeField] Transform parent;
+        [SerializeField] List<RunEquipmentUI> RunEquipments = new List<RunEquipmentUI>();
+        [SerializeField] GameObject runEquipmentPanel;
 
         public void ShowEquipment()
         {
             _netSender.ReqCurrentEquipmentRunData((msg) =>
             {
-                for (int i = 0; i < msg.equipment.Count; i++)
+                if (RunEquipments.Count <= 0)
                 {
-                    GameObject panelObject = Instantiate(fieldDataPrefab, parent);
-                    RunEquipmentUI _runEquipmentUI = panelObject.GetComponent<RunEquipmentUI>();
-                    _runEquipmentUI.ShowCurrentEquipment(msg.equipment[i],gameAssetsManager);
+                    for (int i = 0; i < msg.equipment.Count; i++)
+                    {
+                        GameObject panelObject = Instantiate(fieldDataPrefab, parent);
+                        RunEquipmentUI _runEquipmentUI = panelObject.GetComponent<RunEquipmentUI>();
+                        RunEquipments.Add(_runEquipmentUI);
+                    }
                 }
+                for (int i = 0; i < RunEquipments.Count; i++)
+                {
+                    RunEquipments[i].ShowCurrentEquipment(msg.equipment[i], gameAssetsManager);
+                }
+                runEquipmentPanel.gameObject.SetActive(true);
             });
         }
 
