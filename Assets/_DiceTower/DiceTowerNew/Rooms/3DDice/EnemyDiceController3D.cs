@@ -24,6 +24,8 @@ namespace DiceTowerNew
 		private List<RecordedAnimation> recordingData;
 		private List<RectTransform> _voidParents;
 
+		[SerializeField] private List<Material> dieMaterials = new List<Material>();
+
         private int countStoppedDice;
         public bool IsDiceRolling { get; set; }
 
@@ -127,7 +129,7 @@ namespace DiceTowerNew
 				dice3d.desiredFace = equipment.SelectedFaceIndex;
 
 				// TODO: Check if is necessary to save the index into the equipment value
-                dice3d.Config(EntityDiceType.Enemy, i/* equipmentDiceFace[i].EntityDiceType */, enemyWeakness);
+                dice3d.Config(EntityDiceType.Enemy, i/* equipmentDiceFace[i].EntityDiceType */, enemyWeakness, dieMaterials[(int)enemyWeakness]);
 
 				// Assign icon and face number
 				for (int o = 0; o < dice3d.faceValue.Length; o++)

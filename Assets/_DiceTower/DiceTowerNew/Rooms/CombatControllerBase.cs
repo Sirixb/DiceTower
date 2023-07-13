@@ -14,7 +14,7 @@ namespace DiceTowerNew
 	{
 		protected ClientMsgSender _netSender;
 		protected Camera _camera;
-		private GameAssetsManager _assetsManager;
+		protected GameAssetsManager _assetsManager;
 		protected Stack<PairCompare> _pairing;
 		protected PairCompare _currentComparison;
 		protected UICharacterController _heroController;
@@ -37,6 +37,9 @@ namespace DiceTowerNew
 			_pairing = new Stack<PairCompare>();
 			_diceUIPairing = new();
 			_netSender = clientSender;
+
+			
+
 			_camera = camera;
 			_assetsManager = assetsManager;
 
