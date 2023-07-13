@@ -110,7 +110,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &4043061284312409306
 RectTransform:
   m_ObjectHideFlags: 0
@@ -130,7 +130,7 @@ RectTransform:
   m_AnchorMin: {x: 0.79132354, y: 0.12478647}
   m_AnchorMax: {x: 0.9122659, y: 0.20884737}
   m_AnchoredPosition: {x: 1.699997, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_SizeDelta: {x: 0.0000115097355, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1929238181756324923
 CanvasRenderer:
@@ -491,7 +491,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 20.886177, y: 0, z: 0, w: 0}
+  m_margin: {x: 20.886177, y: 0, z: 24.851128, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -621,7 +621,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7851592886081924398
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1280,7 +1280,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 1.4342, y: 2}
-  m_SizeDelta: {x: 0, y: 61.638}
+  m_SizeDelta: {x: 61.638, y: 61.638}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &3734188009249391314
 CanvasRenderer:
@@ -1347,6 +1347,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: DiceEquipmentComponent (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 3024067467071625908, guid: 23cdfb4b93de3604880157779a26b08c,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 380444779, guid: 3d10156534c264d43b143c0b6efcd31c,
+        type: 3}
     - target: {fileID: 4019282943427813338, guid: 23cdfb4b93de3604880157779a26b08c,
         type: 3}
       propertyPath: m_Pivot.x
@@ -1484,6 +1490,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: DiceEquipmentComponent (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 3024067467071625908, guid: 23cdfb4b93de3604880157779a26b08c,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 380444779, guid: 3d10156534c264d43b143c0b6efcd31c,
+        type: 3}
     - target: {fileID: 4019282943427813338, guid: 23cdfb4b93de3604880157779a26b08c,
         type: 3}
       propertyPath: m_Pivot.x
@@ -1621,6 +1633,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: DiceEquipmentComponent (3)
       objectReference: {fileID: 0}
+    - target: {fileID: 3024067467071625908, guid: 23cdfb4b93de3604880157779a26b08c,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 380444779, guid: 3d10156534c264d43b143c0b6efcd31c,
+        type: 3}
     - target: {fileID: 4019282943427813338, guid: 23cdfb4b93de3604880157779a26b08c,
         type: 3}
       propertyPath: m_Pivot.x
@@ -2013,6 +2031,27 @@ PrefabInstance:
       propertyPath: m_Name
       value: DiceEquipmentComponent
       objectReference: {fileID: 0}
+    - target: {fileID: 3024067467071625908, guid: 23cdfb4b93de3604880157779a26b08c,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 380444779, guid: 3d10156534c264d43b143c0b6efcd31c,
+        type: 3}
+    - target: {fileID: 3024067467071625908, guid: 23cdfb4b93de3604880157779a26b08c,
+        type: 3}
+      propertyPath: m_Color.b
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3024067467071625908, guid: 23cdfb4b93de3604880157779a26b08c,
+        type: 3}
+      propertyPath: m_Color.g
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3024067467071625908, guid: 23cdfb4b93de3604880157779a26b08c,
+        type: 3}
+      propertyPath: m_Color.r
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 4019282943427813338, guid: 23cdfb4b93de3604880157779a26b08c,
         type: 3}
       propertyPath: m_Pivot.x
@@ -2150,6 +2189,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: DiceEquipmentComponent (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 3024067467071625908, guid: 23cdfb4b93de3604880157779a26b08c,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 380444779, guid: 3d10156534c264d43b143c0b6efcd31c,
+        type: 3}
     - target: {fileID: 4019282943427813338, guid: 23cdfb4b93de3604880157779a26b08c,
         type: 3}
       propertyPath: m_Pivot.x
@@ -2287,6 +2332,12 @@ PrefabInstance:
       propertyPath: m_Name
       value: DiceEquipmentComponent (1)
       objectReference: {fileID: 0}
+    - target: {fileID: 3024067467071625908, guid: 23cdfb4b93de3604880157779a26b08c,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 380444779, guid: 3d10156534c264d43b143c0b6efcd31c,
+        type: 3}
     - target: {fileID: 4019282943427813338, guid: 23cdfb4b93de3604880157779a26b08c,
         type: 3}
       propertyPath: m_Pivot.x
@@ -2474,6 +2525,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Container_Text_Up_TowerSelection
+      objectReference: {fileID: 0}
+    - target: {fileID: 6235024393556207393, guid: 62f5c6beb0caf6146bb795db08016aa1,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7221004254053070836, guid: 62f5c6beb0caf6146bb795db08016aa1,
         type: 3}

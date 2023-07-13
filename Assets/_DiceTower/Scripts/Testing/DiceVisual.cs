@@ -20,32 +20,9 @@ public class DiceVisual : MonoBehaviour
         diceBackground.sprite = sprite;
     }
 
-    public void SetBackgroundColor(Effect effect)
+    public void SetBackgroundColor(Effect effect, Color targetColor)
     {
-        switch (effect)
-        {
-            case Effect.None:
-                    diceBackground.color = Color.white;
-                break;
-            case Effect.Poison:
-                    diceBackground.color = new Color( 0, 0, 0, 1);
-                break;
-            case Effect.Electricity:
-                    diceBackground.color = Color.yellow;
-                break;
-            case Effect.Curse:
-                    diceBackground.color = new Color(0, 0, 0, 1);
-                break;
-            case Effect.Ice:
-                    diceBackground.color = new Color(0, 0, 0, 1);
-                break;
-            case Effect.Fire:
-                    diceBackground.color = Color.red;
-                break;
-            default:
-                    diceBackground.color = Color.white;
-                break;
-        }
+        diceBackground.color = targetColor;
         if (effect == Effect.None)
         {
             valueText.color = Color.black;
