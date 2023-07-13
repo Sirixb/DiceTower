@@ -35,6 +35,8 @@ namespace DiceTowerNew
 
         /// <summary>
         /// </summary>
+        public EventsNotifier EventsNotifier{ get; private set; }
+        public T RoomData => _roomData;
 
         public UI RoomUI
         {
@@ -49,8 +51,10 @@ namespace DiceTowerNew
             }
         }
 
-        public T RoomData => _roomData;
-
+        public RoomBase(EventsNotifier eventNotifier)
+        {
+            EventsNotifier = eventNotifier;
+        }
 
         public virtual void Update() { }
 
