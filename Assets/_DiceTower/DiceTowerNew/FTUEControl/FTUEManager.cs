@@ -34,7 +34,7 @@ namespace DiceTowerNew
         private int _activityIndex = 0;
         private FTUEData _ftueData;
 
-        private FTUEActivtyBase _prevActivity;
+        private FTUEActivtyBase _currentActivity;
 
         public void Init(FTUEData ftueData, ClientMsgSender clientSender, EventsNotifier eventsNotifier)
         {
@@ -80,11 +80,19 @@ namespace DiceTowerNew
 
         public void OnActivityFinished(FTUEActivtyBase activity)
         {
+            switch (activity)
+            {
+                case IntroFTUEActivity:
+
+                    break;
+                default:
+                    break;
+            }
+
             if(_activityIndex + 1 == _activities.Length)
             {
                 gameObject.SetActive(false);
                 Destroy(gameObject);
-
             }
         }
 
@@ -92,29 +100,37 @@ namespace DiceTowerNew
         {
             _activityIndex = index;
 
-            if (_prevActivity != null)
+            if (_currentActivity != null)
             {
-                _prevActivity.gameObject.SetActive(false);
+                _currentActivity.gameObject.SetActive(false);
 
                 // TODO: call exit activity instead.
-                _prevActivity.OnCancelActivity();
+                _currentActivity.OnCancelActivity();
             }
 
             if(_activities.Length > index)
             {
-                _prevActivity = _activities[index];
+                _currentActivity = _activities[index];
 
-                _prevActivity.gameObject.SetActive(true);
-                await _prevActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
+                _currentActivity.gameObject.SetActive(true);
+
+                PlayfabAnalytics._instance.SendPlayerEventUnified("ftue_step", new Dictionary<string, object>()
+                {
+                   { "step_number", index + 1 },
+                   { "step_name", _currentActivity.Name },
+
+                });
+
+                await _currentActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
             }
             else
             {
-                Destroy(gameObject);
+                //Destroy(gameObject);
 
                 //gameObject.SetActive(false);
             }
         }
-
+        
         private async Task OnEnterCombatRoom(object msg)
         {
             _eventsNotifier.RemoveListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);

@@ -11,6 +11,8 @@ namespace DiceTowerNew
 {
     public class PVpFTUEActivity : FTUEActivtyBase<PVPFTUEData>
     {
+        public override string Name => Consts.IDs.FTUE.PvpStepName;
+
         [SerializeField] private RectTransform _stealFrameRect;
 
         private GameObject _increaseDifficultyPopup;

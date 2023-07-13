@@ -11,6 +11,8 @@ namespace DiceTowerNew
 {
     public class IntroFTUEActivity : FTUEActivtyBase<IntroFTUEData>
     {
+        public override string Name => Consts.IDs.FTUE.IntroStep;
+
         [SerializeField] private Button _towerButton;
         [SerializeField] private ScrollRect _scroll;
 

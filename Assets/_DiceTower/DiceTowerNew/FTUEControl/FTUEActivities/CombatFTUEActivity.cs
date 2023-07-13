@@ -18,6 +18,8 @@ namespace DiceTowerNew
         private GameObject _combatRoomRootObj;
         private GameObject _doubleBetSliderObj;
 
+        public override string Name => Consts.IDs.FTUE.CombatStep;
+
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
