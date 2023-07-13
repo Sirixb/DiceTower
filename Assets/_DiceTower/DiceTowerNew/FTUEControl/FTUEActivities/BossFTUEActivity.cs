@@ -24,8 +24,6 @@ namespace DiceTowerNew
         {
             if (gameObject.activeInHierarchy)
             {
-
-
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
                 Mediator.ScreenBlockerEnable(true);
@@ -67,14 +65,11 @@ namespace DiceTowerNew
 
                     OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
 
-                    var cont = false;
-
                     Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                     {
                         Mediator.ScreenBlockerEnable(false);
                         Mediator.DialogueControl.Hide();
 
-                        cont = true;
                         await OnNextStep();
                     });
                 }
