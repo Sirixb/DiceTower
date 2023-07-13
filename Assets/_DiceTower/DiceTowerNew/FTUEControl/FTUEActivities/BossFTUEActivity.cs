@@ -9,6 +9,8 @@ namespace DiceTowerNew
 {
     public class BossFTUEActivity : FTUEActivtyBase<BossFTUEData>
     {
+        public override string Name => Consts.IDs.FTUE.BossStep;
+
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]

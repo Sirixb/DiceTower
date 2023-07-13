@@ -15,13 +15,16 @@ namespace DiceTowerNew
         private PlayerRunData _playerRunData;
         private UnityAction<WheelPieceData> onSpinEndEventInController;
 
-        public TreasureRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, EventsNotifier eventsNotifier)
+        public TreasureRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, EventsNotifier eventsNotifier) : base(eventsNotifier)
         {
             _netSender = clientSender;
             this.camera = camera;
             _assetManager = assetManager;
 
-			RoomMusic = Consts.IDs.Audio.MusicClip.StoreMenu;
+            RoomMusic = Consts.IDs.Audio.MusicClip.StoreMenu;
+
+            EventsNotifier.CreateEvent(this, GameEvent.OnEnterTreasureRoom);
+            EventsNotifier.CreateEvent(this, GameEvent.OnTreasureRoomExit);
         }
 
         protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data)
@@ -29,7 +32,7 @@ namespace DiceTowerNew
             Debug.Log("Treasure Room");
 
             _playerRunData = playerRunData;
-            
+
             RoomUI.RouletteController.onSpinEndEventResult += CheckRoomActivityStatus;
 
             _netSender.ReqTreasureRoomWheelPieces((result) =>
@@ -51,9 +54,9 @@ namespace DiceTowerNew
                     }
 
                     var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, spriteID);
-                 
-                    pieces[i] = new WheelPiece 
-                    { 
+
+                    pieces[i] = new WheelPiece
+                    {
                         Data = pieceData,
                         Icon = icon,
                         Label = label,
@@ -67,6 +70,8 @@ namespace DiceTowerNew
 
                 RoomUI.ChangeTitle("Treasure Roulette");
             });
+
+            EventsNotifier.OnTriggerEvent(this, GameEvent.OnTreasureRoomExit);
         }
 
         private void CheckRoomActivityStatus(WheelPiece prize)
@@ -92,9 +97,9 @@ namespace DiceTowerNew
             else
             {
                 reward = new EquipmentReward()
-                { 
+                {
                     Type = (EquipmentType)prize.Data.RewardTypeInfo.EnumValue,
-                    Value = (SwordEquipment)prize.Data.RewardValue.EnumValue 
+                    Value = (SwordEquipment)prize.Data.RewardValue.EnumValue
                 };
 
                 // TODO: here goes big reward.
@@ -108,9 +113,11 @@ namespace DiceTowerNew
                     ActivityResultType = ActivityResultType.PlayerVictory,
                     Rewards = new RewardInfo[] { reward },
                     Label = prize.Label,
-                    Icon = prize.Icon 
+                    Icon = prize.Icon
                 });
             }//);
+
+            EventsNotifier.OnTriggerEvent(this, GameEvent.OnTreasureRoomExit);
         }
 
         protected override void OnClosed()
