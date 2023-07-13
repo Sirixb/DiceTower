@@ -14,6 +14,24 @@ namespace DiceTowerNew
             _db = db;
         }
 
+        public S2C_ReqCurrentRunEquipment GetRunEquipment()
+        {
+            var playerData = _db.GetPlayerData();
+            var combatRoomData = _db.GetCurrentRoomData() as CombatBaseData;
+            var equipments = _db.GetEquipmentsData();
+
+            // Get current Equipment
+            var runEquipment = playerData.Equipment.GetAllEquipment().ToList();
+            // Add equipment data to list then return
+            List<Equipment> runEquipmentData = new List<Equipment>();
+            for (int i = 0; i < runEquipment.Count; i++)
+            {
+                runEquipmentData.Add(equipments[runEquipment[i].Key][runEquipment[i].Value]);
+            }
+            
+            return new S2C_ReqCurrentRunEquipment { equipment = runEquipmentData , Success = ErrorCode.Success};
+        } 
+
         public S2C_ReqDiceRoll SendRollDices(C2S_ReqDiceRoll msg)
         {
             var diceResponse = new S2C_ReqDiceRoll();
@@ -1813,7 +1831,7 @@ namespace DiceTowerNew
                     else if (pvpRoomData.PlayerDecision is PVPPlayerDecision.Steal && pvpRoomData.StealResultType is not PVPStealResultType.FailAndScape)
                     {
                         // If the player accepts the fight at start, the bet is double (recover the initial bet and win the same amount)
-                        goldCurrencyData += playerRunData.Bet.GetBet;
+                        goldCurrencyData += playerRunData.Bet.GetBet * 2;
                     }
 
                     playerRunData.TotalCoins = goldCurrencyData;

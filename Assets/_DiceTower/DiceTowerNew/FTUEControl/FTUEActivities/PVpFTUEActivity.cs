@@ -11,6 +11,8 @@ namespace DiceTowerNew
 {
     public class PVpFTUEActivity : FTUEActivtyBase<PVPFTUEData>
     {
+        public override string Name => Consts.IDs.FTUE.PvpStepName;
+
         [SerializeField] private RectTransform _stealFrameRect;
 
         private GameObject _increaseDifficultyPopup;
@@ -77,6 +79,8 @@ namespace DiceTowerNew
 
             async Task Act(object msg)
             {
+                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
                 var intentions = (PVPPlayerDecision)msg;
 
                 Mediator.HideHandCursor();
@@ -99,15 +103,15 @@ namespace DiceTowerNew
                             Mediator.DialogueControl.Hide();
                             Mediator.ScreenBlockerEnable(false);
                             _stealFrameRect.gameObject.SetActive(false);
-
-
-                            await OnNextStep();
-
                             break;
+
+
                         }
 
                         await Task.Yield();
                     }
+
+                    await OnNextStep();
                 }
                 else
                 {
@@ -134,6 +138,8 @@ namespace DiceTowerNew
 
             async Task Act(object msg)
             {
+                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
                 var stealResult = (PVPStealResultType)msg;
 
                 if (stealResult == PVPStealResultType.FailAndFight)
@@ -143,15 +149,16 @@ namespace DiceTowerNew
                     OnShowNextDialoge(MentorState.Severe, DialoguePosition.Bottom);
 
                     var cont = false;
-                    UnlistenEvent(GameEvent.OnStealResult, Act);
 
-                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                     {
                         Mediator.DialogueControl.Hide();
                         Mediator.ScreenBlockerEnable(false);
                         continueButton.interactable = true;
 
                         cont = true;
+
+                        await OnNextStep();
                     });
 
                     while (!cont)
@@ -159,7 +166,6 @@ namespace DiceTowerNew
                         await Task.Yield();
                     }
 
-                    await OnNextStep();
                 }
             }
 
@@ -173,8 +179,6 @@ namespace DiceTowerNew
 
             async Task Acti(object a)
             {
-                var cont = false;
-
                 Mediator.ScreenBlockerEnable(true);
                 OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
 
@@ -182,8 +186,6 @@ namespace DiceTowerNew
                 {
                     Mediator.DialogueControl.Hide();
                     Mediator.ScreenBlockerEnable(false);
-
-                    cont = true;
 
                     OnNextStep();
                 });

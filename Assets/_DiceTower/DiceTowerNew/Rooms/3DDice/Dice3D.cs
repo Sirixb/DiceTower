@@ -71,7 +71,7 @@ namespace DiceTowerNew
             _propertyBlock = new MaterialPropertyBlock();
         }
 
-		public void Config(EntityDiceType entityDiceType, int dieIndex, Effect effect)
+		public void Config(EntityDiceType entityDiceType, int dieIndex, Effect effect, Material targetMaterial)
 		{
 			this.entityType = entityDiceType;
 			DieIndex = dieIndex;
@@ -85,7 +85,9 @@ namespace DiceTowerNew
 				EnemyRigidbodyConfig();
 
 			SetGlow(false);
-            SetColorHex();
+			SetColorHex();
+			dieMeshRenderer.material = targetMaterial;
+
 		}
 
 		public void UpdateDesireFace(string newValue)
@@ -144,8 +146,8 @@ namespace DiceTowerNew
 			Color targetColor;
 			if (ColorUtility.TryParseHtmlString(targetColorHexDice, out targetColor))
 			{
-                _propertyBlock.SetColor("_BaseColor", targetColor);
-                dieMeshRenderer.SetPropertyBlock(_propertyBlock);
+                //_propertyBlock.SetColor("_BaseColor", targetColor);
+                //dieMeshRenderer.SetPropertyBlock(_propertyBlock);
             }
 			else
 			{
@@ -369,6 +371,33 @@ namespace DiceTowerNew
 		{
 			GlowRenderer.gameObject.SetActive(isShowing);
             GlowRenderer.transform.rotation = Quaternion.identity;
+        }
+		public void SetVFX()
+		{
+	        switch (effect)
+            {
+                case Effect.None:
+					VFXManager.SpawnVFX(Consts.VFX.IDs.Impact_Dice, transform.position, transform);
+                    break;
+                case Effect.Electricity:
+                    VFXManager.SpawnVFX(Consts.VFX.IDs.ElectricDice, transform.position, transform, Quaternion.Euler(new Vector3(-90,0,0)));
+                    break;
+                case Effect.Curse:
+                    VFXManager.SpawnVFX(Consts.VFX.IDs.CurseDice, transform.position, transform);
+                    break;
+                case Effect.Fire:
+                    VFXManager.SpawnVFX(Consts.VFX.IDs.FireDice, transform.position, transform, Quaternion.Euler(new Vector3(-90, 0, 0)));
+                    break;
+                case Effect.Poison:
+					VFXManager.SpawnVFX(Consts.VFX.IDs.Venom_Dice, transform.position, transform);
+                    break;
+                case Effect.Ice:
+					VFXManager.SpawnVFX(Consts.VFX.IDs.IceDice, transform.position, transform, Quaternion.Euler(new Vector3(-90, 0, 0)));
+                    break;
+
+                default:
+                    break;
+            } 
         }
 
         //Test controlled by DiceController3D only

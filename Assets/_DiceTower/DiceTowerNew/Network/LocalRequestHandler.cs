@@ -40,6 +40,11 @@ namespace DiceTowerNew
             SafeInvoke(ServerFunctions.SendComparePair, onResult, msg);
         }
 
+        public void ReqCurrentEquipmentRunData(Action<S2C_ReqCurrentRunEquipment> onResult)
+        {
+            SafeInvoke(ServerFunctions.GetRunEquipment, onResult);
+        }
+
         public void ReqDiceRoll(C2S_ReqDiceRoll msg, Action<S2C_ReqDiceRoll> onResult)
         {
             SafeInvoke(ServerFunctions.SendRollDices, onResult, msg);

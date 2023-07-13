@@ -169,5 +169,10 @@ namespace DiceTowerNew
         {
             throw new NotImplementedException();
         }
+
+        public void ReqCurrentEquipmentRunData(Action<S2C_ReqCurrentRunEquipment> onResult)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

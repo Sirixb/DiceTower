@@ -12,6 +12,8 @@ namespace DiceTowerNew
 {
     public class UpgradeFTUEActivity : FTUEActivtyBase<UpgradeFTUEData>
     {
+        public override string Name => Consts.IDs.FTUE.UpgradeStepName;
+
         [SerializeField] private Button _upgradeButton;
         [SerializeField] private HomeController _home;
         [SerializeField] private UIContainer _upgradeUIContainer;

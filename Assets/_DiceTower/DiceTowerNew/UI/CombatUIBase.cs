@@ -328,6 +328,7 @@ namespace DiceTowerNew
             (playerWon ? playerDieReference : enemyDieReference).transform.DOScale(YScale * 1.25f, 0.4f).SetEase(Ease.OutElastic);
             (playerWon ? enemyDieReference  : playerDieReference).transform.DOScale(YScale * 0.75f, 0.4f);
             (playerWon ? playerDieReference : enemyDieReference).SetGlow(true);
+            (playerWon ? playerDieReference : enemyDieReference).SetVFX();
 
             await Task.Delay(500);
             playerDieReference.transform.DOMoveX(playerDieReference.transform.position.x - 100, 0.5f);

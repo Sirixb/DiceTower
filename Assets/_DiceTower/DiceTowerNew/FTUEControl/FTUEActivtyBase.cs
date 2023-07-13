@@ -5,11 +5,14 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using System.Threading.Tasks;
+using System.Runtime.CompilerServices;
 
 namespace DiceTowerNew
 {
     public abstract class FTUEActivtyBase : MonoBehaviour // remove monobehavior later
     {
+        public abstract string Name { get; }
+
         public abstract event Action<FTUEActivtyBase> OnActivityEnd;
         public abstract Task OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data, EventsNotifier eventsNotifier);
         public abstract void OnCancelActivity();
@@ -21,7 +24,6 @@ namespace DiceTowerNew
         private FTUEMediator _mediator;
         private EventsNotifier _eventsNotifier;
         public override event Action<FTUEActivtyBase> OnActivityEnd;
-
         public T Data { get; private set; }
         private int _stepIndex;
         protected FTUEMediator Mediator => _mediator;
@@ -82,7 +84,14 @@ namespace DiceTowerNew
         {
             if (_stepIndex < _steps.Length)
             {
-                await _steps[_stepIndex++]();
+                try
+                {
+                    await _steps[_stepIndex++]();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError(e.ToString());
+                }
             }
             else
             {

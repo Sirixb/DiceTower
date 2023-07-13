@@ -27,7 +27,7 @@ namespace DiceTowerNew
         /// <summary>Controller used to play the minigame according controller rules and parameters </summary>
         MinigameController MinigameController { get; set; }
 
-        public NPCRoomController(ClientMsgSender clientSender, GameAssetsManager assetManager, DialogueSystemController dialogueSystemController, EventsNotifier eventsNotifier) 
+        public NPCRoomController(ClientMsgSender clientSender, GameAssetsManager assetManager, DialogueSystemController dialogueSystemController, EventsNotifier eventsNotifier) : base(eventsNotifier)
         {
             _clientSender = clientSender;
             _assetManager = assetManager;

@@ -9,6 +9,8 @@ namespace DiceTowerNew
 {
     public class BossFTUEActivity : FTUEActivtyBase<BossFTUEData>
     {
+        public override string Name => Consts.IDs.FTUE.BossStep;
+
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -22,8 +24,6 @@ namespace DiceTowerNew
         {
             if (gameObject.activeInHierarchy)
             {
-
-
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
                 Mediator.ScreenBlockerEnable(true);
@@ -65,14 +65,11 @@ namespace DiceTowerNew
 
                     OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
 
-                    var cont = false;
-
                     Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                     {
                         Mediator.ScreenBlockerEnable(false);
                         Mediator.DialogueControl.Hide();
 
-                        cont = true;
                         await OnNextStep();
                     });
                 }

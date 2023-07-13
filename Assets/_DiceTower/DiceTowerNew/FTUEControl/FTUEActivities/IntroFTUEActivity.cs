@@ -11,6 +11,8 @@ namespace DiceTowerNew
 {
     public class IntroFTUEActivity : FTUEActivtyBase<IntroFTUEData>
     {
+        public override string Name => Consts.IDs.FTUE.IntroStep;
+
         [SerializeField] private Button _towerButton;
         [SerializeField] private ScrollRect _scroll;
 
@@ -84,7 +86,6 @@ namespace DiceTowerNew
                     await OnNextStep();
                 });
             }
-            //--yield return null;
         }
 
 
@@ -94,12 +95,10 @@ namespace DiceTowerNew
             {
                 Mediator.ShowHandCursor(new Vector2(124, -837));
 
-
                 Mediator.DialogueControl.Hide();
                 Mediator.ScreenBlockerEnable(false);
 
-                await Task.Delay(20);
-                //--yield return null;
+                await Task.Delay(30);
 
                 var selectedLevelButton = GameObject.Find("Row:0_Floor:0").GetComponent<Button>();
 
@@ -118,9 +117,5 @@ namespace DiceTowerNew
             }
         }
 
-        public override void OnCancelActivity()
-        {
-            base.OnCancelActivity();
-        }
     }
 }

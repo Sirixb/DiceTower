@@ -25,6 +25,7 @@ namespace DiceTowerNew
             _enemiesInRoom = new();
 
             EventsNotifier.CreateEvent(this, GameEvent.OnEnterCombatRoom);
+
         }
 
         protected override async void OnInitialized(PlayerRunData runData, CombatRoomData roomData)
@@ -36,6 +37,9 @@ namespace DiceTowerNew
             ActiveBetOption(runData);
 
             await EventsNotifier.OnTriggerEvent(this, GameEvent.OnEnterCombatRoom);
+
+
+            RoomUI.Initialize(_netSender, _assetsManager);
         }
 
         protected override void OnBetAccept(bool accepted)
