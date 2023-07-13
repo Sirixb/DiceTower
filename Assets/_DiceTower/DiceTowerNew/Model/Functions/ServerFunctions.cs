@@ -1831,7 +1831,7 @@ namespace DiceTowerNew
                     else if (pvpRoomData.PlayerDecision is PVPPlayerDecision.Steal && pvpRoomData.StealResultType is not PVPStealResultType.FailAndScape)
                     {
                         // If the player accepts the fight at start, the bet is double (recover the initial bet and win the same amount)
-                        goldCurrencyData += playerRunData.Bet.GetBet;
+                        goldCurrencyData += playerRunData.Bet.GetBet * 2;
                     }
 
                     playerRunData.TotalCoins = goldCurrencyData;
