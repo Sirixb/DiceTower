@@ -25,7 +25,7 @@ public class AnalyticsObjects
             { "is_first_open", false },
             { "loading_duration", 0 }, //In seconds //Get whent user is playfab login with Time.realtimeSinceStartup
             { "time_open_play", 0 },   //In seconds
-            { "total_open_game", 0 } //counter
+            { "total_open_game", new KeyValuePair<string, int>() } //counter
         };
     public Dictionary<string, object> _app_open { get { return app_open; } set { app_open = value; } }
 
