@@ -71,7 +71,7 @@ namespace DiceTowerNew
             _propertyBlock = new MaterialPropertyBlock();
         }
 
-		public void Config(EntityDiceType entityDiceType, int dieIndex, Effect effect)
+		public void Config(EntityDiceType entityDiceType, int dieIndex, Effect effect, Material targetMaterial)
 		{
 			this.entityType = entityDiceType;
 			DieIndex = dieIndex;
@@ -85,7 +85,9 @@ namespace DiceTowerNew
 				EnemyRigidbodyConfig();
 
 			SetGlow(false);
-            SetColorHex();
+			SetColorHex();
+			dieMeshRenderer.material = targetMaterial;
+
 		}
 
 		public void UpdateDesireFace(string newValue)
@@ -144,8 +146,8 @@ namespace DiceTowerNew
 			Color targetColor;
 			if (ColorUtility.TryParseHtmlString(targetColorHexDice, out targetColor))
 			{
-                _propertyBlock.SetColor("_BaseColor", targetColor);
-                dieMeshRenderer.SetPropertyBlock(_propertyBlock);
+                //_propertyBlock.SetColor("_BaseColor", targetColor);
+                //dieMeshRenderer.SetPropertyBlock(_propertyBlock);
             }
 			else
 			{

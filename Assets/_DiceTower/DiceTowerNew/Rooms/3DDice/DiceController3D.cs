@@ -43,6 +43,8 @@ namespace DiceTowerNew
 		[Header("Testing")]
 		[SerializeField] private bool testingDice = false;
 
+		[SerializeField] private List<Material> dieMaterials = new List<Material>();
+
         private void Start()
         {
 			ClearDices();
@@ -108,7 +110,7 @@ namespace DiceTowerNew
 			{
 				Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
                 dice3d.name += (i + 1).ToString();
-				dice3d.Config(EntityDiceType.Player, i/* equipmentDiceFace[i].EntityDiceType */, equipmentDiceFace[i].Effect);
+				dice3d.Config(EntityDiceType.Player, i/* equipmentDiceFace[i].EntityDiceType */, equipmentDiceFace[i].Effect, dieMaterials[(int)equipmentDiceFace[i].Effect]);
 
 				// Assign icon and face number
 				for (int o = 0; o < dice3d.faceValue.Length; o++)
