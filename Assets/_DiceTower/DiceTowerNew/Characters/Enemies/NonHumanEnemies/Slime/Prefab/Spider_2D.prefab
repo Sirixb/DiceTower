@@ -581,7 +581,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d3413b639058e043ac84f00e29d42b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <StateMachineController>k__BackingField: {fileID: 7218713585118594311}
+  StateMachineSkins: []
   <Type>k__BackingField: 1
   <EnemyUIControl>k__BackingField: {fileID: 8428358896773148574}
 --- !u!114 &8428358896773148574
@@ -596,7 +596,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75c07bf893861944bb7eb9fe51439da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _elementParent: {fileID: 2449333203690956660}
+  <ElementParent>k__BackingField: {fileID: 0}
   _skeletonRendererCustomMaterials: {fileID: 8703769316159414384}
   _uiAnimator: {fileID: 8427912877304820709}
   _turnFeedback: {fileID: 5999532062984903000}
@@ -725,6 +725,11 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 8384396520917727067}
     m_Modifications:
+    - target: {fileID: 922145407306921078, guid: 0980d42f14c4b8d45945f843a9359a65,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0.8235294
+      objectReference: {fileID: 0}
     - target: {fileID: 1590920523355542260, guid: 0980d42f14c4b8d45945f843a9359a65,
         type: 3}
       propertyPath: m_Mesh
@@ -734,6 +739,31 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Name
       value: Slime_2DElement
+      objectReference: {fileID: 0}
+    - target: {fileID: 4391255672568275049, guid: 0980d42f14c4b8d45945f843a9359a65,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4391255672568275049, guid: 0980d42f14c4b8d45945f843a9359a65,
+        type: 3}
+      propertyPath: m_LocalScale.x
+      value: 4.4126296
+      objectReference: {fileID: 0}
+    - target: {fileID: 4391255672568275049, guid: 0980d42f14c4b8d45945f843a9359a65,
+        type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5539262
+      objectReference: {fileID: 0}
+    - target: {fileID: 4391255672568275049, guid: 0980d42f14c4b8d45945f843a9359a65,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.08
+      objectReference: {fileID: 0}
+    - target: {fileID: 4391255672568275049, guid: 0980d42f14c4b8d45945f843a9359a65,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.75
       objectReference: {fileID: 0}
     - target: {fileID: 4511020689423948518, guid: 0980d42f14c4b8d45945f843a9359a65,
         type: 3}
@@ -813,18 +843,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &7218713585118594311 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3840948391834239412, guid: 0980d42f14c4b8d45945f843a9359a65,
-    type: 3}
-  m_PrefabInstance: {fileID: 5864759787444798643}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8385302425461017347}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 413841428f58e7448a35fbd4ff34ab4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &8385302425461017347 stripped
