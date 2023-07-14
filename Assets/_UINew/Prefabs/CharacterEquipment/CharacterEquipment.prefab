@@ -556,7 +556,7 @@ RectTransform:
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 0.99999976}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 20, y: 20}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1672,7 +1672,7 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 5980498736738530909}
   m_HandleRect: {fileID: 8739236256896796882}
   m_Direction: 2
-  m_Value: 0
+  m_Value: 1
   m_Size: 1
   m_NumberOfSteps: 0
   m_OnValueChanged:
@@ -1715,7 +1715,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -11345.5, y: 596.1306}
   m_SizeDelta: {x: 0, y: 851.8337}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &6949936060021035933
@@ -1917,7 +1917,7 @@ MonoBehaviour:
   m_HandleRect: {fileID: 7830669541930921255}
   m_Direction: 0
   m_Value: 0
-  m_Size: 1
+  m_Size: 0.4928107
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -1932,6 +1932,7 @@ GameObject:
   m_Component:
   - component: {fileID: 826364244319076855}
   - component: {fileID: 1172748678266263622}
+  - component: {fileID: 3861285605340557322}
   m_Layer: 5
   m_Name: CharacterEquipment
   m_TagString: Untagged
@@ -1982,6 +1983,26 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 0
   m_TargetDisplay: 0
+--- !u!95 &3861285605340557322
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4945868330737173050}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 383433545387aff428e704e3d152520f, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
 --- !u!1 &5586238501689827212
 GameObject:
   m_ObjectHideFlags: 0
