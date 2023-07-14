@@ -39,17 +39,20 @@ namespace DiceTowerNew
             }
             else
             {
-                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_ArcherAttack);
+                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_GolemAttack_001,
+                                                Consts.IDs.Audio.VoClip.VO_GolemAttack_002,
+                                                Consts.IDs.Audio.VoClip.VO_GolemAttack_003,
+                                                Consts.IDs.Audio.VoClip.VO_GolemAttack_004);
+                
+                CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_GolemGetHit_001,
+                                                 Consts.IDs.Audio.VoClip.VO_GolemGetHit_002,
+                                                 Consts.IDs.Audio.VoClip.VO_GolemGetHit_003,
+                                                 Consts.IDs.Audio.VoClip.VO_GolemGetHit_004);
 
-                CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_GoblinGetHit_001,
-                                                 Consts.IDs.Audio.VoClip.VO_GoblinGetHit_002,
-                                                 Consts.IDs.Audio.VoClip.VO_GoblinGetHit_003,
-                                                 Consts.IDs.Audio.VoClip.VO_GoblinGetHit_004);
-
-                CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_GoblinDeath_001,
-                                              Consts.IDs.Audio.VoClip.VO_GoblinDeath_002,
-                                              Consts.IDs.Audio.VoClip.VO_GoblinDeath_003,
-                                              Consts.IDs.Audio.VoClip.VO_GoblinDeath_004);
+                CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_GolemDeath_001,
+                                              Consts.IDs.Audio.VoClip.VO_GolemDeath_002,
+                                              Consts.IDs.Audio.VoClip.VO_GolemDeath_003,
+                                              Consts.IDs.Audio.VoClip.VO_GolemDeath_004);
             }
         }
 
