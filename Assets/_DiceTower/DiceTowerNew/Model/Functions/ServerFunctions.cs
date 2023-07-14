@@ -14,6 +14,11 @@ namespace DiceTowerNew
             _db = db;
         }
 
+        public void ReqSaveData()
+        {
+            _db.SaveCurrentState();
+        }
+
         public S2C_ReqCurrentRunEquipment GetRunEquipment()
         {
             var playerData = _db.GetPlayerData();

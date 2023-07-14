@@ -94,6 +94,8 @@ namespace DiceTowerNew
         public void ShowMap()
         {
             _mapUI.gameObject.SetActive(true);
+            Debug.Log("Try to save data");
+            _clientMsgSender.SaveData();
         }
     }
 }

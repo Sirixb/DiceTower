@@ -45,6 +45,12 @@ namespace DiceTowerNew
             SafeInvoke(ServerFunctions.GetRunEquipment, onResult);
         }
 
+        public void SaveCurrentData()
+        {
+            ServerFunctions.ReqSaveData();
+            // :D
+        }
+
         public void ReqDiceRoll(C2S_ReqDiceRoll msg, Action<S2C_ReqDiceRoll> onResult)
         {
             SafeInvoke(ServerFunctions.SendRollDices, onResult, msg);
