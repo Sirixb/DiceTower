@@ -43,6 +43,7 @@ namespace DiceTowerNew
         void ReqMergeDices(int firstDiceIndex, int secondDiceIndex);
         void ReqAbortRun(Action<S2C_ReqAbortRoom> onResult);
         void ReqGameLaunchData(Action<S2C_ReqGameLaunchData> onResult);
+        void SaveCurrentData();
     }
 
     public class ClientMsgSender
@@ -77,6 +78,11 @@ namespace DiceTowerNew
             };
 
             _server.ReqTower(msg, onResult);
+        }
+
+        public void SaveData()
+        {
+            _server.SaveCurrentData();
         }
 
         public void ReqEndRun(Action<S2C_RunSummary> onResult)

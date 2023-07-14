@@ -44,7 +44,7 @@ namespace DiceTowerNew
 			}
 		}
 
-		public void GoTo(ScreenCategory screen)
+		public void GoTo(ScreenCategory screen, ClientMsgSender NetSender = null)
 		{
 			UnloadPrevScreen();
 			 
@@ -56,12 +56,14 @@ namespace DiceTowerNew
 				target.Obj.gameObject.SetActive(true);
 				target.Obj.OnInit();
 				_currentScreen = target.Obj;
-
+				
 			}
 			else 
 			{
 				Debug.LogError("This screen has't been implemented");
 			}
+			Debug.Log("tryToSave");
+			NetSender?.SaveData();
 		}
 
 		private void UnloadPrevScreen()

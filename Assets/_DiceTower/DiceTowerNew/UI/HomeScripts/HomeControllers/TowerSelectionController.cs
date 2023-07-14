@@ -11,8 +11,11 @@ public class TowerSelectionController : GameSystemBase
         headerController.ShowLife();
     }
 
+
     public override void OnInit()
     {
         headerController.ShowKeys();
+        Debug.Log("Try to save");
+        NetSender?.SaveData();
     }
 }
