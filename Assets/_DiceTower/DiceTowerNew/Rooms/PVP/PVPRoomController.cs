@@ -1,4 +1,5 @@
 ﻿using DiceTower;
+using DiceTowerNew.Analytics;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -158,6 +159,17 @@ namespace DiceTowerNew
                 {
                     case PVPStealResultType.NemesisStolen:
                         await EventsNotifier.OnTriggerEvent(this, GameEvent.OnStealResult, msg.StealResultType);
+
+                        var auxQuantity = msg.AmountStolen;
+                        var auxStartKeyBalance = msg.RunData.RoomStartingCoins;
+
+                        // Send the analytics
+                        PlayfabAnalytics._instance.UpdateCommodity(
+                            CommodityID.Coin,
+                            TransactionType.Receive,
+                            this,
+                            auxQuantity,
+                            auxStartKeyBalance);
 
                         CheckRoomActivityStatus();
                         break;

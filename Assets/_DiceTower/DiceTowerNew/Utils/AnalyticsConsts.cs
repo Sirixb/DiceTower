@@ -15,6 +15,25 @@ namespace DiceTowerNew
                 public const string RunEnded = "run_ended";
                 public const string RoomEnded = "room_ended";
                 public const string ItemUpgrade = "item_upgrade";
+
+                public static partial class TransactionType
+                {
+                    public const string Buy = "buy";
+                    public const string Spend = "spend";
+                    public const string Receive = "receive";
+                }
+
+                public static partial class Commodity
+                {
+                    public const string Coin = "coins";
+                    public const string Key = "keys";
+                    public const string Equipment = "equipments";
+                }
+
+                public static partial class PlayerPrefs
+                {
+                    public const string Transaction = "transaction_id";
+                }
             }
         }
     }

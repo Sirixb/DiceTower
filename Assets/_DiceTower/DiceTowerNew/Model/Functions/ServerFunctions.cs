@@ -340,7 +340,7 @@ namespace DiceTowerNew
 
                 var random = new Random();
 
-                var floorsCount = 8;//random.Next(3, 7);
+                var floorsCount = 1;//random.Next(3, 7);
 
                 var towerInfo = _db.GetCurrentTowerInfo();
 
@@ -641,8 +641,8 @@ namespace DiceTowerNew
                                 }
                                 else
                                 {
-                                    orcBoss.Life = 15;
-                                    orcBoss._startingLife = 15;
+                                    orcBoss.Life = 1;
+                                    orcBoss._startingLife = 1;
                                 }
 
                                 room = new WarlockBossRoomData()
@@ -1329,7 +1329,6 @@ namespace DiceTowerNew
                                 UnityEngine.Debug.Log("Unlocks equipment!");
                                 _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
                             }
-
                             playerRunData.RewardsObtained.Add(randomReward);
                         }
                     }
@@ -1337,6 +1336,14 @@ namespace DiceTowerNew
                     {
                         // Recover the bet coins and get the same quantity too
                         earnedCoins = playerRunData.Bet.GetBet * 2;
+                        rewards = new RewardInfo[]
+                        {
+                            new CurrencyReward()
+                            {
+                                Type = CurrencyType.CO,
+                                Amount = earnedCoins
+                            }
+                        };
                     }
                 }
 
@@ -1820,6 +1827,14 @@ namespace DiceTowerNew
                         {
                             // Recover the bet coins and get the same quantity too
                             earnedCoins = playerRunData.Bet.GetBet * 2;
+                            rewards = new RewardInfo[]
+                            {
+                                new CurrencyReward()
+                                {
+                                    Type = CurrencyType.CO,
+                                    Amount = earnedCoins
+                                }
+                            };
                         }
 
                         // Get back the bet coins and add the earned ones
@@ -1984,6 +1999,14 @@ namespace DiceTowerNew
                     {
                         // Recover the bet coins and get the same quantity too
                         earnedCoins = playerRunData.Bet.GetBet * 2;
+                        rewards = new RewardInfo[]
+                        {
+                            new CurrencyReward()
+                            {
+                                Type = CurrencyType.CO,
+                                Amount = earnedCoins
+                            }
+                        };
                     }
 
                     // Get back the bet coins and add the earned ones

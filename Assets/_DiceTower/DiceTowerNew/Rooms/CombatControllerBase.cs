@@ -1,10 +1,11 @@
-﻿using DiceTower;
+﻿using DiceTowerNew.Analytics;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
+using static PixelCrushers.DialogueSystem.DialogueSystemSaver;
 
 namespace DiceTowerNew
 {
@@ -50,6 +51,17 @@ namespace DiceTowerNew
 
 		protected override void OnInitialized(PlayerRunData runData, Data roomData)
 		{
+            var auxQuantity = runData.Bet.GetBet;
+            var auxStartKeyBalance = runData.RoomStartingCoins;
+
+            // Send the analytics to inform that the player has spent coins with the bet.
+            PlayfabAnalytics._instance.UpdateCommodity(
+                CommodityID.Coin,
+                TransactionType.Spend,
+                this,
+                auxQuantity,
+                auxStartKeyBalance);
+
             EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
 
             RoomUI.CombatActivityResultUIControl.Init(_netSender, _assetsManager);
@@ -224,13 +236,24 @@ namespace DiceTowerNew
 			}
 		}
 
-        protected virtual void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
+        protected virtual void S2C_ReqDoubleBet(S2C_ReqDoubleBet res)
         {
-            if (msg.Success == ErrorCode.Success)
+            if (res.Success == ErrorCode.Success)
             {
                 // Update UI stats according the bet doubled or not
                 _netSender.ReqPlayerRunData(msg =>
                 {
+                    var auxQuantity = res.Bet.InitialBet;
+                    var auxStartKeyBalance = msg.RunData.TotalCoins;
+
+                    // Send the analytics
+                    PlayfabAnalytics._instance.UpdateCommodity(
+                        CommodityID.Coin,
+                        TransactionType.Spend,
+                        this,
+                        auxQuantity,
+                        auxStartKeyBalance);
+
                     UpdateStats(msg.RunData.Life, "Current bet", msg.RunData.Bet.GetBet);
                 });
             }
@@ -606,13 +629,67 @@ namespace DiceTowerNew
 			// In each sub-class, check if the room activity is finished calling the specific sub-class request
 		}
 
-        protected async void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
+        protected async virtual void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
         {
             if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
             {
                 SetCanvasInteractable(true);
                 RoomUI.DiceUI.SetActiveRollDiceButton(false);
                 RoomUI.DiceUI.InteractableRollDiceButton(false);
+
+				var equipmentsReward = msg.ResultInfo.Rewards
+					?.Where(x => x is EquipmentReward)
+					?.Select(x => x as EquipmentReward)
+					?.ToArray();
+				
+				var coinsReward = msg.ResultInfo.Rewards
+					?.Where(x => x is CurrencyReward)
+					?.Select(x => x as CurrencyReward)
+					?.ToArray();
+
+				var commodityID = CommodityID.None;
+				var isTransactioStacking = true;
+
+				// If there is an equipment reward, it will send the analytics
+                if (equipmentsReward is not null and { Length: >= 1 } )
+				{
+                    _netSender.ReqUnlockedEquipments(req => 
+					{ 
+						isTransactioStacking = false;
+
+                        commodityID = CommodityID.Equipment;
+						var auxQuantity = equipmentsReward.Length;
+						var auxStartKeyBalance = req.UnlockedEquipment.Length;
+
+						// Send the analytics
+						PlayfabAnalytics._instance.UpdateCommodity(
+							commodityID,
+							TransactionType.Receive,
+							this,
+							auxQuantity,
+							auxStartKeyBalance);
+                    });
+                }
+
+				// If threre is a coin reward, it will send the analytics
+                if (coinsReward is not null and { Length: >= 1 })
+				{
+					_netSender.ReqPlayerRunData(req =>
+					{
+						commodityID = CommodityID.Coin;
+						var auxQuantity = coinsReward.Sum(x => x.Amount);
+						var auxStartKeyBalance = req.RunData.TotalCoins - auxQuantity;
+
+						// Send the analytics
+						PlayfabAnalytics._instance.UpdateCommodity(
+							commodityID,
+							TransactionType.Receive,
+							this,
+							auxQuantity,
+							auxStartKeyBalance,
+                            isTransactioStacking);
+                    });
+                }
 
                 if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
                 {

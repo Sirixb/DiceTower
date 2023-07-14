@@ -7,6 +7,8 @@ using CBS.Models;
 using DiceTowerNew;
 using Newtonsoft.Json;
 using System;
+using System.Linq;
+using DiceTowerNew.Analytics;
 
 public class PlayfabAnalytics : MonoBehaviour
 {
@@ -88,7 +90,7 @@ public class PlayfabAnalytics : MonoBehaviour
 
     public void OnEventWritten(WriteEventResponse response)
     {
-        Debug.Log("Event " + response.ToJson() + " Written!");
+        Debug.Log($"<color=green>Event Written!</color>\n\n <color=cyan>{JsonConvert.SerializeObject(response, Formatting.Indented)}</color>");
         //Debug.Log("Event " + response.EventId + " Written!");
         //eventCounter++;
         //Debug.Log($"Event Written {eventCounter}".ToColor(HtmlColor.Olive));
@@ -169,6 +171,71 @@ public class PlayfabAnalytics : MonoBehaviour
             new Dictionary<string, object>()
             {
                 { "total_open_game", auxTotalOpenGame },
+            });
+    }
+
+    public void UpdateCommodity(CommodityID commonityID, TransactionType transactionType, IRoomBase roomController, int quantity, int startBalance, bool isTransactionStacking = true)
+    {
+        var auxCommodityID = commonityID switch
+        {
+            CommodityID.Coin => Consts.IDs.Analytics.Commodity.Coin,
+            CommodityID.Key => Consts.IDs.Analytics.Commodity.Key,
+            CommodityID.Equipment => Consts.IDs.Analytics.Commodity.Equipment,
+            CommodityID.None or _ => "None",
+        };
+
+        var auxTransactionType = transactionType switch
+        {
+            TransactionType.Buy => Consts.IDs.Analytics.TransactionType.Buy,
+            TransactionType.Spend => Consts.IDs.Analytics.TransactionType.Spend,
+            TransactionType.Receive => Consts.IDs.Analytics.TransactionType.Receive,
+            TransactionType.None or _=> "None",
+        };
+        var auxQuantity = (transactionType == TransactionType.Receive ? quantity : -quantity);
+        var auxStartKeyBalance = startBalance;
+        var auxEndKeyBalance = auxStartKeyBalance + auxQuantity;
+
+        var auxRoomType = roomController switch
+        {
+            CombatRoomController => "combat",
+            NPCRoomController => "npc",
+            PVPRoomController => "pvp",
+            BossRoomController => "boss",
+            TreasureRoomController => "treasure",
+            _ => "room",
+        };
+
+        var auxReferenceID = $"{auxRoomType}_room";
+        var auxReferenceName = $"{roomController.GetType().Name} Room";
+
+        // Get the auxiliar by player prefs
+        var auxTransactionID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.Transaction, "transaction_0");
+
+        // Only if the transaction is stacking, the transaction id is increased
+        if (isTransactionStacking)
+        { 
+            var auxTransactionIDSplitedArray = auxTransactionID.Split('_').ToList();
+
+            auxTransactionIDSplitedArray[1] = (int.Parse(auxTransactionIDSplitedArray[1]) + 1).ToString();
+            auxTransactionIDSplitedArray.Insert(1, "_");
+
+            auxTransactionID = string.Concat(auxTransactionIDSplitedArray);
+            PlayerPrefs.SetString(Consts.IDs.Analytics.PlayerPrefs.Transaction, auxTransactionID);
+        }
+
+        // Send the analytics
+        _instance.SendPlayerEventUnified(
+            Consts.IDs.Analytics.CommodityTransaction,
+            new Dictionary<string, object>()
+            {
+                { "commodity_id", auxCommodityID },
+                { "transaction_id", auxTransactionID },
+                { "transaction_type", auxTransactionType },
+                { "quantity", auxQuantity },
+                { "start_balance", auxStartKeyBalance },
+                { "end_balance", auxEndKeyBalance },
+                { "reference_id", auxReferenceID },
+                { "reference_name", auxReferenceName },
             });
     }
     #endregion

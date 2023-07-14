@@ -1,8 +1,12 @@
-﻿using System;
+﻿using DiceTowerNew.Analytics;
+using Newtonsoft.Json;
+using PixelCrushers;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
+using UnityEngine.Analytics;
 
 namespace DiceTowerNew
 {
@@ -189,8 +193,6 @@ namespace DiceTowerNew
 
 							NetSender.ReqEndRun((msg) =>
 							{
-
-                                PlayerPrefs.SetInt("Keys", PlayerPrefs.GetInt("Keys", 0) + 1);
                                 ShowRunSummaryUI(msg.Result);
 							});
 						}
