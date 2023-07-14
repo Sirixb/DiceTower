@@ -10,7 +10,11 @@ namespace DiceTowerNew
             int id = PlayerPrefs.GetInt("Dungeon", 0);
             if (id == 0)
             {
-                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_OrcAttack);
+                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_OrcAttack,
+                                                                Consts.IDs.Audio.VoClip.VO_OrcAttack_001,
+                                                                Consts.IDs.Audio.VoClip.VO_OrcAttack_002,
+                                                                Consts.IDs.Audio.VoClip.VO_OrcAttack_003,
+                                                                Consts.IDs.Audio.VoClip.VO_OrcAttack_004);
 
                 CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_OrcGetHit_001,
                                                  Consts.IDs.Audio.VoClip.VO_OrcGetHit_002,
@@ -25,31 +29,38 @@ namespace DiceTowerNew
             }
             else if (id == 1)
             {
-                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_SpiderAttack);
+                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_PlantAttack,
+                                                Consts.IDs.Audio.VoClip.VO_PlantAttack_001,
+                                                Consts.IDs.Audio.VoClip.VO_PlantAttack_002,
+                                                Consts.IDs.Audio.VoClip.VO_PlantAttack_003,
+                                                Consts.IDs.Audio.VoClip.VO_PlantAttack_004);
 
-                CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_SpiderGetHit_001,
-                                                 Consts.IDs.Audio.VoClip.VO_SpiderGetHit_002,
-                                                 Consts.IDs.Audio.VoClip.VO_SpiderGetHit_003,
-                                                 Consts.IDs.Audio.VoClip.VO_SpiderGetHit_004);
+                CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_PlantGetHit_001,
+                                                 Consts.IDs.Audio.VoClip.VO_PlantGetHit_002,
+                                                 Consts.IDs.Audio.VoClip.VO_PlantGetHit_003,
+                                                 Consts.IDs.Audio.VoClip.VO_PlantGetHit_004);
 
-                CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_SpiderDeath_001,
-                                              Consts.IDs.Audio.VoClip.VO_SpiderDeath_002,
-                                              Consts.IDs.Audio.VoClip.VO_SpiderDeath_003,
-                                              Consts.IDs.Audio.VoClip.VO_SpiderDeath_004);
+                CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_PlantDeath_001,
+                                              Consts.IDs.Audio.VoClip.VO_PlantDeath_002,
+                                              Consts.IDs.Audio.VoClip.VO_PlantDeath_003,
+                                              Consts.IDs.Audio.VoClip.VO_PlantDeath_004);
             }
             else
             {
-                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_ArcherAttack);
+                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_HydraAttack_001,
+                                                Consts.IDs.Audio.VoClip.VO_HydraAttack_002,
+                                                Consts.IDs.Audio.VoClip.VO_HydraAttack_003,
+                                                Consts.IDs.Audio.VoClip.VO_HydraAttack_004);
 
-                CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_GoblinGetHit_001,
-                                                 Consts.IDs.Audio.VoClip.VO_GoblinGetHit_002,
-                                                 Consts.IDs.Audio.VoClip.VO_GoblinGetHit_003,
-                                                 Consts.IDs.Audio.VoClip.VO_GoblinGetHit_004);
+                CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_HydraGetHit_001,
+                                                 Consts.IDs.Audio.VoClip.VO_HydraGetHit_002,
+                                                 Consts.IDs.Audio.VoClip.VO_HydraGetHit_003,
+                                                 Consts.IDs.Audio.VoClip.VO_HydraGetHit_004);
 
-                CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_GoblinDeath_001,
-                                              Consts.IDs.Audio.VoClip.VO_GoblinDeath_002,
-                                              Consts.IDs.Audio.VoClip.VO_GoblinDeath_003,
-                                              Consts.IDs.Audio.VoClip.VO_GoblinDeath_004);
+                CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_HydraDeath_001,
+                                              Consts.IDs.Audio.VoClip.VO_HydraDeath_002,
+                                              Consts.IDs.Audio.VoClip.VO_HydraDeath_003,
+                                              Consts.IDs.Audio.VoClip.VO_HydraDeath_004);
             }
         }
 
