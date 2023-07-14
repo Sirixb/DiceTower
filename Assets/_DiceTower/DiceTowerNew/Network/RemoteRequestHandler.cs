@@ -174,5 +174,10 @@ namespace DiceTowerNew
         {
             throw new NotImplementedException();
         }
+
+        public void SaveCurrentData()
+        {
+            throw new NotImplementedException();
+        }
     }
 }
