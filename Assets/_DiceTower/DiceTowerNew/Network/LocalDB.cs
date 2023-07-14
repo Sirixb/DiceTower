@@ -3,21 +3,25 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Linq;
+using System.IO;
+using UnityEngine;
+
 
 namespace DiceTowerNew
 {
+    [Serializable]
     public class LocalDB : IDBHandler
     {
-        private PlayerRunData _playerRunData;
+        [JsonProperty] private PlayerRunData _playerRunData;
         private TowerInfo _towerData;
-        private PlayerData _playerData;
+        [JsonProperty] private PlayerData _playerData;
 
         private FloorInfo _currentFloorInfo;
 
         private IRoomBaseData[][] _currentRoomsData;
-        private Dictionary<EquipmentType, List<Equipment>> _equipmentDatabase;
-        private Dictionary<CurrencyType, int> _currencies;
-        private List<Equipment> _unlockedEquipment;
+        [JsonProperty] private Dictionary<EquipmentType, List<Equipment>> _equipmentDatabase;
+        [JsonProperty] private Dictionary<CurrencyType, int> _currencies;
+        [JsonProperty] private List<Equipment> _unlockedEquipment;
         private List<Equipment> _unlockableEquipment;
 
         private EquipmentUpgradeCost _defaultUpgradeCost;
@@ -39,6 +43,7 @@ namespace DiceTowerNew
         /// NOTE: This value required to be use in a general config. This information will be in TitleData.
         /// </summary>
         public const int WeaknessAdventageValue = 1;
+
 
         public LocalDB(GameAssetsManager assetDatabase)
         {
@@ -109,6 +114,16 @@ namespace DiceTowerNew
 
             _playerRunData = new PlayerRunData() { Life = _playerData.Life, Equipment = _playerData.Equipment };
 
+            if (File.Exists(Application.persistentDataPath + "SaveData.save"))
+            {
+                Dictionary<string, string> data = JsonConvert.DeserializeObject<Dictionary<string, string>>(File.ReadAllText(Application.persistentDataPath + "SaveData.save"));
+                _playerData = JsonConvert.DeserializeObject<PlayerData>(data["playerData"]);
+                _playerRunData = JsonConvert.DeserializeObject<PlayerRunData>(data["playerRunData"]);
+                _isFTUE = JsonConvert.DeserializeObject<bool>(data["isFTUE"]);
+                _currencies = JsonConvert.DeserializeObject<Dictionary<CurrencyType, int>>(data["currencies"]);
+                _unlockedEquipment = JsonConvert.DeserializeObject<List<Equipment>>(data["unlockedEquipment"]);
+                _equipmentDatabase = JsonConvert.DeserializeObject<Dictionary<EquipmentType, List<Equipment>>>(data["equipmentDatabase"]);
+            }
 
             var classicTowerLayout = new TowerLayout()
             {
@@ -151,6 +166,18 @@ namespace DiceTowerNew
             {
                 WriteUnlockedEquipment(EquipmentType.Sword, SwordEquipment.FrontierDice);
             }
+        }
+
+        public void SaveCurrentState()
+        {
+            Dictionary<string, string> data = new Dictionary<string, string>();
+            data.Add("playerData", JsonConvert.SerializeObject(_playerData));
+            data.Add("playerRunData", JsonConvert.SerializeObject(_playerRunData));
+            data.Add("isFTUE", JsonConvert.SerializeObject(_isFTUE));
+            data.Add("currencies", JsonConvert.SerializeObject(_currencies));
+            data.Add("unlockedEquipment", JsonConvert.SerializeObject(_unlockedEquipment));
+            data.Add("equipmentDatabase",JsonConvert.SerializeObject(_equipmentDatabase));
+            File.WriteAllText( Application.persistentDataPath + "SaveData.save", JsonConvert.SerializeObject(data));
         }
 
         private void SetGameEventsValues()

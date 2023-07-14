@@ -1033,7 +1033,7 @@ namespace DiceTowerNew
         Wizard,
         Thief
     }
-
+    [Serializable]
     public class HeroData
     {
         public HeroType Hero { get; set; }
@@ -1053,6 +1053,7 @@ namespace DiceTowerNew
         }
     }
 
+    [Serializable]
     public class PlayerRunData : ICloneable
     {
         public bool IsRunWin { get; set; }

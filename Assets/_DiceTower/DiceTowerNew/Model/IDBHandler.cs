@@ -34,6 +34,7 @@ namespace DiceTowerNew
         bool GetIsFTUE();
         int GetWeaknessAdventageValue(EquipmentType type, AbstractEnum value);
 
+        public void SaveCurrentState();
         void WritePlayerData(PlayerData data);
         void WriteCurrentTowerInfo(TowerInfo data);
         void WritePlayerRunData(PlayerRunData runData);

@@ -62,7 +62,7 @@ namespace DiceTowerNew
         {
             //AudioManager.PlaySound(Consts.IDs.Audio.VoClip.);
 
-            ScreenManager.GoTo(ScreenCategory.Gameplay);
+            ScreenManager.GoTo(ScreenCategory.Gameplay, NetSender);
         }
 
         public void _TowerSelection() // This Method is called from the editor
@@ -70,17 +70,17 @@ namespace DiceTowerNew
             
             AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Homepage_PlayButton);
 
-            ScreenManager.GoTo(ScreenCategory.TowerSelection);
+            ScreenManager.GoTo(ScreenCategory.TowerSelection, NetSender);
         }
 
         public void _GoToUpgrade()// This Method is called from the editor
         {
-            ScreenManager.GoTo(ScreenCategory.Upgrade);
+            ScreenManager.GoTo(ScreenCategory.Upgrade, NetSender);
         }
 
         public void _Back()
         {
-            ScreenManager.GoTo(ScreenCategory.Home);
+            ScreenManager.GoTo(ScreenCategory.Home, NetSender);
         }
 
         public override void OnExit()
