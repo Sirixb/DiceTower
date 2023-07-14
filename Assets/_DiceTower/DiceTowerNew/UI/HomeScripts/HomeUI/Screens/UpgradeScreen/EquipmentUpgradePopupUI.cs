@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -14,6 +15,7 @@ namespace DiceTowerNew
         [SerializeField] private Image _icon;
         [SerializeField] private UIButton _closeButton;
         [SerializeField] private UIButton _onUpgrade;
+        [SerializeField] private ParticleSystem _onUpgradeVFX;
 
         [SerializeField] private TextMeshProUGUI[] _dicesText;
         [SerializeField] private TextMeshProUGUI _levelPregressionAndEffectText;
@@ -34,7 +36,6 @@ namespace DiceTowerNew
         {
             _onUpgrade.onClickEvent.AddListener(_OnUpgradeClick);
             _closeButton.onClickEvent.AddListener(_OnClose);
-
             _color = _onUpgrade.colors;
         }
 
@@ -93,15 +94,19 @@ namespace DiceTowerNew
             }
         }
 
-        public void _OnUpgradeClick()
+        public async void _OnUpgradeClick()
         {
             AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Upgrade_UpgradeButton);
-
+            _onUpgradeVFX.gameObject.SetActive(true);
+            var animationDuration = Mathf.RoundToInt(_onUpgradeVFX.main.duration);
+            await Task.Delay(animationDuration * 1000);
+           
             if (_currentEquipment.Level < Consts.MaxEquipmentUpgradeLevel)
             {
                 OnReqUpgrade?.Invoke(_currentEquipment.EquipmentType, _currentEquipment.EquipValue);
             }
 
+            _onUpgradeVFX.gameObject.SetActive(false);
             _OnClose();
         }
 
