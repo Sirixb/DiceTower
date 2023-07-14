@@ -581,7 +581,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d3413b639058e043ac84f00e29d42b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <StateMachineController>k__BackingField: {fileID: 2961522348045417670}
+  StateMachineSkins: []
   <Type>k__BackingField: 1
   <EnemyUIControl>k__BackingField: {fileID: 8428358896773148574}
 --- !u!114 &8428358896773148574
@@ -596,7 +596,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75c07bf893861944bb7eb9fe51439da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _elementParent: {fileID: 2449333203690956660}
+  <ElementParent>k__BackingField: {fileID: 0}
   _skeletonRendererCustomMaterials: {fileID: 6917341872770537595}
   _uiAnimator: {fileID: 8427912877304820709}
   _turnFeedback: {fileID: 2075558478048190738}
@@ -725,6 +725,11 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 8384396520917727067}
     m_Modifications:
+    - target: {fileID: 1247296101951910980, guid: a573e81b53ac7a4489e21e922e347a5d,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2536267497869691539, guid: a573e81b53ac7a4489e21e922e347a5d,
         type: 3}
       propertyPath: m_Materials.Array.data[0]
@@ -735,6 +740,11 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[2]
       value: 
       objectReference: {fileID: 2100000, guid: 7ab2536fc1c0b204d82e745da177bb3e, type: 2}
+    - target: {fileID: 3546082722095911625, guid: a573e81b53ac7a4489e21e922e347a5d,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0.8235294
+      objectReference: {fileID: 0}
     - target: {fileID: 5307507886059797300, guid: a573e81b53ac7a4489e21e922e347a5d,
         type: 3}
       propertyPath: m_RootOrder
@@ -845,18 +855,6 @@ MonoBehaviour:
     originalMaterial: {fileID: 2100000, guid: 7ab2536fc1c0b204d82e745da177bb3e, type: 2}
     replacementMaterial: {fileID: 2100000, guid: 418a906db1db99d498cb55b7fd64eca4,
       type: 2}
---- !u!114 &2961522348045417670 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7101964311807464246, guid: a573e81b53ac7a4489e21e922e347a5d,
-    type: 3}
-  m_PrefabInstance: {fileID: 5446626610942423024}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2160472125381651857}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 413841428f58e7448a35fbd4ff34ab4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &8180156406327415335
 PrefabInstance:
   m_ObjectHideFlags: 0

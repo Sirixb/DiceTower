@@ -581,7 +581,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d3413b639058e043ac84f00e29d42b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <StateMachineController>k__BackingField: {fileID: 1853096538988908008}
+  StateMachineSkins: []
   <Type>k__BackingField: 1
   <EnemyUIControl>k__BackingField: {fileID: 8428358896773148574}
 --- !u!114 &8428358896773148574
@@ -596,7 +596,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75c07bf893861944bb7eb9fe51439da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _elementParent: {fileID: 2449333203690956660}
+  <ElementParent>k__BackingField: {fileID: 0}
   _skeletonRendererCustomMaterials: {fileID: 7445083067682408533}
   _uiAnimator: {fileID: 8427912877304820709}
   _turnFeedback: {fileID: 2182696600011449218}
@@ -800,6 +800,16 @@ PrefabInstance:
       propertyPath: m_Name
       value: FireElementalLv1_2DElement
       objectReference: {fileID: 0}
+    - target: {fileID: 6361537147638219445, guid: ac71ca501fd26ef42abb9f3aa2d433ce,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0.8235294
+      objectReference: {fileID: 0}
+    - target: {fileID: 7838947166777835655, guid: ac71ca501fd26ef42abb9f3aa2d433ce,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ac71ca501fd26ef42abb9f3aa2d433ce, type: 3}
 --- !u!1 &1832866659113257215 stripped
@@ -827,18 +837,6 @@ MonoBehaviour:
     originalMaterial: {fileID: 2100000, guid: d3390782dd89665468fad6b207df270b, type: 2}
     replacementMaterial: {fileID: 2100000, guid: 7fa9f786f3a76d24da50239ff0177fdc,
       type: 2}
---- !u!114 &1853096538988908008 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 4129082546921884748, guid: ac71ca501fd26ef42abb9f3aa2d433ce,
-    type: 3}
-  m_PrefabInstance: {fileID: 2376484195875406244}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1832866659113257215}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 413841428f58e7448a35fbd4ff34ab4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &3782280554088814532 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 1479339942893000288, guid: ac71ca501fd26ef42abb9f3aa2d433ce,
