@@ -35,6 +35,8 @@ namespace DiceTowerNew
         {
             base.OnInitialized(runData, roomData);
 
+            RoomUI.Initialize(_netSender, _assetsManager);
+
             EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
 
             // Yield necessary to wait monobehaviour Start functions complete their calls
