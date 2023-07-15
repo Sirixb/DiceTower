@@ -30,6 +30,8 @@ namespace DiceTowerNew
 
         protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
         {
+            RoomUI.Initialize(_netSender, _assetsManager);
+
             base.OnInitialized(runData, roomData);
             await Task.Yield();
 

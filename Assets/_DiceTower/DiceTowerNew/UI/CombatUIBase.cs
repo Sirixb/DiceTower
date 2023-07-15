@@ -69,6 +69,40 @@ namespace DiceTowerNew
             SetActiveBetSlider(false);
         }
 
+        ClientMsgSender _netSender;
+        GameAssetsManager gameAssetsManager;
+        public void Initialize(ClientMsgSender _netSender, GameAssetsManager gameAssetsManager)
+        {
+            this._netSender = _netSender;
+            this.gameAssetsManager = gameAssetsManager;
+        }
+
+        [SerializeField] GameObject fieldDataPrefab;
+        [SerializeField] Transform parent;
+        [SerializeField] List<RunEquipmentUI> RunEquipments = new List<RunEquipmentUI>();
+        [SerializeField] GameObject runEquipmentPanel;
+
+        public void ShowEquipment()
+        {
+            _netSender.ReqCurrentEquipmentRunData((msg) =>
+            {
+                if (RunEquipments.Count <= 0)
+                {
+                    for (int i = 0; i < msg.equipment.Count; i++)
+                    {
+                        GameObject panelObject = Instantiate(fieldDataPrefab, parent);
+                        RunEquipmentUI _runEquipmentUI = panelObject.GetComponent<RunEquipmentUI>();
+                        RunEquipments.Add(_runEquipmentUI);
+                    }
+                }
+                for (int i = 0; i < RunEquipments.Count; i++)
+                {
+                    RunEquipments[i].ShowCurrentEquipment(msg.equipment[i], gameAssetsManager);
+                }
+                runEquipmentPanel.gameObject.SetActive(true);
+            });
+        }
+
         public void RegisterPoolManager(PoolManager poolManager) 
         {
             PoolManager = poolManager;
