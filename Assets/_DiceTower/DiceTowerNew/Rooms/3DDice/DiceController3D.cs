@@ -38,6 +38,8 @@ namespace DiceTowerNew
 
 		[Header("Recording animation dice")]
 		[SerializeField] private int recordingFrameLeght = 800;
+        [SerializeField] private int controlFramesCount = 600;
+        [SerializeField] private int addAditionalFrames=50;
 		[SerializeField] private List<RecordedAnimation> recordingData;
 
 		[Header("Testing")]
@@ -50,29 +52,29 @@ namespace DiceTowerNew
 			ClearDices();
         }
 
-        //		void Update()
-        //		{
-        //#if UNITY_EDITOR
-        //			// testingDice = true;
-        //			Debug.Log(":::::::::<color=red>Delete</color> this section and turn False testingDice: " + testingDice);
-        //			if (testingDice)
-        //			{
-        //				if (Input.GetKeyDown(KeyCode.Space))
-        //				{
-        //					RollDice(requiredDice, null);
-        //				}
+//		void Update()
+//		{
+//#if UNITY_EDITOR
+//			// testingDice = true;
+//			Debug.Log(":::::::::<color=red>Delete</color> this section and turn False testingDice: " + testingDice);
+//			if (testingDice)
+//			{
+//				if (Input.GetKeyDown(KeyCode.Space))
+//				{
+//					RollDice(requiredDice, null);
+//				}
 
-        //				if (Input.GetKeyDown(KeyCode.R))
-        //				{
+//				if (Input.GetKeyDown(KeyCode.R))
+//				{
 
-        //					SceneManager.LoadScene("3DDice");
-        //				}
-        //			}
-        //#endif
-        //		}
+//					SceneManager.LoadScene("3DDice");
+//				}
+//			}
+//#endif
+//		}
 
-        //Main method
-        public void RollDice(int dices, Equipment3D[] equipmentFace)
+		//Main method
+		public void RollDice(int dices, Equipment3D[] equipmentFace)
 		{
 			IsDiceRolling = true;
 			requiredDice = dices;
@@ -217,6 +219,13 @@ namespace DiceTowerNew
 					Vector3 position = dices[j].transform.position;
 					Quaternion rotation = dices[j].transform.rotation;
 					bool hasStopped = dices[j].CheckDiceHasStopped();
+					
+					//avoid stopper if de dice no finish simulation correctly
+					if(i >= controlFramesCount && !hasStopped)
+					{
+						controlFramesCount += addAditionalFrames;
+						recordingFrameLeght += addAditionalFrames;
+					}
 					// print(dices[j].name + hasStopped);
 					RecordedFrame frame = new RecordedFrame(position, rotation, hasStopped);
 					recordingData[j].recordedAnimation.Add(frame);
