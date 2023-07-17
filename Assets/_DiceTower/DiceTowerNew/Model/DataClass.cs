@@ -227,6 +227,7 @@ namespace DiceTowerNew
             Dices = new Die[6];
         }
         public bool IsEquip { get; set; } = false;
+        public bool WasUnlockedRecently { get; set; } = true;
     }
 
     public class CurrencyReward : RewardInfo

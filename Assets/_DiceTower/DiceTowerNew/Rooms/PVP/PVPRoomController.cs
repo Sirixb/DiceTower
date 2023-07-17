@@ -167,9 +167,9 @@ namespace DiceTowerNew
                         PlayfabAnalytics._instance.UpdateCommodity(
                             CommodityID.Coin,
                             TransactionType.Receive,
-                            this,
                             auxQuantity,
-                            auxStartKeyBalance);
+                            ("room_npc_steal", "Coins stealed from NPC"),
+                            startBalance: auxStartKeyBalance);
 
                         CheckRoomActivityStatus();
                         break;

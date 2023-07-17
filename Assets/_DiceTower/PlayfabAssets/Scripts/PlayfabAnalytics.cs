@@ -196,7 +196,7 @@ public class PlayfabAnalytics : MonoBehaviour
             });
     }
 
-    public void UpdateCommodity(CommodityID commonityID, TransactionType transactionType, IRoomBase roomController, int quantity, int startBalance, bool isTransactionStacking = true)
+    public void UpdateCommodity(CommodityID commonityID, TransactionType transactionType, int quantity, (string id, string name) reference, bool isTransactionStacking = true, int? startBalance = null, int? endBalance = null)
     {
         var auxCommodityID = commonityID switch
         {
@@ -214,21 +214,10 @@ public class PlayfabAnalytics : MonoBehaviour
             TransactionType.None or _=> "None",
         };
         var auxQuantity = (transactionType == TransactionType.Receive ? quantity : -quantity);
-        var auxStartKeyBalance = startBalance;
-        var auxEndKeyBalance = auxStartKeyBalance + auxQuantity;
-
-        var auxRoomType = roomController switch
-        {
-            CombatRoomController => "combat",
-            NPCRoomController => "npc",
-            PVPRoomController => "pvp",
-            BossRoomController => "boss",
-            TreasureRoomController => "treasure",
-            _ => "room",
-        };
-
-        var auxReferenceID = $"{auxRoomType}_room";
-        var auxReferenceName = $"{roomController.GetType().Name} Room";
+        var auxStartKeyBalance = startBalance ?? (endBalance.HasValue ? endBalance.Value - auxQuantity : 0);
+        var auxEndKeyBalance = endBalance ?? auxStartKeyBalance + auxQuantity;
+        var auxReferenceID = reference.id;
+        var auxReferenceName = reference.name;
 
         // Get the auxiliar by player prefs
         var auxTransactionID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.Transaction, "transaction_0");

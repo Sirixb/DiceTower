@@ -21,7 +21,7 @@ namespace DiceTowerNew
         void ReqReplaceEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> value);
         void ReqAddCurrency(C2S_ReqAddCurrency msg, Action<S2C_ResponseBase> onResult);
         void ReqUnlockedEquipments(Action<S2C_ReqUnlockedEquipments> onResult);
-        void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> onResult);
+        void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ReqUpgradeEquipment> onResult);
         void ReqEquipmentUpgradeCost(C2S_EquipmentValue msg, Action<S2C_ReqEquipmentCost> onResult);
         void ReqPVPPlayerDecision(C2S_ReqPVPPlayerDecision msg, Action<S2C_ResponseBase> onResult);
         void ReqPVPStealRollDie(Action<S2C_ReqPVPStealRollDie> onResult);
@@ -190,7 +190,7 @@ namespace DiceTowerNew
             _server.ReqUnlockedEquipments(onResult);
         }
 
-        public void ReqUpgradeEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ResponseBase> onResult)
+        public void ReqUpgradeEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ReqUpgradeEquipment> onResult)
         {
             var msg = new C2S_EquipmentValue()
             {

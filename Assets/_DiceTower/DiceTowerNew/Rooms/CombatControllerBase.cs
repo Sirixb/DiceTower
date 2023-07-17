@@ -58,9 +58,9 @@ namespace DiceTowerNew
             PlayfabAnalytics._instance.UpdateCommodity(
                 CommodityID.Coin,
                 TransactionType.Spend,
-                this,
                 auxQuantity,
-                auxStartKeyBalance);
+                ("room_initial_bet", "Coins spend for initial bet"),
+				startBalance: auxStartKeyBalance);
 
             EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
 
@@ -244,17 +244,17 @@ namespace DiceTowerNew
                 _netSender.ReqPlayerRunData(msg =>
                 {
                     var auxQuantity = res.Bet.InitialBet;
-                    var auxStartKeyBalance = msg.RunData.TotalCoins;
+                    var auxEndKeyBalance = msg.RunData.TotalCoins;
 
                     // Send the analytics
                     PlayfabAnalytics._instance.UpdateCommodity(
                         CommodityID.Coin,
                         TransactionType.Spend,
-                        this,
                         auxQuantity,
-                        auxStartKeyBalance);
+						("room_double_bet", "Coins spend on double bet decision"),
+						endBalance: auxEndKeyBalance);
 
-                    UpdateStats(msg.RunData.Life, "Current bet", msg.RunData.Bet.GetBet);
+					UpdateStats(msg.RunData.Life, "Current bet", msg.RunData.Bet.GetBet);
                 });
             }
         }
@@ -629,46 +629,44 @@ namespace DiceTowerNew
 			// In each sub-class, check if the room activity is finished calling the specific sub-class request
 		}
 
-        protected async virtual void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
-        {
-            if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
-            {
-                SetCanvasInteractable(true);
-                RoomUI.DiceUI.SetActiveRollDiceButton(false);
-                RoomUI.DiceUI.InteractableRollDiceButton(false);
+		protected async virtual void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
+		{
+			if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
+			{
+				SetCanvasInteractable(true);
+				RoomUI.DiceUI.SetActiveRollDiceButton(false);
+				RoomUI.DiceUI.InteractableRollDiceButton(false);
 
 				var equipmentsReward = msg.ResultInfo.Rewards
 					?.Where(x => x is EquipmentReward)
 					?.Select(x => x as EquipmentReward)
 					?.ToArray();
-				
+
 				var coinsReward = msg.ResultInfo.Rewards
 					?.Where(x => x is CurrencyReward)
 					?.Select(x => x as CurrencyReward)
 					?.ToArray();
 
-				var commodityID = CommodityID.None;
 				var isTransactioStacking = true;
 
 				// If there is an equipment reward, it will send the analytics
-                if (equipmentsReward is not null and { Length: >= 1 } )
+				if (equipmentsReward is not null and { Length: >= 1 } && equipmentsReward.Any(x => x.WasUnlockedRecently))
 				{
                     _netSender.ReqUnlockedEquipments(req => 
 					{ 
 						isTransactioStacking = false;
 
-                        commodityID = CommodityID.Equipment;
-						var auxQuantity = equipmentsReward.Length;
-						var auxStartKeyBalance = req.UnlockedEquipment.Length;
+						var auxQuantity = equipmentsReward.Where(x => x.WasUnlockedRecently).Count();
+						var auxEndKeyBalance = req.UnlockedEquipment.Length;
 
 						// Send the analytics
 						PlayfabAnalytics._instance.UpdateCommodity(
-							commodityID,
+                            CommodityID.Equipment,
 							TransactionType.Receive,
-							this,
 							auxQuantity,
-							auxStartKeyBalance);
-                    });
+							("room_reward_equipment", "Equipment won once a room was completed"),
+							endBalance: auxEndKeyBalance);
+					});
                 }
 
 				// If threre is a coin reward, it will send the analytics
@@ -676,18 +674,17 @@ namespace DiceTowerNew
 				{
 					_netSender.ReqPlayerRunData(req =>
 					{
-						commodityID = CommodityID.Coin;
 						var auxQuantity = coinsReward.Sum(x => x.Amount);
-						var auxStartKeyBalance = req.RunData.TotalCoins - auxQuantity;
+						var auxEndKeyBalance = req.RunData.TotalCoins;
 
 						// Send the analytics
 						PlayfabAnalytics._instance.UpdateCommodity(
-							commodityID,
+                            CommodityID.Coin,
 							TransactionType.Receive,
-							this,
 							auxQuantity,
-							auxStartKeyBalance,
-                            isTransactioStacking);
+							("room_reward_coins", "Coins won once a room was completed"),
+                            isTransactioStacking,
+							endBalance: req.RunData.TotalCoins);
                     });
                 }
 

@@ -122,39 +122,39 @@ namespace DiceTowerNew
 		{
 			if (result.ActivityResultType is ActivityResultType.PlayerVictory)
 			{
-                if (result.Rewards is not null and { Length: > 0 })
-				{
-					if (result.Rewards[0] is EquipmentReward)
-					{
-						var reward = (EquipmentReward)result.Rewards[0];
+    //            if (result.Rewards is not null and { Length: > 0 })
+				//{
+				//	if (result.Rewards[0] is EquipmentReward)
+				//	{
+				//		var reward = (EquipmentReward)result.Rewards[0];
 
-						if(reward.IsEquip)
-						{
-							NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
-							{
-								Debug.Log("replace equipment: " + reward.Value.Name);
-								OnWinResult(result);
-							});
-							return;
-						}
-					}
-					else if (result.Rewards[0] is CurrencyReward)
-					{
-						var reward = (CurrencyReward)result.Rewards[0];
+				//		if(reward.IsEquip)
+				//		{
+				//			OnWinResult(result);
+				//			NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
+				//			{
+				//				Debug.Log("replace equipment: " + reward.Value.Name);
+				//			});
+				//			return;
+				//		}
+				//	}
+				//	else if (result.Rewards[0] is CurrencyReward)
+				//	{
+				//		var reward = (CurrencyReward)result.Rewards[0];
 
-						// TODO: Remove. This operation has to be done in the server.
-						// Here due the treasure room data is calculated in client side.
-						NetSender.ReqAddCurrency(reward.Type, reward.Amount, (msg) =>
-						{
-							Debug.Log($"Adds currency: {reward.Type}, " + reward.Amount);
-							OnWinResult(result);
-						});
-						//---------------
-						return;
-					}
+				//		// TODO: Remove. This operation has to be done in the server.
+				//		// Here due the treasure room data is calculated in client side.
+				//		NetSender.ReqAddCurrency(reward.Type, reward.Amount, (msg) =>
+				//		{
+				//			Debug.Log($"Adds currency: {reward.Type}, " + reward.Amount);
+				//			OnWinResult(result);
+				//		});
+				//		//---------------
+				//		return;
+				//	}
 
-					Debug.Log("Reward of type: " + result.Rewards[0].GetType().Name);
-				}
+				//	Debug.Log("Reward of type: " + result.Rewards[0].GetType().Name);
+				//}
 
 
 				OnWinResult(result);

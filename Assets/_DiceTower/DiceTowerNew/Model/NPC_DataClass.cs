@@ -65,7 +65,7 @@ namespace DiceTowerNew
         public bool IsBankrupt { get; set; }
         public Bet Bet { get; set; }
     }
-
+    
     /// <summary> [TitleData] Class that contains all info about the minigames of DiceTower </summary>
     [Serializable]
     public class NPCRoomTitleData

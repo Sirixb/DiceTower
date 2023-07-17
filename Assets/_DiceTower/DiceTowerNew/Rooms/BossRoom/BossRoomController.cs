@@ -297,10 +297,10 @@ namespace DiceTowerNew
                 PlayfabAnalytics._instance.UpdateCommodity(
                     CommodityID.Key,
                     TransactionType.Receive,
-                    this,
                     auxQuantity,
-                    auxStartKeyBalance,
-                    false);
+                    ("tower_completed", "Keys obtained on tower completed"),
+                    false,
+                    startBalance: auxStartKeyBalance);
                 
             }
         }   
