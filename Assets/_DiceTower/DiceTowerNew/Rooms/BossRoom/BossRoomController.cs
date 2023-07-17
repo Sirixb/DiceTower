@@ -1,4 +1,5 @@
 ﻿using DiceTower;
+using DiceTowerNew.Analytics;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -283,6 +284,31 @@ namespace DiceTowerNew
                 });
             });
         }
+
+        protected override void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
+        {
+            base.OnGetCombatRoomActivityRequest(msg);
+
+            if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
+            { 
+                var auxQuantity = 1;
+                var auxStartKeyBalance = PlayerPrefs.GetInt("Keys", 0);
+                var auxEndKeyBalance = auxStartKeyBalance + auxQuantity;
+
+                // Save the new keys balance
+                PlayerPrefs.SetInt("Keys", auxEndKeyBalance);
+
+                // Send the analytics
+                PlayfabAnalytics._instance.UpdateCommodity(
+                    CommodityID.Key,
+                    TransactionType.Receive,
+                    auxQuantity,
+                    ("tower_completed", "Keys obtained on tower completed"),
+                    false,
+                    startBalance: auxStartKeyBalance);
+                
+            }
+        }   
 
         protected override void SetEnemiesInteraction(bool enabled)
         {

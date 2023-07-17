@@ -1,11 +1,15 @@
 using DiceTower;
 using DiceTower.Minigames;
+using DiceTowerNew.Analytics;
 using PixelCrushers.DialogueSystem;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
+using static DiceTowerNew.Consts.IDs.Analytics;
+using static PixelCrushers.DialogueSystem.DialogueSystemSaver;
+using TransactionType = DiceTowerNew.Analytics.TransactionType;
 
 namespace DiceTowerNew
 {
@@ -100,12 +104,12 @@ namespace DiceTowerNew
                                 {
                                     switch (npcDecision)
                                     {
-                                       // Only show the results
+                                        // Only show the results
                                         case NPCDecision.Leave:
                                             CheckRoomActivityStatus();
                                             break;
 
-                                        // If the NPC decision is a help or hurt, then show the alert
+                                        // If the NPC decision is a help or hurt, then show an alert
                                         case NPCDecision.Help or NPCDecision.Hurt:
                                             // Show the alert with the reward info
                                             if (_npcResponse.RewardInfo is not null)
@@ -129,6 +133,23 @@ namespace DiceTowerNew
 
                                         // If the NPC decision is a challenge, then show the minigame
                                         case NPCDecision.Challenge:
+                                            // Send the analytics to inform that the player has spent coins with the bet.
+                                            _clientSender.ReqPlayerRunData(
+                                                _msg =>
+                                                {
+                                                    var auxQuantity = _msg.RunData.Bet.GetBet;
+                                                    var auxStartKeyBalance = _msg.RunData.RoomStartingCoins;
+
+                                                    // Send the analytics to inform that the player has spent coins with the bet.
+                                                    PlayfabAnalytics._instance.UpdateCommodity(
+                                                        CommodityID.Coin,
+                                                        TransactionType.Spend,
+                                                        auxQuantity,
+                                                        ("room_initial_bet", "Coins spend for initial bet"),
+                                                        startBalance: auxStartKeyBalance);
+                                                });
+
+
                                             MinigameData = _npcResponse.MinigameData;
                                             MinigameController = RoomUI.SearchMinigame(MinigameData.MinigameType);
 
@@ -182,6 +203,61 @@ namespace DiceTowerNew
             {
                 if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
                 {
+                    var npcRoomResult = msg.ResultInfo as NPCRoomResult;
+                    if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory || npcRoomResult?.MinigameResult is not null and MinigameResult.Win or MinigameResult.Tie)
+                    {
+                        var equipmentsReward = msg.ResultInfo.Rewards
+                            ?.Where(x => x is EquipmentReward)
+                            ?.Select(x => x as EquipmentReward)
+                            ?.ToArray();
+
+                        var coinsReward = msg.ResultInfo.Rewards
+                            ?.Where(x => x is CurrencyReward)
+                            ?.Select(x => x as CurrencyReward)
+                            ?.ToArray();
+
+                        var isTransactioStacking = true;
+
+                        // If there is an equipment reward, it will send the analytics
+                        if (equipmentsReward is not null and { Length: >= 1 } && equipmentsReward.Any(x => x.WasUnlockedRecently))
+                        {
+                            _clientSender.ReqUnlockedEquipments(req =>
+                            {
+                                isTransactioStacking = false;
+
+                                var auxQuantity = equipmentsReward.Where(x => x.WasUnlockedRecently).Count();
+                                var auxEndKeyBalance = req.UnlockedEquipment.Length;
+
+                                // Send the analytics
+                                PlayfabAnalytics._instance.UpdateCommodity(
+                                    CommodityID.Equipment,
+                                    TransactionType.Receive,
+                                    auxQuantity,
+							        ("room_reward_equipment", "Equipment won once a room was completed"),
+                                    endBalance: auxEndKeyBalance);
+                            });
+                        }
+
+                        // If threre is a coin reward, it will send the analytics
+                        if (coinsReward is not null and { Length: >= 1 })
+                        {
+                            _clientSender.ReqPlayerRunData(req =>
+                            {
+                                var auxQuantity = coinsReward.Sum(x => x.Amount);
+                                var auxStartKeyBalance = req.RunData.RoomStartingCoins;
+
+                                // Send the analytics
+                                PlayfabAnalytics._instance.UpdateCommodity(
+                                    CommodityID.Coin,
+                                    TransactionType.Receive,
+                                    auxQuantity,
+							        ("room_reward_coins", "Coins won once a room was completed"),
+                                    isTransactioStacking,
+                                    startBalance: auxStartKeyBalance);
+                            });
+                        }
+                    }
+
                     OnRoomActivityFinished.Invoke(msg.ResultInfo);
                 }
             });

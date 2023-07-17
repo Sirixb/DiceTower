@@ -17,6 +17,7 @@ namespace DiceTowerNew
             var npcRoomData = _db.GetCurrentRoomData() as NPCRoomData;
             var playerRunData = _db.GetPlayerRunData();
             var currencyData = _db.GetCurrency();
+            int? coinsLost = null;
 
             var randomMinigameData = msg.Decision is NPCDecision.Challenge ? _db.GetRandomMinigame() : null;
             npcRoomData.RegisterPlayerDecision(msg.Decision, randomMinigameData);
@@ -29,11 +30,18 @@ namespace DiceTowerNew
                     rewardInfo = GetRandomReward();
                     npcRoomData.RegisterReward(rewardInfo);
                     playerRunData.RewardsObtained.Add(rewardInfo);
+
+                    if (rewardInfo is CurrencyReward)
+                    { 
+                        currencyData[CurrencyType.CO] += (rewardInfo as CurrencyReward).Amount;
+                    }
                     break;
 
                 // Lose 2-4 CO if the NPC decides to hurt the player
                 case NPCDecision.Hurt:
-                    currencyData[CurrencyType.CO] -= new Random().Next(2, 4);
+                    var hurtValue = new Random().Next(2, 4);
+                    currencyData[CurrencyType.CO] -= hurtValue;
+                    coinsLost = hurtValue;
                     break;
 
                 // Set the bet if the NPC decides to challenge the player
@@ -45,9 +53,7 @@ namespace DiceTowerNew
                     break;
 
                 // Do nothing if the NPC decides to do nothing (the minigame will handle the rewards)
-                case NPCDecision.None:
-                    break;
-                case NPCDecision.Leave:
+                case NPCDecision.None or NPCDecision.Leave:
                     break;
             }
 
@@ -63,7 +69,8 @@ namespace DiceTowerNew
                 Success = ErrorCode.Success ,
                 MinigameData = randomMinigameData,
                 RewardInfo = rewardInfo,
-                IsBankrupt = npcRoomData.IsBankrupt
+                IsBankrupt = npcRoomData.IsBankrupt,
+                CoinsLost = coinsLost
             };
         }
 
@@ -107,6 +114,7 @@ namespace DiceTowerNew
             var random = new Random();
             var randomType = rpcTypes[random.Next(0, rpcTypes.Length)];
             var minigameResult = DetermineWinner();
+            int? coinsLost = null;
 
             // Register into the progress the minigame result to use it in analitics in a future
             currentRoom.MinigameData.SetResult(minigameResult);
@@ -134,18 +142,22 @@ namespace DiceTowerNew
                             UnityEngine.Debug.Log("Unlocks equipment!");
                             _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
                         }
-
-                        currentMinigame.SetRewards(new RewardInfo[] { randomReward });
                     }
+                    currentMinigame.SetRewards(new RewardInfo[] { randomReward });
                     currentRoom.RegisterReward(randomReward);
                     playerRunData.RewardsObtained.Add(randomReward);
                     break;
 
                 case MinigameResult.Tie:
                     earnedCoins += 1;
+                    var rewardTied = new CurrencyReward() { Amount = earnedCoins };
+                    currentRoom.RegisterReward(rewardTied);
+                    playerRunData.RewardsObtained.Add(rewardTied);
+
                     break;
 
                 case MinigameResult.Lose or MinigameResult.Indeterminated or _:
+                    coinsLost = playerRunData.Bet.GetBet;
                     break;
             };
 
@@ -164,7 +176,8 @@ namespace DiceTowerNew
                 MinigameResult = minigameResult,
                 PlayerResultType = currentMinigame.Decision,
                 NPCResultType = randomType,
-                Rewards = currentMinigame.Rewards
+                Rewards = currentMinigame.Rewards,
+                CoinsLost = coinsLost,
             });
 
             #region RPSRequest - Internal

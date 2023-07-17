@@ -1,3 +1,4 @@
+using DiceTowerNew.Analytics;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -37,6 +38,22 @@ namespace DiceTowerNew
             _netSender.ReqUpgradeEquipment(type, value, (msg) =>
             {
                 Debug.Log("upgrade : " + type);
+
+                _netSender.ReqPlayerRunData(req =>
+                {
+                    // Because, for the moment, the only currency used by upgrade is coins, we can assume that the first currency is the one we want
+                    var auxQuantity = msg.Cost.Currencies[0].Item2;
+                    var auxStartKeyBalance = req.RunData.TotalCoins;
+
+                    // Send the analytics
+                    PlayfabAnalytics._instance.UpdateCommodity(
+                        CommodityID.Coin,
+                        TransactionType.Buy,
+                        auxQuantity,
+                        ("equipment_upgrade", "Buy an equipment upgrade"),
+                        endBalance: auxStartKeyBalance);
+                });
+
                 _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
                 _topUIManager.GetCurrency();
                 // Event showing

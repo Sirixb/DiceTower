@@ -7,6 +7,8 @@ using CBS.Models;
 using DiceTowerNew;
 using Newtonsoft.Json;
 using System;
+using System.Linq;
+using DiceTowerNew.Analytics;
 
 public class PlayfabAnalytics : MonoBehaviour
 {
@@ -14,6 +16,10 @@ public class PlayfabAnalytics : MonoBehaviour
 
     private AnalyticsObjects analyticsObjects = new AnalyticsObjects();
     public AnalyticsObjects _analyticsObjects { get { return analyticsObjects; } set { analyticsObjects = value; } }
+
+    private Queue<PlayFabEvent> playFabEvents = new ();
+
+    private bool isAvailableToSend = true;
 
     private void Awake()
     {
@@ -29,37 +35,25 @@ public class PlayfabAnalytics : MonoBehaviour
 
     public void SendPlayerEvent(string eventName, Dictionary<string, object> infoData)
     {
-        PlayFabClientAPI.WritePlayerEvent(new WriteClientPlayerEventRequest()
-        {
-            Body = infoData,
-            EventName = eventName
-        },
-        OnEventWritten,
-        errorCallback => Debug.LogError(errorCallback.GenerateErrorReport()));
+        playFabEvents.Enqueue(new PlayFabEvent(eventName, infoData));
+
+        TryToSendEvent();
     }
 
     public void SendPlayerEventUnified(string eventName, Dictionary<string, object> infoData)
     {
         Dictionary<string, object> auxInfoData = analyticsObjects.SetDataAndReturnObj(eventName, infoData);
 
-        PlayFabClientAPI.WritePlayerEvent(new WriteClientPlayerEventRequest()
-        {
-            Body = auxInfoData,
-            EventName = eventName
-        },
-        OnEventWritten,
-        errorCallback => Debug.LogError(errorCallback.GenerateErrorReport()));
+        playFabEvents.Enqueue(new PlayFabEvent(eventName, auxInfoData));
+
+        TryToSendEvent();
     }
 
     public void SendPlayerEventPartial(string eventName, Dictionary<string, object> infoData)
     {
-        PlayFabClientAPI.WritePlayerEvent(new WriteClientPlayerEventRequest()
-        {
-            Body = infoData,
-            EventName = eventName
-        },
-        OnEventWritten,
-        errorCallback => Debug.LogError(errorCallback.GenerateErrorReport()));
+        playFabEvents.Enqueue(new PlayFabEvent(eventName, infoData));
+
+        TryToSendEvent();
     }
 
     /*public void SendPlayerEventWithParameters()
@@ -86,12 +80,42 @@ public class PlayfabAnalytics : MonoBehaviour
         errorCallback => Debug.LogError(errorCallback.GenerateErrorReport()));
     }*/
 
-    public void OnEventWritten(WriteEventResponse response)
+    private void TryToSendEvent()
     {
-        Debug.Log("Event " + response.ToJson() + " Written!");
-        //Debug.Log("Event " + response.EventId + " Written!");
+        if (playFabEvents.Count > 0 && isAvailableToSend)
+        {
+            isAvailableToSend = false;
+            SendEvent();
+        }
+    }
+
+    private void SendEvent()
+    {
+        PlayFabEvent auxPlayFabEvent = playFabEvents.Dequeue();
+
+        PlayFabClientAPI.WritePlayerEvent(new WriteClientPlayerEventRequest()
+        {
+            Body = auxPlayFabEvent.infoData,
+            EventName = auxPlayFabEvent.eventID
+        },
+        OnEventWritten,
+        errorCallback => Debug.LogError(errorCallback.GenerateErrorReport()));
+    }
+
+    private void OnEventWritten(WriteEventResponse response)
+    {
+        Debug.Log($"<color=green>Event Written!</color>\n\n <color=cyan>{JsonConvert.SerializeObject(response, Formatting.Indented)}</color>");
+        //Debug.Log("Event " + response.ToJson() + " Written!");
         //eventCounter++;
         //Debug.Log($"Event Written {eventCounter}".ToColor(HtmlColor.Olive));
+
+        ////.........
+        ///
+
+        isAvailableToSend = true;
+        TryToSendEvent();
+
+        //isAvailableToSend = true;
     }
 
 
@@ -171,5 +195,73 @@ public class PlayfabAnalytics : MonoBehaviour
                 { "total_open_game", auxTotalOpenGame },
             });
     }
+
+    public void UpdateCommodity(CommodityID commonityID, TransactionType transactionType, int quantity, (string id, string name) reference, bool isTransactionStacking = true, int? startBalance = null, int? endBalance = null)
+    {
+        var auxCommodityID = commonityID switch
+        {
+            CommodityID.Coin => Consts.IDs.Analytics.Commodity.Coin,
+            CommodityID.Key => Consts.IDs.Analytics.Commodity.Key,
+            CommodityID.Equipment => Consts.IDs.Analytics.Commodity.Equipment,
+            CommodityID.None or _ => "None",
+        };
+
+        var auxTransactionType = transactionType switch
+        {
+            TransactionType.Buy => Consts.IDs.Analytics.TransactionType.Buy,
+            TransactionType.Spend => Consts.IDs.Analytics.TransactionType.Spend,
+            TransactionType.Receive => Consts.IDs.Analytics.TransactionType.Receive,
+            TransactionType.None or _=> "None",
+        };
+        var auxQuantity = (transactionType == TransactionType.Receive ? quantity : -quantity);
+        var auxStartKeyBalance = startBalance ?? (endBalance.HasValue ? endBalance.Value - auxQuantity : 0);
+        var auxEndKeyBalance = endBalance ?? auxStartKeyBalance + auxQuantity;
+        var auxReferenceID = reference.id;
+        var auxReferenceName = reference.name;
+
+        // Get the auxiliar by player prefs
+        var auxTransactionID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.Transaction, "transaction_0");
+
+        // Only if the transaction is stacking, the transaction id is increased
+        if (isTransactionStacking)
+        { 
+            var auxTransactionIDSplitedArray = auxTransactionID.Split('_').ToList();
+
+            auxTransactionIDSplitedArray[1] = (int.Parse(auxTransactionIDSplitedArray[1]) + 1).ToString();
+            auxTransactionIDSplitedArray.Insert(1, "_");
+
+            auxTransactionID = string.Concat(auxTransactionIDSplitedArray);
+            PlayerPrefs.SetString(Consts.IDs.Analytics.PlayerPrefs.Transaction, auxTransactionID);
+        }
+
+        // Send the analytics
+        _instance.SendPlayerEventUnified(
+            Consts.IDs.Analytics.CommodityTransaction,
+            new Dictionary<string, object>()
+            {
+                { "commodity_id", auxCommodityID },
+                { "transaction_id", auxTransactionID },
+                { "transaction_type", auxTransactionType },
+                { "quantity", auxQuantity },
+                { "start_balance", auxStartKeyBalance },
+                { "end_balance", auxEndKeyBalance },
+                { "reference_id", auxReferenceID },
+                { "reference_name", auxReferenceName },
+            });
+    }
     #endregion
+}
+
+
+public class PlayFabEvent
+{
+    public string eventID { get; }
+
+    public Dictionary<string, object> infoData { get; }
+
+    public PlayFabEvent(string locEventID, Dictionary<string, object> locInfoData)
+    {
+        eventID = locEventID;
+        infoData = locInfoData;
+    }
 }

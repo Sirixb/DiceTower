@@ -34,7 +34,7 @@ namespace DiceTowerNew
         private Dictionary<TowerType, TowerLayout> _towerLayouts;
         private NPCRoomTitleData _minigameDatabase;
 
-        [JsonProperty] private bool _isFTUE = true;
+        private bool _isFTUE = true;
         private FTUEData _fTUEData;
         private Dictionary<GameEvent, bool> _gameEventsRaised;
 

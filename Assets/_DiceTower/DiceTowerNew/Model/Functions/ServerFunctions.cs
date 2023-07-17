@@ -1330,11 +1330,16 @@ namespace DiceTowerNew
                             if (randomReward is EquipmentReward)
                             {
                                 var equipment = randomReward as EquipmentReward;
+                                equipment.WasUnlockedRecently = !_db.GetEquipmentsData()[equipment.Type]
+                                    ?.Any(x => x.EquipmentType == equipment.Type && x.EquipValue.Equals(equipment.Value)) 
+                                    ?? true;
 
-                                UnityEngine.Debug.Log("Unlocks equipment!");
+                                if (equipment.WasUnlockedRecently)
+                                { 
+                                    UnityEngine.Debug.Log("Unlocks equipment!");
+                                }
                                 _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
                             }
-
                             playerRunData.RewardsObtained.Add(randomReward);
                         }
                     }
@@ -1342,11 +1347,20 @@ namespace DiceTowerNew
                     {
                         // Recover the bet coins and get the same quantity too
                         earnedCoins = playerRunData.Bet.GetBet * 2;
+                        rewards = new RewardInfo[]
+                        {
+                            new CurrencyReward()
+                            {
+                                Type = CurrencyType.CO,
+                                Amount = earnedCoins
+                            }
+                        };
                     }
                 }
 
                 // Get back the bet coins and add the earned ones
                 currencyData[CurrencyType.CO] += earnedCoins;
+                playerRunData.TotalCoins = currencyData[CurrencyType.CO];
 
                 // Save every currency modification
                 _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO]);
@@ -1520,7 +1534,7 @@ namespace DiceTowerNew
             return response;
         }
 
-        public S2C_ResponseBase SendUpgradeEquipment(C2S_EquipmentValue msg)
+        public S2C_ReqUpgradeEquipment SendUpgradeEquipment(C2S_EquipmentValue msg)
         {
             var currencies = _db.GetCurrency();
             var cost = _db.GetEquipUpgradeCost(msg.Type, msg.EquipValue);
@@ -1550,7 +1564,11 @@ namespace DiceTowerNew
                 _db.WriteUpgradeEquipment(msg.Type, msg.EquipValue);
             }
 
-            return new S2C_ResponseBase() { Success = ErrorCode.Success };
+            return new S2C_ReqUpgradeEquipment() 
+            { 
+                Success = ErrorCode.Success,
+                Cost = cost
+            };
         }
 
         public S2C_ReqEquipmentCost SendEquipmentCost(C2S_EquipmentValue msg)
@@ -1825,6 +1843,14 @@ namespace DiceTowerNew
                         {
                             // Recover the bet coins and get the same quantity too
                             earnedCoins = playerRunData.Bet.GetBet * 2;
+                            rewards = new RewardInfo[]
+                            {
+                                new CurrencyReward()
+                                {
+                                    Type = CurrencyType.CO,
+                                    Amount = earnedCoins
+                                }
+                            };
                         }
 
                         // Get back the bet coins and add the earned ones
@@ -1989,6 +2015,14 @@ namespace DiceTowerNew
                     {
                         // Recover the bet coins and get the same quantity too
                         earnedCoins = playerRunData.Bet.GetBet * 2;
+                        rewards = new RewardInfo[]
+                        {
+                            new CurrencyReward()
+                            {
+                                Type = CurrencyType.CO,
+                                Amount = earnedCoins
+                            }
+                        };
                     }
 
                     // Get back the bet coins and add the earned ones
