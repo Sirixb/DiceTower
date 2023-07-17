@@ -37,10 +37,10 @@ namespace DiceTowerNew
 
         public override void OnInit()
         {
-            //PlayerPrefs.SetInt("Keys", 100);
+            PlayerPrefs.SetInt("Keys", 100);
             PlayerPrefs.SetInt("Dungeon", 0);
             // This should be home menu.
-            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.DailyMenu);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_DailyMenu);
 
             for (int i = 0; i < _toggles.Count; i++)
             {
@@ -69,6 +69,7 @@ namespace DiceTowerNew
         {
             
             AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Homepage_PlayButton);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_BattleMenu);
 
             ScreenManager.GoTo(ScreenCategory.TowerSelection, NetSender);
         }
@@ -81,6 +82,8 @@ namespace DiceTowerNew
         public void _Back()
         {
             ScreenManager.GoTo(ScreenCategory.Home, NetSender);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_DailyMenu);
+
         }
 
         public override void OnExit()

@@ -22,7 +22,7 @@ namespace DiceTowerNew
 
         public override void OnScreenEnter()
         {
-            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.UpgradeMenu);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_UpgradeMenu);
             Debug.Log("Upgrade menu");
             _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
         }
@@ -46,7 +46,7 @@ namespace DiceTowerNew
 
         public override void OnScreenExit()
         {
-            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.DailyMenu);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_DailyMenu);
         }
     }
 

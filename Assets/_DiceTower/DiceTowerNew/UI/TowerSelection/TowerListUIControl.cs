@@ -24,6 +24,21 @@ namespace DiceTowerNew
                 towerUI.OnClick = () =>
                 {
                     callback(index);
+                    switch (towerId)
+                    {
+                        case 0:
+                            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat);
+                            break;
+                        case 1:
+                            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat_Tower2);
+                            break;
+                        case 2:
+                            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat_Tower3);
+                            break;
+                        default:
+                            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat);
+                            break;
+                    }
                     PlayerPrefs.SetInt("Dungeon", towerId);
                 };
             }
