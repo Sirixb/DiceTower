@@ -5802,6 +5802,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2919198639204134327}
   - component: {fileID: 1548353572188403988}
+  - component: {fileID: 3484566677194754797}
   m_Layer: 0
   m_Name: TreasureRoomUI
   m_TagString: Untagged
@@ -5853,6 +5854,19 @@ MonoBehaviour:
   _rouletteController: {fileID: 4804327131448859860}
   _treasureResult: {fileID: 8154061060868400128}
   persistentTopUIManager: {fileID: 0}
+--- !u!114 &3484566677194754797
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2919198639204134320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dbcfca542c7fc046a1fc4799b31f9d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioToPlay: UI_Roulette_OpenRoom_01
 --- !u!1 &3063645949132275035
 GameObject:
   m_ObjectHideFlags: 0
@@ -13678,7 +13692,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 70.55
+  m_fontSize: 56.45
   m_fontSizeBase: 36
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -21349,7 +21363,7 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 106.35
+  m_fontSize: 85.05
   m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 1
@@ -23783,6 +23797,7 @@ MonoBehaviour:
   _icon: {fileID: 1185351598177745272}
   _closeButton: {fileID: 3786895768184368107}
   _onUpgrade: {fileID: 1816925532337483753}
+  _onUpgradeVFX: {fileID: 0}
   _dicesText:
   - {fileID: 6862246409973887205}
   - {fileID: 6862246411298904451}
@@ -27059,6 +27074,11 @@ PrefabInstance:
       propertyPath: m_LocalPosition.z
       value: -1
       objectReference: {fileID: 0}
+    - target: {fileID: 8403006597169217086, guid: 272fe614314214c4da105b60e8072484,
+        type: 3}
+      propertyPath: tickAudioClip
+      value: 
+      objectReference: {fileID: 8300000, guid: 5fa315bfbfa112642ae2ebd768852f2c, type: 3}
     - target: {fileID: 8435102572625590638, guid: 272fe614314214c4da105b60e8072484,
         type: 3}
       propertyPath: m_Name

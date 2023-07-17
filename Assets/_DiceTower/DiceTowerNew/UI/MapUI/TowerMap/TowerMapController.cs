@@ -82,6 +82,7 @@ namespace DiceTowerNew
         private IEnumerator OnRoomClickRoutine(int floorIndex, int roomIndex)
         {
             yield return null;
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_MenuClick);
             OnLoadRoom?.Invoke(floorIndex, roomIndex, PlayerPrefs.GetInt("Dungeon", 0));
             Debug.Log("Floor: " + floorIndex + ", Room: " + roomIndex + ", Type: " + _roomsData[floorIndex].RoomTypes[roomIndex]);
         }

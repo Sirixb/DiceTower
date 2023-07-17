@@ -93,6 +93,7 @@ namespace DiceTowerNew
 
         protected override void OnRollDice()
         {
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_RollButton);
             switch (_playerDecision)
             {
                 case PVPPlayerDecision.Steal:
@@ -175,6 +176,8 @@ namespace DiceTowerNew
 
                     case PVPStealResultType.FailAndFight:
                         UpdateStats(msg.RunData.Life, "Stealing enemy");
+
+                        AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Combat_IncreasedDifficulty);
 
                         RoomUI.ShowCaughtPopUp();
                         await Task.Delay((int)(Consts.WaitToShowStealcaught * 1000));
@@ -280,6 +283,7 @@ namespace DiceTowerNew
             if (msg.Success == ErrorCode.Success)
             {
                 var newEnemyData = msg.Enemies?.FirstOrDefault();
+                AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Combat_IncreasedDifficulty);
                 if (msg.Bet.IsBetDoubled && newEnemyData is HumanEnemyData)
                 {
                     await CreateNemesis(newEnemyData as HumanEnemyData, true);

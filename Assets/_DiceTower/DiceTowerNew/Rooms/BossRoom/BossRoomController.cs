@@ -86,6 +86,7 @@ namespace DiceTowerNew
 
         protected override void OnRollDice()
         {
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_RollButton);
             base.OnRollDice();
         }
         protected override async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
@@ -122,6 +123,7 @@ namespace DiceTowerNew
         {
 			base.OnBetAccept(accepted);
             _netSender.ReqBossDoubleBet(accepted, S2C_ReqDoubleBet);
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Combat_IncreasedDifficulty);
         }
 
         protected override async void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
@@ -220,6 +222,7 @@ namespace DiceTowerNew
                         }
                         else // If not, indicate that the hero missed the attack
                         {
+                            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_Miss);
                             RoomUI.SetEnemyDamageFeedback(enemy, bossComparisonResult.EnemyLifePairing.EndLife, "Miss", true);
                         }
 
