@@ -11,8 +11,6 @@ namespace DiceTowerNew
 {
     public class PVpFTUEActivity : FTUEActivtyBase<PVPFTUEData>
     {
-        public override string Name => Consts.IDs.FTUE.PvpStepName;
-
         [SerializeField] private RectTransform _stealFrameRect;
 
         private GameObject _increaseDifficultyPopup;
@@ -32,8 +30,9 @@ namespace DiceTowerNew
 
         private async Task Intro()
         {
+            OnStartRecordStep();
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
+            OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.Intro);
             Mediator.ScreenBlockerEnable(true);
 
             await Task.Delay(1300);
@@ -62,6 +61,8 @@ namespace DiceTowerNew
 
         private async Task ShowClickStealButton()
         {
+            OnStartRecordStep();
+
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             var fightButton = GameObject.Find("Button_Medium_Grn_Fight").GetComponent<UIButton>();
             fightButton.interactable = false;
@@ -79,6 +80,8 @@ namespace DiceTowerNew
 
             async Task Act(object msg)
             {
+                OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.Steal);
+
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
                 var intentions = (PVPPlayerDecision)msg;
@@ -90,6 +93,8 @@ namespace DiceTowerNew
                 {
                     Mediator.ScreenBlockerEnable(true);
 
+                    OnStartRecordStep();
+
                     await Task.Delay(700);
 
                     _stealFrameRect.gameObject.SetActive(true);
@@ -99,6 +104,8 @@ namespace DiceTowerNew
                     {
                         if (Input.GetMouseButton(0))
                         {
+                            OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.StealExplanation);
+
                             cont = true;
                             Mediator.DialogueControl.Hide();
                             Mediator.ScreenBlockerEnable(false);
@@ -129,6 +136,8 @@ namespace DiceTowerNew
 
         private async Task ShowStealCaught()
         {
+            OnStartRecordStep();
+
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             var continueButton = _increaseDifficultyPopup.transform.GetChild(0).Find("Button_Medium_Ppl").GetComponent<UIButton>();
 
@@ -138,12 +147,15 @@ namespace DiceTowerNew
 
             async Task Act(object msg)
             {
+
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
                 var stealResult = (PVPStealResultType)msg;
 
                 if (stealResult == PVPStealResultType.FailAndFight)
                 {
+                    OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.StealCaught);
+
                     Mediator.ScreenBlockerEnable(true);
 
                     OnShowNextDialoge(MentorState.Severe, DialoguePosition.Bottom);
@@ -173,6 +185,8 @@ namespace DiceTowerNew
 
         private async Task OnPVPWin()
         {
+            OnStartRecordStep();
+
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             ListenToEvent(GameEvent.OnCombatWin, Acti);
@@ -186,6 +200,8 @@ namespace DiceTowerNew
                 {
                     Mediator.DialogueControl.Hide();
                     Mediator.ScreenBlockerEnable(false);
+
+                    OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.OnExit);
 
                     OnNextStep();
                 });
