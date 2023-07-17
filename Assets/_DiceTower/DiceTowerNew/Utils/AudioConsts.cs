@@ -28,11 +28,15 @@ namespace DiceTowerNew
 
                 public static class MusicClip
                 {
-                    public const string BattleMenu = "M_BattleMenu";
-                    public const string Combat = "M_Combat";
-                    public const string DailyMenu = "M_DailyMenu";
-                    public const string StoreMenu = "M_StoreMenu";
-                    public const string UpgradeMenu = "M_UpgradeMenu";
+                    public const string M_BattleMenu = "M_BattleMenu";
+                    public const string M_BossCombatRoom = "M_BossCombatRoom";
+                    public const string M_Combat = "M_Combat";
+                    public const string M_Combat_Tower2 = "M_Combat_Tower2";
+                    public const string M_Combat_Tower3 = "M_Combat_Tower3";
+                    public const string M_DailyMenu = "M_DailyMenu";
+                    public const string M_StoreMenu = "M_StoreMenu";
+                    public const string M_UpgradeMenu = "M_UpgradeMenu";
+
                 }
 
                 public static class UIClip
