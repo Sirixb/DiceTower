@@ -21,7 +21,7 @@ namespace DiceTowerNew
 
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager, EventsNotifier eventsNotifier) : base(clientSender, camera, gameAssetsManager, eventsNotifier)
         {
-            RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
+            RoomMusic = Consts.IDs.Audio.MusicClip.M_BossCombatRoom;
 
             _enemiesInRoom = new List<NonHumanEnemy>();
 
@@ -41,7 +41,7 @@ namespace DiceTowerNew
             await Task.Yield();
 
             ActiveBetOption(runData);
-            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.Combat);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_BossCombatRoom);
         }
 
         protected override async void CheckPairsComparison()

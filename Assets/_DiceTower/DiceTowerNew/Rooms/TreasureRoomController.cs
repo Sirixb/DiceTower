@@ -21,7 +21,7 @@ namespace DiceTowerNew
             this.camera = camera;
             _assetManager = assetManager;
 
-            RoomMusic = Consts.IDs.Audio.MusicClip.StoreMenu;
+            RoomMusic = Consts.IDs.Audio.MusicClip.M_StoreMenu;
 
             EventsNotifier.CreateEvent(this, GameEvent.OnEnterTreasureRoom);
             EventsNotifier.CreateEvent(this, GameEvent.OnTreasureRoomExit);

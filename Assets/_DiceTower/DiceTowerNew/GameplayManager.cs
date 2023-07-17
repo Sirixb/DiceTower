@@ -44,8 +44,6 @@ namespace DiceTowerNew
 
 		private void S2C_ReqTower(S2C_ReqTower msg)
 		{
-            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.BattleMenu);
-
             _towerMapController.BuildTower(msg);
 		}
 
@@ -181,7 +179,21 @@ namespace DiceTowerNew
 							_currentRoom?.OnClosed();
 							_towerMapController.ShowMap();
 
-							AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.BattleMenu);
+							switch (PlayerPrefs.GetInt("Dungeon", 0))
+							{
+								case 0:
+									AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat);
+									break;
+								case 1:
+									AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat_Tower2);
+									break;
+								case 2:
+									AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat_Tower3);
+									break;
+								default:
+									AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat);
+									break;
+							}
 						}
 						else
 						{
