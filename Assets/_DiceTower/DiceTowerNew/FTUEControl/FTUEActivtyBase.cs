@@ -11,10 +11,8 @@ namespace DiceTowerNew
 {
     public abstract class FTUEActivtyBase : MonoBehaviour // remove monobehavior later
     {
-        public abstract string Name { get; }
-
         public abstract event Action<FTUEActivtyBase> OnActivityEnd;
-        public abstract Task OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data, EventsNotifier eventsNotifier);
+        public abstract Task OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data, EventsNotifier eventsNotifier, Action onStartRecordStep, Action<string> onSendAnalytics);
         public abstract void OnCancelActivity();
     }
 
@@ -42,7 +40,11 @@ namespace DiceTowerNew
         //    // -Move a text to x position.
         //}
 
-        public override async Task OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data, EventsNotifier eventsNotifier)
+        private Action _onStartRecordStep;
+        private Action<string> _onSendAnalytics;
+
+        public override async Task OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data, EventsNotifier eventsNotifier,
+                                                   Action onStartRecordStep, Action<string> onSendAnalytics)
         {
             _mediator = mediator;
             _eventsNotifier = eventsNotifier;
@@ -51,6 +53,9 @@ namespace DiceTowerNew
 
             _dialogeIndex = 0;
             _stepIndex = 0;
+
+            _onStartRecordStep = onStartRecordStep;
+            _onSendAnalytics = onSendAnalytics;
 
             if (_listeners == null)
             {
@@ -101,6 +106,16 @@ namespace DiceTowerNew
 
                 OnActivityEnd(this);
             }
+        }
+
+        protected void OnStartRecordStep()
+        {
+            _onStartRecordStep?.Invoke();
+        }
+
+        protected void OnPlayfabSendStep(string name)
+        {
+            _onSendAnalytics?.Invoke(name);
         }
 
         private void ClearListeners()

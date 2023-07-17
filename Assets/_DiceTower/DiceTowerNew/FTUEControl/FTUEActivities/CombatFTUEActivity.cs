@@ -18,7 +18,6 @@ namespace DiceTowerNew
         private GameObject _combatRoomRootObj;
         private GameObject _doubleBetSliderObj;
 
-        public override string Name => Consts.IDs.FTUE.CombatStep;
 
         protected override void Config(out Func<Task>[] steps)
         {
@@ -40,6 +39,8 @@ namespace DiceTowerNew
 
         private async Task Intro()
         {
+            OnStartRecordStep();
+
             _doubleBetSliderObj.SetActive(false);
 
             OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
@@ -51,20 +52,31 @@ namespace DiceTowerNew
 
             Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
             {
+                OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.Intro);
                 await OnNextStep();
             });
         }
 
         private async Task Second()
         {
+
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
             OnShowNextDialoge(MentorState.Happy, DialoguePosition.Center);
 
             //yield return null;
             Mediator.ScreenBlockerEnable(true);
+
+            Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+            {
+                await OnNextStep();
+            });
         }
 
         private async Task ShowAskToSwipe()
         {
+            OnStartRecordStep();
+
             _swipeUpToolTip.gameObject.SetActive(true);
             Mediator.ScreenBlockerEnable(false);
 
@@ -73,6 +85,14 @@ namespace DiceTowerNew
 
             _doubleBetSliderObj.gameObject.SetActive(false);
 
+            ListenToEvent(GameEvent.OnPlayerDiceThrown, OnDiceThrown);
+
+            async Task OnDiceThrown(object _)
+            {
+                OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.DiceThrow);
+
+                UnlistenEvent(GameEvent.OnPlayerDiceThrown, OnDiceThrown);
+            }
 
             while (true)
             {
@@ -97,6 +117,8 @@ namespace DiceTowerNew
 
             async Task ShowBad(object msg)
             {
+                OnStartRecordStep();
+
                 _doubleBetSliderObj.gameObject.SetActive(true);
 
                 Mediator.ScreenBlockerEnable(true);
@@ -106,8 +128,10 @@ namespace DiceTowerNew
 
                 async void Act()
                 {
+                    OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.BadStart);
+
                     Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-                    
+
                     OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
 
                     Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
@@ -125,6 +149,8 @@ namespace DiceTowerNew
 
         private async Task ShowDoubleYourBet()
         {
+            OnStartRecordStep();
+
             Mediator.ScreenBlockerEnable(false);
             Mediator.DialogueControl.Hide();
 
@@ -142,6 +168,8 @@ namespace DiceTowerNew
             async Task Act(object msg)
             {
                 Debug.Log("On double bet");
+
+                OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.OnBetDoubled);
 
                 Mediator.DialogueControl.Hide();
                 _doubleYourBetToolTip.gameObject.SetActive(false);
@@ -176,6 +204,8 @@ namespace DiceTowerNew
 
             async Task Act(object msg)
             {
+                OnStartRecordStep();
+
                 OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
                 //--OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom); // remove this one
                 Mediator.ScreenBlockerEnable(true);
@@ -183,6 +213,7 @@ namespace DiceTowerNew
                 Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                 {
                     UnlistenEvent(GameEvent.OnCombatWin, Act);
+
 
                     await OnNextStep();
                 });
@@ -213,6 +244,8 @@ namespace DiceTowerNew
             Mediator.ScreenBlockerEnable(false);
 
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+            OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.OnWin);
+
             await OnNextStep();
 
             //async void FinalTex()

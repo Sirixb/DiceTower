@@ -32,6 +32,8 @@ namespace DiceTowerNew
         private EventsNotifier _eventsNotifier;
         private Dictionary<Type, FTUEActivtyBase> _activitiesByTypeData;
         private int _activityIndex = 0;
+        private int _stepIndex;
+
         private FTUEData _ftueData;
 
         private FTUEActivtyBase _currentActivity;
@@ -79,23 +81,14 @@ namespace DiceTowerNew
 
         public void OnActivityFinished(FTUEActivtyBase activity)
         {
-            var isFinalStep = (_activities.Length + 1 == _activities.Length);
-            var stepDuration = (DateTime.Now - _startActivityTime).TotalSeconds;
-
-            PlayfabAnalytics._instance.SendPlayerEventUnified(Consts.IDs.Analytics.FTUEStep, new Dictionary<string, object>()
-            {
-               { "step_number", _activityIndex + 1 },
-               { "step_name", _currentActivity.Name },
-               { "is_final_step", isFinalStep },
-               { "step_duration", stepDuration }
-            });
-
             if (_activityIndex + 1 == _activities.Length)
             {
                 gameObject.SetActive(false);
                 Destroy(gameObject);
             }
         }
+
+
 
         public async Task RunActivity(int index)
         {
@@ -111,20 +104,12 @@ namespace DiceTowerNew
 
             if (_activities.Length > index)
             {
-                _startActivityTime = DateTime.Now;
 
                 _currentActivity = _activities[index];
 
                 _currentActivity.gameObject.SetActive(true);
 
-                Debug.Log("Start activity: " + _currentActivity.Name);
-                await _currentActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier);
-            }
-            else
-            {
-                //Destroy(gameObject);
-
-                //gameObject.SetActive(false);
+                await _currentActivity.OnActivityEnter(_mediator, _ftueData.ActivitiesData[index], _eventsNotifier, OnStartRecordStep, OnSendAnalytics);
             }
         }
 
@@ -160,11 +145,31 @@ namespace DiceTowerNew
 
             await RunActivity(5);
         }
-
-      
+        
         private async Task OnCurrentTowerFloor(object msg)
         {
             // TODO
+        }
+
+        private void OnStartRecordStep()
+        {
+            _startActivityTime = DateTime.Now;
+        }
+
+        private void OnSendAnalytics(string stepName)
+        {
+            _stepIndex++;
+
+            var isFinalStep = (_activities.Length + 1 == _activities.Length);
+            var stepDuration = (float)(DateTime.Now - _startActivityTime).TotalSeconds;
+
+            PlayfabAnalytics._instance.SendPlayerEventUnified(Consts.IDs.Analytics.FTUEStep, new Dictionary<string, object>()
+            {
+               { "step_number", _stepIndex },
+               { "step_name", stepName },
+               { "is_final_step", isFinalStep },
+               { "step_duration", stepDuration }
+            });
         }
 
         public void OnExit()

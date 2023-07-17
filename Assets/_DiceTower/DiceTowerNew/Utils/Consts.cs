@@ -4,7 +4,7 @@ using UnityEngine;
 namespace DiceTowerNew
 {
     /// <summary>Contains all the constants used in Dice Tower.</summary>
-    public static partial class Consts
+    public partial class Consts
     {
         public const bool IsAutobattleOn = true;
         public const bool IsAutoThrownDiceOn = false;
@@ -26,9 +26,9 @@ namespace DiceTowerNew
         public const int EnemyDepth = 300;
         public const int BackgroundDepth = 400;
 
-        public static partial class IDs
+        public partial class IDs
         {
-            public partial class  Sprite
+            public class Sprite
             {
                 public const string RewardIconsContainer = "RewardIcons";
 

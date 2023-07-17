@@ -11,8 +11,6 @@ namespace DiceTowerNew
 {
     public class PVpFTUEActivity : FTUEActivtyBase<PVPFTUEData>
     {
-        public override string Name => Consts.IDs.FTUE.PvpStepName;
-
         [SerializeField] private RectTransform _stealFrameRect;
 
         private GameObject _increaseDifficultyPopup;
@@ -32,8 +30,9 @@ namespace DiceTowerNew
 
         private async Task Intro()
         {
+            OnStartRecordStep();
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
+            OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.Intro);
             Mediator.ScreenBlockerEnable(true);
 
             await Task.Delay(1300);
