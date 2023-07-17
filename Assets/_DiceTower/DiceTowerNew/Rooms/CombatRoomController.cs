@@ -45,7 +45,7 @@ namespace DiceTowerNew
         protected override void OnBetAccept(bool accepted)
         {
             base.OnBetAccept(accepted);
-
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Combat_IncreasedDifficulty);
             Debug.Log("Accept: " + accepted);
             _netSender.ReqDoubleBet(accepted, S2C_ReqDoubleBet);
         }

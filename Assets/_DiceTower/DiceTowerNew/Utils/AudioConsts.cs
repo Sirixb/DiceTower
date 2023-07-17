@@ -41,6 +41,15 @@ namespace DiceTowerNew
 
                 public static class UIClip
                 {
+                    public const string UI_BasicTap = "UI_BasicTap";
+                    public const string UI_Combat_RollButton = "UI_Combat_RollButton";
+                    public const string UI_MenuClick = "UI_MenuClick";
+                    public const string UI_NextDialogue = "UI_NextDialogue";
+                    public const string UI_NPC_Select = "UI_NPC_Select";
+                    public const string UI_NPC_WindowEvent = "UI_NPC_WindowEvent";
+                    public const string UI_PopupWindow = "UI_PopupWindow";
+                    public const string UI_Roulette_Start_01 = "UI_Roulette_Start_01";
+                    public const string UI_Roulette_OpenRoom_01 = "UI_Roulette_OpenRoom_01";
                     public const string BigPopupWindow = "UI_BigPopupWindow";
                     public const string Combat_IncreasedDifficulty = "UI_Combat_IncreasedDifficulty";
                     public const string Homepage_PlayButton = "UI_Homepage_PlayButton";

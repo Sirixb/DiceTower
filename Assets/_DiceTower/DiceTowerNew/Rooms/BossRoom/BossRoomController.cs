@@ -122,6 +122,7 @@ namespace DiceTowerNew
         {
 			base.OnBetAccept(accepted);
             _netSender.ReqBossDoubleBet(accepted, S2C_ReqDoubleBet);
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Combat_IncreasedDifficulty);
         }
 
         protected override async void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)

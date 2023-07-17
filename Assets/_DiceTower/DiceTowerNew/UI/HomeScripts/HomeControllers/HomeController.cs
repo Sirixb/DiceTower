@@ -37,7 +37,7 @@ namespace DiceTowerNew
 
         public override void OnInit()
         {
-            PlayerPrefs.SetInt("Keys", 100);
+            //PlayerPrefs.SetInt("Keys", 100);
             PlayerPrefs.SetInt("Dungeon", 0);
             // This should be home menu.
             AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_DailyMenu);
