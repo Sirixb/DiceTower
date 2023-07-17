@@ -9,11 +9,7 @@ using Random = UnityEngine.Random;
 
 namespace DiceTowerNew
 {
-    // public enum EntityDiceType
-    // {
-    //     Enemy,
-    //     Player
-    // }
+
     public class Dice3D : MonoBehaviour
 	{
 		[SerializeField] private Rigidbody rigidBody;
@@ -377,21 +373,27 @@ namespace DiceTowerNew
 	        switch (effect)
             {
                 case Effect.None:
-					VFXManager.SpawnVFX(Consts.VFX.IDs.Impact_Dice, transform.position, transform);
+					AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceEffectVFX);
+                    VFXManager.SpawnVFX(Consts.VFX.IDs.Impact_Dice, transform.position, transform);
                     break;
                 case Effect.Electricity:
+					AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_ElectricDice);
                     VFXManager.SpawnVFX(Consts.VFX.IDs.ElectricDice, transform.position, transform, Quaternion.Euler(new Vector3(-90,0,0)));
                     break;
                 case Effect.Curse:
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_CursedDice);
                     VFXManager.SpawnVFX(Consts.VFX.IDs.CurseDice, transform.position, transform);
                     break;
                 case Effect.Fire:
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_FireDice);
                     VFXManager.SpawnVFX(Consts.VFX.IDs.FireDice, transform.position, transform, Quaternion.Euler(new Vector3(-90, 0, 0)));
                     break;
                 case Effect.Poison:
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_PoisonDice);
 					VFXManager.SpawnVFX(Consts.VFX.IDs.Venom_Dice, transform.position, transform);
                     break;
                 case Effect.Ice:
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_IceDice);
 					VFXManager.SpawnVFX(Consts.VFX.IDs.IceDice, transform.position, transform, Quaternion.Euler(new Vector3(-90, 0, 0)));
                     break;
 

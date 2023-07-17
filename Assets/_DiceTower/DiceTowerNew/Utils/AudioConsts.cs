@@ -78,6 +78,7 @@ namespace DiceTowerNew
                     public const string SFX_VFX_Combat_DiceRoll = "SFX_VFX_Combat_DiceRoll";
                     public const string SFX_VFX_Combat_DiceEffect = "SFX_VFX_Combat_DiceEffect";
                     public const string SFX_VFX_Combat_DiceEffectVFX = "SFX_VFX_Combat_DiceEffectVFX";
+                    public const string SFX_VFX_Combat_EnemyDiceRoll = "SFX_VFX_Combat_EnemyDiceRoll";
                     public const string SFX_VFX_Treasure_NormalReward = "SFX_VFX_Treasure_NormalReward";
                     public const string SFX_Roulette_ClicRotation_01 = "SFX_Roulette_ClicRotation_01";
                     public const string SFX_VFX_NPC_Clock = "SFX_VFX_NPC_Clock";

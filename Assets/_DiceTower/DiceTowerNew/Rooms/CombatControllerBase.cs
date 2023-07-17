@@ -361,7 +361,10 @@ namespace DiceTowerNew
 					}
 				} 
 				else if (anim == StateMachineAnimationType.GetHit)
-					VFXManager.SpawnVFX(Consts.VFX.IDs.Character_Attack, enemy.gameObject.transform.position + Vector3.up , enemy.gameObject.transform);
+				{
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_CharacterAttackVFX);
+                    VFXManager.SpawnVFX(Consts.VFX.IDs.Character_Attack, enemy.gameObject.transform.position + Vector3.up , enemy.gameObject.transform);
+				}
 				
                 PlaySound(enemy, anim);
 
@@ -589,7 +592,7 @@ namespace DiceTowerNew
 									);
                             }
                         }
-                        AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceAssign);
+                        //AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceAssign);
                         break;
 
 					case AutoCombatState.None:

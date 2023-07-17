@@ -108,7 +108,8 @@ namespace DiceTowerNew
 
 		private void CreateDice()
 		{
-			for (int i = 0; i < requiredDice; i++)
+            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceRoll);
+            for (int i = 0; i < requiredDice; i++)
 			{
 				Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
                 dice3d.name += (i + 1).ToString();
