@@ -265,9 +265,12 @@ namespace DiceTowerNew
 			{
 				var diceInfo = msg.DicesInfo;
 
-				#region No-intuition implementation. This implementation is used because intuition is not implemented yet.
-				// Update the enemy data with the new values
-				foreach (var enemy in Enemies)
+				Debug.Log("Throw dice event");
+                await EventsNotifier.OnTriggerEvent(this, GameEvent.OnPlayerDiceThrown);
+
+                #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
+                // Update the enemy data with the new values
+                foreach (var enemy in Enemies)
 				{
 					var enemyData = msg.Enemies.FirstOrDefault(x => x.EnemyIndex == enemy.EnemyData.EnemyIndex);
 					enemy.UpdateData(enemyData);
@@ -292,7 +295,6 @@ namespace DiceTowerNew
 					await RoomUI.DiceUI.ShowDice(msg.DicesInfo);
                 }
 
-				await EventsNotifier.OnTriggerEvent(this, GameEvent.OnPlayerDiceThrown);
 
 				////List<EquipmentFace> Equipments = new List<EquipmentFace>();
 				////Equipments.Add(new EquipmentFace()

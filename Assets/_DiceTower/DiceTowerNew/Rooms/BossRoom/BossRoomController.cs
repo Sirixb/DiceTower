@@ -22,7 +22,7 @@ namespace DiceTowerNew
 
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager, EventsNotifier eventsNotifier) : base(clientSender, camera, gameAssetsManager, eventsNotifier)
         {
-            RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
+            RoomMusic = Consts.IDs.Audio.MusicClip.M_BossCombatRoom;
 
             _enemiesInRoom = new List<NonHumanEnemy>();
 
@@ -31,6 +31,8 @@ namespace DiceTowerNew
 
         protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
         {
+            RoomUI.Initialize(_netSender, _assetsManager);
+
             base.OnInitialized(runData, roomData);
             await Task.Yield();
 
@@ -40,7 +42,7 @@ namespace DiceTowerNew
             await Task.Yield();
 
             ActiveBetOption(runData);
-            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.Combat);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_BossCombatRoom);
         }
 
         protected override async void CheckPairsComparison()
@@ -85,6 +87,7 @@ namespace DiceTowerNew
 
         protected override void OnRollDice()
         {
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_RollButton);
             base.OnRollDice();
         }
         protected override async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
@@ -121,6 +124,7 @@ namespace DiceTowerNew
         {
 			base.OnBetAccept(accepted);
             _netSender.ReqBossDoubleBet(accepted, S2C_ReqDoubleBet);
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Combat_IncreasedDifficulty);
         }
 
         protected override async void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
@@ -219,6 +223,7 @@ namespace DiceTowerNew
                         }
                         else // If not, indicate that the hero missed the attack
                         {
+                            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_Miss);
                             RoomUI.SetEnemyDamageFeedback(enemy, bossComparisonResult.EnemyLifePairing.EndLife, "Miss", true);
                         }
 

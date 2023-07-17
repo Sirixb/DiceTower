@@ -974,8 +974,8 @@ MonoBehaviour:
   m_TargetGraphic: {fileID: 1738894029184949729}
   m_HandleRect: {fileID: 1738894029184949728}
   m_Direction: 0
-  m_Value: 0
-  m_Size: 0.98539764
+  m_Value: 0.0000028417487
+  m_Size: 0.98539746
   m_NumberOfSteps: 0
   m_OnValueChanged:
     m_PersistentCalls:
@@ -2086,7 +2086,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].EventName
+      value: PointerClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
       propertyPath: Behaviours.Behaviours.Array.data[0].Selectable
+      value: 
+      objectReference: {fileID: 5164610435960253456}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Selectable
       value: 
       objectReference: {fileID: 5164610435960253456}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
@@ -2096,7 +2106,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].BehaviourName
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
       propertyPath: Behaviours.Behaviours.Array.data[0].Receiver.StreamId.Name
+      value: None
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Receiver.StreamId.Name
       value: None
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
@@ -2106,7 +2126,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Receiver.ConnectionMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
       propertyPath: Behaviours.Behaviours.Array.data[0].Receiver.StreamId.Category
+      value: None
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Receiver.StreamId.Category
       value: None
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
@@ -2116,7 +2146,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Receiver.SignalProviderId.Name
+      value: Click
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
       propertyPath: Behaviours.Behaviours.Array.data[0].Receiver.SignalProviderId.Category
+      value: Pointer
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Receiver.SignalProviderId.Category
       value: Pointer
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
@@ -2126,12 +2166,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Event.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
       propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
       propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Event.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
@@ -2146,12 +2196,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Event.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1170843365526525651}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
       propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
       propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Event.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
@@ -2166,6 +2226,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Event.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayAudio
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
       propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: DiceTowerNew.TowerSelectedUI, Assembly-CSharp
       objectReference: {fileID: 0}
@@ -2173,6 +2238,11 @@ PrefabInstance:
         type: 3}
       propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: DiceTowerNew.HomeController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Event.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayAudioWithCallback, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
         type: 3}
@@ -2184,6 +2254,11 @@ PrefabInstance:
       propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[1].Event.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ae2baccd5b8e92244a3b48bc47cf3c70, type: 3}
 --- !u!224 &1600235064013625269 stripped
@@ -2192,13 +2267,61 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 1738894030067360266}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2671809310569704373 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 4410684855094921663, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
+    type: 3}
+  m_PrefabInstance: {fileID: 1738894030067360266}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1170843365526525651
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2671809310569704373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 794627b99014fd7468e2d905c64e6e7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioName: UI_Homepage_PlayButton
+--- !u!114 &6436328720281435821
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2671809310569704373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1170843365526525651}
+          m_TargetAssemblyTypeName: PlayAudioWithCallback, Assembly-CSharp
+          m_MethodName: PlayAudio
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &5164610435960253456 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6885347680623119898, guid: ae2baccd5b8e92244a3b48bc47cf3c70,
     type: 3}
   m_PrefabInstance: {fileID: 1738894030067360266}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 2671809310569704373}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 77c6d918500348269ab48ea9646e337b, type: 3}

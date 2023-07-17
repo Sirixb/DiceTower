@@ -9,8 +9,6 @@ namespace DiceTowerNew
 {
     public class TreasureFTUEActivity : FTUEActivtyBase<TreasureFTUEData>
     {
-        public override string Name => Consts.IDs.FTUE.TreasureStepName;
-
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -23,8 +21,15 @@ namespace DiceTowerNew
         {
             Debug.Log("Start treasure activity");
 
+            OnStartRecordStep();
+            OnPlayfabSendStep(Consts.IDs.FTUE.TreasureSteps.Intro);
+
+            OnStartRecordStep();
+
             ListenToEvent(GameEvent.OnTreasureRoomExit, async _ => 
             {
+                OnPlayfabSendStep(Consts.IDs.FTUE.TreasureSteps.OnExit);
+
                 await OnNextStep();
             });
         }

@@ -4922,8 +4922,8 @@ ParticleSystem:
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
-  looping: 0
-  prewarm: 0
+  looping: 1
+  prewarm: 1
   playOnAwake: 1
   useUnscaledTime: 0
   autoRandomSeed: 1
@@ -9835,6 +9835,31 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 4229859574808992484, guid: 46d4db0c88b4404894f242504e455686,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5577605347609821361, guid: 46d4db0c88b4404894f242504e455686,
+        type: 3}
+      propertyPath: looping
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5577605347609821361, guid: 46d4db0c88b4404894f242504e455686,
+        type: 3}
+      propertyPath: prewarm
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075225779319725370, guid: 46d4db0c88b4404894f242504e455686,
+        type: 3}
+      propertyPath: prewarm
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7075225779319725370, guid: 46d4db0c88b4404894f242504e455686,
+        type: 3}
+      propertyPath: startDelay.scalar
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7075225779319725370, guid: 46d4db0c88b4404894f242504e455686,
         type: 3}
       propertyPath: InitialModule.startSize.scalar
@@ -9855,6 +9880,11 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 7075225779319725375, guid: 46d4db0c88b4404894f242504e455686,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7738692228887710916, guid: 46d4db0c88b4404894f242504e455686,
         type: 3}
       propertyPath: m_Layer
@@ -9864,6 +9894,21 @@ PrefabInstance:
         type: 3}
       propertyPath: m_Layer
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8655914252010464475, guid: 46d4db0c88b4404894f242504e455686,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8655914252010464478, guid: 46d4db0c88b4404894f242504e455686,
+        type: 3}
+      propertyPath: prewarm
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8655914252010464478, guid: 46d4db0c88b4404894f242504e455686,
+        type: 3}
+      propertyPath: startDelay.scalar
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8655914252010464478, guid: 46d4db0c88b4404894f242504e455686,
         type: 3}

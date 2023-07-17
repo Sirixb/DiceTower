@@ -351,9 +351,9 @@ namespace DiceTowerNew
 
                 var roomTypeProbabilities = new Dictionary<RoomType, float>
                 {
-                    //{ RoomType.Combat, 0.6f },
-                    //{ RoomType.PVP, 0.2f },
-                    //{ RoomType.Treasure, 0.1f },
+                    { RoomType.Combat, 0.6f },
+                    { RoomType.PVP, 0.2f },
+                    { RoomType.Treasure, 0.1f },
                     { RoomType.NPC, 0.1f },
                 };
 
@@ -646,8 +646,8 @@ namespace DiceTowerNew
                                 }
                                 else
                                 {
-                                    orcBoss.Life = 1;
-                                    orcBoss._startingLife = 1;
+                                    orcBoss.Life = 15;
+                                    orcBoss._startingLife = 15;
                                 }
 
                                 room = new WarlockBossRoomData()

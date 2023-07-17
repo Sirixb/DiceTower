@@ -20,7 +20,7 @@ namespace DiceTowerNew
         // If another room needs any of these please abstract.
         public CombatRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, EventsNotifier eventsNotifier) : base(clientSender, camera, assetManager, eventsNotifier)
         {
-            RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
+            RoomMusic = Consts.IDs.Audio.MusicClip.M_Combat;
 
             _enemiesInRoom = new();
 
@@ -45,7 +45,7 @@ namespace DiceTowerNew
         protected override void OnBetAccept(bool accepted)
         {
             base.OnBetAccept(accepted);
-
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Combat_IncreasedDifficulty);
             Debug.Log("Accept: " + accepted);
             _netSender.ReqDoubleBet(accepted, S2C_ReqDoubleBet);
         }
@@ -67,6 +67,12 @@ namespace DiceTowerNew
                 // Enemies cannot be clicked before the player rolls the dices
                 _enemiesInRoom[i].InteractionEnabled(false);
             }
+        }
+
+        protected override void OnRollDice()
+        {
+            base.OnRollDice();
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_RollButton);
         }
 
         protected override async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)

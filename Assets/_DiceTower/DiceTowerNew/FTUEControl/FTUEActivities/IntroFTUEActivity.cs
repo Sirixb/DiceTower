@@ -11,8 +11,6 @@ namespace DiceTowerNew
 {
     public class IntroFTUEActivity : FTUEActivtyBase<IntroFTUEData>
     {
-        public override string Name => Consts.IDs.FTUE.IntroStep;
-
         [SerializeField] private Button _towerButton;
         [SerializeField] private ScrollRect _scroll;
 
@@ -29,6 +27,8 @@ namespace DiceTowerNew
 
         private async Task Intro()
         {
+            OnStartRecordStep();
+
             _scroll.enabled = false;
             
             if (gameObject.activeInHierarchy)
@@ -47,6 +47,8 @@ namespace DiceTowerNew
 
                     Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                     {
+                        OnPlayfabSendStep(Consts.IDs.FTUE.IntroSteps.TutorialStart);
+
                         Debug.Log("Click");
                         await OnNextStep();
                     });
@@ -62,6 +64,8 @@ namespace DiceTowerNew
 
         private async Task ShowRaidFirstTower()
         {
+            OnStartRecordStep();
+
             if (gameObject.activeInHierarchy)
             {
                 Debug.Log("First tower");
@@ -82,15 +86,17 @@ namespace DiceTowerNew
                 {
                     Mediator._OnGoToLevelSelection();
                     _towerButton.gameObject.SetActive(false);
+                    OnPlayfabSendStep(Consts.IDs.FTUE.IntroSteps.SelectTower);
 
                     await OnNextStep();
                 });
             }
         }
 
-
         private async Task ShowAbleToSelectLevel()
         {
+            OnStartRecordStep();
+
             if (gameObject.activeInHierarchy)
             {
                 Mediator.ShowHandCursor(new Vector2(124, -837));
@@ -104,6 +110,8 @@ namespace DiceTowerNew
 
                 selectedLevelButton.onClick.AddListener(async () =>
                 {
+                    OnPlayfabSendStep(Consts.IDs.FTUE.IntroSteps.SelectLevel);
+
                     Mediator.HideHandCursor();
 
                     selectedLevelButton.onClick.RemoveAllListeners();
