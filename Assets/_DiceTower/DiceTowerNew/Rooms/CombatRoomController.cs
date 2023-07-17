@@ -69,6 +69,12 @@ namespace DiceTowerNew
             }
         }
 
+        protected override void OnRollDice()
+        {
+            base.OnRollDice();
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_RollButton);
+        }
+
         protected override async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
         {
             if (msg.Success == ErrorCode.Success)

@@ -86,6 +86,7 @@ namespace DiceTowerNew
 
         protected override void OnRollDice()
         {
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_RollButton);
             base.OnRollDice();
         }
         protected override async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
@@ -221,6 +222,7 @@ namespace DiceTowerNew
                         }
                         else // If not, indicate that the hero missed the attack
                         {
+                            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_Miss);
                             RoomUI.SetEnemyDamageFeedback(enemy, bossComparisonResult.EnemyLifePairing.EndLife, "Miss", true);
                         }
 

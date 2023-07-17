@@ -93,6 +93,7 @@ namespace DiceTowerNew
 
         protected override void OnRollDice()
         {
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_RollButton);
             switch (_playerDecision)
             {
                 case PVPPlayerDecision.Steal:
