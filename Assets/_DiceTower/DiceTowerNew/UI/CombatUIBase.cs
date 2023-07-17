@@ -324,9 +324,11 @@ namespace DiceTowerNew
             var playerDieReference = DiceUI.DiceController3D.dices.FirstOrDefault(x => x.DieIndex == pairCompare.PlayerDieIndex);
             var enemyDieReference =  _enemyDiceController3D.GetDie3D(pairCompare.EnemyIndex, pairCompare.EnemyDiceAndThresholdIndex);
 
+            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceAssign);
             // Set the dice into their corresponding parents
             _enemyDiceController3D.SetDiceParent(dieEnemyFacingParent, pairCompare.EnemyIndex, pairCompare.EnemyDiceAndThresholdIndex, true, 0.5f);
             await DiceUI.DiceController3D.SetDiceParent(diePlayerFacingParent, pairCompare.PlayerDieIndex, true, 0.5f);
+
 
             // Wait until the dice are in their corresponding parents
             while (playerDieReference.transform.localPosition.x != 0
@@ -363,6 +365,7 @@ namespace DiceTowerNew
             (playerWon ? enemyDieReference  : playerDieReference).transform.DOScale(YScale * 0.75f, 0.4f);
             (playerWon ? playerDieReference : enemyDieReference).SetGlow(true);
             (playerWon ? playerDieReference : enemyDieReference).SetVFX();
+            //if (playerWon) {playerDieReference.SetVFX();}
 
             await Task.Delay(500);
             playerDieReference.transform.DOMoveX(playerDieReference.transform.position.x - 100, 0.5f);

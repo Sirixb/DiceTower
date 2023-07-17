@@ -85,7 +85,6 @@ namespace DiceTowerNew
 
 		public void _OnRollDice()
 		{
-            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceRoll);
 
 			Restart(false);
 			_rollDiceSlider.gameObject.SetActive(false);
