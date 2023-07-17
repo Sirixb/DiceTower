@@ -83,12 +83,12 @@ namespace DiceTowerNew
         {
             if (_activityIndex + 1 == _activities.Length)
             {
+                OnSendAnalytics("ftue_completed_step");
+
                 gameObject.SetActive(false);
                 Destroy(gameObject);
             }
         }
-
-
 
         public async Task RunActivity(int index)
         {
@@ -145,7 +145,7 @@ namespace DiceTowerNew
 
             await RunActivity(5);
         }
-        
+
         private async Task OnCurrentTowerFloor(object msg)
         {
             // TODO
@@ -158,18 +158,28 @@ namespace DiceTowerNew
 
         private void OnSendAnalytics(string stepName)
         {
-            _stepIndex++;
-
-            var isFinalStep = (_activities.Length + 1 == _activities.Length);
-            var stepDuration = (float)(DateTime.Now - _startActivityTime).TotalSeconds;
-
-            PlayfabAnalytics._instance.SendPlayerEventUnified(Consts.IDs.Analytics.FTUEStep, new Dictionary<string, object>()
+            try
             {
-               { "step_number", _stepIndex },
-               { "step_name", stepName },
-               { "is_final_step", isFinalStep },
-               { "step_duration", stepDuration }
-            });
+                _stepIndex++;
+
+                var isFinalStep = (_activities.Length + 1 == _activities.Length);
+                var stepDuration = (float)(DateTime.Now - _startActivityTime).TotalSeconds;
+
+                PlayfabAnalytics._instance.SendPlayerEventUnified(Consts.IDs.Analytics.FTUEStep, new Dictionary<string, object>()
+                {
+                   { "step_number", _stepIndex },
+                   { "step_name", stepName },
+                   { "is_final_step", isFinalStep },
+                   { "step_duration", stepDuration }
+                });
+            }
+            catch (Exception e)
+            {
+                Debug.LogError(e.ToString());
+
+                throw new Exception(e.ToString());
+            }
+
         }
 
         public void OnExit()

@@ -24,7 +24,7 @@ namespace DiceTowerNew
         private EventsNotifier _eventsNotifier;
 
         [SerializeField] private ScreenCategory _startScreen;
-
+        
         private void Awake()
         {
             _assetDatabase = new GameAssetsManager();

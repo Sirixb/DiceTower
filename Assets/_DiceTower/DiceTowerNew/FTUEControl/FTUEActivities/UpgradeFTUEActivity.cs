@@ -46,6 +46,8 @@ namespace DiceTowerNew
 
         private async Task Intro()
         {
+            //OnPlayfabSendStep(Consts.);
+
             _homeTab.interactable = false;
             _upgradeTab.interactable = false;
 
@@ -53,17 +55,14 @@ namespace DiceTowerNew
 
             Mediator.ScreenBlockerEnable(true);
 
-            //Time.timeScale = 0;
             OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Center);
-
-            var cont = false;
+            OnPlayfabSendStep(Consts.IDs.FTUE.UpgradeSteps.Intro);
 
             Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
             {
+
                 Mediator.ScreenBlockerEnable(false);
                 Mediator.DialogueControl.Hide();
-
-                cont = true;
 
                 await OnNextStep();
             });
@@ -71,6 +70,8 @@ namespace DiceTowerNew
 
         private async Task ShowHandUpgradeMoveUpgradeScreen()
         {
+            OnStartRecordStep();
+
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             Mediator.ScreenBlockerEnable(true);
 
@@ -82,6 +83,7 @@ namespace DiceTowerNew
             void OnShowUpgradeScreen()
             {
                 _upgradeButton.onClick.RemoveAllListeners();
+                OnPlayfabSendStep(Consts.IDs.FTUE.UpgradeSteps.ShowUpgradeScreen);
 
                 _upgradeButton.gameObject.SetActive(false);
 
@@ -92,9 +94,12 @@ namespace DiceTowerNew
                 OnNextStep();
             }
         }
+        
 
         private async Task ShowUpgradeSword()
         {
+            OnStartRecordStep();
+
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             Mediator.ScreenBlockerEnable(true);
 
@@ -115,6 +120,8 @@ namespace DiceTowerNew
 
             void OnOpenUpgradeWindow()
             {
+                OnPlayfabSendStep(Consts.IDs.FTUE.UpgradeSteps.OpenUpgradeWindow);
+
                 _itemButton.onClick.RemoveAllListeners();
                 Mediator.ShowHandCursor(new Vector2(169, -601));
                 _upgradeWindowCloseButton.gameObject.SetActive(false);
@@ -126,8 +133,10 @@ namespace DiceTowerNew
 
         private async Task ShowOnUpgradedSword()
         {
+            OnStartRecordStep();
+
             Mediator.ScreenBlockerEnable(false);
-            
+
             Mediator.DialogueControl.Hide();
 
             _onUpgradeButton.behaviours.AddBehaviour(Doozy.Runtime.UIManager.UIBehaviour.Name.PointerClick).Event.AddListener(() =>
@@ -135,6 +144,8 @@ namespace DiceTowerNew
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
                 Mediator.ScreenBlockerEnable(true);
                 Mediator.HideHandCursor();
+
+                OnPlayfabSendStep(Consts.IDs.FTUE.UpgradeSteps.OnUpgradedItem);
 
                 OnShowNextDialoge(MentorState.Happy, DialoguePosition.Bottom);
 
@@ -147,6 +158,8 @@ namespace DiceTowerNew
 
         private async Task ShowFinal()
         {
+            OnStartRecordStep();
+
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             Mediator.ScreenBlockerEnable(true);
             Mediator.HideHandCursor();
@@ -164,6 +177,7 @@ namespace DiceTowerNew
                 _upgradeTab.interactable = true;
 
                 Mediator.BackButtonEnable(true);
+                OnPlayfabSendStep(Consts.IDs.FTUE.UpgradeSteps.OnUpgradedItem);
 
                 OnNextStep();
             });

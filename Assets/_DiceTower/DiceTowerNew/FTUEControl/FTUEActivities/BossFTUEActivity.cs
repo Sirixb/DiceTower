@@ -20,6 +20,8 @@ namespace DiceTowerNew
 
         private async Task Intro()
         {
+            OnStartRecordStep();
+
             if (gameObject.activeInHierarchy)
             {
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
@@ -34,6 +36,7 @@ namespace DiceTowerNew
                 {
                     Mediator.ScreenBlockerEnable(false);
                     Mediator.DialogueControl.Hide();
+                    OnPlayfabSendStep(Consts.IDs.FTUE.BossSteps.Intro);
 
                     cont = true;
 
@@ -49,6 +52,8 @@ namespace DiceTowerNew
 
         private async Task ShowEndBossBattle()
         {
+            OnStartRecordStep();
+
             if (gameObject.activeInHierarchy)
             {
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
@@ -62,9 +67,13 @@ namespace DiceTowerNew
                     Mediator.ScreenBlockerEnable(true);
 
                     OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
+                    OnPlayfabSendStep(Consts.IDs.FTUE.BossSteps.BossDefeat);
+                    OnStartRecordStep();
 
                     Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                     {
+                        OnPlayfabSendStep(Consts.IDs.FTUE.BossSteps.OnExit);
+
                         Mediator.ScreenBlockerEnable(false);
                         Mediator.DialogueControl.Hide();
 
