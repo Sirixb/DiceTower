@@ -22,7 +22,6 @@ namespace DiceTowerNew
         public S2C_ReqCurrentRunEquipment GetRunEquipment()
         {
             var playerData = _db.GetPlayerData();
-            var combatRoomData = _db.GetCurrentRoomData() as CombatBaseData;
             var equipments = _db.GetEquipmentsData();
 
             // Get current Equipment
@@ -1301,6 +1300,8 @@ namespace DiceTowerNew
                     if (currentRoomData is CombatRoomData && floorIndex == 0)
                     { 
                         var randomReward = GetRandomEquipmentReward();
+                        
+
                         rewards = new RewardInfo[] { randomReward };
                         _db.WriteUnlockedEquipment(randomReward.Type, randomReward.Value);
                         playerRunData.RewardsObtained.Add(randomReward);
@@ -1325,23 +1326,8 @@ namespace DiceTowerNew
                         {
                             earnedCoins += playerRunData.Bet.GetBet;
                         }
-                        else
-                        {
-                            if (randomReward is EquipmentReward)
-                            {
-                                var equipment = randomReward as EquipmentReward;
-                                equipment.WasUnlockedRecently = !_db.GetEquipmentsData()[equipment.Type]
-                                    ?.Any(x => x.EquipmentType == equipment.Type && x.EquipValue.Equals(equipment.Value)) 
-                                    ?? true;
 
-                                if (equipment.WasUnlockedRecently)
-                                { 
-                                    UnityEngine.Debug.Log("Unlocks equipment!");
-                                }
-                                _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
-                            }
-                            playerRunData.RewardsObtained.Add(randomReward);
-                        }
+                        playerRunData.RewardsObtained.Add(randomReward);
                     }
                     else
                     {
@@ -1411,6 +1397,7 @@ namespace DiceTowerNew
             return new S2C_ResponseBase() { Success = ErrorCode.Success };
         }
 
+        [Obsolete("This function couldn't be used by frontend")]
         public S2C_ReqRandomReward SendRandomReward(C2S_ReqRandomReward msg)
         {
             return new S2C_ReqRandomReward()
@@ -1463,6 +1450,16 @@ namespace DiceTowerNew
                     Level = equipment.Level,
                     Name = equipment.EquipValue
                 };
+
+                var equipmentReward = reward as EquipmentReward;
+                equipmentReward.WasUnlockedRecently = !_db.GetUnlockedEquipment()
+                    ?.Any(x => x.EquipValue.Equals(equipmentReward.Value))
+                    ?? true;
+
+                if (equipmentReward.WasUnlockedRecently)
+                {
+                    UnityEngine.Debug.Log("Unlocks equipment!");
+                }
 
                 _db.WriteUnlockedEquipment(equipment.EquipmentType, equipment.EquipValue);
 
@@ -1552,6 +1549,10 @@ namespace DiceTowerNew
 
                 // TODO: This should be only one call
                 _db.WriteCurrency(CurrencyType.CO, currentAmount);
+                
+                var playerRunData = _db.GetPlayerRunData();
+                playerRunData.TotalCoins = currentAmount;
+                _db.WritePlayerRunData(playerRunData);
             }
 
             for (int i = 0; i < cost.Resources.Count; i++)
@@ -1727,12 +1728,12 @@ namespace DiceTowerNew
 
             pvpRoomData.StealResultType = response.StealResultType;
             pvpRoomData.StealResultValue = response.DieValue;
+            response.RunData = _db.GetPlayerRunData();
 
             // Only if the player fail to steal, modifiy the initial bet and register it
             if (response.StealResultType is PVPStealResultType.FailAndFight)
             {
                 // Steal Three coins to the nemesis
-                response.RunData = _db.GetPlayerRunData();
                 response.RunData.Bet = new Bet()
                 {
                     InitialBet = 5
@@ -1826,18 +1827,8 @@ namespace DiceTowerNew
                             {
                                 earnedCoins += playerRunData.Bet.GetBet;
                             }
-                            else
-                            {
-                                if (randomReward is EquipmentReward)
-                                {
-                                    var equipment = randomReward as EquipmentReward;
 
-                                    UnityEngine.Debug.Log("Unlocks equipment!");
-                                    _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
-                                }
-
-                                playerRunData.RewardsObtained.Add(randomReward);
-                            }
+                            playerRunData.RewardsObtained.Add(randomReward);
                         }
                         else
                         {
@@ -1934,13 +1925,24 @@ namespace DiceTowerNew
             var value = Utils.GetEquipmentValue(type, 1);
             var level = _db.GetEquipmentsData()[type][value].Level;
 
-            return new EquipmentReward()
+            var equipmentReward = new EquipmentReward()
             {
                 Type = type,
                 Value = value,
                 Level = level,
                 Name = value
             };
+
+            equipmentReward.WasUnlockedRecently = !_db.GetUnlockedEquipment()
+                ?.Any(x => x.EquipValue.Equals(equipmentReward.Value))
+                ?? true;
+
+            if (equipmentReward.WasUnlockedRecently)
+            {
+                UnityEngine.Debug.Log("Unlocks equipment!");
+            }
+
+            return equipmentReward;
         }
 
         public S2C_ReqRoomResult SendBossRoomResult()
@@ -1998,18 +2000,8 @@ namespace DiceTowerNew
                         {
                             earnedCoins += playerRunData.Bet.GetBet;
                         }
-                        else
-                        {
-                            if (randomReward is EquipmentReward)
-                            {
-                                var equipment = randomReward as EquipmentReward;
-
-                                UnityEngine.Debug.Log("Unlocks equipment!");
-                                _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
-                            }
-
-                            playerRunData.RewardsObtained.Add(randomReward);
-                        }
+                        
+                        playerRunData.RewardsObtained.Add(randomReward);
                     }
                     else
                     {

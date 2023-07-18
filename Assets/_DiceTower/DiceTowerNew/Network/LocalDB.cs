@@ -118,7 +118,7 @@ namespace DiceTowerNew
             {
                 Dictionary<string, string> data = JsonConvert.DeserializeObject<Dictionary<string, string>>(File.ReadAllText(Application.persistentDataPath + "SaveData.save"));
                 _playerData = JsonConvert.DeserializeObject<PlayerData>(data["playerData"]);
-                _playerRunData = JsonConvert.DeserializeObject<PlayerRunData>(data["playerRunData"]);
+                //_playerRunData = JsonConvert.DeserializeObject<PlayerRunData>(data["playerRunData"]);
                 _isFTUE = JsonConvert.DeserializeObject<bool>(data["isFTUE"]);
                 _currencies = JsonConvert.DeserializeObject<Dictionary<CurrencyType, int>>(data["currencies"]);
                 _unlockedEquipment = JsonConvert.DeserializeObject<List<Equipment>>(data["unlockedEquipment"]);
@@ -172,7 +172,7 @@ namespace DiceTowerNew
         {
             Dictionary<string, string> data = new Dictionary<string, string>();
             data.Add("playerData", JsonConvert.SerializeObject(_playerData));
-            data.Add("playerRunData", JsonConvert.SerializeObject(_playerRunData));
+            //data.Add("playerRunData", JsonConvert.SerializeObject(_playerRunData));
             data.Add("isFTUE", JsonConvert.SerializeObject(_isFTUE));
             data.Add("currencies", JsonConvert.SerializeObject(_currencies));
             data.Add("unlockedEquipment", JsonConvert.SerializeObject(_unlockedEquipment));
@@ -446,7 +446,7 @@ namespace DiceTowerNew
         {
             var equipment = _equipmentDatabase[type][value.EnumValue];
 
-            if (!_unlockedEquipment.Contains(equipment))
+            if (!_unlockedEquipment.Any(x => x.EquipValue.Equals(equipment.EquipValue)))
             {
                 _unlockedEquipment.Add(equipment);
             }
