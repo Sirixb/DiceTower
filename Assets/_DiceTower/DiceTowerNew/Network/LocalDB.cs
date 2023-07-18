@@ -106,7 +106,7 @@ namespace DiceTowerNew
 
             _playerData = new PlayerData()
             {
-                Life = 10,
+                Life = 20,
                 Equipment = equipment,
                 Hero = new HeroData() { Hero = HeroType.Warrior },
                 Intuition = 0

@@ -29,10 +29,18 @@ namespace DiceTowerNew
                     public const string Key = "keys";
                     public const string Equipment = "equipments";
                 }
+                
+                public static partial class HeroType
+                {
+                    public const string Warrior = "warrior";
+                    public const string Wizard = "wizard";
+                    public const string Thief = "thief";
+                }
 
                 public static partial class PlayerPrefs
                 {
                     public const string Transaction = "transaction_id";
+                    public const string Run = "run_id";
                 }
             }
         }

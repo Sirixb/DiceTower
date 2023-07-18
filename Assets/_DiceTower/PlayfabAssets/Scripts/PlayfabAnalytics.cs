@@ -1,14 +1,15 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
+using DiceTowerNew;
+using DiceTowerNew.Analytics;
+using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.ClientModels;
-using CBS.Models;
-using DiceTowerNew;
-using Newtonsoft.Json;
 using System;
+using System.Collections.Generic;
 using System.Linq;
-using DiceTowerNew.Analytics;
+using UnityEngine;
+using HeroType = DiceTowerNew.HeroType;
+using PlayerPrefs = UnityEngine.PlayerPrefs;
+using TransactionType = DiceTowerNew.Analytics.TransactionType;
 
 public class PlayfabAnalytics : MonoBehaviour
 {
@@ -247,6 +248,58 @@ public class PlayfabAnalytics : MonoBehaviour
                 { "end_balance", auxEndKeyBalance },
                 { "reference_id", auxReferenceID },
                 { "reference_name", auxReferenceName },
+            });
+    }
+    
+    public void UpdateRunStarted(int runStartingLife, int currentCoins, TowerFloorInfo[] towerRooms, HeroType heroType, PlayerEquipment heroStartEquipment)
+    {
+        var auxRunID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.Run, "run_0");
+
+        // Only if the run is stacking, the run id is increased
+        var auxRunIDSplitedArray = auxRunID.Split('_').ToList();
+
+        auxRunIDSplitedArray[1] = (int.Parse(auxRunIDSplitedArray[1]) + 1).ToString();
+        auxRunIDSplitedArray.Insert(1, "_");
+
+        auxRunID = string.Concat(auxRunIDSplitedArray);
+        PlayerPrefs.SetString(Consts.IDs.Analytics.PlayerPrefs.Run, auxRunID);
+
+        var auxStartingLives = runStartingLife;
+        var auxPlayerBalance = new { keys = PlayerPrefs.GetInt("Keys", 0), coins = currentCoins };
+        var auxTowerType = PlayerPrefs.GetInt("Dungeon", 0) switch
+        {
+            0 => "garden",
+            1 => "ice",
+            2 => "rockAndFire",
+            _ => throw new NotImplementedException(),
+        };
+        var auxTowerRooms = towerRooms?.ToDictionary(
+            x => $"floor_{Array.IndexOf(towerRooms, x)}", 
+            x => x.RoomTypes.Select(x => x.ToString()).ToArray());
+
+        var auxHeroType = heroType switch
+        {
+            HeroType.Warrior => Consts.IDs.Analytics.HeroType.Warrior,
+            HeroType.Wizard => Consts.IDs.Analytics.HeroType.Wizard,
+            HeroType.Thief => Consts.IDs.Analytics.HeroType.Thief,
+            _ => "None",
+        };
+        var auxHeroStartEquipment = heroStartEquipment
+            ?.GetAllEquipment()
+            ?.ToDictionary(x => $"equipment_type: {x.Key}", x => x.Value.Name);
+
+        // Send the analytics
+        _instance.SendPlayerEventUnified(
+            Consts.IDs.Analytics.RunStarted,
+            new Dictionary<string, object>()
+            {
+                { "run_id", auxRunID },
+                { "run_start_lives", auxStartingLives },
+                { "run_player_start_balance", auxPlayerBalance },
+                { "tower_type", auxTowerType },
+                { "tower_rooms", auxTowerRooms },
+                { "hero_type", auxHeroType },
+                { "hero_start_equipment", auxHeroStartEquipment },
             });
     }
     #endregion
