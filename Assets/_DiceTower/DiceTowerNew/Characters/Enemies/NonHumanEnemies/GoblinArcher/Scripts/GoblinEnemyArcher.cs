@@ -27,6 +27,8 @@ namespace DiceTowerNew
             {
                 CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_SpiderAttack);
 
+                CombatActorSounds.AttackWeaponsSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_SpiderAttackVFX);
+
                 CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_SpiderGetHit_001,
                                                  Consts.IDs.Audio.VoClip.VO_SpiderGetHit_002,
                                                  Consts.IDs.Audio.VoClip.VO_SpiderGetHit_003,
@@ -44,6 +46,8 @@ namespace DiceTowerNew
                                                 Consts.IDs.Audio.VoClip.VO_GolemAttack_003,
                                                 Consts.IDs.Audio.VoClip.VO_GolemAttack_004);
                 
+                CombatActorSounds.AttackWeaponsSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_StoneElementalAttack);
+
                 CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_GolemGetHit_001,
                                                  Consts.IDs.Audio.VoClip.VO_GolemGetHit_002,
                                                  Consts.IDs.Audio.VoClip.VO_GolemGetHit_003,
