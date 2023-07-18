@@ -38,7 +38,7 @@ RenderSettings:
   m_ReflectionIntensity: 1
   m_CustomReflection: {fileID: 0}
   m_Sun: {fileID: 0}
-  m_IndirectSpecularColor: {r: 0.44221044, g: 0.49105173, b: 0.57092804, a: 1}
+  m_IndirectSpecularColor: {r: 0.44221053, g: 0.4910518, b: 0.5709285, a: 1}
   m_UseRadianceAmbientProbe: 0
 --- !u!157 &3
 LightmapSettings:
@@ -2419,7 +2419,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 737300463}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59363d392c689034890abf2f9d483cde, type: 3}
+  m_Script: {fileID: 11500000, guid: f2d071f3915bb79449bf3a315eeebda6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!114 &737300466
@@ -5976,6 +5976,11 @@ PrefabInstance:
       propertyPath: m_AspectRatio
       value: 7.446554
       objectReference: {fileID: 0}
+    - target: {fileID: 3868445500794512095, guid: 8bddaa50506a2b54b8274cb6ab1193eb,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3969905174933102950, guid: 8bddaa50506a2b54b8274cb6ab1193eb,
         type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -6445,6 +6450,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.y
       value: -3.0999908
+      objectReference: {fileID: 0}
+    - target: {fileID: 6082546775170468779, guid: 8bddaa50506a2b54b8274cb6ab1193eb,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -748
+      objectReference: {fileID: 0}
+    - target: {fileID: 6082546775361115219, guid: 8bddaa50506a2b54b8274cb6ab1193eb,
+        type: 3}
+      propertyPath: m_SortingOrder
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6217458905404935898, guid: 8bddaa50506a2b54b8274cb6ab1193eb,
         type: 3}
