@@ -71,7 +71,7 @@ namespace DiceTowerNew
 			//_resultUI.SetCoinResult(info.CoinsUpdated, info.RoomStartingCoins, info.CoinsPurse, info.Rewards?.Select(x => x as EquipmentReward/*and { IsEquip: true }*/)?.FirstOrDefault()?.Type, info.IsBankrupt);
 			_resultUI.SetCoinResult(
 				info.CoinsUpdated, info.RoomStartingCoins,info.CoinsPurse, info.Rewards?.Select(x => x as EquipmentReward/*and { IsEquip: true }*/)?.FirstOrDefault()?.Type, info.IsBankrupt,
-				info.Rewards,
+                info.Rewards?.Where(x => x is EquipmentReward /*and { IsEquip: true }*/)?.ToArray(),
 				_assetManager);
 			_resultUI.SetCoinPurseTotal(info.CoinsUpdated);
             _resultUI.SetHealthValue(info.CurrentLife, info.PlayerMaxLife);
