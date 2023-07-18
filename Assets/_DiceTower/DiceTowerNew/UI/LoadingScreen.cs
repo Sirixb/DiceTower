@@ -26,8 +26,8 @@ namespace DiceTowerNew
 
                 yield return new WaitForSeconds(1);
 
-                
-                Destroy(gameObject);
+
+                gameObject.SetActive(false);
             }
           
         }
