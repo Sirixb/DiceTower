@@ -384,6 +384,7 @@ namespace DiceTowerNew
 					{
 						VFXManager.SpawnVFX(Consts.VFX.IDs.Basic_Enemies_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
 					}
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_EnemiesAttackVFX);
 				} 
 				else if (anim == StateMachineAnimationType.GetHit)
 				{
@@ -406,6 +407,7 @@ namespace DiceTowerNew
 
 						PlaySound(enemy, StateMachineAnimationType.Death);
                         VFXManager.SpawnVFX(Consts.VFX.IDs.DeadEnemies, enemy.gameObject.transform.position, enemy.gameObject.transform,null,2f);
+                        VFXManager.DelaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_DeathEnemiesVFX, 2f);
                     }
 					else
 					{
@@ -435,7 +437,8 @@ namespace DiceTowerNew
         protected void PlaySound(ICombatActor actor, StateMachineAnimationType anim)
 		{
 			var sounds = default(string[]);
-
+			var soundsWeapons = default(string[]);
+			
 			if (anim == StateMachineAnimationType.GetHit)
 			{
 				sounds = actor.CombatActorSounds.GetHitSounds;
@@ -443,6 +446,7 @@ namespace DiceTowerNew
 			else if (anim == StateMachineAnimationType.Attack)
 			{
 				sounds = actor.CombatActorSounds.AttackSounds;
+				soundsWeapons = actor.CombatActorSounds.AttackWeaponsSounds;
 			}
 			else if (anim == StateMachineAnimationType.Death)
 			{
@@ -452,6 +456,10 @@ namespace DiceTowerNew
 			if(sounds != null)
 			{
 				AudioManager.PlayRandomSound(sounds);
+			}	 
+			if(soundsWeapons != null)
+			{
+				AudioManager.PlayRandomSound(soundsWeapons);
 			}
 		}
 

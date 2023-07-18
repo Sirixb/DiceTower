@@ -15,6 +15,8 @@ namespace DiceTowerNew
                                                             Consts.IDs.Audio.VoClip.VO_WarriorAttack_002,
                                                             Consts.IDs.Audio.VoClip.VO_WarriorAttack_003,
                                                             Consts.IDs.Audio.VoClip.VO_WarriorAttack_004);
+            
+            CombatActorSounds.AttackWeaponsSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_WarriorAttack);
 
             CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_WarriorGetHit_001,
                                                             Consts.IDs.Audio.VoClip.VO_WarriorGetHit_002,

@@ -112,22 +112,22 @@ namespace DiceTowerNew
                                         // If the NPC decision is a help or hurt, then show an alert
                                         case NPCDecision.Help or NPCDecision.Hurt:
                                             // Show the alert with the reward info
-                                            if (_npcResponse.RewardInfo is not null)
-                                            {
-                                                switch (_npcResponse.RewardInfo)
-                                                {
-                                                    case CurrencyReward currencyReward:
-                                                        DialogueManager.ShowAlert($"<b>{(currencyReward.Amount > 0 ? "+" : "-")}{currencyReward.Amount}</b> coins", 3);
-                                                        break;
+                                            //if (_npcResponse.RewardInfo is not null)
+                                            //{
+                                            //    switch (_npcResponse.RewardInfo)
+                                            //    {
+                                            //        case CurrencyReward currencyReward:
+                                            //            DialogueManager.ShowAlert($"<b>{(currencyReward.Amount > 0 ? "+" : "-")}{currencyReward.Amount}</b> coins", 3);
+                                            //            break;
 
-                                                    case EquipmentReward equipmentReward:
-                                                        DialogueManager.ShowAlert(equipmentReward.Name, 3);
-                                                        break;
+                                            //        case EquipmentReward equipmentReward:
+                                            //            DialogueManager.ShowAlert(equipmentReward.Name, 3);
+                                            //            break;
 
-                                                    default:
-                                                        break;
-                                                }
-                                            }
+                                            //        default:
+                                            //            break;
+                                            //    }
+                                            //}
                                             CheckRoomActivityStatus();
                                             break;
 

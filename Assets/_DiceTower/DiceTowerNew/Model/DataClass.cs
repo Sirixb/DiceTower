@@ -227,7 +227,7 @@ namespace DiceTowerNew
             Dices = new Die[6];
         }
         public bool IsEquip { get; set; } = false;
-        public bool WasUnlockedRecently { get; set; } = true;
+        public bool WasUnlockedRecently { get; set; } = false;
     }
 
     public class CurrencyReward : RewardInfo
@@ -1350,6 +1350,7 @@ namespace DiceTowerNew
     {
         public string[] GetHitSounds { get; set; }
         public string[] AttackSounds { get; set; }
+        public string[] AttackWeaponsSounds { get; set; }
         public string[] DeathSounds { get; set; }
     }
 }
