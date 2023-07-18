@@ -41,7 +41,7 @@ namespace DiceTowerNew
 
         }
 
-        public static async void DelaySound(string sound,float delay = 0f)
+        public static async void DelaySoundToVFX(string sound,float delay = 0f)
         {
             await Task.Delay((int)(delay * 1000));
             AudioManager.PlaySound(sound);
