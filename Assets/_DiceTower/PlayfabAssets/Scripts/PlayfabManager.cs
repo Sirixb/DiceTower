@@ -36,7 +36,7 @@ public class PlayfabManager : MonoBehaviour
 
         LoginWithAndroidDeviceIDRequest androidRequest = new LoginWithAndroidDeviceIDRequest
         {
-            AndroidDevice = SystemInfo.deviceUniqueIdentifier,
+            AndroidDeviceId = SystemInfo.deviceUniqueIdentifier,
             CreateAccount = true
         };
 

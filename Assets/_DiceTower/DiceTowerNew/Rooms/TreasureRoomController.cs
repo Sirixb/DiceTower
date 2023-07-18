@@ -120,22 +120,19 @@ namespace DiceTowerNew
                 // TODO: here goes big reward.
                 AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Treasure_NormalReward);
 
-                if ((reward as EquipmentReward).WasUnlockedRecently)
-                { 
-                    _netSender.ReqUnlockedEquipments(req =>
-                    {
-                        var auxQuantity = 1;
-                        var auxEndKeyBalance = req.UnlockedEquipment.Length;
+                _netSender.ReqUnlockedEquipments(req =>
+                {
+                    var auxQuantity = 1;
+                    var auxEndKeyBalance = req.UnlockedEquipment.Length;
 
-                        // Send the analytics
-                        PlayfabAnalytics._instance.UpdateCommodity(
-                            CommodityID.Equipment,
-                            TransactionType.Receive,
-                            auxQuantity,
-                            ("room_treasure_equipment", "Reward obtained by roulette prize"),
-                            startBalance: auxEndKeyBalance);
-                    });
-                }
+                    // Send the analytics
+                    PlayfabAnalytics._instance.UpdateCommodity(
+                        CommodityID.Equipment,
+                        TransactionType.Receive,
+                        auxQuantity,
+                        ("room_treasure_equipment", "Reward obtained by roulette prize"),
+                        startBalance: auxEndKeyBalance);
+                });
             }
 
             //_netSender.ReqRandomReward(prize.Data.RewardType, prize.Data.Amount, (x) =>

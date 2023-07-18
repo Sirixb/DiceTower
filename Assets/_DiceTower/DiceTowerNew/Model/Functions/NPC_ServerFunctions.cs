@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 
 namespace DiceTowerNew
 {
@@ -35,6 +36,7 @@ namespace DiceTowerNew
                     { 
                         currencyData[CurrencyType.CO] += (rewardInfo as CurrencyReward).Amount;
                     }
+
                     break;
 
                 // Lose 2-4 CO if the NPC decides to hurt the player
@@ -133,16 +135,7 @@ namespace DiceTowerNew
                     {
                         earnedCoins += playerRunData.Bet.GetBet;
                     }
-                    else
-                    {
-                        if (randomReward is EquipmentReward)
-                        {
-                            var equipment = randomReward as EquipmentReward;
 
-                            UnityEngine.Debug.Log("Unlocks equipment!");
-                            _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
-                        }
-                    }
                     currentMinigame.SetRewards(new RewardInfo[] { randomReward });
                     currentRoom.RegisterReward(randomReward);
                     playerRunData.RewardsObtained.Add(randomReward);
