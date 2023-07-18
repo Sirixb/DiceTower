@@ -7,6 +7,8 @@ using System.Collections.Generic;
 
 public class PlayfabManager : MonoBehaviour
 {
+    [SerializeField] private DiceTowerNew.LoadingScreen _loadingScreen;
+
     public void Start()
     {
         /*if (string.IsNullOrEmpty(PlayFabSettings.staticSettings.TitleId))
@@ -105,6 +107,8 @@ public class PlayfabManager : MonoBehaviour
             yield return new WaitUntil(PlayFabClientAPI.IsClientLoggedIn);
             PlayfabAnalytics._instance.UpdateTotalOpenGame();
         }
+
+        _loadingScreen.Hide();
     }
 
     private void OnLoginFailure(PlayFabError error)
