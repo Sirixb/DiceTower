@@ -25,7 +25,10 @@ namespace DiceTowerNew
                 CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_OrcBossAttack_001,
                                                             Consts.IDs.Audio.VoClip.VO_OrcBossAttack_002,
                                                             Consts.IDs.Audio.VoClip.VO_OrcBossAttack_003,
-                                                            Consts.IDs.Audio.VoClip.VO_OrcBossAttack_004);
+                                                            Consts.IDs.Audio.VoClip.VO_OrcBossAttack_004);      
+                
+                CombatActorSounds.AttackWeaponsSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_OrcBossAttack);
+
 
                 CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_OrcBossGetHit_001,
                                                                 Consts.IDs.Audio.VoClip.VO_OrcBossGetHit_002,
@@ -43,6 +46,8 @@ namespace DiceTowerNew
                                                             Consts.IDs.Audio.VoClip.VO_MothBossAttack_002,
                                                             Consts.IDs.Audio.VoClip.VO_MothBossAttack_003,
                                                             Consts.IDs.Audio.VoClip.VO_MothBossAttack_004);
+                
+                CombatActorSounds.AttackWeaponsSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_MothBossAttack);
 
                 CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_MothBossGetHit_001,
                                                                 Consts.IDs.Audio.VoClip.VO_MothBossGetHit_002,
