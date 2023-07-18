@@ -1350,6 +1350,7 @@ namespace DiceTowerNew
     {
         public string[] GetHitSounds { get; set; }
         public string[] AttackSounds { get; set; }
+        public string[] AttackWeaponsSounds { get; set; }
         public string[] DeathSounds { get; set; }
     }
 }

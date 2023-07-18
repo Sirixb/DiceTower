@@ -40,6 +40,12 @@ namespace DiceTowerNew
             _VFXList.Add(vfx);
 
         }
+
+        public static async void DelaySound(string sound,float delay = 0f)
+        {
+            await Task.Delay((int)(delay * 1000));
+            AudioManager.PlaySound(sound);
+        }
        
         //public static void SpawnVFXPool(string vfxId, Vector3 position, Transform transform)
         //{
