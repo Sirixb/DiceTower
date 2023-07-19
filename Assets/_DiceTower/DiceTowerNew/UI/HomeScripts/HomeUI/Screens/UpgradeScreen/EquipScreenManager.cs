@@ -33,7 +33,7 @@ namespace DiceTowerNew
             _equipmentScreenUI.ShowUnlockedEquipments(msg.AllEquipmentCount, msg.UnlockedEquipment, OnUpgradeItem);
         }
 
-        public void OnUpgradeItem(EquipmentType type, AbstractEnum value)
+        public void OnUpgradeItem(EquipmentType type, AbstractEnum value, int currentEquipmentLevel, Equipment equipment)
         {
             _netSender.ReqUpgradeEquipment(type, value, (msg) =>
             {
@@ -52,6 +52,16 @@ namespace DiceTowerNew
                         auxQuantity,
                         ("equipment_upgrade", "Buy an equipment upgrade"),
                         endBalance: auxStartKeyBalance);
+
+                    // Send the analytics
+                    PlayfabAnalytics._instance.SendPlayerEventUnified("item_upgrade", new Dictionary<string, object>()
+                    {
+                        { "commodity_id", value.Name },
+                        { "commodity_type", type.ToString() },
+                        { "coins_spent", auxQuantity },
+                        { "start_level", currentEquipmentLevel },
+                        { "end_level", equipment.Level }
+                    });
                 });
 
                 _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
