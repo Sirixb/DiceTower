@@ -7,7 +7,10 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static DiceTowerNew.Consts.IDs.Analytics.RunEnd;
 using HeroType = DiceTowerNew.HeroType;
+using Outcome = DiceTowerNew.Analytics.Outcome;
+using OutcomeType = DiceTowerNew.Analytics.OutcomeType;
 using PlayerPrefs = UnityEngine.PlayerPrefs;
 using TransactionType = DiceTowerNew.Analytics.TransactionType;
 
@@ -221,14 +224,43 @@ public class PlayfabAnalytics : MonoBehaviour
         var auxReferenceName = reference.name;
 
         // Get the auxiliar by player prefs
-        var auxTransactionID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.Transaction, "transaction_0");
+        var auxTransactionID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.Transaction, "T0_0");
 
         // Only if the transaction is stacking, the transaction id is increased
         if (isTransactionStacking)
         { 
-            var auxTransactionIDSplitedArray = auxTransactionID.Split('_').ToList();
+            // Split the transaction id by the "_" character
+            var auxTransactionIDSplitedArray = auxTransactionID.Split('_')?.ToList();
 
-            auxTransactionIDSplitedArray[1] = (int.Parse(auxTransactionIDSplitedArray[1]) + 1).ToString();
+            // Validation: if the transaction id is null or empty, it is set to the default value
+            if (auxTransactionIDSplitedArray is null or { Count: 0 })
+            {
+                auxTransactionIDSplitedArray = new List<string>() { "T0", "0" };
+            }
+
+            // Split the firt part transaction id and try to modify the second part (the number)
+            var transictionSplitedArray = auxTransactionIDSplitedArray[0].ToCharArray()?.ToList();
+            
+            // Validation: if the transaction id is null or empty, it is set to the default value
+            if (transictionSplitedArray is not null or { Count: 0 })
+            {
+                transictionSplitedArray = new List<char>() { 'T', '0' };
+            }
+
+            // Validation: if the transaction id is null or empty, it is set to the default value
+            if (!int.TryParse(transictionSplitedArray[1].ToString(), out int parsedValue))
+            {
+                parsedValue = 0;
+            }
+
+            // Get the last number of the transaction id and increase it by 1
+            transictionSplitedArray[1] = (char)(parsedValue + 1);
+
+            // Join the transaction id again
+            auxTransactionIDSplitedArray[0] = string.Concat(transictionSplitedArray);
+
+            // Get the player id and use it, then join the transaction id again
+            auxTransactionIDSplitedArray[1] = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.PlayerID);
             auxTransactionIDSplitedArray.Insert(1, "_");
 
             auxTransactionID = string.Concat(auxTransactionIDSplitedArray);
@@ -268,9 +300,9 @@ public class PlayfabAnalytics : MonoBehaviour
         var auxPlayerBalance = new { keys = PlayerPrefs.GetInt("Keys", 0), coins = currentCoins };
         var auxTowerType = PlayerPrefs.GetInt("Dungeon", 0) switch
         {
-            0 => "garden",
-            1 => "ice",
-            2 => "rockAndFire",
+            0 => Consts.IDs.Analytics.TowerType.Garden,
+            1 => Consts.IDs.Analytics.TowerType.Ice,
+            2 => Consts.IDs.Analytics.TowerType.RockAndFire,
             _ => throw new NotImplementedException(),
         };
         var auxTowerRooms = towerRooms?.ToDictionary(
@@ -286,7 +318,7 @@ public class PlayfabAnalytics : MonoBehaviour
         };
         var auxHeroStartEquipment = heroStartEquipment
             ?.GetAllEquipment()
-            ?.ToDictionary(x => $"equipment_type: {x.Key}", x => x.Value.Name);
+            ?.ToDictionary(x => x.Key, x => x.Value.Name);
 
         // Send the analytics
         _instance.SendPlayerEventUnified(
@@ -300,6 +332,86 @@ public class PlayfabAnalytics : MonoBehaviour
                 { "tower_rooms", auxTowerRooms },
                 { "hero_type", auxHeroType },
                 { "hero_start_equipment", auxHeroStartEquipment },
+            });
+    }
+
+    public void UpdateRunEnded(int runEndedLife, int currentCoins, (int left, int cleared) rooms, TowerFloorInfo[] towerRooms, HeroType heroType, PlayerEquipment heroEndEquipment, OutcomeType outcomeType, Outcome outcome)
+    {
+        var auxRunID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.Run, "run_0");
+
+        // Only if the run is stacking, the run id is increased
+        var auxRunIDSplitedArray = auxRunID.Split('_').ToList();
+
+        auxRunIDSplitedArray[1] = (int.Parse(auxRunIDSplitedArray[1]) + 1).ToString();
+        auxRunIDSplitedArray.Insert(1, "_");
+
+        auxRunID = string.Concat(auxRunIDSplitedArray);
+        PlayerPrefs.SetString(Consts.IDs.Analytics.PlayerPrefs.Run, auxRunID);
+
+        var auxEndLives = runEndedLife;
+        var auxPlayerBalance = new { keys = PlayerPrefs.GetInt("Keys", 0), coins = currentCoins };
+        var auxTowerType = PlayerPrefs.GetInt("Dungeon", 0) switch
+        {
+            0 => "garden",
+            1 => "ice",
+            2 => "rockAndFire",
+            _ => throw new NotImplementedException(),
+        };
+
+        var auxRoomLeftQuantity = rooms.left;
+        var auxRoomClearedQuantity = rooms.cleared;
+
+        var auxTowerRooms = towerRooms?.ToDictionary(
+            x => $"floor_{Array.IndexOf(towerRooms, x)}",
+            x => x.RoomTypes.Select(x => x.ToString()).ToArray());
+
+        var auxHeroType = heroType switch
+        {
+            HeroType.Warrior => Consts.IDs.Analytics.HeroType.Warrior,
+            HeroType.Wizard => Consts.IDs.Analytics.HeroType.Wizard,
+            HeroType.Thief => Consts.IDs.Analytics.HeroType.Thief,
+            _ => "None",
+        };
+        var auxHeroEndEquipment = heroEndEquipment
+            ?.GetAllEquipment()
+            ?.ToDictionary(x => x.Key, x => x.Value.Name);
+
+        var auxOutcomeType = outcomeType switch
+        {
+            OutcomeType.Win => Consts.IDs.Analytics.RunEnd.OutcomeType.Win,
+            OutcomeType.Loss => Consts.IDs.Analytics.RunEnd.OutcomeType.Loss,
+            OutcomeType.None or _ => "None",
+        };
+        
+        var auxOutcome = outcome switch
+        {
+            Outcome.BossDefeated => Consts.IDs.Analytics.RunEnd.Outcome.BossDefeated,
+            Outcome.OutOfCoins => Consts.IDs.Analytics.RunEnd.Outcome.OutOfCoins,
+            Outcome.OutOfLives => Consts.IDs.Analytics.RunEnd.Outcome.OutOfLives,
+            Outcome.Quit => Consts.IDs.Analytics.RunEnd.Outcome.Quit,
+            Outcome.None or _ => "None",
+        };
+
+        // Send the analytics
+        _instance.SendPlayerEventUnified(
+            Consts.IDs.Analytics.RunEnded,
+            new Dictionary<string, object>()
+            {
+                { "run_id", auxRunID },
+                { "run_player_end_balance", auxPlayerBalance },
+                { "run_end_lives", auxEndLives },
+                { "tower_rooms_left_quantity", auxRoomLeftQuantity },
+                { "tower_rooms_cleared_quantity", auxRoomClearedQuantity },
+                { "tower_rooms", auxTowerRooms },
+                { "tower_type", auxTowerType },
+                { "hero_type", auxHeroType },
+                { "hero_end_equipment", auxHeroEndEquipment },
+                { "run_outcome_type", auxOutcomeType },
+                { "run_outcome", auxOutcome },
+                { "total_rooms", 0 },
+                { "total_rooms_success", 0 },
+                { "total_coins_earned", 0 },
+                { "total_coins_spent", 0 }
             });
     }
     #endregion

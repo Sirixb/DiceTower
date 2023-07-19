@@ -145,7 +145,7 @@ namespace DiceTowerNew
                                                         CommodityID.Coin,
                                                         TransactionType.Spend,
                                                         auxQuantity,
-                                                        ("room_initial_bet", "Coins spend for initial bet"),
+                                                        ("bet", "initial_bet"),
                                                         startBalance: auxStartKeyBalance);
                                                 });
 
@@ -201,65 +201,11 @@ namespace DiceTowerNew
         {
             _clientSender.ReqNPCRoomActivityResult(msg =>
             {
-                if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
-                {
-                    var npcRoomResult = msg.ResultInfo as NPCRoomResult;
-                    if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory || npcRoomResult?.MinigameResult is not null and MinigameResult.Win or MinigameResult.Tie)
-                    {
-                        var equipmentsReward = msg.ResultInfo.Rewards
-                            ?.Where(x => x is EquipmentReward)
-                            ?.Select(x => x as EquipmentReward)
-                            ?.ToArray();
-
-                        var coinsReward = msg.ResultInfo.Rewards
-                            ?.Where(x => x is CurrencyReward)
-                            ?.Select(x => x as CurrencyReward)
-                            ?.ToArray();
-
-                        var isTransactioStacking = true;
-
-                        // If there is an equipment reward, it will send the analytics
-                        if (equipmentsReward is not null and { Length: >= 1 } && equipmentsReward.Any(x => x.WasUnlockedRecently))
-                        {
-                            _clientSender.ReqUnlockedEquipments(req =>
-                            {
-                                isTransactioStacking = false;
-
-                                var auxQuantity = equipmentsReward.Where(x => x.WasUnlockedRecently).Count();
-                                var auxEndKeyBalance = req.UnlockedEquipment.Length;
-
-                                // Send the analytics
-                                PlayfabAnalytics._instance.UpdateCommodity(
-                                    CommodityID.Equipment,
-                                    TransactionType.Receive,
-                                    auxQuantity,
-							        ("room_reward_equipment", "Equipment won once a room was completed"),
-                                    endBalance: auxEndKeyBalance);
-                            });
-                        }
-
-                        // If threre is a coin reward, it will send the analytics
-                        if (coinsReward is not null and { Length: >= 1 })
-                        {
-                            _clientSender.ReqPlayerRunData(req =>
-                            {
-                                var auxQuantity = coinsReward.Sum(x => x.Amount);
-                                var auxStartKeyBalance = req.RunData.RoomStartingCoins;
-
-                                // Send the analytics
-                                PlayfabAnalytics._instance.UpdateCommodity(
-                                    CommodityID.Coin,
-                                    TransactionType.Receive,
-                                    auxQuantity,
-							        ("room_reward_coins", "Coins won once a room was completed"),
-                                    isTransactioStacking,
-                                    startBalance: auxStartKeyBalance);
-                            });
-                        }
-                    }
-
-                    OnRoomActivityFinished.Invoke(msg.ResultInfo);
-                }
+                var npcRoomResult = msg.ResultInfo as NPCRoomResult;
+                CheckRoomRewards(
+                    msg, 
+                    _clientSender, 
+                    () => npcRoomResult?.MinigameResult is not null and MinigameResult.Win or MinigameResult.Tie);
             });
         }
 

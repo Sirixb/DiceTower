@@ -50,7 +50,7 @@ namespace DiceTowerNew
                         CommodityID.Coin,
                         TransactionType.Buy,
                         auxQuantity,
-                        ("equipment_upgrade", "Buy an equipment upgrade"),
+                        ($"{type.ToString()}_{value.Name}", "equipment_upgrade"),
                         endBalance: auxStartKeyBalance);
 
                     // Send the analytics

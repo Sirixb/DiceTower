@@ -4,9 +4,12 @@ using UnityEngine;
 
 using System.Collections;
 using System.Collections.Generic;
+using DiceTowerNew;
 
 public class PlayfabManager : MonoBehaviour
 {
+    [SerializeField] private DiceTowerNew.LoadingScreen _loadingScreen;
+
     public void Start()
     {
         /*if (string.IsNullOrEmpty(PlayFabSettings.staticSettings.TitleId))
@@ -68,6 +71,8 @@ public class PlayfabManager : MonoBehaviour
     {
         bool auxIsFirstOpen = false;
 
+        PlayerPrefs.SetString(Consts.IDs.Analytics.PlayerPrefs.PlayerID, result.PlayFabId);
+
         if (result.NewlyCreated)
         {
             Debug.Log("Create account");
@@ -105,6 +110,8 @@ public class PlayfabManager : MonoBehaviour
             yield return new WaitUntil(PlayFabClientAPI.IsClientLoggedIn);
             PlayfabAnalytics._instance.UpdateTotalOpenGame();
         }
+
+        _loadingScreen.Hide();
     }
 
     private void OnLoginFailure(PlayFabError error)

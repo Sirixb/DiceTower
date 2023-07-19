@@ -5,11 +5,10 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
-using static PixelCrushers.DialogueSystem.DialogueSystemSaver;
 
 namespace DiceTowerNew
 {
-	public abstract class CombatControllerBase<Data, UI> : RoomBase<Data, UI>
+    public abstract class CombatControllerBase<Data, UI> : RoomBase<Data, UI>
 		where Data : CombatBaseData
 		where UI : CombatUIBase
 	{
@@ -59,7 +58,7 @@ namespace DiceTowerNew
                 CommodityID.Coin,
                 TransactionType.Spend,
                 auxQuantity,
-                ("room_initial_bet", "Coins spend for initial bet"),
+                ("bet", "initial_bet"),
 				startBalance: auxStartKeyBalance);
 
             EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
@@ -251,7 +250,7 @@ namespace DiceTowerNew
                         CommodityID.Coin,
                         TransactionType.Spend,
                         auxQuantity,
-						("room_double_bet", "Coins spend on double bet decision"),
+						("bet","double_bet"),
 						endBalance: auxEndKeyBalance);
 
 					UpdateStats(msg.RunData.Life, "Current bet", msg.RunData.Bet.GetBet);
@@ -650,56 +649,7 @@ namespace DiceTowerNew
 				RoomUI.DiceUI.SetActiveRollDiceButton(false);
 				RoomUI.DiceUI.InteractableRollDiceButton(false);
 
-				var equipmentsReward = msg.ResultInfo.Rewards
-					?.Where(x => x is EquipmentReward)
-					?.Select(x => x as EquipmentReward)
-					?.ToArray();
-
-				var coinsReward = msg.ResultInfo.Rewards
-					?.Where(x => x is CurrencyReward)
-					?.Select(x => x as CurrencyReward)
-					?.ToArray();
-
-				var isTransactioStacking = true;
-
-				// If there is an equipment reward, it will send the analytics
-				if (equipmentsReward is not null and { Length: >= 1 } && equipmentsReward.Any(x => x.WasUnlockedRecently))
-				{
-                    _netSender.ReqUnlockedEquipments(req => 
-					{ 
-						isTransactioStacking = false;
-
-						var auxQuantity = equipmentsReward.Where(x => x.WasUnlockedRecently).Count();
-						var auxEndKeyBalance = req.UnlockedEquipment.Length;
-
-						// Send the analytics
-						PlayfabAnalytics._instance.UpdateCommodity(
-                            CommodityID.Equipment,
-							TransactionType.Receive,
-							auxQuantity,
-							("room_reward_equipment", "Equipment won once a room was completed"),
-							endBalance: auxEndKeyBalance);
-					});
-                }
-
-				// If threre is a coin reward, it will send the analytics
-                if (coinsReward is not null and { Length: >= 1 })
-				{
-					_netSender.ReqPlayerRunData(req =>
-					{
-						var auxQuantity = coinsReward.Sum(x => x.Amount);
-						var auxEndKeyBalance = req.RunData.TotalCoins;
-
-						// Send the analytics
-						PlayfabAnalytics._instance.UpdateCommodity(
-                            CommodityID.Coin,
-							TransactionType.Receive,
-							auxQuantity,
-							("room_reward_coins", "Coins won once a room was completed"),
-                            isTransactioStacking,
-							endBalance: req.RunData.TotalCoins);
-                    });
-                }
+				CheckRoomRewards(msg, _netSender);
 
                 if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
                 {
@@ -718,7 +668,6 @@ namespace DiceTowerNew
                             OnRoomActivityFinished.Invoke(msg.ResultInfo);
                         });
                 }
-
             }
 
 			// Restart the dice UI
