@@ -1,11 +1,13 @@
 using DiceTowerNew;
 using DiceTowerNew.Analytics;
+using EasyMobile;
 using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.ClientModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Text.RegularExpressions;
 using UnityEngine;
 using static DiceTowerNew.Consts.IDs.Analytics.RunEnd;
 using HeroType = DiceTowerNew.HeroType;
@@ -224,47 +226,25 @@ public class PlayfabAnalytics : MonoBehaviour
         var auxReferenceName = reference.name;
 
         // Get the auxiliar by player prefs
-        var auxTransactionID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.Transaction, "T0_0");
+        var transactionCount = PlayerPrefs.GetInt(Consts.IDs.Analytics.PlayerPrefs.Transaction, 0);
+        var auxTransactionID = string.Empty;
 
         // Only if the transaction is stacking, the transaction id is increased
         if (isTransactionStacking)
-        { 
-            // Split the transaction id by the "_" character
-            var auxTransactionIDSplitedArray = auxTransactionID.Split('_')?.ToList();
+        {
+            // Increase transaction count
+            transactionCount += 1;
 
-            // Validation: if the transaction id is null or empty, it is set to the default value
-            if (auxTransactionIDSplitedArray is null or { Count: 0 })
-            {
-                auxTransactionIDSplitedArray = new List<string>() { "T0", "0" };
-            }
+            // Join the transaction id with the transaction count
+            auxTransactionID = $"T{transactionCount}";
 
-            // Split the firt part transaction id and try to modify the second part (the number)
-            var transictionSplitedArray = auxTransactionIDSplitedArray[0].ToCharArray()?.ToList();
-            
-            // Validation: if the transaction id is null or empty, it is set to the default value
-            if (transictionSplitedArray is not null or { Count: 0 })
-            {
-                transictionSplitedArray = new List<char>() { 'T', '0' };
-            }
+            // Get the player id
+            var playerID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.PlayerID);
 
-            // Validation: if the transaction id is null or empty, it is set to the default value
-            if (!int.TryParse(transictionSplitedArray[1].ToString(), out int parsedValue))
-            {
-                parsedValue = 0;
-            }
+            // Concatenate the transaction id with the player id
+            auxTransactionID = string.Concat(new string[] { auxTransactionID, "_", playerID, });
 
-            // Get the last number of the transaction id and increase it by 1
-            transictionSplitedArray[1] = (char)(parsedValue + 1);
-
-            // Join the transaction id again
-            auxTransactionIDSplitedArray[0] = string.Concat(transictionSplitedArray);
-
-            // Get the player id and use it, then join the transaction id again
-            auxTransactionIDSplitedArray[1] = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.PlayerID);
-            auxTransactionIDSplitedArray.Insert(1, "_");
-
-            auxTransactionID = string.Concat(auxTransactionIDSplitedArray);
-            PlayerPrefs.SetString(Consts.IDs.Analytics.PlayerPrefs.Transaction, auxTransactionID);
+            PlayerPrefs.SetInt(Consts.IDs.Analytics.PlayerPrefs.Transaction, transactionCount);
         }
 
         // Send the analytics
