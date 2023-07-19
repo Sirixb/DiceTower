@@ -33,7 +33,7 @@ namespace DiceTowerNew
             _categorySidebar.Init(OnCategorySelected);
         }
 
-        public void ShowUnlockedEquipments(Dictionary<EquipmentType, int> totalEquipment, Equipment[] equipments, Action<EquipmentType, AbstractEnum, int, Equipment> onUnlockCallback)
+        public void ShowUnlockedEquipments(Dictionary<EquipmentType, int> totalEquipment, Equipment[] equipments, Action<EquipmentType, AbstractEnum> onUnlockCallback)
         {
             // Test
 

@@ -1561,14 +1561,23 @@ namespace DiceTowerNew
                 // TODO: decrease player resources.
             }
 
+            var equipmentReference = _db.GetEquipmentsData()[msg.Type]
+                ?.FirstOrDefault(x => x.EquipValue.EnumValue == msg.EquipValue);
+
+            var initialLevel = equipmentReference?.Level ?? 0;
+            var currentLevel = initialLevel;
+
             if (canUpgrade)
             {
                 _db.WriteUpgradeEquipment(msg.Type, msg.EquipValue);
+                currentLevel = equipmentReference?.Level ?? initialLevel;
             }
 
             return new S2C_ReqUpgradeEquipment() 
             { 
                 Success = ErrorCode.Success,
+                InitialLevel = initialLevel,
+                CurrenLevel = currentLevel,
                 Cost = cost
             };
         }

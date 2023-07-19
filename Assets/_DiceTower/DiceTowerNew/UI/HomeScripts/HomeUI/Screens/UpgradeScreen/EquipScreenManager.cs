@@ -33,7 +33,7 @@ namespace DiceTowerNew
             _equipmentScreenUI.ShowUnlockedEquipments(msg.AllEquipmentCount, msg.UnlockedEquipment, OnUpgradeItem);
         }
 
-        public void OnUpgradeItem(EquipmentType type, AbstractEnum value, int currentEquipmentLevel, Equipment equipment)
+        public void OnUpgradeItem(EquipmentType type, AbstractEnum value)
         {
             _netSender.ReqUpgradeEquipment(type, value, (msg) =>
             {
@@ -59,8 +59,8 @@ namespace DiceTowerNew
                         { "commodity_id", value.Name },
                         { "commodity_type", type.ToString() },
                         { "coins_spent", auxQuantity },
-                        { "start_level", currentEquipmentLevel },
-                        { "end_level", equipment.Level }
+                        { "start_level", msg.InitialLevel },
+                        { "end_level", msg.CurrenLevel}
                     });
                 });
 
