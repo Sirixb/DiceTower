@@ -28,7 +28,7 @@ namespace DiceTowerNew
         [SerializeField] private TextMeshProUGUI _maxLevelText;
 
         private Equipment _currentEquipment;
-        public Action<EquipmentType, AbstractEnum> OnReqUpgrade;
+        public Action<EquipmentType, AbstractEnum, int, Equipment> OnReqUpgrade;
 
         private ColorBlock _color;
 
@@ -103,7 +103,7 @@ namespace DiceTowerNew
            
             if (_currentEquipment.Level < Consts.MaxEquipmentUpgradeLevel)
             {
-                OnReqUpgrade?.Invoke(_currentEquipment.EquipmentType, _currentEquipment.EquipValue);
+                OnReqUpgrade?.Invoke(_currentEquipment.EquipmentType, _currentEquipment.EquipValue, _currentEquipment.Level, _currentEquipment);
             }
 
             _onUpgradeVFX.gameObject.SetActive(false);
