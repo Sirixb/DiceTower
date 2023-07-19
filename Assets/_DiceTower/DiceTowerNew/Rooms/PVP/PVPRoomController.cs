@@ -28,6 +28,7 @@ namespace DiceTowerNew
             EventsNotifier.CreateEvent(this, GameEvent.OnEnterPVPRoom);
             EventsNotifier.CreateEvent(this, GameEvent.OnPVpPlayerIntentions);
             EventsNotifier.CreateEvent(this, GameEvent.OnStealResult);
+            EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
 
             RoomMusic = Consts.IDs.Audio.MusicClip.M_Combat;
         }
@@ -165,6 +166,8 @@ namespace DiceTowerNew
 
                         var auxQuantity = msg.AmountStolen;
                         var auxStartKeyBalance = msg.RunData.RoomStartingCoins;
+
+                        await EventsNotifier.OnTriggerEvent(this, GameEvent.OnCombatWin, msg.StealResultType);
 
                         // Send the analytics
                         PlayfabAnalytics._instance.UpdateCommodity(

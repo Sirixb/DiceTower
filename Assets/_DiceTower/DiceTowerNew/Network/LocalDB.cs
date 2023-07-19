@@ -243,7 +243,8 @@ namespace DiceTowerNew
                     {
                        "Oh A thief trying to get our loot... \n \nLet's give him a taste of his own medicine!",
                        "You got cought. We have to fight him now!",
-                       "Close one eh? Now you have a sweet loot for yourself"
+                       "Oh a sword! It's better than the basic one \n \nThe gear you have equipped changes your dice!",
+                       "Close one eh? Now you have a sweet loot for yourself",
                     }
                 }
             };
