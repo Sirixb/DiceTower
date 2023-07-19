@@ -124,26 +124,9 @@ namespace DiceTowerNew
                 Mediator.ScreenBlockerEnable(true);
                 OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(Act);
-
-                async void Act()
-                {
-                    OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.BadStart);
-
-                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
-                    OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
-
-                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
-                    {
-                        Mediator.ScreenBlockerEnable(false);
-                        Mediator.DialogueControl.Hide();
-
-                        await OnNextStep();
-                    });
-                }
-
                 UnlistenEvent(GameEvent.OnDicePairingEnd, ShowBad);
+
+                await OnNextStep();
             }
         }
 
@@ -176,11 +159,26 @@ namespace DiceTowerNew
 
                 //OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
 
+                async void ActTwo()
+                {
+                    OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.BadStart);
+
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+                    OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
+
+                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                    {
+                        Mediator.ScreenBlockerEnable(false);
+                        Mediator.DialogueControl.Hide();
+                    });
+                }
+
 
                 UnlistenEvent(GameEvent.OnDoubleBet, Act);
                 swipeUpObj.SetActive(true);
 
-                await OnNextStep();
+                ActTwo();
             }
 
 
