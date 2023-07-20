@@ -21,7 +21,7 @@ namespace DiceTowerNew
         [SerializeField] private int orderInLayer = 20;
         Transform parentTransform;
 
-
+        public float Size { get { return size; } set {  size = value; } }
         private void Start()
         {
             parentTransform = transform;
