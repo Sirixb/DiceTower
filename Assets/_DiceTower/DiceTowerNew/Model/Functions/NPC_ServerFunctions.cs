@@ -61,9 +61,10 @@ namespace DiceTowerNew
 
             // Check if tha player is bankrupt after the make the initial bet
             npcRoomData.IsBankrupt = currencyData[CurrencyType.CO] < 0;
-
             _db.WriteCurrency(CurrencyType.CO, Math.Clamp(currencyData[CurrencyType.CO], 0, int.MaxValue));
             _db.WriteCurrentRoomData(npcRoomData);
+
+            playerRunData.TotalCoins = currencyData[CurrencyType.CO];
             _db.WritePlayerRunData(playerRunData);
 
             return new S2C_ReqNPCMinigame() 
@@ -81,6 +82,11 @@ namespace DiceTowerNew
             var npcRoomData = _db.GetCurrentRoomData() as NPCRoomData;
             var playerRunData = _db.GetPlayerRunData();
             var currencyData = _db.GetCurrency();
+
+            if (npcRoomData.IsBankrupt)
+            { 
+                playerRunData.OutCome = Outcome.OutOfCoins;
+            }
 
             return new S2C_ReqRoomResult()
             {
@@ -159,6 +165,8 @@ namespace DiceTowerNew
 
             // Save every currency, player and room data modification
             _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO]);
+
+            playerRunData.TotalCoins = currencyData[CurrencyType.CO];
             _db.WritePlayerRunData(playerRunData);
             _db.WriteCurrentRoomData(currentRoom);
 

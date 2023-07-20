@@ -5,6 +5,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
+using static PixelCrushers.DialogueSystem.DialogueSystemSaver;
 
 namespace DiceTowerNew
 {
@@ -50,17 +51,6 @@ namespace DiceTowerNew
 
 		protected override void OnInitialized(PlayerRunData runData, Data roomData)
 		{
-            var auxQuantity = runData.Bet.GetBet;
-            var auxStartKeyBalance = runData.RoomStartingCoins;
-
-            // Send the analytics to inform that the player has spent coins with the bet.
-            PlayfabAnalytics._instance.UpdateCommodity(
-                CommodityID.Coin,
-                TransactionType.Spend,
-                auxQuantity,
-                ("bet", "initial_bet"),
-				startBalance: auxStartKeyBalance);
-
             EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
 
             RoomUI.CombatActivityResultUIControl.Init(_netSender, _assetsManager);
@@ -85,6 +75,20 @@ namespace DiceTowerNew
             _isBetAcepted = false;
 
             SetCanvasInteractable(true);
+        }
+
+		protected void ShowInitialBetAnalytics(PlayerRunData runData)
+		{
+            var auxQuantity = runData.Bet.GetBet;
+            var auxStartKeyBalance = runData.RoomStartingCoins;
+
+            // Send the analytics to inform that the player has spent coins with the bet.
+            PlayfabAnalytics._instance.UpdateCommodity(
+                CommodityID.Coin,
+                TransactionType.Spend,
+                auxQuantity,
+                ("bet", "initial_bet"),
+                startBalance: auxStartKeyBalance);
         }
 
 		protected void ActiveBetOption(PlayerRunData runData)
@@ -253,7 +257,7 @@ namespace DiceTowerNew
 						("bet","double_bet"),
 						endBalance: auxEndKeyBalance);
 
-					UpdateStats(msg.RunData.Life, "Current bet", msg.RunData.Bet.GetBet);
+                    UpdateStats(msg.RunData.Life, "Current bet", msg.RunData.Bet.GetBet);
                 });
             }
         }

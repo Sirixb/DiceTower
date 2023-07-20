@@ -32,6 +32,7 @@ namespace DiceTowerNew
         {
             _enemiesInRoom.Clear();
 
+            ShowInitialBetAnalytics(runData);
             base.OnInitialized(runData, roomData);
             await InstantiateEnemyDice(roomData.Enemies);
             ActiveBetOption(runData);

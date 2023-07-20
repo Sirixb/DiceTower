@@ -79,6 +79,7 @@ namespace DiceTowerNew
                                 break;
 
                             case PVPPlayerDecision.Fight:
+                                ShowInitialBetAnalytics(runData);
                                 await CreateNemesis(roomData.NemesisData);
 
                                 ActiveBetOption(runData);
@@ -166,16 +167,6 @@ namespace DiceTowerNew
 
                         var auxQuantity = msg.AmountStolen;
                         var auxStartKeyBalance = msg.RunData.RoomStartingCoins;
-
-                        await EventsNotifier.OnTriggerEvent(this, GameEvent.OnCombatWin, msg.StealResultType);
-
-                        // Send the analytics
-                        PlayfabAnalytics._instance.UpdateCommodity(
-                            CommodityID.Coin,
-                            TransactionType.Receive,
-                            auxQuantity,
-                            ("steal", "npc_steal"),
-                            startBalance: auxStartKeyBalance);
 
                         CheckRoomActivityStatus();
                         break;

@@ -53,7 +53,7 @@ public class AnalyticsObjects
     //player starts a new tower run:
     private Dictionary<string, object> run_started = new Dictionary<string, object> {
             { "run_id", "" },
-            //{ "tower_id", "" },
+            { "tower_id", "" },
             //{ "run_start_balance", "" },
             { "run_player_start_balance", "" },
             { "run_start_lives", "" },
@@ -69,14 +69,14 @@ public class AnalyticsObjects
     private Dictionary<string, object> run_ended = new Dictionary<string, object> {
             { "run_id", "" },
             { "tower_id", "" },
-            { "run_end_balance", "" },
+            //{ "run_end_balance", "" },
             { "run_player_end_balance", "" },
             { "run_end_lives", "" },
             { "tower_rooms_left_quantity", "" },
             { "tower_rooms_cleared_quantity", "" },
             { "tower_rooms", "" },
             { "hero_type", "" },
-            { "hero_end_stats", "" }, //value = Json list ???
+            //{ "hero_end_stats", "" }, //value = Json list ???
             { "hero_end_equipment", "" }, //value = Json list ???
             { "run_outcome_type", "" },
             { "run_outcome", "" },
