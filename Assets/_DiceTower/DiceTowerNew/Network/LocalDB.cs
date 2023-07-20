@@ -167,9 +167,10 @@ namespace DiceTowerNew
                 },
                 conversationModels = new ConversationData[]
                 {
-                    new ConversationData("The distracted buddhist monk who is lost in the tower", NPCType.Monk) //,
-                   // new ConversationData("Dialogue1Monk", NPCType.Monk),
-                   // new ConversationData("Dialogue1Princess", NPCType.Princess)
+                    new ConversationData("The distracted buddhist monk who is lost in the tower", "1", NPCType.Monk),
+                    new ConversationData("The distracted buddhist monk who is lost in the tower", "2", NPCType.Monk),
+                    new ConversationData("The Brat princess", "1", NPCType.Princess),
+                    new ConversationData("The Brat princess", "1", NPCType.Princess),
                 }
             };
 
