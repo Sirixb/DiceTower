@@ -171,7 +171,7 @@ namespace DiceTowerNew
                             CommodityID.Coin,
                             TransactionType.Receive,
                             auxQuantity,
-                            ("room_npc_steal", "Coins stealed from NPC"),
+                            ("steal", "npc_steal"),
                             startBalance: auxStartKeyBalance);
 
                         CheckRoomActivityStatus();

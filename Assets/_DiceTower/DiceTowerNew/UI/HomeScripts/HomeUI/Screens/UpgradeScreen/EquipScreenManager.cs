@@ -50,8 +50,18 @@ namespace DiceTowerNew
                         CommodityID.Coin,
                         TransactionType.Buy,
                         auxQuantity,
-                        ("equipment_upgrade", "Buy an equipment upgrade"),
+                        ($"{type.ToString()}_{value.Name}", "equipment_upgrade"),
                         endBalance: auxStartKeyBalance);
+
+                    // Send the analytics
+                    PlayfabAnalytics._instance.SendPlayerEventUnified("item_upgrade", new Dictionary<string, object>()
+                    {
+                        { "commodity_id", value.Name },
+                        { "commodity_type", type.ToString() },
+                        { "coins_spent", auxQuantity },
+                        { "start_level", msg.InitialLevel },
+                        { "end_level", msg.CurrenLevel}
+                    });
                 });
 
                 _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
