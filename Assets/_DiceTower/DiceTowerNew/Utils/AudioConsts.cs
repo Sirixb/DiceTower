@@ -37,8 +37,10 @@ namespace DiceTowerNew
                     public const string M_StoreMenu = "M_StoreMenu";
                     public const string M_UpgradeMenu = "M_UpgradeMenu";
 
+                    public const string MX_Stinger_WinRun = "MX_Stinger_WinRun";
+                    public const string MX_Stinger_LoseRun = "MX_Stinger_LoseRun";
                 }
-
+                
                 public static class UIClip
                 {
                     public const string UI_BasicTap = "UI_BasicTap";

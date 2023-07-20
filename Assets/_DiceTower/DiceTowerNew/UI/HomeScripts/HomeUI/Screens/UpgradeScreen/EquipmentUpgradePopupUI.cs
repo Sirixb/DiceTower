@@ -1,4 +1,7 @@
-﻿using Doozy.Runtime.UIManager.Components;
+﻿using CBS.UI;
+using DiceTower;
+using Doozy.Runtime.UIManager.Components;
+using Doozy.Runtime.UIManager.Containers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -16,6 +19,8 @@ namespace DiceTowerNew
         [SerializeField] private UIButton _closeButton;
         [SerializeField] private UIButton _onUpgrade;
         [SerializeField] private ParticleSystem _onUpgradeVFX;
+        [SerializeField] private ParticleSystem _onUpgradeVFXEffect;
+        [SerializeField] private ParticleSystem _onUpgradeVFXDices;
 
         [SerializeField] private TextMeshProUGUI[] _dicesText;
         [SerializeField] private TextMeshProUGUI _levelPregressionAndEffectText;
@@ -31,6 +36,8 @@ namespace DiceTowerNew
         public Action<EquipmentType, AbstractEnum> OnReqUpgrade;
 
         private ColorBlock _color;
+        private ClientMsgSender _sender;
+        private bool isUpgrade = false;
 
         private void Awake()
         {
@@ -38,12 +45,22 @@ namespace DiceTowerNew
             _closeButton.onClickEvent.AddListener(_OnClose);
             _color = _onUpgrade.colors;
         }
-
-        public void Show(Sprite icon, Equipment equipment, EquipmentUpgradeCost cost, int playerCoins)
+        public async Task ShowAsync(Sprite icon, Equipment equipment, EquipmentUpgradeCost cost, int playerCoins, ClientMsgSender sender)
         {
+            _sender = sender;
             gameObject.SetActive(true);
             _icon.sprite = icon;
             _currentEquipment = equipment;
+            
+            if (_currentEquipment.Level % 2 != 0 && isUpgrade)
+            {
+               await ActivateUpgradeVFX(_onUpgradeVFXDices);
+            }
+            else if(isUpgrade) 
+            {
+                await ActivateUpgradeVFX(_onUpgradeVFXEffect);
+            }
+            isUpgrade = false;
 
             var isMaxLevel = equipment.Level >= Consts.MaxEquipmentUpgradeLevel;
             _upgradeDetailsText.gameObject.SetActive(!isMaxLevel);
@@ -67,8 +84,8 @@ namespace DiceTowerNew
             {
                 _dicesText[i].text = equipment.Dices[i].DieValue.ToString();
             }
-            _currentLevelText.text = equipment.Level.ToString();
-
+             _currentLevelText.text = equipment.Level.ToString();
+           
 
             if (!isMaxLevel)
             {
@@ -90,29 +107,42 @@ namespace DiceTowerNew
             }
             else
             {
-                _priceAmountText.text = "Continue";
+                _priceAmountText.text = $"Upgrade \n (0)";
+                _onUpgrade.interactable = false;
             }
         }
 
         public async void _OnUpgradeClick()
         {
+            //VFX Icon animation
             AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Upgrade_UpgradeButton);
-            _onUpgradeVFX.gameObject.SetActive(true);
-            var animationDuration = Mathf.RoundToInt(_onUpgradeVFX.main.duration);
-            await Task.Delay(animationDuration * 1000);
+            ActivateUpgradeVFX(_onUpgradeVFX);
+            isUpgrade = true;
            
             if (_currentEquipment.Level < Consts.MaxEquipmentUpgradeLevel)
             {
                 OnReqUpgrade?.Invoke(_currentEquipment.EquipmentType, _currentEquipment.EquipValue);
             }
 
-            _onUpgradeVFX.gameObject.SetActive(false);
-            _OnClose();
+            _sender.ReqEquipmentUpgradeCost(_currentEquipment.EquipmentType, _currentEquipment.EquipValue, (msg) =>
+            {
+                Debug.Log("Show popup");
+                ShowAsync(_icon.sprite, _currentEquipment, msg.Cost, msg.PlayerCoins, _sender);
+            });
+            //_OnClose();
         }
 
         public void _OnClose()
         {
             gameObject.SetActive(false);
         }
-    }
+
+        public async Task ActivateUpgradeVFX(ParticleSystem particleSystem)
+        {
+            particleSystem.gameObject.SetActive(true);
+            var animationDuration = Mathf.RoundToInt(particleSystem.main.duration);
+            await Task.Delay(animationDuration * 1000);
+            particleSystem.gameObject.SetActive(false);
+        }
+    } 
 }

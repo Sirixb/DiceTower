@@ -74,6 +74,14 @@ namespace DiceTowerNew {
         public void SetWin(bool isPlayerWin, int value, bool wonRewards)
         {
             _backgroundImage.sprite = isPlayerWin ? (value > 0 || wonRewards ? _backgroundImage_win : _background_middle) : _backgroundImage_lose;
+            if (isPlayerWin)
+            {
+                AudioManager.PlaySound(Consts.IDs.Audio.MusicClip.MX_Stinger_WinRun);
+            }
+            else
+            {
+                AudioManager.PlaySound(Consts.IDs.Audio.MusicClip.MX_Stinger_LoseRun) ;
+            }
 
             _continueButtonText.text = isPlayerWin ? "Continue" : "Continue";
             _titleText.text = isPlayerWin ? (value > 0 || wonRewards ? "Congratulations" : "Room completed") : "Defeat";

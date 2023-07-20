@@ -382,8 +382,12 @@ namespace DiceTowerNew
                     else if(enemy.StateMachineController.name == "Slime_2DElement")
 					{
                         VFXManager.SpawnVFX(Consts.VFX.IDs.Slime_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
-					} 
-					else
+                    }
+                    else if (enemy.StateMachineController.name == "FireElementalLvl1_2D" || enemy.StateMachineController.name == "Dragon")
+                    {
+                        VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
+                    }
+                    else
 					{
 						VFXManager.SpawnVFX(Consts.VFX.IDs.Basic_Enemies_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
 					}
@@ -410,7 +414,7 @@ namespace DiceTowerNew
 
 						PlaySound(enemy, StateMachineAnimationType.Death);
                         VFXManager.SpawnVFX(Consts.VFX.IDs.DeadEnemies, enemy.gameObject.transform.position, enemy.gameObject.transform,null,2f);
-                        VFXManager.DelaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_DeathEnemiesVFX, 2f);
+                        VFXManager.DelaySoundToVFX(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_DeathEnemiesVFX, 2f);
                     }
 					else
 					{
