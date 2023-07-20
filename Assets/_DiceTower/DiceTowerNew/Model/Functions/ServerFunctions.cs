@@ -307,6 +307,7 @@ namespace DiceTowerNew
         public S2C_ReqTower SendTower(C2S_ReqTower msg)
         {
             var response = new S2C_ReqTower();
+            var playerRunData = _db.GetPlayerRunData();
 
             if (_db.GetIsFTUE())
             {
@@ -426,26 +427,22 @@ namespace DiceTowerNew
                 }
 
                 // Map Configuration
+                var floorInfo = _db.GetCurrentFloorInfo();
+                response.FloorInfo = floorInfo;
                 response.TowerInfo = towerInfo;
                 _db.WriteCurrentTowerInfo(towerInfo);
 
-                var playerData = _db.GetPlayerData();
-                var playerRunData = _db.GetPlayerRunData();
-
                 // Set Player Run Data equipment according the last registered equipment (past runs)
+                var playerData = _db.GetPlayerData();
                 playerRunData.Equipment = playerData.Equipment;
                 playerRunData.TotalCoins = _db.GetCurrency()[CurrencyType.CO];
                 playerRunData.Life = 20;
-                playerRunData.SetCompletedRoomDimesion(towerInfo.Floors.Length);
-                _db.WritePlayerRunData(playerRunData);
-
-                var floorInfo = _db.GetCurrentFloorInfo();
-
-                response.FloorInfo = floorInfo;
-
+                
                 response.Success = ErrorCode.Success;
             }
 
+            playerRunData.SetCompletedRoomDimesion(response.TowerInfo.Floors.Length);
+            _db.WritePlayerRunData(playerRunData);
             return response;
         }
 
