@@ -44,6 +44,7 @@ namespace DiceTowerNew
         public NPCController SpawnNPC(NPCRoomData data)
         {
             var npcController = _poolManager.Spawn<NPCController>(
+                TypeUtils.GetNPCType(data.ConversationsModel.NPCType),
                 PoolType.NPCPool,
                 Consts.IDs.GetNPCAssetBundleID(data.ConversationsModel.NPCType),
                 parent: npcParent);

@@ -60,7 +60,7 @@ namespace DiceTowerNew
             {
                 var stateAnimationModel = m_stateMachineDatabase?.GetStateAnimationModel(SkeletonAnimation.SkeletonDataAsset, stateMachineAnimationType);
                 if (stateAnimationModel is not null)
-                { 
+                {
                     entryState = CurrentState?.SetAnimation(
                         stateAnimationModel.StateTrack,
                         stateAnimationModel.GetRandom(),
@@ -68,9 +68,14 @@ namespace DiceTowerNew
 
                     // If the animation is Idle, set a random time to avoid that all characters start at the same time
                     if (stateMachineAnimationType is StateMachineAnimationType.Idle && entryState.Loop)
-                    { 
+                    {
                         entryState.TrackTime = Random.Range(entryState.AnimationStart, entryState.AnimationEnd);
                     }
+                }
+                else
+                {
+                    Debug.LogWarning($"<color=red>There isn't any {stateMachineAnimationType.ToString()} skeleton animation into database that match with the skeleton {SkeletonAnimation.SkeletonDataAsset.name}</color>");
+                    return;
                 }
 
                 entryState.Start += (x) => onStartAnimations?.Invoke(stateMachineAnimationType);

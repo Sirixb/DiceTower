@@ -338,7 +338,7 @@ public class PlayfabAnalytics : MonoBehaviour
             OutcomeType.Loss => Consts.IDs.Analytics.RunEnd.OutcomeType.Loss,
             OutcomeType.None or _ => "None",
         };
-        
+
         var auxOutcome = outcome switch
         {
             Outcome.BossDefeated => Consts.IDs.Analytics.RunEnd.Outcome.BossDefeated,
@@ -349,9 +349,16 @@ public class PlayfabAnalytics : MonoBehaviour
         };
 
         var auxTotalRooms = towerRooms.SelectMany(x => x.RoomTypes).Count();
-        var auxTotalRoomsSuccess = clearedRooms.Where(x => x is not RoomType.None)?.ToDictionary(
-            x => $"floor_{Array.IndexOf(clearedRooms, x)}",
-            x => x.ToString()) ?? new();
+
+        var roomsCleared = clearedRooms.Where(x => x is not RoomType.None)?.ToArray();
+        var auxTotalRoomsSuccess = new Dictionary<string, string>();
+        if (roomsCleared is not null and { Length: > 0 })
+        { 
+            for (int i = 0; i < roomsCleared.Count(); i++)
+            {
+                auxTotalRoomsSuccess.Add($"floor_{i}", roomsCleared[i].ToString());
+            }
+        }
         var auxTotalCoinsEarned = acumulatedCurrencyMoves.earned;
         var auxTotalCoinsSpend = acumulatedCurrencyMoves.spend;
 
@@ -376,6 +383,29 @@ public class PlayfabAnalytics : MonoBehaviour
                 { "total_coins_earned", auxTotalCoinsEarned },
                 { "total_coins_spent", auxTotalCoinsSpend }
             });
+    }
+
+    public void UpdateRoomEnded(ActivityResultType outcome, string roomType, string[] obstacles,
+                                int coinsSpent, int coinsEarnt)
+    {
+        var obtaclesQuantity = 0;
+
+        if (obstacles != null)
+        {
+            obtaclesQuantity = obstacles.Length;
+        }
+
+        _instance.SendPlayerEventUnified(Consts.IDs.Analytics.RoomEnded,
+            new Dictionary<string, object>()
+            {
+                { "room_outcome", outcome.ToString()  },
+                { "room_type",  roomType },
+                { "obstacle_id", obstacles },
+                { "obstacle_quantity", obtaclesQuantity },
+                { "coins_spent", coinsSpent },
+                { "coins_earnt", coinsEarnt },
+            });
+
     }
     #endregion
 }

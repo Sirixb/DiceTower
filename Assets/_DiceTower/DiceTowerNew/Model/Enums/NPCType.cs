@@ -4,6 +4,6 @@ namespace DiceTowerNew
     {
         None = 0,
         Monk = 1,
-       // Princess = 2
+        Princess = 2
     }
 }

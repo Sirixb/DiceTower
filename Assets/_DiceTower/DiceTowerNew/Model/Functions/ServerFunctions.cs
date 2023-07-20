@@ -457,6 +457,8 @@ namespace DiceTowerNew
             var towerInfo = _db.GetCurrentTowerInfo();
             var playerRunData = _db.GetPlayerRunData();
 
+            var roomType = towerInfo.Floors[floorInfo.FloorIndex].RoomTypes[floorInfo.RoomIndex];
+            playerRunData.SetCompletedRoom(floorInfo.FloorIndex, roomType);
 
             if (floorInfo.FloorIndex + 1 < towerInfo.Floors.Length)
             {
@@ -468,9 +470,6 @@ namespace DiceTowerNew
                 res.IsTowerComplete = true;
                 playerRunData.OutCome = Outcome.BossDefeated;
             }
-
-            var roomType = towerInfo.Floors[floorInfo.FloorIndex].RoomTypes[floorInfo.RoomIndex];
-            playerRunData.SetCompletedRoom(floorInfo.FloorIndex, roomType);
 
             _db.WritePlayerRunData(playerRunData);
             _db.WriteFloorInfo(floorInfo.FloorIndex, floorInfo.RoomIndex);
@@ -789,6 +788,7 @@ namespace DiceTowerNew
                 rooms[floorIndex][roomIndex] = room;
 
                 _db.WriteRoomsData(rooms);
+
             }
 
             //TODO: ---- Remove this, life should not be restarted!---------------
@@ -1315,7 +1315,8 @@ namespace DiceTowerNew
                 response.Success = ErrorCode.Success;
                 response.ResultInfo = new CombatRoomResult()
                 {
-                    ActivityResultType = PlayerActivityResult
+                    ActivityResultType = PlayerActivityResult,
+                    CoinsSpent = 1,
                 };
                 _db.WritePlayerRunData(playerRunData);
                 return response;
@@ -1450,7 +1451,8 @@ namespace DiceTowerNew
                 RoomStartingLife = playerRunData.RoomStartingLife,
                 RoomStartingCoins = playerRunData.RoomStartingCoins,
                 Bet = playerRunData.Bet,
-                Rewards = rewards
+                Rewards = rewards,
+                Enemies = _db.GetCurrentEnemiesInCombat().ToArray()
             };
 
             response.Success = ErrorCode.Success;
@@ -1878,7 +1880,7 @@ namespace DiceTowerNew
             // If the result still in progress, return only the status and register it
             if (PlayerActivityResult is ActivityResultType.InProccess)
             {
-                response.ResultInfo = new CombatRoomResult()
+                response.ResultInfo = new PVPRoomResult()
                 {
                     ActivityResultType = PlayerActivityResult
                 };
@@ -1986,7 +1988,7 @@ namespace DiceTowerNew
                 playerRunData.TotalEnemiesBeaten += enemyDefeated;
                 _db.WritePlayerRunData(playerRunData);
 
-                response.ResultInfo = new CombatRoomResult()
+                response.ResultInfo = new PVPRoomResult()
                 {
                     ActivityResultType = PlayerActivityResult,
                     TotalCoins = goldCurrencyData,
@@ -1997,7 +1999,8 @@ namespace DiceTowerNew
                     RoomStartingLife = playerRunData.RoomStartingLife,
                     RoomStartingCoins = playerRunData.RoomStartingCoins,
                     Bet = playerRunData.Bet,
-                    Rewards = rewards
+                    Rewards = rewards,
+                    Enemies = _db.GetCurrentEnemiesInCombat()
                 };
                 return response;
             }
@@ -2098,10 +2101,12 @@ namespace DiceTowerNew
             // If the result still in progress, return only the status and register it
             if (PlayerActivityResult is ActivityResultType.InProccess)
             {
-                response.ResultInfo = new CombatRoomResult()
+                response.ResultInfo = new BossRoomResult()
                 {
-                    ActivityResultType = PlayerActivityResult
+                    ActivityResultType = PlayerActivityResult,
+                    Enemies = _db.GetCurrentEnemiesInCombat().ToArray()
                 };
+
                 _db.WritePlayerRunData(playerRunData);
                 return response;
             }
@@ -2173,7 +2178,7 @@ namespace DiceTowerNew
                 playerRunData.TotalEnemiesBeaten += enemyDefeated;
                 _db.WritePlayerRunData(playerRunData);
 
-                response.ResultInfo = new CombatRoomResult()
+                response.ResultInfo = new BossRoomResult()
                 {
                     ActivityResultType = PlayerActivityResult,
                     TotalCoins = goldCurrencyData,

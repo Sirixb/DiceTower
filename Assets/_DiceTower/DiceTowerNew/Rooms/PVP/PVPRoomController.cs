@@ -163,9 +163,6 @@ namespace DiceTowerNew
                     case PVPStealResultType.NemesisStolen:
                         await EventsNotifier.OnTriggerEvent(this, GameEvent.OnStealResult, msg.StealResultType);
 
-                        var auxQuantity = msg.AmountStolen;
-                        var auxStartKeyBalance = msg.RunData.RoomStartingCoins;
-
                         CheckRoomActivityStatus();
                         break;
 
