@@ -455,6 +455,8 @@ namespace DiceTowerNew
             var towerInfo = _db.GetCurrentTowerInfo();
             var playerRunData = _db.GetPlayerRunData();
 
+            var roomType = towerInfo.Floors[floorInfo.FloorIndex].RoomTypes[floorInfo.RoomIndex];
+            playerRunData.SetCompletedRoom(floorInfo.FloorIndex, roomType);
 
             if (floorInfo.FloorIndex + 1 < towerInfo.Floors.Length)
             {
@@ -466,9 +468,6 @@ namespace DiceTowerNew
                 res.IsTowerComplete = true;
                 playerRunData.OutCome = Outcome.BossDefeated;
             }
-
-            var roomType = towerInfo.Floors[floorInfo.FloorIndex].RoomTypes[floorInfo.RoomIndex];
-            playerRunData.SetCompletedRoom(floorInfo.FloorIndex, roomType);
 
             _db.WritePlayerRunData(playerRunData);
             _db.WriteFloorInfo(floorInfo.FloorIndex, floorInfo.RoomIndex);
