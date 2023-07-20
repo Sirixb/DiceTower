@@ -376,6 +376,10 @@ namespace DiceTowerNew
 
             _netSender.ReqPVPCombatRoomActivityResult(msg =>
             {
+                if (msg.ResultInfo.ActivityResultType == ActivityResultType.PlayerVictory)
+                {
+                    EventsNotifier.OnTriggerEvent(this, GameEvent.OnCombatWin);
+                }
                 OnGetCombatRoomActivityRequest(msg);
             });
         }
