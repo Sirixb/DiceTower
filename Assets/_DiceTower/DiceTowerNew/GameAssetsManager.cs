@@ -44,6 +44,29 @@ namespace DiceTowerNew
 
             return null;
         }
+
+        /// <summary>
+        /// Loads a prefab with the given object ID.
+        /// </summary>
+        /// <param name="objectID">The object ID of the prefab to be loaded.</param>
+        /// <typeparam name="T">The type of MonoBehaviour of the prefab.</typeparam>
+        /// <returns>Returns a prefab of type T.</returns>
+        public MonoBehaviour LoadPrefab(Type type, string objectID)
+        {
+            if (!_addressableDictionary.ContainsKey(objectID))
+            {
+                _addressableDictionary.Add(objectID, Addressables.LoadAssetAsync<GameObject>(objectID));
+            }
+
+            _addressableDictionary[objectID].WaitForCompletion();
+            if (_addressableDictionary[objectID].Status == AsyncOperationStatus.Succeeded)
+            {
+                return _addressableDictionary[objectID].Result.GetComponent(type) as MonoBehaviour;
+            }
+
+            return null;
+        }
+
         /// <summary>
         /// Loads a Sprite from the given container and ID.
         /// </summary>

@@ -11,164 +11,164 @@ using UnityEngine.Analytics;
 
 namespace DiceTowerNew
 {
-	public class GameplayManager : GameSystemBase
-	{
-		private IRoomBase _currentRoom;
+    public class GameplayManager : GameSystemBase
+    {
+        private IRoomBase _currentRoom;
 
-		// [SerializeField] private TopUIManager _topUIManager;
-		[SerializeField] private PersistentTopUIManager _topUIManager;
-		[SerializeField] private TowerMapController _towerMapController;
-		[SerializeField] private RunActivityResultUIControl _runUIControl;
-		[SerializeField] private TowerSelectionUIControl _towerSelectionUIControl;
-		[SerializeField] private GameObject backButton;
+        // [SerializeField] private TopUIManager _topUIManager;
+        [SerializeField] private PersistentTopUIManager _topUIManager;
+        [SerializeField] private TowerMapController _towerMapController;
+        [SerializeField] private RunActivityResultUIControl _runUIControl;
+        [SerializeField] private TowerSelectionUIControl _towerSelectionUIControl;
+        [SerializeField] private GameObject backButton;
 
         [SerializeField] private Camera _mainCamera;
-		[SerializeField] private Canvas _canvasRoom;
+        [SerializeField] private Canvas _canvasRoom;
 
-		private RoomsControllersContainer _roomsContainer;
+        private RoomsControllersContainer _roomsContainer;
 
-		public override void OnInit()
-		{
-			_roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager, DialogueSystemController, EventsNotifier);
-            
-			EventsNotifier.CreateEvent(this, GameEvent.OnLevelSelectionScreenEnter);
-			EventsNotifier.CreateEvent(this, GameEvent.OnTowerEnd);
+        public override void OnInit()
+        {
+            _roomsContainer = new RoomsControllersContainer(NetSender, _mainCamera, AssetManager, DialogueSystemController, EventsNotifier);
+
+            EventsNotifier.CreateEvent(this, GameEvent.OnLevelSelectionScreenEnter);
+            EventsNotifier.CreateEvent(this, GameEvent.OnTowerEnd);
 
             _towerMapController.OnInit(NetSender, PoolManager);
             _towerMapController.OnLoadRoom = OnLoadRoom;
 
-			NetSender.ReqTower(TowerType.Classic, S2C_ReqTower);
+            NetSender.ReqTower(TowerType.Classic, S2C_ReqTower);
 
             // _topUIManager?.Configure(NetSender);
         }
 
-		private void OnLoadRoom(int floorIndex, int roomIndex,int towerindex)
-		{
-			NetSender.ReqGeneratedRoom(floorIndex, roomIndex, towerindex, S2C_ReqGeneratedRoom);
-		}
+        private void OnLoadRoom(int floorIndex, int roomIndex, int towerindex)
+        {
+            NetSender.ReqGeneratedRoom(floorIndex, roomIndex, towerindex, S2C_ReqGeneratedRoom);
+        }
 
-		private void S2C_ReqTower(S2C_ReqTower msg)
-		{
+        private void S2C_ReqTower(S2C_ReqTower msg)
+        {
             _towerMapController.BuildTower(msg);
-		}
+        }
 
-		private void S2C_ReqGeneratedRoom(S2C_ReqGeneratedRoom response)
-		{
-			_currentRoom = _roomsContainer.GetRoom(response.Room.GetType());
-			if (_currentRoom != null)
-			{
-				NetSender.ReqPlayerRunData(msg =>
-				{
-					_towerMapController.HideMap();
-					if (_currentRoom is CombatRoomController or PVPRoomController or BossRoomController)
-					{ 
-						_topUIManager.Hide();
-					}
-										
-					_currentRoom.OnInitialized(msg.RunData, response.Room, PoolManager, _canvasRoom, OnRoomActivityFinished);
-				});
-			}
-			else
-			{
-				Debug.Log("The room for this game doesn't exist");
-			}
-		}
+        private void S2C_ReqGeneratedRoom(S2C_ReqGeneratedRoom response)
+        {
+            _currentRoom = _roomsContainer.GetRoom(response.Room.GetType());
+            if (_currentRoom != null)
+            {
+                NetSender.ReqPlayerRunData(msg =>
+                {
+                    _towerMapController.HideMap();
+                    if (_currentRoom is CombatRoomController or PVPRoomController or BossRoomController)
+                    {
+                        _topUIManager.Hide();
+                    }
 
-		[SerializeField] GameObject fieldDataPrefab;
-		[SerializeField] Transform parent;
-		[SerializeField] List<RunEquipmentUI> RunEquipments = new List<RunEquipmentUI>();
-		[SerializeField] GameObject runEquipmentPanel;
+                    _currentRoom.OnInitialized(msg.RunData, response.Room, PoolManager, _canvasRoom, OnRoomActivityFinished);
+                });
+            }
+            else
+            {
+                Debug.Log("The room for this game doesn't exist");
+            }
+        }
 
-		public void ShowEquipment()
-		{
-			NetSender.ReqCurrentEquipmentRunData((msg) =>
-			{
-				if (RunEquipments.Count <= 0)
-				{
-					for (int i = 0; i < msg.equipment.Count; i++)
-					{
-						GameObject panelObject = Instantiate(fieldDataPrefab, parent);
-						RunEquipmentUI _runEquipmentUI = panelObject.GetComponent<RunEquipmentUI>();
-						RunEquipments.Add(_runEquipmentUI);
-					}
-				}
-				for (int i = 0; i < RunEquipments.Count; i++)
-				{
-					RunEquipments[i].ShowCurrentEquipment(msg.equipment[i], AssetManager);
-				}
-				runEquipmentPanel.gameObject.SetActive(true);
-			});
-		}
+        [SerializeField] GameObject fieldDataPrefab;
+        [SerializeField] Transform parent;
+        [SerializeField] List<RunEquipmentUI> RunEquipments = new List<RunEquipmentUI>();
+        [SerializeField] GameObject runEquipmentPanel;
 
-		private void OnRoomActivityFinished(ActivityResult result)
-		{
-			_currentRoom.UI.ResultControl.ShowResult(AssetManager, result, () => CheckRewards(result));
-			//if (result.IsPlayerWin)
-			//{
-			//    _currentRoom.UI.ResultControl.ShowResult(result, () => CheckRewards(result));
-			//}
-			//else
-			//{
-			//    NetSender.ReqEndRun((msg) =>
-			//    {
-			//        ShowRunSummaryUI(msg.Result);
-			//    });
-			//}
-		}
+        public void ShowEquipment()
+        {
+            NetSender.ReqCurrentEquipmentRunData((msg) =>
+            {
+                if (RunEquipments.Count <= 0)
+                {
+                    for (int i = 0; i < msg.equipment.Count; i++)
+                    {
+                        GameObject panelObject = Instantiate(fieldDataPrefab, parent);
+                        RunEquipmentUI _runEquipmentUI = panelObject.GetComponent<RunEquipmentUI>();
+                        RunEquipments.Add(_runEquipmentUI);
+                    }
+                }
+                for (int i = 0; i < RunEquipments.Count; i++)
+                {
+                    RunEquipments[i].ShowCurrentEquipment(msg.equipment[i], AssetManager);
+                }
+                runEquipmentPanel.gameObject.SetActive(true);
+            });
+        }
 
-		// Test method, remove
-		private void CheckRewards(ActivityResult result)
-		{
-			SendResultPlayfab(result);
+        private void OnRoomActivityFinished(ActivityResult result)
+        {
+            _currentRoom.UI.ResultControl.ShowResult(AssetManager, result, () => CheckRewards(result));
+            //if (result.IsPlayerWin)
+            //{
+            //    _currentRoom.UI.ResultControl.ShowResult(result, () => CheckRewards(result));
+            //}
+            //else
+            //{
+            //    NetSender.ReqEndRun((msg) =>
+            //    {
+            //        ShowRunSummaryUI(msg.Result);
+            //    });
+            //}
+        }
+
+        // Test method, remove
+        private void CheckRewards(ActivityResult result)
+        {
+            SendResultPlayfab(result);
 
             if (result.ActivityResultType is ActivityResultType.PlayerVictory)
-			{
-				if (result.Rewards is not null and { Length: > 0 })
-				{
-					if (result.Rewards[0] is EquipmentReward)
-					{
-						var reward = (EquipmentReward)result.Rewards[0];
+            {
+                if (result.Rewards is not null and { Length: > 0 })
+                {
+                    if (result.Rewards[0] is EquipmentReward)
+                    {
+                        var reward = (EquipmentReward)result.Rewards[0];
 
-						if (reward.IsEquip)
-						{
-							OnWinResult(result);
-							NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
-							{
-								Debug.Log("replace equipment: " + reward.Value.Name);
-							});
-							return;
-						}
-					}
-					//	else if (result.Rewards[0] is CurrencyReward)
-					//	{
-					//		var reward = (CurrencyReward)result.Rewards[0];
+                        if (reward.IsEquip)
+                        {
+                            OnWinResult(result);
+                            NetSender.ReqReplaceEquipment(reward.Type, reward.Value, (msg) =>
+                            {
+                                Debug.Log("replace equipment: " + reward.Value.Name);
+                            });
+                            return;
+                        }
+                    }
+                    //	else if (result.Rewards[0] is CurrencyReward)
+                    //	{
+                    //		var reward = (CurrencyReward)result.Rewards[0];
 
-					//		// TODO: Remove. This operation has to be done in the server.
-					//		// Here due the treasure room data is calculated in client side.
-					//		NetSender.ReqAddCurrency(reward.Type, reward.Amount, (msg) =>
-					//		{
-					//			Debug.Log($"Adds currency: {reward.Type}, " + reward.Amount);
-					//			OnWinResult(result);
-					//		});
-					//		//---------------
-					//		return;
-					//	}
+                    //		// TODO: Remove. This operation has to be done in the server.
+                    //		// Here due the treasure room data is calculated in client side.
+                    //		NetSender.ReqAddCurrency(reward.Type, reward.Amount, (msg) =>
+                    //		{
+                    //			Debug.Log($"Adds currency: {reward.Type}, " + reward.Amount);
+                    //			OnWinResult(result);
+                    //		});
+                    //		//---------------
+                    //		return;
+                    //	}
 
-					//	Debug.Log("Reward of type: " + result.Rewards[0].GetType().Name);
-					//}
-				}
+                    //	Debug.Log("Reward of type: " + result.Rewards[0].GetType().Name);
+                    //}
+                }
 
-				OnWinResult(result);
-			}
-			else if (result.ActivityResultType is ActivityResultType.PlayerLose)
-			{
-				ShowRunSummaryUI();
-			}
-		}
+                OnWinResult(result);
+            }
+            else if (result.ActivityResultType is ActivityResultType.PlayerLose)
+            {
+                ShowRunSummaryUI();
+            }
+        }
 
 
-		private void SendResultPlayfab(ActivityResult result)
-		{
+        private void SendResultPlayfab(ActivityResult result)
+        {
             if (result.ActivityResultType == ActivityResultType.PlayerVictory ||
                 result.ActivityResultType == ActivityResultType.PlayerLose)
             {
@@ -182,14 +182,17 @@ namespace DiceTowerNew
                     case TreasureRoomActivityResult treasure:
                         roomType = "treasure";
 
-                        for (int i = 0; i < treasure.Rewards.Length; i++)
+                        if (treasure.Rewards != null)
                         {
-                            var reward = treasure.Rewards[i];
-
-                            if (reward is CurrencyReward)
+                            for (int i = 0; i < treasure.Rewards.Length; i++)
                             {
-                                var currency = (reward as CurrencyReward);
-                                coinsEarnt += currency.Amount;
+                                var reward = treasure.Rewards[i];
+
+                                if (reward is CurrencyReward)
+                                {
+                                    var currency = (reward as CurrencyReward);
+                                    coinsEarnt += currency.Amount;
+                                }
                             }
                         }
                         break;
@@ -206,7 +209,10 @@ namespace DiceTowerNew
 
                         coinsEarnt = boss.CoinsObtained;
                         coinsSpent = boss.LostCoins;
-                        obstacles = boss.Enemies.Select(x => (x as NonHumanEnemyData).Race.ToString()).ToArray();
+                        if(boss.Enemies != null)
+                        {
+                            obstacles = boss.Enemies.Select(x => (x as NonHumanEnemyData)?.Race.ToString() ?? default)?.ToArray() ?? null;
+                        }
 
                         break;
                     case CombatRoomResult combat: // combat should always came last.
@@ -219,14 +225,18 @@ namespace DiceTowerNew
                         break;
                     case NPCRoomResult npc:
                         roomType = "npc";
-                        for (int i = 0; i < npc.Rewards.Length; i++)
-                        {
-                            var reward = npc.Rewards[i];
 
-                            if (reward is CurrencyReward)
+                        if (npc.Rewards != null)
+                        {
+                            for (int i = 0; i < npc.Rewards.Length; i++)
                             {
-                                var currency = (reward as CurrencyReward);
-                                coinsEarnt += currency.Amount;
+                                var reward = npc.Rewards[i];
+
+                                if (reward is CurrencyReward)
+                                {
+                                    var currency = (reward as CurrencyReward);
+                                    coinsEarnt += currency.Amount;
+                                }
                             }
                         }
 
@@ -241,71 +251,71 @@ namespace DiceTowerNew
 
         // After the result is shown and the user clicks continue.
         private void OnWinResult(ActivityResult result)
-		{
-			//if (result.IsPlayerWin)
-			{
-				Debug.Log("Player wins");
-				NetSender.ReqTowerNextFloor((msg) =>
-				{
-					if (msg.Success == ErrorCode.Success)
-					{
-						if (!msg.IsTowerComplete)
-						{
-							_towerMapController.UpdateRoomTowerNodes(msg.FloorIndex);
-							_topUIManager.Show();
-							_currentRoom?.OnClosed();
-							_towerMapController.ShowMap();
+        {
+            //if (result.IsPlayerWin)
+            {
+                Debug.Log("Player wins");
+                NetSender.ReqTowerNextFloor((msg) =>
+                {
+                    if (msg.Success == ErrorCode.Success)
+                    {
+                        if (!msg.IsTowerComplete)
+                        {
+                            _towerMapController.UpdateRoomTowerNodes(msg.FloorIndex);
+                            _topUIManager.Show();
+                            _currentRoom?.OnClosed();
+                            _towerMapController.ShowMap();
 
-							switch (PlayerPrefs.GetInt("Dungeon", 0))
-							{
-								case 0:
-									AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat);
-									break;
-								case 1:
-									AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat_Tower2);
-									break;
-								case 2:
-									AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat_Tower3);
-									break;
-								default:
-									AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat);
-									break;
-							}
-						}
-						else
-						{
-							Debug.Log("Tower completed");
+                            switch (PlayerPrefs.GetInt("Dungeon", 0))
+                            {
+                                case 0:
+                                    AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat);
+                                    break;
+                                case 1:
+                                    AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat_Tower2);
+                                    break;
+                                case 2:
+                                    AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat_Tower3);
+                                    break;
+                                default:
+                                    AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat);
+                                    break;
+                            }
+                        }
+                        else
+                        {
+                            Debug.Log("Tower completed");
                             ShowRunSummaryUI();
-						}
-					}
-					else
-					{
-						Debug.LogError("Cannot have next floor, terminal error");
-					}
+                        }
+                    }
+                    else
+                    {
+                        Debug.LogError("Cannot have next floor, terminal error");
+                    }
 
-				});
-			}
-			//else
-			//{
-			//    _clientSender.ReqRunLost((msg) =>
-			//    {
-			//        Debug.Log("Player loses");
+                });
+            }
+            //else
+            //{
+            //    _clientSender.ReqRunLost((msg) =>
+            //    {
+            //        Debug.Log("Player loses");
 
-			//        ShowRunEndUI(result);
-			//        //--_towerMapController.ShowMap();
-			//    });
-			//}
-		}
+            //        ShowRunEndUI(result);
+            //        //--_towerMapController.ShowMap();
+            //    });
+            //}
+        }
 
-		private void ShowRunSummaryUI()
-		{
+        private void ShowRunSummaryUI()
+        {
             NetSender.ReqPlayerRunData(msg =>
-			{
-				NetSender.ReqEndRun((endRunResult) =>
-				{
-					_runUIControl.ShowResult(AssetManager, endRunResult.Result, () =>
-					{
-						var auxRunID = msg.RunData.RunID;
+            {
+                NetSender.ReqEndRun((endRunResult) =>
+                {
+                    _runUIControl.ShowResult(AssetManager, endRunResult.Result, () =>
+                    {
+                        var auxRunID = msg.RunData.RunID;
                         var auxEndedLife = msg.RunData.Life;
                         var auxCurrentCoins = msg.RunData.TotalCoins;
 
@@ -336,38 +346,38 @@ namespace DiceTowerNew
                             auxOutcome,
                             auxClearedRooms);
 
-						_currentRoom?.OnClosed();
-						ScreenManager.GoTo(ScreenCategory.Home);
+                        _currentRoom?.OnClosed();
+                        ScreenManager.GoTo(ScreenCategory.Home);
 
-						PoolManager.DestroyPools();
+                        PoolManager.DestroyPools();
 
-						// TODO: remove this, 
-						_towerSelectionUIControl.gameObject.SetActive(true);
+                        // TODO: remove this, 
+                        _towerSelectionUIControl.gameObject.SetActive(true);
 
-						EventsNotifier.OnTriggerEvent(this, GameEvent.OnTowerEnd);
-					});
-				});
+                        EventsNotifier.OnTriggerEvent(this, GameEvent.OnTowerEnd);
+                    });
+                });
             });
 
-			_topUIManager.Show();
-		}
+            _topUIManager.Show();
+        }
 
-		public override void OnExit()
-		{
+        public override void OnExit()
+        {
 
-		}
+        }
 
 
         public void OnDisable()
         {
-			backButton?.SetActive(false);
-			_towerSelectionUIControl.gameObject.SetActive(true);
-		}
+            backButton?.SetActive(false);
+            _towerSelectionUIControl.gameObject.SetActive(true);
+        }
 
         public void Update()
-		{
-			_currentRoom?.Update();
-		}
+        {
+            _currentRoom?.Update();
+        }
 
     }
 }

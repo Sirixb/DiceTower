@@ -119,7 +119,8 @@ namespace DiceTowerNew
 
             // NPCs
             public const string
-               MonkUIAssetBundleID = "TheLostMonk_UI";
+               MonkUIAssetBundleID = "TheLostMonk_UI",
+               PrincessUIAssetBundleID = "TheBratPrincess_UI";
 
             public const string WarlockBossEnemy2DAssetBundleID = "WarlockBoss_2D";
 
@@ -230,6 +231,8 @@ namespace DiceTowerNew
                 {
                     case NPCType.Monk:
                         return MonkUIAssetBundleID;
+                    case NPCType.Princess:
+                        return PrincessUIAssetBundleID;
                     case NPCType.None or _:
                         throw new ArgumentOutOfRangeException(nameof(npcType), npcType, null);
                 }
