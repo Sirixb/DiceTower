@@ -130,7 +130,7 @@ namespace DiceTowerNew
                         _sender.ReqEquipmentUpgradeCost(equipment.EquipmentType, equipment.EquipValue, (msg) =>
                         {
                             Debug.Log("Show popup");
-                            _popup.Show(icon, equipment, msg.Cost, msg.PlayerCoins);
+                            _popup.ShowAsync(icon, equipment, msg.Cost, msg.PlayerCoins,_sender);
                         });
                     };
                 }
