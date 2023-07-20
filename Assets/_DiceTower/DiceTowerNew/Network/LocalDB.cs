@@ -106,7 +106,7 @@ namespace DiceTowerNew
 
             _playerData = new PlayerData()
             {
-                Life = 10,
+                Life = 20,
                 Equipment = equipment,
                 Hero = new HeroData() { Hero = HeroType.Warrior },
                 Intuition = 0
@@ -121,8 +121,14 @@ namespace DiceTowerNew
                 //_playerRunData = JsonConvert.DeserializeObject<PlayerRunData>(data["playerRunData"]);
                 _isFTUE = JsonConvert.DeserializeObject<bool>(data["isFTUE"]);
                 _currencies = JsonConvert.DeserializeObject<Dictionary<CurrencyType, int>>(data["currencies"]);
-                _unlockedEquipment = JsonConvert.DeserializeObject<List<Equipment>>(data["unlockedEquipment"]);
                 _equipmentDatabase = JsonConvert.DeserializeObject<Dictionary<EquipmentType, List<Equipment>>>(data["equipmentDatabase"]);
+                
+                var unlockedEquipmentReferences = JsonConvert.DeserializeObject<List<Equipment>>(data["unlockedEquipment"]);
+                _unlockedEquipment = _equipmentDatabase
+                    ?.SelectMany(x => x.Value)
+                    ?.Distinct()
+                    ?.Where(x => unlockedEquipmentReferences.Any(y => y.EquipmentType == x.EquipmentType && y.EquipValue.Name == x.EquipValue.Name))
+                    ?.ToList();
             }
 
             var classicTowerLayout = new TowerLayout()
@@ -469,6 +475,7 @@ namespace DiceTowerNew
                     equipment.Dices[i] = dieFace;
                 }
             }
+            SaveCurrentState();
         }
 
         public EquipmentUpgradeCost GetEquipUpgradeCost(EquipmentType type, AbstractEnum value)

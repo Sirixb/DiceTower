@@ -30,6 +30,19 @@ namespace DiceTowerNew
             _mapUI.Init(_roomsData, OnRoomNodeClick);
 
             UpdateRoomTowerNodes(towerData.TowerInfo.CurrentFloor);
+
+            _clientMsgSender.ReqPlayerRunData(msg =>
+            {
+                _clientMsgSender.ReqGetCurrency(result => 
+                { 
+                    PlayfabAnalytics._instance.UpdateRunStarted(
+                        msg.RunData.Life,
+                        result.Currency[CurrencyType.CO],
+                        _roomsData, 
+                        msg.RunData.HeroType,
+                        msg.RunData.Equipment);
+                });
+            });
         }
 
         [SerializeField] int _lastFloor;

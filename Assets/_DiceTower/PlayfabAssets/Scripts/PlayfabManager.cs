@@ -4,6 +4,7 @@ using UnityEngine;
 
 using System.Collections;
 using System.Collections.Generic;
+using DiceTowerNew;
 
 public class PlayfabManager : MonoBehaviour
 {
@@ -69,6 +70,8 @@ public class PlayfabManager : MonoBehaviour
     private void OnLoginSuccess(LoginResult result)
     {
         bool auxIsFirstOpen = false;
+
+        PlayerPrefs.SetString(Consts.IDs.Analytics.PlayerPrefs.PlayerID, result.PlayFabId);
 
         if (result.NewlyCreated)
         {

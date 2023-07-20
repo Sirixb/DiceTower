@@ -148,6 +148,9 @@ namespace DiceTowerNew {
     public class S2C_ReqUpgradeEquipment : S2C_ResponseBase
     {
         public EquipmentUpgradeCost Cost { get; set; }
+        public int InitialLevel { get; set; }
+        public int CurrenLevel { get; set; }
+
     }
 
     [Serializable]

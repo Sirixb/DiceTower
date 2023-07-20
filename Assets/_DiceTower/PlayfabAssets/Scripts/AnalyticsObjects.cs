@@ -53,14 +53,14 @@ public class AnalyticsObjects
     //player starts a new tower run:
     private Dictionary<string, object> run_started = new Dictionary<string, object> {
             { "run_id", "" },
-            { "tower_id", "" },
-            { "run_start_balance", "" },
+            //{ "tower_id", "" },
+            //{ "run_start_balance", "" },
             { "run_player_start_balance", "" },
             { "run_start_lives", "" },
             { "tower_type", "" },
             { "tower_rooms", "" },
             { "hero_type", "" },
-            { "hero_start_stats", "" }, //value = Json list ???
+            //{ "hero_start_stats", "" }, //value = Json list ???
             { "hero_start_equipment", "" } //value = Json list ???
         };
     public Dictionary<string, object> _run_started { get { return run_started; } set { run_started = value; } }
