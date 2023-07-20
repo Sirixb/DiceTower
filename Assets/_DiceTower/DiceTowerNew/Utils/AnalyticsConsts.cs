@@ -1,3 +1,6 @@
+using System;
+using static DiceTowerNew.Consts.IDs.Analytics;
+
 namespace DiceTowerNew
 {
     public static partial class Consts 

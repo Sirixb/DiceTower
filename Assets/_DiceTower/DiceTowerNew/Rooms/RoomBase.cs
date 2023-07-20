@@ -83,7 +83,7 @@ namespace DiceTowerNew
         {
             if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
             {
-                if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory || aditionalPredicate != null ? aditionalPredicate.Invoke() : false)
+                if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory || (aditionalPredicate?.Invoke() ?? true))
                 {
                     var equipmentsReward = msg.ResultInfo.Rewards
                         ?.Where(x => x is EquipmentReward)
@@ -130,7 +130,6 @@ namespace DiceTowerNew
                                         ($"{item.Type.ToString()}_{item.Value.Name}", "reward_equipment"),
                                         !isMoreThanOneEquipment,
                                         endBalance: auxEndKeyBalance);
-
                                 }
                             }
                         });
@@ -142,7 +141,7 @@ namespace DiceTowerNew
                         clientSender.ReqPlayerRunData(req =>
                         {
                             var auxQuantity = coinsReward.Sum(x => x.Amount);
-                            var auxStartKeyBalance = req.RunData.RoomStartingCoins;
+                            var auxEndKeyBalance = req.RunData.TotalCoins;
 
                             // Send the analytics
                             PlayfabAnalytics._instance.UpdateCommodity(
@@ -150,8 +149,8 @@ namespace DiceTowerNew
                                 TransactionType.Receive,
                                 auxQuantity,
                                 ("reward", "reward_coins"),
-                                isUsingSharedTransactionID,
-                                startBalance: auxStartKeyBalance);
+                                !isUsingSharedTransactionID,
+                                endBalance: auxEndKeyBalance);
                         });
                     }
                 }

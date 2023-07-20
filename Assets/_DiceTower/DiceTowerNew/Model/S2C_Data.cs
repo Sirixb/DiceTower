@@ -257,6 +257,5 @@ namespace DiceTowerNew {
     {
 		public bool IsFTUE { get; set; }
 		public FTUEData FTUEData { get; set; }
-
 	}
 }

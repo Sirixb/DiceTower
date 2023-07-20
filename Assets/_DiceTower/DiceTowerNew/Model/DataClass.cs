@@ -176,6 +176,7 @@ namespace DiceTowerNew
     [Serializable]
     public class RunResult : ActivityResult
     {
+        public TowerInfo TowerInfo{ get; set; }
         public int TotalCoins { get; set; }
         public int TotalEnemiesBeaten { get; set; }
     }
@@ -1057,6 +1058,7 @@ namespace DiceTowerNew
     [Serializable]
     public class PlayerRunData : ICloneable
     {
+        public string RunID { get; set; }
         public bool IsRunWin { get; set; }
 
         public int TotalCoins { get; set; }
@@ -1073,19 +1075,45 @@ namespace DiceTowerNew
         public PlayerEquipment Equipment { get; set; }
         public List<RewardInfo> RewardsObtained { get; set; }
         public List<PlayerResources> Resources { get; set; }
+        [JsonProperty] public RoomType[] ClearedRooms { get; set; }
+
+        public Outcome OutCome { get; set; }
+        public OutcomeType OutComeType { get; set; }
 
 
-        public PlayerRunData()
+        public int TotalCoinsEarned { get; set; }
+        public int TotalCoinsSpend { get; set; }
+
+
+        public PlayerRunData(string runID)
         {
+            RunID = runID;
             RewardsObtained = new List<RewardInfo>();
             Resources = new List<PlayerResources>();
             Equipment = new PlayerEquipment();
             HeroType = HeroType.Warrior;
+            OutCome = Outcome.None;
+            OutComeType = OutcomeType.None;
         }
 
         public object Clone()
         {
             return MemberwiseClone();
+        }
+
+        public void SetCompletedRoomDimesion(int dimension)
+        {
+            ClearedRooms = new RoomType[dimension];
+        }
+        
+        public void SetCompletedRoom(int floor, RoomType roomType)
+        {
+            if (floor >= ClearedRooms.Length)
+            {
+                return;
+            }
+
+            ClearedRooms[floor] = roomType;
         }
     }
 
@@ -1292,6 +1320,7 @@ namespace DiceTowerNew
 
     public enum RoomType
     {
+        None = 0,
         Combat,
         Treasure,
         NPC,

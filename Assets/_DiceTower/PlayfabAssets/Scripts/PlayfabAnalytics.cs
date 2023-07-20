@@ -1,18 +1,15 @@
 using DiceTowerNew;
 using DiceTowerNew.Analytics;
-using EasyMobile;
 using Newtonsoft.Json;
 using PlayFab;
 using PlayFab.ClientModels;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text.RegularExpressions;
 using UnityEngine;
-using static DiceTowerNew.Consts.IDs.Analytics.RunEnd;
 using HeroType = DiceTowerNew.HeroType;
-using Outcome = DiceTowerNew.Analytics.Outcome;
-using OutcomeType = DiceTowerNew.Analytics.OutcomeType;
+using Outcome = DiceTowerNew.Outcome;
+using OutcomeType = DiceTowerNew.OutcomeType;
 using PlayerPrefs = UnityEngine.PlayerPrefs;
 using TransactionType = DiceTowerNew.Analytics.TransactionType;
 
@@ -104,13 +101,13 @@ public class PlayfabAnalytics : MonoBehaviour
             Body = auxPlayFabEvent.infoData,
             EventName = auxPlayFabEvent.eventID
         },
-        OnEventWritten,
+        _response => OnEventWritten(_response, auxPlayFabEvent.eventID),
         errorCallback => Debug.LogError(errorCallback.GenerateErrorReport()));
     }
 
-    private void OnEventWritten(WriteEventResponse response)
+    private void OnEventWritten(WriteEventResponse response, string eventID)
     {
-        Debug.Log($"<color=green>Event Written!</color>\n\n <color=cyan>{JsonConvert.SerializeObject(response, Formatting.Indented)}</color>");
+        Debug.Log($"<color=cyan>Analytic Event Registered: <b>{eventID}</b></color>\n\n <color=magenta>{JsonConvert.SerializeObject(response, Formatting.Indented)}</color>");
         //Debug.Log("Event " + response.ToJson() + " Written!");
         //eventCounter++;
         //Debug.Log($"Event Written {eventCounter}".ToColor(HtmlColor.Olive));
@@ -168,7 +165,7 @@ public class PlayfabAnalytics : MonoBehaviour
                 { "time_open_play", Time.realtimeSinceStartup }
             });
 
-        Debug.Log("Exit Game 02");
+        
     }
 
     public void UpdateTotalOpenGame()
@@ -227,25 +224,23 @@ public class PlayfabAnalytics : MonoBehaviour
 
         // Get the auxiliar by player prefs
         var transactionCount = PlayerPrefs.GetInt(Consts.IDs.Analytics.PlayerPrefs.Transaction, 0);
-        var auxTransactionID = string.Empty;
+
+        // Get the player id
+        var playerID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.PlayerID);
 
         // Only if the transaction is stacking, the transaction id is increased
         if (isTransactionStacking)
         {
             // Increase transaction count
             transactionCount += 1;
-
-            // Join the transaction id with the transaction count
-            auxTransactionID = $"T{transactionCount}";
-
-            // Get the player id
-            var playerID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.PlayerID);
-
-            // Concatenate the transaction id with the player id
-            auxTransactionID = string.Concat(new string[] { auxTransactionID, "_", playerID, });
-
             PlayerPrefs.SetInt(Consts.IDs.Analytics.PlayerPrefs.Transaction, transactionCount);
         }
+
+        // Join the transaction id with the transaction count
+        var auxTransactionID = $"T{transactionCount}";
+
+        // Concatenate the transaction id with the player id
+        auxTransactionID = string.Concat(new string[] { auxTransactionID, "_", playerID, });
 
         // Send the analytics
         _instance.SendPlayerEventUnified(
@@ -263,19 +258,9 @@ public class PlayfabAnalytics : MonoBehaviour
             });
     }
     
-    public void UpdateRunStarted(int runStartingLife, int currentCoins, TowerFloorInfo[] towerRooms, HeroType heroType, PlayerEquipment heroStartEquipment)
+    public void UpdateRunStarted(string runID, int runStartingLife, int currentCoins, TowerFloorInfo[] towerRooms, HeroType heroType, PlayerEquipment heroStartEquipment)
     {
-        var auxRunID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.Run, "run_0");
-
-        // Only if the run is stacking, the run id is increased
-        var auxRunIDSplitedArray = auxRunID.Split('_').ToList();
-
-        auxRunIDSplitedArray[1] = (int.Parse(auxRunIDSplitedArray[1]) + 1).ToString();
-        auxRunIDSplitedArray.Insert(1, "_");
-
-        auxRunID = string.Concat(auxRunIDSplitedArray);
-        PlayerPrefs.SetString(Consts.IDs.Analytics.PlayerPrefs.Run, auxRunID);
-
+        var auxRunID = runID;
         var auxStartingLives = runStartingLife;
         var auxPlayerBalance = new { keys = PlayerPrefs.GetInt("Keys", 0), coins = currentCoins };
         var auxTowerType = PlayerPrefs.GetInt("Dungeon", 0) switch
@@ -306,6 +291,7 @@ public class PlayfabAnalytics : MonoBehaviour
             new Dictionary<string, object>()
             {
                 { "run_id", auxRunID },
+                { "tower_id", auxTowerType },
                 { "run_start_lives", auxStartingLives },
                 { "run_player_start_balance", auxPlayerBalance },
                 { "tower_type", auxTowerType },
@@ -315,22 +301,12 @@ public class PlayfabAnalytics : MonoBehaviour
             });
     }
 
-    public void UpdateRunEnded(int runEndedLife, int currentCoins, (int left, int cleared) rooms, TowerFloorInfo[] towerRooms, HeroType heroType, PlayerEquipment heroEndEquipment, OutcomeType outcomeType, Outcome outcome)
+    public void UpdateRunEnded(string runID, int runEndedLife, int currentCoins, (int spend, int earned) acumulatedCurrencyMoves, (int left, int cleared) rooms, TowerFloorInfo[] towerRooms, HeroType heroType, PlayerEquipment heroEndEquipment, OutcomeType outcomeType, Outcome outcome, RoomType[] clearedRooms)
     {
-        var auxRunID = PlayerPrefs.GetString(Consts.IDs.Analytics.PlayerPrefs.Run, "run_0");
-
-        // Only if the run is stacking, the run id is increased
-        var auxRunIDSplitedArray = auxRunID.Split('_').ToList();
-
-        auxRunIDSplitedArray[1] = (int.Parse(auxRunIDSplitedArray[1]) + 1).ToString();
-        auxRunIDSplitedArray.Insert(1, "_");
-
-        auxRunID = string.Concat(auxRunIDSplitedArray);
-        PlayerPrefs.SetString(Consts.IDs.Analytics.PlayerPrefs.Run, auxRunID);
-
+        var auxRunID = runID;
         var auxEndLives = runEndedLife;
         var auxPlayerBalance = new { keys = PlayerPrefs.GetInt("Keys", 0), coins = currentCoins };
-        var auxTowerType = PlayerPrefs.GetInt("Dungeon", 0) switch
+        var auxTowerID = PlayerPrefs.GetInt("Dungeon", 0) switch
         {
             0 => "garden",
             1 => "ice",
@@ -372,26 +348,33 @@ public class PlayfabAnalytics : MonoBehaviour
             Outcome.None or _ => "None",
         };
 
+        var auxTotalRooms = towerRooms.SelectMany(x => x.RoomTypes).Count();
+        var auxTotalRoomsSuccess = clearedRooms.Where(x => x is not RoomType.None)?.ToDictionary(
+            x => $"floor_{Array.IndexOf(clearedRooms, x)}",
+            x => x.ToString()) ?? new();
+        var auxTotalCoinsEarned = acumulatedCurrencyMoves.earned;
+        var auxTotalCoinsSpend = acumulatedCurrencyMoves.spend;
+
         // Send the analytics
         _instance.SendPlayerEventUnified(
             Consts.IDs.Analytics.RunEnded,
             new Dictionary<string, object>()
             {
                 { "run_id", auxRunID },
+                { "tower_id", auxTowerID },
                 { "run_player_end_balance", auxPlayerBalance },
                 { "run_end_lives", auxEndLives },
                 { "tower_rooms_left_quantity", auxRoomLeftQuantity },
                 { "tower_rooms_cleared_quantity", auxRoomClearedQuantity },
                 { "tower_rooms", auxTowerRooms },
-                { "tower_type", auxTowerType },
                 { "hero_type", auxHeroType },
                 { "hero_end_equipment", auxHeroEndEquipment },
                 { "run_outcome_type", auxOutcomeType },
                 { "run_outcome", auxOutcome },
-                { "total_rooms", 0 },
-                { "total_rooms_success", 0 },
-                { "total_coins_earned", 0 },
-                { "total_coins_spent", 0 }
+                { "total_rooms", auxTotalRooms },
+                { "total_rooms_success", auxTotalRoomsSuccess },
+                { "total_coins_earned", auxTotalCoinsEarned },
+                { "total_coins_spent", auxTotalCoinsSpend }
             });
     }
     #endregion
