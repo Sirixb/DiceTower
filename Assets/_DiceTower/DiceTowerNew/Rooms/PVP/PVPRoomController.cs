@@ -28,6 +28,7 @@ namespace DiceTowerNew
             EventsNotifier.CreateEvent(this, GameEvent.OnEnterPVPRoom);
             EventsNotifier.CreateEvent(this, GameEvent.OnPVpPlayerIntentions);
             EventsNotifier.CreateEvent(this, GameEvent.OnStealResult);
+            EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
 
             RoomMusic = Consts.IDs.Audio.MusicClip.M_Combat;
         }
@@ -375,6 +376,10 @@ namespace DiceTowerNew
 
             _netSender.ReqPVPCombatRoomActivityResult(msg =>
             {
+                if (msg.ResultInfo.ActivityResultType == ActivityResultType.PlayerVictory)
+                {
+                    EventsNotifier.OnTriggerEvent(this, GameEvent.OnCombatWin);
+                }
                 OnGetCombatRoomActivityRequest(msg);
             });
         }
