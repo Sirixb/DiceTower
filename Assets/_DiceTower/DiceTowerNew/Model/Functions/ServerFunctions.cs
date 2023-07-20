@@ -319,9 +319,11 @@ namespace DiceTowerNew
                     Floors = new TowerFloorInfo[]
                     {
                         new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
-                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Treasure } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
                         new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.PVP } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
                         new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } },
+                        //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Treasure } },
                     }
                 };
 
@@ -527,22 +529,25 @@ namespace DiceTowerNew
                             {
                                 if (floorIndex == 0)
                                 {
-                                    var race = towerLayout.EnemiesRaces[0];
-
-                                    var weakness = _db.GetEnemyWeakness(race);
-
-                                    enemies = new NonHumanEnemyData[] { new GoblinEnemyData(0,0) { Weakness = weakness } };                                    
+                                    enemies = new NonHumanEnemyData[] {
+                                        new GoblinEnemyData(0,0)
+                                    };                                    
                                 }
                                 else if (floorIndex == 1)
                                 {
-                                    var goblinRace = towerLayout.EnemiesRaces[0];
-                                    var goblinArcherRace = towerLayout.EnemiesRaces[1];
-
                                     enemies = new NonHumanEnemyData[]
                                     {
-                                        new GoblinEnemyData(0,0) { Weakness = _db.GetEnemyWeakness(goblinRace)},
-                                        new GoblinArcherEnemyData(1,0) { Weakness = _db.GetEnemyWeakness(goblinArcherRace)},
-                                        new GoblinEnemyData(2,0) { Weakness = _db.GetEnemyWeakness(goblinRace)},
+                                        new GoblinEnemyData(0,0),
+                                        new GoblinEnemyData(1,0),
+                                    };
+                                }
+                                else if (floorIndex == 3)
+                                {
+                                    enemies = new NonHumanEnemyData[]
+                                    {
+                                        new GoblinEnemyData(0,0),
+                                        new GoblinEnemyData(1,0),
+                                        new GoblinEnemyData(2,0),
                                     };
                                 }
                             }
@@ -1326,7 +1331,7 @@ namespace DiceTowerNew
                     var floorIndex = _db.GetCurrentFloorInfo().FloorIndex;
 
                     // If the player is in the first floor, get a random equipment reward
-                    if (currentRoomData is CombatRoomData && floorIndex == 0)
+                    if (currentRoomData is CombatRoomData && (floorIndex == 0 || floorIndex == 1))
                     { 
                         // Recover the bet coins and get the same quantity too
                         earnedCoins = playerRunData.Bet.GetBet * 2;
@@ -1338,6 +1343,24 @@ namespace DiceTowerNew
                                 Amount = earnedCoins
                             }
                         };
+                    }
+                    else if (currentRoomData is CombatRoomData && floorIndex == 3)
+                    {
+                        var randomReward = GetSpecificEquipmentReward(EquipmentType.Sword, 2);
+                        rewards = new RewardInfo[] { randomReward };
+
+                        // Recover the bet coins
+                        earnedCoins = playerRunData.Bet.GetBet;
+
+                        if (randomReward is EquipmentReward)
+                        {
+                            var equipment = randomReward as EquipmentReward;
+
+                            UnityEngine.Debug.Log("Unlocks equipment!");
+                            _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
+                        }
+
+                        playerRunData.RewardsObtained.Add(randomReward);
                     }
                 }
                 else
@@ -1921,21 +1944,18 @@ namespace DiceTowerNew
                         // If the player accepts the fight at start, the bet is double (recover the initial bet and win the same amount)
                         if (_db.GetIsFTUE())
                         {
-                            var randomReward = GetSpecificEquipmentReward(EquipmentType.Sword,2);
-                            rewards = new RewardInfo[] { randomReward };
-
-                            // Recover the bet coins
-                            earnedCoins = playerRunData.Bet.GetBet;
-
-                            if (randomReward is EquipmentReward)
+                            earnedCoins = playerRunData.Bet.GetBet * 2;
+                            goldCurrencyData += earnedCoins;
+                            rewards = new RewardInfo[]
                             {
-                                var equipment = randomReward as EquipmentReward;
+                                new CurrencyReward()
+                                {
+                                    Type = CurrencyType.CO,
+                                    Amount = earnedCoins
+                                }
+                            };
 
-                                UnityEngine.Debug.Log("Unlocks equipment!");
-                                _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
-                            }
-
-                            playerRunData.RewardsObtained.Add(randomReward);
+                            playerRunData.RewardsObtained.AddRange(rewards);
                         }
                         else
                         {

@@ -28,7 +28,7 @@ namespace DiceTowerNew
             EventsNotifier.CreateEvent(this, GameEvent.OnEnterPVPRoom);
             EventsNotifier.CreateEvent(this, GameEvent.OnPVpPlayerIntentions);
             EventsNotifier.CreateEvent(this, GameEvent.OnStealResult);
-            EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
+            EventsNotifier.CreateEvent(this, GameEvent.OnPvpCombatWins);
 
             RoomMusic = Consts.IDs.Audio.MusicClip.M_Combat;
         }
@@ -38,8 +38,6 @@ namespace DiceTowerNew
             base.OnInitialized(runData, roomData);
 
             RoomUI.Initialize(_netSender, _assetsManager);
-
-            EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
 
             // Yield necessary to wait monobehaviour Start functions complete their calls
             await Task.Yield();
@@ -376,12 +374,17 @@ namespace DiceTowerNew
 
             _netSender.ReqPVPCombatRoomActivityResult(msg =>
             {
-                if (msg.ResultInfo.ActivityResultType == ActivityResultType.PlayerVictory)
-                {
-                    EventsNotifier.OnTriggerEvent(this, GameEvent.OnCombatWin);
-                }
+                CallOnWinEvent(msg);
                 OnGetCombatRoomActivityRequest(msg);
             });
+        }
+
+        public async void CallOnWinEvent(S2C_ReqRoomResult msg)
+        {
+            if (msg.ResultInfo.ActivityResultType == ActivityResultType.PlayerVictory)
+            {
+                await EventsNotifier.OnTriggerEvent(this, GameEvent.OnPvpCombatWins);
+            }
         }
 
         protected override void OnClosed()
@@ -391,7 +394,7 @@ namespace DiceTowerNew
             _stealResult = PVPStealResultType.None;
             Debug.Log("Closing PVP room");
 
-            EventsNotifier.DeleteEvent(this, GameEvent.OnCombatWin);
+            EventsNotifier.DeleteEvent(this, GameEvent.OnPvpCombatWins);
 
         }
     }

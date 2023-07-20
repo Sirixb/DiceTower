@@ -233,8 +233,11 @@ namespace DiceTowerNew
                        "Welcome to the Battle room!",
                        "Just roll the dice and see how the battle flows! \n \nIt happens automatically",
                        "Bad start eh? \n \nThe difference between rolls will be the damage received by the loser, got it?",
+                       "You bested him! \nThe amount of coins won is based on your bet!",
+                       "Did you know you can squeeze more coins out of your enemies?",
                        "Double the bet for a higher reward. But enemies will roll higher values.",
                        "You bested him! \nThe amount of coins won is based on your bet!",
+                       "Oh a sword! It's better than the basic one \n \nThe gear you have equipped changes your dice!",
                     }
                 }
             };
@@ -258,7 +261,6 @@ namespace DiceTowerNew
                     {
                        "Oh A thief trying to get our loot... \n \nLet's give him a taste of his own medicine!",
                        "You got cought. We have to fight him now!",
-                       "Oh a sword! It's better than the basic one \n \nThe gear you have equipped changes your dice!",
                        "Close one eh? Now you have a sweet loot for yourself",
                     }
                 }
