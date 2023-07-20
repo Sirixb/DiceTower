@@ -209,7 +209,10 @@ namespace DiceTowerNew
 
                         coinsEarnt = boss.CoinsObtained;
                         coinsSpent = boss.LostCoins;
-                        obstacles = boss.Enemies.Select(x => (x as NonHumanEnemyData).Race.ToString()).ToArray();
+                        if(boss.Enemies != null)
+                        {
+                            obstacles = boss.Enemies.Select(x => (x as NonHumanEnemyData)?.Race.ToString() ?? default)?.ToArray() ?? null;
+                        }
 
                         break;
                     case CombatRoomResult combat: // combat should always came last.
