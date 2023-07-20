@@ -20,7 +20,7 @@ namespace DiceTowerNew
         private static Transform _voAudioSourceParent;
 
         private static MonoBehaviour _mono;
-        private static float _musicTransitionSpeed = 3f;
+        public static float _musicTransitionSpeed = 3f;
         private static AudioInfo _prevAudioInfo;
 
         private static Dictionary<AudioInfo, float> _audioTime;
