@@ -665,7 +665,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d3413b639058e043ac84f00e29d42b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <StateMachineController>k__BackingField: {fileID: 750882523000768074}
+  StateMachineSkins: []
   <Type>k__BackingField: 1
   <EnemyUIControl>k__BackingField: {fileID: 8428358896773148574}
 --- !u!114 &8428358896773148574
@@ -680,12 +680,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75c07bf893861944bb7eb9fe51439da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _elementParent: {fileID: 2449333203690956660}
+  <ElementParent>k__BackingField: {fileID: 0}
   _skeletonRendererCustomMaterials: {fileID: 6555775372792058718}
   _uiAnimator: {fileID: 8427912877304820709}
   _turnFeedback: {fileID: 7975247986161482277}
   _damageText: {fileID: 2646538276839468890}
-  _increaseScalePercentageNormalized: 0.2
+  _increaseScalePercentageNormalized: 0.1
 --- !u!1 &5541183920050014516
 GameObject:
   m_ObjectHideFlags: 0
@@ -800,20 +800,13 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 6554c8e9035a051498fb5051491d7324, type: 2}
+    - target: {fileID: 8489207123351474952, guid: b10c1c6d08b451549a65745062b29cb2,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: b10c1c6d08b451549a65745062b29cb2, type: 3}
---- !u!114 &750882523000768074 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7511657637307824181, guid: b10c1c6d08b451549a65745062b29cb2,
-    type: 3}
-  m_PrefabInstance: {fileID: 7085692183102602879}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 413841428f58e7448a35fbd4ff34ab4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!4 &4581252622322388571 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 6757246085637206052, guid: b10c1c6d08b451549a65745062b29cb2,
