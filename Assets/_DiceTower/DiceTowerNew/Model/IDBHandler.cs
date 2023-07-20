@@ -48,7 +48,6 @@ namespace DiceTowerNew
         void WriteGameEventRaisedBefore(GameEvent evt);
 
 
-
         void RestartRunData();
         void WriteCurrentRoomData(IRoomBaseData roomBaseData);
         void WriteUpgradeEquipment(EquipmentType type, AbstractEnum equipValue);
