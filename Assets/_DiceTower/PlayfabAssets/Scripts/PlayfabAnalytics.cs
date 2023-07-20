@@ -377,6 +377,29 @@ public class PlayfabAnalytics : MonoBehaviour
                 { "total_coins_spent", auxTotalCoinsSpend }
             });
     }
+
+    public void UpdateRoomEnded(ActivityResultType outcome, string roomType, string[] obstacles,
+                                int coinsSpent, int coinsEarnt)
+    {
+        var obtaclesQuantity = 0;
+
+        if (obstacles != null)
+        {
+            obtaclesQuantity = obstacles.Length;
+        }
+
+        _instance.SendPlayerEventUnified(Consts.IDs.Analytics.RoomEnded,
+            new Dictionary<string, object>()
+            {
+                { "room_outcome", outcome.ToString()  },
+                { "room_type",  roomType },
+                { "obstacle_id", obstacles },
+                { "obstacle_quantity", obtaclesQuantity },
+                { "coins_spent", coinsSpent },
+                { "coins_earnt", coinsEarnt },
+            });
+
+    }
     #endregion
 }
 

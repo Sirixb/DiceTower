@@ -119,7 +119,9 @@ namespace DiceTowerNew
 		// Test method, remove
 		private void CheckRewards(ActivityResult result)
 		{
-			if (result.ActivityResultType is ActivityResultType.PlayerVictory)
+			SendResultPlayfab(result);
+
+            if (result.ActivityResultType is ActivityResultType.PlayerVictory)
 			{
 				if (result.Rewards is not null and { Length: > 0 })
 				{
@@ -164,8 +166,81 @@ namespace DiceTowerNew
 			}
 		}
 
-		// After the result is shown and the user clicks continue.
-		private void OnWinResult(ActivityResult result)
+
+		private void SendResultPlayfab(ActivityResult result)
+		{
+            if (result.ActivityResultType == ActivityResultType.PlayerVictory ||
+                result.ActivityResultType == ActivityResultType.PlayerLose)
+            {
+                var roomType = string.Empty;
+                var coinsSpent = 0;
+                var coinsEarnt = 0;
+                var obstacles = default(string[]);
+
+                switch (result)
+                {
+                    case TreasureRoomActivityResult treasure:
+                        roomType = "treasure";
+
+                        for (int i = 0; i < treasure.Rewards.Length; i++)
+                        {
+                            var reward = treasure.Rewards[i];
+
+                            if (reward is CurrencyReward)
+                            {
+                                var currency = (reward as CurrencyReward);
+                                coinsEarnt += currency.Amount;
+                            }
+                        }
+                        break;
+                    case PVPRoomResult pvp:
+                        roomType = "pvp";
+
+                        coinsEarnt = pvp.CoinsObtained;
+                        coinsSpent = pvp.LostCoins;
+                        obstacles = pvp.Enemies.Select(x => (x as HumanEnemyData).EnemyType.ToString()).ToArray();
+
+                        break;
+                    case BossRoomResult boss:
+                        roomType = "boss";
+
+                        coinsEarnt = boss.CoinsObtained;
+                        coinsSpent = boss.LostCoins;
+                        obstacles = boss.Enemies.Select(x => (x as NonHumanEnemyData).Race.ToString()).ToArray();
+
+                        break;
+                    case CombatRoomResult combat: // combat should always came last.
+                        roomType = "combat";
+
+                        coinsEarnt = combat.CoinsObtained;
+                        coinsSpent = combat.LostCoins;
+                        obstacles = combat.Enemies.Select(x => (x as NonHumanEnemyData).Race.ToString()).ToArray(); ;
+
+                        break;
+                    case NPCRoomResult npc:
+                        roomType = "npc";
+                        for (int i = 0; i < npc.Rewards.Length; i++)
+                        {
+                            var reward = npc.Rewards[i];
+
+                            if (reward is CurrencyReward)
+                            {
+                                var currency = (reward as CurrencyReward);
+                                coinsEarnt += currency.Amount;
+                            }
+                        }
+
+                        break;
+                }
+
+                PlayfabAnalytics._instance.UpdateRoomEnded(result.ActivityResultType, roomType, obstacles,
+                                                           coinsSpent, coinsEarnt);
+            }
+
+        }
+
+        // After the result is shown and the user clicks continue.
+        private void OnWinResult(ActivityResult result)
 		{
 			//if (result.IsPlayerWin)
 			{
