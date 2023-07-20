@@ -30,9 +30,42 @@ namespace DiceTowerNew
                     public const string Equipment = "equipments";
                 }
 
+                public static partial class RunEnd
+                {
+                    public static partial class OutcomeType
+                    {
+                        public const string Win = "win";
+                        public const string Loss = "loss";
+                    }
+                    
+                    public static partial class Outcome
+                    {
+                        public const string BossDefeated = "boss_defeated";
+                        public const string OutOfCoins = "out_of_coins";
+                        public const string OutOfLives = "out_of_lives";
+                        public const string Quit = "quit";
+                    }
+                }
+
+                public static partial class TowerType
+                {
+                    public const string Garden = "garden";
+                    public const string Ice = "ice";
+                    public const string RockAndFire = "rockAndFire";
+                }
+                
+                public static partial class HeroType
+                {
+                    public const string Warrior = "warrior";
+                    public const string Wizard = "wizard";
+                    public const string Thief = "thief";
+                }
+
                 public static partial class PlayerPrefs
                 {
                     public const string Transaction = "transaction_id";
+                    public const string PlayerID = "player_id";
+                    public const string Run = "run_id";
                 }
             }
         }

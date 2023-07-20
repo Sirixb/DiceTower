@@ -294,6 +294,13 @@ namespace DiceTowerNew
                 var auxQuantity = 1;
                 var auxStartKeyBalance = PlayerPrefs.GetInt("Keys", 0);
                 var auxEndKeyBalance = auxStartKeyBalance + auxQuantity;
+                var auxReferenceID = PlayerPrefs.GetInt("Dungeon", 0) switch
+                {
+                    0 => Consts.IDs.Analytics.TowerType.Garden,
+                    1 => Consts.IDs.Analytics.TowerType.Ice,
+                    2 => Consts.IDs.Analytics.TowerType.RockAndFire,
+                    _ => throw new NotImplementedException(),
+                };
 
                 // Save the new keys balance
                 PlayerPrefs.SetInt("Keys", auxEndKeyBalance);
@@ -303,7 +310,7 @@ namespace DiceTowerNew
                     CommodityID.Key,
                     TransactionType.Receive,
                     auxQuantity,
-                    ("tower_completed", "Keys obtained on tower completed"),
+                    (auxReferenceID, "tower_completed" ),
                     false,
                     startBalance: auxStartKeyBalance);
                 

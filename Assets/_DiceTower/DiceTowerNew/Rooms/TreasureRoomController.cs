@@ -105,7 +105,7 @@ namespace DiceTowerNew
                         CommodityID.Coin,
                         TransactionType.Receive,
                         auxQuantity,
-                        ("room_treasure_coins", "Reward obtained by roulette prize"),
+                        ("reward", "treasure_coins"),
                         startBalance: auxStartKeyBalance);
                 });
             }
@@ -124,13 +124,14 @@ namespace DiceTowerNew
                 {
                     var auxQuantity = 1;
                     var auxEndKeyBalance = req.UnlockedEquipment.Length;
+                    var rewardEquipment = reward as EquipmentReward;
 
                     // Send the analytics
                     PlayfabAnalytics._instance.UpdateCommodity(
                         CommodityID.Equipment,
                         TransactionType.Receive,
                         auxQuantity,
-                        ("room_treasure_equipment", "Reward obtained by roulette prize"),
+                        ($"{rewardEquipment.Type.ToString()}_{rewardEquipment.Value.Name}", "treasure_equipment"),
                         startBalance: auxEndKeyBalance);
                 });
             }
