@@ -37,6 +37,7 @@ namespace DiceTowerNew
                 Intro,
                 ShowHandUpgradeMoveUpgradeScreen,
                 ShowUpgradeSword,
+                ExplainUpgradeSword,
                 ShowOnUpgradedSword,
                 ShowFinal
             };
@@ -123,7 +124,7 @@ namespace DiceTowerNew
                 OnPlayfabSendStep(Consts.IDs.FTUE.UpgradeSteps.OpenUpgradeWindow);
 
                 _itemButton.onClick.RemoveAllListeners();
-                Mediator.ShowHandCursor(new Vector2(169, -601));
+                Mediator.HideHandCursor();
                 _upgradeWindowCloseButton.gameObject.SetActive(false);
                 _itemButton.gameObject.SetActive(false);
 
@@ -131,9 +132,28 @@ namespace DiceTowerNew
             }
         }
 
+        private async Task ExplainUpgradeSword()
+        {
+            OnStartRecordStep();
+
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+            Mediator.ScreenBlockerEnable(true);
+
+            await Task.Delay(300);
+            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
+
+            Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+            {
+                Mediator.ShowHandCursor(new Vector2(169, -601));
+                OnNextStep();
+            });
+        }
+
         private async Task ShowOnUpgradedSword()
         {
             OnStartRecordStep();
+
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             Mediator.ScreenBlockerEnable(false);
 
