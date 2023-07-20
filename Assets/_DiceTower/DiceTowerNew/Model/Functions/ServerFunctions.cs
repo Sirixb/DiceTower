@@ -351,9 +351,9 @@ namespace DiceTowerNew
 
                 var roomTypeProbabilities = new Dictionary<RoomType, float>
                 {
-                    //{ RoomType.Combat, 0.6f },
-                    //{ RoomType.PVP, 0.2f },
-                    //{ RoomType.Treasure, 0.1f },
+                    { RoomType.Combat, 0.6f },
+                    { RoomType.PVP, 0.2f },
+                    { RoomType.Treasure, 0.1f },
                     { RoomType.NPC, 0.1f },
                 };
 
@@ -2081,7 +2081,7 @@ namespace DiceTowerNew
             // If the result still in progress, return only the status and register it
             if (PlayerActivityResult is ActivityResultType.InProccess)
             {
-                response.ResultInfo = new CombatRoomResult()
+                response.ResultInfo = new BossRoomResult()
                 {
                     ActivityResultType = PlayerActivityResult,
                     Enemies = _db.GetCurrentEnemiesInCombat().ToArray()
@@ -2158,7 +2158,7 @@ namespace DiceTowerNew
                 playerRunData.TotalEnemiesBeaten += enemyDefeated;
                 _db.WritePlayerRunData(playerRunData);
 
-                response.ResultInfo = new CombatRoomResult()
+                response.ResultInfo = new BossRoomResult()
                 {
                     ActivityResultType = PlayerActivityResult,
                     TotalCoins = goldCurrencyData,

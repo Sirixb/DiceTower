@@ -55,6 +55,7 @@ namespace DiceTowerNew
             RoomUI.Configure(data, _assetManager, _clientSender, PoolManager, _dialogueSystemController, OnTakeDecision);
             _npcInstance = RoomUI.SpawnNPC(data);
             _heroInstance = RoomUI.SpawnHero(data);
+            await Task.Yield();
 
             // Start the conversation when the data is received
             var conversationTitleWithID = RoomData.ConversationsModel.TitleID;
