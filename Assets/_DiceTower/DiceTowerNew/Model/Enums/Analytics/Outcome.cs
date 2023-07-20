@@ -1,4 +1,4 @@
-namespace DiceTowerNew.Analytics
+namespace DiceTowerNew
 {
     public enum Outcome
     {

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine.UIElements;
 
 namespace DiceTowerNew
 {
@@ -428,8 +427,17 @@ namespace DiceTowerNew
 
                 // Map Configuration
                 response.TowerInfo = towerInfo;
-
                 _db.WriteCurrentTowerInfo(towerInfo);
+
+                var playerData = _db.GetPlayerData();
+                var playerRunData = _db.GetPlayerRunData();
+
+                // Set Player Run Data equipment according the last registered equipment (past runs)
+                playerRunData.Equipment = playerData.Equipment;
+                playerRunData.TotalCoins = _db.GetCurrency()[CurrencyType.CO];
+                playerRunData.Life = 20;
+                playerRunData.SetCompletedRoomDimesion(towerInfo.Floors.Length);
+                _db.WritePlayerRunData(playerRunData);
 
                 var floorInfo = _db.GetCurrentFloorInfo();
 
@@ -447,6 +455,8 @@ namespace DiceTowerNew
 
             var floorInfo = _db.GetCurrentFloorInfo();
             var towerInfo = _db.GetCurrentTowerInfo();
+            var playerRunData = _db.GetPlayerRunData();
+
 
             if (floorInfo.FloorIndex + 1 < towerInfo.Floors.Length)
             {
@@ -456,8 +466,13 @@ namespace DiceTowerNew
             {
                 floorInfo.FloorIndex = 0;
                 res.IsTowerComplete = true;
+                playerRunData.OutCome = Outcome.BossDefeated;
             }
 
+            var roomType = towerInfo.Floors[floorInfo.FloorIndex].RoomTypes[floorInfo.RoomIndex];
+            playerRunData.SetCompletedRoom(floorInfo.FloorIndex, roomType);
+
+            _db.WritePlayerRunData(playerRunData);
             _db.WriteFloorInfo(floorInfo.FloorIndex, floorInfo.RoomIndex);
 
             res.Success = ErrorCode.Success;
@@ -469,7 +484,10 @@ namespace DiceTowerNew
 
         public S2C_ReqAbortRoom SendAbortRun()
         {
-            _db.WriteCurrentTowerInfo(null);
+            var playerRunData = _db.GetPlayerRunData();
+            playerRunData.OutCome = Outcome.Quit;
+            _db.WritePlayerRunData(playerRunData);
+
             return new S2C_ReqAbortRoom() { Success = ErrorCode.Success, WasSuccessfullyAborted = true };
         }
 
@@ -670,6 +688,10 @@ namespace DiceTowerNew
                             {
                                 InitialBet = 4,
                             };
+
+                            // Register the starting coins quantity that the player has when enter to the room
+                            rundata.TotalCoins -= rundata.Bet.InitialBet;
+                            _db.WriteCurrency(CurrencyType.CO, rundata.TotalCoins);
                         }
                         break;
                     case RoomType.PVP:
@@ -771,6 +793,9 @@ namespace DiceTowerNew
             //-------------------------
             rundata.RoomStartingLife = rundata.Life;
 
+            // Register the currency change to the acumulated currency moves
+            RegisterCurrencyChange(rundata, rundata.TotalCoins - rundata.RoomStartingCoins);
+
             _db.WriteFloorInfo(floorIndex, roomIndex);
             _db.WritePlayerRunData(rundata);
 
@@ -783,8 +808,8 @@ namespace DiceTowerNew
         public S2C_RunSummary SendEndRun()
         {
             var runData = _db.GetPlayerRunData();
-
             var currency = _db.GetCurrency();
+            runData.OutComeType = runData.IsRunWin ? OutcomeType.Win : OutcomeType.Loss;
 
             var runResult = new RunResult()
             {
@@ -792,7 +817,7 @@ namespace DiceTowerNew
                 TotalEnemiesBeaten = runData.TotalEnemiesBeaten,
                 Rewards = runData.RewardsObtained.ToArray(),
                 TotalCoins = currency[CurrencyType.CO],
-
+                TowerInfo = _db.GetCurrentTowerInfo(),
             };
 
             var response = new S2C_RunSummary()
@@ -803,9 +828,12 @@ namespace DiceTowerNew
             };
 
             var playerData = _db.GetPlayerData();
+
+            // Register the current equipment to use it in the next run
             playerData.Equipment = runData.Equipment;
 
             _db.WritePlayerData(playerData);
+            _db.WritePlayerRunData(runData);
 
             // restart
             _db.RestartRunData();
@@ -816,7 +844,6 @@ namespace DiceTowerNew
         public S2C_ReqDoubleBet SendDoublingBetResult(C2S_ReqDoubleBet msg)
         {
             var runData = _db.GetPlayerRunData();
-
             // Check if the runData or its Bet field have values before use them
             if (runData is not null and { Bet: not null })
             {
@@ -897,6 +924,9 @@ namespace DiceTowerNew
                     // Less the same initial quantity instead the doubled coin value
                     var coinsAmount = currency[CurrencyType.CO] - runData.Bet.InitialBet;
                     runData.TotalCoins = coinsAmount;
+
+                    // Register the currency change to the acumulated currency moves
+                    RegisterCurrencyChange(runData, -runData.Bet.InitialBet);
 
                     _db.WriteCurrency(CurrencyType.CO, coinsAmount);
                 }
@@ -1273,6 +1303,7 @@ namespace DiceTowerNew
             else
             {
                 PlayerActivityResult = ActivityResultType.PlayerLose;
+                playerRunData.OutCome = Outcome.OutOfLives;
             }
 
             // If the result still in progress, return only the status and register it
@@ -1349,6 +1380,9 @@ namespace DiceTowerNew
                 currencyData[CurrencyType.CO] += earnedCoins;
                 playerRunData.TotalCoins = currencyData[CurrencyType.CO];
 
+                // Register the currency change to the acumulated currency moves
+                RegisterCurrencyChange(playerRunData, earnedCoins);
+
                 // Save every currency modification
                 _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO]);
             }
@@ -1389,6 +1423,7 @@ namespace DiceTowerNew
             return response;
         }
 
+        [Obsolete("This function couldn't be used by frontend")]
         public S2C_ResponseBase SendAddCurrency(C2S_ReqAddCurrency msg)
         {
             var currencies = _db.GetCurrency();
@@ -1552,7 +1587,7 @@ namespace DiceTowerNew
                 _db.WriteCurrency(CurrencyType.CO, currentAmount);
                 
                 var playerRunData = _db.GetPlayerRunData();
-                playerRunData.TotalCoins = currentAmount;
+                playerRunData.TotalCoins = currentAmount;             
                 _db.WritePlayerRunData(playerRunData);
             }
 
@@ -1687,6 +1722,11 @@ namespace DiceTowerNew
             // Save the difference of the current coins and the initial bet
             var coinsAmount = currency[CurrencyType.CO] - rundata.Bet.InitialBet;
             _db.WriteCurrency(CurrencyType.CO, coinsAmount);
+            rundata.TotalCoins = currency[CurrencyType.CO];
+
+            // Register the currency change to the acumulated currency moves
+            RegisterCurrencyChange(rundata, -rundata.Bet.InitialBet);
+            _db.WritePlayerRunData(rundata);
 
             return SendDoublingBetResult(msg);
         }
@@ -1749,6 +1789,10 @@ namespace DiceTowerNew
                     InitialBet = 5
                 };
                 _db.WriteCurrency(CurrencyType.CO, goldCurrency - response.RunData.Bet.InitialBet);
+                response.RunData.TotalCoins = _db.GetCurrency()[CurrencyType.CO];
+
+                // Register the currency change to the acumulated currency moves
+                RegisterCurrencyChange(response.RunData, -response.RunData.Bet.InitialBet);
 
                 foreach (var equipment in pvpRoomData.NemesisData.BaseEquipments)
                 {
@@ -1802,6 +1846,7 @@ namespace DiceTowerNew
             else
             {
                 PlayerActivityResult = ActivityResultType.PlayerLose;
+                playerRunData.OutCome = Outcome.OutOfLives;
             }
 
             // If the result still in progress, return only the status and register it
@@ -1857,9 +1902,6 @@ namespace DiceTowerNew
 
                         // Get back the bet coins and add the earned ones
                         goldCurrencyData += earnedCoins;
-
-                        // Save every currency modification
-                        _db.WriteCurrency(CurrencyType.CO, goldCurrencyData);
                     }
                     else if (pvpRoomData.PlayerDecision is PVPPlayerDecision.Steal && pvpRoomData.StealResultType is not PVPStealResultType.FailAndScape)
                     {
@@ -1879,6 +1921,10 @@ namespace DiceTowerNew
                     }
 
                     playerRunData.TotalCoins = goldCurrencyData;
+
+                    // Register the currency change to the acumulated currency moves
+                    RegisterCurrencyChange(playerRunData, earnedCoins);
+
                     _db.WriteCurrency(CurrencyType.CO, goldCurrencyData);
                 }
 
@@ -1987,6 +2033,7 @@ namespace DiceTowerNew
             else
             {
                 PlayerActivityResult = ActivityResultType.PlayerLose;
+                playerRunData.OutCome = Outcome.OutOfLives;
             }
 
 
@@ -2005,6 +2052,8 @@ namespace DiceTowerNew
                 // If the player decided to fight at the begining and the nemesis was defeated, the player won the currency bet and the player don't escape
                 if (PlayerActivityResult is ActivityResultType.PlayerVictory)
                 {
+                    playerRunData.IsRunWin = true;
+
                     var earnedCoins = 0;
                     _db.WriteFTUEValue(false);
 
@@ -2043,10 +2092,12 @@ namespace DiceTowerNew
                     // Get back the bet coins and add the earned ones
                     goldCurrencyData += earnedCoins;
 
-                    // Save every currency modification
-                    _db.WriteCurrency(CurrencyType.CO, goldCurrencyData);
-
                     playerRunData.TotalCoins = goldCurrencyData;
+
+                    // Register the currency change to the acumulated currency moves
+                    RegisterCurrencyChange(playerRunData, earnedCoins);
+
+                    // Save every currency modification
                     _db.WriteCurrency(CurrencyType.CO, goldCurrencyData);
                 }
 
@@ -2175,6 +2226,18 @@ namespace DiceTowerNew
             }
 
             return response;
+        }
+
+        public void RegisterCurrencyChange(PlayerRunData playerRunData, int amount)
+        {
+            if (amount > 0)
+            {
+                playerRunData.TotalCoinsEarned += amount;
+            }
+            else if (amount < 0)
+            {
+                playerRunData.TotalCoinsSpend += Math.Abs(amount);
+            }
         }
     }
 }

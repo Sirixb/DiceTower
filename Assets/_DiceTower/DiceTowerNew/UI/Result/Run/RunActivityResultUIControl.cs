@@ -30,9 +30,10 @@ namespace DiceTowerNew
             _ui.SetTotalCoinsObtained(result.TotalCoins);
             _ui.SetTotalEnemiesBeaten(result.TotalEnemiesBeaten);
 
-            if(result.Rewards != null)
+            var equipmentRewards = result.Rewards?.Where(r => r is EquipmentReward)?.ToArray();
+            if (equipmentRewards is not null and { Length: > 0})
             {
-                _ui.SetTotalEquipmentFound(AssetManager, result.Rewards);
+                _ui.SetTotalEquipmentFound(AssetManager, equipmentRewards);
             }
 
             _ui.OnContinue = () =>

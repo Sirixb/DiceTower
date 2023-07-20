@@ -36,6 +36,7 @@ namespace DiceTowerNew
                 _clientMsgSender.ReqGetCurrency(result => 
                 { 
                     PlayfabAnalytics._instance.UpdateRunStarted(
+                        msg.RunData.RunID,
                         msg.RunData.Life,
                         result.Currency[CurrencyType.CO],
                         _roomsData, 
@@ -55,15 +56,9 @@ namespace DiceTowerNew
                 backEventWithProgress?.Invoke();
             }
             else
-            { 
-                _clientMsgSender.ReqAbortRun(
-                    msg =>
-                    {
-                        backEventWithoutProgress?.Invoke();
-
-                        _poolManager.DestroyPools();
-                        Debug.Log("<color=brown>Tower was aborted successfully</color>");
-                    });
+            {
+                AbortTowerByButton();
+                backEventWithoutProgress?.Invoke();
             }
         }
 
@@ -74,12 +69,50 @@ namespace DiceTowerNew
         /// </summary>
         public void AbortTowerByButton()
         {
-            _clientMsgSender.ReqAbortRun(_msg => 
+            _clientMsgSender.ReqAbortRun(abortResult =>
             {
+                _clientMsgSender.ReqPlayerRunData(msg =>
+                {
+                    _clientMsgSender.ReqEndRun(endRunResult =>
+                    {
+                        var auxRunID = msg.RunData.RunID;
+                        var auxEndedLife = msg.RunData.Life;
+                        var auxCurrentCoins = msg.RunData.TotalCoins;
+
+                        var clearedRoomsAmount = msg.RunData.ClearedRooms?.Where(x => x is not RoomType.None)?.Count() ?? 0;
+                        var leftRoomsAmount = endRunResult.Result.TowerInfo.Floors.Sum(x => x.RoomTypes.Length) - clearedRoomsAmount;
+                        var auxRooms = (Left: leftRoomsAmount, Cleared: clearedRoomsAmount);
+
+                        var auxAccumulatedCurrencyMoves = (Spend: msg.RunData.TotalCoinsSpend, Earned: msg.RunData.TotalCoinsEarned);
+                        var auxTowerFloorInfo = endRunResult.Result.TowerInfo.Floors;
+
+                        var auxHeroType = msg.RunData.HeroType;
+                        var auxPlayerEquipment = msg.RunData.Equipment;
+
+                        var auxOutcomeType = msg.RunData.OutComeType;
+                        var auxOutcome = msg.RunData.OutCome;
+                        var auxClearedRooms = msg.RunData.ClearedRooms;
+
+                        PlayfabAnalytics._instance.UpdateRunEnded(
+                            auxRunID,
+                            auxEndedLife,
+                            auxCurrentCoins,
+                            auxAccumulatedCurrencyMoves,
+                            auxRooms,
+                            auxTowerFloorInfo,
+                            auxHeroType,
+                            auxPlayerEquipment,
+                            auxOutcomeType,
+                            auxOutcome,
+                            auxClearedRooms);
+                    });
+                });
+
                 _poolManager.DestroyPools();
                 Debug.Log("<color=brown>Tower was aborted successfully</color>");
             });
         }
+
 
         public void UpdateRoomTowerNodes(int currentFloor)
         {

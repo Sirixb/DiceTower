@@ -112,7 +112,16 @@ namespace DiceTowerNew
                 Intuition = 0
             };
 
-            _playerRunData = new PlayerRunData() { Life = _playerData.Life, Equipment = _playerData.Equipment };
+            var newRunIDValue = PlayerPrefs.GetInt(Consts.IDs.Analytics.PlayerPrefs.Run, 0) + 1;
+            PlayerPrefs.SetInt(Consts.IDs.Analytics.PlayerPrefs.Run, newRunIDValue);
+
+            // TODO: use PlayerPref temporarily. Use playfab PlayerData instead to save the runID
+            var currentRunID = $"run_{newRunIDValue}";
+            _playerRunData = new PlayerRunData(currentRunID) 
+            { 
+                Life = _playerData.Life, 
+                Equipment = _playerData.Equipment 
+            };
 
             if (File.Exists(Application.persistentDataPath + "SaveData.save"))
             {
@@ -415,7 +424,12 @@ namespace DiceTowerNew
 
             _currentFloorInfo = default;
 
-            _playerRunData = new PlayerRunData()
+            // TODO: use PlayerPref temporarily. Use playfab PlayerData instead to save the runID
+            var newRunIDValue = PlayerPrefs.GetInt(Consts.IDs.Analytics.PlayerPrefs.Run, 0) + 1;
+            PlayerPrefs.SetInt(Consts.IDs.Analytics.PlayerPrefs.Run, newRunIDValue);
+
+            var currentRunID = $"run_{newRunIDValue}";
+            _playerRunData = new PlayerRunData(currentRunID)
             {
                 Life = _playerData.Life,
                 TotalCoins = _currencies[CurrencyType.CO],

@@ -1,4 +1,5 @@
-﻿using DiceTowerNew.Analytics;
+﻿using DiceTower;
+using DiceTowerNew.Analytics;
 using Newtonsoft.Json;
 using PixelCrushers;
 using System;
@@ -159,10 +160,7 @@ namespace DiceTowerNew
 			}
 			else if (result.ActivityResultType is ActivityResultType.PlayerLose)
 			{
-				NetSender.ReqEndRun((msg) =>
-				{
-					ShowRunSummaryUI(msg.Result);
-				});
+				ShowRunSummaryUI();
 			}
 		}
 
@@ -202,11 +200,7 @@ namespace DiceTowerNew
 						else
 						{
 							Debug.Log("Tower completed");
-
-							NetSender.ReqEndRun((msg) =>
-							{
-                                ShowRunSummaryUI(msg.Result);
-							});
+                            ShowRunSummaryUI();
 						}
 					}
 					else
@@ -228,19 +222,56 @@ namespace DiceTowerNew
 			//}
 		}
 
-		private void ShowRunSummaryUI(RunResult result)
+		private void ShowRunSummaryUI()
 		{
-			_runUIControl.ShowResult(AssetManager, result, () =>
+            NetSender.ReqPlayerRunData(msg =>
 			{
-				_currentRoom?.OnClosed();
-				ScreenManager.GoTo(ScreenCategory.Home);
+				NetSender.ReqEndRun((endRunResult) =>
+				{
+					_runUIControl.ShowResult(AssetManager, endRunResult.Result, () =>
+					{
+						var auxRunID = msg.RunData.RunID;
+                        var auxEndedLife = msg.RunData.Life;
+                        var auxCurrentCoins = msg.RunData.TotalCoins;
 
-                PoolManager.DestroyPools();
+                        var clearedRoomsAmount = msg.RunData.ClearedRooms?.Where(x => x is not RoomType.None)?.Count() ?? 0;
+                        var leftRoomsAmount = endRunResult.Result.TowerInfo.Floors.Sum(x => x.RoomTypes.Length) - clearedRoomsAmount;
+                        var auxRooms = (Left: leftRoomsAmount, Cleared: clearedRoomsAmount);
 
-                // TODO: remove this, 
-                _towerSelectionUIControl.gameObject.SetActive(true);
+                        var auxAccumulatedCurrencyMoves = (Spend: msg.RunData.TotalCoinsSpend, Earned: msg.RunData.TotalCoinsEarned);
+                        var auxTowerFloorInfo = endRunResult.Result.TowerInfo.Floors;
 
-				EventsNotifier.OnTriggerEvent(this, GameEvent.OnTowerEnd);
+                        var auxHeroType = msg.RunData.HeroType;
+                        var auxPlayerEquipment = msg.RunData.Equipment;
+
+                        var auxOutcomeType = msg.RunData.OutComeType;
+                        var auxOutcome = msg.RunData.OutCome;
+                        var auxClearedRooms = msg.RunData.ClearedRooms;
+
+                        PlayfabAnalytics._instance.UpdateRunEnded(
+                            auxRunID,
+                            auxEndedLife,
+                            auxCurrentCoins,
+                            auxAccumulatedCurrencyMoves,
+                            auxRooms,
+                            auxTowerFloorInfo,
+                            auxHeroType,
+                            auxPlayerEquipment,
+                            auxOutcomeType,
+                            auxOutcome,
+                            auxClearedRooms);
+
+						_currentRoom?.OnClosed();
+						ScreenManager.GoTo(ScreenCategory.Home);
+
+						PoolManager.DestroyPools();
+
+						// TODO: remove this, 
+						_towerSelectionUIControl.gameObject.SetActive(true);
+
+						EventsNotifier.OnTriggerEvent(this, GameEvent.OnTowerEnd);
+					});
+				});
             });
 
 			_topUIManager.Show();

@@ -33,6 +33,7 @@ namespace DiceTowerNew
         {
             RoomUI.Initialize(_netSender, _assetsManager);
 
+            ShowInitialBetAnalytics(runData);
             base.OnInitialized(runData, roomData);
             await Task.Yield();
 
