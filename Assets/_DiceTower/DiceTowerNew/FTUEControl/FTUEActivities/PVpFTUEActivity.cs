@@ -14,6 +14,7 @@ namespace DiceTowerNew
         [SerializeField] private RectTransform _stealFrameRect;
 
         private GameObject _increaseDifficultyPopup;
+        private GameObject _equipNewEquipmentPopup;
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -190,6 +191,12 @@ namespace DiceTowerNew
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             ListenToEvent(GameEvent.OnCombatWin, Acti);
+
+            _equipNewEquipmentPopup = FindObjectOfType<NewEquipmentUI>(true).gameObject;
+
+            var cancelButton = _equipNewEquipmentPopup.transform.GetChild(1).GetChild(0).GetChild(2).Find("Button_Medium_Ppl").GetComponent<UIButton>();
+
+            cancelButton.interactable = false;
 
             async Task Acti(object a)
             {

@@ -29,8 +29,6 @@ namespace DiceTowerNew
                 ShowBadStart,
                 ShowDoubleYourBet,
                 ShowOnWinBattle,
-                ShowWinBattleNextText,
-                ShowWinBattleFinalText
             };
 
             _combatRoomRootObj = GameObject.Find("CombatRoomUI(Clone)");
@@ -124,26 +122,9 @@ namespace DiceTowerNew
                 Mediator.ScreenBlockerEnable(true);
                 OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(Act);
-
-                async void Act()
-                {
-                    OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.BadStart);
-
-                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
-                    OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
-
-                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
-                    {
-                        Mediator.ScreenBlockerEnable(false);
-                        Mediator.DialogueControl.Hide();
-
-                        await OnNextStep();
-                    });
-                }
-
                 UnlistenEvent(GameEvent.OnDicePairingEnd, ShowBad);
+
+                await OnNextStep();
             }
         }
 
@@ -176,11 +157,29 @@ namespace DiceTowerNew
 
                 //OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
 
+                async void ActTwo()
+                {
+
+                    await Task.Delay(2500);
+
+                    OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.BadStart);
+
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+                    OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
+
+                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                    {
+                        Mediator.DialogueControl.Hide();
+                        await OnNextStep();
+                    });
+                }
+
 
                 UnlistenEvent(GameEvent.OnDoubleBet, Act);
                 swipeUpObj.SetActive(true);
+                ActTwo();
 
-                await OnNextStep();
             }
 
 
@@ -214,50 +213,18 @@ namespace DiceTowerNew
                 {
                     UnlistenEvent(GameEvent.OnCombatWin, Act);
 
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+                    //Mediator.DialogueControl.DialogueButton.onClick.AddListener(FinalTex);
 
-                    await OnNextStep();
+                    Mediator.DialogueControl.Hide();
+                    Mediator.ScreenBlockerEnable(false);
+
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+                    OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.OnWin);
+
                 });
             }
 
-        }
-
-        private async Task ShowWinBattleNextText()
-        {
-            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
-            OnShowNextDialoge(MentorState.Happy, DialoguePosition.Bottom);
-
-            Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
-            {
-                await OnNextStep();
-            });
-
-            //--yield return null;
-        }
-
-        private async Task ShowWinBattleFinalText()
-        {
-            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-            //Mediator.DialogueControl.DialogueButton.onClick.AddListener(FinalTex);
-
-            Mediator.DialogueControl.Hide();
-            Mediator.ScreenBlockerEnable(false);
-
-            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-            OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.OnWin);
-
-            await OnNextStep();
-
-            //async void FinalTex()
-            //{
-            //    Mediator.DialogueControl.Hide();
-            //    Mediator.ScreenBlockerEnable(false);
-
-            //    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-            //    await OnNextStep();
-            //}
-
-            //yield return null;
         }
 
         public override void OnCancelActivity()
