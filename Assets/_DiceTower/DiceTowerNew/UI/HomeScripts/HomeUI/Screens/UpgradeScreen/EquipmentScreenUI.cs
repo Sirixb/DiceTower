@@ -123,16 +123,30 @@ namespace DiceTowerNew
                     var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, Utils.GetEquipmentIconName(type, equipment.EquipValue));
 
                     upgradeUiItem.SetInfo(icon, equipment.Level, true);
-                    upgradeUiItem.SetUpgradeIconEnable(equipment.Level < Consts.MaxEquipmentUpgradeLevel);
 
-                    upgradeUiItem.OnClick = () =>
+                    _sender.ReqEquipmentUpgradeCost(equipment.EquipmentType, equipment.EquipValue, (msg) =>
+                    {
+                        Debug.Log("msg.Cost.Currencies[0].Item2: " + msg.Cost.Currencies[0].Item2 + ", msg.PlayerCoins: " + msg.PlayerCoins);
+                        upgradeUiItem.SetUpgradeIconEnable(equipment.Level < Consts.MaxEquipmentUpgradeLevel && msg.Cost.Currencies[0].Item2 + 4 < msg.PlayerCoins);
+
+                        upgradeUiItem.OnClick = () =>
+                        {
+                            Debug.Log("Show popup");
+                            _popup.ShowAsync(icon, equipment, msg.Cost, msg.PlayerCoins, _sender);
+                        };
+                    });
+
+                    //upgradeUiItem.SetInfo(icon, equipment.Level, true);
+                    //upgradeUiItem.SetUpgradeIconEnable(equipment.Level < Consts.MaxEquipmentUpgradeLevel);
+
+                    /*upgradeUiItem.OnClick = () =>
                     {
                         _sender.ReqEquipmentUpgradeCost(equipment.EquipmentType, equipment.EquipValue, (msg) =>
                         {
                             Debug.Log("Show popup");
                             _popup.ShowAsync(icon, equipment, msg.Cost, msg.PlayerCoins,_sender);
                         });
-                    };
+                    };*/
                 }
                 else
                 {
