@@ -41,6 +41,8 @@ namespace DiceTowerNew
             PlayerPrefs.SetInt("Dungeon", 0);
             // This should be home menu.
             AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_DailyMenu);
+            //AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_GoldenAura_01);  //Fix
+
 
             for (int i = 0; i < _toggles.Count; i++)
             {

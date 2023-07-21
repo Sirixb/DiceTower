@@ -13,6 +13,7 @@ namespace DiceTowerNew
         [SerializeField] private Sprite[] _towerImages;
         [SerializeField] private Image _towerBackgoundImage;
         [SerializeField] private Transform[] _ambientElementsPosition;
+        [SerializeField] private GameObject _tower2Overlay;
         public Action<int> OnPlayTower { get; set; }
 
         private int _index;
@@ -25,14 +26,17 @@ namespace DiceTowerNew
            
             if (index == 0)
             {
+                _tower2Overlay.SetActive(false);
                 VFXManager.SpawnVFX(idEffect, _ambientElementsPosition[0].position, _ambientElementsPosition[0].transform);
             }
             else if (index == 1)
             {
+                _tower2Overlay.SetActive(true);
                 VFXManager.SpawnVFX(idEffect, _ambientElementsPosition[1].position, _ambientElementsPosition[1].transform);
             }
             else if (index == 2)
             {
+                _tower2Overlay.SetActive(false);
                 VFXManager.SpawnVFX(idEffect, _ambientElementsPosition[2].position, _ambientElementsPosition[2].transform);
                 VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_AmbientTower, _ambientElementsPosition[3].position, _ambientElementsPosition[3].transform);
                 VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_AmbientTower, _ambientElementsPosition[4].position, _ambientElementsPosition[4].transform);

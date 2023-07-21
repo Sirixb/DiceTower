@@ -15,6 +15,7 @@ namespace DiceTowerNew
             playerControllerParent.DestroyChildren();
 
             _NPCController = poolManager.Spawn<NPCController>(
+                TypeUtils.GetNPCType(npcType),
                 PoolType.NPCPool,
                 Consts.IDs.GetNPCAssetBundleID(npcType),
                 parent: npcControllerParent);

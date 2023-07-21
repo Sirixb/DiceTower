@@ -135,6 +135,107 @@ namespace DiceTowerNew
             return _poolDictionary[id][typeof(T)];
         }
 
+        #region Spawn with Type as argument
+        /// <summary>
+        /// Creates a pool of objects of type T.
+        /// </summary>
+        /// <param name="id">The identifier of the object pool</param>
+        /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
+        private void CreatePool(Type type, PoolType id, string objectID, Transform parent)
+        {
+            if (!_poolDictionary.ContainsKey(id))
+            {
+                _poolDictionary.Add(id, new Dictionary<Type, IObjectPool<MonoBehaviour>> { { type, CreatePooledObject(type, id, objectID, parent) } });
+            }
+            else
+            {
+                if (!_poolDictionary[id].ContainsKey(type))
+                {
+                    _poolDictionary[id].Add(type, CreatePooledObject(type, id, objectID, parent));
+                }
+                else
+                {
+                    _poolDictionary[id][type] = CreatePooledObject(type, id, objectID, parent);
+                }
+            }
+        }
+
+        private ObjectPool<MonoBehaviour> CreatePooledObject(Type type, PoolType id, string objectID, Transform parent)
+        {
+            return new ObjectPool<MonoBehaviour>(
+                     () => IntializePool(type, id, objectID, parent),
+                     TakeFromPool,
+                     RemoveFromPool,
+                     OnDestroyObject);
+        }
+
+        /// <summary>
+        /// Spawns an object from the pool with a given position and parent transform.
+        /// </summary>
+        /// <param name="id">The identifier of the object pool</param>
+        /// <param name="position">The position at which the object will be spawned</param>
+        /// <param name="parent">The Transform of the parent of the spawned object</param>
+        /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
+        /// <returns>A MonoBehaviour object</returns>
+        public T Spawn<T>(Type type, PoolType id, string objectID, Vector3? position = null, Transform parent = null) where T : MonoBehaviour
+        {
+            // Check if the pool exists
+            if (!_poolDictionary.ContainsKey(id) || !_poolDictionary[id].ContainsKey(type))
+            {
+                CreatePool(type, id, objectID, parent);
+            }
+
+            var spawnedObject = GetPooledPobject(type, id).Get();
+            if (spawnedObject is not null)
+            {
+                var localScale = spawnedObject.transform.localScale;
+                spawnedObject.transform.position = position ?? spawnedObject.transform.position;
+                spawnedObject.transform.SetParent(parent);
+                spawnedObject.transform.localScale = localScale;
+            }
+            else
+            {
+                Debug.LogWarning($"<color=red>Was not possible get {objectID} addressable</color>");
+            }
+
+            return spawnedObject as T;
+        }
+
+        /// <summary>
+        /// Initializes an object pool.
+        /// </summary>
+        /// <param name="id">The identifier of the object pool</param>
+        /// <typeparam name="T">The type of the objects that will be pooled</typeparam>
+        /// <returns>A MonoBehaviour object</returns>
+        private MonoBehaviour IntializePool(Type type, PoolType id, string objectID, Transform parent)
+        {
+            MonoBehaviour prefab = _assetsManager.LoadPrefab(type, objectID);
+            if (prefab is null)
+            {
+                Debug.LogWarning($"<color=red>Is not possible instantiate {id}</color>\n\n<color=yellow>There isn't any addressable with key {objectID} with component {type.Name}</color>");
+                return null;
+            }
+
+            MonoBehaviour objectBase = UnityEngine.Object.Instantiate(prefab, parent);
+
+            if (objectBase.GetComponent<IPoolObject>() != null)
+            {
+                objectBase.GetComponent<IPoolObject>().SetPool(GetPooledPobject(type, id));
+            }
+            else
+            {
+                Debug.LogError($"This {id} is not an IPoolObject");
+            }
+
+            return objectBase;
+        }
+
+        private IObjectPool<MonoBehaviour> GetPooledPobject(Type T, PoolType id)
+        {
+            return _poolDictionary[id][T];
+        }
+        #endregion Spawn with Type as argument
+
         /// <summary>
         /// Takes an object from the pool.
         /// </summary>

@@ -1,5 +1,4 @@
-using DiceTower;
-using DiceTower.Minigames;
+using DG.Tweening;
 using DiceTowerNew.Analytics;
 using PixelCrushers.DialogueSystem;
 using System;
@@ -7,8 +6,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
-using static DiceTowerNew.Consts.IDs.Analytics;
-using static PixelCrushers.DialogueSystem.DialogueSystemSaver;
 using TransactionType = DiceTowerNew.Analytics.TransactionType;
 
 namespace DiceTowerNew
@@ -59,15 +56,16 @@ namespace DiceTowerNew
             RoomUI.Configure(data, _assetManager, _clientSender, PoolManager, _dialogueSystemController, OnTakeDecision);
             _npcInstance = RoomUI.SpawnNPC(data);
             _heroInstance = RoomUI.SpawnHero(data);
+            await Task.Yield();
 
             // Start the conversation when the data is received
-            var conversationTitle = RoomData.ConversationsModel.Title;
-            RoomUI.ShowDialogueTitle(conversationTitle);
+            var conversationTitleWithID = RoomData.ConversationsModel.TitleID;
+            RoomUI.ShowDialogueTitle(RoomData.ConversationsModel.Title);
 
             // Wait to show the NPC dialogue (time used to visualize well the NPC)
             await Task.Delay((int)(Consts.WaitToShowNPCDialogue * 1000));
 
-            DialogueManager.StartConversation(conversationTitle);
+            DialogueManager.StartConversation(conversationTitleWithID);
         }
 
         /// <summary>Make an action according the decision taked</summary>
@@ -104,30 +102,8 @@ namespace DiceTowerNew
                                 {
                                     switch (npcDecision)
                                     {
-                                        // Only show the results
-                                        case NPCDecision.Leave:
-                                            CheckRoomActivityStatus();
-                                            break;
-
-                                        // If the NPC decision is a help or hurt, then show an alert
-                                        case NPCDecision.Help or NPCDecision.Hurt:
-                                            // Show the alert with the reward info
-                                            //if (_npcResponse.RewardInfo is not null)
-                                            //{
-                                            //    switch (_npcResponse.RewardInfo)
-                                            //    {
-                                            //        case CurrencyReward currencyReward:
-                                            //            DialogueManager.ShowAlert($"<b>{(currencyReward.Amount > 0 ? "+" : "-")}{currencyReward.Amount}</b> coins", 3);
-                                            //            break;
-
-                                            //        case EquipmentReward equipmentReward:
-                                            //            DialogueManager.ShowAlert(equipmentReward.Name, 3);
-                                            //            break;
-
-                                            //        default:
-                                            //            break;
-                                            //    }
-                                            //}
+                                        // If the NPC decision is a leave, help or hurt, then show an alert
+                                        case NPCDecision.Leave or NPCDecision.Help or NPCDecision.Hurt:
                                             CheckRoomActivityStatus();
                                             break;
 
@@ -158,7 +134,37 @@ namespace DiceTowerNew
                                                 _clientSender, 
                                                 _minigameResult =>
                                                 {
-                                                    CheckRoomActivityStatus();
+                                                    if (DialogueLua.GetVariable(Consts.IDs.NPC.LUAVariables.IsPausingOnTriggerChallenge).AsBool)
+                                                    {
+                                                        //DialogueManager.Unpause();
+                                                        var entryID = Consts.IDs.NPC.DialoguesEntriesOnChallenge.GetDialogueEntryID(
+                                                            RoomData.ConversationsModel.NPCType, 
+                                                            _minigameResult, 
+                                                            RoomData.ConversationsModel.ExtraID);
+
+                                                        if (entryID != -1)
+                                                        {
+                                                            DialogueManager.StartConversation(
+                                                                DialogueManager.lastConversationEnded,
+                                                                null,
+                                                                null,
+                                                                entryID);
+
+                                                            DialogueManager.conversationController.OnClose += () =>
+                                                            {
+                                                                DialogueLua.SetVariable(Consts.IDs.NPC.LUAVariables.IsPausingOnTriggerChallenge, false);
+                                                                CheckRoomActivityStatus();
+                                                            };
+                                                        }
+                                                        else
+                                                        { 
+                                                            CheckRoomActivityStatus();
+                                                        }
+                                                    }
+                                                    else
+                                                    {
+                                                          CheckRoomActivityStatus();
+                                                    }
                                                 },
                                                 null);
 

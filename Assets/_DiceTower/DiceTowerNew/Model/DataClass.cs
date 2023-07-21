@@ -191,6 +191,8 @@ namespace DiceTowerNew
         public int EnemiesBeaten { get; set; }
         public int RoomStartingLife { get; set; }
         public int RoomStartingCoins { get; set; }
+        public int CoinsSpent { get; set; }
+        public EnemyBaseData[] Enemies { get; set; }
         public Bet Bet { get; set; }
 
         public CombatRoomResult()
@@ -199,6 +201,13 @@ namespace DiceTowerNew
     }
 
     [Serializable]
+    public class PVPRoomResult : CombatRoomResult 
+    {
+    
+    }
+
+
+ [Serializable]
     public class BossRoomResult : CombatRoomResult
     {
 

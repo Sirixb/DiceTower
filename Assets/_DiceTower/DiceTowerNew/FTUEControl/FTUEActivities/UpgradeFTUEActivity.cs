@@ -140,7 +140,7 @@ namespace DiceTowerNew
             Mediator.ScreenBlockerEnable(true);
 
             await Task.Delay(300);
-            OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
+            OnShowNextDialoge(MentorState.Happy, DialoguePosition.Bottom);
 
             Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
             {
@@ -171,7 +171,17 @@ namespace DiceTowerNew
 
                 Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
                 {
-                    OnNextStep();
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+                    Mediator.ScreenBlockerEnable(false);
+                    Mediator.DialogueControl.Hide();
+
+                    _upgradeWindowCloseButton.gameObject.SetActive(true);
+
+                    _homeTab.interactable = true;
+                    _upgradeTab.interactable = true;
+
+                    Mediator.BackButtonEnable(true);
+                    OnPlayfabSendStep(Consts.IDs.FTUE.UpgradeSteps.OnUpgradedItem);
                 });
             });
         }

@@ -46,6 +46,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   size: 2
+  autoDestroy: 0
+  timeToDestroy: 3
   sortingLayer: Game
   orderInLayer: 20
 --- !u!1 &9133197075166989994
@@ -333,7 +335,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 2
+      scalar: 4
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -9747,6 +9749,10 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1069238066155946, guid: 6fc88f123b2e45343becaa6774c104b9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1120835270511274, guid: 6fc88f123b2e45343becaa6774c104b9, type: 3}
       propertyPath: m_Name
       value: Slash_Enemy
@@ -9755,8 +9761,16 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1120835270511274, guid: 6fc88f123b2e45343becaa6774c104b9, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1687085223856288, guid: 6fc88f123b2e45343becaa6774c104b9, type: 3}
       propertyPath: m_Layer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1687085223856288, guid: 6fc88f123b2e45343becaa6774c104b9, type: 3}
+      propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1879833098151502, guid: 6fc88f123b2e45343becaa6774c104b9, type: 3}
