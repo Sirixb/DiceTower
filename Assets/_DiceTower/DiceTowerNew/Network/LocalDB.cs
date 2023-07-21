@@ -127,18 +127,26 @@ namespace DiceTowerNew
             if (File.Exists(Application.persistentDataPath + "SaveData.save"))
             {
                 Dictionary<string, string> data = JsonConvert.DeserializeObject<Dictionary<string, string>>(File.ReadAllText(Application.persistentDataPath + "SaveData.save"));
-                _playerData = JsonConvert.DeserializeObject<PlayerData>(data["playerData"]);
-                //_playerRunData = JsonConvert.DeserializeObject<PlayerRunData>(data["playerRunData"]);
-                _isFTUE = JsonConvert.DeserializeObject<bool>(data["isFTUE"]);
-                _currencies = JsonConvert.DeserializeObject<Dictionary<CurrencyType, int>>(data["currencies"]);
-                _equipmentDatabase = JsonConvert.DeserializeObject<Dictionary<EquipmentType, List<Equipment>>>(data["equipmentDatabase"]);
-                
-                var unlockedEquipmentReferences = JsonConvert.DeserializeObject<List<Equipment>>(data["unlockedEquipment"]);
-                _unlockedEquipment = _equipmentDatabase
-                    ?.SelectMany(x => x.Value)
-                    ?.Distinct()
-                    ?.Where(x => unlockedEquipmentReferences.Any(y => y.EquipmentType == x.EquipmentType && y.EquipValue.Name == x.EquipValue.Name))
-                    ?.ToList();
+
+                if (!data.ContainsKey("version"))
+                {
+                    File.Delete(Application.persistentDataPath + "SaveData.save");
+                }
+                else
+                {
+                    _playerData = JsonConvert.DeserializeObject<PlayerData>(data["playerData"]);
+                    //_playerRunData = JsonConvert.DeserializeObject<PlayerRunData>(data["playerRunData"]);
+                    _isFTUE = JsonConvert.DeserializeObject<bool>(data["isFTUE"]);
+                    _currencies = JsonConvert.DeserializeObject<Dictionary<CurrencyType, int>>(data["currencies"]);
+                    _equipmentDatabase = JsonConvert.DeserializeObject<Dictionary<EquipmentType, List<Equipment>>>(data["equipmentDatabase"]);
+
+                    var unlockedEquipmentReferences = JsonConvert.DeserializeObject<List<Equipment>>(data["unlockedEquipment"]);
+                    _unlockedEquipment = _equipmentDatabase
+                        ?.SelectMany(x => x.Value)
+                        ?.Distinct()
+                        ?.Where(x => unlockedEquipmentReferences.Any(y => y.EquipmentType == x.EquipmentType && y.EquipValue.Name == x.EquipValue.Name))
+                        ?.ToList();
+                }
             }
 
             var classicTowerLayout = new TowerLayout()
@@ -187,13 +195,14 @@ namespace DiceTowerNew
         public void SaveCurrentState()
         {
             Dictionary<string, string> data = new Dictionary<string, string>();
-            data.Add("playerData", JsonConvert.SerializeObject(_playerData));
+            data.Add("playerData", JsonConvert.SerializeObject(_playerData,Formatting.Indented));
             //data.Add("playerRunData", JsonConvert.SerializeObject(_playerRunData));
-            data.Add("isFTUE", JsonConvert.SerializeObject(_isFTUE));
-            data.Add("currencies", JsonConvert.SerializeObject(_currencies));
-            data.Add("unlockedEquipment", JsonConvert.SerializeObject(_unlockedEquipment));
-            data.Add("equipmentDatabase",JsonConvert.SerializeObject(_equipmentDatabase));
-            File.WriteAllText( Application.persistentDataPath + "SaveData.save", JsonConvert.SerializeObject(data));
+            data.Add("isFTUE", JsonConvert.SerializeObject(_isFTUE, Formatting.Indented));
+            data.Add("currencies", JsonConvert.SerializeObject(_currencies, Formatting.Indented));
+            data.Add("unlockedEquipment", JsonConvert.SerializeObject(_unlockedEquipment, Formatting.Indented));
+            data.Add("equipmentDatabase",JsonConvert.SerializeObject(_equipmentDatabase, Formatting.Indented));
+            data.Add("version", Application.version);
+            File.WriteAllText( Application.persistentDataPath + "SaveData.save", JsonConvert.SerializeObject(data, Formatting.Indented));
         }
 
         private void SetGameEventsValues()
