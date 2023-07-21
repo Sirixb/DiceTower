@@ -324,7 +324,11 @@ namespace DiceTowerNew
             var playerDieReference = DiceUI.DiceController3D.dices.FirstOrDefault(x => x.DieIndex == pairCompare.PlayerDieIndex);
             var enemyDieReference =  _enemyDiceController3D.GetDie3D(pairCompare.EnemyIndex, pairCompare.EnemyDiceAndThresholdIndex);
 
-            var enemyReference = enemyDieReference.transform.parent.parent.parent;
+            var enemyReferenceTransform = enemyDieReference.transform.parent.parent.parent;//Goblin, Arc, Orc
+            if(enemyReferenceTransform.transform.name == "Damage_Canvas") 
+            {
+                 enemyReferenceTransform = enemyReferenceTransform.transform.parent;//Warlock
+            }
 
             AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceAssign);
             // Set the dice into their corresponding parents
@@ -367,7 +371,7 @@ namespace DiceTowerNew
             (playerWon ? enemyDieReference  : playerDieReference).transform.DOScale(YScale * 0.75f, 0.4f);
             (playerWon ? playerDieReference : enemyDieReference).SetGlow(true);
             (playerWon ? playerDieReference : enemyDieReference).SetDiceVFX();
-            if (playerWon) {playerDieReference.SetEnemyVFX(enemyReference);}
+            if (playerWon) {playerDieReference.SetEnemyVFX(enemyReferenceTransform);}
             //(playerWon ? playerDieReference : enemyDieReference).SetVFX();
 
             await Task.Delay(500);
