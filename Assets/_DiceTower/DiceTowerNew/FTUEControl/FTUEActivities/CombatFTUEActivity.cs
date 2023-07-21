@@ -46,7 +46,7 @@ namespace DiceTowerNew
                     //Do nothing :D
                     break;
                 case 1:
-                        await MoveToSpecificStep(5,4);
+                        await MoveToSpecificStep(4,4);
                         return;
                     break;
                 case 2:
@@ -187,7 +187,6 @@ namespace DiceTowerNew
 
         private async Task ShowDoubleTip()
         {
-
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             await ShowBad();
@@ -204,7 +203,8 @@ namespace DiceTowerNew
                 Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                 {
                     //OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.Intro);
-                    await OnNextStep();
+                    //await OnNextStep();
+                    await MoveToSpecificStep(5, 5);
                 });
             }
         }
@@ -212,6 +212,8 @@ namespace DiceTowerNew
         private async Task ShowDoubleYourBet()
         {
             OnStartRecordStep();
+
+            PlayerPrefs.SetInt("CombatCounter", 2);
 
             Mediator.ScreenBlockerEnable(false);
             Mediator.DialogueControl.Hide();
@@ -240,7 +242,6 @@ namespace DiceTowerNew
 
                 async void ActTwo()
                 {
-
                     await Task.Delay(2500);
 
                     OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.BadStart);
@@ -252,15 +253,11 @@ namespace DiceTowerNew
                     Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                     {
                         Mediator.DialogueControl.Hide();
-                        PlayerPrefs.SetInt("CombatCounter",2);
                     });
                 }
 
-
                 UnlistenEvent(GameEvent.OnDoubleBet, Act);
                 swipeUpObj.SetActive(true);
-                ActTwo();
-
             }
 
 
