@@ -299,6 +299,18 @@ namespace DiceTowerNew
                 }
             };
 
+            var randomEncounter = new RandomEncounterFTUEData()
+            {
+                TriggerArea = GameArea.TowerSelection,
+                Dialogue = new DialogueData()
+                {
+                    Texts = new string[]
+                    {
+                        "Ah! a Random encounter, here you will find treasure, friends, enemies! you never know!",
+                    }
+                }
+            };
+
 
             var activityDatas = new ActivityFTUEBaseData[]
             {
@@ -307,7 +319,8 @@ namespace DiceTowerNew
                 treasure,
                 pvpData,
                 bossData,
-                upgradeData
+                randomEncounter,
+                upgradeData,
             };
 
             _fTUEData = new FTUEData()
