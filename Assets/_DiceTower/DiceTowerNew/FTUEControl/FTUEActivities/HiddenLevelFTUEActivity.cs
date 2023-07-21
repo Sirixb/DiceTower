@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace DiceTowerNew
 {
-    public class HiddenLevelFTUEActivity : FTUEActivtyBase<BossFTUEData>
+    public class HiddenLevelFTUEActivity : FTUEActivtyBase<RandomEncounterFTUEData>
     {
         protected override void Config(out Func<Task>[] steps)
         {

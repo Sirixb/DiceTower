@@ -14,6 +14,7 @@ namespace DiceTowerNew
         [SerializeField] private RectTransform _stealFrameRect;
 
         private GameObject _increaseDifficultyPopup;
+        private GameObject _equipNewEquipmentPopup;
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -25,6 +26,24 @@ namespace DiceTowerNew
             };
 
             _increaseDifficultyPopup = GameObject.Find("PopUp_IncreaseDifficulty");
+
+            ListenToEvent(GameEvent.OnPvpCombatWins, Acti);
+
+            async Task Acti(object a)
+            {
+                Mediator.ScreenBlockerEnable(true);
+                OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
+
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+                {
+                    Mediator.DialogueControl.Hide();
+                    Mediator.ScreenBlockerEnable(false);
+
+                    OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.OnExit);
+
+                    UnlistenEvent(GameEvent.OnPvpCombatWins, Acti);
+                });
+            }
         }
 
 
@@ -189,25 +208,13 @@ namespace DiceTowerNew
 
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            ListenToEvent(GameEvent.OnCombatWin, Acti);
 
-            async Task Acti(object a)
-            {
-                Mediator.ScreenBlockerEnable(true);
-                OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
+            _equipNewEquipmentPopup = FindObjectOfType<NewEquipmentUI>(true).gameObject;
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
-                {
-                    Mediator.DialogueControl.Hide();
-                    Mediator.ScreenBlockerEnable(false);
+            var cancelButton = _equipNewEquipmentPopup.transform.GetChild(1).GetChild(0).GetChild(2).Find("Button_Medium_Ppl").GetComponent<UIButton>();
 
-                    OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.OnExit);
-
-                    OnNextStep();
-                });
-
-                UnlistenEvent(GameEvent.OnCombatWin, Acti);
-            }
+            cancelButton.interactable = false;
+            
         }
 
         public override void OnCancelActivity()

@@ -25,7 +25,7 @@ namespace DiceTowerNew
             _enemiesInRoom = new();
 
             EventsNotifier.CreateEvent(this, GameEvent.OnEnterCombatRoom);
-
+            EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
         }
 
         protected override async void OnInitialized(PlayerRunData runData, CombatRoomData roomData)

@@ -34,7 +34,7 @@ namespace DiceTowerNew
             EventsNotifier.CreateEvent(this, GameEvent.OnLevelSelectionScreenEnter);
             EventsNotifier.CreateEvent(this, GameEvent.OnTowerEnd);
 
-            _towerMapController.OnInit(NetSender, PoolManager);
+            _towerMapController.OnInit(NetSender, PoolManager, EventsNotifier);
             _towerMapController.OnLoadRoom = OnLoadRoom;
 
             NetSender.ReqTower(TowerType.Classic, S2C_ReqTower);

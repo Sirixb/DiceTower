@@ -56,7 +56,8 @@ namespace DiceTowerNew
                 { typeof(TreasureFTUEData), _activities[2] },
                 { typeof(PVPFTUEData), _activities[3] },
                 { typeof(BossFTUEData), _activities[4] },
-                { typeof(UpgradeFTUEData), _activities[5] },
+                { typeof(RandomEncounterFTUEData), _activities[5] },
+                { typeof(UpgradeFTUEData), _activities[6] },
             };
 
             for (int i = 0; i < _activitiesByTypeData.Count; i++)
@@ -113,9 +114,12 @@ namespace DiceTowerNew
             }
         }
 
+        int combatCounter = 0;
         private async Task OnEnterCombatRoom(object msg)
         {
-            _eventsNotifier.RemoveListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
+            combatCounter++;
+            if (combatCounter > 3)
+                _eventsNotifier.RemoveListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
             await RunActivity(1);
         }
 
@@ -143,12 +147,17 @@ namespace DiceTowerNew
         {
             _eventsNotifier.RemoveListener(GameEvent.OnTowerEnd, OnTowerEnd);
 
-            await RunActivity(5);
+            await RunActivity(6);
         }
 
         private async Task OnCurrentTowerFloor(object msg)
         {
-            // TODO
+            if (PlayerPrefs.GetInt("CombatCounter") == 2)
+            {
+                _eventsNotifier.RemoveListener(GameEvent.OnLevelSelected, OnCurrentTowerFloor);
+
+                await RunActivity(5);
+            }
         }
 
         private void OnStartRecordStep()

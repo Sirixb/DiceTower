@@ -167,9 +167,10 @@ namespace DiceTowerNew
                 },
                 conversationModels = new ConversationData[]
                 {
-                    new ConversationData("The distracted buddhist monk who is lost in the tower", NPCType.Monk) //,
-                   // new ConversationData("Dialogue1Monk", NPCType.Monk),
-                   // new ConversationData("Dialogue1Princess", NPCType.Princess)
+                    new ConversationData("The distracted buddhist monk who is lost in the tower", "1", NPCType.Monk),
+                    new ConversationData("The distracted buddhist monk who is lost in the tower", "2", NPCType.Monk),
+                    new ConversationData("The Brat princess", "1", NPCType.Princess),
+                    new ConversationData("The Brat princess", "1", NPCType.Princess),
                 }
             };
 
@@ -218,8 +219,8 @@ namespace DiceTowerNew
                 {
                     Texts = new string[]
                     {
-                       "Hello Stranger! You look tough but You need to become more powerfull in order to enter other towers.",
-                       "Raid The Skull Fortress and test your Strength! don't worry I'll be by your side hehe.",
+                       "Hello Stranger! \n \nAre you ready to test your \nstrenght in the tower?",
+                       "Don't worry, I'll be by your side, hehe.",
                     }
                 }
             };
@@ -231,12 +232,14 @@ namespace DiceTowerNew
                 {
                     Texts = new string[]
                     {
-                       "The Goblin... such a basic creature. its the best to understand battle.",
-                       "Now, roll the dice and lets see how the battle flows! it just happens automatically.",
-                       "Bad start eh? the difference between rolls will be the damage received by the loser, got it?",
-                       "Double the bet for higher reward. But the battle will be riskier and harder.",
-                       "These goblins don't have class but Loot! Your gear will be more powerful now!",
-                       "Risky one, but higher the bet... higher the prize."
+                       "Welcome to the Battle room!",
+                       "Just roll the dice and see how the battle flows! \n \nIt happens automatically",
+                       "Bad start eh? \n \nThe difference between rolls will be the damage received by the loser, got it?",
+                       "You bested him! \nThe amount of coins won is based on your bet!",
+                       "Did you know you can squeeze more coins out of your enemies?",
+                       "Double the bet for a higher reward. But enemies will roll higher values.",
+                       "You bested him! \nThe amount of coins won is based on your bet!",
+                       "Oh a sword! It's better than the basic one \n \nThe gear you have equipped changes your dice!",
                     }
                 }
             };
@@ -258,9 +261,9 @@ namespace DiceTowerNew
                 {
                     Texts = new string[]
                     {
-                       "Oh! Another trying to take things for himself... You can try and get the loot for yourself don't you think?",
-                       "That thing really wants the loot. We have to fight him now!",
-                       "Close one eh? Now you have a sweet loot for yourself.",
+                       "Oh A thief trying to get our loot... \n \nLet's give him a taste of his own medicine!",
+                       "You got cought. We have to fight him now!",
+                       "Close one eh? Now you have a sweet loot for yourself",
                     }
                 }
             };
@@ -272,8 +275,11 @@ namespace DiceTowerNew
                 {
                     Texts = new string[]
                     {
-                        "That's why its so stinky here. Fight that monstrosity and get the treasure Hero!",
-                        "Good job! with that key you will be able to access new towers!"
+                        "This is the Boss! he has a special ability to avoid your attacks!",
+                        "You see that colored die? \n \nThat's your new sword, you can tell by the icon on the bottom of the die!",
+                        "The color represents the elemental damage of the dice.",
+                        "When the dice colors match you deal extra damage!",
+                        "You got a key! With enough you will be able to access new towers!",
                     }
                 }
             };
@@ -285,10 +291,22 @@ namespace DiceTowerNew
                 {
                     Texts = new string[]
                     {
-                        "Thank you for remembering my old days, I will gladly help you to conquer the towers of the earth... For a price, of course!",
-                        "Now that you have enough GOLD. You can use it to make your equipment stronger for the adventure ahead. Try it now.",
-                        "Now that's better! Little tip: you will get new equipment with new adventures.",
-                        "Good Steel there. Remember to use the right gear for the right tower, good luck!"
+                        "That was great! \n \nNow I will help you upgrade your equipment... For a price, of course!",
+                        "Use your gold to make your equipment stronger for the adventure ahead. \n \nLet's try it",
+                        "See those numbers? \n \nThey represent the dice faces this equipment give you in battle.",
+                        "Great! the dice became stronger! \n \nNow you are ready for more adventures!",
+                    }
+                }
+            };
+
+            var randomEncounter = new RandomEncounterFTUEData()
+            {
+                TriggerArea = GameArea.TowerSelection,
+                Dialogue = new DialogueData()
+                {
+                    Texts = new string[]
+                    {
+                        "Ah! a Random encounter, here you will find treasure, friends, enemies! you never know!",
                     }
                 }
             };
@@ -301,7 +319,8 @@ namespace DiceTowerNew
                 treasure,
                 pvpData,
                 bossData,
-                upgradeData
+                randomEncounter,
+                upgradeData,
             };
 
             _fTUEData = new FTUEData()

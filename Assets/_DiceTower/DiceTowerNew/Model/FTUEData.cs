@@ -46,6 +46,11 @@ namespace DiceTowerNew
 
     }
 
+    public class RandomEncounterFTUEData: ActivityFTUEBaseData
+    {
+
+    }
+
     public class BattleFTUEData : ActivityFTUEBaseData
     {
         public NonHumanEnemyData[] Enemies { get; set; }

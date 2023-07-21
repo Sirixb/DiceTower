@@ -1,5 +1,3 @@
-using DiceTower;
-using DiceTower.Minigames;
 using DiceTowerNew.Analytics;
 using PixelCrushers.DialogueSystem;
 using System;
@@ -7,8 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
-using static DiceTowerNew.Consts.IDs.Analytics;
-using static PixelCrushers.DialogueSystem.DialogueSystemSaver;
 using TransactionType = DiceTowerNew.Analytics.TransactionType;
 
 namespace DiceTowerNew
@@ -59,15 +55,16 @@ namespace DiceTowerNew
             RoomUI.Configure(data, _assetManager, _clientSender, PoolManager, _dialogueSystemController, OnTakeDecision);
             _npcInstance = RoomUI.SpawnNPC(data);
             _heroInstance = RoomUI.SpawnHero(data);
+            await Task.Yield();
 
             // Start the conversation when the data is received
-            var conversationTitle = RoomData.ConversationsModel.Title;
-            RoomUI.ShowDialogueTitle(conversationTitle);
+            var conversationTitleWithID = RoomData.ConversationsModel.TitleID;
+            RoomUI.ShowDialogueTitle(RoomData.ConversationsModel.Title);
 
             // Wait to show the NPC dialogue (time used to visualize well the NPC)
             await Task.Delay((int)(Consts.WaitToShowNPCDialogue * 1000));
 
-            DialogueManager.StartConversation(conversationTitle);
+            DialogueManager.StartConversation(conversationTitleWithID);
         }
 
         /// <summary>Make an action according the decision taked</summary>

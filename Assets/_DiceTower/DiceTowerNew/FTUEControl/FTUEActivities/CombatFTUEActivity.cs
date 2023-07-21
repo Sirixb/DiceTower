@@ -1,4 +1,5 @@
-﻿using PlayFab.EconomyModels;
+﻿using Doozy.Runtime.UIManager.Components;
+using PlayFab.EconomyModels;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -27,18 +28,35 @@ namespace DiceTowerNew
                 Second,
                 ShowAskToSwipe,
                 ShowBadStart,
+                ShowDoubleTip,
                 ShowDoubleYourBet,
                 ShowOnWinBattle,
-                ShowWinBattleNextText,
-                ShowWinBattleFinalText
             };
 
             _combatRoomRootObj = GameObject.Find("CombatRoomUI(Clone)");
             _doubleBetSliderObj = _combatRoomRootObj.transform.Find("DoubleBet_Button").gameObject;
         }
-
+        int combatCounter = 0;
         private async Task Intro()
         {
+            combatCounter = PlayerPrefs.GetInt("CombatCounter", 0);
+            switch (combatCounter)
+            {
+                case 0:
+                    //Do nothing :D
+                    break;
+                case 1:
+                        await MoveToSpecificStep(4,4);
+                        return;
+                    break;
+                case 2:
+                        await MoveToSpecificStep(6,7);
+                        return;
+                    break;
+                default:
+                    break;
+            }
+
             OnStartRecordStep();
 
             _doubleBetSliderObj.SetActive(false);
@@ -55,6 +73,9 @@ namespace DiceTowerNew
                 OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.Intro);
                 await OnNextStep();
             });
+
+
+            PlayerPrefs.SetInt("CombatCounter", 1);
         }
 
         private async Task Second()
@@ -119,37 +140,80 @@ namespace DiceTowerNew
             {
                 OnStartRecordStep();
 
+                //_doubleBetSliderObj.gameObject.SetActive(true);
+
+                Mediator.ScreenBlockerEnable(true);
+                OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
+
+                UnlistenEvent(GameEvent.OnDicePairingEnd, ShowBad);
+
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                {
+                    //OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.Intro);
+                    Mediator.DialogueControl.Hide();
+                    Mediator.ScreenBlockerEnable(false);
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+                    ListenToEvent(GameEvent.OnCombatWin, Act);
+
+                    async Task Act(object msg)
+                    {
+                        OnStartRecordStep();
+
+                        OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
+                        //--OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom); // remove this one
+                        Mediator.ScreenBlockerEnable(true);
+
+                        Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                        {
+                            UnlistenEvent(GameEvent.OnCombatWin, Act);
+
+                            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+                            //Mediator.DialogueControl.DialogueButton.onClick.AddListener(FinalTex);
+
+                            Mediator.DialogueControl.Hide();
+                            Mediator.ScreenBlockerEnable(false);
+
+                            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+                            OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.OnWin);
+
+                        });
+                    }
+                });
+            }
+        }
+
+        //First combat tutorial end here 
+
+        private async Task ShowDoubleTip()
+        {
+            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+            await ShowBad();
+
+            async Task ShowBad()
+            {
+                OnStartRecordStep();
+
                 _doubleBetSliderObj.gameObject.SetActive(true);
 
                 Mediator.ScreenBlockerEnable(true);
                 OnShowNextDialoge(MentorState.Neutral, DialoguePosition.Center);
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(Act);
-
-                async void Act()
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                 {
-                    OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.BadStart);
-
-                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
-                    OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
-
-                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
-                    {
-                        Mediator.ScreenBlockerEnable(false);
-                        Mediator.DialogueControl.Hide();
-
-                        await OnNextStep();
-                    });
-                }
-
-                UnlistenEvent(GameEvent.OnDicePairingEnd, ShowBad);
+                    //OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.Intro);
+                    //await OnNextStep();
+                    await MoveToSpecificStep(5, 5);
+                });
             }
         }
 
         private async Task ShowDoubleYourBet()
         {
             OnStartRecordStep();
+
+            PlayerPrefs.SetInt("CombatCounter", 2);
 
             Mediator.ScreenBlockerEnable(false);
             Mediator.DialogueControl.Hide();
@@ -176,11 +240,26 @@ namespace DiceTowerNew
 
                 //OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
 
+                async void ActTwo()
+                {
+                    await Task.Delay(2500);
+
+                    OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.BadStart);
+
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+                    OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
+
+                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                    {
+                        Mediator.DialogueControl.Hide();
+                    });
+                }
+
+                ActTwo();
 
                 UnlistenEvent(GameEvent.OnDoubleBet, Act);
                 swipeUpObj.SetActive(true);
-
-                await OnNextStep();
             }
 
 
@@ -196,68 +275,35 @@ namespace DiceTowerNew
             }
         }
 
+        private GameObject _equipNewEquipmentPopup;
+
         private async Task ShowOnWinBattle()
         {
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            ListenToEvent(GameEvent.OnCombatWin, Act);
+            ListenToEvent(GameEvent.OnCombatWin, Acti);
 
-            async Task Act(object msg)
+            _equipNewEquipmentPopup = FindObjectOfType<NewEquipmentUI>(true).gameObject;
+
+            var cancelButton = _equipNewEquipmentPopup.transform.GetChild(1).GetChild(0).GetChild(2).Find("Button_Medium_Ppl").GetComponent<UIButton>();
+
+            cancelButton.interactable = false;
+
+            async Task Acti(object a)
             {
-                OnStartRecordStep();
-
-                OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
-                //--OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom); // remove this one
                 Mediator.ScreenBlockerEnable(true);
+                OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
                 {
-                    UnlistenEvent(GameEvent.OnCombatWin, Act);
+                    Mediator.DialogueControl.Hide();
+                    Mediator.ScreenBlockerEnable(false);
 
-
-                    await OnNextStep();
+                    OnNextStep();
                 });
+
+                UnlistenEvent(GameEvent.OnCombatWin, Acti);
             }
-
-        }
-
-        private async Task ShowWinBattleNextText()
-        {
-            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
-            OnShowNextDialoge(MentorState.Happy, DialoguePosition.Bottom);
-
-            Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
-            {
-                await OnNextStep();
-            });
-
-            //--yield return null;
-        }
-
-        private async Task ShowWinBattleFinalText()
-        {
-            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-            //Mediator.DialogueControl.DialogueButton.onClick.AddListener(FinalTex);
-
-            Mediator.DialogueControl.Hide();
-            Mediator.ScreenBlockerEnable(false);
-
-            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-            OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.OnWin);
-
-            await OnNextStep();
-
-            //async void FinalTex()
-            //{
-            //    Mediator.DialogueControl.Hide();
-            //    Mediator.ScreenBlockerEnable(false);
-
-            //    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-            //    await OnNextStep();
-            //}
-
-            //yield return null;
         }
 
         public override void OnCancelActivity()

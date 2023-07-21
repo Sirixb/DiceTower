@@ -169,6 +169,7 @@ namespace DiceTowerNew
                 {
                     playerDieRectTransform.gameObject.SetActive(false);
                 }
+                AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceEffect); 
             };
 
             enemyMove.onComplete += () =>
