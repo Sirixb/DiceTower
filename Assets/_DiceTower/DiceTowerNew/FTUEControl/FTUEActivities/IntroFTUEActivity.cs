@@ -23,6 +23,7 @@ namespace DiceTowerNew
                 ShowRaidFirstTower,
                 ShowAbleToSelectLevel
             };
+
         }
 
         private async Task Intro()
@@ -30,7 +31,9 @@ namespace DiceTowerNew
             OnStartRecordStep();
 
             _scroll.enabled = false;
-            
+
+            PlayerPrefs.SetInt("CombatCounter", 0);
+
             if (gameObject.activeInHierarchy)
             {
                 try

@@ -18,6 +18,7 @@ namespace DiceTowerNew
 
     public abstract class FTUEActivtyBase<T> : FTUEActivtyBase where T : ActivityFTUEBaseData
     {
+        public Action OnRoomEnded;
         public Func<Task>[] _steps;
         private FTUEMediator _mediator;
         private EventsNotifier _eventsNotifier;
@@ -66,8 +67,17 @@ namespace DiceTowerNew
             await OnNextStep();
         }
 
-        protected void ListenToEvent(GameEvent evt, Func<object, Task> callback)
+        protected void RoomEndedRegister(Action callback)
         {
+            OnRoomEnded += callback;
+        }
+
+        protected void ListenToEvent(GameEvent evt, Func<object, Task> callback, Action AlternativeCallback = null)
+        {
+            if (AlternativeCallback == null)
+            {
+                OnRoomEnded += AlternativeCallback;
+            }
             if (_listeners.TryGetValue(evt, out var listenerList))
             {
                 listenerList.Add(callback);
@@ -83,6 +93,31 @@ namespace DiceTowerNew
         protected void UnlistenEvent(GameEvent evt, Func<object, Task> callback)
         {
             _eventsNotifier.RemoveListener(evt, callback);
+        }
+
+        protected async Task MoveToSpecificStep(int index, int dialogueIndex)
+        {
+            _stepIndex = index;
+            _dialogeIndex = dialogueIndex;
+            if (_stepIndex < _steps.Length)
+            {
+                try
+                {
+                    await _steps[index]();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError(e.ToString());
+                }
+            }
+            else
+            {
+                ClearListeners();
+
+                Debug.Log($"End of activity: {gameObject.name}");
+
+                OnActivityEnd(this);
+            }
         }
 
         protected async Task OnNextStep()

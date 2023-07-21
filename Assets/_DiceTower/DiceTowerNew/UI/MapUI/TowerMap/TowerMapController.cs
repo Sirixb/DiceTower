@@ -17,11 +17,14 @@ namespace DiceTowerNew
         private PoolManager _poolManager;
 
         public Action<int, int, int> OnLoadRoom { get; set; }
+        EventsNotifier EventsNotifier;
 
-        public void OnInit(ClientMsgSender clientMsgSender, PoolManager poolManager)
+        public void OnInit(ClientMsgSender clientMsgSender, PoolManager poolManager, EventsNotifier eventsNotifier)
         {
+            EventsNotifier = eventsNotifier;
             _clientMsgSender = clientMsgSender;
             _poolManager = poolManager;
+            EventsNotifier.CreateEvent(this, GameEvent.OnLevelSelected);
         }
 
         public void BuildTower(S2C_ReqTower towerData)
@@ -143,6 +146,10 @@ namespace DiceTowerNew
             _mapUI.gameObject.SetActive(true);
             Debug.Log("Try to save data");
             _clientMsgSender.SaveData();
+            if (_lastFloor == 2 )
+            {
+                EventsNotifier.OnTriggerEvent(this, GameEvent.OnLevelSelected);
+            }
         }
     }
 }
