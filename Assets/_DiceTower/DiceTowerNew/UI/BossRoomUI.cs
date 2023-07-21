@@ -44,7 +44,7 @@ namespace DiceTowerNew
 
                 while (t < 1.0f)
                 {
-                    t += Time.deltaTime * 2;
+                    t += Time.deltaTime;
 
                     _bossStateContainer.transform.localScale += Vector3.one * t;
 
