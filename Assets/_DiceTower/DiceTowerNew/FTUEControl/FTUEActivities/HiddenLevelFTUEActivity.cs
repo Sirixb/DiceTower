@@ -20,6 +20,8 @@ namespace DiceTowerNew
 
         private async Task Intro()
         {
+            OnPlayfabSendStep(Consts.IDs.FTUE.HiddenSteps.Intro);
+
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
             Mediator.ScreenBlockerEnable(true);
