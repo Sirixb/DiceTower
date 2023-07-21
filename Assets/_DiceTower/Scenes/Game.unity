@@ -475,8 +475,8 @@ Canvas:
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 0
-  m_SortingLayerID: 1064510673
-  m_SortingOrder: 21
+  m_SortingLayerID: 0
+  m_SortingOrder: 3
   m_TargetDisplay: 0
 --- !u!4 &165205050 stripped
 Transform:
@@ -3403,7 +3403,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1164201278
 RectTransform:
   m_ObjectHideFlags: 0
@@ -3421,8 +3421,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 61, y: 0}
-  m_SizeDelta: {x: 1478.3691, y: 2210}
+  m_AnchoredPosition: {x: 78, y: -212}
+  m_SizeDelta: {x: 1947.89, y: 2911.88}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1164201280
 CanvasRenderer:
@@ -3439,7 +3439,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1164201277}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
@@ -7383,7 +7383,7 @@ PrefabInstance:
     - target: {fileID: 6535114377898807527, guid: 8bddaa50506a2b54b8274cb6ab1193eb,
         type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -10.819946
+      value: -10.819824
       objectReference: {fileID: 0}
     - target: {fileID: 6587833512609263913, guid: 8bddaa50506a2b54b8274cb6ab1193eb,
         type: 3}
@@ -8330,6 +8330,12 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -142.5
       objectReference: {fileID: 0}
+    - target: {fileID: 1738894029617138444, guid: 5d5d15331578e7a46b8150e4083c0224,
+        type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 21300000, guid: fc3527146595f6543b06081692f6b3e2,
+        type: 3}
     - target: {fileID: 1738894029797995733, guid: 5d5d15331578e7a46b8150e4083c0224,
         type: 3}
       propertyPath: m_AnchorMax.x
@@ -8398,7 +8404,7 @@ PrefabInstance:
     - target: {fileID: 1738894030224670958, guid: 5d5d15331578e7a46b8150e4083c0224,
         type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1738894030456836914, guid: 5d5d15331578e7a46b8150e4083c0224,
         type: 3}

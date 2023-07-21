@@ -345,6 +345,27 @@ namespace DiceTowerNew
                     }
                 }
 
+                public static float GetEffectSizeID(Effect effect)
+                {
+                    switch (effect)
+                    {
+                        case Effect.None:
+                            return 3;
+                        case Effect.Electricity:
+                            return 3;
+                        case Effect.Curse:
+                            return 3;
+                        case Effect.Fire:
+                            return 1;
+                        case Effect.Poison:
+                            return 3;
+                        case Effect.Ice:
+                            return 2;
+                        default:
+                            return 3;
+                    }
+                }
+
             }
         }
     }
