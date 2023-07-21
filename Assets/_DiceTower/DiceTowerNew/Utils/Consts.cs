@@ -13,6 +13,7 @@ namespace DiceTowerNew
         public const float WaitToShowBetDoubleScreen = 1f;
         public const float WaitToHideIncreaseBetScreen = 2f;
         public const float WaitToShowStealDie = 1f;
+        public const float WaitToShowMergeDie = 1f;
         public const float WaitToShowStealFailButEscape = 2f;
         public const float WaitToShowStealcaught = 2f;
         public const float WaitToShowNPCDialogue = 2f;
@@ -321,6 +322,48 @@ namespace DiceTowerNew
                             return Tower_Ambient_Ember;
                        default:
                             return Tower_Default_Effect;
+                    }
+                }
+
+                public static string GetEffectID(Effect effect)
+                {
+                    switch (effect)
+                    {
+                        case Effect.None:
+                            return Impact_Dice;
+                        case Effect.Electricity:
+                            return ElectricDice;
+                        case Effect.Curse:
+                            return CurseDice;
+                        case Effect.Fire:
+                            return FireDice;
+                        case Effect.Poison:
+                            return Venom_Dice;
+                        case Effect.Ice:
+                            return IceDice; 
+                        default:
+                            return Impact_Dice;
+                    }
+                }
+
+                public static float GetEffectSizeID(Effect effect)
+                {
+                    switch (effect)
+                    {
+                        case Effect.None:
+                            return 3;
+                        case Effect.Electricity:
+                            return 3;
+                        case Effect.Curse:
+                            return 3;
+                        case Effect.Fire:
+                            return 1;
+                        case Effect.Poison:
+                            return 3;
+                        case Effect.Ice:
+                            return 2;
+                        default:
+                            return 3;
                     }
                 }
 

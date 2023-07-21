@@ -79,19 +79,41 @@ MonoBehaviour:
     spritePortrait: {fileID: 0}
     alternatePortraits: []
     spritePortraits: []
+  - id: 3
+    fields:
+    - title: Name
+      value: Princess
+      type: 0
+      typeString: CustomFieldType_Text
+    - title: Pictures
+      value: '[]'
+      type: 3
+      typeString: CustomFieldType_Files
+    - title: Description
+      value: 
+      type: 0
+      typeString: CustomFieldType_Text
+    - title: IsPlayer
+      value: False
+      type: 2
+      typeString: CustomFieldType_Boolean
+    portrait: {fileID: 0}
+    spritePortrait: {fileID: 0}
+    alternatePortraits: []
+    spritePortraits: []
   items: []
   locations: []
   variables:
-  - id: 2
+  - id: 6
     fields:
     - title: Name
-      value: Decision
+      value: IsPausingOnTriggerChallenge
       type: 0
       typeString: 
     - title: Initial Value
-      value: 0
-      type: 1
-      typeString: CustomFieldType_Number
+      value: False
+      type: 2
+      typeString: CustomFieldType_Boolean
     - title: Description
       value: 
       type: 0
@@ -184,7 +206,7 @@ MonoBehaviour:
       - originConversationID: 1
         originDialogueID: 0
         destinationConversationID: 1
-        destinationDialogueID: 1
+        destinationDialogueID: 27
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -221,8 +243,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: "Finally! someone else! \r\n\r\n<b>(Clear throat)</b> Greetings adventurer,
-          are you lost?\r"
+        value: "(<i>Clear throat</i>) Greetings adventurer, what brings you here?\r"
         type: 0
         typeString: 
       - title: Sequence
@@ -250,14 +271,14 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: OnSetGesture(false, 50)
+      userScript: 
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 399.59186
-        y: 110.816345
+        x: 395.48227
+        y: 190.70497
         width: 160
         height: 30
     - id: 10
@@ -283,7 +304,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: No, my objective is clear.
+        value: Loot and glory monk. And  you?
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -305,7 +326,7 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: OnSetGesture(true, 10)
+      userScript: 
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -338,7 +359,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: No, I am not. Are you?
+        value: Searching for adventure!
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -367,7 +388,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 591.0843
-        y: 241.5047
+        y: 238.05643
         width: 160
         height: 30
     - id: 14
@@ -393,8 +414,8 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: "Yes! I am! I had been lost in this tower for hours!. \r\n\r\nDo you
-          know the way to the exit?\r"
+        value: "Looking for adventure! \r\n\r\nLet\u2019s test make this encounter
+          more interesting to you\u2026\r"
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -412,13 +433,7 @@ MonoBehaviour:
       - originConversationID: 1
         originDialogueID: 14
         destinationConversationID: 1
-        destinationDialogueID: 15
-        isConnector: 0
-        priority: 2
-      - originConversationID: 1
-        originDialogueID: 14
-        destinationConversationID: 1
-        destinationDialogueID: 16
+        destinationDialogueID: 26
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -428,8 +443,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 587.551
-        y: 335.30612
+        x: 590.2907
+        y: 321.6075
         width: 160
         height: 30
     - id: 15
@@ -443,11 +458,11 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Actor
-        value: 1
+        value: 2
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: 2
+        value: 1
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -455,7 +470,8 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: "No I Don\u2019t. You are on your own here."
+        value: Congratulations, hope you find more challenges on your path. Take
+          this.
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -471,16 +487,14 @@ MonoBehaviour:
       conditionPriority: 2
       outgoingLinks: []
       conditionsString: 
-      userScript: 'OnTakeDecision(1);
-
-        OnSetGesture(true, 10)'
+      userScript: OnSetGesture(false, 50)
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 504.02164
-        y: 405.30615
+        x: 513.80334
+        y: 496.89435
         width: 160
         height: 30
     - id: 16
@@ -494,62 +508,6 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Actor
-        value: 1
-        type: 5
-        typeString: CustomFieldType_Actor
-      - title: Conversant
-        value: 2
-        type: 5
-        typeString: CustomFieldType_Actor
-      - title: Menu Text
-        value: 
-        type: 0
-        typeString: CustomFieldType_Text
-      - title: Dialogue Text
-        value: "Well, I just came from that door behind me and I come from the outside.\r\n\nSo
-          I guess if you go back there you will find the exit.\r"
-        type: 0
-        typeString: CustomFieldType_Text
-      - title: Sequence
-        value: 
-        type: 0
-        typeString: CustomFieldType_Text
-      conversationID: 1
-      isRoot: 0
-      isGroup: 0
-      nodeColor: 
-      delaySimStatus: 0
-      falseConditionAction: Block
-      conditionPriority: 2
-      outgoingLinks:
-      - originConversationID: 1
-        originDialogueID: 16
-        destinationConversationID: 1
-        destinationDialogueID: 17
-        isConnector: 0
-        priority: 2
-      conditionsString: 
-      userScript: 
-      onExecute:
-        m_PersistentCalls:
-          m_Calls: []
-      canvasRect:
-        serializedVersion: 2
-        x: 684.0216
-        y: 403.8136
-        width: 160
-        height: 30
-    - id: 17
-      fields:
-      - title: Title
-        value: 
-        type: 0
-        typeString: CustomFieldType_Text
-      - title: Description
-        value: 
-        type: 0
-        typeString: CustomFieldType_Text
-      - title: Actor
         value: 2
         type: 5
         typeString: CustomFieldType_Actor
@@ -562,7 +520,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: Thank you noble adventurer, I wish you success
+        value: Too bad adventurer, you need more training.
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -578,16 +536,14 @@ MonoBehaviour:
       conditionPriority: 2
       outgoingLinks: []
       conditionsString: 
-      userScript: 'OnTakeDecision(2);
-
-        OnSetGesture(false, 50)'
+      userScript: OnSetGesture(false, 40)
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 683.2213
-        y: 477.4878
+        x: 692.2408
+        y: 496.9643
         width: 160
         height: 30
     - id: 18
@@ -613,7 +569,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: "You sound very confident of yourself. And very boring. \r"
+        value: 'Looking for a place to think and I got so lost in this tower. '
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -642,7 +598,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 195.30612
-        y: 280.92908
+        y: 296.91644
         width: 160
         height: 30
     - id: 22
@@ -668,7 +624,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: "Let\u2019s test that presumptuous statement. \r"
+        value: "Do you know the way to the exit?\r"
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -686,6 +642,12 @@ MonoBehaviour:
       - originConversationID: 1
         originDialogueID: 22
         destinationConversationID: 1
+        destinationDialogueID: 24
+        isConnector: 0
+        priority: 2
+      - originConversationID: 1
+        originDialogueID: 22
+        destinationConversationID: 1
         destinationDialogueID: 23
         isConnector: 0
         priority: 2
@@ -696,11 +658,115 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 195.30612
-        y: 330.97903
+        x: 196.51164
+        y: 367.6323
         width: 160
         height: 30
     - id: 23
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 2
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: " Its a straight line from the door behind me. That should help you\r"
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 1
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 1
+        originDialogueID: 23
+        destinationConversationID: 1
+        destinationDialogueID: 25
+        isConnector: 0
+        priority: 2
+      conditionsString: 
+      userScript: OnSetGesture(false, 40)
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 277.75577
+        y: 448.30933
+        width: 160
+        height: 30
+    - id: 24
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 2
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: Not really but be careful it's dangerous out there.
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 1
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks: []
+      conditionsString: 
+      userScript: OnTakeDecision(1);
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 86.14996
+        y: 446.19897
+        width: 160
+        height: 30
+    - id: 25
       fields:
       - title: Title
         value: 
@@ -723,7 +789,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: 'Try to defeat me in a rock, paper, scissors challenge. '
+        value: Thank you hero. Hope you find your loot and glory
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -739,21 +805,130 @@ MonoBehaviour:
       conditionPriority: 2
       outgoingLinks: []
       conditionsString: 
-      userScript: 'OnTakeDecision(4);
+      userScript: 'OnSetGesture(false, 50)
 
-        OnSetGesture(false, 40)'
+        OnTakeDecision(2);'
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 195.30612
-        y: 377.8658
+        x: 277.75577
+        y: 500.12756
+        width: 160
+        height: 30
+    - id: 26
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 2
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: Try to defeat me in a <b>Rock, paper, scissors</b> challenge.
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 1
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks: []
+      conditionsString: 
+      userScript: 'Variable["IsPausingOnTriggerChallenge"] = true
+
+        OnSetGesture(false,
+        40)
+
+        OnTakeDecision(4);'
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 587.551
+        y: 390.7856
+        width: 160
+        height: 30
+    - id: 27
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 2
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: "Finally! Someone who doesnt smell like rotten flesh!\r"
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 1
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 1
+        originDialogueID: 27
+        destinationConversationID: 1
+        destinationDialogueID: 1
+        isConnector: 0
+        priority: 2
+      conditionsString: 
+      userScript: OnSetGesture(false, 50)
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 395.4822
+        y: 108.534256
         width: 160
         height: 30
     entryGroups: []
-    canvasScrollPosition: {x: 0, y: 0}
-    canvasZoom: 0.24999973
+    canvasScrollPosition: {x: 236.97476, y: 161.88472}
+    canvasZoom: 0.49000004
   - id: 3
     fields:
     - title: Title
@@ -878,8 +1053,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Dialogue Text
-        value: " Ahhh! (<i>screams in surprise</i>)\r\n\nWho\u2019s there? Please
-          don\u2019t hurt me!\r"
+        value: " Ahhh! (<i>screams in surprise</i>)\r"
         type: 0
         typeString: 
       - title: Sequence
@@ -897,7 +1071,7 @@ MonoBehaviour:
       - originConversationID: 3
         originDialogueID: 1
         destinationConversationID: 3
-        destinationDialogueID: 24
+        destinationDialogueID: 36
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -907,8 +1081,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 1041.1259
-        y: 166.12225
+        x: 1045.6035
+        y: 194.12354
         width: 160
         height: 30
     - id: 10
@@ -963,8 +1137,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 830.8004
-        y: 340.92636
+        x: 834.3719
+        y: 592.1687
         width: 160
         height: 30
     - id: 13
@@ -1019,8 +1193,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 1220.667
-        y: 362.19403
+        x: 1224.2385
+        y: 613.43634
         width: 160
         height: 30
     - id: 18
@@ -1046,8 +1220,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: "Oh. A glory seeker. \r\n\r\nIf you want to be the legend you are
-          talking about. You need to be sharp and cold\r"
+        value: Oh. A glory seeker...
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -1065,7 +1238,7 @@ MonoBehaviour:
       - originConversationID: 3
         originDialogueID: 18
         destinationConversationID: 3
-        destinationDialogueID: 22
+        destinationDialogueID: 38
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -1075,8 +1248,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 834.9416
-        y: 386.48734
+        x: 832.42615
+        y: 649.5085
         width: 160
         height: 30
     - id: 22
@@ -1130,8 +1303,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 833.5717
-        y: 435.35095
+        x: 832.99945
+        y: 759.91266
         width: 160
         height: 30
     - id: 23
@@ -1186,8 +1359,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 833.5717
-        y: 487.85718
+        x: 834.8176
+        y: 816.0553
         width: 160
         height: 30
     - id: 24
@@ -1242,8 +1415,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 1043.3445
-        y: 221.02655
+        x: 1041.852
+        y: 350.52042
         width: 160
         height: 30
     - id: 25
@@ -1269,8 +1442,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: "What a relieve!, I am \u2026.. Looking for a way out of this tower.\r\n\r\nThis
-          place is awful! What are you looking for?\r"
+        value: "What a relieve!, I am \u2026.. Looking for a way out of this tower.\r"
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -1288,13 +1460,7 @@ MonoBehaviour:
       - originConversationID: 3
         originDialogueID: 25
         destinationConversationID: 3
-        destinationDialogueID: 10
-        isConnector: 0
-        priority: 2
-      - originConversationID: 3
-        originDialogueID: 25
-        destinationConversationID: 3
-        destinationDialogueID: 13
+        destinationDialogueID: 37
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -1305,7 +1471,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 1041.0718
-        y: 270.53662
+        y: 417.83795
         width: 160
         height: 30
     - id: 26
@@ -1359,8 +1525,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 833.5717
-        y: 535.5844
+        x: 834.8176
+        y: 872.8735
         width: 160
         height: 30
     - id: 27
@@ -1414,8 +1580,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 831.67975
-        y: 591.7002
+        x: 832.92566
+        y: 928.9892
         width: 160
         height: 30
     - id: 28
@@ -1449,6 +1615,10 @@ MonoBehaviour:
         value: 
         type: 0
         typeString: CustomFieldType_Text
+      - title: EventGuid
+        value: efa9377a-89bf-45fb-9287-2ef215d14589
+        type: 0
+        typeString: 
       conversationID: 3
       isRoot: 0
       isGroup: 0
@@ -1470,8 +1640,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 834.21136
-        y: 641.9968
+        x: 835.4573
+        y: 979.2858
         width: 160
         height: 30
     - id: 29
@@ -1505,6 +1675,10 @@ MonoBehaviour:
         value: 
         type: 0
         typeString: CustomFieldType_Text
+      - title: Response Menu Sequence
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
       conversationID: 3
       isRoot: 0
       isGroup: 0
@@ -1512,28 +1686,19 @@ MonoBehaviour:
       delaySimStatus: 0
       falseConditionAction: Block
       conditionPriority: 2
-      outgoingLinks:
-      - originConversationID: 3
-        originDialogueID: 29
-        destinationConversationID: 3
-        destinationDialogueID: 30
-        isConnector: 0
-        priority: 2
-      - originConversationID: 3
-        originDialogueID: 29
-        destinationConversationID: 3
-        destinationDialogueID: 31
-        isConnector: 0
-        priority: 2
+      outgoingLinks: []
       conditionsString: 
-      userScript: OnTakeDecision(4);
+      userScript: 'OnTakeDecision(4);
+
+        Variable["IsPausingOnTriggerChallenge"]
+        = true;'
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 832.85626
-        y: 692.08624
+        x: 833.168
+        y: 1090.529
         width: 160
         height: 30
     - id: 30
@@ -1575,14 +1740,14 @@ MonoBehaviour:
       conditionPriority: 2
       outgoingLinks: []
       conditionsString: 
-      userScript: OnSetGesture(true, 50)
+      userScript: OnSetGesture(false, 50)
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 679.5717
-        y: 768.2627
+        x: 686.58685
+        y: 1209.0137
         width: 160
         height: 30
     - id: 31
@@ -1624,14 +1789,14 @@ MonoBehaviour:
       conditionPriority: 2
       outgoingLinks: []
       conditionsString: 
-      userScript: OnSetGesture(true, 40)
+      userScript: OnSetGesture(false, 40)
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 982.2709
-        y: 773.5873
+        x: 979.67053
+        y: 1208.0195
         width: 160
         height: 30
     - id: 32
@@ -1657,9 +1822,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: 'Sounds like your ambition is blinding you, adventurer
-
-'
+        value: Sounds like your ambition is blinding you, adventurer
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -1687,8 +1850,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 1222.1921
-        y: 408.77847
+        x: 1225.7637
+        y: 660.0209
         width: 160
         height: 30
     - id: 33
@@ -1714,7 +1877,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: "Clear your mind and leave your ego outside \r\n\r\nwhere\u2026..
+        value: "Clear your mind and leave your ego outside \r\n\r\nWhere\u2026..
           I should be too.\r"
         type: 0
         typeString: CustomFieldType_Text
@@ -1743,8 +1906,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 1219.8428
-        y: 461.7635
+        x: 1223.4143
+        y: 713.00586
         width: 160
         height: 30
     - id: 34
@@ -1798,8 +1961,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 1218.7439
-        y: 505.3302
+        x: 1222.3154
+        y: 756.57263
         width: 160
         height: 30
     - id: 35
@@ -1825,7 +1988,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Dialogue Text
-        value: Go, learn the hard way then
+        value: Go, learn the hard way then.
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
@@ -1849,13 +2012,185 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 1218.7439
-        y: 555.3303
+        x: 1222.3154
+        y: 806.57275
+        width: 160
+        height: 30
+    - id: 36
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 2
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: "Who\u2019s there? Please don\u2019t hurt me!\r"
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 3
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 3
+        originDialogueID: 36
+        destinationConversationID: 3
+        destinationDialogueID: 24
+        isConnector: 0
+        priority: 2
+      conditionsString: 
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 1042.6185
+        y: 270.9892
+        width: 160
+        height: 30
+    - id: 37
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 2
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: "This place is awful! What are you looking for?\r"
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 3
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 3
+        originDialogueID: 37
+        destinationConversationID: 3
+        destinationDialogueID: 13
+        isConnector: 0
+        priority: 2
+      - originConversationID: 3
+        originDialogueID: 37
+        destinationConversationID: 3
+        destinationDialogueID: 10
+        isConnector: 0
+        priority: 2
+      conditionsString: 
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 1041.0718
+        y: 483.35522
+        width: 160
+        height: 30
+    - id: 38
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 2
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: "If you want to be the legend you are talking about. You need to be
+          sharp and cold\r"
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 3
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 3
+        originDialogueID: 38
+        destinationConversationID: 3
+        destinationDialogueID: 22
+        isConnector: 0
+        priority: 2
+      conditionsString: 
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 831.8398
+        y: 705.53094
         width: 160
         height: 30
     entryGroups: []
-    canvasScrollPosition: {x: 852.8718, y: 265.03976}
-    canvasZoom: 0.60999995
+    canvasScrollPosition: {x: 430.38202, y: 875.7765}
+    canvasZoom: 0.45999998
   - id: 4
     fields:
     - title: Title
@@ -1968,7 +2303,7 @@ MonoBehaviour:
         type: 0
         typeString: 
       - title: Actor
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -2078,7 +2413,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Actor
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -2144,7 +2479,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -2199,7 +2534,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -2250,7 +2585,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Actor
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -2309,7 +2644,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -2360,7 +2695,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Actor
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -2416,7 +2751,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Actor
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -2475,7 +2810,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -2526,7 +2861,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Actor
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -2585,7 +2920,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -2636,7 +2971,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Actor
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -2691,7 +3026,7 @@ MonoBehaviour:
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Menu Text
@@ -2742,7 +3077,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Actor
-        value: 2
+        value: 3
         type: 5
         typeString: CustomFieldType_Actor
       - title: Conversant
@@ -2777,12 +3112,12 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 247.77704
-        y: 569.2847
+        y: 567.5606
         width: 160
         height: 30
     entryGroups: []
-    canvasScrollPosition: {x: 113.94089, y: 288.19415}
-    canvasZoom: 0.70000005
+    canvasScrollPosition: {x: 0, y: 1.5183973}
+    canvasZoom: 0.42999974
   syncInfo:
     syncActors: 0
     syncItems: 0

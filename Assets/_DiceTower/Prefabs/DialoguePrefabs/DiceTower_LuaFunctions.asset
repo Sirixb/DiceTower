@@ -15,8 +15,11 @@ MonoBehaviour:
   conditionFunctions: []
   scriptFunctions:
   - functionName: OnTakeDecision
-    parameters: 01000000
+    parameters: 0100000000000000
     returnValue: 0
   - functionName: OnSetGesture
     parameters: 0000000001000000
+    returnValue: 0
+  - functionName: Pause
+    parameters: 
     returnValue: 0

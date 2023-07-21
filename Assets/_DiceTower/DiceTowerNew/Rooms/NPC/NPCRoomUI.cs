@@ -85,7 +85,7 @@ namespace DiceTowerNew
         {
             _onTakeDecision?.Invoke(_npcDecisionValue);
         }
-
+        
         /// <summary>
         /// DON'T MODIFY THE NAME [OnSetGesture]; this will used by a one CustomLuaFunctionInfo to link the function name
         /// Make an gesture to one the character that participate in the conversation
