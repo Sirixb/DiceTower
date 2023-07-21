@@ -58,6 +58,8 @@ namespace DiceTowerNew
                     public const string SwapScreen = "UI_SwapScreen";
                     public const string Upgrade_UpgradeButton = "UI_Upgrade_UpgradeButton";
                     public const string UI_Combat_Miss = "UI_Combat_Miss";
+                    public const string UI_DiscardButton = "UI_DiscardButton";
+                    public const string UI_StealButton = "UI_StealButton";
                 }
 
                 public static class SFXClip
