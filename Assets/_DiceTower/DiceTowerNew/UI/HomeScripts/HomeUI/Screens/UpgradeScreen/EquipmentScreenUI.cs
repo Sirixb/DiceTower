@@ -97,12 +97,15 @@ namespace DiceTowerNew
             }
 
             // choose the first category by default
-            _categorySidebar.OpenCategory(EquipmentType.Sword);
+            //_categorySidebar.OpenCategory(EquipmentType.Sword);
+            _categorySidebar.SelectDefaultCategory();
         }
 
         private void OnCategorySelected(EquipmentType type)
         {
             Debug.Log(type);
+
+            _categorySidebar.SetInteractableBtns(false);
 
             PopulateItems(type, _equipments[type]);
         }
@@ -155,6 +158,8 @@ namespace DiceTowerNew
                     upgradeUiItem.SetInfo(icon, 0, false);
                 }
             }
+
+            _categorySidebar.SetInteractableBtns(true);
         }
     }
 }
