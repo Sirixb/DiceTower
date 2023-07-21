@@ -96,6 +96,48 @@ MonoBehaviour:
       value: 
       type: 0
       typeString: 
+  - id: 6
+    fields:
+    - title: Name
+      value: IsPausingOnTriggerChallenge
+      type: 0
+      typeString: 
+    - title: Initial Value
+      value: False
+      type: 2
+      typeString: CustomFieldType_Boolean
+    - title: Description
+      value: 
+      type: 0
+      typeString: 
+  - id: 3
+    fields:
+    - title: Name
+      value: IsChallengeFinished
+      type: 0
+      typeString: 
+    - title: Initial Value
+      value: False
+      type: 2
+      typeString: CustomFieldType_Boolean
+    - title: Description
+      value: 
+      type: 0
+      typeString: 
+  - id: 5
+    fields:
+    - title: Name
+      value: ChallengeResultStatus
+      type: 0
+      typeString: 
+    - title: Initial Value
+      value: 0
+      type: 1
+      typeString: CustomFieldType_Number
+    - title: Description
+      value: 
+      type: 0
+      typeString: 
   conversations:
   - id: 1
     fields:
@@ -752,8 +794,8 @@ MonoBehaviour:
         width: 160
         height: 30
     entryGroups: []
-    canvasScrollPosition: {x: 0, y: 0}
-    canvasZoom: 0.24999973
+    canvasScrollPosition: {x: 164.65656, y: 274.90518}
+    canvasZoom: 0.6999997
   - id: 3
     fields:
     - title: Title
@@ -851,8 +893,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 923.57166
-        y: 137.85718
+        x: 1041.0718
+        y: 120.35718
         width: 160
         height: 30
     - id: 1
@@ -901,14 +943,14 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: OnSetGesture(false, 50)
+      userScript: OnSetGesture(false, 40)
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 923.62573
-        y: 182.4859
+        x: 1041.1259
+        y: 166.12225
         width: 160
         height: 30
     - id: 10
@@ -957,14 +999,14 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: OnSetGesture(true, 50)
+      userScript: 
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 833.5717
-        y: 337.85718
+        x: 830.8004
+        y: 340.92636
         width: 160
         height: 30
     - id: 13
@@ -1013,14 +1055,14 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: OnSetGesture(true, 50)
+      userScript: 
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 1218.7439
-        y: 360.271
+        x: 1220.667
+        y: 362.19403
         width: 160
         height: 30
     - id: 18
@@ -1075,8 +1117,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 833.5717
-        y: 387.85718
+        x: 834.9416
+        y: 386.48734
         width: 160
         height: 30
     - id: 22
@@ -1131,7 +1173,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 833.5717
-        y: 437.85718
+        y: 435.35095
         width: 160
         height: 30
     - id: 23
@@ -1180,9 +1222,7 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: 'OnTakeDecision(4);
-
-        OnSetGesture(false, 40)'
+      userScript: 
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -1244,8 +1284,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 923.57166
-        y: 236.48734
+        x: 1043.3445
+        y: 221.02655
         width: 160
         height: 30
     - id: 25
@@ -1300,14 +1340,14 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: OnSetGesture(false, 20)
+      userScript: 
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 923.57166
-        y: 289.17297
+        x: 1041.0718
+        y: 270.53662
         width: 160
         height: 30
     - id: 26
@@ -1362,7 +1402,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 833.5717
-        y: 537.8572
+        y: 535.5844
         width: 160
         height: 30
     - id: 27
@@ -1410,14 +1450,14 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: OnSetGesture(true, 10)
+      userScript: 
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
         x: 831.67975
-        y: 593.2627
+        y: 591.7002
         width: 160
         height: 30
     - id: 28
@@ -1451,6 +1491,10 @@ MonoBehaviour:
         value: 
         type: 0
         typeString: CustomFieldType_Text
+      - title: EventGuid
+        value: efa9377a-89bf-45fb-9287-2ef215d14589
+        type: 0
+        typeString: 
       conversationID: 3
       isRoot: 0
       isGroup: 0
@@ -1466,14 +1510,16 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: 
+      userScript: 'Variable["IsPausingOnTriggerChallenge"] = true;
+
+        Pause()'
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 831.67975
-        y: 643.2627
+        x: 834.21136
+        y: 641.9968
         width: 160
         height: 30
     - id: 29
@@ -1507,6 +1553,10 @@ MonoBehaviour:
         value: 
         type: 0
         typeString: CustomFieldType_Text
+      - title: Response Menu Sequence
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
       conversationID: 3
       isRoot: 0
       isGroup: 0
@@ -1528,14 +1578,16 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: OnTakeDecision(4);
+      userScript: '
+
+        OnTakeDecision(4);'
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 831.67975
-        y: 693.2627
+        x: 835.7683
+        y: 793.6246
         width: 160
         height: 30
     - id: 30
@@ -1576,15 +1628,18 @@ MonoBehaviour:
       falseConditionAction: Block
       conditionPriority: 2
       outgoingLinks: []
-      conditionsString: 
+      conditionsString: '(Variable["IsPausingOnTriggerChallenge"] == false) or
+
+        (Variable["IsChallengeFinished"]
+        == true)'
       userScript: OnSetGesture(true, 50)
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 679.5717
-        y: 768.2627
+        x: 685.34094
+        y: 871.72424
         width: 160
         height: 30
     - id: 31
@@ -1625,15 +1680,18 @@ MonoBehaviour:
       falseConditionAction: Block
       conditionPriority: 2
       outgoingLinks: []
-      conditionsString: 
+      conditionsString: '(Variable["IsPausingOnTriggerChallenge"] == false) or
+
+        (Variable["IsChallengeFinished"]
+        == true)'
       userScript: OnSetGesture(true, 40)
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 978.82263
-        y: 773.5873
+        x: 988.0401
+        y: 884.19165
         width: 160
         height: 30
     - id: 32
@@ -1689,8 +1747,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 1218.7439
-        y: 410.271
+        x: 1222.1921
+        y: 408.77847
         width: 160
         height: 30
     - id: 33
@@ -1739,14 +1797,14 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: OnSetGesture(true, 50)
+      userScript: OnSetGesture(false, 50)
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
         x: 1219.8428
-        y: 460.271
+        y: 461.7635
         width: 160
         height: 30
     - id: 34
@@ -1794,14 +1852,14 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: OnSetGesture(true, 40)
+      userScript: OnSetGesture(true, 10)
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
         x: 1218.7439
-        y: 506.82275
+        y: 505.3302
         width: 160
         height: 30
     - id: 35
@@ -1843,7 +1901,7 @@ MonoBehaviour:
       conditionPriority: 2
       outgoingLinks: []
       conditionsString: 
-      userScript: 'OnSetGesture(true, 40);
+      userScript: 'OnSetGesture(false, 40);
 
         OnTakeDecision(1);'
       onExecute:
@@ -1852,12 +1910,12 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 1218.7439
-        y: 558.547
+        y: 555.3303
         width: 160
         height: 30
     entryGroups: []
-    canvasScrollPosition: {x: 698.1959, y: 160.1962}
-    canvasZoom: 0.7299996
+    canvasScrollPosition: {x: 574.9549, y: 588.8312}
+    canvasZoom: 0.6999998
   - id: 4
     fields:
     - title: Title
@@ -2183,7 +2241,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 247.77704
-        y: 319.1519
+        y: 317.72333
         width: 160
         height: 30
     - id: 27
@@ -2348,7 +2406,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 247.77704
-        y: 422.14188
+        y: 420.71332
         width: 160
         height: 30
     - id: 30
@@ -2507,7 +2565,7 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: OnSetGesture(true, 40)
+      userScript: OnSetGesture(true, 20)
       onExecute:
         m_PersistentCalls:
           m_Calls: []
@@ -2624,7 +2682,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 546.0528
-        y: 522.1419
+        y: 520.7133
         width: 160
         height: 30
     - id: 35
@@ -2723,14 +2781,14 @@ MonoBehaviour:
         isConnector: 0
         priority: 2
       conditionsString: 
-      userScript: OnSetGesture(true, 40)
+      userScript: 
       onExecute:
         m_PersistentCalls:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
         x: 247.77704
-        y: 522.14185
+        y: 520.71326
         width: 160
         height: 30
     - id: 37
@@ -2779,7 +2837,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 247.77704
-        y: 572.14185
+        y: 569.2847
         width: 160
         height: 30
     entryGroups: []
