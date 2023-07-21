@@ -256,6 +256,8 @@ namespace DiceTowerNew
                     });
                 }
 
+                ActTwo();
+
                 UnlistenEvent(GameEvent.OnDoubleBet, Act);
                 swipeUpObj.SetActive(true);
             }
