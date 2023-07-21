@@ -407,7 +407,7 @@ namespace DiceTowerNew
 
         public void SetEnemyVFX(Transform transformEnemy)
         {
-			VFXManager.SpawnVFX(Consts.VFX.IDs.GetEffectID(effect), transformEnemy.position, transformEnemy, Quaternion.Euler(new Vector3(-45, 0, 0)),0,3f);
+            VFXManager.SpawnVFX(Consts.VFX.IDs.GetEffectID(effect), transformEnemy.position, transformEnemy, Quaternion.Euler(new Vector3(-45, 0, 0)),0, Consts.VFX.IDs.GetEffectSizeID(effect));
 		}
 
         //Test controlled by DiceController3D only
