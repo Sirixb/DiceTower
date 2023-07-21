@@ -113,9 +113,12 @@ namespace DiceTowerNew
             }
         }
 
+        int combatCounter = 0;
         private async Task OnEnterCombatRoom(object msg)
         {
-            _eventsNotifier.RemoveListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
+            combatCounter++;
+            if (combatCounter > 3)
+                _eventsNotifier.RemoveListener(GameEvent.OnEnterCombatRoom, OnEnterCombatRoom);
             await RunActivity(1);
         }
 
