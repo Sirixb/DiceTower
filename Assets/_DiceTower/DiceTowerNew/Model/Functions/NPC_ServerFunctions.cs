@@ -94,7 +94,7 @@ namespace DiceTowerNew
                 ResultInfo = new NPCRoomResult()
                 {
                     MinigameResult = npcRoomData.MinigameData?.Result,
-                    ActivityResultType = !npcRoomData.IsBankrupt ? ActivityResultType.PlayerVictory : ActivityResultType.PlayerLose,
+                    ActivityResultType = !npcRoomData.IsBankrupt ? ActivityResultType.PlayerVictory : /*ActivityResultType.PlayerLose*/ActivityResultType.PlayerVictory, // Used temporary until design decides to closes on bankrupt
                     CoinsPurse = currencyData[CurrencyType.CO],
 				    CurrentLife = playerRunData.Life,
 				    CoinsUpdated = currencyData[CurrencyType.CO] - playerRunData.RoomStartingCoins, // Get the real coins updated
