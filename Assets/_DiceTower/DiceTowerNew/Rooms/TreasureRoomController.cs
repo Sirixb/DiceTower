@@ -31,6 +31,7 @@ namespace DiceTowerNew
         protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data)
         {
             Debug.Log("Treasure Room");
+            AudioManager.PlayMusic(Consts.IDs.Audio.SFXClip.SFX_VFX_GoldenAura_01); //Fix
 
             _playerRunData = playerRunData;
 
@@ -92,7 +93,7 @@ namespace DiceTowerNew
                 else
                 {
                     // TODO: here goes big reward.
-                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Treasure_NormalReward);
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Treasure_BigReward);
                 }
 
                 _netSender.ReqPlayerRunData(req =>
@@ -118,7 +119,7 @@ namespace DiceTowerNew
                 };
 
                 // TODO: here goes big reward.
-                AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Treasure_NormalReward);
+                AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Treasure_EquipmentReward);
 
                 _netSender.ReqUnlockedEquipments(req =>
                 {

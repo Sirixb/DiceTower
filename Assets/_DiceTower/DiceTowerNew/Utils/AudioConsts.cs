@@ -97,6 +97,10 @@ namespace DiceTowerNew
                     public const string SFX_VFX_NPC_Count_001 = "SFX_VFX_NPC_Count_001";
                     public const string SFX_VFX_NPC_Count_002 = "SFX_VFX_NPC_Count_002";
                     public const string SFX_VFX_NPC_Count_003 = "SFX_VFX_NPC_Count_003";
+                    public const string SFX_VFX_Treasure_BigReward = "SFX_VFX_Treasure_BigReward";
+                    public const string SFX_VFX_Combat_DiceRearrange = "SFX_VFX_Combat_DiceRearrange";
+                    public const string SFX_VFX_Treasure_EquipmentReward = "SFX_VFX_Treasure_EquipmentReward";
+                    public const string SFX_VFX_GoldenAura_01 = "SFX_VFX_GoldenAura_01";
 
                 }
 
