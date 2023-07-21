@@ -31,7 +31,7 @@ namespace DiceTowerNew
         protected override void OnInitialized(PlayerRunData playerRunData, TreasureRoomData data)
         {
             Debug.Log("Treasure Room");
-            AudioManager.PlayMusic(Consts.IDs.Audio.SFXClip.SFX_VFX_GoldenAura_01); //Fix
+            //AudioManager.PlayMusic(Consts.IDs.Audio.SFXClip.SFX_VFX_GoldenAura_01); //Fix
 
             _playerRunData = playerRunData;
 
