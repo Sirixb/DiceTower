@@ -318,10 +318,10 @@ namespace DiceTowerNew
                     CurrentFloor = 0,
                     Floors = new TowerFloorInfo[]
                     {
-                        //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
-                        //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
-                        //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.PVP } },
-                        //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.PVP } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
                         new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } },
                         //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Treasure } },
                     }

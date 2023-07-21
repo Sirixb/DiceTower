@@ -24,11 +24,6 @@ namespace DiceTowerNew
             //_bossHealthBar.gameObject.SetActive(false);
         }
 
-        private void Update()
-        {
-
-        }
-
         public void ChangeState(ComparisonType state)
         {
             if (state == ComparisonType.Even)
@@ -40,22 +35,23 @@ namespace DiceTowerNew
                 _bossStateText.text = _blackAuraText;
             }
 
-            var scale = _bossStateContainer.transform.localScale;
-
             StartCoroutine(Animation());
 
             IEnumerator Animation()
             {
                 var t = 0f;
+                _bossStateContainer.transform.localScale = default;
 
                 while (t < 1.0f)
                 {
                     t += Time.deltaTime * 2;
 
-                    _bossStateContainer.transform.localScale = Vector3.one * Mathf.Sin(Mathf.Pow(t, 3) * 2);
+                    _bossStateContainer.transform.localScale += Vector3.one * t;
 
                     yield return null;
                 }
+
+                _bossStateContainer.transform.localScale = Vector3.one;
             }
         }
 
