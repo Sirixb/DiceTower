@@ -30,13 +30,17 @@ namespace DiceTowerNew
             return null;
         }
 
-        public static async void SpawnVFX(string vfxId, Vector3 position, Transform transform, Quaternion? quaternion = null, float delay = 0f)
+        public static async void SpawnVFX(string vfxId, Vector3 position, Transform transform, Quaternion? quaternion = null, float delay = 0f, float? sizeEffect = null)
         {
             Quaternion rotation = quaternion ?? Quaternion.identity;
             await Task.Delay((int)(delay * 1000));
 
-             var vfx = UnityEngine.Object.Instantiate(GetVFX(vfxId), position, rotation);
+            var vfx = Object.Instantiate(GetVFX(vfxId), position, rotation);
             vfx.transform.SetParent(transform);
+
+            float size = sizeEffect ?? vfx.Size;
+            vfx.Size =size;
+
             _VFXList.Add(vfx);
 
         }

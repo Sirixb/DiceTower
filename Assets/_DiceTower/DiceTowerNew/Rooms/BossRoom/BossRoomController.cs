@@ -114,8 +114,10 @@ namespace DiceTowerNew
 
             var boss = (_boss as WarlockBossEnemy);
 
-            boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
+            var compType = (boss.EnemyData as WarlockBossEnemyData).CompType;
 
+            boss.ChangeDieValues(compType);
+            RoomUI.ChangeState(compType);
             RoomUI.SetBossLifeValue(roomData.Boss.StartingLife, roomData.Boss.StartingLife);
 
             _enemiesInRoom.Add(_boss);
@@ -276,9 +278,10 @@ namespace DiceTowerNew
                 _netSender.ReqOrcCompTypeChange(false, default, (rlt) =>
                 {
                     var boss = (_boss as WarlockBossEnemy);
+                    var compType = (boss.EnemyData as WarlockBossEnemyData).CompType;
 
-                    boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
-
+                    boss.ChangeDieValues(compType);
+                    RoomUI.ChangeState(compType);
                     //RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
 
                     OnGetCombatRoomActivityRequest(msg);

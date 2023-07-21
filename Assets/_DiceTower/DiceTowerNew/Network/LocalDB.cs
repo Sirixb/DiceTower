@@ -167,9 +167,9 @@ namespace DiceTowerNew
                 },
                 conversationModels = new ConversationData[]
                 {
-                    new ConversationData("The distracted buddhist monk who is lost in the tower", NPCType.Monk) //,
-                   // new ConversationData("Dialogue1Monk", NPCType.Monk),
-                   // new ConversationData("Dialogue1Princess", NPCType.Princess)
+                    new ConversationData("The distracted buddhist monk who is lost in the tower", 1, NPCType.Monk),
+                    new ConversationData("The distracted buddhist monk who is lost in the tower", 2, NPCType.Monk),
+                    new ConversationData("The Brat princess", 1, NPCType.Princess),
                 }
             };
 
@@ -234,8 +234,11 @@ namespace DiceTowerNew
                        "Welcome to the Battle room!",
                        "Just roll the dice and see how the battle flows! \n \nIt happens automatically",
                        "Bad start eh? \n \nThe difference between rolls will be the damage received by the loser, got it?",
+                       "You bested him! \nThe amount of coins won is based on your bet!",
+                       "Did you know you can squeeze more coins out of your enemies?",
                        "Double the bet for a higher reward. But enemies will roll higher values.",
                        "You bested him! \nThe amount of coins won is based on your bet!",
+                       "Oh a sword! It's better than the basic one \n \nThe gear you have equipped changes your dice!",
                     }
                 }
             };
@@ -259,7 +262,6 @@ namespace DiceTowerNew
                     {
                        "Oh A thief trying to get our loot... \n \nLet's give him a taste of his own medicine!",
                        "You got cought. We have to fight him now!",
-                       "Oh a sword! It's better than the basic one \n \nThe gear you have equipped changes your dice!",
                        "Close one eh? Now you have a sweet loot for yourself",
                     }
                 }
@@ -296,6 +298,18 @@ namespace DiceTowerNew
                 }
             };
 
+            var randomEncounter = new RandomEncounterFTUEData()
+            {
+                TriggerArea = GameArea.TowerSelection,
+                Dialogue = new DialogueData()
+                {
+                    Texts = new string[]
+                    {
+                        "Ah! a Random encounter, here you will find treasure, friends, enemies! you never know!",
+                    }
+                }
+            };
+
 
             var activityDatas = new ActivityFTUEBaseData[]
             {
@@ -304,7 +318,8 @@ namespace DiceTowerNew
                 treasure,
                 pvpData,
                 bossData,
-                upgradeData
+                randomEncounter,
+                upgradeData,
             };
 
             _fTUEData = new FTUEData()

@@ -79,12 +79,15 @@ namespace DiceTowerNew
     public class ConversationData
     {
         public string Title { get; private set; }
+        public int ExtraID { get; private set; }
         public NPCType NPCType { get; private set; }
-       
 
-        public ConversationData(string title, NPCType npcType)
+        public string TitleID => $"{Title}_{ExtraID}";
+
+        public ConversationData(string title, int extraID, NPCType npcType)
         {
             Title = title;
+            ExtraID = extraID;
             NPCType = npcType;
         }
     }

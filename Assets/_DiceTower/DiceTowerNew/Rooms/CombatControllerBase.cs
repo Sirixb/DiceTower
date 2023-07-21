@@ -47,12 +47,11 @@ namespace DiceTowerNew
             EventsNotifier.CreateEvent(this, GameEvent.OnPlayerDiceThrown);
             EventsNotifier.CreateEvent(this, GameEvent.OnDicePairingEnd);
             EventsNotifier.CreateEvent(this, GameEvent.OnDoubleBet);
-        }
+			EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
+		}
 
 		protected override void OnInitialized(PlayerRunData runData, Data roomData)
 		{
-            EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
-
             RoomUI.CombatActivityResultUIControl.Init(_netSender, _assetsManager);
 			_pairing.Clear();
 			_diceUIPairing.Clear();
@@ -383,13 +382,13 @@ namespace DiceTowerNew
 					{
                         VFXManager.SpawnVFX(Consts.VFX.IDs.Slime_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
                     }
-                    else if (enemy.StateMachineController.name == "FireElementalLvl1_2D" || enemy.StateMachineController.name == "Dragon")
+                    else if (enemy.StateMachineController.name == "FireElementalLv1_2DElement" || enemy.StateMachineController.name == "Dragon")
                     {
                         VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
                     }
-                    else
+					else //if (enemy.StateMachineController.name == "Goblin_2DElement" || enemy.StateMachineController.name == "GoblinArcher_2DElement")
 					{
-						VFXManager.SpawnVFX(Consts.VFX.IDs.Basic_Enemies_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
+                        VFXManager.SpawnVFX(Consts.VFX.IDs.Basic_Enemies_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
 					}
                     AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_EnemiesAttackVFX);
 				} 

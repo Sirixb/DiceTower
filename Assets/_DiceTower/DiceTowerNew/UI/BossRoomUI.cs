@@ -1,9 +1,5 @@
-﻿using Doozy.Runtime.Reactor.Animators;
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections;
+using TMPro;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -17,10 +13,50 @@ namespace DiceTowerNew
 
         //[SerializeField] protected NemesisPopUp _nemesisPopUp;
         [SerializeField] protected LifeStatUI _bossHealthBar;
+        [SerializeField] private TextMeshProUGUI _bossStateText;
+        [SerializeField] private RectTransform _bossStateContainer;
+
+        [SerializeField, TextArea] private string _redAuraText;
+        [SerializeField, TextArea] private string _blackAuraText;
 
         private void Start()
         {
             //_bossHealthBar.gameObject.SetActive(false);
+        }
+
+        private void Update()
+        {
+
+        }
+
+        public void ChangeState(ComparisonType state)
+        {
+            if (state == ComparisonType.Even)
+            {
+                _bossStateText.text = _redAuraText;
+            }
+            else if (state == ComparisonType.Odd)
+            {
+                _bossStateText.text = _blackAuraText;
+            }
+
+            var scale = _bossStateContainer.transform.localScale;
+
+            StartCoroutine(Animation());
+
+            IEnumerator Animation()
+            {
+                var t = 0f;
+
+                while (t < 1.0f)
+                {
+                    t += Time.deltaTime * 2;
+
+                    _bossStateContainer.transform.localScale = Vector3.one * Mathf.Sin(Mathf.Pow(t, 3) * 2);
+
+                    yield return null;
+                }
+            }
         }
 
         public NonHumanEnemy InstantiateEnemy(BossRoomBaseData roomData)
@@ -113,7 +149,7 @@ namespace DiceTowerNew
         /// <param name="damageFeedback">Is is true active the outline</param>
         public void SetEnemyDamageFeedback(IEnemyBase enemyBase, int life, string damageFeedback, bool isAttackMissed = false)
         {
-            if(enemyBase is WarlockBossEnemy)
+            if (enemyBase is WarlockBossEnemy)
             {
                 (enemyBase as WarlockBossEnemy).ChangeTextMaterial(isAttackMissed);
                 SetBossLifeValue(life);

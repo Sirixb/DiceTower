@@ -34,7 +34,7 @@ namespace DiceTowerNew
             EventsNotifier.CreateEvent(this, GameEvent.OnLevelSelectionScreenEnter);
             EventsNotifier.CreateEvent(this, GameEvent.OnTowerEnd);
 
-            _towerMapController.OnInit(NetSender, PoolManager);
+            _towerMapController.OnInit(NetSender, PoolManager, EventsNotifier);
             _towerMapController.OnLoadRoom = OnLoadRoom;
 
             NetSender.ReqTower(TowerType.Classic, S2C_ReqTower);
@@ -209,7 +209,10 @@ namespace DiceTowerNew
 
                         coinsEarnt = boss.CoinsObtained;
                         coinsSpent = boss.LostCoins;
-                        obstacles = boss.Enemies.Select(x => (x as NonHumanEnemyData).Race.ToString()).ToArray();
+                        if(boss.Enemies != null)
+                        {
+                            obstacles = boss.Enemies.Select(x => (x as NonHumanEnemyData)?.Race.ToString() ?? default)?.ToArray() ?? null;
+                        }
 
                         break;
                     case CombatRoomResult combat: // combat should always came last.
