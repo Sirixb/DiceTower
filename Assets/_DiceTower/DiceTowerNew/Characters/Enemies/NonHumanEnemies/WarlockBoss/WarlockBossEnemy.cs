@@ -88,7 +88,7 @@ namespace DiceTowerNew
             uiControl.ChangeEnemyColor(compType);
 
             //var color = compType == ComparisonType.Even ? Color.red : new Color(0.4f, 0.4f, 0.4f, 1.0f);
-
+            
 
             data.CurrentGroupIndex = compType == ComparisonType.Even ? 0 : 1;
         }
