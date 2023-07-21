@@ -20,7 +20,7 @@ namespace DiceTowerNew
 
             CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_WarriorGetHit_001,
                                                             Consts.IDs.Audio.VoClip.VO_WarriorGetHit_002,
-                                                            Consts.IDs.Audio.VoClip.VO_WarriorGetHit_003,
+                                                            //Consts.IDs.Audio.VoClip.VO_WarriorGetHit_003,
                                                             Consts.IDs.Audio.VoClip.VO_WarriorGetHit_004);
 
             CombatActorSounds.DeathSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_WarriorDeath_001,

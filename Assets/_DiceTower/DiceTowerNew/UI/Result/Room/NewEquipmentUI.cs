@@ -56,13 +56,15 @@ namespace DiceTowerNew
 
 		public void _OnEquip()
 		{
-			HidePopUp();
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Upgrade_UpgradeButton);
+            HidePopUp();
 			OnEquip?.Invoke();
 		}
 
 		public void _OnDiscard()
 		{
-			OnDiscard?.Invoke();
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_DiscardButton);
+            OnDiscard?.Invoke();
 			HidePopUp();
 		}
 
