@@ -35,8 +35,12 @@ namespace DiceTowerNew
 
                 var cont = false;
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(A);
+
+                async void A()
                 {
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
                     Mediator.ScreenBlockerEnable(false);
                     Mediator.DialogueControl.Hide();
                     OnPlayfabSendStep(Consts.IDs.FTUE.BossSteps.Intro);
@@ -44,7 +48,7 @@ namespace DiceTowerNew
                     cont = true;
 
                     await OnNextStep();
-                });
+                }
 
                 while (!cont)
                 {
@@ -67,8 +71,12 @@ namespace DiceTowerNew
 
                 var cont = false;
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(A);
+
+                async void A()
                 {
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
                     Mediator.ScreenBlockerEnable(false);
                     Mediator.DialogueControl.Hide();
                     OnPlayfabSendStep(Consts.IDs.FTUE.BossSteps.Intro);
@@ -76,7 +84,7 @@ namespace DiceTowerNew
                     cont = true;
 
                     await OnNextStep();
-                });
+                }
 
                 while (!cont)
                 {
@@ -99,8 +107,12 @@ namespace DiceTowerNew
 
                 var cont = false;
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(A);
+
+                async void A()
                 {
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
                     Mediator.ScreenBlockerEnable(false);
                     Mediator.DialogueControl.Hide();
                     OnPlayfabSendStep(Consts.IDs.FTUE.BossSteps.Intro);
@@ -108,7 +120,7 @@ namespace DiceTowerNew
                     cont = true;
 
                     await OnNextStep();
-                });
+                }
 
                 while (!cont)
                 {

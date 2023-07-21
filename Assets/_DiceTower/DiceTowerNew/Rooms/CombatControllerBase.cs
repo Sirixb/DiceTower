@@ -394,6 +394,7 @@ namespace DiceTowerNew
 				} 
 				else if (anim == StateMachineAnimationType.GetHit)
 				{
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_WarriorAttack);
                     AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_CharacterAttackVFX);
                     VFXManager.SpawnVFX(Consts.VFX.IDs.Character_Attack, enemy.gameObject.transform.position + Vector3.up , enemy.gameObject.transform);
 				}

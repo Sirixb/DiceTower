@@ -13,6 +13,7 @@ namespace DiceTowerNew
         public const float WaitToShowBetDoubleScreen = 1f;
         public const float WaitToHideIncreaseBetScreen = 2f;
         public const float WaitToShowStealDie = 1f;
+        public const float WaitToShowMergeDie = 1f;
         public const float WaitToShowStealFailButEscape = 2f;
         public const float WaitToShowStealcaught = 2f;
         public const float WaitToShowNPCDialogue = 2f;

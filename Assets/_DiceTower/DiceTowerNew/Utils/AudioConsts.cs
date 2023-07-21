@@ -58,6 +58,8 @@ namespace DiceTowerNew
                     public const string SwapScreen = "UI_SwapScreen";
                     public const string Upgrade_UpgradeButton = "UI_Upgrade_UpgradeButton";
                     public const string UI_Combat_Miss = "UI_Combat_Miss";
+                    public const string UI_DiscardButton = "UI_DiscardButton";
+                    public const string UI_StealButton = "UI_StealButton";
                 }
 
                 public static class SFXClip
@@ -97,6 +99,10 @@ namespace DiceTowerNew
                     public const string SFX_VFX_NPC_Count_001 = "SFX_VFX_NPC_Count_001";
                     public const string SFX_VFX_NPC_Count_002 = "SFX_VFX_NPC_Count_002";
                     public const string SFX_VFX_NPC_Count_003 = "SFX_VFX_NPC_Count_003";
+                    public const string SFX_VFX_Treasure_BigReward = "SFX_VFX_Treasure_BigReward";
+                    public const string SFX_VFX_Combat_DiceRearrange = "SFX_VFX_Combat_DiceRearrange";
+                    public const string SFX_VFX_Treasure_EquipmentReward = "SFX_VFX_Treasure_EquipmentReward";
+                    public const string SFX_VFX_GoldenAura_01 = "SFX_VFX_GoldenAura_01";
 
                 }
 
