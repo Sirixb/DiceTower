@@ -126,7 +126,7 @@ namespace DiceTowerNew
 
                     _sender.ReqEquipmentUpgradeCost(equipment.EquipmentType, equipment.EquipValue, (msg) =>
                     {
-                        Debug.Log("msg.Cost.Currencies[0].Item2: " + msg.Cost.Currencies[0].Item2 + ", msg.PlayerCoins: " + msg.PlayerCoins);
+                        //Validate upgrade cost vs user coins and current equipment level to enable or disable upgrade arrow icon:
                         upgradeUiItem.SetUpgradeIconEnable(equipment.Level < Consts.MaxEquipmentUpgradeLevel && msg.Cost.Currencies[0].Item2 + 4 < msg.PlayerCoins);
 
                         upgradeUiItem.OnClick = () =>
