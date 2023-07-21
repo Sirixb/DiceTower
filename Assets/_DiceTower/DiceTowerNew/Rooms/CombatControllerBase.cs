@@ -383,7 +383,7 @@ namespace DiceTowerNew
 					{
                         VFXManager.SpawnVFX(Consts.VFX.IDs.Slime_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
                     }
-                    else if (enemy.StateMachineController.name == "FireElementalLvl1_2D" || enemy.StateMachineController.name == "Dragon")
+                    else if (enemy.StateMachineController.name == "FireElementalLv1_2DElement" || enemy.StateMachineController.name == "Dragon")
                     {
                         VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
                     }
