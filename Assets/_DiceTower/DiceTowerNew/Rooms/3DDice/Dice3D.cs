@@ -53,7 +53,8 @@ namespace DiceTowerNew
 		private DiceController3D diceController;
 
 		internal bool isContacWithArena;
-		public Action<int> OnStop;
+		public Action<int> OnStop;	 
+		public Action<Effect> OnEffect;
 
         public int DieIndex { get; set; }
 		public Vector3 InitialMeshSize { get; private set; }
@@ -368,7 +369,7 @@ namespace DiceTowerNew
 			GlowRenderer.gameObject.SetActive(isShowing);
             GlowRenderer.transform.rotation = Quaternion.identity;
         }
-		public void SetVFX()
+		public void SetDiceVFX()
 		{
 	        switch (effect)
             {
@@ -399,8 +400,15 @@ namespace DiceTowerNew
 
                 default:
                     break;
-            } 
+            }
+            
+			OnEffect?.Invoke(effect);
         }
+
+        public void SetEnemyVFX(Transform transformEnemy)
+        {
+			VFXManager.SpawnVFX(Consts.VFX.IDs.GetEffectID(effect), transformEnemy.position, transformEnemy, Quaternion.Euler(new Vector3(-45, 0, 0)),0,3f);
+		}
 
         //Test controlled by DiceController3D only
         //private void SimulatePhysics()

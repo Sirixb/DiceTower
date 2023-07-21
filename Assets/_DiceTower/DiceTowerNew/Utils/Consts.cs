@@ -324,6 +324,27 @@ namespace DiceTowerNew
                     }
                 }
 
+                public static string GetEffectID(Effect effect)
+                {
+                    switch (effect)
+                    {
+                        case Effect.None:
+                            return Impact_Dice;
+                        case Effect.Electricity:
+                            return ElectricDice;
+                        case Effect.Curse:
+                            return CurseDice;
+                        case Effect.Fire:
+                            return FireDice;
+                        case Effect.Poison:
+                            return Venom_Dice;
+                        case Effect.Ice:
+                            return IceDice; 
+                        default:
+                            return Impact_Dice;
+                    }
+                }
+
             }
         }
     }

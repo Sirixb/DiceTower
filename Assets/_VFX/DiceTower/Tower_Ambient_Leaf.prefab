@@ -46,6 +46,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   size: 1
+  autoDestroy: 0
+  timeToDestroy: 3
   sortingLayer: Game
   orderInLayer: 20
 --- !u!1 &2530969156156558972
@@ -4978,7 +4980,7 @@ ParticleSystem:
     startLifetime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 8
       minScalar: 5
       maxCurve:
         serializedVersion: 2
