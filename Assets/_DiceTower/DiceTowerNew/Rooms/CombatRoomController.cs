@@ -157,8 +157,9 @@ namespace DiceTowerNew
                     {
                         _netSender.ReqOrcDoubleBet(msg.Bet.IsBetDoubled, async (msg) =>
                         {
-                            // Instantiate the enemies from the room data
+                            RoomUI.ClearEnemyDice();
 
+                            // Instantiate the enemies from the room data
                             CombatRoomData combatRoomData = new CombatRoomData();
 
                             var enemiesData = msg.Enemies.TakeLast(msg.Enemies.Length - 1)?.Select(x => x as NonHumanEnemyData).ToArray();

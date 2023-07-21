@@ -1,4 +1,5 @@
-﻿using Doozy.Runtime.UIManager.Components;
+﻿using DG.Tweening;
+using Doozy.Runtime.UIManager.Components;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -144,19 +145,63 @@ namespace DiceTowerNew
 				int mergeDiceCurrentValue = mergeDiceInitialValue;
 				int discountDiceCurrentValue = discountDiceInitialValue;
 				int diference = discountDiceInitialValue;
-                for (int i = 0; i < diference; i++)
-                {
-					mergeDiceCurrentValue = (int)Mathf.MoveTowards(mergeDiceCurrentValue, mergeDiceInitialValue + discountDiceInitialValue, 1);
-					discountDiceCurrentValue = (int)Mathf.MoveTowards(discountDiceCurrentValue, 0, 1);
-					DiceController3D.dices[mergeDiceIndex].UpdateDesireFace(mergeDiceCurrentValue.ToString());
-					DiceController3D.dices[discountDiceIndex].UpdateDesireFace(discountDiceCurrentValue.ToString());
-					await Task.Delay(600);
-				}
-				DiceController3D.dices[discountDiceIndex].UpdateAllFaces(mergeDiceCurrentValue.ToString());
-				DiceController3D.dices[mergeDiceIndex].UpdateAllFaces(mergeDiceCurrentValue.ToString());
-				DiceController3D.dices[discountDiceIndex].gameObject.SetActive(false);
+                //            for (int i = 0; i < diference; i++)
+                //            {
+                //	mergeDiceCurrentValue = (int)Mathf.MoveTowards(mergeDiceCurrentValue, mergeDiceInitialValue + discountDiceInitialValue, 1);
+                //	discountDiceCurrentValue = (int)Mathf.MoveTowards(discountDiceCurrentValue, 0, 1);
+                //	DiceController3D.dices[mergeDiceIndex].UpdateDesireFace(mergeDiceCurrentValue.ToString());
+                //	DiceController3D.dices[discountDiceIndex].UpdateDesireFace(discountDiceCurrentValue.ToString());
+                //	await Task.Delay(600);
+                //}
 
-				values[discountDiceIndex] = mergeDiceCurrentValue;
+                //DiceController3D.dices[discountDiceIndex].UpdateAllFaces(mergeDiceCurrentValue.ToString());
+
+				var dieToMergePos = DiceController3D.dices[mergeDiceIndex].transform.position;
+				var dieToDiscountPos = DiceController3D.dices[discountDiceIndex].transform.position;
+
+				//var destinyWorldPositionX = dice1PosX > dice2PosX 
+				//? dice1PosX - dice2PosX 
+				//: dice2PosX - dice1PosX;
+
+				var destinyWorldPosition = dieToDiscountPos - dieToMergePos;
+				var magitude = destinyWorldPosition.magnitude;
+
+				var dieToMergeDestiny = DiceController3D.dices.Count <= 2 
+					? dieToMergePos + (destinyWorldPosition.normalized * (magitude / 2))
+					: dieToMergePos;
+
+				var dieToDiscountDestiny = DiceController3D.dices.Count <= 2 
+					? dieToDiscountPos + (destinyWorldPosition.normalized * (magitude / 2) * -1)
+					: dieToMergePos;
+
+				dieToDiscountDestiny += Vector3.back * 0.25f;
+
+                var dieToMergeCallback = DiceController3D.dices[mergeDiceIndex].transform.DOMove(dieToMergeDestiny, 0.75f).SetEase(Ease.InElastic);
+                var dieToDiscountCallback = DiceController3D.dices[discountDiceIndex].transform.DOMove(dieToDiscountDestiny, 0.75f).SetEase(Ease.InElastic);
+				
+				var isCompleted = (die1: false, die2: false);
+
+				dieToMergeCallback.onComplete += () =>
+				{
+					isCompleted.die1 = true;
+                };
+				
+				dieToDiscountCallback.onComplete += () =>
+				{
+					isCompleted.die2 = true;
+                };
+
+				while (isCompleted.die1 is false && isCompleted.die2 is false)
+                {
+					await Task.Yield();
+				}
+
+				mergeDiceCurrentValue = mergeDiceInitialValue + discountDiceInitialValue;
+                DiceController3D.dices[mergeDiceIndex].UpdateAllFaces(mergeDiceCurrentValue.ToString());
+				DiceController3D.dices[discountDiceIndex].gameObject.SetActive(false);
+                await Task.Delay((int)(Consts.WaitToShowMergeDie * 1000));
+
+                values[discountDiceIndex] = mergeDiceCurrentValue;
 				values[mergeDiceIndex] = mergeDiceCurrentValue;
 
 				for (int i = 0; i < DiceController3D.dices.Count; i++)
