@@ -32,7 +32,7 @@ namespace DiceTowerNew
         protected PoolManager PoolManager => _poolManager;
         RoomUIBase IRoomBase.UI => _roomUI;
 
-        public string RoomMusic { get; protected set; }
+        public string RoomMusic { get; protected set; } = TowerListUIControl.CombatMusic;
 
         /// <summary>
         /// </summary>
