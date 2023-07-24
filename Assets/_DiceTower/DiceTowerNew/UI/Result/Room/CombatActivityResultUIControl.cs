@@ -24,9 +24,9 @@ namespace DiceTowerNew
 
 		protected override void ShowResult(CombatRoomResult info, Action onContinue)
 		{
-            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.BigPopupWindow);
+            //AudioManager.PlaySound(Consts.IDs.Audio.UIClip.BigPopupWindow); ///Here I go..
 
-            if (info.Rewards != null)
+			if (info.Rewards != null)
 			{
 				var reward = info.Rewards.ElementAt(0);
 

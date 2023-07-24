@@ -19,14 +19,19 @@ namespace DiceTowerNew
         {
             (this as IPopUp)?.Show();
 
-            if(result.ActivityResultType == ActivityResultType.PlayerVictory)
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.BigPopupWindow);
+
+            /*if (result.ActivityResultType == ActivityResultType.PlayerVictory)
             {
-                AudioManager.PlaySound(Consts.IDs.Audio.UIClip.BigPopupWindow);
+                //AudioManager.PlaySound(Consts.IDs.Audio.MusicClip.MX_Stinger_WinRun); //Here I go..
+                //AudioManager.PlaySound(Consts.IDs.Audio.UIClip.BigPopupWindow); //Here I go..
             }
             else if(result.ActivityResultType == ActivityResultType.PlayerLose)
             {
+                //AudioManager.PlaySound(Consts.IDs.Audio.MusicClip.MX_Stinger_LoseRun); //Here I go..
+                //AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_RoomCompletedLoss); //Here I go..
+            }*/
 
-            }
             _ui.SetTotalCoinsObtained(result.TotalCoins);
             _ui.SetTotalEnemiesBeaten(result.TotalEnemiesBeaten);
 
