@@ -148,7 +148,7 @@ namespace DiceTowerNew
                 OnNextStep();
             });
         }
-
+        bool isClicked = false;
         private async Task ShowOnUpgradedSword()
         {
             OnStartRecordStep();
@@ -161,6 +161,10 @@ namespace DiceTowerNew
 
             _onUpgradeButton.behaviours.AddBehaviour(Doozy.Runtime.UIManager.UIBehaviour.Name.PointerClick).Event.AddListener(() =>
             {
+                if (isClicked)
+                {
+                    return;
+                }
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
                 Mediator.ScreenBlockerEnable(true);
                 Mediator.HideHandCursor();
@@ -171,7 +175,6 @@ namespace DiceTowerNew
 
                 Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
                 {
-                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
                     Mediator.ScreenBlockerEnable(false);
                     Mediator.DialogueControl.Hide();
 
@@ -183,6 +186,7 @@ namespace DiceTowerNew
                     Mediator.BackButtonEnable(true);
                     OnPlayfabSendStep(Consts.IDs.FTUE.UpgradeSteps.OnUpgradedItem);
                 });
+                isClicked = true;
             });
         }
 

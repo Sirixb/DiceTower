@@ -67,6 +67,11 @@ namespace DiceTowerNew
                     //public const string Step = "";
 
                 }
+
+                public class HiddenSteps
+                {
+                    public const string Intro = "hidden_intro_step";
+                }
             }
         }
     }

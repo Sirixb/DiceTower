@@ -26,6 +26,7 @@ namespace DiceTowerNew
 
             _stealButton?.onClickEvent.AddListener(() =>
             {
+                AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Upgrade_UpgradeButton);
                 onDeterminePlayerDecision?.Invoke(PVPPlayerDecision.Steal);
                 (this as IPopUp)?.Hide();
             });

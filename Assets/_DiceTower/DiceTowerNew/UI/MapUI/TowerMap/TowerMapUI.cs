@@ -186,10 +186,14 @@ namespace DiceTowerNew
                     var node = _floors[i].GetNode(j);
                     node.SetUnlockState(currentFloorIndex == i,currentFloorIndex > i);
                     node.SetGlowOpacity(currentFloorIndex == i ? 1 : 0);
-                    node.SetIconOpacity(currentFloorIndex > i ? 0.6f : 1);
+                    node.SetIconOpacity(currentFloorIndex > i ? 0.4f : 1);
                 }
 
             }
+
+            //Update vertical scroll position to show next floor:
+            float auxVerticalPos = currentFloorIndex / (floorsData.Length - 1f);
+            _scroll.verticalNormalizedPosition = auxVerticalPos;
         }
 
         private void OnDisable()
