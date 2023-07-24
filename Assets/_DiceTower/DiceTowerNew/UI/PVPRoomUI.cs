@@ -84,6 +84,7 @@ namespace DiceTowerNew
             if (!_noStealFeedback.gameObject.activeInHierarchy)
             {
                 _noStealFeedback.gameObject.SetActive(true);
+                AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_CouldntSteal);
             }
 
             await Task.Yield();
