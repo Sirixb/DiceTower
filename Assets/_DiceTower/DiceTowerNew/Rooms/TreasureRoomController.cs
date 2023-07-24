@@ -76,9 +76,16 @@ namespace DiceTowerNew
             EventsNotifier.OnTriggerEvent(this, GameEvent.OnEnterTreasureRoom);
         }
 
+        PersistentTopUIManager TopUI;
+
         private void CheckRoomActivityStatus(WheelPiece prize)
         {
             Debug.Log("Check Result" + prize.Label + prize.Data.Amount);
+
+            if (TopUI == null)
+            {
+                TopUI = GameObject.FindObjectOfType<PersistentTopUIManager>(true);
+            }
 
             RewardInfo reward = null;
 
@@ -95,6 +102,8 @@ namespace DiceTowerNew
                     // TODO: here goes big reward.
                     AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Treasure_BigReward);
                 }
+
+                _netSender.ReqAddCurrency(CurrencyType.CO, prize.Data.Amount,(a)=> TopUI?.GetCurrency());
 
                 _netSender.ReqPlayerRunData(req =>
                 {
