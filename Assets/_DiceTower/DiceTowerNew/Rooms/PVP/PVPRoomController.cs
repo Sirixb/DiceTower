@@ -30,7 +30,7 @@ namespace DiceTowerNew
             EventsNotifier.CreateEvent(this, GameEvent.OnStealResult);
             EventsNotifier.CreateEvent(this, GameEvent.OnPvpCombatWins);
 
-            RoomMusic = Consts.IDs.Audio.MusicClip.M_Combat;
+            RoomMusic = TowerListUIControl.CombatMusic;
         }
 
         protected override async void OnInitialized(PlayerRunData runData, PVPRoomData roomData)

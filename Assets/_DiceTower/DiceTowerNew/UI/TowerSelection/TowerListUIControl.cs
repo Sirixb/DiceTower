@@ -9,6 +9,7 @@ namespace DiceTowerNew
     public class TowerListUIControl : MonoBehaviour
     {
         [SerializeField] private TowerUI[] _towersButtons;
+        public static string CombatMusic { get; set; } // Delete this plz
 
         public void Init(Action<int> callback)
         {
@@ -27,18 +28,21 @@ namespace DiceTowerNew
                     switch (towerId)
                     {
                         case 0:
-                            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat);
+                            CombatMusic = Consts.IDs.Audio.MusicClip.M_Combat;
                             break;
                         case 1:
-                            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat_Tower2);
+                            CombatMusic = Consts.IDs.Audio.MusicClip.M_Combat_Tower2;
                             break;
                         case 2:
-                            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat_Tower3);
+                            CombatMusic = Consts.IDs.Audio.MusicClip.M_Combat_Tower3;
                             break;
                         default:
-                            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_Combat);
+                            CombatMusic = Consts.IDs.Audio.MusicClip.M_Combat;
                             break;
                     }
+
+                    AudioManager.PlayMusic(CombatMusic);
+
                     PlayerPrefs.SetInt("Dungeon", towerId);
                 };
             }
