@@ -248,6 +248,7 @@ namespace DiceTowerNew
                        "Double the bet for a higher reward. But enemies will roll higher values.",
                        "You bested him! \nThe amount of coins won is based on your bet!",
                        "Oh a sword! It's better than the basic one \n \nThe gear you have equipped changes your dice!",
+                       "Close one eh? Now you have a sweet loot for yourself",
                     }
                 }
             };

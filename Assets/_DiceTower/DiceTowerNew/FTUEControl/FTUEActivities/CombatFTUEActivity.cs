@@ -289,20 +289,35 @@ namespace DiceTowerNew
 
             cancelButton.interactable = false;
 
+            var aceptButton = _equipNewEquipmentPopup.transform.GetChild(1).GetChild(0).GetChild(2).Find("Button_Medium_Ppl (1)").GetComponent<UIButton>();
+
+            aceptButton.onClickEvent.AddListener(() => LastMessage());
+
             async Task Acti(object a)
             {
                 Mediator.ScreenBlockerEnable(true);
                 OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                 {
                     Mediator.DialogueControl.Hide();
                     Mediator.ScreenBlockerEnable(false);
 
-                    OnNextStep();
+                    await OnNextStep();
                 });
 
                 UnlistenEvent(GameEvent.OnCombatWin, Acti);
+            }
+
+            async Task LastMessage()
+            {
+                OnShowNextDialoge(MentorState.Severe, DialoguePosition.Bottom);
+
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
+                {
+                    Mediator.DialogueControl.Hide();
+                    Mediator.ScreenBlockerEnable(false);
+                });
             }
         }
 
