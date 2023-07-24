@@ -60,6 +60,8 @@ namespace DiceTowerNew
                     public const string UI_Combat_Miss = "UI_Combat_Miss";
                     public const string UI_DiscardButton = "UI_DiscardButton";
                     public const string UI_StealButton = "UI_StealButton";
+                    public const string UI_Upgrade_UpgradeTab = "UI_Upgrade_UpgradeTab";
+                    public const string UI_RoomCompletedLoss = "UI_RoomCompletedLoss";
                     public const string UI_CouldntSteal = "UI_CouldntSteal";
                 }
 

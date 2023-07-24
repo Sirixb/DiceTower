@@ -79,6 +79,17 @@ namespace DiceTowerNew
 			{
 				onContinue();
 			};
+
+
+			//play sound win and loss:
+			if(info.CoinsUpdated > 0)
+            {
+				AudioManager.PlaySound(Consts.IDs.Audio.UIClip.BigPopupWindow);
+			}
+			else
+            {
+				AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_RoomCompletedLoss);
+			}
 		}
 
 		private void ShowFinalResult(NPCRoomResult info, Action onContinue)

@@ -26,7 +26,7 @@ namespace DiceTowerNew
 		{
             AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_PopupWindow);
 
-            if (info.Rewards != null)
+			if (info.Rewards != null)
 			{
 				var reward = info.Rewards.ElementAt(0);
 
