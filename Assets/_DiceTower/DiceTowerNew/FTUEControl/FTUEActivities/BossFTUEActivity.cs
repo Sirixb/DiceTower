@@ -190,6 +190,8 @@ namespace DiceTowerNew
                 {
                     UnlistenEvent(GameEvent.OnBossCombatWin, Act);
 
+                    await Task.Delay(3000);
+
                     Mediator.ScreenBlockerEnable(true);
 
                     OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
