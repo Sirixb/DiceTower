@@ -52,6 +52,8 @@ namespace DiceTowerNew
         {
             _categoryName.text = type.ToString();
             _onCategorySelected?.Invoke(type);
+
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Upgrade_UpgradeTab);
         }
 
         public void SetInteractableBtns(bool isInteractable)

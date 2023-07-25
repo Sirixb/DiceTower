@@ -71,16 +71,31 @@ namespace DiceTowerNew {
             }
         }
 
+        bool isDefeatSound = false; //This variable is to prevent the defeat sound from playing twice in a row since for some reason this function is called twice when the player loses. (SetWin)
         public void SetWin(bool isPlayerWin, int value, bool wonRewards)
         {
             _backgroundImage.sprite = isPlayerWin ? (value > 0 || wonRewards ? _backgroundImage_win : _background_middle) : _backgroundImage_lose;
             if (isPlayerWin)
             {
-                AudioManager.PlaySound(Consts.IDs.Audio.MusicClip.MX_Stinger_WinRun);
+                // Validate if combat is with a end boss for play sound victory to tower or room only
+                if(this.transform.parent.parent.parent.name.ToLower().Contains("boss"))
+                {
+                    AudioManager.PlaySound(Consts.IDs.Audio.MusicClip.MX_Stinger_WinRun);
+                }
+                else
+                {
+                    AudioManager.PlaySound(Consts.IDs.Audio.UIClip.BigPopupWindow);
+                }
             }
             else
             {
-                AudioManager.PlaySound(Consts.IDs.Audio.MusicClip.MX_Stinger_LoseRun) ;
+                //if(!isEndRun &&)
+                if(!isDefeatSound)
+                {
+                    isDefeatSound = true;
+                    //AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_RoomCompletedLoss);
+                    AudioManager.PlaySound(Consts.IDs.Audio.MusicClip.MX_Stinger_LoseRun);
+                }
             }
 
             _continueButtonText.text = isPlayerWin ? "Continue" : "Continue";

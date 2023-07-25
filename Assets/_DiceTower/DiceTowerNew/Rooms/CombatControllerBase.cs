@@ -5,7 +5,6 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
-using static PixelCrushers.DialogueSystem.DialogueSystemSaver;
 
 namespace DiceTowerNew
 {
@@ -669,6 +668,14 @@ namespace DiceTowerNew
                 else
                 {
                     Debug.Log("Player died, run lost");
+                  
+					var playerDeathsounds = default(string[]);
+                    playerDeathsounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_WarriorDeath_001,
+                                                         Consts.IDs.Audio.VoClip.VO_WarriorDeath_002,
+                                                         Consts.IDs.Audio.VoClip.VO_WarriorDeath_003,
+                                                         Consts.IDs.Audio.VoClip.VO_WarriorDeath_004);
+                    AudioManager.PlayRandomSound(playerDeathsounds);
+
                     _heroController.StateMachineController.SetAndPlayAnimation(
                         StateMachineAnimationType.Death,
                         onCompleteAnimations: () =>
