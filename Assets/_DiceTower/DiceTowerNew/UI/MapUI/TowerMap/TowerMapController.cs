@@ -65,6 +65,12 @@ namespace DiceTowerNew
             }
         }
 
+        public void BankruptAbort()
+        {
+            AbortTowerByButton();
+            backEventWithoutProgress?.Invoke();
+        }
+
         /// <summary>
         /// USED BY A BUTTON<br></br>
         /// Function used to abort the tower without the presence of any manager<br></br>
@@ -146,6 +152,12 @@ namespace DiceTowerNew
             _mapUI.gameObject.SetActive(true);
             Debug.Log("Try to save data");
             _clientMsgSender.SaveData();
+            _clientMsgSender.ReqGetCurrency((a) => {
+                if (a.Currency[CurrencyType.CO] <= 0)
+                {
+                    _mapUI.PopupBankrupt.SetActive(true);
+                }
+            });
             if (_lastFloor == 2 )
             {
                 EventsNotifier.OnTriggerEvent(this, GameEvent.OnLevelSelected);
