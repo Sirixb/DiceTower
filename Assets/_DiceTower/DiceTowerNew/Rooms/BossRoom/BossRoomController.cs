@@ -27,6 +27,7 @@ namespace DiceTowerNew
             _enemiesInRoom = new List<NonHumanEnemy>();
 
             EventsNotifier.CreateEvent(this, GameEvent.OnEnterBossRoom);
+            EventsNotifier.CreateEvent(this, GameEvent.OnBossCombatWin);
         }
 
         protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
@@ -182,6 +183,7 @@ namespace DiceTowerNew
         protected override void OnClosed()
         {
             // Since this is the last room, the system will destroy it automatically.
+            EventsNotifier.DeleteEvent(this, GameEvent.OnBossCombatWin);
         }
 
         protected override void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res)
@@ -305,6 +307,8 @@ namespace DiceTowerNew
                     2 => Consts.IDs.Analytics.TowerType.RockAndFire,
                     _ => throw new NotImplementedException(),
                 };
+
+                EventsNotifier.OnTriggerEvent(this, GameEvent.OnBossCombatWin);
 
                 // Save the new keys balance
                 PlayerPrefs.SetInt("Keys", auxEndKeyBalance);

@@ -22,5 +22,6 @@ namespace DiceTowerNew
         OnEnterTreasureRoom,
         OnTreasureRoomExit,
         OnPvpCombatWins,
+        OnBossCombatWin,
     }
 }

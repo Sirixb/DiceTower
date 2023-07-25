@@ -184,11 +184,11 @@ namespace DiceTowerNew
             {
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-                ListenToEvent(GameEvent.OnCombatWin, Act);
+                ListenToEvent(GameEvent.OnBossCombatWin, Act);
 
                 async Task Act(object msg)
                 {
-                    UnlistenEvent(GameEvent.OnCombatWin, Act);
+                    UnlistenEvent(GameEvent.OnBossCombatWin, Act);
 
                     Mediator.ScreenBlockerEnable(true);
 
