@@ -5426,6 +5426,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cdb756376ca80ec43962667625acedb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &1012141566 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 1738894030456836925, guid: 5d5d15331578e7a46b8150e4083c0224,
+    type: 3}
+  m_PrefabInstance: {fileID: 1738894029855408650}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1013779082
 GameObject:
   m_ObjectHideFlags: 0
@@ -7999,12 +8005,25 @@ MonoBehaviour:
     type: 3}
   m_PrefabInstance: {fileID: 1738894029855408650}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 1012141566}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1828262205
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1012141566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 794627b99014fd7468e2d905c64e6e7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioName: UI_MenuClick
 --- !u!1 &1828756624
 GameObject:
   m_ObjectHideFlags: 0
@@ -8939,6 +8958,11 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 1374823939}
     m_Modifications:
+    - target: {fileID: 349072497219551946, guid: dfb4391aa7a5a8f478249939f194cc82,
+        type: 3}
+      propertyPath: audioToPlay
+      value: UI_PopupWindowAlert
+      objectReference: {fileID: 0}
     - target: {fileID: 560178244378483773, guid: dfb4391aa7a5a8f478249939f194cc82,
         type: 3}
       propertyPath: Behaviours.Behaviours.Array.size
@@ -10739,6 +10763,11 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -1104.5
       objectReference: {fileID: 0}
+    - target: {fileID: 2866293878510453619, guid: 8bddaa50506a2b54b8274cb6ab1193eb,
+        type: 3}
+      propertyPath: audioName
+      value: UI_Homepage_PlayButton
+      objectReference: {fileID: 0}
     - target: {fileID: 2873070575140765883, guid: 8bddaa50506a2b54b8274cb6ab1193eb,
         type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -11699,6 +11728,11 @@ PrefabInstance:
         type: 3}
       propertyPath: m_AnchoredPosition.x
       value: 0.23242188
+      objectReference: {fileID: 0}
+    - target: {fileID: 7411422389487532432, guid: 8bddaa50506a2b54b8274cb6ab1193eb,
+        type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 115.099976
       objectReference: {fileID: 0}
     - target: {fileID: 7532267158031355007, guid: 8bddaa50506a2b54b8274cb6ab1193eb,
         type: 3}

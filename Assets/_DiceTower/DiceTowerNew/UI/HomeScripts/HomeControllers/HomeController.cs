@@ -75,7 +75,7 @@ namespace DiceTowerNew
         public void _TowerSelection() // This Method is called from the editor
         {
             
-            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Homepage_PlayButton);
+            //AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Homepage_PlayButton);
             AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_BattleMenu);
 
             ScreenManager.GoTo(ScreenCategory.TowerSelection, NetSender);
