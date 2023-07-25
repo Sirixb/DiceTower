@@ -62,6 +62,10 @@ namespace DiceTowerNew
 
             // Randomizes the quipment order
             var runEquipment = playerData.Equipment.GetAllEquipment().OrderBy(x => random.Next()).ToList();
+            if (_db.GetIsFTUE())
+            {
+                runEquipment = playerData.Equipment.GetAllEquipment().ToList();
+            }
 
 
             UnityEngine.Debug.Log("Current dice count: " + combatRoomData.CurrentDiceCount);
