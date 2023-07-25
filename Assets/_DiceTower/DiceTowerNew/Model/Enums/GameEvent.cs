@@ -19,5 +19,9 @@ namespace DiceTowerNew
         OnStealResult,
         OnEnterBossRoom,
         OnLevelSelectionScreenEnter,
+        OnEnterTreasureRoom,
+        OnTreasureRoomExit,
+        OnPvpCombatWins,
+        OnBossCombatWin,
     }
 }

@@ -1,6 +1,5 @@
-﻿using DiceTowerNew;
-using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
+using System.Threading.Tasks;
 using UnityEngine;
 
 namespace DiceTowerNew
@@ -31,12 +30,27 @@ namespace DiceTowerNew
             return null;
         }
 
-        public static void SpawnVFX(string vfxId, Vector3 position, Transform transform)
+        public static async void SpawnVFX(string vfxId, Vector3 position, Transform transform, Quaternion? quaternion = null, float delay = 0f, float? sizeEffect = null)
         {
-            var vfx = UnityEngine.Object.Instantiate(GetVFX(vfxId), position, Quaternion.identity);
+            Quaternion rotation = quaternion ?? Quaternion.identity;
+            await Task.Delay((int)(delay * 1000));
+
+            var vfx = Object.Instantiate(GetVFX(vfxId), position, rotation);
             vfx.transform.SetParent(transform);
+
+            float size = sizeEffect ?? vfx.Size;
+            vfx.Size =size;
+
             _VFXList.Add(vfx);
-        }   
+
+        }
+
+        public static async void DelaySoundToVFX(string sound,float delay = 0f)
+        {
+            await Task.Delay((int)(delay * 1000));
+            AudioManager.PlaySound(sound);
+        }
+       
         //public static void SpawnVFXPool(string vfxId, Vector3 position, Transform transform)
         //{
         //    var vfx =_poolManager.Spawn<VFXControl>(PoolType.VFXPool, Consts.VFX.IDs.ClickButtom, transform.position, transform);

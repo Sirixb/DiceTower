@@ -643,7 +643,7 @@ MonoBehaviour:
   _uiAnimator: {fileID: 8427912877304820709}
   _turnFeedback: {fileID: 1037258472777985052}
   _damageText: {fileID: 2646538276839468890}
-  _increaseScalePercentageNormalized: 0.2
+  _increaseScalePercentageNormalized: 0
 --- !u!1 &4127252855185799520
 GameObject:
   m_ObjectHideFlags: 0
@@ -1311,6 +1311,26 @@ PrefabInstance:
     - target: {fileID: 1377546328263341229, guid: 105038b8fc0597842aa1a3f2688a1c1b,
         type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6250583610722408631, guid: 105038b8fc0597842aa1a3f2688a1c1b,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0.8235294
+      objectReference: {fileID: 0}
+    - target: {fileID: 6956851789677365232, guid: 105038b8fc0597842aa1a3f2688a1c1b,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6956851789677365232, guid: 105038b8fc0597842aa1a3f2688a1c1b,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 6956851789677365232, guid: 105038b8fc0597842aa1a3f2688a1c1b,
+        type: 3}
+      propertyPath: m_LocalPosition.y
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7165441017236844731, guid: 105038b8fc0597842aa1a3f2688a1c1b,

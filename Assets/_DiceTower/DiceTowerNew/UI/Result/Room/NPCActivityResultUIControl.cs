@@ -71,7 +71,7 @@ namespace DiceTowerNew
 			//_resultUI.SetCoinResult(info.CoinsUpdated, info.RoomStartingCoins, info.CoinsPurse, info.Rewards?.Select(x => x as EquipmentReward/*and { IsEquip: true }*/)?.FirstOrDefault()?.Type, info.IsBankrupt);
 			_resultUI.SetCoinResult(
 				info.CoinsUpdated, info.RoomStartingCoins,info.CoinsPurse, info.Rewards?.Select(x => x as EquipmentReward/*and { IsEquip: true }*/)?.FirstOrDefault()?.Type, info.IsBankrupt,
-				info.Rewards,
+                info.Rewards?.Where(x => x is EquipmentReward /*and { IsEquip: true }*/)?.ToArray(),
 				_assetManager);
 			_resultUI.SetCoinPurseTotal(info.CoinsUpdated);
             _resultUI.SetHealthValue(info.CurrentLife, info.PlayerMaxLife);
@@ -79,6 +79,17 @@ namespace DiceTowerNew
 			{
 				onContinue();
 			};
+
+
+			//play sound win and loss:
+			if(info.CoinsUpdated > 0)
+            {
+				AudioManager.PlaySound(Consts.IDs.Audio.UIClip.BigPopupWindow);
+			}
+			else
+            {
+				AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_RoomCompletedLoss);
+			}
 		}
 
 		private void ShowFinalResult(NPCRoomResult info, Action onContinue)

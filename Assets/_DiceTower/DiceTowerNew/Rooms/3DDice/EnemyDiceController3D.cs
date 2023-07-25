@@ -24,6 +24,8 @@ namespace DiceTowerNew
 		private List<RecordedAnimation> recordingData;
 		private List<RectTransform> _voidParents;
 
+		[SerializeField] private List<Material> dieMaterials = new List<Material>();
+
         private int countStoppedDice;
         public bool IsDiceRolling { get; set; }
 
@@ -53,8 +55,9 @@ namespace DiceTowerNew
 				recordingData.Add(new RecordedAnimation());
 			}
 
-			// Iterate for each enemy data and create enemy dice instance according the information
-			foreach (var item in enemiesCompendiumDictionary)
+            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_EnemyDiceRoll);
+            // Iterate for each enemy data and create enemy dice instance according the information
+            foreach (var item in enemiesCompendiumDictionary)
 			{
 
 				var dice3DInstances = await CreateEnemyDice(
@@ -104,7 +107,7 @@ namespace DiceTowerNew
 
 		private async Task<Dice3D[]> CreateEnemyDice(Transform parent, Effect enemyWeakness, EnemyEquipment[] equipmentsInfo)
 		{
-			var diceInstances = new List<Dice3D>();
+            var diceInstances = new List<Dice3D>();
 			for (int i = 0; i < equipmentsInfo.Length; i++)
 			{
 				var equipment = equipmentsInfo[i];
@@ -127,7 +130,7 @@ namespace DiceTowerNew
 				dice3d.desiredFace = equipment.SelectedFaceIndex;
 
 				// TODO: Check if is necessary to save the index into the equipment value
-                dice3d.Config(EntityDiceType.Enemy, i/* equipmentDiceFace[i].EntityDiceType */, enemyWeakness);
+                dice3d.Config(EntityDiceType.Enemy, i/* equipmentDiceFace[i].EntityDiceType */, enemyWeakness, dieMaterials[(int)enemyWeakness]);
 
 				// Assign icon and face number
 				for (int o = 0; o < dice3d.faceValue.Length; o++)

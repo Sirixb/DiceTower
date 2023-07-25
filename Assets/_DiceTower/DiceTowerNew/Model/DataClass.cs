@@ -176,6 +176,7 @@ namespace DiceTowerNew
     [Serializable]
     public class RunResult : ActivityResult
     {
+        public TowerInfo TowerInfo{ get; set; }
         public int TotalCoins { get; set; }
         public int TotalEnemiesBeaten { get; set; }
     }
@@ -190,6 +191,8 @@ namespace DiceTowerNew
         public int EnemiesBeaten { get; set; }
         public int RoomStartingLife { get; set; }
         public int RoomStartingCoins { get; set; }
+        public int CoinsSpent { get; set; }
+        public EnemyBaseData[] Enemies { get; set; }
         public Bet Bet { get; set; }
 
         public CombatRoomResult()
@@ -198,6 +201,13 @@ namespace DiceTowerNew
     }
 
     [Serializable]
+    public class PVPRoomResult : CombatRoomResult 
+    {
+    
+    }
+
+
+ [Serializable]
     public class BossRoomResult : CombatRoomResult
     {
 
@@ -227,6 +237,7 @@ namespace DiceTowerNew
             Dices = new Die[6];
         }
         public bool IsEquip { get; set; } = false;
+        public bool WasUnlockedRecently { get; set; } = false;
     }
 
     public class CurrencyReward : RewardInfo
@@ -580,7 +591,8 @@ namespace DiceTowerNew
 
         // The current bet value to add in each enemy die
         public int CurrentDiceValueToAddOnDoubleBet { get; private set; }
-        public Effect Weakness { get; set; }
+
+        public Effect Weakness;
         public abstract IDiceAndThresholdEnemy[] EnemyDiceAndThresholds { get; }
 
         public EnemyBaseData()
@@ -667,11 +679,14 @@ namespace DiceTowerNew
         public abstract EnemyRaceType Race { get; }
         public int? DiceAndThresholdAvailableCount { get; protected set; }
 
+        public int TowerLevel;
+
         public abstract bool AreDiceAbleToBeDestroy { get; }
 
-        public NonHumanEnemyData(int enemyIndex) : base()
+        public NonHumanEnemyData(int enemyIndex, int TowerLevel) : base()
         {
             EnemyIndex = enemyIndex;
+            this.TowerLevel = TowerLevel;
         }
 
         /// <summary>Function that subtract 1 to the number of dice available for the enemy</summary>
@@ -735,7 +750,7 @@ namespace DiceTowerNew
         public int EquipmentsToUseQuantity => 1;
         public override int OnDoubleBetDiceValueToAdd => 2;
 
-        public GoblinEnemyData(int enemyIndex) : base(enemyIndex)
+        public GoblinEnemyData(int enemyIndex, int towerLevel) : base(enemyIndex, towerLevel)
         {
             var dice1 = new Die[6]
             {
@@ -746,6 +761,26 @@ namespace DiceTowerNew
                 new Die { DieValue = 3 },
                 new Die { DieValue = 3 },
             };
+
+            if (TowerLevel == 2)
+            {
+                Weakness = Effect.Ice;
+            }
+            else
+            {
+                Weakness = Effect.Poison;
+            }
+
+            if (Weakness == Effect.Ice)
+            {
+                for (int i = 0; i < dice1.Length; i++)
+                {
+                    dice1[i].DieValue += 1;
+                }
+                //Reforce the last two dice
+                dice1[dice1.Length - 1].DieValue += 2;
+                dice1[dice1.Length - 2].DieValue += 2;
+            }
 
             BaseEquipments = new EnemyEquipment[]
             {
@@ -779,7 +814,7 @@ namespace DiceTowerNew
         public int EquipmentsToUseQuantity => 1;
         public override int OnDoubleBetDiceValueToAdd => 2;
 
-        public GoblinArcherEnemyData(int enemyIndex) : base(enemyIndex)
+        public GoblinArcherEnemyData(int enemyIndex, int towerLevel) : base(enemyIndex, towerLevel)
         {
             var dice1 = new Die[6]
             {
@@ -796,11 +831,41 @@ namespace DiceTowerNew
                 new EnemyEquipment(0) { Dices = dice1 },
             };
 
+            if (TowerLevel == 1)
+            {
+                Weakness = Effect.Fire;
+            }
+            else if (TowerLevel == 2)
+            {
+                Weakness = Effect.Ice;
+            }
+            else
+            {
+                Weakness = Effect.Electricity;
+            }
+
+            if (Weakness == Effect.Fire)
+            {
+                for (int i = 0; i < dice1.Length; i++)
+                {
+                    dice1[i].DieValue += 1;
+                }
+            }
+            else if (Weakness == Effect.Ice)
+            {
+                for (int i = 0; i < dice1.Length; i++)
+                {
+                    dice1[i].DieValue += 1;
+                }
+                //Reforce the last two dice
+                dice1[dice1.Length - 1].DieValue += 2;
+                dice1[dice1.Length - 2].DieValue += 2;
+            }
+
             EquipmentsToUse = new List<EnemyEquipment>(BaseEquipments)
                 ?.Select( x => x.Clone<EnemyEquipment>())
                 ?.ToList();
 
-            Weakness = Effect.Electricity;
         }
 
         public override int GetDiceAndThresholdBaseCount()
@@ -844,7 +909,7 @@ namespace DiceTowerNew
 
         public override int OnDoubleBetDiceValueToAdd => 3;
 
-        public OrcEnemyData(int enemyIndex) : base(enemyIndex)
+        public OrcEnemyData(int enemyIndex, int towerLevel) : base(enemyIndex, towerLevel)
         {
             var dice1 = new Die[6]
             {
@@ -869,7 +934,36 @@ namespace DiceTowerNew
                 ?.Select(x => x.Clone<EnemyEquipment>())
                 ?.ToList();
 
-            Weakness = Effect.Curse;
+            if (TowerLevel == 1)
+            {
+                Weakness = Effect.Fire;
+            }
+            else if (TowerLevel == 2)
+            {
+                Weakness = Effect.Ice;
+            }
+            else
+            {
+                Weakness = Effect.Curse;
+            }
+
+            if (Weakness == Effect.Fire)
+            {
+                for (int i = 0; i < dice1.Length; i++)
+                {
+                    dice1[i].DieValue += 1;
+                }
+            }
+            else if (Weakness == Effect.Ice)
+            {
+                for (int i = 0; i < dice1.Length; i++)
+                {
+                    dice1[i].DieValue += 1;
+                }
+                //Reforce the last two dice
+                dice1[dice1.Length - 1].DieValue += 2;
+                dice1[dice1.Length - 2].DieValue += 2;
+            }
         }
 
         public override int GetDiceAndThresholdBaseCount()
@@ -932,7 +1026,15 @@ namespace DiceTowerNew
         Orc,
         Goblin,
         GoblinArcher,
-        WarlockBoss
+        WarlockBoss,
+        Spider,
+        Golem,
+        Slime,
+        FireElemental1,
+        Plant,
+        Dragon,
+        Mot,
+        Hydra
     }
 
 
@@ -942,7 +1044,7 @@ namespace DiceTowerNew
         Wizard,
         Thief
     }
-
+    [Serializable]
     public class HeroData
     {
         public HeroType Hero { get; set; }
@@ -962,8 +1064,10 @@ namespace DiceTowerNew
         }
     }
 
+    [Serializable]
     public class PlayerRunData : ICloneable
     {
+        public string RunID { get; set; }
         public bool IsRunWin { get; set; }
 
         public int TotalCoins { get; set; }
@@ -980,19 +1084,45 @@ namespace DiceTowerNew
         public PlayerEquipment Equipment { get; set; }
         public List<RewardInfo> RewardsObtained { get; set; }
         public List<PlayerResources> Resources { get; set; }
+        [JsonProperty] public RoomType[] ClearedRooms { get; set; }
+
+        public Outcome OutCome { get; set; }
+        public OutcomeType OutComeType { get; set; }
 
 
-        public PlayerRunData()
+        public int TotalCoinsEarned { get; set; }
+        public int TotalCoinsSpend { get; set; }
+
+
+        public PlayerRunData(string runID)
         {
+            RunID = runID;
             RewardsObtained = new List<RewardInfo>();
             Resources = new List<PlayerResources>();
             Equipment = new PlayerEquipment();
             HeroType = HeroType.Warrior;
+            OutCome = Outcome.None;
+            OutComeType = OutcomeType.None;
         }
 
         public object Clone()
         {
             return MemberwiseClone();
+        }
+
+        public void SetCompletedRoomDimesion(int dimension)
+        {
+            ClearedRooms = new RoomType[dimension];
+        }
+        
+        public void SetCompletedRoom(int floor, RoomType roomType)
+        {
+            if (floor >= ClearedRooms.Length)
+            {
+                return;
+            }
+
+            ClearedRooms[floor] = roomType;
         }
     }
 
@@ -1199,6 +1329,7 @@ namespace DiceTowerNew
 
     public enum RoomType
     {
+        None = 0,
         Combat,
         Treasure,
         NPC,
@@ -1212,6 +1343,7 @@ namespace DiceTowerNew
     {
         public int FloorIndex { get; set; }
         public int RoomIndex { get; set; }
+        public int TowerIndex { get; set; }
     }
 
     [Serializable]
@@ -1256,6 +1388,7 @@ namespace DiceTowerNew
     {
         public string[] GetHitSounds { get; set; }
         public string[] AttackSounds { get; set; }
+        public string[] AttackWeaponsSounds { get; set; }
         public string[] DeathSounds { get; set; }
     }
 }

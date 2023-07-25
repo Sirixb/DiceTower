@@ -9,8 +9,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7157650453057138161}
-  - component: {fileID: -6619423041710580498}
-  m_Layer: 1
+  - component: {fileID: 8953875264870815954}
+  m_Layer: 0
   m_Name: Bright_Rulette
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -33,7 +33,7 @@ Transform:
   m_Father: {fileID: 0}
   m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &-6619423041710580498
+--- !u!114 &8953875264870815954
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -45,9 +45,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f8445d2a5b39724f8681daad2bdc1e4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  size: 1
-  sortingLayer: Game
-  orderInLayer: 20
+  size: 0.7
+  autoDestroy: 0
+  timeToDestroy: 3
+  sortingLayer: Default
+  orderInLayer: -3
 --- !u!1 &7157650454097431428
 GameObject:
   m_ObjectHideFlags: 0
@@ -59,7 +61,7 @@ GameObject:
   - component: {fileID: 7157650454097431429}
   - component: {fileID: 7157650454097431431}
   - component: {fileID: 7157650454097431430}
-  m_Layer: 1
+  m_Layer: 0
   m_Name: Master
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -338,7 +340,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 10
+      scalar: 1
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -920,7 +922,7 @@ ParticleSystem:
     rateOverTime:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 10
+      scalar: 1
       minScalar: 10
       maxCurve:
         serializedVersion: 2
@@ -4835,7 +4837,7 @@ ParticleSystemRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_RenderMode: 0
+  m_RenderMode: 4
   m_MeshDistribution: 0
   m_SortMode: 0
   m_MinParticleSize: 0
@@ -4856,7 +4858,7 @@ ParticleSystemRenderer:
   m_FreeformStretching: 0
   m_RotateWithStretchDirection: 1
   m_VertexStreams: 00010304
-  m_Mesh: {fileID: 0}
+  m_Mesh: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
   m_Mesh1: {fileID: 0}
   m_Mesh2: {fileID: 0}
   m_Mesh3: {fileID: 0}
@@ -4876,13 +4878,13 @@ GameObject:
   - component: {fileID: 7157650454448035692}
   - component: {fileID: 7157650454448035694}
   - component: {fileID: 7157650454448035693}
-  m_Layer: 1
+  m_Layer: 0
   m_Name: glow
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &7157650454448035692
 Transform:
   m_ObjectHideFlags: 0
@@ -5150,7 +5152,7 @@ ParticleSystem:
     startSize:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 8.68
+      scalar: 9.17
       minScalar: 1
       maxCurve:
         serializedVersion: 2
@@ -9688,7 +9690,7 @@ GameObject:
   - component: {fileID: 7157650454762219935}
   - component: {fileID: 7157650454762219929}
   - component: {fileID: 7157650454762219928}
-  m_Layer: 1
+  m_Layer: 0
   m_Name: Particle
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -9963,7 +9965,7 @@ ParticleSystem:
       serializedVersion: 2
       minMaxState: 3
       scalar: 0.3
-      minScalar: 0.6
+      minScalar: 1
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -10425,7 +10427,7 @@ ParticleSystem:
     sphericalDirectionAmount: 0
     randomPositionAmount: 0
     radius:
-      value: 3.27
+      value: 5.5
       mode: 0
       spread: 0
       speed:
@@ -14500,7 +14502,7 @@ GameObject:
   - component: {fileID: 7157650454781649658}
   - component: {fileID: 7157650454781649604}
   - component: {fileID: 7157650454781649659}
-  m_Layer: 1
+  m_Layer: 0
   m_Name: light
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19308,6 +19310,16 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 7157650454097431429}
     m_Modifications:
+    - target: {fileID: 2996995535488693181, guid: 4e25d273b21827949b287f1c67be304a,
+        type: 3}
+      propertyPath: m_Mesh
+      value: 
+      objectReference: {fileID: 10210, guid: 0000000000000000e000000000000000, type: 0}
+    - target: {fileID: 2996995535488693181, guid: 4e25d273b21827949b287f1c67be304a,
+        type: 3}
+      propertyPath: m_RenderMode
+      value: 4
+      objectReference: {fileID: 0}
     - target: {fileID: 3966136282985669965, guid: 4e25d273b21827949b287f1c67be304a,
         type: 3}
       propertyPath: m_RootOrder
@@ -19376,7 +19388,7 @@ PrefabInstance:
     - target: {fileID: 6529818598756702407, guid: 4e25d273b21827949b287f1c67be304a,
         type: 3}
       propertyPath: InitialModule.startSize.scalar
-      value: 15
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 6529818598756702407, guid: 4e25d273b21827949b287f1c67be304a,
         type: 3}
@@ -19413,11 +19425,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Bright (2)
       objectReference: {fileID: 0}
-    - target: {fileID: 7382877750040981392, guid: 4e25d273b21827949b287f1c67be304a,
-        type: 3}
-      propertyPath: m_Layer
-      value: 1
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 4e25d273b21827949b287f1c67be304a, type: 3}
 --- !u!4 &2452152415609519282 stripped
@@ -19440,13 +19447,8 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 45541769792513583, guid: 18131f113bae57d49a44e05d9973442b,
         type: 3}
-      propertyPath: m_Layer
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 45541769792513583, guid: 18131f113bae57d49a44e05d9973442b,
-        type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 51264072177227557, guid: 18131f113bae57d49a44e05d9973442b,
         type: 3}
@@ -19530,8 +19532,33 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 172790075473638441, guid: 18131f113bae57d49a44e05d9973442b,
         type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 172790075473638441, guid: 18131f113bae57d49a44e05d9973442b,
+        type: 3}
       propertyPath: InitialModule.startLifetime.scalar
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 172790075473638441, guid: 18131f113bae57d49a44e05d9973442b,
+        type: 3}
+      propertyPath: InitialModule.startColor.maxColor.a
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 172790075473638441, guid: 18131f113bae57d49a44e05d9973442b,
+        type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0.378471
+      objectReference: {fileID: 0}
+    - target: {fileID: 172790075473638441, guid: 18131f113bae57d49a44e05d9973442b,
+        type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.9279358
+      objectReference: {fileID: 0}
+    - target: {fileID: 172790075473638441, guid: 18131f113bae57d49a44e05d9973442b,
+        type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0.990566
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 18131f113bae57d49a44e05d9973442b, type: 3}

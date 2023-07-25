@@ -34,6 +34,7 @@ namespace DiceTowerNew
         bool GetIsFTUE();
         int GetWeaknessAdventageValue(EquipmentType type, AbstractEnum value);
 
+        public void SaveCurrentState();
         void WritePlayerData(PlayerData data);
         void WriteCurrentTowerInfo(TowerInfo data);
         void WritePlayerRunData(PlayerRunData runData);
@@ -45,7 +46,6 @@ namespace DiceTowerNew
         void WritePlayerCurrentDices((Die, Effect)[] dices);
         void WriteFTUEValue(bool isEnabled);
         void WriteGameEventRaisedBefore(GameEvent evt);
-
 
 
         void RestartRunData();

@@ -581,7 +581,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d3413b639058e043ac84f00e29d42b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <StateMachineController>k__BackingField: {fileID: 6813626723105843989}
+  StateMachineSkins: []
   <Type>k__BackingField: 1
   <EnemyUIControl>k__BackingField: {fileID: 8428358896773148574}
 --- !u!114 &8428358896773148574
@@ -596,12 +596,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75c07bf893861944bb7eb9fe51439da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _elementParent: {fileID: 2449333203690956660}
+  <ElementParent>k__BackingField: {fileID: 0}
   _skeletonRendererCustomMaterials: {fileID: 5497493558905778629}
   _uiAnimator: {fileID: 8427912877304820709}
   _turnFeedback: {fileID: 3290013355169400299}
   _damageText: {fileID: 2646538276839468890}
-  _increaseScalePercentageNormalized: 0.2
+  _increaseScalePercentageNormalized: 0
 --- !u!1 &5308331310249564112
 GameObject:
   m_ObjectHideFlags: 0
@@ -785,10 +785,20 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 1349979384279715381, guid: bb935cca7d0eb4d4a98bb33d0111d5b4,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5008931093488400783, guid: bb935cca7d0eb4d4a98bb33d0111d5b4,
         type: 3}
       propertyPath: m_Name
       value: Golem_2DElement
+      objectReference: {fileID: 0}
+    - target: {fileID: 7623334421266037552, guid: bb935cca7d0eb4d4a98bb33d0111d5b4,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0.8235294
       objectReference: {fileID: 0}
     - target: {fileID: 8517254421866708735, guid: bb935cca7d0eb4d4a98bb33d0111d5b4,
         type: 3}
@@ -808,18 +818,6 @@ Transform:
     type: 3}
   m_PrefabInstance: {fileID: 4180684440209592433}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6813626723105843989 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: -1978739130247988380, guid: bb935cca7d0eb4d4a98bb33d0111d5b4,
-    type: 3}
-  m_PrefabInstance: {fileID: 4180684440209592433}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 9189465381624539646}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 413841428f58e7448a35fbd4ff34ab4e, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &7213517681669478575 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6782234422295562462, guid: bb935cca7d0eb4d4a98bb33d0111d5b4,

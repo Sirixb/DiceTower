@@ -1,11 +1,11 @@
 ﻿using DiceTower;
+using DiceTowerNew.Analytics;
 using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using UnityEngine;
-using static UnityEngine.EventSystems.EventTrigger;
 
 namespace DiceTowerNew
 {
@@ -28,18 +28,20 @@ namespace DiceTowerNew
             EventsNotifier.CreateEvent(this, GameEvent.OnEnterPVPRoom);
             EventsNotifier.CreateEvent(this, GameEvent.OnPVpPlayerIntentions);
             EventsNotifier.CreateEvent(this, GameEvent.OnStealResult);
+            EventsNotifier.CreateEvent(this, GameEvent.OnPvpCombatWins);
 
-            RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
+            RoomMusic = TowerListUIControl.CombatMusic;
         }
 
         protected override async void OnInitialized(PlayerRunData runData, PVPRoomData roomData)
         {
             base.OnInitialized(runData, roomData);
 
-            EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
+            RoomUI.Initialize(_netSender, _assetsManager);
 
             // Yield necessary to wait monobehaviour Start functions complete their calls
             await Task.Yield();
+            await Task.Delay(500);
 
             await EventsNotifier.OnTriggerEvent(this, GameEvent.OnEnterPVPRoom);
 
@@ -75,6 +77,7 @@ namespace DiceTowerNew
                                 break;
 
                             case PVPPlayerDecision.Fight:
+                                ShowInitialBetAnalytics(runData);
                                 await CreateNemesis(roomData.NemesisData);
 
                                 ActiveBetOption(runData);
@@ -91,6 +94,7 @@ namespace DiceTowerNew
 
         protected override void OnRollDice()
         {
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_RollButton);
             switch (_playerDecision)
             {
                 case PVPPlayerDecision.Steal:
@@ -173,6 +177,8 @@ namespace DiceTowerNew
 
                     case PVPStealResultType.FailAndFight:
                         UpdateStats(msg.RunData.Life, "Stealing enemy");
+
+                        AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Combat_IncreasedDifficulty);
 
                         RoomUI.ShowCaughtPopUp();
                         await Task.Delay((int)(Consts.WaitToShowStealcaught * 1000));
@@ -278,6 +284,7 @@ namespace DiceTowerNew
             if (msg.Success == ErrorCode.Success)
             {
                 var newEnemyData = msg.Enemies?.FirstOrDefault();
+                AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Combat_IncreasedDifficulty);
                 if (msg.Bet.IsBetDoubled && newEnemyData is HumanEnemyData)
                 {
                     await CreateNemesis(newEnemyData as HumanEnemyData, true);
@@ -364,8 +371,17 @@ namespace DiceTowerNew
 
             _netSender.ReqPVPCombatRoomActivityResult(msg =>
             {
+                CallOnWinEvent(msg);
                 OnGetCombatRoomActivityRequest(msg);
             });
+        }
+
+        public async void CallOnWinEvent(S2C_ReqRoomResult msg)
+        {
+            if (msg.ResultInfo.ActivityResultType == ActivityResultType.PlayerVictory)
+            {
+                await EventsNotifier.OnTriggerEvent(this, GameEvent.OnPvpCombatWins);
+            }
         }
 
         protected override void OnClosed()
@@ -375,7 +391,7 @@ namespace DiceTowerNew
             _stealResult = PVPStealResultType.None;
             Debug.Log("Closing PVP room");
 
-            EventsNotifier.DeleteEvent(this, GameEvent.OnCombatWin);
+            EventsNotifier.DeleteEvent(this, GameEvent.OnPvpCombatWins);
 
         }
     }

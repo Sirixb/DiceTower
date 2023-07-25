@@ -20,28 +20,33 @@ namespace DiceTowerNew
         // If another room needs any of these please abstract.
         public CombatRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetManager, EventsNotifier eventsNotifier) : base(clientSender, camera, assetManager, eventsNotifier)
         {
-            RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
+            RoomMusic = TowerListUIControl.CombatMusic;
 
             _enemiesInRoom = new();
 
             EventsNotifier.CreateEvent(this, GameEvent.OnEnterCombatRoom);
+            EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
         }
 
         protected override async void OnInitialized(PlayerRunData runData, CombatRoomData roomData)
         {
             _enemiesInRoom.Clear();
 
+            ShowInitialBetAnalytics(runData);
             base.OnInitialized(runData, roomData);
             await InstantiateEnemyDice(roomData.Enemies);
             ActiveBetOption(runData);
 
             await EventsNotifier.OnTriggerEvent(this, GameEvent.OnEnterCombatRoom);
+
+
+            RoomUI.Initialize(_netSender, _assetsManager);
         }
 
         protected override void OnBetAccept(bool accepted)
         {
             base.OnBetAccept(accepted);
-
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Combat_IncreasedDifficulty);
             Debug.Log("Accept: " + accepted);
             _netSender.ReqDoubleBet(accepted, S2C_ReqDoubleBet);
         }
@@ -63,6 +68,12 @@ namespace DiceTowerNew
                 // Enemies cannot be clicked before the player rolls the dices
                 _enemiesInRoom[i].InteractionEnabled(false);
             }
+        }
+
+        protected override void OnRollDice()
+        {
+            base.OnRollDice();
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_RollButton);
         }
 
         protected override async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
@@ -146,8 +157,9 @@ namespace DiceTowerNew
                     {
                         _netSender.ReqOrcDoubleBet(msg.Bet.IsBetDoubled, async (msg) =>
                         {
-                            // Instantiate the enemies from the room data
+                            RoomUI.ClearEnemyDice();
 
+                            // Instantiate the enemies from the room data
                             CombatRoomData combatRoomData = new CombatRoomData();
 
                             var enemiesData = msg.Enemies.TakeLast(msg.Enemies.Length - 1)?.Select(x => x as NonHumanEnemyData).ToArray();

@@ -938,6 +938,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 7029437624788071164}
+        m_TargetAssemblyTypeName: PlayAudioWithCallback, Assembly-CSharp
+        m_MethodName: PlayAudio
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &7490812341286364858
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -989,6 +1001,7 @@ GameObject:
   - component: {fileID: 7490812341270541698}
   - component: {fileID: 7874367995603221977}
   - component: {fileID: 7850688989771445036}
+  - component: {fileID: 7029437624788071164}
   m_Layer: 5
   m_Name: Response Menu Panel
   m_TagString: Untagged
@@ -1148,6 +1161,19 @@ MonoBehaviour:
   heigthMaxLimit: 0
   isMaxHeigthDefaultState: 0
   heigthOffset: 400
+--- !u!114 &7029437624788071164
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7490812341291896928}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 794627b99014fd7468e2d905c64e6e7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioName: UI_NextDialogue
 --- !u!1 &7490812341291921342
 GameObject:
   m_ObjectHideFlags: 0
@@ -1903,6 +1929,86 @@ PrefabInstance:
       propertyPath: m_SizeDelta.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].EventName
+      value: PointerClick
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Selectable
+      value: 
+      objectReference: {fileID: 4574705646449106333}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].BehaviourName
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Receiver.StreamId.Name
+      value: None
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Receiver.ConnectionMode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Receiver.StreamId.Category
+      value: None
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Receiver.SignalProviderId.Name
+      value: Click
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Receiver.SignalProviderId.Category
+      value: Pointer
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 6672147938847682389}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: PlayAudio
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PlayAudioWithCallback, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+        type: 3}
+      propertyPath: Behaviours.Behaviours.Array.data[0].Event.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2448072077618683989, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
         type: 3}
       propertyPath: m_Name
@@ -2020,13 +2126,73 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8, type: 3}
+--- !u!1 &345900081301169081 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2448072077618683989, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+    type: 3}
+  m_PrefabInstance: {fileID: 2681241426418697196}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &6672147938847682389
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 345900081301169081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 794627b99014fd7468e2d905c64e6e7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioName: UI_NextDialogue
+--- !u!114 &8471164180505591228
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 345900081301169081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 4
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 6672147938847682389}
+          m_TargetAssemblyTypeName: PlayAudioWithCallback, Assembly-CSharp
+          m_MethodName: PlayAudio
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
+--- !u!114 &4574705646449106333 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1894098252034023025, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
+    type: 3}
+  m_PrefabInstance: {fileID: 2681241426418697196}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 345900081301169081}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 77c6d918500348269ab48ea9646e337b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &4633022517172148291 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 7313392459555347375, guid: d28ddcbfaafaea94a9f57e5c4f7ab6d8,
     type: 3}
   m_PrefabInstance: {fileID: 2681241426418697196}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
+  m_GameObject: {fileID: 345900081301169081}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8187757ec3a28734a83c692bf3f099b7, type: 3}
@@ -2815,6 +2981,11 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6453527558015729835, guid: 31278ca78a6b54842a974b9b0a6cf5de,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6528706081114096006, guid: 31278ca78a6b54842a974b9b0a6cf5de,
         type: 3}
       propertyPath: m_AspectRatio
@@ -3216,6 +3387,16 @@ PrefabInstance:
         type: 3}
       propertyPath: m_RaycastTarget
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6453527558015729835, guid: 31278ca78a6b54842a974b9b0a6cf5de,
+        type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6453527558015729835, guid: 31278ca78a6b54842a974b9b0a6cf5de,
+        type: 3}
+      propertyPath: audioToPlay
+      value: UI_NextDialogue
       objectReference: {fileID: 0}
     - target: {fileID: 6528706081114096006, guid: 31278ca78a6b54842a974b9b0a6cf5de,
         type: 3}

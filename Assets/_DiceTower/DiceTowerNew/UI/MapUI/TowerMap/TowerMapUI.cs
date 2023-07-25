@@ -22,6 +22,7 @@ namespace DiceTowerNew
         [SerializeField] private TowerMapFloorUI _rowPrefab_TEST;
         [SerializeField] private ContentSizeFitter _contentSizeFitter;
         [SerializeField] private RectTransform _scrollContent;
+        public GameObject PopupBankrupt;
 
         private List<TowerMapFloorUI> _floors;
         [SerializeField] private bool _hasQuestionMark;
@@ -179,6 +180,7 @@ namespace DiceTowerNew
 
         public void UpdateNodeLockState(TowerFloorInfo[] floorsData, int currentFloorIndex)
         {
+
             for (int i = 0; i < floorsData.Length; i++)
             {
                 for (int j = 0; j < floorsData[i].RoomTypes.Length; j++)
@@ -186,10 +188,17 @@ namespace DiceTowerNew
                     var node = _floors[i].GetNode(j);
                     node.SetUnlockState(currentFloorIndex == i,currentFloorIndex > i);
                     node.SetGlowOpacity(currentFloorIndex == i ? 1 : 0);
-                    node.SetIconOpacity(currentFloorIndex > i ? 0.6f : 1);
+                    node.SetIconOpacity(currentFloorIndex > i ? 0.4f : 1);
+#if !UNITY_EDITOR
+                    node.QuestionMarkOff(currentFloorIndex > i);
+#endif
                 }
 
             }
+
+            //Update vertical scroll position to show next floor:
+            float auxVerticalPos = currentFloorIndex / (floorsData.Length - 1f);
+            _scroll.verticalNormalizedPosition = auxVerticalPos;
         }
 
         private void OnDisable()

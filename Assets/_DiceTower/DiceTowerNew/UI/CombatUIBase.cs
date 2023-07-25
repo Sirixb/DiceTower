@@ -1,5 +1,6 @@
 ﻿using DG.Tweening;
 using Doozy.Runtime.Reactor.Animators;
+using Doozy.Runtime.UIManager.Components;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -21,7 +22,7 @@ namespace DiceTowerNew
         [Space(15)]
         [SerializeField] protected BetUIControl _betController;
         [SerializeField] protected BetIncreasedUIControl _betIncreasedUIControl;
-        [SerializeField] protected DiceSlider _doubleBetSlider;
+        [SerializeField] protected UIButton _doubleBetButton;
 
         [Space(15)]
         [SerializeField] protected CombatActivityResultUIControl _combatResult;
@@ -68,6 +69,40 @@ namespace DiceTowerNew
             SetActiveBetSlider(false);
         }
 
+        ClientMsgSender _netSender;
+        GameAssetsManager gameAssetsManager;
+        public void Initialize(ClientMsgSender _netSender, GameAssetsManager gameAssetsManager)
+        {
+            this._netSender = _netSender;
+            this.gameAssetsManager = gameAssetsManager;
+        }
+
+        [SerializeField] GameObject fieldDataPrefab;
+        [SerializeField] Transform parent;
+        [SerializeField] List<RunEquipmentUI> RunEquipments = new List<RunEquipmentUI>();
+        [SerializeField] GameObject runEquipmentPanel;
+
+        public void ShowEquipment()
+        {
+            _netSender.ReqCurrentEquipmentRunData((msg) =>
+            {
+                if (RunEquipments.Count <= 0)
+                {
+                    for (int i = 0; i < msg.equipment.Count; i++)
+                    {
+                        GameObject panelObject = Instantiate(fieldDataPrefab, parent);
+                        RunEquipmentUI _runEquipmentUI = panelObject.GetComponent<RunEquipmentUI>();
+                        RunEquipments.Add(_runEquipmentUI);
+                    }
+                }
+                for (int i = 0; i < RunEquipments.Count; i++)
+                {
+                    RunEquipments[i].ShowCurrentEquipment(msg.equipment[i], gameAssetsManager);
+                }
+                runEquipmentPanel.gameObject.SetActive(true);
+            });
+        }
+
         public void RegisterPoolManager(PoolManager poolManager) 
         {
             PoolManager = poolManager;
@@ -83,7 +118,7 @@ namespace DiceTowerNew
 
         public void SetActiveBetSlider(bool isActive)
         {
-            _doubleBetSlider.gameObject.SetActive(isActive);
+            _doubleBetButton.gameObject.SetActive(isActive);
         }
 
         public void SubscribeBetAction(Action<bool> onBetDefined)
@@ -97,7 +132,7 @@ namespace DiceTowerNew
 
                     if (!IsShowingDoublePopUps)
                     { 
-                        _doubleBetSlider.onThresholdReached.RemoveAllListeners();
+                        _doubleBetButton.onClickEvent.RemoveAllListeners();
                         SetActiveBetSlider(false);
                     }
                 }
@@ -111,8 +146,8 @@ namespace DiceTowerNew
             else
             {
                 // Commented to be used more than once
-                //_doubleBetSlider.onThresholdReached.RemoveAllListeners();
-                _doubleBetSlider.onThresholdReached.AddListener(() => onBetDefined?.Invoke(true));
+                //_doubleBetSlider.onClickEvent.RemoveAllListeners();
+                _doubleBetButton.onClickEvent.AddListener(() => onBetDefined?.Invoke(true));
             }
         }
 
@@ -289,9 +324,17 @@ namespace DiceTowerNew
             var playerDieReference = DiceUI.DiceController3D.dices.FirstOrDefault(x => x.DieIndex == pairCompare.PlayerDieIndex);
             var enemyDieReference =  _enemyDiceController3D.GetDie3D(pairCompare.EnemyIndex, pairCompare.EnemyDiceAndThresholdIndex);
 
+            var enemyReferenceTransform = enemyDieReference.transform.parent.parent.parent;//Goblin, Arc, Orc
+            if(enemyReferenceTransform.transform.name == "Damage_Canvas") 
+            {
+                 enemyReferenceTransform = enemyReferenceTransform.transform.parent;//Warlock
+            }
+
+            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceAssign);
             // Set the dice into their corresponding parents
             _enemyDiceController3D.SetDiceParent(dieEnemyFacingParent, pairCompare.EnemyIndex, pairCompare.EnemyDiceAndThresholdIndex, true, 0.5f);
             await DiceUI.DiceController3D.SetDiceParent(diePlayerFacingParent, pairCompare.PlayerDieIndex, true, 0.5f);
+
 
             // Wait until the dice are in their corresponding parents
             while (playerDieReference.transform.localPosition.x != 0
@@ -327,6 +370,9 @@ namespace DiceTowerNew
             (playerWon ? playerDieReference : enemyDieReference).transform.DOScale(YScale * 1.25f, 0.4f).SetEase(Ease.OutElastic);
             (playerWon ? enemyDieReference  : playerDieReference).transform.DOScale(YScale * 0.75f, 0.4f);
             (playerWon ? playerDieReference : enemyDieReference).SetGlow(true);
+            (playerWon ? playerDieReference : enemyDieReference).SetDiceVFX();
+            if (playerWon) {playerDieReference.SetEnemyVFX(enemyReferenceTransform);}
+            //(playerWon ? playerDieReference : enemyDieReference).SetVFX();
 
             await Task.Delay(500);
             playerDieReference.transform.DOMoveX(playerDieReference.transform.position.x - 100, 0.5f);

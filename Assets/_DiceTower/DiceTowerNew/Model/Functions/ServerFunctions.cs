@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using UnityEngine.UIElements;
 
 namespace DiceTowerNew
 {
@@ -13,6 +12,29 @@ namespace DiceTowerNew
         {
             _db = db;
         }
+
+        public void ReqSaveData()
+        {
+            _db.SaveCurrentState();
+        }
+
+        public S2C_ReqCurrentRunEquipment GetRunEquipment()
+        {
+            var playerData = _db.GetPlayerData();
+            var combatRoomData = _db.GetCurrentRoomData() as CombatBaseData;
+            var equipments = _db.GetEquipmentsData();
+
+            // Get current Equipment
+            var runEquipment = playerData.Equipment.GetAllEquipment().ToList();
+            // Add equipment data to list then return
+            List<Equipment> runEquipmentData = new List<Equipment>();
+            for (int i = 0; i < runEquipment.Count; i++)
+            {
+                runEquipmentData.Add(equipments[runEquipment[i].Key][runEquipment[i].Value]);
+            }
+            
+            return new S2C_ReqCurrentRunEquipment { equipment = runEquipmentData , Success = ErrorCode.Success};
+        } 
 
         public S2C_ReqDiceRoll SendRollDices(C2S_ReqDiceRoll msg)
         {
@@ -40,6 +62,10 @@ namespace DiceTowerNew
 
             // Randomizes the quipment order
             var runEquipment = playerData.Equipment.GetAllEquipment().OrderBy(x => random.Next()).ToList();
+            if (_db.GetIsFTUE())
+            {
+                runEquipment = playerData.Equipment.GetAllEquipment().ToList();
+            }
 
 
             UnityEngine.Debug.Log("Current dice count: " + combatRoomData.CurrentDiceCount);
@@ -286,6 +312,7 @@ namespace DiceTowerNew
         public S2C_ReqTower SendTower(C2S_ReqTower msg)
         {
             var response = new S2C_ReqTower();
+            var playerRunData = _db.GetPlayerRunData();
 
             if (_db.GetIsFTUE())
             {
@@ -296,9 +323,11 @@ namespace DiceTowerNew
                     Floors = new TowerFloorInfo[]
                     {
                         new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
-                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Treasure } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
                         new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.PVP } },
+                        new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Combat } },
                         new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Boss } },
+                        //new TowerFloorInfo() { RoomTypes = new RoomType[] { RoomType.Treasure } },
                     }
                 };
 
@@ -351,23 +380,7 @@ namespace DiceTowerNew
                         if (i < towerInfo.Floors.Length - 1)
                         //if (i < 0)
                         {
-                            // fix, from 1 to 3
-                            //En los pisos 1-3: deberían salir entre 1 y 3 enemigos.
-                            //Pisos 4 - 6: 2 - 4 Enemigos
-                            //Piso 7: 3 - 4 enemigos
-                            var roomsCount = 0;
-                            if (i <= 3)
-                            {
-                                roomsCount = random.Next(1, 3);
-                            }
-                            else if (i <= 6)
-                            {
-                                roomsCount = random.Next(2, 4);
-                            }
-                            else if (i >= 7)
-                            {
-                                roomsCount = random.Next(3, 4);
-                            }
+                            var roomsCount = random.Next(1, 4);
 
                             // remove the "+3"
                             var count = roomsCount /* + 3 */;
@@ -421,17 +434,22 @@ namespace DiceTowerNew
                 }
 
                 // Map Configuration
+                var floorInfo = _db.GetCurrentFloorInfo();
+                response.FloorInfo = floorInfo;
                 response.TowerInfo = towerInfo;
-
                 _db.WriteCurrentTowerInfo(towerInfo);
 
-                var floorInfo = _db.GetCurrentFloorInfo();
-
-                response.FloorInfo = floorInfo;
-
+                // Set Player Run Data equipment according the last registered equipment (past runs)
+                var playerData = _db.GetPlayerData();
+                playerRunData.Equipment = playerData.Equipment;
+                playerRunData.TotalCoins = _db.GetCurrency()[CurrencyType.CO];
+                playerRunData.Life = 20;
+                
                 response.Success = ErrorCode.Success;
             }
 
+            playerRunData.SetCompletedRoomDimesion(response.TowerInfo.Floors.Length);
+            _db.WritePlayerRunData(playerRunData);
             return response;
         }
 
@@ -441,6 +459,10 @@ namespace DiceTowerNew
 
             var floorInfo = _db.GetCurrentFloorInfo();
             var towerInfo = _db.GetCurrentTowerInfo();
+            var playerRunData = _db.GetPlayerRunData();
+
+            var roomType = towerInfo.Floors[floorInfo.FloorIndex].RoomTypes[floorInfo.RoomIndex];
+            playerRunData.SetCompletedRoom(floorInfo.FloorIndex, roomType);
 
             if (floorInfo.FloorIndex + 1 < towerInfo.Floors.Length)
             {
@@ -450,8 +472,10 @@ namespace DiceTowerNew
             {
                 floorInfo.FloorIndex = 0;
                 res.IsTowerComplete = true;
+                playerRunData.OutCome = Outcome.BossDefeated;
             }
 
+            _db.WritePlayerRunData(playerRunData);
             _db.WriteFloorInfo(floorInfo.FloorIndex, floorInfo.RoomIndex);
 
             res.Success = ErrorCode.Success;
@@ -463,7 +487,10 @@ namespace DiceTowerNew
 
         public S2C_ReqAbortRoom SendAbortRun()
         {
-            _db.WriteCurrentTowerInfo(null);
+            var playerRunData = _db.GetPlayerRunData();
+            playerRunData.OutCome = Outcome.Quit;
+            _db.WritePlayerRunData(playerRunData);
+
             return new S2C_ReqAbortRoom() { Success = ErrorCode.Success, WasSuccessfullyAborted = true };
         }
 
@@ -479,6 +506,7 @@ namespace DiceTowerNew
 
             var floorIndex = msg.FloorInfo.FloorIndex;
             var roomIndex = msg.FloorInfo.RoomIndex;
+            var towerIndex = msg.FloorInfo.TowerIndex;
 
             var room = rooms[floorIndex][roomIndex];
 
@@ -504,28 +532,48 @@ namespace DiceTowerNew
                             {
                                 if (floorIndex == 0)
                                 {
-                                    var race = towerLayout.EnemiesRaces[0];
-
-                                    var weakness = _db.GetEnemyWeakness(race);
-
-                                    enemies = new NonHumanEnemyData[] { new GoblinEnemyData(0) { Weakness = weakness } };                                    
+                                    enemies = new NonHumanEnemyData[] {
+                                        new GoblinEnemyData(0,0)
+                                    };                                    
                                 }
                                 else if (floorIndex == 1)
                                 {
-                                    var goblinRace = towerLayout.EnemiesRaces[0];
-                                    var goblinArcherRace = towerLayout.EnemiesRaces[1];
-
                                     enemies = new NonHumanEnemyData[]
                                     {
-                                        new GoblinEnemyData(0) { Weakness = _db.GetEnemyWeakness(goblinRace) },
-                                        new GoblinArcherEnemyData(1) { Weakness = _db.GetEnemyWeakness(goblinArcherRace) },
-                                        new GoblinEnemyData(2) { Weakness = _db.GetEnemyWeakness(goblinRace) },
+                                        new GoblinEnemyData(0,0),
+                                        new GoblinEnemyData(1,0),
+                                    };
+                                }
+                                else if (floorIndex == 3)
+                                {
+                                    enemies = new NonHumanEnemyData[]
+                                    {
+                                        new GoblinEnemyData(0,0),
+                                        new GoblinEnemyData(1,0),
+                                        new GoblinEnemyData(2,0),
                                     };
                                 }
                             }
                             else
                             {
-                                var randomRooms = UnityEngine.Random.Range(1, 5);
+
+                                // fix, from 1 to 3
+                                //En los pisos 1-3: deberían salir entre 1 y 3 enemigos.
+                                //Pisos 4 - 6: 2 - 4 Enemigos
+                                //Piso 7: 3 - 4 enemigos
+                                var randomRooms = 1;
+                                if (floorIndex <= 3)
+                                {
+                                    randomRooms = random.Next(1, 3);
+                                }
+                                else if (floorIndex <= 6)
+                                {
+                                    randomRooms = random.Next(2, 4);
+                                }
+                                else if (floorIndex >= 7)
+                                {
+                                    randomRooms = random.Next(3, 4);
+                                }
 
                                 enemies = new NonHumanEnemyData[randomRooms];
                                 //OrcEncounters
@@ -534,7 +582,7 @@ namespace DiceTowerNew
                                 if (orcProbability >= 8)
                                 {
                                     enemies = new NonHumanEnemyData[1];
-                                    enemies[0] = new OrcEnemyData(0) { Weakness = Effect.Curse };
+                                    enemies[0] = new OrcEnemyData(0,towerIndex);
                                 }
                                 else
                                 {
@@ -549,15 +597,15 @@ namespace DiceTowerNew
                                         // TODO: Remove this 'if', and get the enemyData from another method
                                         if (race == EnemyRaceType.Goblin)
                                         {
-                                            enemies[i] = new GoblinEnemyData(i) { Weakness = weakness };
+                                            enemies[i] = new GoblinEnemyData(i,towerIndex);
                                         }
                                         else if (race == EnemyRaceType.GoblinArcher)
                                         {
-                                            enemies[i] = new GoblinArcherEnemyData(i) { Weakness = weakness };
+                                            enemies[i] = new GoblinArcherEnemyData(i,towerIndex);
                                         }
                                         else if (race == EnemyRaceType.Orc)
                                         {
-                                            enemies[i] = new OrcEnemyData(i) { Weakness = weakness };
+                                            enemies[i] = new OrcEnemyData(i,towerIndex);
                                         }
                                     }
                                 }
@@ -630,8 +678,8 @@ namespace DiceTowerNew
                                     Boss = orcBoss,
                                     CompanionsData = new NonHumanEnemyData[]
                                     {
-                                        new GoblinEnemyData(1) {  Weakness = weakness },
-                                        new GoblinEnemyData(2) {  Weakness = weakness },
+                                        new GoblinEnemyData(1,towerIndex) {  Weakness = weakness },
+                                        new GoblinEnemyData(2,towerIndex) {  Weakness = weakness },
                                     },
                                 };
 
@@ -646,6 +694,10 @@ namespace DiceTowerNew
                             {
                                 InitialBet = 4,
                             };
+
+                            // Register the starting coins quantity that the player has when enter to the room
+                            rundata.TotalCoins -= rundata.Bet.InitialBet;
+                            _db.WriteCurrency(CurrencyType.CO, rundata.TotalCoins);
                         }
                         break;
                     case RoomType.PVP:
@@ -740,12 +792,16 @@ namespace DiceTowerNew
                 rooms[floorIndex][roomIndex] = room;
 
                 _db.WriteRoomsData(rooms);
+
             }
 
             //TODO: ---- Remove this, life should not be restarted!---------------
             rundata.Life = 20;
             //-------------------------
             rundata.RoomStartingLife = rundata.Life;
+
+            // Register the currency change to the acumulated currency moves
+            RegisterCurrencyChange(rundata, rundata.TotalCoins - rundata.RoomStartingCoins);
 
             _db.WriteFloorInfo(floorIndex, roomIndex);
             _db.WritePlayerRunData(rundata);
@@ -759,8 +815,8 @@ namespace DiceTowerNew
         public S2C_RunSummary SendEndRun()
         {
             var runData = _db.GetPlayerRunData();
-
             var currency = _db.GetCurrency();
+            runData.OutComeType = runData.IsRunWin ? OutcomeType.Win : OutcomeType.Loss;
 
             var runResult = new RunResult()
             {
@@ -768,7 +824,7 @@ namespace DiceTowerNew
                 TotalEnemiesBeaten = runData.TotalEnemiesBeaten,
                 Rewards = runData.RewardsObtained.ToArray(),
                 TotalCoins = currency[CurrencyType.CO],
-
+                TowerInfo = _db.GetCurrentTowerInfo(),
             };
 
             var response = new S2C_RunSummary()
@@ -779,9 +835,12 @@ namespace DiceTowerNew
             };
 
             var playerData = _db.GetPlayerData();
+
+            // Register the current equipment to use it in the next run
             playerData.Equipment = runData.Equipment;
 
             _db.WritePlayerData(playerData);
+            _db.WritePlayerRunData(runData);
 
             // restart
             _db.RestartRunData();
@@ -792,7 +851,6 @@ namespace DiceTowerNew
         public S2C_ReqDoubleBet SendDoublingBetResult(C2S_ReqDoubleBet msg)
         {
             var runData = _db.GetPlayerRunData();
-
             // Check if the runData or its Bet field have values before use them
             if (runData is not null and { Bet: not null })
             {
@@ -810,8 +868,8 @@ namespace DiceTowerNew
                         case CombatRoomData combatRoomData:
                             if (combatRoomData.Enemies.Length == 1 && combatRoomData.Enemies[0].Race == EnemyRaceType.Orc)
                             {
-                                enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
-                                combatRoomData.Enemies = new NonHumanEnemyData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                                enemies = new EnemyBaseData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1,0), new GoblinEnemyData(2,0) };
+                                combatRoomData.Enemies = new NonHumanEnemyData[] { combatRoomData.Enemies[0], new GoblinEnemyData(1,0), new GoblinEnemyData(2,0) };
                                 _db.WriteCurrentEnemiesInCombat(enemies);
                             }
                             else
@@ -826,7 +884,7 @@ namespace DiceTowerNew
                             pvpRoomData.NemesisData.OnDoubleBet();
                             break;
                         case WarlockBossRoomData warlockRoomData:
-                            enemies = new EnemyBaseData[] { warlockRoomData.Boss, new GoblinEnemyData(1), new GoblinEnemyData(2) };
+                            enemies = new EnemyBaseData[] { warlockRoomData.Boss, new GoblinEnemyData(1,0), new GoblinEnemyData(2,0) };
                             warlockRoomData.Boss.OnDoubleBet();
                             break;
                     }
@@ -873,6 +931,9 @@ namespace DiceTowerNew
                     // Less the same initial quantity instead the doubled coin value
                     var coinsAmount = currency[CurrencyType.CO] - runData.Bet.InitialBet;
                     runData.TotalCoins = coinsAmount;
+
+                    // Register the currency change to the acumulated currency moves
+                    RegisterCurrencyChange(runData, -runData.Bet.InitialBet);
 
                     _db.WriteCurrency(CurrencyType.CO, coinsAmount);
                 }
@@ -1104,7 +1165,7 @@ namespace DiceTowerNew
 
                 var nonHumanEnemy = enemyData as NonHumanEnemyData;
                 var nonHumanPairCompare = pairCompareResult as PairCompareNonHumanResult;
-                var weakness = _db.GetEnemyWeakness(nonHumanEnemy.Race);
+                var weakness = nonHumanEnemy.Weakness;
 
                 // If the player die effect is the same as the weakness, set the advantage to 1
                 nonHumanPairCompare.WeaknessAdvantage = weakness == playerDieEffect ? pair.PlayerElementMultiplier : 0;
@@ -1249,6 +1310,7 @@ namespace DiceTowerNew
             else
             {
                 PlayerActivityResult = ActivityResultType.PlayerLose;
+                playerRunData.OutCome = Outcome.OutOfLives;
             }
 
             // If the result still in progress, return only the status and register it
@@ -1257,7 +1319,8 @@ namespace DiceTowerNew
                 response.Success = ErrorCode.Success;
                 response.ResultInfo = new CombatRoomResult()
                 {
-                    ActivityResultType = PlayerActivityResult
+                    ActivityResultType = PlayerActivityResult,
+                    CoinsSpent = 1,
                 };
                 _db.WritePlayerRunData(playerRunData);
                 return response;
@@ -1273,15 +1336,36 @@ namespace DiceTowerNew
                     var floorIndex = _db.GetCurrentFloorInfo().FloorIndex;
 
                     // If the player is in the first floor, get a random equipment reward
-                    if (currentRoomData is CombatRoomData && floorIndex == 0)
+                    if (currentRoomData is CombatRoomData && (floorIndex == 0 || floorIndex == 1))
                     { 
-                        var randomReward = GetRandomEquipmentReward();
+                        // Recover the bet coins and get the same quantity too
+                        earnedCoins = playerRunData.Bet.GetBet * 2;
+                        rewards = new RewardInfo[]
+                        {
+                            new CurrencyReward()
+                            {
+                                Type = CurrencyType.CO,
+                                Amount = earnedCoins
+                            }
+                        };
+                    }
+                    else if (currentRoomData is CombatRoomData && floorIndex == 3)
+                    {
+                        var randomReward = GetSpecificEquipmentReward(EquipmentType.Sword, 2);
                         rewards = new RewardInfo[] { randomReward };
-                        _db.WriteUnlockedEquipment(randomReward.Type, randomReward.Value);
-                        playerRunData.RewardsObtained.Add(randomReward);
 
                         // Recover the bet coins
                         earnedCoins = playerRunData.Bet.GetBet;
+
+                        if (randomReward is EquipmentReward)
+                        {
+                            var equipment = randomReward as EquipmentReward;
+
+                            UnityEngine.Debug.Log("Unlocks equipment!");
+                            _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
+                        }
+
+                        playerRunData.RewardsObtained.Add(randomReward);
                     }
                 }
                 else
@@ -1305,11 +1389,16 @@ namespace DiceTowerNew
                             if (randomReward is EquipmentReward)
                             {
                                 var equipment = randomReward as EquipmentReward;
+                                equipment.WasUnlockedRecently = !_db.GetEquipmentsData()[equipment.Type]
+                                    ?.Any(x => x.EquipmentType == equipment.Type && x.EquipValue.Equals(equipment.Value)) 
+                                    ?? true;
 
-                                UnityEngine.Debug.Log("Unlocks equipment!");
+                                if (equipment.WasUnlockedRecently)
+                                { 
+                                    UnityEngine.Debug.Log("Unlocks equipment!");
+                                }
                                 _db.WriteUnlockedEquipment(equipment.Type, equipment.Value);
                             }
-
                             playerRunData.RewardsObtained.Add(randomReward);
                         }
                     }
@@ -1317,11 +1406,24 @@ namespace DiceTowerNew
                     {
                         // Recover the bet coins and get the same quantity too
                         earnedCoins = playerRunData.Bet.GetBet * 2;
+                        rewards = new RewardInfo[]
+                        {
+                            new CurrencyReward()
+                            {
+                                Type = CurrencyType.CO,
+                                Amount = earnedCoins
+                            }
+                        };
+                        playerRunData.RewardsObtained.AddRange(rewards);
                     }
                 }
 
                 // Get back the bet coins and add the earned ones
                 currencyData[CurrencyType.CO] += earnedCoins;
+                playerRunData.TotalCoins = currencyData[CurrencyType.CO];
+
+                // Register the currency change to the acumulated currency moves
+                RegisterCurrencyChange(playerRunData, earnedCoins);
 
                 // Save every currency modification
                 _db.WriteCurrency(CurrencyType.CO, currencyData[CurrencyType.CO]);
@@ -1353,7 +1455,8 @@ namespace DiceTowerNew
                 RoomStartingLife = playerRunData.RoomStartingLife,
                 RoomStartingCoins = playerRunData.RoomStartingCoins,
                 Bet = playerRunData.Bet,
-                Rewards = rewards
+                Rewards = rewards,
+                Enemies = _db.GetCurrentEnemiesInCombat().ToArray()
             };
 
             response.Success = ErrorCode.Success;
@@ -1363,6 +1466,7 @@ namespace DiceTowerNew
             return response;
         }
 
+        [Obsolete("This function couldn't be used by frontend")]
         public S2C_ResponseBase SendAddCurrency(C2S_ReqAddCurrency msg)
         {
             var currencies = _db.GetCurrency();
@@ -1495,7 +1599,7 @@ namespace DiceTowerNew
             return response;
         }
 
-        public S2C_ResponseBase SendUpgradeEquipment(C2S_EquipmentValue msg)
+        public S2C_ReqUpgradeEquipment SendUpgradeEquipment(C2S_EquipmentValue msg)
         {
             var currencies = _db.GetCurrency();
             var cost = _db.GetEquipUpgradeCost(msg.Type, msg.EquipValue);
@@ -1513,6 +1617,10 @@ namespace DiceTowerNew
 
                 // TODO: This should be only one call
                 _db.WriteCurrency(CurrencyType.CO, currentAmount);
+                
+                var playerRunData = _db.GetPlayerRunData();
+                playerRunData.TotalCoins = currentAmount;             
+                _db.WritePlayerRunData(playerRunData);
             }
 
             for (int i = 0; i < cost.Resources.Count; i++)
@@ -1520,12 +1628,25 @@ namespace DiceTowerNew
                 // TODO: decrease player resources.
             }
 
+            var equipmentReference = _db.GetEquipmentsData()[msg.Type]
+                ?.FirstOrDefault(x => x.EquipValue.EnumValue == msg.EquipValue);
+
+            var initialLevel = equipmentReference?.Level ?? 0;
+            var currentLevel = initialLevel;
+
             if (canUpgrade)
             {
                 _db.WriteUpgradeEquipment(msg.Type, msg.EquipValue);
+                currentLevel = equipmentReference?.Level ?? initialLevel;
             }
 
-            return new S2C_ResponseBase() { Success = ErrorCode.Success };
+            return new S2C_ReqUpgradeEquipment() 
+            { 
+                Success = ErrorCode.Success,
+                InitialLevel = initialLevel,
+                CurrenLevel = currentLevel,
+                Cost = cost
+            };
         }
 
         public S2C_ReqEquipmentCost SendEquipmentCost(C2S_EquipmentValue msg)
@@ -1633,6 +1754,11 @@ namespace DiceTowerNew
             // Save the difference of the current coins and the initial bet
             var coinsAmount = currency[CurrencyType.CO] - rundata.Bet.InitialBet;
             _db.WriteCurrency(CurrencyType.CO, coinsAmount);
+            rundata.TotalCoins = currency[CurrencyType.CO];
+
+            // Register the currency change to the acumulated currency moves
+            RegisterCurrencyChange(rundata, -rundata.Bet.InitialBet);
+            _db.WritePlayerRunData(rundata);
 
             return SendDoublingBetResult(msg);
         }
@@ -1695,6 +1821,10 @@ namespace DiceTowerNew
                     InitialBet = 5
                 };
                 _db.WriteCurrency(CurrencyType.CO, goldCurrency - response.RunData.Bet.InitialBet);
+                response.RunData.TotalCoins = _db.GetCurrency()[CurrencyType.CO];
+
+                // Register the currency change to the acumulated currency moves
+                RegisterCurrencyChange(response.RunData, -response.RunData.Bet.InitialBet);
 
                 foreach (var equipment in pvpRoomData.NemesisData.BaseEquipments)
                 {
@@ -1748,12 +1878,13 @@ namespace DiceTowerNew
             else
             {
                 PlayerActivityResult = ActivityResultType.PlayerLose;
+                playerRunData.OutCome = Outcome.OutOfLives;
             }
 
             // If the result still in progress, return only the status and register it
             if (PlayerActivityResult is ActivityResultType.InProccess)
             {
-                response.ResultInfo = new CombatRoomResult()
+                response.ResultInfo = new PVPRoomResult()
                 {
                     ActivityResultType = PlayerActivityResult
                 };
@@ -1800,21 +1931,60 @@ namespace DiceTowerNew
                         {
                             // Recover the bet coins and get the same quantity too
                             earnedCoins = playerRunData.Bet.GetBet * 2;
+                            rewards = new RewardInfo[]
+                            {
+                                new CurrencyReward()
+                                {
+                                    Type = CurrencyType.CO,
+                                    Amount = earnedCoins
+                                }
+                            };
+                            playerRunData.RewardsObtained.AddRange(rewards);
                         }
 
                         // Get back the bet coins and add the earned ones
                         goldCurrencyData += earnedCoins;
-
-                        // Save every currency modification
-                        _db.WriteCurrency(CurrencyType.CO, goldCurrencyData);
                     }
                     else if (pvpRoomData.PlayerDecision is PVPPlayerDecision.Steal && pvpRoomData.StealResultType is not PVPStealResultType.FailAndScape)
                     {
                         // If the player accepts the fight at start, the bet is double (recover the initial bet and win the same amount)
-                        goldCurrencyData += playerRunData.Bet.GetBet;
+                        if (_db.GetIsFTUE())
+                        {
+                            earnedCoins = playerRunData.Bet.GetBet * 2;
+                            goldCurrencyData += earnedCoins;
+                            rewards = new RewardInfo[]
+                            {
+                                new CurrencyReward()
+                                {
+                                    Type = CurrencyType.CO,
+                                    Amount = earnedCoins
+                                }
+                            };
+
+                            playerRunData.RewardsObtained.AddRange(rewards);
+                        }
+                        else
+                        {
+                            earnedCoins = playerRunData.Bet.GetBet * 2;
+                            goldCurrencyData += earnedCoins;
+                            rewards = new RewardInfo[]
+                            {
+                                new CurrencyReward()
+                                {
+                                    Type = CurrencyType.CO,
+                                    Amount = earnedCoins
+                                }
+                            };
+
+                            playerRunData.RewardsObtained.AddRange(rewards);
+                        }
                     }
 
                     playerRunData.TotalCoins = goldCurrencyData;
+
+                    // Register the currency change to the acumulated currency moves
+                    RegisterCurrencyChange(playerRunData, earnedCoins);
+
                     _db.WriteCurrency(CurrencyType.CO, goldCurrencyData);
                 }
 
@@ -1822,7 +1992,7 @@ namespace DiceTowerNew
                 playerRunData.TotalEnemiesBeaten += enemyDefeated;
                 _db.WritePlayerRunData(playerRunData);
 
-                response.ResultInfo = new CombatRoomResult()
+                response.ResultInfo = new PVPRoomResult()
                 {
                     ActivityResultType = PlayerActivityResult,
                     TotalCoins = goldCurrencyData,
@@ -1833,7 +2003,8 @@ namespace DiceTowerNew
                     RoomStartingLife = playerRunData.RoomStartingLife,
                     RoomStartingCoins = playerRunData.RoomStartingCoins,
                     Bet = playerRunData.Bet,
-                    Rewards = rewards
+                    Rewards = rewards,
+                    Enemies = _db.GetCurrentEnemiesInCombat()
                 };
                 return response;
             }
@@ -1867,8 +2038,8 @@ namespace DiceTowerNew
         {
             var inCombat = _db.GetCurrentEnemiesInCombat();
             var newEnemies = inCombat.ToList();
-            newEnemies.Add(new GoblinEnemyData(1));
-            newEnemies.Add(new GoblinEnemyData(2));
+            newEnemies.Add(new GoblinEnemyData(1,0));
+            newEnemies.Add(new GoblinEnemyData(2,0));
 
             _db.WriteCurrentEnemiesInCombat(newEnemies.ToArray());
             return SendDoublingBetResult(msg);
@@ -1892,6 +2063,21 @@ namespace DiceTowerNew
             };
         }
 
+        private EquipmentReward GetSpecificEquipmentReward(EquipmentType equipmentType, int equipmentIndex)
+        {
+            var type = equipmentType;
+            var equipValue = Utils.GetEquipmentEnum(type);
+            var value = Utils.GetEquipmentValue(type, equipmentIndex);
+            var level = _db.GetEquipmentsData()[type][value].Level;
+
+            return new EquipmentReward()
+            {
+                Type = type,
+                Value = value,
+                Level = level,
+                Name = value
+            };
+        }
         public S2C_ReqRoomResult SendBossRoomResult()
         {
             var response = new S2C_ReqRoomResult();
@@ -1912,16 +2098,19 @@ namespace DiceTowerNew
             else
             {
                 PlayerActivityResult = ActivityResultType.PlayerLose;
+                playerRunData.OutCome = Outcome.OutOfLives;
             }
 
 
             // If the result still in progress, return only the status and register it
             if (PlayerActivityResult is ActivityResultType.InProccess)
             {
-                response.ResultInfo = new CombatRoomResult()
+                response.ResultInfo = new BossRoomResult()
                 {
-                    ActivityResultType = PlayerActivityResult
+                    ActivityResultType = PlayerActivityResult,
+                    Enemies = _db.GetCurrentEnemiesInCombat().ToArray()
                 };
+
                 _db.WritePlayerRunData(playerRunData);
                 return response;
             }
@@ -1930,6 +2119,8 @@ namespace DiceTowerNew
                 // If the player decided to fight at the begining and the nemesis was defeated, the player won the currency bet and the player don't escape
                 if (PlayerActivityResult is ActivityResultType.PlayerVictory)
                 {
+                    playerRunData.IsRunWin = true;
+
                     var earnedCoins = 0;
                     _db.WriteFTUEValue(false);
 
@@ -1964,15 +2155,26 @@ namespace DiceTowerNew
                     {
                         // Recover the bet coins and get the same quantity too
                         earnedCoins = playerRunData.Bet.GetBet * 2;
+                        rewards = new RewardInfo[]
+                        {
+                            new CurrencyReward()
+                            {
+                                Type = CurrencyType.CO,
+                                Amount = earnedCoins
+                            }
+                        };
+                        playerRunData.RewardsObtained.AddRange(rewards);
                     }
 
                     // Get back the bet coins and add the earned ones
                     goldCurrencyData += earnedCoins;
 
-                    // Save every currency modification
-                    _db.WriteCurrency(CurrencyType.CO, goldCurrencyData);
-
                     playerRunData.TotalCoins = goldCurrencyData;
+
+                    // Register the currency change to the acumulated currency moves
+                    RegisterCurrencyChange(playerRunData, earnedCoins);
+
+                    // Save every currency modification
                     _db.WriteCurrency(CurrencyType.CO, goldCurrencyData);
                 }
 
@@ -1980,7 +2182,7 @@ namespace DiceTowerNew
                 playerRunData.TotalEnemiesBeaten += enemyDefeated;
                 _db.WritePlayerRunData(playerRunData);
 
-                response.ResultInfo = new CombatRoomResult()
+                response.ResultInfo = new BossRoomResult()
                 {
                     ActivityResultType = PlayerActivityResult,
                     TotalCoins = goldCurrencyData,
@@ -2101,6 +2303,18 @@ namespace DiceTowerNew
             }
 
             return response;
+        }
+
+        public void RegisterCurrencyChange(PlayerRunData playerRunData, int amount)
+        {
+            if (amount > 0)
+            {
+                playerRunData.TotalCoinsEarned += amount;
+            }
+            else if (amount < 0)
+            {
+                playerRunData.TotalCoinsSpend += Math.Abs(amount);
+            }
         }
     }
 }

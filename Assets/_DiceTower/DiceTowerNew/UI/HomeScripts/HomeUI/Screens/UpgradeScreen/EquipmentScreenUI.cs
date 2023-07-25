@@ -97,12 +97,15 @@ namespace DiceTowerNew
             }
 
             // choose the first category by default
-            _categorySidebar.OpenCategory(EquipmentType.Sword);
+            //_categorySidebar.OpenCategory(EquipmentType.Sword);
+            _categorySidebar.SelectDefaultCategory();
         }
 
         private void OnCategorySelected(EquipmentType type)
         {
             Debug.Log(type);
+
+            _categorySidebar.SetInteractableBtns(false);
 
             PopulateItems(type, _equipments[type]);
         }
@@ -123,16 +126,30 @@ namespace DiceTowerNew
                     var icon = _assetManager.LoadSprite(Consts.IDs.Sprite.RewardIconsContainer, Utils.GetEquipmentIconName(type, equipment.EquipValue));
 
                     upgradeUiItem.SetInfo(icon, equipment.Level, true);
-                    upgradeUiItem.SetUpgradeIconEnable(equipment.Level < Consts.MaxEquipmentUpgradeLevel);
 
-                    upgradeUiItem.OnClick = () =>
+                    _sender.ReqEquipmentUpgradeCost(equipment.EquipmentType, equipment.EquipValue, (msg) =>
+                    {
+                        //Validate upgrade cost vs user coins and current equipment level to enable or disable upgrade arrow icon:
+                        upgradeUiItem.SetUpgradeIconEnable(equipment.Level < Consts.MaxEquipmentUpgradeLevel && msg.Cost.Currencies[0].Item2 + 4 < msg.PlayerCoins);
+
+                        upgradeUiItem.OnClick = () =>
+                        {
+                            Debug.Log("Show popup");
+                            _popup.ShowAsync(icon, equipment, msg.Cost, msg.PlayerCoins, _sender);
+                        };
+                    });
+
+                    //upgradeUiItem.SetInfo(icon, equipment.Level, true);
+                    //upgradeUiItem.SetUpgradeIconEnable(equipment.Level < Consts.MaxEquipmentUpgradeLevel);
+
+                    /*upgradeUiItem.OnClick = () =>
                     {
                         _sender.ReqEquipmentUpgradeCost(equipment.EquipmentType, equipment.EquipValue, (msg) =>
                         {
                             Debug.Log("Show popup");
-                            _popup.Show(icon, equipment, msg.Cost, msg.PlayerCoins);
+                            _popup.ShowAsync(icon, equipment, msg.Cost, msg.PlayerCoins,_sender);
                         });
-                    };
+                    };*/
                 }
                 else
                 {
@@ -141,6 +158,8 @@ namespace DiceTowerNew
                     upgradeUiItem.SetInfo(icon, 0, false);
                 }
             }
+
+            _categorySidebar.SetInteractableBtns(true);
         }
     }
 }

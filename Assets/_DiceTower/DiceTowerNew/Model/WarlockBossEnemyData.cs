@@ -8,7 +8,7 @@ namespace DiceTowerNew
 {
     public abstract class BossEnemyBaseData : NonHumanEnemyData, IDiceEnemyData
     {
-        protected BossEnemyBaseData(int enemyIndex) : base(enemyIndex)
+        protected BossEnemyBaseData(int enemyIndex, int towerLevel) : base(enemyIndex, towerLevel)
         {
         }
         public EnemyRaceType[] EnemyCompanions { get; set; }
@@ -53,7 +53,7 @@ namespace DiceTowerNew
         public override int EquipmentsToUseQuantity => 3;
         public int CurrentGroupIndex { get; set; } = 0;
         
-        public WarlockBossEnemyData() : base(0)
+        public WarlockBossEnemyData() : base(0,0)
         {
             var dice1 = new Die[6]
             {

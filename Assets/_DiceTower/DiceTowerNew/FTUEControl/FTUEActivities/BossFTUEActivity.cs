@@ -14,16 +14,142 @@ namespace DiceTowerNew
             steps = new Func<Task>[]
             {
                 Intro,
+                Intro2,
+                Intro3,
+                Intro4,
                 ShowEndBossBattle
             };
         }
 
         private async Task Intro()
         {
+            OnStartRecordStep();
+
+            if (gameObject.activeInHierarchy)
+            {
+                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+                Mediator.ScreenBlockerEnable(true);
+
+                OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
+
+                var cont = false;
+
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(A);
+
+                async void A()
+                {
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+                    Mediator.ScreenBlockerEnable(false);
+                    Mediator.DialogueControl.Hide();
+                    OnPlayfabSendStep(Consts.IDs.FTUE.BossSteps.Intro);
+
+                    cont = true;
+
+                    await OnNextStep();
+                }
+
+                while (!cont)
+                {
+                    await Task.Yield();
+                }
+            }
+        }
+
+
+        public async Task Intro2()
+        {
+            OnStartRecordStep();
+
+            DiceSlider diceSlider = FindObjectsOfType<DiceSlider>(true).Where(a=>a.gameObject.name == "Dice_Slider_Boss").First();
+
+            while (!diceSlider.gameObject.activeInHierarchy)
+            {
+                await Task.Yield();
+            }
+
+            while (diceSlider.gameObject.activeInHierarchy)
+            {
+                await Task.Yield();
+            }
+
             if (gameObject.activeInHierarchy)
             {
 
+                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
+                Mediator.ScreenBlockerEnable(true);
+
+                OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
+
+                var cont = false;
+
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(A);
+
+                async void A()
+                {
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+                    Mediator.ScreenBlockerEnable(false);
+                    Mediator.DialogueControl.Hide();
+                    OnPlayfabSendStep(Consts.IDs.FTUE.BossSteps.Intro);
+
+                    cont = true;
+
+                    await OnNextStep();
+                }
+
+                while (!cont)
+                {
+                    await Task.Yield();
+                }
+            }
+            
+        }
+
+        private async Task Intro3()
+        {
+            OnStartRecordStep();
+
+            if (gameObject.activeInHierarchy)
+            {
+                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+                Mediator.ScreenBlockerEnable(true);
+
+                OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
+
+                var cont = false;
+
+                Mediator.DialogueControl.DialogueButton.onClick.AddListener(A);
+
+                async void A()
+                {
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+                    Mediator.ScreenBlockerEnable(false);
+                    Mediator.DialogueControl.Hide();
+                    OnPlayfabSendStep(Consts.IDs.FTUE.BossSteps.Intro);
+
+                    cont = true;
+
+                    await OnNextStep();
+                }
+
+                while (!cont)
+                {
+                    await Task.Yield();
+                }
+            }
+        }
+
+        private async Task Intro4()
+        {
+            OnStartRecordStep();
+
+            if (gameObject.activeInHierarchy)
+            {
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
                 Mediator.ScreenBlockerEnable(true);
@@ -36,6 +162,7 @@ namespace DiceTowerNew
                 {
                     Mediator.ScreenBlockerEnable(false);
                     Mediator.DialogueControl.Hide();
+                    OnPlayfabSendStep(Consts.IDs.FTUE.BossSteps.Intro);
 
                     cont = true;
 
@@ -51,28 +178,33 @@ namespace DiceTowerNew
 
         private async Task ShowEndBossBattle()
         {
+            OnStartRecordStep();
+
             if (gameObject.activeInHierarchy)
             {
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-                ListenToEvent(GameEvent.OnCombatWin, Act);
+                ListenToEvent(GameEvent.OnBossCombatWin, Act);
 
                 async Task Act(object msg)
                 {
-                    UnlistenEvent(GameEvent.OnCombatWin, Act);
+                    UnlistenEvent(GameEvent.OnBossCombatWin, Act);
+
+                    await Task.Delay(3000);
 
                     Mediator.ScreenBlockerEnable(true);
 
                     OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
-
-                    var cont = false;
+                    OnPlayfabSendStep(Consts.IDs.FTUE.BossSteps.BossDefeat);
+                    OnStartRecordStep();
 
                     Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                     {
+                        OnPlayfabSendStep(Consts.IDs.FTUE.BossSteps.OnExit);
+
                         Mediator.ScreenBlockerEnable(false);
                         Mediator.DialogueControl.Hide();
 
-                        cont = true;
                         await OnNextStep();
                     });
                 }

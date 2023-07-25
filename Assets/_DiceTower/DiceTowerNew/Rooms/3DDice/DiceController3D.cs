@@ -38,39 +38,43 @@ namespace DiceTowerNew
 
 		[Header("Recording animation dice")]
 		[SerializeField] private int recordingFrameLeght = 800;
+        [SerializeField] private int controlFramesCount = 600;
+        [SerializeField] private int addAditionalFrames=50;
 		[SerializeField] private List<RecordedAnimation> recordingData;
 
 		[Header("Testing")]
 		[SerializeField] private bool testingDice = false;
+
+		[SerializeField] private List<Material> dieMaterials = new List<Material>();
 
         private void Start()
         {
 			ClearDices();
         }
 
-        //		void Update()
-        //		{
-        //#if UNITY_EDITOR
-        //			// testingDice = true;
-        //			Debug.Log(":::::::::<color=red>Delete</color> this section and turn False testingDice: " + testingDice);
-        //			if (testingDice)
-        //			{
-        //				if (Input.GetKeyDown(KeyCode.Space))
-        //				{
-        //					RollDice(requiredDice, null);
-        //				}
+//		void Update()
+//		{
+//#if UNITY_EDITOR
+//			// testingDice = true;
+//			Debug.Log(":::::::::<color=red>Delete</color> this section and turn False testingDice: " + testingDice);
+//			if (testingDice)
+//			{
+//				if (Input.GetKeyDown(KeyCode.Space))
+//				{
+//					RollDice(requiredDice, null);
+//				}
 
-        //				if (Input.GetKeyDown(KeyCode.R))
-        //				{
+//				if (Input.GetKeyDown(KeyCode.R))
+//				{
 
-        //					SceneManager.LoadScene("3DDice");
-        //				}
-        //			}
-        //#endif
-        //		}
+//					SceneManager.LoadScene("3DDice");
+//				}
+//			}
+//#endif
+//		}
 
-        //Main method
-        public void RollDice(int dices, Equipment3D[] equipmentFace)
+		//Main method
+		public void RollDice(int dices, Equipment3D[] equipmentFace)
 		{
 			IsDiceRolling = true;
 			requiredDice = dices;
@@ -104,11 +108,12 @@ namespace DiceTowerNew
 
 		private void CreateDice()
 		{
-			for (int i = 0; i < requiredDice; i++)
+            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceRoll);
+            for (int i = 0; i < requiredDice; i++)
 			{
 				Dice3D dice3d = Instantiate(dicePrefab, spawn[i].position, Quaternion.identity).GetComponent<Dice3D>();
                 dice3d.name += (i + 1).ToString();
-				dice3d.Config(EntityDiceType.Player, i/* equipmentDiceFace[i].EntityDiceType */, equipmentDiceFace[i].Effect);
+				dice3d.Config(EntityDiceType.Player, i/* equipmentDiceFace[i].EntityDiceType */, equipmentDiceFace[i].Effect, dieMaterials[(int)equipmentDiceFace[i].Effect]);
 
 				// Assign icon and face number
 				for (int o = 0; o < dice3d.faceValue.Length; o++)
@@ -215,6 +220,13 @@ namespace DiceTowerNew
 					Vector3 position = dices[j].transform.position;
 					Quaternion rotation = dices[j].transform.rotation;
 					bool hasStopped = dices[j].CheckDiceHasStopped();
+					
+					//avoid stopper if de dice no finish simulation correctly
+					if(i >= controlFramesCount && !hasStopped)
+					{
+						controlFramesCount += addAditionalFrames;
+						recordingFrameLeght += addAditionalFrames;
+					}
 					// print(dices[j].name + hasStopped);
 					RecordedFrame frame = new RecordedFrame(position, rotation, hasStopped);
 					recordingData[j].recordedAnimation.Add(frame);
@@ -334,8 +346,9 @@ namespace DiceTowerNew
 					break;
 			}
 
-			//Move and show dice result
-			for (int i = 0; i < dices.Count; i++)
+            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceRearrange);
+            //Move and show dice result
+            for (int i = 0; i < dices.Count; i++)
 			{
 				Dice3D dice = dices[i];
 				Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position));

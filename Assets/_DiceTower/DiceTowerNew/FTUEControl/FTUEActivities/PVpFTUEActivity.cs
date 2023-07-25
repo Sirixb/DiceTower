@@ -14,6 +14,7 @@ namespace DiceTowerNew
         [SerializeField] private RectTransform _stealFrameRect;
 
         private GameObject _increaseDifficultyPopup;
+        private GameObject _equipNewEquipmentPopup;
         protected override void Config(out Func<Task>[] steps)
         {
             steps = new Func<Task>[]
@@ -25,13 +26,32 @@ namespace DiceTowerNew
             };
 
             _increaseDifficultyPopup = GameObject.Find("PopUp_IncreaseDifficulty");
+
+            //ListenToEvent(GameEvent.OnPvpCombatWins, Acti);
+
+            //async Task Acti(object a)
+            //{
+            //    Mediator.ScreenBlockerEnable(true);
+            //    OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
+
+            //    Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+            //    {
+            //        Mediator.DialogueControl.Hide();
+            //        Mediator.ScreenBlockerEnable(false);
+
+            //        OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.OnExit);
+
+            //        UnlistenEvent(GameEvent.OnPvpCombatWins, Acti);
+            //    });
+            //}
         }
 
 
         private async Task Intro()
         {
+            OnStartRecordStep();
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
-
+            OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.Intro);
             Mediator.ScreenBlockerEnable(true);
 
             await Task.Delay(1300);
@@ -60,6 +80,8 @@ namespace DiceTowerNew
 
         private async Task ShowClickStealButton()
         {
+            OnStartRecordStep();
+
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             var fightButton = GameObject.Find("Button_Medium_Grn_Fight").GetComponent<UIButton>();
             fightButton.interactable = false;
@@ -77,6 +99,10 @@ namespace DiceTowerNew
 
             async Task Act(object msg)
             {
+                OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.Steal);
+
+                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
                 var intentions = (PVPPlayerDecision)msg;
 
                 Mediator.HideHandCursor();
@@ -85,6 +111,8 @@ namespace DiceTowerNew
                 if (intentions == PVPPlayerDecision.Steal)
                 {
                     Mediator.ScreenBlockerEnable(true);
+
+                    OnStartRecordStep();
 
                     await Task.Delay(700);
 
@@ -95,19 +123,21 @@ namespace DiceTowerNew
                     {
                         if (Input.GetMouseButton(0))
                         {
+                            OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.StealExplanation);
+
                             cont = true;
                             Mediator.DialogueControl.Hide();
                             Mediator.ScreenBlockerEnable(false);
                             _stealFrameRect.gameObject.SetActive(false);
-
-
-                            await OnNextStep();
-
                             break;
+
+
                         }
 
                         await Task.Yield();
                     }
+
+                    await OnNextStep();
                 }
                 else
                 {
@@ -125,6 +155,8 @@ namespace DiceTowerNew
 
         private async Task ShowStealCaught()
         {
+            OnStartRecordStep();
+
             Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
             var continueButton = _increaseDifficultyPopup.transform.GetChild(0).Find("Button_Medium_Ppl").GetComponent<UIButton>();
 
@@ -134,24 +166,38 @@ namespace DiceTowerNew
 
             async Task Act(object msg)
             {
+
+                Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
                 var stealResult = (PVPStealResultType)msg;
 
                 if (stealResult == PVPStealResultType.FailAndFight)
                 {
+                    OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.StealCaught);
+
+                    Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+
+                    _equipNewEquipmentPopup = FindObjectOfType<NewEquipmentUI>(true).gameObject;
+
+                    var cancelButton = _equipNewEquipmentPopup.transform.GetChild(1).GetChild(0).GetChild(2).Find("Button_Medium_Ppl").GetComponent<UIButton>();
+
+                    cancelButton.interactable = false;
+
                     Mediator.ScreenBlockerEnable(true);
 
                     OnShowNextDialoge(MentorState.Severe, DialoguePosition.Bottom);
 
                     var cont = false;
-                    UnlistenEvent(GameEvent.OnStealResult, Act);
 
-                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
+                    Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                     {
                         Mediator.DialogueControl.Hide();
                         Mediator.ScreenBlockerEnable(false);
                         continueButton.interactable = true;
 
                         cont = true;
+
+                        await OnNextStep();
                     });
 
                     while (!cont)
@@ -159,7 +205,6 @@ namespace DiceTowerNew
                         await Task.Yield();
                     }
 
-                    await OnNextStep();
                 }
             }
 
@@ -167,29 +212,17 @@ namespace DiceTowerNew
 
         private async Task OnPVPWin()
         {
-            Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
+            //OnStartRecordStep();
 
-            ListenToEvent(GameEvent.OnCombatWin, Acti);
+            //Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
-            async Task Acti(object a)
-            {
-                var cont = false;
+            //_equipNewEquipmentPopup = FindObjectOfType<NewEquipmentUI>(true).gameObject;
 
-                Mediator.ScreenBlockerEnable(true);
-                OnShowNextDialoge(MentorState.Cocky, DialoguePosition.Bottom);
+            //var cancelButton = _equipNewEquipmentPopup.transform.GetChild(1).GetChild(0).GetChild(2).Find("Button_Medium_Ppl").GetComponent<UIButton>();
 
-                Mediator.DialogueControl.DialogueButton.onClick.AddListener(() =>
-                {
-                    Mediator.DialogueControl.Hide();
-                    Mediator.ScreenBlockerEnable(false);
+            //cancelButton.interactable = false;
 
-                    cont = true;
-
-                    OnNextStep();
-                });
-
-                UnlistenEvent(GameEvent.OnCombatWin, Acti);
-            }
+            OnPlayfabSendStep(Consts.IDs.FTUE.PvpSteps.OnExit);
         }
 
         public override void OnCancelActivity()

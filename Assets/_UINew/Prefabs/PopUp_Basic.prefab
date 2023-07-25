@@ -278,6 +278,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4412675057953017474}
   - component: {fileID: 6528706081114096006}
+  - component: {fileID: 6453527558015729835}
   m_Layer: 5
   m_Name: PopUp_Basic
   m_TagString: Untagged
@@ -322,6 +323,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_AspectMode: 1
   m_AspectRatio: 1.5
+--- !u!114 &6453527558015729835
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6979942495076013214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1dbcfca542c7fc046a1fc4799b31f9d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioToPlay: UI_PopupWindow
 --- !u!1 &8588695863213165373
 GameObject:
   m_ObjectHideFlags: 0

@@ -21,7 +21,7 @@ namespace DiceTowerNew
         void ReqReplaceEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> value);
         void ReqAddCurrency(C2S_ReqAddCurrency msg, Action<S2C_ResponseBase> onResult);
         void ReqUnlockedEquipments(Action<S2C_ReqUnlockedEquipments> onResult);
-        void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> onResult);
+        void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ReqUpgradeEquipment> onResult);
         void ReqEquipmentUpgradeCost(C2S_EquipmentValue msg, Action<S2C_ReqEquipmentCost> onResult);
         void ReqPVPPlayerDecision(C2S_ReqPVPPlayerDecision msg, Action<S2C_ResponseBase> onResult);
         void ReqPVPStealRollDie(Action<S2C_ReqPVPStealRollDie> onResult);
@@ -35,6 +35,7 @@ namespace DiceTowerNew
         void ReqBossDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult);
 
         void ReqOrcDoubleBet(C2S_ReqDoubleBet msg, Action<S2C_ReqDoubleBet> onResult);
+        void ReqCurrentEquipmentRunData(Action<S2C_ReqCurrentRunEquipment> onResult);
         void ReqOrcCompTypeChange(C2S_ReqOrcBossCompTypeChange msg, Action<S2C_ResponseBase> onResult);
         void ReqRandomReward(C2S_ReqRandomReward msg, Action<S2C_ReqRandomReward> onResult);
         void ReqTreasureRoomWheelPieces(Action<S2C_ReqTreasureWheelPieces> onResult);
@@ -42,6 +43,7 @@ namespace DiceTowerNew
         void ReqMergeDices(int firstDiceIndex, int secondDiceIndex);
         void ReqAbortRun(Action<S2C_ReqAbortRoom> onResult);
         void ReqGameLaunchData(Action<S2C_ReqGameLaunchData> onResult);
+        void SaveCurrentData();
     }
 
     public class ClientMsgSender
@@ -76,6 +78,11 @@ namespace DiceTowerNew
             };
 
             _server.ReqTower(msg, onResult);
+        }
+
+        public void SaveData()
+        {
+            _server.SaveCurrentData();
         }
 
         public void ReqEndRun(Action<S2C_RunSummary> onResult)
@@ -120,6 +127,11 @@ namespace DiceTowerNew
             _server.ReqOrcDoubleBet(msg, onResult);
         }
 
+        public void ReqCurrentEquipmentRunData(Action<S2C_ReqCurrentRunEquipment> onResult)
+        {
+            _server.ReqCurrentEquipmentRunData(onResult);
+        }
+
         public void ReqComparePairs(Action<S2C_ReqPairsComparison> onResult, params PairCompare[] comparisons)
         {
             var msg = new C2S_ReqPairsComparison()
@@ -130,11 +142,11 @@ namespace DiceTowerNew
             _server.ReqComparePairs(msg, onResult);
         }
 
-        public void ReqGeneratedRoom(int floorIndex, int roomIndex, Action<S2C_ReqGeneratedRoom> onResult)
+        public void ReqGeneratedRoom(int floorIndex, int roomIndex, int towerIndex, Action<S2C_ReqGeneratedRoom> onResult)
         {
             var msg = new C2S_ReqGeneratedRoom()
             {
-                FloorInfo = new FloorInfo { FloorIndex = floorIndex, RoomIndex = roomIndex }
+                FloorInfo = new FloorInfo { FloorIndex = floorIndex, RoomIndex = roomIndex, TowerIndex = towerIndex }
             };
 
             _server.ReqGeneratedRoom(msg, onResult);
@@ -178,7 +190,7 @@ namespace DiceTowerNew
             _server.ReqUnlockedEquipments(onResult);
         }
 
-        public void ReqUpgradeEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ResponseBase> onResult)
+        public void ReqUpgradeEquipment(EquipmentType type, AbstractEnum equipValue, Action<S2C_ReqUpgradeEquipment> onResult)
         {
             var msg = new C2S_EquipmentValue()
             {

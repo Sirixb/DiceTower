@@ -1,4 +1,5 @@
 ﻿using DiceTower;
+using DiceTowerNew.Analytics;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -21,15 +22,19 @@ namespace DiceTowerNew
 
         public BossRoomController(ClientMsgSender clientSender, Camera camera, GameAssetsManager gameAssetsManager, EventsNotifier eventsNotifier) : base(clientSender, camera, gameAssetsManager, eventsNotifier)
         {
-            RoomMusic = Consts.IDs.Audio.MusicClip.Combat;
+            RoomMusic = Consts.IDs.Audio.MusicClip.M_BossCombatRoom;
 
             _enemiesInRoom = new List<NonHumanEnemy>();
 
             EventsNotifier.CreateEvent(this, GameEvent.OnEnterBossRoom);
+            EventsNotifier.CreateEvent(this, GameEvent.OnBossCombatWin);
         }
 
         protected override async void OnInitialized(PlayerRunData runData, WarlockBossRoomData roomData)
         {
+            RoomUI.Initialize(_netSender, _assetsManager);
+
+            ShowInitialBetAnalytics(runData);
             base.OnInitialized(runData, roomData);
             await Task.Yield();
 
@@ -39,7 +44,7 @@ namespace DiceTowerNew
             await Task.Yield();
 
             ActiveBetOption(runData);
-            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.Combat);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_BossCombatRoom);
         }
 
         protected override async void CheckPairsComparison()
@@ -84,6 +89,7 @@ namespace DiceTowerNew
 
         protected override void OnRollDice()
         {
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_RollButton);
             base.OnRollDice();
         }
         protected override async void S2C_ReqDiceRollReceive(S2C_ReqDiceRoll msg)
@@ -109,8 +115,10 @@ namespace DiceTowerNew
 
             var boss = (_boss as WarlockBossEnemy);
 
-            boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
+            var compType = (boss.EnemyData as WarlockBossEnemyData).CompType;
 
+            boss.ChangeDieValues(compType);
+            RoomUI.ChangeState(compType);
             RoomUI.SetBossLifeValue(roomData.Boss.StartingLife, roomData.Boss.StartingLife);
 
             _enemiesInRoom.Add(_boss);
@@ -120,6 +128,7 @@ namespace DiceTowerNew
         {
 			base.OnBetAccept(accepted);
             _netSender.ReqBossDoubleBet(accepted, S2C_ReqDoubleBet);
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Combat_IncreasedDifficulty);
         }
 
         protected override async void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
@@ -174,6 +183,7 @@ namespace DiceTowerNew
         protected override void OnClosed()
         {
             // Since this is the last room, the system will destroy it automatically.
+            EventsNotifier.DeleteEvent(this, GameEvent.OnBossCombatWin);
         }
 
         protected override void S2C_ReqPairsComparisonReceive(S2C_ReqPairsComparison res)
@@ -218,6 +228,7 @@ namespace DiceTowerNew
                         }
                         else // If not, indicate that the hero missed the attack
                         {
+                            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Combat_Miss);
                             RoomUI.SetEnemyDamageFeedback(enemy, bossComparisonResult.EnemyLifePairing.EndLife, "Miss", true);
                         }
 
@@ -269,15 +280,50 @@ namespace DiceTowerNew
                 _netSender.ReqOrcCompTypeChange(false, default, (rlt) =>
                 {
                     var boss = (_boss as WarlockBossEnemy);
+                    var compType = (boss.EnemyData as WarlockBossEnemyData).CompType;
 
-                    boss.ChangeDieValues((boss.EnemyData as WarlockBossEnemyData).CompType);
-
+                    boss.ChangeDieValues(compType);
+                    RoomUI.ChangeState(compType);
                     //RoomUI.HideEnemiesDice(new IEnemyBase[] { _boss }, new IDiceEnemyData[] { (BossEnemyBaseData)_boss.EnemyData });
 
                     OnGetCombatRoomActivityRequest(msg);
                 });
             });
         }
+
+        protected override void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
+        {
+            base.OnGetCombatRoomActivityRequest(msg);
+
+            if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
+            { 
+                var auxQuantity = 1;
+                var auxStartKeyBalance = PlayerPrefs.GetInt("Keys", 0);
+                var auxEndKeyBalance = auxStartKeyBalance + auxQuantity;
+                var auxReferenceID = PlayerPrefs.GetInt("Dungeon", 0) switch
+                {
+                    0 => Consts.IDs.Analytics.TowerType.Garden,
+                    1 => Consts.IDs.Analytics.TowerType.Ice,
+                    2 => Consts.IDs.Analytics.TowerType.RockAndFire,
+                    _ => throw new NotImplementedException(),
+                };
+
+                EventsNotifier.OnTriggerEvent(this, GameEvent.OnBossCombatWin);
+
+                // Save the new keys balance
+                PlayerPrefs.SetInt("Keys", auxEndKeyBalance);
+
+                // Send the analytics
+                PlayfabAnalytics._instance.UpdateCommodity(
+                    CommodityID.Key,
+                    TransactionType.Receive,
+                    auxQuantity,
+                    (auxReferenceID, "tower_completed" ),
+                    false,
+                    startBalance: auxStartKeyBalance);
+                
+            }
+        }   
 
         protected override void SetEnemiesInteraction(bool enabled)
         {

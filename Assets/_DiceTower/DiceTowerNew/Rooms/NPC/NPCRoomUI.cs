@@ -44,6 +44,7 @@ namespace DiceTowerNew
         public NPCController SpawnNPC(NPCRoomData data)
         {
             var npcController = _poolManager.Spawn<NPCController>(
+                TypeUtils.GetNPCType(data.ConversationsModel.NPCType),
                 PoolType.NPCPool,
                 Consts.IDs.GetNPCAssetBundleID(data.ConversationsModel.NPCType),
                 parent: npcParent);
@@ -84,7 +85,7 @@ namespace DiceTowerNew
         {
             _onTakeDecision?.Invoke(_npcDecisionValue);
         }
-
+        
         /// <summary>
         /// DON'T MODIFY THE NAME [OnSetGesture]; this will used by a one CustomLuaFunctionInfo to link the function name
         /// Make an gesture to one the character that participate in the conversation

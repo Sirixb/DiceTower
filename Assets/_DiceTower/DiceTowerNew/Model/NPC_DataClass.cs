@@ -65,7 +65,7 @@ namespace DiceTowerNew
         public bool IsBankrupt { get; set; }
         public Bet Bet { get; set; }
     }
-
+    
     /// <summary> [TitleData] Class that contains all info about the minigames of DiceTower </summary>
     [Serializable]
     public class NPCRoomTitleData
@@ -79,12 +79,15 @@ namespace DiceTowerNew
     public class ConversationData
     {
         public string Title { get; private set; }
+        public int ExtraID { get; private set; }
         public NPCType NPCType { get; private set; }
-       
 
-        public ConversationData(string title, NPCType npcType)
+        public string TitleID => $"{Title}_{ExtraID}";
+
+        public ConversationData(string title, int extraID, NPCType npcType)
         {
             Title = title;
+            ExtraID = extraID;
             NPCType = npcType;
         }
     }

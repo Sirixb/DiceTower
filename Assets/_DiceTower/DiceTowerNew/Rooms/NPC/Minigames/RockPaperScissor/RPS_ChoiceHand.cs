@@ -24,7 +24,10 @@ namespace DiceTowerNew
             _choiseHandImage.sprite = choiseHandSprite;
             if (choiseHandButton is not null)
             {
-                _choiseHandButton.onClickEvent.AddListener(() => choiseHandButton?.Invoke(RockPaperScissorsType));
+                _choiseHandButton.onClickEvent.AddListener(() => {
+                    choiseHandButton?.Invoke(RockPaperScissorsType);
+                    AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_NPC_Select);
+                });
             }
             else
             {

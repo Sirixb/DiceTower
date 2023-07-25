@@ -36,7 +36,17 @@ namespace DiceTowerNew
 
     }
 
+    public class TreasureFTUEData : ActivityFTUEBaseData
+    {
+
+    }
+
     public class CombatFTUEData : ActivityFTUEBaseData
+    {
+
+    }
+
+    public class RandomEncounterFTUEData: ActivityFTUEBaseData
     {
 
     }

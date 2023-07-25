@@ -14,6 +14,12 @@ namespace DiceTowerNew
 
         [SerializeField] private TextMeshProUGUI _categoryName;
 
+        [SerializeField] private Sprite BgBtnsDefault;
+
+        [SerializeField] private Sprite BgBtnsHighligh;
+
+        private Button currentButtonSelected = null;
+
         private Action<EquipmentType> _onCategorySelected;
         /*
         Sword,
@@ -36,6 +42,7 @@ namespace DiceTowerNew
 
                 onclick.AddListener(() =>
                 {
+                    SelectButtonWithIndex((int)index);
                     OpenCategory((EquipmentType)index);
                 });
             }
@@ -45,6 +52,36 @@ namespace DiceTowerNew
         {
             _categoryName.text = type.ToString();
             _onCategorySelected?.Invoke(type);
+
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Upgrade_UpgradeTab);
+        }
+
+        public void SetInteractableBtns(bool isInteractable)
+        {
+            Array.ForEach(_categoryButton, objBtn => objBtn.interactable = isInteractable);
+        }
+
+        public void SelectButtonWithIndex(int btnIndex)
+        {
+            if (currentButtonSelected)
+            {
+                RectTransform auxRectTransform = currentButtonSelected.gameObject.GetComponent<RectTransform>();
+                auxRectTransform.localScale = new Vector3(1f, 1f, 1f);
+
+                currentButtonSelected.image.sprite = BgBtnsDefault;
+            }
+
+            currentButtonSelected = _categoryButton[btnIndex];
+
+            RectTransform auxRectT = currentButtonSelected.gameObject.GetComponent<RectTransform>();
+            auxRectT.localScale = new Vector3(1.1f, 1.1f, 1.1f);
+
+            currentButtonSelected.image.sprite = BgBtnsHighligh;
+        }
+
+        public void SelectDefaultCategory()
+        {
+            _categoryButton[0].onClick.Invoke();
         }
     }
 }

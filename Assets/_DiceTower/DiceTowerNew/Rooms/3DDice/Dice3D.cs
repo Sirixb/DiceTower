@@ -9,11 +9,7 @@ using Random = UnityEngine.Random;
 
 namespace DiceTowerNew
 {
-    // public enum EntityDiceType
-    // {
-    //     Enemy,
-    //     Player
-    // }
+
     public class Dice3D : MonoBehaviour
 	{
 		[SerializeField] private Rigidbody rigidBody;
@@ -57,7 +53,8 @@ namespace DiceTowerNew
 		private DiceController3D diceController;
 
 		internal bool isContacWithArena;
-		public Action<int> OnStop;
+		public Action<int> OnStop;	 
+		public Action<Effect> OnEffect;
 
         public int DieIndex { get; set; }
 		public Vector3 InitialMeshSize { get; private set; }
@@ -71,7 +68,7 @@ namespace DiceTowerNew
             _propertyBlock = new MaterialPropertyBlock();
         }
 
-		public void Config(EntityDiceType entityDiceType, int dieIndex, Effect effect)
+		public void Config(EntityDiceType entityDiceType, int dieIndex, Effect effect, Material targetMaterial)
 		{
 			this.entityType = entityDiceType;
 			DieIndex = dieIndex;
@@ -85,7 +82,9 @@ namespace DiceTowerNew
 				EnemyRigidbodyConfig();
 
 			SetGlow(false);
-            SetColorHex();
+			SetColorHex();
+			dieMeshRenderer.material = targetMaterial;
+
 		}
 
 		public void UpdateDesireFace(string newValue)
@@ -144,8 +143,8 @@ namespace DiceTowerNew
 			Color targetColor;
 			if (ColorUtility.TryParseHtmlString(targetColorHexDice, out targetColor))
 			{
-                _propertyBlock.SetColor("_BaseColor", targetColor);
-                dieMeshRenderer.SetPropertyBlock(_propertyBlock);
+                //_propertyBlock.SetColor("_BaseColor", targetColor);
+                //dieMeshRenderer.SetPropertyBlock(_propertyBlock);
             }
 			else
 			{
@@ -370,6 +369,46 @@ namespace DiceTowerNew
 			GlowRenderer.gameObject.SetActive(isShowing);
             GlowRenderer.transform.rotation = Quaternion.identity;
         }
+		public void SetDiceVFX()
+		{
+	        switch (effect)
+            {
+                case Effect.None:
+					AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceEffectVFX);
+                    VFXManager.SpawnVFX(Consts.VFX.IDs.Impact_Dice, transform.position, transform);
+                    break;
+                case Effect.Electricity:
+					AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_ElectricDice);
+                    VFXManager.SpawnVFX(Consts.VFX.IDs.ElectricDice, transform.position, transform, Quaternion.Euler(new Vector3(-90,0,0)));
+                    break;
+                case Effect.Curse:
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_CursedDice);
+                    VFXManager.SpawnVFX(Consts.VFX.IDs.CurseDice, transform.position, transform);
+                    break;
+                case Effect.Fire:
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_FireDice);
+                    VFXManager.SpawnVFX(Consts.VFX.IDs.FireDice, transform.position, transform, Quaternion.Euler(new Vector3(-90, 0, 0)));
+                    break;
+                case Effect.Poison:
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_PoisonDice);
+					VFXManager.SpawnVFX(Consts.VFX.IDs.Venom_Dice, transform.position, transform);
+                    break;
+                case Effect.Ice:
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_IceDice);
+					VFXManager.SpawnVFX(Consts.VFX.IDs.IceDice, transform.position, transform, Quaternion.Euler(new Vector3(-90, 0, 0)));
+                    break;
+
+                default:
+                    break;
+            }
+            
+			OnEffect?.Invoke(effect);
+        }
+
+        public void SetEnemyVFX(Transform transformEnemy)
+        {
+            VFXManager.SpawnVFX(Consts.VFX.IDs.GetEffectID(effect), transformEnemy.position, transformEnemy, Quaternion.Euler(new Vector3(-45, 0, 0)),0, Consts.VFX.IDs.GetEffectSizeID(effect));
+		}
 
         //Test controlled by DiceController3D only
         //private void SimulatePhysics()

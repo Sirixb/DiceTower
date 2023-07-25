@@ -1,3 +1,4 @@
+using DiceTowerNew.Analytics;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -22,7 +23,7 @@ namespace DiceTowerNew
 
         public override void OnScreenEnter()
         {
-            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.UpgradeMenu);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_UpgradeMenu);
             Debug.Log("Upgrade menu");
             _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
         }
@@ -37,6 +38,32 @@ namespace DiceTowerNew
             _netSender.ReqUpgradeEquipment(type, value, (msg) =>
             {
                 Debug.Log("upgrade : " + type);
+
+                _netSender.ReqPlayerRunData(req =>
+                {
+                    // Because, for the moment, the only currency used by upgrade is coins, we can assume that the first currency is the one we want
+                    var auxQuantity = msg.Cost.Currencies[0].Item2;
+                    var auxStartKeyBalance = req.RunData.TotalCoins;
+
+                    // Send the analytics
+                    PlayfabAnalytics._instance.UpdateCommodity(
+                        CommodityID.Coin,
+                        TransactionType.Buy,
+                        auxQuantity,
+                        ($"{type.ToString()}_{value.Name}", "equipment_upgrade"),
+                        endBalance: auxStartKeyBalance);
+
+                    // Send the analytics
+                    PlayfabAnalytics._instance.SendPlayerEventUnified("item_upgrade", new Dictionary<string, object>()
+                    {
+                        { "commodity_id", value.Name },
+                        { "commodity_type", type.ToString() },
+                        { "coins_spent", auxQuantity },
+                        { "start_level", msg.InitialLevel },
+                        { "end_level", msg.CurrenLevel}
+                    });
+                });
+
                 _netSender.ReqUnlockedEquipments(S2C_ReqUnlockedEquipments);
                 _topUIManager.GetCurrency();
                 // Event showing
@@ -46,7 +73,7 @@ namespace DiceTowerNew
 
         public override void OnScreenExit()
         {
-            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.DailyMenu);
+            AudioManager.PlayMusic(Consts.IDs.Audio.MusicClip.M_DailyMenu);
         }
     }
 

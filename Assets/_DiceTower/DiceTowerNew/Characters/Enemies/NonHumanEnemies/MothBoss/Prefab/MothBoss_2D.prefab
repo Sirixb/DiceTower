@@ -581,7 +581,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d3413b639058e043ac84f00e29d42b9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  <StateMachineController>k__BackingField: {fileID: 3594308705563456164}
+  StateMachineSkins: []
   <Type>k__BackingField: 1
   <EnemyUIControl>k__BackingField: {fileID: 8428358896773148574}
 --- !u!114 &8428358896773148574
@@ -596,12 +596,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c75c07bf893861944bb7eb9fe51439da, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _elementParent: {fileID: 2449333203690956660}
+  <ElementParent>k__BackingField: {fileID: 0}
   _skeletonRendererCustomMaterials: {fileID: 1880852146967624255}
   _uiAnimator: {fileID: 8427912877304820709}
   _turnFeedback: {fileID: 5120866572672487426}
   _damageText: {fileID: 2646538276839468890}
-  _increaseScalePercentageNormalized: 0.2
+  _increaseScalePercentageNormalized: 0
 --- !u!1 &2808706633978281624
 GameObject:
   m_ObjectHideFlags: 0
@@ -750,6 +750,11 @@ PrefabInstance:
       propertyPath: m_Name
       value: MothBoss_2DElement
       objectReference: {fileID: 0}
+    - target: {fileID: 2590836200336902426, guid: f6a841e65758b6941af8a05bc32e02ff,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5555081638434652705, guid: f6a841e65758b6941af8a05bc32e02ff,
         type: 3}
       propertyPath: m_RootOrder
@@ -810,6 +815,11 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 8830469670491980495, guid: f6a841e65758b6941af8a05bc32e02ff,
+        type: 3}
+      propertyPath: m_Color.a
+      value: 0.8235294
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f6a841e65758b6941af8a05bc32e02ff, type: 3}
 --- !u!4 &2873211777315711693 stripped
@@ -828,18 +838,6 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d247ba06193faa74d9335f5481b2b56c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &3594308705563456164 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 6568960801055070792, guid: f6a841e65758b6941af8a05bc32e02ff,
-    type: 3}
-  m_PrefabInstance: {fileID: 7694452405356620012}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7838885707307802091}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 413841428f58e7448a35fbd4ff34ab4e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &7838885707307802091 stripped

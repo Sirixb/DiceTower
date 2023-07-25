@@ -24,6 +24,7 @@ namespace DiceTowerNew
 				uiSpinButton.interactable = false;
 				uiSpinButton.gameObject.SetActive(false);
 				tittleRoulette.SetActive(false);
+				AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_Roulette_Start_01);
 				// uiSpinButtonText.text = "Spinning";
 
 				pickerWheel.OnSpinEnd(wheelPiece =>

@@ -23,12 +23,17 @@ namespace DiceTowerNew
                 ShowRaidFirstTower,
                 ShowAbleToSelectLevel
             };
+
         }
 
         private async Task Intro()
         {
+            OnStartRecordStep();
+
             _scroll.enabled = false;
-            
+
+            PlayerPrefs.SetInt("CombatCounter", 0);
+
             if (gameObject.activeInHierarchy)
             {
                 try
@@ -45,6 +50,8 @@ namespace DiceTowerNew
 
                     Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                     {
+                        OnPlayfabSendStep(Consts.IDs.FTUE.IntroSteps.TutorialStart);
+
                         Debug.Log("Click");
                         await OnNextStep();
                     });
@@ -60,6 +67,8 @@ namespace DiceTowerNew
 
         private async Task ShowRaidFirstTower()
         {
+            OnStartRecordStep();
+
             if (gameObject.activeInHierarchy)
             {
                 Debug.Log("First tower");
@@ -80,31 +89,32 @@ namespace DiceTowerNew
                 {
                     Mediator._OnGoToLevelSelection();
                     _towerButton.gameObject.SetActive(false);
+                    OnPlayfabSendStep(Consts.IDs.FTUE.IntroSteps.SelectTower);
 
                     await OnNextStep();
                 });
             }
-            //--yield return null;
         }
-
 
         private async Task ShowAbleToSelectLevel()
         {
+            OnStartRecordStep();
+
             if (gameObject.activeInHierarchy)
             {
                 Mediator.ShowHandCursor(new Vector2(124, -837));
 
-
                 Mediator.DialogueControl.Hide();
                 Mediator.ScreenBlockerEnable(false);
 
-                await Task.Delay(20);
-                //--yield return null;
+                await Task.Delay(30);
 
                 var selectedLevelButton = GameObject.Find("Row:0_Floor:0").GetComponent<Button>();
 
                 selectedLevelButton.onClick.AddListener(async () =>
                 {
+                    OnPlayfabSendStep(Consts.IDs.FTUE.IntroSteps.SelectLevel);
+
                     Mediator.HideHandCursor();
 
                     selectedLevelButton.onClick.RemoveAllListeners();
@@ -118,9 +128,5 @@ namespace DiceTowerNew
             }
         }
 
-        public override void OnCancelActivity()
-        {
-            base.OnCancelActivity();
-        }
     }
 }

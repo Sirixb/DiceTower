@@ -1,4 +1,4 @@
-﻿using DiceTower;
+﻿using DiceTowerNew.Analytics;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -8,14 +8,13 @@ using UnityEngine;
 
 namespace DiceTowerNew
 {
-	public abstract class CombatControllerBase<Data, UI> : RoomBase<Data, UI>
+    public abstract class CombatControllerBase<Data, UI> : RoomBase<Data, UI>
 		where Data : CombatBaseData
 		where UI : CombatUIBase
 	{
-
 		protected ClientMsgSender _netSender;
 		protected Camera _camera;
-		private GameAssetsManager _assetsManager;
+		protected GameAssetsManager _assetsManager;
 		protected Stack<PairCompare> _pairing;
 		protected PairCompare _currentComparison;
 		protected UICharacterController _heroController;
@@ -31,28 +30,27 @@ namespace DiceTowerNew
 		//protected EnemyDieUI SelectedEnemyDie { get; private set; }
         protected Dice3D SelectedPlayerDie { get; private set; }
 		protected Dice3D SelectedEnemyDie { get; private set; }
-        protected EventsNotifier EventsNotifier { get; private set; }
 
 		// If another room needs any of these please abstract.
-		public CombatControllerBase(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetsManager, EventsNotifier eventsNotifier)
+		public CombatControllerBase(ClientMsgSender clientSender, Camera camera, GameAssetsManager assetsManager, EventsNotifier eventsNotifier) : base(eventsNotifier)
 		{
 			_pairing = new Stack<PairCompare>();
 			_diceUIPairing = new();
 			_netSender = clientSender;
+
+			
+
 			_camera = camera;
 			_assetsManager = assetsManager;
 
-			EventsNotifier = eventsNotifier;
-
-			EventsNotifier.CreateEvent(this, GameEvent.OnPlayerDiceThrown);
-			EventsNotifier.CreateEvent(this, GameEvent.OnDicePairingEnd);
-			EventsNotifier.CreateEvent(this, GameEvent.OnDoubleBet);
-        }
+            EventsNotifier.CreateEvent(this, GameEvent.OnPlayerDiceThrown);
+            EventsNotifier.CreateEvent(this, GameEvent.OnDicePairingEnd);
+            EventsNotifier.CreateEvent(this, GameEvent.OnDoubleBet);
+			EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
+		}
 
 		protected override void OnInitialized(PlayerRunData runData, Data roomData)
 		{
-            EventsNotifier.CreateEvent(this, GameEvent.OnCombatWin);
-
             RoomUI.CombatActivityResultUIControl.Init(_netSender, _assetsManager);
 			_pairing.Clear();
 			_diceUIPairing.Clear();
@@ -75,6 +73,20 @@ namespace DiceTowerNew
             _isBetAcepted = false;
 
             SetCanvasInteractable(true);
+        }
+
+		protected void ShowInitialBetAnalytics(PlayerRunData runData)
+		{
+            var auxQuantity = runData.Bet.GetBet;
+            var auxStartKeyBalance = runData.RoomStartingCoins;
+
+            // Send the analytics to inform that the player has spent coins with the bet.
+            PlayfabAnalytics._instance.UpdateCommodity(
+                CommodityID.Coin,
+                TransactionType.Spend,
+                auxQuantity,
+                ("bet", "initial_bet"),
+                startBalance: auxStartKeyBalance);
         }
 
 		protected void ActiveBetOption(PlayerRunData runData)
@@ -114,7 +126,7 @@ namespace DiceTowerNew
 		{
 			_isBetAcepted = accepted;
 
-			EventsNotifier.OnTriggerEvent(this, GameEvent.OnDoubleBet);
+            EventsNotifier.OnTriggerEvent(this, GameEvent.OnDoubleBet);
 
             RoomUI.DiceUI.SetActiveRollDiceButton(true);
             RoomUI.DiceUI.InteractableRollDiceButton(true);
@@ -225,13 +237,24 @@ namespace DiceTowerNew
 			}
 		}
 
-        protected virtual void S2C_ReqDoubleBet(S2C_ReqDoubleBet msg)
+        protected virtual void S2C_ReqDoubleBet(S2C_ReqDoubleBet res)
         {
-            if (msg.Success == ErrorCode.Success)
+            if (res.Success == ErrorCode.Success)
             {
                 // Update UI stats according the bet doubled or not
                 _netSender.ReqPlayerRunData(msg =>
                 {
+                    var auxQuantity = res.Bet.InitialBet;
+                    var auxEndKeyBalance = msg.RunData.TotalCoins;
+
+                    // Send the analytics
+                    PlayfabAnalytics._instance.UpdateCommodity(
+                        CommodityID.Coin,
+                        TransactionType.Spend,
+                        auxQuantity,
+						("bet","double_bet"),
+						endBalance: auxEndKeyBalance);
+
                     UpdateStats(msg.RunData.Life, "Current bet", msg.RunData.Bet.GetBet);
                 });
             }
@@ -243,9 +266,12 @@ namespace DiceTowerNew
 			{
 				var diceInfo = msg.DicesInfo;
 
-				#region No-intuition implementation. This implementation is used because intuition is not implemented yet.
-				// Update the enemy data with the new values
-				foreach (var enemy in Enemies)
+				Debug.Log("Throw dice event");
+                await EventsNotifier.OnTriggerEvent(this, GameEvent.OnPlayerDiceThrown);
+
+                #region No-intuition implementation. This implementation is used because intuition is not implemented yet.
+                // Update the enemy data with the new values
+                foreach (var enemy in Enemies)
 				{
 					var enemyData = msg.Enemies.FirstOrDefault(x => x.EnemyIndex == enemy.EnemyData.EnemyIndex);
 					enemy.UpdateData(enemyData);
@@ -270,7 +296,6 @@ namespace DiceTowerNew
 					await RoomUI.DiceUI.ShowDice(msg.DicesInfo);
                 }
 
-				await EventsNotifier.OnTriggerEvent(this, GameEvent.OnPlayerDiceThrown);
 
 				////List<EquipmentFace> Equipments = new List<EquipmentFace>();
 				////Equipments.Add(new EquipmentFace()
@@ -347,10 +372,32 @@ namespace DiceTowerNew
 				var anim = comparisonResult.IsWin ? StateMachineAnimationType.GetHit : StateMachineAnimationType.Attack;
                 
 				if (anim == StateMachineAnimationType.Attack)
-                    VFXManager.SpawnVFX(Consts.VFX.IDs.Basic_Enemies_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
+				{
+                    if (enemy.StateMachineController.name == "Spider_2DElement")
+                    {
+                        VFXManager.SpawnVFX(Consts.VFX.IDs.InsectAttack, enemy.gameObject.transform.position, enemy.gameObject.transform, Quaternion.Euler(new Vector3(90, 0, 0)));
+                    }
+                    else if(enemy.StateMachineController.name == "Slime_2DElement")
+					{
+                        VFXManager.SpawnVFX(Consts.VFX.IDs.Slime_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
+                    }
+                    else if (enemy.StateMachineController.name == "FireElementalLv1_2DElement" || enemy.StateMachineController.name == "Dragon")
+                    {
+                        VFXManager.SpawnVFX(Consts.VFX.IDs.Fire_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
+                    }
+					else //if (enemy.StateMachineController.name == "Goblin_2DElement" || enemy.StateMachineController.name == "GoblinArcher_2DElement")
+					{
+                        VFXManager.SpawnVFX(Consts.VFX.IDs.Basic_Enemies_Attack, enemy.gameObject.transform.position, enemy.gameObject.transform);
+					}
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_EnemiesAttackVFX);
+				} 
 				else if (anim == StateMachineAnimationType.GetHit)
-					VFXManager.SpawnVFX(Consts.VFX.IDs.Character_Attack, enemy.gameObject.transform.position + Vector3.up , enemy.gameObject.transform);
-
+				{
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_WarriorAttack);
+                    AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_CharacterAttackVFX);
+                    VFXManager.SpawnVFX(Consts.VFX.IDs.Character_Attack, enemy.gameObject.transform.position + Vector3.up , enemy.gameObject.transform);
+				}
+				
                 PlaySound(enemy, anim);
 
 				var routine = default(StateMachineAnimationType[]);
@@ -365,7 +412,8 @@ namespace DiceTowerNew
 						routine = new[] { StateMachineAnimationType.Death };
 
 						PlaySound(enemy, StateMachineAnimationType.Death);
-                        VFXManager.SpawnVFX(Consts.VFX.IDs.DeadEnemies, enemy.gameObject.transform.position, enemy.gameObject.transform);
+                        VFXManager.SpawnVFX(Consts.VFX.IDs.DeadEnemies, enemy.gameObject.transform.position, enemy.gameObject.transform,null,2f);
+                        VFXManager.DelaySoundToVFX(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_DeathEnemiesVFX, 2f);
                     }
 					else
 					{
@@ -395,7 +443,8 @@ namespace DiceTowerNew
         protected void PlaySound(ICombatActor actor, StateMachineAnimationType anim)
 		{
 			var sounds = default(string[]);
-
+			var soundsWeapons = default(string[]);
+			
 			if (anim == StateMachineAnimationType.GetHit)
 			{
 				sounds = actor.CombatActorSounds.GetHitSounds;
@@ -403,6 +452,7 @@ namespace DiceTowerNew
 			else if (anim == StateMachineAnimationType.Attack)
 			{
 				sounds = actor.CombatActorSounds.AttackSounds;
+				soundsWeapons = actor.CombatActorSounds.AttackWeaponsSounds;
 			}
 			else if (anim == StateMachineAnimationType.Death)
 			{
@@ -412,6 +462,10 @@ namespace DiceTowerNew
 			if(sounds != null)
 			{
 				AudioManager.PlayRandomSound(sounds);
+			}	 
+			if(soundsWeapons != null)
+			{
+				AudioManager.PlayRandomSound(soundsWeapons);
 			}
 		}
 
@@ -577,7 +631,7 @@ namespace DiceTowerNew
 									);
                             }
                         }
-                        AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceAssign);
+                        //AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceAssign);
                         break;
 
 					case AutoCombatState.None:
@@ -594,13 +648,15 @@ namespace DiceTowerNew
 			// In each sub-class, check if the room activity is finished calling the specific sub-class request
 		}
 
-        protected async void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
-        {
-            if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
-            {
-                SetCanvasInteractable(true);
-                RoomUI.DiceUI.SetActiveRollDiceButton(false);
-                RoomUI.DiceUI.InteractableRollDiceButton(false);
+		protected async virtual void OnGetCombatRoomActivityRequest(S2C_ReqRoomResult msg)
+		{
+			if (msg.ResultInfo.ActivityResultType is not ActivityResultType.None and not ActivityResultType.InProccess)
+			{
+				SetCanvasInteractable(true);
+				RoomUI.DiceUI.SetActiveRollDiceButton(false);
+				RoomUI.DiceUI.InteractableRollDiceButton(false);
+
+				CheckRoomRewards(msg, _netSender);
 
                 if (msg.ResultInfo.ActivityResultType is ActivityResultType.PlayerVictory)
                 {
@@ -612,6 +668,14 @@ namespace DiceTowerNew
                 else
                 {
                     Debug.Log("Player died, run lost");
+                  
+					var playerDeathsounds = default(string[]);
+                    playerDeathsounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_WarriorDeath_001,
+                                                         Consts.IDs.Audio.VoClip.VO_WarriorDeath_002,
+                                                         Consts.IDs.Audio.VoClip.VO_WarriorDeath_003,
+                                                         Consts.IDs.Audio.VoClip.VO_WarriorDeath_004);
+                    AudioManager.PlayRandomSound(playerDeathsounds);
+
                     _heroController.StateMachineController.SetAndPlayAnimation(
                         StateMachineAnimationType.Death,
                         onCompleteAnimations: () =>
@@ -619,7 +683,6 @@ namespace DiceTowerNew
                             OnRoomActivityFinished.Invoke(msg.ResultInfo);
                         });
                 }
-
             }
 
 			// Restart the dice UI

@@ -5,23 +5,24 @@ using System.Linq;
 using System.Text;
 using UnityEngine;
 using System.Threading.Tasks;
+using System.Runtime.CompilerServices;
 
 namespace DiceTowerNew
 {
     public abstract class FTUEActivtyBase : MonoBehaviour // remove monobehavior later
     {
         public abstract event Action<FTUEActivtyBase> OnActivityEnd;
-        public abstract Task OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data, EventsNotifier eventsNotifier);
+        public abstract Task OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data, EventsNotifier eventsNotifier, Action onStartRecordStep, Action<string> onSendAnalytics);
         public abstract void OnCancelActivity();
     }
 
     public abstract class FTUEActivtyBase<T> : FTUEActivtyBase where T : ActivityFTUEBaseData
     {
+        public Action OnRoomEnded;
         public Func<Task>[] _steps;
         private FTUEMediator _mediator;
         private EventsNotifier _eventsNotifier;
         public override event Action<FTUEActivtyBase> OnActivityEnd;
-
         public T Data { get; private set; }
         private int _stepIndex;
         protected FTUEMediator Mediator => _mediator;
@@ -40,7 +41,11 @@ namespace DiceTowerNew
         //    // -Move a text to x position.
         //}
 
-        public override async Task OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data, EventsNotifier eventsNotifier)
+        private Action _onStartRecordStep;
+        private Action<string> _onSendAnalytics;
+
+        public override async Task OnActivityEnter(FTUEMediator mediator, ActivityFTUEBaseData data, EventsNotifier eventsNotifier,
+                                                   Action onStartRecordStep, Action<string> onSendAnalytics)
         {
             _mediator = mediator;
             _eventsNotifier = eventsNotifier;
@@ -49,6 +54,9 @@ namespace DiceTowerNew
 
             _dialogeIndex = 0;
             _stepIndex = 0;
+
+            _onStartRecordStep = onStartRecordStep;
+            _onSendAnalytics = onSendAnalytics;
 
             if (_listeners == null)
             {
@@ -59,8 +67,17 @@ namespace DiceTowerNew
             await OnNextStep();
         }
 
-        protected void ListenToEvent(GameEvent evt, Func<object, Task> callback)
+        protected void RoomEndedRegister(Action callback)
         {
+            OnRoomEnded += callback;
+        }
+
+        protected void ListenToEvent(GameEvent evt, Func<object, Task> callback, Action AlternativeCallback = null)
+        {
+            if (AlternativeCallback == null)
+            {
+                OnRoomEnded += AlternativeCallback;
+            }
             if (_listeners.TryGetValue(evt, out var listenerList))
             {
                 listenerList.Add(callback);
@@ -78,11 +95,20 @@ namespace DiceTowerNew
             _eventsNotifier.RemoveListener(evt, callback);
         }
 
-        protected async Task OnNextStep()
+        protected async Task MoveToSpecificStep(int index, int dialogueIndex)
         {
+            _stepIndex = index;
+            _dialogeIndex = dialogueIndex;
             if (_stepIndex < _steps.Length)
             {
-                await _steps[_stepIndex++]();
+                try
+                {
+                    await _steps[index]();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError(e.ToString());
+                }
             }
             else
             {
@@ -92,6 +118,39 @@ namespace DiceTowerNew
 
                 OnActivityEnd(this);
             }
+        }
+
+        protected async Task OnNextStep()
+        {
+            if (_stepIndex < _steps.Length)
+            {
+                try
+                {
+                    await _steps[_stepIndex++]();
+                }
+                catch (Exception e)
+                {
+                    Debug.LogError(e.ToString());
+                }
+            }
+            else
+            {
+                ClearListeners();
+
+                Debug.Log($"End of activity: {gameObject.name}");
+
+                OnActivityEnd(this);
+            }
+        }
+
+        protected void OnStartRecordStep()
+        {
+            _onStartRecordStep?.Invoke();
+        }
+
+        protected void OnPlayfabSendStep(string name)
+        {
+            _onSendAnalytics?.Invoke(name);
         }
 
         private void ClearListeners()

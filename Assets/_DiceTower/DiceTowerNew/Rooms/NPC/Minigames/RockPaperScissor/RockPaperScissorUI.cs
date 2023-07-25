@@ -92,12 +92,17 @@ namespace DiceTowerNew
             timerObject.gameObject.SetActive(true);
 
             var counter = Consts.WaitToShowRPSHand;
+            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_NPC_Clock);
             while (counter > 0)
             {
+               if(counter == 2) { AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_NPC_Count_003); }
+               else if(counter == 1) { AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_NPC_Count_002); }
+                
                 timerText.text = counter.ToString();
                 yield return new WaitForSeconds(1);
                 counter -= 1;
             }
+            if(counter == 0) { AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_NPC_Count_001); }
             SetMinigameInteractable(false);
             _timerCoroutine = null;
 
@@ -164,6 +169,7 @@ namespace DiceTowerNew
                 {
                     playerDieRectTransform.gameObject.SetActive(false);
                 }
+                AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceEffect); 
             };
 
             enemyMove.onComplete += () =>

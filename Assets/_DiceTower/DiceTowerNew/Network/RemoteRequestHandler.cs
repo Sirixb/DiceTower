@@ -70,7 +70,7 @@ namespace DiceTowerNew
             throw new NotImplementedException();
         }
 
-        public void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ResponseBase> onResult)
+        public void ReqUpgradeEquipment(C2S_EquipmentValue msg, Action<S2C_ReqUpgradeEquipment> onResult)
         {
             throw new NotImplementedException();
         }
@@ -166,6 +166,16 @@ namespace DiceTowerNew
         }
 
         public void ReqGameLaunchData(Action<S2C_ReqGameLaunchData> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void ReqCurrentEquipmentRunData(Action<S2C_ReqCurrentRunEquipment> onResult)
+        {
+            throw new NotImplementedException();
+        }
+
+        public void SaveCurrentData()
         {
             throw new NotImplementedException();
         }

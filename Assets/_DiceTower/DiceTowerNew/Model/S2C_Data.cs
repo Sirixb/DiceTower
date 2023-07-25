@@ -32,6 +32,12 @@ namespace DiceTowerNew {
 		public int mergeDiceIndex {get; set;}
     }
 
+    [Serializable]
+	public class S2C_ReqCurrentRunEquipment : S2C_ResponseBase
+    {
+		public List<Equipment> equipment;
+    }
+
 	[Serializable]
 	public class S2C_ReqTower : S2C_ResponseBase
 	{
@@ -138,7 +144,16 @@ namespace DiceTowerNew {
 		}
 	}
 
-	[Serializable]
+    [Serializable]
+    public class S2C_ReqUpgradeEquipment : S2C_ResponseBase
+    {
+        public EquipmentUpgradeCost Cost { get; set; }
+        public int InitialLevel { get; set; }
+        public int CurrenLevel { get; set; }
+
+    }
+
+    [Serializable]
 	public class S2C_ReqEquipmentCost : S2C_ResponseBase
 	{
 		public EquipmentType EquipmentType { get; set; }
@@ -200,6 +215,7 @@ namespace DiceTowerNew {
 		public MinigameData MinigameData { get; set; }
 		public RewardInfo RewardInfo { get; set; }
 		public bool IsBankrupt{ get; set; }
+		public int? CoinsLost { get; set; }
 	}
 
 	[Serializable]
@@ -214,8 +230,8 @@ namespace DiceTowerNew {
         public RockPaperScissorType PlayerResultType { get; set; }
         public RockPaperScissorType NPCResultType { get; set; }
         public MinigameResult MinigameResult { get; set; }
-        public PlayerRunData RunData { get; set; }
         public RewardInfo[] Rewards { get; set; }
+		public int? CoinsLost { get; set; }
     }
 
     [Serializable]
@@ -241,6 +257,5 @@ namespace DiceTowerNew {
     {
 		public bool IsFTUE { get; set; }
 		public FTUEData FTUEData { get; set; }
-
 	}
 }
