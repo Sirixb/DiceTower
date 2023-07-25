@@ -13,6 +13,8 @@ public class ClickSpawn : MonoBehaviour
             Vector3 clickPosition = mainCamera.ScreenToWorldPoint(Input.mousePosition);
             clickPosition.z = 0f;
             VFXManager.SpawnVFX(Consts.VFX.IDs.ClickButtom, clickPosition, transform);
+            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_BasicTap);
+
         }
     }
 }
