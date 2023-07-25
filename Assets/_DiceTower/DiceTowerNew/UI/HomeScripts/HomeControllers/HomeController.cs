@@ -1,8 +1,10 @@
 using Doozy.Runtime.UIManager.Components;
 using Doozy.Runtime.UIManager.Events;
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
@@ -13,6 +15,7 @@ namespace DiceTowerNew
 
         private HomeScreenControllerBase _currentScreen;
         [SerializeField] private List<UIToggle> _toggles;
+        [SerializeField] private Image buttonBlocker;
 
 
         public void GoToUpgradeScreen()
@@ -54,10 +57,12 @@ namespace DiceTowerNew
 
                 _toggles[i].OnToggleOnCallback.Event.AddListener(() =>
                 {
-
+                    RunButtonBlocker();
                     OnScreenSelected(index);
                 });
             }
+
+            buttonBlocker.raycastTarget = false;
         }
 
         public void _Game() // This Method is called from the editor
@@ -91,6 +96,20 @@ namespace DiceTowerNew
         public override void OnExit()
         {
 
+        }
+
+        //Locks battle and upgrade buttons while interface transition occurs:
+        private void RunButtonBlocker()
+        {
+            buttonBlocker.raycastTarget = true;
+            StartCoroutine(DisableButtonBlocker());
+        }
+
+        private IEnumerator DisableButtonBlocker()
+        {
+            yield return new WaitForSeconds(0.5f);
+            buttonBlocker.raycastTarget = false;
+            //_toggles.ForEach(elemento => elemento.interactable = isInteractable);
         }
     }
 }
