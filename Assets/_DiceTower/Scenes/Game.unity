@@ -4976,6 +4976,54 @@ RectTransform:
     type: 3}
   m_PrefabInstance: {fileID: 865869493}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &896547798 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 515779362234907870, guid: 5d5d15331578e7a46b8150e4083c0224,
+    type: 3}
+  m_PrefabInstance: {fileID: 1738894029855408650}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &896547803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896547798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 794627b99014fd7468e2d905c64e6e7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioName: UI_MenuClick
+--- !u!114 &896547804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 896547798}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 896547803}
+          m_TargetAssemblyTypeName: PlayAudioWithCallback, Assembly-CSharp
+          m_MethodName: PlayAudio
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &901474525
 GameObject:
   m_ObjectHideFlags: 0
@@ -5292,6 +5340,8 @@ GameObject:
   - component: {fileID: 996673202}
   - component: {fileID: 996673201}
   - component: {fileID: 996673200}
+  - component: {fileID: 996673204}
+  - component: {fileID: 996673203}
   m_Layer: 0
   m_Name: BackButton
   m_TagString: Untagged
@@ -5414,6 +5464,48 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 996673198}
   m_CullTransparentMesh: 1
+--- !u!114 &996673203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996673198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 794627b99014fd7468e2d905c64e6e7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioName: UI_MenuClick
+--- !u!114 &996673204
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 996673198}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 996673203}
+          m_TargetAssemblyTypeName: PlayAudioWithCallback, Assembly-CSharp
+          m_MethodName: PlayAudio
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!114 &998599728 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6796263980148695715, guid: 5d5d15331578e7a46b8150e4083c0224,
@@ -8024,6 +8116,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audioName: UI_MenuClick
+--- !u!114 &1828262209
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1012141566}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 1828262205}
+          m_TargetAssemblyTypeName: PlayAudioWithCallback, Assembly-CSharp
+          m_MethodName: PlayAudio
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &1828756624
 GameObject:
   m_ObjectHideFlags: 0
@@ -8637,6 +8758,8 @@ GameObject:
   - component: {fileID: 2015929486}
   - component: {fileID: 2015929485}
   - component: {fileID: 2015929484}
+  - component: {fileID: 2015929488}
+  - component: {fileID: 2015929487}
   m_Layer: 0
   m_Name: ShowEquipment
   m_TagString: Untagged
@@ -8759,6 +8882,48 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2015929482}
   m_CullTransparentMesh: 1
+--- !u!114 &2015929487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015929482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 794627b99014fd7468e2d905c64e6e7d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  audioName: UI_MenuClick
+--- !u!114 &2015929488
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2015929482}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0b148fe25e99eb48b9724523833bab1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Delegates:
+  - eventID: 2
+    callback:
+      m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 2015929487}
+          m_TargetAssemblyTypeName: PlayAudioWithCallback, Assembly-CSharp
+          m_MethodName: PlayAudio
+          m_Mode: 1
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
+          m_CallState: 2
 --- !u!1 &2045452099
 GameObject:
   m_ObjectHideFlags: 0
