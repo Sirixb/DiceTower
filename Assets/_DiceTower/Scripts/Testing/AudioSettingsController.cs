@@ -11,12 +11,12 @@ public class AudioSettingsController : MonoBehaviour
     public Slider musicSlider, vfxSlider;
 
     // Start is called before the first frame update
-    void Start()
+    void Awake()
     {
-        ApplyAudioValue(PlayerPrefs.GetFloat(audioPref, 0));
-        musicSlider.value = PlayerPrefs.GetFloat(audioPref, 0);
-        ApplyVfxValue(PlayerPrefs.GetFloat(vfxPref, 0));
-        vfxSlider.value = PlayerPrefs.GetFloat(vfxPref, 0);
+        ApplyAudioValue(PlayerPrefs.GetFloat(audioPref, .5f));
+        musicSlider.value = PlayerPrefs.GetFloat(audioPref, .5f);
+        ApplyVfxValue(PlayerPrefs.GetFloat(vfxPref, .5f));
+        vfxSlider.value = PlayerPrefs.GetFloat(vfxPref, .5f);
     }
 
     public void ApplyAudioValue(float value)
