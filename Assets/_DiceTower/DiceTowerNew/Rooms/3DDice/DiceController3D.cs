@@ -346,8 +346,9 @@ namespace DiceTowerNew
 					break;
 			}
 
-			//Move and show dice result
-			for (int i = 0; i < dices.Count; i++)
+            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceRearrange);
+            //Move and show dice result
+            for (int i = 0; i < dices.Count; i++)
 			{
 				Dice3D dice = dices[i];
 				Coroutine moveCoroutine = StartCoroutine(dice.MoveDiceToGrid(gridSelected[i].position));

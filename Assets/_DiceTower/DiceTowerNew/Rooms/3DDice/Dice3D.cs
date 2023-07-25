@@ -289,7 +289,6 @@ namespace DiceTowerNew
 
 		public IEnumerator MoveDiceToGrid(Vector3 target)
 		{
-            AudioManager.PlaySound(Consts.IDs.Audio.SFXClip.SFX_VFX_Combat_DiceRearrange);
 
 			//Move Dice
 			while (Vector3.Distance(transform.position, target) > distanceThreshold)
