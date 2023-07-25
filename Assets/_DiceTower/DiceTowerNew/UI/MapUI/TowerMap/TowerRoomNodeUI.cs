@@ -84,5 +84,14 @@ namespace DiceTowerNew
 				_background_Off.gameObject.SetActive(!unlocked && !isOld);
 			}
 		}
-	}
+
+        public void QuestionMarkOff(bool QuestionMark)
+        {
+			if (_image.sprite.name == "Icon_Batle" || _image.sprite.name == "Icon_Boss")
+				return;
+
+			_image.gameObject.SetActive(QuestionMark);
+            _background_QuestionMark.gameObject.SetActive(!QuestionMark);
+        }
+    }
 }
