@@ -478,6 +478,8 @@ namespace DiceTowerNew
 
         public void WriteCurrency(CurrencyType type, int amount)
         {
+            if (amount < 0)
+                amount = 0;
             _currencies[type] = amount;
         }
 
