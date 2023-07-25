@@ -57,12 +57,26 @@ namespace DiceTowerNew
             }
         }
 
-        private async Task Intro2()
+
+        public async Task Intro2()
         {
             OnStartRecordStep();
 
+            DiceSlider diceSlider = FindObjectsOfType<DiceSlider>(true).Where(a=>a.gameObject.name == "Dice_Slider_Boss").First();
+
+            while (!diceSlider.gameObject.activeInHierarchy)
+            {
+                await Task.Yield();
+            }
+
+            while (diceSlider.gameObject.activeInHierarchy)
+            {
+                await Task.Yield();
+            }
+
             if (gameObject.activeInHierarchy)
             {
+
                 Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
                 Mediator.ScreenBlockerEnable(true);
@@ -91,6 +105,7 @@ namespace DiceTowerNew
                     await Task.Yield();
                 }
             }
+            
         }
 
         private async Task Intro3()
