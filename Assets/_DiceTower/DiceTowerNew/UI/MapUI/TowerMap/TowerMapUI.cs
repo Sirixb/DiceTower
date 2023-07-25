@@ -189,6 +189,7 @@ namespace DiceTowerNew
                     node.SetUnlockState(currentFloorIndex == i,currentFloorIndex > i);
                     node.SetGlowOpacity(currentFloorIndex == i ? 1 : 0);
                     node.SetIconOpacity(currentFloorIndex > i ? 0.4f : 1);
+                    node.QuestionMarkOff(currentFloorIndex > i);
                 }
 
             }
