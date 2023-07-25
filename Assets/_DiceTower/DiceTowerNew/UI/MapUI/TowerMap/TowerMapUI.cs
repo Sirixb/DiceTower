@@ -22,6 +22,7 @@ namespace DiceTowerNew
         [SerializeField] private TowerMapFloorUI _rowPrefab_TEST;
         [SerializeField] private ContentSizeFitter _contentSizeFitter;
         [SerializeField] private RectTransform _scrollContent;
+        public GameObject PopupBankrupt;
 
         private List<TowerMapFloorUI> _floors;
         [SerializeField] private bool _hasQuestionMark;
@@ -179,6 +180,7 @@ namespace DiceTowerNew
 
         public void UpdateNodeLockState(TowerFloorInfo[] floorsData, int currentFloorIndex)
         {
+
             for (int i = 0; i < floorsData.Length; i++)
             {
                 for (int j = 0; j < floorsData[i].RoomTypes.Length; j++)
