@@ -114,6 +114,7 @@ namespace DiceTowerNew
 
         public async void _OnUpgradeClick()
         {
+            _onUpgrade.interactable = false;
             //VFX Icon animation
             AudioManager.PlaySound(Consts.IDs.Audio.UIClip.Upgrade_UpgradeButton);
             ActivateUpgradeVFX(_onUpgradeVFX);
