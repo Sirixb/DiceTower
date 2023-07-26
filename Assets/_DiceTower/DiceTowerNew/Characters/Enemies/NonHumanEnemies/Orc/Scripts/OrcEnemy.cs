@@ -10,11 +10,13 @@ namespace DiceTowerNew
             int id = PlayerPrefs.GetInt("Dungeon", 0);
             if (id == 0)
             {
-                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_OrcAttack,
-                                                                Consts.IDs.Audio.VoClip.VO_OrcAttack_001,
+                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_OrcAttack_001,
                                                                 Consts.IDs.Audio.VoClip.VO_OrcAttack_002,
                                                                 Consts.IDs.Audio.VoClip.VO_OrcAttack_003,
                                                                 Consts.IDs.Audio.VoClip.VO_OrcAttack_004);
+                
+                CombatActorSounds.AttackWeaponsSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_OrcAttack);
+
 
                 CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_OrcGetHit_001,
                                                  Consts.IDs.Audio.VoClip.VO_OrcGetHit_002,
