@@ -15,7 +15,12 @@ namespace DiceTowerNew
             int id = PlayerPrefs.GetInt("Dungeon", 0);
             if (id == 0)
             {
-                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_GoblinAttack);
+                CombatActorSounds.AttackSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_GoblinAttack_001,
+                                                 Consts.IDs.Audio.VoClip.VO_GoblinAttack_002,
+                                                 Consts.IDs.Audio.VoClip.VO_GoblinAttack_003,
+                                                 Consts.IDs.Audio.VoClip.VO_GoblinAttack_004);
+
+                CombatActorSounds.AttackWeaponsSounds = Utils.GetArray(Consts.IDs.Audio.SFXClip.SFX_VFX_BA_GoblinAttack);
 
                 CombatActorSounds.GetHitSounds = Utils.GetArray(Consts.IDs.Audio.VoClip.VO_GoblinGetHit_001,
                                                  Consts.IDs.Audio.VoClip.VO_GoblinGetHit_002,
