@@ -12,6 +12,9 @@ namespace DiceTowerNew
 		[SerializeField] private CombatRoomResultUI _resultUI;
 		[SerializeField] private NewEquipmentUI _resultUINewEquipment;
 
+		// Dummy implementation
+		[SerializeField] private GameObject _keyReward;
+
 		private ClientMsgSender _sender;
 		private GameAssetsManager _assetManager;
 		private EquipmentReward equip;
@@ -26,7 +29,10 @@ namespace DiceTowerNew
 		{
             AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_PopupWindow);
 
-			if (info.Rewards != null)
+            // Dummy implementation
+            _keyReward?.SetActive(info is BossRoomResult ? info.ActivityResultType == ActivityResultType.PlayerVictory : false);
+
+            if (info.Rewards != null)
 			{
 				var reward = info.Rewards.ElementAt(0);
 
