@@ -29,8 +29,11 @@ namespace DiceTowerNew
 		{
             AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_PopupWindow);
 
-            // Dummy implementation
-            _keyReward?.SetActive(info is BossRoomResult ? info.ActivityResultType == ActivityResultType.PlayerVictory : false);
+			// Dummy implementation
+			if (_keyReward != null)
+			{ 
+				_keyReward?.SetActive(info is BossRoomResult ? info.ActivityResultType == ActivityResultType.PlayerVictory : false);
+			}
 
             if (info.Rewards != null)
 			{

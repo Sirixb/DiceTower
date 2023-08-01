@@ -401,7 +401,7 @@ namespace DiceTowerNew
             #region ShowDamageFeedback - Internal
             IEnumerator WaitForEndAnimation()
             {
-                yield return new WaitForSeconds(0.4f);
+                yield return new WaitForSeconds(0.75f);
                 _extraDamageFeedbackAnimator.Stop();
                 _extraDamageFeedbackText.gameObject.SetActive(false);
                 _waitForFeedbackEnds = null;

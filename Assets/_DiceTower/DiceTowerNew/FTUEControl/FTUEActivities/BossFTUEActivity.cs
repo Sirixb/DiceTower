@@ -194,7 +194,7 @@ namespace DiceTowerNew
                 {
                     UnlistenEvent(GameEvent.OnBossCombatWin, Act);
 
-                    await Task.Delay(3000);
+                    //await Task.Delay(3000);
 
                     Mediator.ScreenBlockerEnable(true);
 

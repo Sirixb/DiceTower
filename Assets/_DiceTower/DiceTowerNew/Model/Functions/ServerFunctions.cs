@@ -2122,12 +2122,11 @@ namespace DiceTowerNew
                     playerRunData.IsRunWin = true;
 
                     var earnedCoins = 0;
-                    _db.WriteFTUEValue(false);
 
                     // If the bet is doubled, get a reward between equipment or the same bet quantity
                     if (playerRunData.Bet.IsBetDoubled)
                     {
-                        var randomReward = GetRandomReward();
+                        var randomReward = GetRandomReward(_db.GetIsFTUE() ? RewardType.Currency : RewardType.None);
                         rewards = new RewardInfo[] { randomReward };
 
                         // Recover the bet coins
@@ -2180,6 +2179,8 @@ namespace DiceTowerNew
 
                 var enemyDefeated = PlayerActivityResult is ActivityResultType.PlayerVictory ? 1 : 0;
                 playerRunData.TotalEnemiesBeaten += enemyDefeated;
+
+                _db.WriteFTUEValue(false);
                 _db.WritePlayerRunData(playerRunData);
 
                 response.ResultInfo = new BossRoomResult()
