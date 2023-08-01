@@ -82,7 +82,7 @@ public class RunEquipmentUI : MonoBehaviour
                 elementalDamageText.color = Color.black;
             }
 
-            diceVisuals[i].SetBackgroundColor(data.Effect,targetColor);
+            diceVisuals[i].SetTextColor(data.Effect);
             elementalIcon.sprite = elementalIcons[(int)data.Effect];
         }
     }
