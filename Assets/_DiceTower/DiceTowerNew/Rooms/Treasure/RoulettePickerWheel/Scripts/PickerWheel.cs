@@ -112,7 +112,7 @@ namespace EasyUI.PickerWheelUI
 
             //pieceTrns.GetChild(0).GetComponent<Image>().sprite = piece.Icon;
 			pieceTrns.GetChild(0).GetComponent<Image>().sprite = piece.Icon;
-            if (!piece.Label.Contains("CO"))
+            if (!piece.Label.Contains("Coins"))
             {
 				pieceTrns.GetChild(0).GetComponent<Image>().sprite = ItemIcon;
 				pieceTrns.GetChild(0).localScale = Vector3.one * 1.4f;
