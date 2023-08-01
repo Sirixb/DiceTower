@@ -1051,10 +1051,10 @@ namespace DiceTowerNew
                         else
                         {
                             // If the enemy is a boss, increase the damage if is the case
-                            if (compare is PairCompareBossResult)
-                            {
-                                compare.Difference += (compare as PairCompareBossResult).EnemyDamageIncreaseAmount;
-                            }
+                            //if (compare is PairCompareBossResult)
+                            //{
+                            //    compare.Difference += (compare as PairCompareBossResult).EnemyDamageIncreaseAmount;
+                            //}
 
                             // Register the player comparative values and decrease the health
                             compare.PlayerLifePairing = new LifePairing();
@@ -1122,10 +1122,10 @@ namespace DiceTowerNew
             result = GetDiceAndThresholdComp(pair);
 
             // At the end, if the result is a PairCompareBossResult, set the enemy damage increase amount
-            if (result is PairCompareBossResult)
-            {
-                (result as PairCompareBossResult).EnemyDamageIncreaseAmount = enemyDamageIncreaseAmount;
-            }
+            //if (result is PairCompareBossResult)
+            //{
+            //    (result as PairCompareBossResult).EnemyDamageIncreaseAmount = enemyDamageIncreaseAmount;
+            //}
 
             return result;
         }
