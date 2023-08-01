@@ -22,7 +22,8 @@ namespace DiceTowerNew
         [SerializeField] private ParticleSystem _onUpgradeVFXEffect;
         [SerializeField] private ParticleSystem _onUpgradeVFXDices;
 
-        [SerializeField] private TextMeshProUGUI[] _dicesText;
+        [SerializeField] private DiceVisual[] diceVisuals;
+        [SerializeField] List<Sprite> diceBackgrounds = new List<Sprite>();
         [SerializeField] private TextMeshProUGUI _levelPregressionAndEffectText;
         [SerializeField] private TextMeshProUGUI _currentLevelText;
         [SerializeField] private TextMeshProUGUI _upgradeDetailsText;
@@ -80,9 +81,11 @@ namespace DiceTowerNew
 
             _levelPregressionAndEffectText.text += "\nEffect: " + equipment.Effect.ToString() + $" x{equipment.ElementMultiplier}" + "\n";
 
-            for (int i = 0; i < _dicesText.Length; i++)
+            for (int i = 0; i < diceVisuals.Length; i++)
             {
-                _dicesText[i].text = equipment.Dices[i].DieValue.ToString();
+                diceVisuals[i].SetValue(equipment.Dices[i].DieValue.ToString());
+                diceVisuals[i].SetBackground(diceBackgrounds[(int)equipment.Effect]);
+                diceVisuals[i].SetTextColor(equipment.Effect);
             }
              _currentLevelText.text = equipment.Level.ToString();
            

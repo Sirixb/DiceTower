@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using CBS.UI;
+using DiceTower;
 using Doozy.Runtime.UIManager.Components;
 using TMPro;
 using UnityEngine;
@@ -19,8 +21,9 @@ namespace DiceTowerNew
 		public Image[] _Icons = new Image[6];
 		public UIButton[] _equipmentButtons = new UIButton[6];
 		[SerializeField] private TextMeshProUGUI _LevelText;
-		[SerializeField] private TextMeshProUGUI[] _DicesText;
-		[SerializeField] private TextMeshProUGUI _EffectNameText;
+        [SerializeField] private DiceVisual[] diceVisuals, _newDicesVisuals;
+        [SerializeField] List<Sprite> diceBackgrounds = new List<Sprite>();
+        [SerializeField] private TextMeshProUGUI _EffectNameText;
 
 		[Space(30)]
 		[Header("New Equipment")]
@@ -28,7 +31,6 @@ namespace DiceTowerNew
 		[SerializeField] private TextMeshProUGUI _newNameText;
 		[SerializeField] private Image _newIcon;
 		[SerializeField] private TextMeshProUGUI _newLevelText;
-		[SerializeField] private TextMeshProUGUI[] _newDicesText;
 		[SerializeField] private TextMeshProUGUI _newEffectNameText;
 
 		public Action OnEquip { get; set; }
@@ -83,10 +85,12 @@ namespace DiceTowerNew
 			_NameText.text = currentEquipment.EquipmentType.ToString() + " " + currentEquipment.EquipValue.Name.ToString();
 			_LevelText.text = currentEquipment.Level.ToString();
 
-			for (int i = 0; i < _DicesText.Length; i++)
+			for (int i = 0; i < diceVisuals.Length; i++)
 			{
-				_DicesText[i].text = currentEquipment.Dices[i].DieValue.ToString();
-			}
+                diceVisuals[i].SetValue(currentEquipment.Dices[i].DieValue.ToString());
+                diceVisuals[i].SetBackground(diceBackgrounds[(int)currentEquipment.Effect]);
+                diceVisuals[i].SetTextColor(currentEquipment.Effect);
+            }
 			_EffectNameText.text = "Effect: " + currentEquipment.Effect.ToString() + "\n";
 		}
 		private void SetNewEquipmentUI(Sprite icon, EquipmentReward newEquipment)
@@ -96,10 +100,12 @@ namespace DiceTowerNew
 			_newNameText.text = newEquipment.Type.ToString() + " " + newEquipment.Value.Name.ToString();
 			_newLevelText.text = newEquipment.Level.ToString();
 
-			for (int i = 0; i < _newDicesText.Length; i++)
+			for (int i = 0; i < _newDicesVisuals.Length; i++)
 			{
-				_newDicesText[i].text = newEquipment.Dices[i].DieValue.ToString();
-			}
+                _newDicesVisuals[i].SetValue(newEquipment.Dices[i].DieValue.ToString());
+                _newDicesVisuals[i].SetBackground(diceBackgrounds[(int)newEquipment.Effect]);
+                _newDicesVisuals[i].SetTextColor(newEquipment.Effect);
+            }
 			_newEffectNameText.text = "Effect: " + newEquipment.Effect.ToString() + "\n";
 		}
 
