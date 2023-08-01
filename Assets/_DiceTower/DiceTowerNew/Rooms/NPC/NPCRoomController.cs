@@ -170,7 +170,7 @@ namespace DiceTowerNew
 
                                             MinigameController.SetMinigame(MinigameData);
                                             RoomUI.ShowMinigame(MinigameData.MinigameType);
-
+                                            AudioManager.PlaySound(Consts.IDs.Audio.UIClip.UI_NPC_WindowEvent);
                                             StartMinigame();
                                             break;
 
