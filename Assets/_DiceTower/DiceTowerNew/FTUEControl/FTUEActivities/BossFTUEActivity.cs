@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using UnityEngine;
 
 namespace DiceTowerNew
 {
@@ -74,6 +75,7 @@ namespace DiceTowerNew
                 await Task.Yield();
             }
 
+            Time.timeScale = 0;
             if (gameObject.activeInHierarchy)
             {
 
@@ -173,6 +175,8 @@ namespace DiceTowerNew
                 {
                     await Task.Yield();
                 }
+
+                Time.timeScale = 1;
             }
         }
 

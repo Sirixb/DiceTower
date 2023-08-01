@@ -110,24 +110,29 @@ namespace DiceTowerNew
 
             async Task OnDiceThrown(object _)
             {
+                _swipeUpToolTip.gameObject.SetActive(false);
+                await OnNextStep();
+
+
+
                 OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.DiceThrow);
 
                 UnlistenEvent(GameEvent.OnPlayerDiceThrown, OnDiceThrown);
             }
 
-            while (true)
-            {
-                if (Input.GetMouseButtonDown(0))
-                {
-                    _swipeUpToolTip.gameObject.SetActive(false);
+            //while (true)
+            //{
+            //    if (Input.GetMouseButtonDown(0))
+            //    {
+            //        _swipeUpToolTip.gameObject.SetActive(false);
 
-                    await OnNextStep();
+            //        await OnNextStep();
 
-                    break;
-                }
+            //        break;
+            //    }
 
-                await Task.Yield();
-            }
+            //    await Task.Yield();
+            //}
         }
 
         private async Task ShowBadStart()
@@ -232,6 +237,7 @@ namespace DiceTowerNew
             async Task Act(object msg)
             {
                 Debug.Log("On double bet");
+                _doubleYourBetToolTip.gameObject.SetActive(false);
 
                 OnPlayfabSendStep(Consts.IDs.FTUE.CombatSteps.OnBetDoubled);
 
@@ -249,9 +255,11 @@ namespace DiceTowerNew
                     Mediator.DialogueControl.DialogueButton.onClick.RemoveAllListeners();
 
                     OnShowNextDialoge(MentorState.Severe, DialoguePosition.Center);
+                    Mediator.ScreenBlockerEnable(true);
 
                     Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                     {
+                        Mediator.ScreenBlockerEnable(false);
                         Mediator.DialogueControl.Hide();
                     });
                 }
@@ -263,16 +271,16 @@ namespace DiceTowerNew
             }
 
 
-            while (true)
-            {
-                if (Input.GetMouseButtonDown(0))
-                {
-                    _doubleYourBetToolTip.gameObject.SetActive(false);
-                    break;
-                }
+            //while (true)
+            //{
+            //    if (Input.GetMouseButtonDown(0))
+            //    {
+            //        _doubleYourBetToolTip.gameObject.SetActive(false);
+            //        break;
+            //    }
 
-                await Task.Yield();
-            }
+            //    await Task.Yield();
+            //}
         }
 
         private GameObject _equipNewEquipmentPopup;
@@ -312,6 +320,7 @@ namespace DiceTowerNew
             async Task LastMessage()
             {
                 OnShowNextDialoge(MentorState.Severe, DialoguePosition.Bottom);
+                Mediator.ScreenBlockerEnable(true);
 
                 Mediator.DialogueControl.DialogueButton.onClick.AddListener(async () =>
                 {
