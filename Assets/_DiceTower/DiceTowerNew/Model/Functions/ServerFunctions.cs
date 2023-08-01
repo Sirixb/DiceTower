@@ -2299,7 +2299,10 @@ namespace DiceTowerNew
                 var rewardValue = CurrencyType.CO;
                 var amount = random.Next(1, 15);
 
-                return (type, rewardValue, amount);
+                var abstractTypeEnum = (AbstractEnum)type;
+                abstractTypeEnum.Name = "Coins";
+
+                return (abstractTypeEnum, rewardValue, amount);
             }
 
             return response;
