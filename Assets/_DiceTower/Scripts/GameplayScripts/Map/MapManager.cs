@@ -1,8 +1,5 @@
 using System;
 using System.Collections.Generic;
-using DiceTower.Testing;
-using Newtonsoft.Json;
-using PlayFab.CloudScriptModels;
 using UnityEngine;
 
 namespace DiceTower

@@ -1,11 +1,6 @@
-﻿using CBS.UI;
-using DiceTower;
-using Doozy.Runtime.UIManager.Components;
-using Doozy.Runtime.UIManager.Containers;
+﻿using Doozy.Runtime.UIManager.Components;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using TMPro;
 using UnityEngine;

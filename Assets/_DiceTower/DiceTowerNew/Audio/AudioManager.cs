@@ -97,7 +97,7 @@ namespace DiceTowerNew
         {
             var groupCode = ParseGroupCode(id);
 
-            if (_audioGroups.TryGetValue(groupCode, out var audioGroup))
+            if (_audioGroups != null && _audioGroups.TryGetValue(groupCode, out var audioGroup))
             {
                 var audioSource = GetFreeAudioSource(groupCode);
 

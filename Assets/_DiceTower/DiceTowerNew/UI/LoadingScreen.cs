@@ -11,25 +11,25 @@ namespace DiceTowerNew
     {
         public void Hide()
         {
-            StartCoroutine(Wait());
-
-            IEnumerator Wait()
+            PlayfabAnalytics._instance.SendPlayerEventUnified(Consts.IDs.Analytics.FTUEStep, new Dictionary<string, object>()
             {
-                PlayfabAnalytics._instance.SendPlayerEventUnified(Consts.IDs.Analytics.FTUEStep, new Dictionary<string, object>()
-                {
-                   { "step_number", 1 },
-                   { "step_name", "game_loading_step" },
-                   { "is_final_step", true },
-                   { "step_duration", Time.realtimeSinceStartup }
-                });
+                { "step_number", 1 },
+                { "step_name", "game_loading_step" },
+                { "is_final_step", true },
+                { "step_duration", Time.realtimeSinceStartup }
+            });
+
+            gameObject.SetActive(false);
+            //StartCoroutine(Wait());
+
+            //IEnumerator Wait()
+            //{
 
 
-                yield return new WaitForSeconds(1);
+            //    yield return new WaitForSeconds(1);
 
 
-                gameObject.SetActive(false);
-            }
-          
+            //}
         }
     }
 }

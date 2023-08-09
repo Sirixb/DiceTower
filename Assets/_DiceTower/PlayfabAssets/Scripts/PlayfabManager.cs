@@ -109,9 +109,8 @@ public class PlayfabManager : MonoBehaviour
         {
             yield return new WaitUntil(PlayFabClientAPI.IsClientLoggedIn);
             PlayfabAnalytics._instance.UpdateTotalOpenGame();
+            _loadingScreen.Hide();
         }
-
-        _loadingScreen.Hide();
     }
 
     private void OnLoginFailure(PlayFabError error)

@@ -1,15 +1,13 @@
+using Doozy.Runtime.UIManager.Components;
 using System;
 using System.Collections.Generic;
-using CBS.UI;
-using DiceTower;
-using Doozy.Runtime.UIManager.Components;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
 namespace DiceTowerNew
 {
-	public class NewEquipmentUI : MonoBehaviour
+    public class NewEquipmentUI : MonoBehaviour
 	{
 		[SerializeField] private UIButton _onEquipButton;
 		[SerializeField] private UIButton _onDiscardButton;
