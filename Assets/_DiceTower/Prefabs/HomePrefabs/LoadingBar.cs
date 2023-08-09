@@ -22,8 +22,8 @@ public class LoadingBar : MonoBehaviour
         float value = 0;
         while (value < 1)
         {
-            value += 10 * Time.deltaTime;
-            bar.fillAmount += value;
+            value += Mathf.MoveTowards(value,1,0.5f * Time.deltaTime);
+            bar.fillAmount = value;
             await Task.Yield();
         }
         while (!loading.isDone)
@@ -32,7 +32,6 @@ public class LoadingBar : MonoBehaviour
         }
         bar.fillAmount = 1;
         loading.allowSceneActivation = true;
-        await Task.Delay(2000);
         while (canvas.alpha != 0)
         {
             canvas.alpha = Mathf.MoveTowards(canvas.alpha, 0, 90 * Time.deltaTime);
