@@ -22,6 +22,8 @@ namespace DiceTowerNew
         [SerializeField] private TowerMapFloorUI _rowPrefab_TEST;
         [SerializeField] private ContentSizeFitter _contentSizeFitter;
         [SerializeField] private RectTransform _scrollContent;
+
+        [SerializeField] private GameObject freeSpace;
         public GameObject PopupBankrupt;
 
         private List<TowerMapFloorUI> _floors;
@@ -160,6 +162,9 @@ namespace DiceTowerNew
 
             _contentSizeFitter.gameObject.SetActive(false);
 
+            Transform originalParent = freeSpace.transform.parent;
+            freeSpace.transform.SetParent(null);
+            freeSpace.transform.SetParent(originalParent);
 
             StartCoroutine(UpdateFitter());
         }

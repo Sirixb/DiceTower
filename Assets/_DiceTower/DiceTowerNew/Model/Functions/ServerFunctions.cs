@@ -380,7 +380,7 @@ namespace DiceTowerNew
                         if (i < towerInfo.Floors.Length - 1)
                         //if (i < 0)
                         {
-                            var roomsCount = random.Next(1, 4);
+                            var roomsCount = random.Next(1, 3);
 
                             // remove the "+3"
                             var count = roomsCount /* + 3 */;
