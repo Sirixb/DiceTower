@@ -22,14 +22,14 @@ public class AudioSettingsController : MonoBehaviour
     public void ApplyAudioValue(float value)
     {
         PlayerPrefs.SetFloat(audioPref, value);
-        value = 20 * Mathf.Log10(value);
-        audioMixer.SetFloat(audioPref, Mathf.Lerp(-80,60,value));
+        //value = 2 * Mathf.Log10(value);
+        audioMixer.SetFloat(audioPref, Mathf.Log10(value) * 20);
     }
 
     public void ApplyVfxValue(float value)
     {
         PlayerPrefs.SetFloat(vfxPref, value);
-        value = 20 * Mathf.Log10(value);
-        audioMixer.SetFloat(vfxPref, Mathf.Lerp(-80, 60, value));
+        //value = 2 * Mathf.Log10(value);
+        audioMixer.SetFloat(vfxPref, Mathf.Log10(value) * 20);
     }
 }

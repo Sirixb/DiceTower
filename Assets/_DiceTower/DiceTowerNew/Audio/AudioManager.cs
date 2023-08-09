@@ -79,16 +79,16 @@ namespace DiceTowerNew
         {
             Master master = _mono as Master;
             PlayerPrefs.SetFloat(master.musicPref, value);
-            value = 20 * Mathf.Log10(value);
-            master.audioMixer.SetFloat(master.musicPref, Mathf.Lerp(-80, 60, value));
+            //value = 20 * Mathf.Log10(value);
+            master.audioMixer.SetFloat(master.musicPref, Mathf.Log10(value) * 20);
         }
 
         public void ApplyVfxValue(float value)
         {
             Master master = _mono as Master;
             PlayerPrefs.SetFloat(master.vfxPref, value);
-            value = 20 * Mathf.Log10(value);
-            master.audioMixer.SetFloat(master.vfxPref, Mathf.Lerp(-80, 60, value));
+            //value = 20 * Mathf.Log10(value);
+            master.audioMixer.SetFloat(master.vfxPref, Mathf.Log10(value) * 20);
         }
 
         private static string ParseGroupCode(string id)
