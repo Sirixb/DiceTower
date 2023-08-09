@@ -19,13 +19,13 @@ public class LoadingBar : MonoBehaviour
     {
         AsyncOperation loading = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(1);
         loading.allowSceneActivation = false;
-        while (loading.progress <= 99)
+        while (!loading.isDone)
         {
             bar.fillAmount = loading.progress;
             await Task.Yield();
         }
-        await Task.Delay(6);
         loading.allowSceneActivation = true;
+        await Task.Delay(6);
         while (canvas.alpha != 0)
         {
             canvas.alpha = Mathf.MoveTowards(canvas.alpha, 0, 90 * Time.deltaTime);
