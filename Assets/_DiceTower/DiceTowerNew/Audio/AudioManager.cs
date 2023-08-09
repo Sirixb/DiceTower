@@ -68,6 +68,29 @@ namespace DiceTowerNew
             PlaySound(sound);
         }
 
+        public void SetDefault()
+        {
+            Master master = _mono as Master;
+            ApplyAudioValue(PlayerPrefs.GetFloat(master.musicPref, .5f));
+            ApplyVfxValue(PlayerPrefs.GetFloat(master.vfxPref, .5f));
+        }
+
+        public void ApplyAudioValue(float value)
+        {
+            Master master = _mono as Master;
+            PlayerPrefs.SetFloat(master.musicPref, value);
+            value = 20 * Mathf.Log10(value);
+            master.audioMixer.SetFloat(master.musicPref, Mathf.Lerp(-26, 0, value));
+        }
+
+        public void ApplyVfxValue(float value)
+        {
+            Master master = _mono as Master;
+            PlayerPrefs.SetFloat(master.vfxPref, value);
+            value = 20 * Mathf.Log10(value);
+            master.audioMixer.SetFloat(master.vfxPref, Mathf.Lerp(-26, 0, value));
+        }
+
         private static string ParseGroupCode(string id)
         {
             var groupCode = default(string);
