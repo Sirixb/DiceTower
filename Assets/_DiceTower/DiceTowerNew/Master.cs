@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using UnityEngine;
+using UnityEngine.Audio;
 
 namespace DiceTowerNew
 {
@@ -15,6 +16,9 @@ namespace DiceTowerNew
         [SerializeField] private PersistentTopUIManager _topUIManager;
         [SerializeField] private DialogueSystemController _dialogueSystemController;
         [SerializeField] private FTUEManager _ftueManager;
+
+        public AudioMixer audioMixer;
+        public string musicPref, vfxPref;
 
         private GameAssetsManager _assetDatabase;
         private ClientMsgSender _clientSender;
@@ -67,6 +71,7 @@ namespace DiceTowerNew
         private void Start()
         {
             //_screen.GoTo(_startScreen);
+            _audioManager.SetDefault();
         }
 
         private void Update()
