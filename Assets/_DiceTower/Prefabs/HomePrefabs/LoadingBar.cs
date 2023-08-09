@@ -25,7 +25,7 @@ public class LoadingBar : MonoBehaviour
             await Task.Yield();
         }
         loading.allowSceneActivation = true;
-        await Task.Delay(6);
+        await Task.Delay(2000);
         while (canvas.alpha != 0)
         {
             canvas.alpha = Mathf.MoveTowards(canvas.alpha, 0, 90 * Time.deltaTime);
