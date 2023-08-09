@@ -227,7 +227,7 @@ namespace DiceTowerNew
                 {
                     Texts = new string[]
                     {
-                       "Hello Stranger! \n \nAre you ready to test your \nstrenght in the tower?",
+                       "Hello Stranger! \n \nAre you ready to test your \nstrength in the tower?",
                        "Don't worry, I'll be by your side, hehe.",
                     }
                 }
@@ -271,7 +271,7 @@ namespace DiceTowerNew
                     Texts = new string[]
                     {
                        "Oh A thief trying to get our loot... \n \nLet's give him a taste of his own medicine!",
-                       "You got cought. We have to fight him now!",
+                       "You got caught. We have to fight him now!",
                        "Close one eh? Now you have a sweet loot for yourself",
                     }
                 }
