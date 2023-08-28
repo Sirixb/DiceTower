@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 using System.Threading.Tasks;
 using UnityEngine.UI;
+using UnityEngine.AddressableAssets;
+using Language.Lua;
 
 public class LoadingBar : MonoBehaviour
 {
@@ -11,33 +13,29 @@ public class LoadingBar : MonoBehaviour
     
     private void Awake()
     {
-        DontDestroyOnLoad(this);
+        //DontDestroyOnLoad(this);
         LoadScene();
     }
 
     async void LoadScene()
     {
-        AsyncOperation loading = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(1);
-        loading.allowSceneActivation = false;
-        float value = 0;
-        while (value < 1)
-        {
-            value += Mathf.MoveTowards(value,1,0.5f * Time.deltaTime);
-            bar.fillAmount = value;
-            await Task.Yield();
-        }
-        while (!loading.isDone)
-        {
-            await Task.Yield();
-        }
-        bar.fillAmount = 1;
-        loading.allowSceneActivation = true;
-        while (canvas.alpha != 0)
-        {
-            canvas.alpha = Mathf.MoveTowards(canvas.alpha, 0, 90 * Time.deltaTime);
-            await Task.Yield();
-        }
-        canvas.alpha = 0;
-        gameObject.SetActive(false);
+        var handle = Addressables.LoadSceneAsync("Game");
+        await handle.Task;
+        //AsyncOperation loading = UnityEngine.SceneManagement.SceneManager.LoadSceneAsync(1);
+        //loading.allowSceneActivation = false;
+        //while (!loading.isDone)
+        //{
+        //    bar.fillAmount = loading.progress;
+        //    await Task.Yield();
+        //}
+        //loading.allowSceneActivation = true;
+        //await Task.Delay(2000);
+        //while (canvas.alpha != 0)
+        //{
+        //    canvas.alpha = Mathf.MoveTowards(canvas.alpha, 0, 90 * Time.deltaTime);
+        //    await Task.Yield();
+        //}
+        //canvas.alpha = 0;
+        //gameObject.SetActive(false);
     }
 }
